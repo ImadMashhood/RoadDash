@@ -312,14 +312,15 @@ pub fn forces(
         } else if r.police {
             limit.min(r.ai_profile.cruise_mps())
         } else {
+            let bike_top = race.rival_difficulty.bike_ceiling(p.top_speed);
             limit
                 .min(
                     race.rival_difficulty
                         .adjust_pace(rr_core::pursuit::rival_drive_ceiling(
                             r.ai_profile,
                             rr_core::cast::character(r.id).map_or(1., |c| c.pace),
-                            p.top_speed,
-                            r.combat_mind.motor_request(p.top_speed),
+                            bike_top,
+                            r.combat_mind.motor_request(bike_top),
                         )),
                 )
                 .min(rr_core::pursuit::race_corner_speed(

@@ -1155,15 +1155,14 @@ pub fn drive(
             let profile = r.ai_profile;
             r.combat_mind.tick(dt);
             let character = rr_core::cast::character(r.id);
-            let race_pace = if r.police {
-                profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace)
+            // Use the capped bike class before applying roster pace, preserving
+            // the speed difference needed to earn an overtake or close a fight.
+            let bike_top = if is_player || r.police {
+                tuning.top_speed_mps
             } else {
-                // Keep the planner's passing horizon based on the rider's
-                // intended clear-road pace. The physical motor is capped
-                // separately at the bike-class ceiling; shrinking this horizon
-                // makes a slow queue appear safe to follow indefinitely.
-                profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace)
+                race.rival_difficulty.bike_ceiling(tuning.top_speed_mps)
             };
+            let race_pace = profile.race_pace(bike_top) * character.map_or(1., |c| c.pace);
             rr_core::pursuit::calm(&mut r.relationships, profile, dt);
             r.fight_stamina = (r.fight_stamina + 120.0 * dt).min(profile.stamina);
             let me = rr_core::pursuit::Target {
@@ -1217,6 +1216,15 @@ pub fn drive(
                     .map(|t| t.0)
             } else if is_player {
                 None
+            } else if !r.networked
+                && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
+            {
+                r.combat_mind.choose_hard(
+                    race.elapsed,
+                    me,
+                    &fight_targets[..fight_count],
+                    profile.reach,
+                )
             } else {
                 r.combat_mind.choose(
                     race.elapsed,
@@ -1289,26 +1297,30 @@ pub fn drive(
                         .abs()
                 })
                 .fold(0.0_f32, f32::max);
-            let target = if is_player {
-                top
-            } else {
-                top.min(
-                    rr_core::pursuit::race_corner_speed(
-                        curve,
-                        race.rival_difficulty.corner_budget(
-                            rr_core::pursuit::RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2,
-                            !r.networked && !r.police,
-                        ),
-                    )
-                    .max(12.),
-                )
-            };
+            let corner_limit = rr_core::pursuit::race_corner_speed(
+                curve,
+                race.rival_difficulty.corner_budget(
+                    rr_core::pursuit::RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2,
+                    !r.networked && !r.police,
+                ),
+            )
+            .max(12.);
             let surface = track.surface_route(r.route, r.progress, r.lane);
             let on_grass = (r.lane - track.street_offset(r.route, r.progress)).abs()
                 > track.half_width(r.progress);
-            let mut target = surface.speed_limit(if on_grass { target.min(32.0) } else { target });
+            let surface_limit =
+                |pace: f32| surface.speed_limit(if on_grass { pace.min(32.) } else { pace });
+            let mut target = surface_limit(if is_player {
+                top
+            } else {
+                top.min(corner_limit)
+            });
             let corner_braking = !is_player && r.speed > target + 1.5;
-            if corner_braking {
+            let hard_limiter_braking = !is_player
+                && !r.police
+                && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
+                && r.speed > rr_core::pursuit::HARD_RIVAL_TOP_MPS + 0.10;
+            if corner_braking || hard_limiter_braking {
                 brake = true;
                 throttle = false;
             }
@@ -1356,6 +1368,13 @@ pub fn drive(
                 let launching = !r.police && race.elapsed < 5.;
                 let planning_pace = if launching {
                     rr_core::rival_ai::planning_pace(race.elapsed, r.speed, target)
+                } else if !r.police && chase_goal.is_none()
+                    && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
+                {
+                    // Keep the existing braking-leader preview. The motor and
+                    // planner output are still capped by the actual drive target.
+                    let nominal = profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace);
+                    surface_limit(nominal.min(corner_limit))
                 } else {
                     target
                 };
@@ -1769,8 +1788,8 @@ pub fn drive(
                         rr_core::pursuit::rival_drive_ceiling(
                             profile,
                             character.map_or(1., |c| c.pace),
-                            tuning.top_speed_mps,
-                            r.combat_mind.motor_request(tuning.top_speed_mps),
+                            bike_top,
+                            r.combat_mind.motor_request(bike_top),
                         ),
                     ));
                 }
@@ -1840,7 +1859,12 @@ pub fn drive(
                     player_intent.brake_strength()
                 } else {
                     if brake {
-                        if r.police || traffic_braking || corner_braking || backing {
+                        if r.police
+                            || traffic_braking
+                            || corner_braking
+                            || hard_limiter_braking
+                            || backing
+                        {
                             1.0
                         } else {
                             0.25

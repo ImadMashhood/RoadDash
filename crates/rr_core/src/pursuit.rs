@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 /// dropping drive force earlier than the lookahead planner requested.
 pub const RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2: f32 = 14.0;
 pub const RACE_CURRENT_LATERAL_ACCEL_MPS2: f32 = 16.0;
+pub const HARD_RIVAL_TOP_MPS: f32 = 175.0 / 3.6;
 /// Offline pace presets. A saved Normal selection keeps the same pace under Medium.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -16,10 +17,17 @@ pub enum RivalDifficulty {
 }
 
 impl RivalDifficulty {
+    pub fn bike_ceiling(self, class_top: f32) -> f32 {
+        match self {
+            Self::Medium => class_top,
+            Self::Hard => class_top.min(HARD_RIVAL_TOP_MPS),
+        }
+    }
+
     pub fn adjust_pace(self, pace: f32) -> f32 {
         match self {
             Self::Medium => pace * 0.88,
-            Self::Hard => pace,
+            Self::Hard => self.bike_ceiling(pace),
         }
     }
 
@@ -170,7 +178,8 @@ mod tests {
         let medium = RivalDifficulty::Medium;
         let hard = RivalDifficulty::Hard;
         assert_eq!(medium.adjust_pace(50.), 44.);
-        assert_eq!(hard.adjust_pace(50.), 50.);
+        assert_eq!(hard.adjust_pace(50.), HARD_RIVAL_TOP_MPS);
+        assert_eq!(hard.adjust_pace(30.), 30.);
         assert_eq!(medium.corner_budget(14., true), 14.);
         assert_eq!(hard.corner_budget(14., false), 14.);
         let hard_corner_speed = race_corner_speed(0.025, hard.corner_budget(14., true));

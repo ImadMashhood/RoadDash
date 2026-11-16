@@ -1,5 +1,8 @@
 # Known issues and remaining acceptance
 
+- AI-HARD-01 and RFU-COMBAT-02 retain full-race human difficulty and fight-balance gates.
+  [Hard speed and combat](testing/hard-ai-combat/REPORT.md).
+
 - HILLS-ESCAPE-RETRY-01, HILLS-HERD-04 and HILLS-TREE-LOD-02: Replay Rachel’s
   exact queue, check the formation at race speed and measure end-to-end
   performance with the clearance-filtered trees, backdrop promotions and default effects. The latest Hills

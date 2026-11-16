@@ -5114,3 +5114,11 @@ Reserve crowns across the combined tree placement layers. Reject steep terrain
 and add missing town and backdrop detail tiers from the authored families.
 Limit backdrop promotion to one tile per update. Use a warm soil tint for
 loose grass tire spray. [Evidence](testing/hills-tree-clearance/REPORT.md).
+
+
+## ADR216 — Hard rival speed and passing strikes (2026-11-15)
+
+Cap Hard pace and physical drive at 175 km/h. Admit nearby moving exchanges
+for Hard rivals that already have a reachable opponent on their flank.
+Resolve contact through the same windup and physical hit path.
+[Evidence](testing/hard-ai-combat/REPORT.md).

@@ -1,5 +1,10 @@
 # Development history
 
+## 2026-11-15 — Hard rival speed and combat (ADR216)
+
+- Set the Hard rival drive ceiling to 175 km/h and admitted more moving
+  side-by-side strikes.
+
 ## 2026-11-15 — Hills tree clearance and tire spray (ADR215)
 
 - Added town and backdrop tree detail tiers and checked spacing and slope across layers.

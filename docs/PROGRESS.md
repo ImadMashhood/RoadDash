@@ -1,5 +1,8 @@
 # Development progress
 
+2026-11-15 Hard rival speed and combat (ADR216). Govern Hard drive at 175 km/h and admit close, speed-matched opportunities through the existing strike clock.
+[Evidence](testing/hard-ai-combat/REPORT.md).
+
 2026-11-15 Hills tree clearance and soil spray (ADR215). Applied crown spacing and slope checks across tree layers, supplied town and backdrop detail tiers, and corrected grass tire dust.
 [Evidence](testing/hills-tree-clearance/REPORT.md).
 
@@ -1163,7 +1166,7 @@ pending terrain and crossing verification gates.
 
 - [ ] **AI-SHARED-SCAN-01** Share static obstacle discovery across the race field. Reason: the busy Hills forecast makes hundreds of obstacle sweeps per fixed tick; part: 01; dependencies: RFU-AI-01 and PERF-08; acceptance: one shared discovery scan per active tick with conservative clearance and fewer exact casts; verification: geometry, physical queue and native matched reports. [Evidence](testing/shared-rival-obstacles/REPORT.md).
 
-- [ ] **AI-HARD-01** Preserve the former Normal rival pace as Medium and offer a faster Hard. Reason: Medium race ended with a 16-second lead; part: 01; dependencies: AI-NORMAL-01 and normal race controls; acceptance: saved preference migration and a competitive Hard field; verification: settings, bounded corner and matched human finish tests. [Evidence](testing/race-performance-hard-world/REPORT.md).
+- [ ] **AI-HARD-01** Preserve the former Normal rival pace as Medium and offer a faster Hard. Reason: Medium race ended with a 16-second lead; part: 01; dependencies: AI-NORMAL-01 and normal race controls; acceptance: saved preference migration and a competitive Hard field; verification: settings, 175 km/h drive ceiling, bounded corner and matched human finish tests. [Hard speed and combat](testing/hard-ai-combat/REPORT.md). [Evidence](testing/race-performance-hard-world/REPORT.md).
 
 - [ ] **RFU-RACE-HEALTH-01** Track bike and rider condition and handle Hills river wipeouts. Reason: repeated damage and river crashes need a terminal outcome; part: 01; dependencies: recoverable combat, crash rig and Hills river; acceptance: independent condition, restart reset, positioned splash and wasted outcome; verification: health, water contact and native review. [Implementation and evidence](testing/hills-race-outcomes/REPORT.md).
 
@@ -1187,7 +1190,7 @@ pending terrain and crossing verification gates.
 
 - [ ] **RFU-RENDER-01** Keep following rivals visible near the chase camera. Reason: close trailing riders sometimes disappear behind the player; part:01; dependencies: RIDE-01 and camera presentation; acceptance: riders more than 1.4 m from the camera remain rendered while direct camera overlap can still be hidden, with collision/combat unchanged; verification: camera-distance regression, native rear-grid and moving-follower review, measured render budget.
 
-- [ ] **RFU-COMBAT-02** Assign five persistent fighters that pursue the next nonfighter ahead, drop downed targets immediately, and make all other rivals retaliate after confirmed contact. Reason: too few fights are visible; part:01; dependencies: RFU-AI-09, contact events and roster reset; acceptance: exact five identities, acquire the next moving nonfighter ahead within reachable neighboring lanes and retain it through a short nearby overtake (AI-ENGAGE-01), no speed-matching stop loop, deterministic response/restart and physically confirmed attacks; verification: pure decision tests, native fight/contact counts and full-race queue review. This supersedes the RFU-AI-10/11 role-free and 50/50 proposals without deleting their history.
+- [ ] **RFU-COMBAT-02** Assign five persistent fighters that pursue the next nonfighter ahead, drop downed targets immediately, and make all other rivals retaliate after confirmed contact. Reason: too few fights are visible; part:01; dependencies: RFU-AI-09, contact events and roster reset; acceptance: exact five identities, acquire the next moving nonfighter ahead within reachable neighboring lanes and retain it through a short nearby overtake (AI-ENGAGE-01), no speed-matching stop loop, deterministic response/restart and physically confirmed attacks; verification: pure decision tests, native fight/contact counts and full-race queue review. Hard additionally admits close moving strikes from other rivals. [Hard speed and combat](testing/hard-ai-combat/REPORT.md). This supersedes the RFU-AI-10/11 role-free and 50/50 proposals without deleting their history.
 
 - [ ] **RFU-NPC-02** Make drive-through contact with walking pedestrians dependable. Reason: rider sometimes visually passes through a walker without a hit; part:01; dependencies: NPC kinematic collider and Rapier event path; acceptance: body-sized contact, high-speed sweep coverage and one knockdown per physical hit while sidewalk near misses stay misses; verification: physical crossing/contact fixtures and native drive-through review.
 
