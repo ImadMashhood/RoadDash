@@ -36,6 +36,7 @@ impl Track {
         let [x, z, xx, zz] = data.bounds;
         track.bounds = (Vec3::new(x, 0., z), Vec3::new(xx, 120., zz));
         track.metropolis = Some(data);
+        track.rebuild_projection_blocks();
         Ok(track)
     }
     /// Lateral coordinate at known authoritative progress, without a full nearest-path search.

@@ -1,0 +1,19 @@
+LOAD_PROFILE {"elapsed_ms":0.00011999999999999999,"event":"build_app_begin"}
+2026-11-18T00:44:29.832065Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /tmp/rd-allmaps/after/city-2/logs/performance-1675442.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+LOAD_PROFILE {"duration_ms":313.205019,"elapsed_ms":313.258969,"span":"build_app"}
+ACTUAL GLB CITY: 8904 modules, 100 facade designs; 146 total catalog assets
+LOAD_PROFILE {"duration_ms":292.009323,"elapsed_ms":607.8438269999999,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":1295.845762,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":7260.192464,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7276.39224,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7291.21378,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7305.673331999999,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7319.5573190000005,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7335.379639,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7350.552025,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7366.253398999999,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":7396.735216,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":7418.633345,"event":"first_race_update"}
+Racer AI native race receipt: frames=1200 completed=false

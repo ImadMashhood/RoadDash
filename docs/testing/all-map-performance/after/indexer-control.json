@@ -1,0 +1,17 @@
+{
+  "started": 1794962442.4018056,
+  "paused": [
+    {
+      "pid": 2625,
+      "name": "baloo_file",
+      "start_ticks": "5001"
+    },
+    {
+      "pid": 1672738,
+      "name": "baloo_file_extr",
+      "start_ticks": "26399581"
+    }
+  ],
+  "resumed": true,
+  "finished": 1794962709.1373427
+}

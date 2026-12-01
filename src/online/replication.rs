@@ -448,6 +448,13 @@ pub(super) fn receive(world: &mut World) {
             .iter(world)
             .map(|(e, r)| (r.id, e))
             .collect();
+        let mut finishers: Vec<_> = snapshot
+            .racers
+            .iter()
+            .filter_map(|racer| racer.finished.map(|time| (time, racer.slot)))
+            .collect();
+        finishers.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        finishers.truncate(3);
         for racer in snapshot.racers {
             let Some(&entity) = entities.get(&racer.slot) else {
                 continue;
@@ -577,6 +584,7 @@ pub(super) fn receive(world: &mut World) {
             rider.attack_serial = racer.serial;
             rider.finished = racer.finished;
             rider.finished_on_foot = racer.on_foot;
+            rider.podium_finish = finishers.iter().any(|&(_, slot)| slot == racer.slot);
             rider.crashed = if riding { 0. } else { 1. };
             rider.networked = true;
             if racer.slot == local {

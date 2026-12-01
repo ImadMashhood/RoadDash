@@ -10,6 +10,7 @@ use bevy::{
     asset::LoadState, picking::hover::Hovered, prelude::*, ui::Pressed, ui_widgets::Button,
 };
 use rr_core::frontend::{Action, Course, Effect, Flow, Page, ROSTER};
+mod backdrop;
 mod cinematic;
 mod course;
 mod course_smoke;
@@ -37,6 +38,7 @@ pub struct Frontend {
     course_error: Option<String>,
     handoff_started: bool,
     course_initialized: bool,
+    flyover: bool,
 }
 impl Default for Frontend {
     fn default() -> Self {
@@ -68,6 +70,7 @@ impl Default for Frontend {
             course_error: None,
             handoff_started: false,
             course_initialized: false,
+            flyover: std::env::var_os("ROADDASH_MENU_FLYOVER").is_some(),
         }
     }
 }
@@ -76,19 +79,12 @@ impl Frontend {
         matches!(phase, Phase::Garage | Phase::Finished) && !self.released
     }
 }
-const ART: [&str; 7] = [
-    "ui/splash.png",
-    "ui/main.png",
-    "ui/rider.png",
-    "ui/street.png",
-    "ui/course.png",
-    "ui/garage.png",
-    "ui/bar.png",
-];
+const ENTRY_ART_COUNT: usize = 7;
 #[derive(Resource)]
 struct Art {
     images: Vec<Handle<Image>>,
     originals: Vec<Option<Handle<Image>>>,
+    polished: Vec<Handle<Image>>,
     heading_font: Handle<Font>,
     body_font: Handle<Font>,
     courses: [Handle<Image>; 2],
@@ -98,7 +94,10 @@ struct Root;
 #[derive(Component)]
 struct Canvas;
 #[derive(Component)]
-struct Backdrop;
+struct Backdrop {
+    image: Handle<Image>,
+    contain: bool,
+}
 #[derive(Component)]
 struct UiCamera;
 #[derive(Component)]
@@ -487,15 +486,18 @@ fn setup(mut commands: Commands, server: Res<AssetServer>, mut images: ResMut<As
     ));
     commands.insert_resource(Art {
         originals: original_art::load(&mut images),
+        polished: backdrop::Picture::FILES
+            .map(|name| server.load(format!("ui/polished/{name}.png")))
+            .into(),
         courses: [
             server.load("ui/course-metropolis.png"),
-            server.load("ui/course-hills.png"),
+            server.load("ui/polished/hills.png"),
         ],
         heading_font: server.load("ui/fonts/Jost-700-Bold.ttf"),
         body_font: server.load("ui/fonts/Jost-400-Book.ttf"),
-        images: ART
+        images: backdrop::Picture::FILES[..ENTRY_ART_COUNT]
             .iter()
-            .map(|p| server.load(*p))
+            .map(|name| server.load(format!("ui/polished/{name}.png")))
             .chain(
                 ROSTER
                     .iter()
@@ -567,7 +569,7 @@ fn title(page: Page) -> &'static str {
         Page::Quit => "LEAVING ALREADY?",
     }
 }
-fn picture(page: Page) -> usize {
+fn legacy_picture(page: Page) -> usize {
     match page {
         Page::Splash => 0,
         Page::Main | Page::Quit => 1,
@@ -608,6 +610,8 @@ fn view(
     state: Res<State<AppScreen>>,
     art: Res<Art>,
     server: Res<AssetServer>,
+    prefs: Res<crate::settings::Preferences>,
+    mut animated: ResMut<Assets<backdrop::AnimatedArt>>,
     mut cache: ResMut<View>,
     mut root: Query<(&mut Node, &mut BackgroundColor), With<Root>>,
     canvas: Query<(Entity, Option<&Children>), With<Canvas>>,
@@ -643,6 +647,10 @@ fn view(
             server.get_load_state(art.body_font.id()),
             Some(LoadState::Failed(_))
         );
+    let animate = !prefs.file.static_menu && !prefs.file.comfort.anti_nausea;
+    let picture = backdrop::Picture::for_page(front.flow.page, front.flow.course, &race);
+    let polished = &art.polished[picture as usize];
+    let polished_ready = server.is_loaded_with_dependencies(polished.id());
     let key = (
         front.flow.page,
         front.flow.portrait,
@@ -650,7 +658,7 @@ fn view(
         active,
         failed,
         format!(
-            "{}|{:?}|{:?}|{}|{:?}",
+            "{}|{:?}|{:?}|{}|{:?}|{animate}|{polished_ready}|{picture:?}",
             online_menu::signature(&front, online.as_deref()),
             front.flow.course,
             front.course_error,
@@ -678,39 +686,56 @@ fn view(
         return;
     }
     let page = front.flow.page;
-    let image = commands
-        .spawn((
-            ImageNode::new(if page == Page::Portrait {
-                art.images[ART.len() + front.flow.portrait].clone()
-            } else {
-                art.originals
-                    .get(picture(page))
-                    .and_then(Clone::clone)
-                    .unwrap_or_else(|| {
-                        art.images[if picture(page) >= ART.len() {
-                            1
-                        } else {
-                            picture(page)
-                        }]
-                        .clone()
-                    })
-            }),
-            Node {
-                position_type: PositionType::Absolute,
-                width: percent(100),
-                height: percent(100),
-                ..default()
-            },
-        ))
-        .id();
-    commands.entity(image).insert((
-        Backdrop,
+    let original = art
+        .originals
+        .get(legacy_picture(page))
+        .and_then(Option::as_ref);
+    let (image, contain, foliage) = if page == Page::Portrait {
+        (
+            art.images[ENTRY_ART_COUNT + front.flow.portrait].clone(),
+            false,
+            None,
+        )
+    } else if let Some(original) = original {
+        (original.clone(), true, None)
+    } else if polished_ready {
+        (
+            polished.clone(),
+            false,
+            picture.foliage().filter(|_| animate),
+        )
+    } else {
+        (
+            art.images[legacy_picture(page).min(ENTRY_ART_COUNT - 1)].clone(),
+            false,
+            None,
+        )
+    };
+    let mut backdrop = commands.spawn((
+        Backdrop {
+            image: image.clone(),
+            contain,
+        },
+        Node {
+            position_type: PositionType::Absolute,
+            width: percent(100),
+            height: percent(100),
+            ..default()
+        },
         if cinematic::enabled(&front, &race) {
             Visibility::Hidden
         } else {
             Visibility::Inherited
         },
     ));
+    if let Some(foliage) = foliage {
+        backdrop.insert(bevy::ui_render::prelude::MaterialNode(
+            animated.add(backdrop::AnimatedArt { image, foliage }),
+        ));
+    } else {
+        backdrop.insert(ImageNode::new(image));
+    }
+    let image = backdrop.id();
     commands.entity(canvas).add_child(image);
     if !loading && !failed {
         if page == Page::Portrait {
@@ -718,7 +743,7 @@ fn view(
             return;
         }
         if page == Page::Bar {
-            gallery::render(&mut commands, canvas, &art.images[ART.len()..]);
+            gallery::render(&mut commands, canvas, &art.images[ENTRY_ART_COUNT..]);
             return;
         }
     }
@@ -806,8 +831,7 @@ fn resize(
     windows: Query<&Window>,
     front: Res<Frontend>,
     images: Res<Assets<Image>>,
-    art: Res<Art>,
-    mut backdrops: Query<(&ImageNode, &mut Node), (With<Backdrop>, Without<Canvas>)>,
+    mut backdrops: Query<(&Backdrop, &mut Node), Without<Canvas>>,
     mut canvas: Query<&mut Node, (With<Canvas>, Without<Backdrop>)>,
     mut fonts: Query<(&BaseFontSize, &mut TextFont)>,
 ) {
@@ -826,8 +850,7 @@ fn resize(
     for (image, mut node) in &mut backdrops {
         if let Some(asset) = images.get(&image.image) {
             let size = asset.size_f32();
-            let original = art.originals.iter().flatten().any(|h| h == &image.image);
-            let scale = if original {
+            let scale = if image.contain {
                 (width / size.x).min(height / size.y)
             } else {
                 (width / size.x).max(height / size.y)
@@ -886,7 +909,8 @@ pub(crate) enum FrontendSet {
 pub struct FrontendPlugin;
 impl Plugin for FrontendPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<Frontend>()
+        app.add_plugins(bevy::ui_render::UiMaterialPlugin::<backdrop::AnimatedArt>::default())
+            .init_resource::<Frontend>()
             .init_resource::<View>()
             .add_systems(
                 Startup,

@@ -74,14 +74,16 @@ pub struct OwnedBody {
 #[derive(bevy::ecs::system::SystemParam)]
 pub struct RideOverTargets<'w, 's> {
     bodies: Query<'w, 's, &'static OwnedBody>,
-    actors: Query<'w, 's, (), With<crate::npc::Npc>>,
+    actors: Query<'w, 's, &'static crate::npc::Npc>,
     cows: Query<'w, 's, (), With<crate::environment::Cow>>,
     disabled: Query<'w, 's, (), With<ColliderDisabled>>,
     crossing_cattle: Query<'w, 's, (), With<crate::world_gen::hills::wildlife::CrossingCow>>,
 }
 impl RideOverTargets<'_, '_> {
     pub(crate) fn contains(&self, rider: Entity, target: Entity) -> bool {
-        if self.crossing_cattle.contains(target) {
+        if self.crossing_cattle.contains(target)
+            || self.actors.get(target).is_ok_and(crate::npc::Npc::active)
+        {
             return false;
         }
         self.bodies
@@ -711,9 +713,9 @@ pub fn recover(
     let config = &tuning.0;
     let input = controls.foot.clamp_length_max(1.0);
     let interact = std::mem::take(&mut controls.interact);
-    let finishers = riders
+    let mut finishers = riders
         .iter()
-        .filter(|(_, r, _, _, _)| !r.police && r.id != 0 && r.finished.is_some())
+        .filter(|(_, r, _, _, _)| !r.police && r.finished.is_some())
         .count();
     let pursuit_body = riders
         .iter()
@@ -877,6 +879,7 @@ pub fn recover(
                     true,
                     false,
                 ) {
+                    finishers += 1;
                     recovery.foot.mode = rr_core::recovery::FootMode::Finished;
                     if let Some(mut c) = controller {
                         c.translation = Some(Vec3::ZERO);
@@ -1415,12 +1418,13 @@ pub fn impacts(
     art: Res<Art>,
     mut race: ResMut<Race>,
     mut riders: Query<(&mut Rider, &mut Recovery, &mut Visibility)>,
-    (transforms, shapes, track, clock, mut observations): (
+    (transforms, shapes, track, clock, mut observations, actor_paths): (
         Query<&Transform>,
         Query<&Collider>,
         Res<crate::track::Track>,
         Res<crate::runtime::SimulationClock>,
         ResMut<crate::contact_telemetry::VehicleContacts>,
+        Query<&crate::environment::Patrol>,
     ),
     (owned, soft_targets, mut ride_over_probe): (
         Query<&OwnedBody>,
@@ -1778,6 +1782,7 @@ pub fn impacts(
                 };
                 actions.push(Impact::RideOver(bike, up, AudioCue::new(cue, contact)));
             } else if cross_cars.contains(other)
+                || npcs.get(other).is_ok_and(crate::npc::Npc::active)
                 || (!ground.contains(other) && obstacles.contains(other))
                 || cars
                     .get(other)
@@ -1786,8 +1791,11 @@ pub fn impacts(
                 let object_velocity = transforms.get(other).map_or(Vec3::ZERO, |t| {
                     if let Ok(car) = cars.get(other) {
                         t.rotation * Vec3::Z * car.speed.abs()
-                    } else if let Ok(Some(path)) = cross_cars.get(other) {
-                        t.rotation * Vec3::Z * path.speed
+                    } else if let Ok(path) = actor_paths.get(other) {
+                        let phase =
+                            (race.elapsed * path.speed / path.extent + path.phase).rem_euclid(4.);
+                        let direction = if path.one_way || phase < 2. { 1. } else { -1. };
+                        path.axis * path.speed * direction
                     } else {
                         velocities.get(other).map_or(Vec3::ZERO, |v| v.linear)
                     }
@@ -1923,8 +1931,14 @@ pub fn impacts(
                     incoming.length(),
                     object_velocity.with_y(0.0).length(),
                 );
-                let response =
-                    (incoming.normalize_or_zero() * retained).with_y(velocity.y.min(0.0));
+                let response = if vehicle || npcs.contains(other) {
+                    Vec3::from_array(rr_core::crash::moving_impact_velocity(
+                        velocity.to_array(),
+                        object_velocity.to_array(),
+                    ))
+                } else {
+                    (incoming.normalize_or_zero() * retained).with_y(velocity.y.min(0.0))
+                };
                 actions.push(Impact::Crash(bike, Some(response), contact(bike, other)));
             }
         }

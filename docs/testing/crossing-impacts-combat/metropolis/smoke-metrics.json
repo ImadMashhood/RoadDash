@@ -1,0 +1,127 @@
+{
+  "active_fixed_ticks": 1015,
+  "adapter": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "name": "NVIDIA GeForce RTX 3080"
+  },
+  "colliders": 4957,
+  "comfort": {
+    "anti_nausea": false,
+    "deadzone": 0.15000000596046448,
+    "fov_degrees": 75.0,
+    "shake": 0.5,
+    "smoothing": 10.0,
+    "speed_fov": true,
+    "speed_lines": false
+  },
+  "entities": 74659,
+  "exceptional_recovery": {
+    "counts_first_and_hill": [
+      0,
+      0
+    ],
+    "extended_hills_fixture": false,
+    "penalties_seconds": [
+      0.0,
+      0.0
+    ],
+    "stationary_seconds": [
+      0.0,
+      0.0
+    ],
+    "unassisted_both": true
+  },
+  "fixed_recovery_stages": [
+    true,
+    true,
+    true
+  ],
+  "fixed_ticks": 1275,
+  "gamepads_connected": 1,
+  "last_gameplay_ms": 0.27882102131843567,
+  "last_physics_ms": 1.457666039466858,
+  "measurement": "bounded wall-clock sample, not GPU timing or a hardware certification",
+  "recovery_at_run_capture": {
+    "farm_distance_and_height_delta_m": [
+      18.660114288330078,
+      0.8562545776367188
+    ],
+    "hill_distance_and_height_delta_m": [
+      5.803916931152344,
+      0.6550674438476562
+    ]
+  },
+  "render_frames": 1276,
+  "render_running_captured": true,
+  "route": 0,
+  "target_hz": 60.0,
+  "track": {
+    "closed": false,
+    "collision_triangles": 2697403,
+    "gates": 14,
+    "id": "metro-run-01",
+    "length_m": 12000.0,
+    "race_finish_m": 10500.0,
+    "race_length_m": 10000.0,
+    "race_start_m": 500.0,
+    "render_triangles": 4465033
+  },
+  "vehicle": {
+    "bike_id": "prototype-bike-01",
+    "crash_state": "Riding",
+    "dt": 0.01666666753590107,
+    "gear": 1,
+    "grip_force_n": 4059.355224609375,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": 0.00005970108031760901,
+    "lean": 0.0,
+    "position": [
+      599.2249755859375,
+      74.6204605102539,
+      6998.46630859375
+    ],
+    "preset": "balanced",
+    "raw_steer": 0.0,
+    "rider_id": 0,
+    "rpm": 1200.0,
+    "slip": 0.0,
+    "slip_angle": 0.0,
+    "speed_mps": 0.0007413724670186639,
+    "spring_force_n": [
+      1353.1749267578125,
+      1353.061767578125
+    ],
+    "steering_force": 0.0,
+    "surface_mu": 1.5,
+    "suspension_m": [
+      -0.0010112524032592773,
+      -0.0010169148445129395
+    ],
+    "tick": 1015,
+    "tire_force_n": [
+      0.0,
+      0.0
+    ],
+    "velocity": [
+      -0.00011291761620668694,
+      -0.0024156898725777864,
+      0.0007327228086069226
+    ],
+    "yaw_rate": 0.0
+  },
+  "wall_frame_average_ms": 26.982271194458008,
+  "wall_frame_p95_ms": 32.8863410949707
+}

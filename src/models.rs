@@ -72,7 +72,7 @@ impl AuthoredModels {
         meshes: &mut Assets<Mesh>,
         materials: &mut Assets<StandardMaterial>,
         binds: &mut Assets<SkinnedMeshInverseBindposes>,
-        images: &mut Assets<Image>,
+        _images: &mut Assets<Image>,
         server: Option<&AssetServer>,
     ) -> Self {
         let bindings = rr_content::riding_model::Bindings::from_json(include_str!(
@@ -106,46 +106,9 @@ impl AuthoredModels {
                 })
                 .load("textures/rider-roughness.png")
         });
-        // Local art review uses a separate bundle and texture selected at launch.
-        let preview = server.and_then(|_| {
-            let directory = std::path::PathBuf::from(std::env::var_os("ROADDASH_RIDER_PREVIEW")?);
-            let result = (|| {
-                use bevy::image::{CompressedImageFormats, ImageSampler, ImageType};
-                let bytes = std::fs::read(directory.join("preview.rdmesh")).ok()?;
-                let mut parts = rr_content::riding_model::decode(&bytes).ok()?;
-                if parts.len() != 2
-                    || !["standing", "seated"]
-                        .into_iter()
-                        .all(|group| parts.iter().any(|part| part.group == group))
-                {
-                    return None;
-                }
-                for part in &mut parts {
-                    part.name = format!("hunyuan-preview-{}", part.group);
-                }
-                let png = std::fs::read(directory.join("rider-base-color.png")).ok()?;
-                let image = Image::from_buffer(
-                    &png,
-                    ImageType::Extension("png"),
-                    CompressedImageFormats::NONE,
-                    true,
-                    ImageSampler::linear(),
-                    RenderAssetUsages::default(),
-                )
-                .ok()?;
-                Some((parts, images.add(image)))
-            })();
-            if result.is_none() {
-                warn!(?directory, "Could not load the local rider preview");
-            } else {
-                info!(?directory, "Loaded the local Hunyuan rider preview");
-            }
-            result
-        });
-        let (preview_parts, preview_texture) = match preview {
-            Some((parts, texture)) => (parts, Some(texture)),
-            None => (Vec::new(), None),
-        };
+        // The original rider is the selected production and playtest model.
+        let preview_parts: Vec<rr_content::riding_model::MeshData> = Vec::new();
+        let preview_texture: Option<Handle<Image>> = None;
         let preview_helmet = preview_parts
             .iter()
             .find(|part| part.group == "standing")

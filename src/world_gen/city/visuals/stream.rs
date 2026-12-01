@@ -21,6 +21,11 @@ pub struct Instance {
     retiring: Option<(usize, Entity)>,
     blend: f32,
 }
+impl Instance {
+    pub(super) fn settled(&self) -> bool {
+        self.blend >= 0.999 && self.pending.is_none() && self.retiring.is_none()
+    }
+}
 #[derive(Default)]
 pub(super) struct Cache {
     used: BTreeMap<(bool, usize, usize), u64>,
@@ -76,6 +81,9 @@ fn scene_ready(
     let Ok(group) = groups.get(event.entity) else {
         return;
     };
+    commands
+        .entity(event.entity)
+        .insert(super::distance::Pending(group.owner));
     for e in children.iter_descendants(event.entity) {
         if meshes.contains(e) {
             commands.entity(e).insert((

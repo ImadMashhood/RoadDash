@@ -7,12 +7,7 @@ use bevy::{
 use std::path::PathBuf;
 
 pub(super) fn load(images: &mut Assets<Image>) -> Vec<Option<Handle<Image>>> {
-    let kit = std::env::var_os("ROADDASH_UI_REFERENCES")
-        .map(PathBuf::from)
-        .or_else(|| {
-            std::env::var_os("HOME")
-                .map(|home| PathBuf::from(home).join("Documents/ChatGPT/RoadDash-UI-References"))
-        });
+    let kit = std::env::var_os("ROADDASH_UI_REFERENCES").map(PathBuf::from);
     // Complete composed screens preserve inset offsets; narrow postcard source is
     // deliberately never stretched to become a full background.
     let slots = [

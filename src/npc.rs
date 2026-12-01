@@ -7,6 +7,8 @@ use crate::{
 };
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
+const MAX_ACTIVE_RAGDOLLS: usize = 32;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum NpcKind {
     Cow,
@@ -167,7 +169,6 @@ pub fn knockdowns(
     mut events: MessageReader<CollisionEvent>,
     mut sweeps: MessageReader<recovery::SweptContact>,
     mut npcs: Query<(Entity, &mut Npc, &mut Transform, &mut Visibility)>,
-    crossing_cattle: Query<(), With<crate::world_gen::hills::wildlife::CrossingCow>>,
     sources: Query<
         (
             Option<&Rider>,
@@ -180,6 +181,7 @@ pub fn knockdowns(
         Without<Npc>,
     >,
     bodies: Query<&Transform, (With<OwnedBody>, Without<Npc>)>,
+    mut patrols: Query<&mut crate::environment::Patrol, With<Npc>>,
     context: ReadRapierContext,
     owned: Query<&OwnedBody>,
     ground: Query<(), With<crate::world::Ground>>,
@@ -203,7 +205,7 @@ pub fn knockdowns(
         .chain(sweeps.read().map(|c| (c.0, c.1)))
     {
         for (target, source) in [(a, b), (b, a)] {
-            if !npcs.contains(target) || crossing_cattle.contains(target) {
+            if !npcs.contains(target) {
                 continue;
             }
             if let Ok((rider, car, v, patrol, bike, t)) = sources.get(source) {
@@ -211,12 +213,14 @@ pub fn knockdowns(
                     b.impact_velocity
                 } else if let Some(r) = rider {
                     r.motion_velocity
-                } else if let Some(v) = v {
-                    v.linear
                 } else if let Some(car) = car {
                     t.rotation * Vec3::Z * car.speed.abs()
+                } else if let Some(path) = patrol {
+                    let phase =
+                        (race.elapsed * path.speed / path.extent + path.phase).rem_euclid(4.);
+                    path.axis * path.speed * if path.one_way || phase < 2. { 1. } else { -1. }
                 } else {
-                    patrol.map_or(Vec3::ZERO, |path| path.axis * path.speed)
+                    v.map_or(Vec3::ZERO, |velocity| velocity.linear)
                 };
                 if velocity.length() >= 5.0 {
                     let target_mass = npcs.get(target).map_or(56.5, |(_, npc, _, _)| {
@@ -239,9 +243,6 @@ pub fn knockdowns(
     }
     let mut active = npcs.iter().filter(|(_, n, _, _)| !n.active()).count();
     for (entity, velocity, direct, traffic_impact) in requests {
-        if crossing_cattle.contains(entity) {
-            continue;
-        }
         let Ok((_, mut npc, t, mut visible)) = npcs.get_mut(entity) else {
             continue;
         };
@@ -249,7 +250,7 @@ pub fn knockdowns(
             continue;
         }
         let knockout = !direct || npc.hits.direct_hit(race.elapsed);
-        if knockout && active < 8 {
+        if knockout && active < MAX_ACTIVE_RAGDOLLS {
             npc.spawn = *t;
             npc.elapsed = 0.0;
             npc.fresh = true;
@@ -291,6 +292,12 @@ pub fn knockdowns(
         if npc.active() {
             npc.hits.expire(race.elapsed);
             continue;
+        }
+        // Patrol motion is evaluated against the global race clock. Pause
+        // its phase while the collider is disabled so standing up cannot
+        // create a high-speed kinematic sweep across the crossing.
+        if let Ok(mut path) = patrols.get_mut(entity) {
+            path.phase = (path.phase - dt * path.speed / path.extent).rem_euclid(4.);
         }
         if npc.fresh {
             npc.fresh = false;
@@ -529,7 +536,7 @@ mod tests {
     fn actor_ragdolls_are_bounded_and_reset_cleans_every_part() {
         let (mut app, _) = fixture(NpcKind::Cow);
         let mut actors = vec![];
-        for i in 0..10 {
+        for i in 0..MAX_ACTIVE_RAGDOLLS + 2 {
             let t = Transform::from_xyz(i as f32 * 4.0, 0.0, 25.0);
             let e = app
                 .world_mut()
@@ -546,7 +553,7 @@ mod tests {
                 .iter()
                 .filter(|e| !app.world().get::<Npc>(**e).unwrap().active())
                 .count(),
-            8
+            MAX_ACTIVE_RAGDOLLS
         );
         app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
         app.update();
@@ -558,6 +565,37 @@ mod tests {
             0
         );
     }
+    #[test]
+    fn knocked_down_crossing_patrol_does_not_advance_its_path_phase() {
+        let (mut app, actor) = fixture(NpcKind::Cow);
+        let center = app.world().get::<Transform>(actor).unwrap().translation;
+        app.world_mut()
+            .entity_mut(actor)
+            .insert(crate::environment::Patrol {
+                center,
+                axis: Vec3::X,
+                extent: 10.,
+                speed: 1.,
+                phase: 0.25,
+                one_way: false,
+            });
+        app.update();
+        app.world_mut()
+            .write_message(NpcHit(actor, Vec3::Z * 15., false));
+        app.update();
+        assert!(!app.world().get::<Npc>(actor).unwrap().active());
+        let phase = |world: &World| {
+            let path = world.get::<crate::environment::Patrol>(actor).unwrap();
+            (world.resource::<Race>().elapsed * path.speed / path.extent + path.phase)
+                .rem_euclid(4.)
+        };
+        let before = phase(app.world());
+        for _ in 0..60 {
+            app.update();
+        }
+        assert!((phase(app.world()) - before).abs() < 0.0001);
+    }
+
     #[test]
     fn standing_respawn_waits_until_the_original_spot_is_clear() {
         let (mut app, e) = fixture(NpcKind::Pedestrian);

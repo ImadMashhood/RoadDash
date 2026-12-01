@@ -1,11 +1,13 @@
 {
-  "date": "2026-11-16",
+  "date": "2026-12-01",
   "canonical_source": "README.md",
   "rule": "Verified tasks in Part 00; unfinished tasks in their current execution phase. Historical ID prefixes are retained.",
   "parts": {
     "00": {
       "title": "Completed and verified foundations",
       "task_ids": [
+        "RIDER-STOCK-01",
+        "UI-MENU-MOTION-01",
         "ART-LOCAL-PREVIEW-01",
         "RACE-FINISH-01",
         "RACE-RIDEOVER-01",
@@ -269,6 +271,9 @@
     "01": {
       "title": "Remaining handling, crash response and runtime corrections",
       "task_ids": [
+        "REG-RAGDOLL-01",
+        "REG-STATIC-01",
+        "CROSS-IMPACT-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
         "RFU-RACE-HEALTH-01",
@@ -352,7 +357,7 @@
       ]
     },
     "02": {
-      "title": "Animation A — reference study, labeled keyframes and pose approval",
+      "title": "Animation A \u2014 reference study, labeled keyframes and pose approval",
       "task_ids": [
         "MENU-RIDER-01",
         "V2-02-001",
@@ -373,7 +378,7 @@
       ]
     },
     "03": {
-      "title": "Animation B — interpolation, terrain locomotion and active recovery",
+      "title": "Animation B \u2014 interpolation, terrain locomotion and active recovery",
       "task_ids": [
         "FEEL-LEAN-01",
         "RFU-MOVE-05",
@@ -410,7 +415,7 @@
       ]
     },
     "04": {
-      "title": "World A — facade study, original textures and procedural buildings",
+      "title": "World A \u2014 facade study, original textures and procedural buildings",
       "task_ids": [
         "VIS-DEPTH-02",
         "ELEVATION-01",
@@ -449,7 +454,7 @@
       ]
     },
     "05": {
-      "title": "World B — props, materials and procedural dressing",
+      "title": "World B \u2014 props, materials and procedural dressing",
       "task_ids": [
         "RFU-WILD-05",
         "RFU-RAIL-03",
@@ -468,7 +473,7 @@
       ]
     },
     "06": {
-      "title": "World C — NPCs first, then sky/terrain/landscape art",
+      "title": "World C \u2014 NPCs first, then sky/terrain/landscape art",
       "task_ids": [
         "POLISH-ROAD-01",
         "HILLS-MEADOW-01",
@@ -536,6 +541,7 @@
     "07": {
       "title": "Weapons and complete riding combat",
       "task_ids": [
+        "AI-NEARBY-FIGHT-01",
         "COMBAT-CONDITION-01",
         "FEEL-WEAPON-01",
         "FEEL-HIT-01",
@@ -705,6 +711,7 @@
     "16": {
       "title": "QA, performance, platform, dependency and release gates",
       "task_ids": [
+        "PERF-ALLMAP-01",
         "RFU-PERF-06",
         "RFU-PERF-07",
         "RFU-PERF-02",

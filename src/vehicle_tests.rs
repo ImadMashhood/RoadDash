@@ -597,30 +597,21 @@ fn herd_cattle_knock_fast_approaches_off_both_adapters() {
             RecoveryStage::Falling,
             "{adapter:?}"
         );
-        assert!(app.world().get::<Npc>(cow).unwrap().active(), "{adapter:?}");
+        let npc = app.world().get::<Npc>(cow).unwrap();
+        assert!(!npc.active(), "{adapter:?} cow must ragdoll too");
+        assert_eq!(npc.parts.len(), 10, "{adapter:?}");
     }
 }
 
 #[test]
-fn mounted_bikes_jump_soft_targets_without_horizontal_collision_loss() {
-    use crate::{
-        npc::{Npc, NpcKind},
-        recovery::{BodyKind, OwnedBody},
-    };
+fn mounted_bikes_jump_downed_bodies_without_horizontal_collision_loss() {
+    use crate::recovery::{BodyKind, OwnedBody};
     for adapter in [
         VehiclePhysicsAdapter::Assisted,
         VehiclePhysicsAdapter::Dynamic,
     ] {
-        for (npc, body) in [
-            (Some(NpcKind::Cow), None),
-            (Some(NpcKind::Pedestrian), None),
-            (None, Some(BodyKind::Ragdoll)),
-            (None, Some(BodyKind::Wreck)),
-        ] {
-            let label = format!(
-                "{adapter:?} {npc:?} wreck={}",
-                body == Some(BodyKind::Wreck)
-            );
+        for body in [BodyKind::Ragdoll, BodyKind::Wreck] {
+            let label = format!("{adapter:?} wreck={}", body == BodyKind::Wreck);
             let mut app = app(1, 60);
             app.insert_resource(adapter);
             app.world_mut()
@@ -638,33 +629,13 @@ fn mounted_bikes_jump_soft_targets_without_horizontal_collision_loss() {
             let forward = r.motion_velocity.with_y(0.).normalize();
             let position = app.world().get::<Transform>(owner).unwrap().translation;
             let point = (position + forward * 4.).with_y(0.);
-            let actor = if let Some(kind) = npc {
-                let height = if kind == NpcKind::Cow {
-                    1.7
-                } else {
-                    crate::human::HEIGHT
-                };
-                let t = Transform::from_translation(point);
-                app.world_mut()
-                    .spawn((
-                        Npc::new(kind, t),
-                        t,
-                        Visibility::Visible,
-                        RigidBody::Fixed,
-                        Collider::compound(vec![(
-                            Vec3::Y * height * 0.5,
-                            Quat::IDENTITY,
-                            Collider::cuboid(0.8, height * 0.5, 0.6),
-                        )]),
-                    ))
-                    .id()
-            } else {
+            let actor = {
                 let foreign = app.world_mut().spawn_empty().id();
                 app.world_mut()
                     .spawn((
                         OwnedBody {
                             owner: foreign,
-                            kind: body.unwrap(),
+                            kind: body,
                         },
                         Transform::from_translation(point.with_y(0.35)),
                         RigidBody::Dynamic,
@@ -712,19 +683,76 @@ fn mounted_bikes_jump_soft_targets_without_horizontal_collision_loss() {
                 (after - point).dot(forward) > 1.0,
                 "{label} did not ride over"
             );
-            if npc.is_some() {
-                assert!(
-                    !app.world().get::<Npc>(actor).unwrap().active(),
-                    "{label} NPC stayed up"
-                );
-            } else {
-                let displaced = app.world().get::<Transform>(actor).unwrap().translation;
-                assert!(
-                    (displaced - point).dot(forward) > 0.1,
-                    "{label} target did not move"
-                );
-            }
+            let displaced = app.world().get::<Transform>(actor).unwrap().translation;
+            assert!(
+                (displaced - point).dot(forward) > 0.1,
+                "{label} target did not move"
+            );
         }
+    }
+}
+
+#[test]
+fn oncoming_120_against_60_transfers_60_into_the_wreck() {
+    use bevy::ecs::system::RunSystemOnce;
+    for adapter in [
+        VehiclePhysicsAdapter::Assisted,
+        VehiclePhysicsAdapter::Dynamic,
+    ] {
+        let mut app = app(1, 60);
+        app.insert_resource(adapter);
+        app.update();
+        app.update();
+        let owner = app
+            .world_mut()
+            .query_filtered::<Entity, With<Rider>>()
+            .single(app.world())
+            .unwrap();
+        let pose = *app.world().get::<Transform>(owner).unwrap();
+        let forward = pose.rotation * Vec3::Z;
+        let incoming = forward * (120. / 3.6);
+        {
+            let mut rider = app.world_mut().get_mut::<Rider>(owner).unwrap();
+            rider.motion_velocity = incoming;
+            rider.speed = incoming.length();
+        }
+        if let Some(mut state) = app.world_mut().get_mut::<BikeState>(owner) {
+            state.impact_velocity = incoming;
+        }
+        let car = app
+            .world_mut()
+            .spawn((
+                crate::game::Traffic {
+                    route: 0,
+                    progress: 0.,
+                    lane: 0.,
+                    speed: 60. / 3.6,
+                },
+                Transform::from_translation(pose.translation + forward * 2.)
+                    .with_rotation(pose.rotation * Quat::from_rotation_y(std::f32::consts::PI)),
+                Collider::compound(vec![(
+                    Vec3::Y,
+                    Quat::IDENTITY,
+                    Collider::cuboid(0.9, 0.9, 1.),
+                )]),
+            ))
+            .id();
+        app.world_mut()
+            .write_message(crate::recovery::SweptContact(owner, car));
+        app.world_mut()
+            .run_system_once(crate::recovery::impacts)
+            .unwrap();
+        let recovery = app.world().get::<Recovery>(owner).unwrap();
+        assert_eq!(recovery.stage, RecoveryStage::Falling, "{adapter:?}");
+        let velocity = app
+            .world()
+            .get::<Velocity>(recovery.wreck.unwrap())
+            .unwrap()
+            .linear;
+        assert!(
+            (velocity.dot(forward) * 3.6 - 60.).abs() < 0.01,
+            "{adapter:?}: {velocity:?}"
+        );
     }
 }
 

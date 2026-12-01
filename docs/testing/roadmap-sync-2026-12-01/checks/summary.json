@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "fmt": "passed",
+  "clippy": "passed",
+  "workspace_tests": {
+    "passed": 560,
+    "failed": 2,
+    "ignored": 1
+  },
+  "core_content_tests": {
+    "passed": 238,
+    "ignored": 1
+  },
+  "python_tests": 12,
+  "locked_build": "passed",
+  "audit": "passed",
+  "native_cases": 3,
+  "project_items_verified": 143,
+  "project_status_counts": {
+    "Todo": 143
+  },
+  "execution_counts": {
+    "Now": 7,
+    "Queued": 30,
+    "Deferred": 106
+  }
+}

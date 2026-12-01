@@ -2,6 +2,7 @@
 use bevy::prelude::*;
 use serde::Deserialize;
 use std::f32::consts::FRAC_PI_2;
+mod distance;
 mod stream;
 pub use stream::{Instance as CityLodInstance, Part as CityLodPart, fade, update_lod};
 
@@ -30,7 +31,14 @@ impl Plugin for BuildingSceneTypesPlugin {
             .register_type::<bevy::gltf::GltfMeshExtras>()
             .register_type::<bevy::gltf::GltfMaterialExtras>()
             .register_type::<bevy::gltf::GltfMeshName>()
-            .register_type::<bevy::gltf::GltfMaterialName>();
+            .register_type::<bevy::gltf::GltfMaterialName>()
+            .add_systems(
+                PostUpdate,
+                (distance::prepare, distance::cull)
+                    .chain()
+                    .after(bevy::transform::TransformSystems::Propagate)
+                    .before(bevy::camera::visibility::VisibilitySystems::VisibilityPropagate),
+            );
     }
 }
 

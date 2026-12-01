@@ -1,5 +1,12 @@
 # Known issues and remaining acceptance
 
+- The polished menu stills use local foliage motion. Career advancement art
+  has no native progression screen yet. The broader production art, hardware
+  and accessibility review stays open under UI-02 and UI-05.
+
+- AI-HARD-01 and RFU-COMBAT-02 retain full-race human difficulty and fight-balance gates.
+  [Hard speed and combat](testing/hard-ai-combat/REPORT.md).
+
 - HILLS-ESCAPE-RETRY-01, HILLS-HERD-04 and HILLS-TREE-LOD-02: Replay Rachel’s
   exact queue, check the formation at race speed and measure end-to-end
   performance with the clearance-filtered trees, backdrop promotions and default effects. The latest Hills
@@ -1503,4 +1510,32 @@ and the release GPU and frame-time gate.
 [Evidence](testing/hills-cloud-field/REPORT.md).
 
 
-The replacement rider remains a local preview pending distributable art, gear variants, detailed contact review and release performance. [Preview scope](RIDER_PREVIEW.md).
+## Detailed menu rider candidate (2026-11-16 / ADR220)
+
+MENU-RIDER-01 provides a detailed original skinned authoring candidate. It is not yet the live game default. User fidelity approval, native retarget/material/glove review, officer variants and full-field LOD/performance remain open. The seated review exposes collapsed strong-grip glove silhouettes and trim lifting at deep knee/hip bends; these block native promotion. No physics, recovery or gameplay verification is inferred from studio renders. [Evidence](testing/detailed-menu-rider/REPORT.md).
+
+
+MENU-RIDER-01 style correction: the detailed candidate above is rejected. The fresh lean flat-color mesh is an early direction preview. Grasp articulation, shoulder/pelvis fitting, seated/native deformation and user acceptance remain open. [Evidence](testing/stylized-rider/REPORT.md).
+
+
+MENU-RIDER-01 selected-reference reconstruction (2026-11-16): the new asset is an authored 3D interpretation of the selected front/angle/back drawings. User likeness approval, native material/retarget/contact integration, officer variants, runtime LODs and field performance remain open. Studio pose renders and unchanged authoring bind matrices do not establish gameplay or physics acceptance. This candidate supersedes the earlier rejected candidates for further art review. [Evidence](testing/approved-rider/REPORT.md).
+
+The MENU-RIDER-01 repository validation also reported `frontend::cinematic::tests::menu_tour_is_presentation_only_and_hides_on_race_entry` expecting 3 entities while observing 0 with the current menu setup, alongside the two tracked Rapier gates. This art-only task did not modify those Rust paths or their test expectations. See the [command outcomes](testing/approved-rider/REPORT.md).
+
+
+MENU-RIDER-01 Hunyuan candidate retains some shoulder compression, merged fingers and projection seams. Game material and animation contact tests remain open. [Evidence](testing/hunyuan-rider/REPORT.md).
+
+
+The faceted rider preview still uses projected trouser paint outside the knee armor. Native contact and visual acceptance remain open under MENU-RIDER-01. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+Historical replacement-rider trials remain local and disabled; the original shipped rider is selected. Future replacement art, gear, detailed contacts and release performance remain deferred. [Preview scope](RIDER_PREVIEW.md).
+
+
+CROSS-IMPACT-01 / AI-NEARBY-FIGHT-01 (2026-11-17): live crossing contacts, cattle knockdowns and nearby combat initiation are integrated. Full-race contact/balance review and crowded performance remain open. Concurrent NPC ragdolls are capped at 32; further actors can remain upright at the cap. The three existing workspace failures (high-speed biomechanics bounds, menu-tour lifecycle and Metropolis static-chunk contact parity) remain separate gates. [Evidence](testing/crossing-impacts-combat/REPORT.md).
+
+
+PERF-ALLMAP-01 (2026-11-17): exact route queries and conservative ready-scene owner culling improve Hills loading and City Run opening p95 locally. Hills whole-frame change is modest; Metro/Valley are effectively unchanged. Heavier maps still miss 16.7 ms, and full-race/combat/hardware budgets and hitch causes remain open. The same three existing workspace failures remain tracked. [Evidence](testing/all-map-performance/REPORT.md).
+
+
+2026-12-01 reconciliation: the menu-tour fixture failure is resolved by explicitly opting its test into flyover mode; polished art remains the default. The two current locked-workspace failures are tracked as REG-RAGDOLL-01 ([#68](https://github.com/ImadMashhood/RoadDash/issues/68)) and REG-STATIC-01 ([#83](https://github.com/ImadMashhood/RoadDash/issues/83)). Their assertions remain enabled.

@@ -10,6 +10,13 @@ from summarize_performance import summarize
 
 
 class FrameEvidence(unittest.TestCase):
+    def test_all_maps_use_the_same_live_race_fixture(self):
+        tracks = run_performance_profiles.selected_tracks('all')
+        self.assertEqual(tracks, ['hills', 'metro', 'valley', 'city'])
+        self.assertEqual([run_performance_profiles.scenario_flags(t, 'race') for t in tracks],
+                         [['--racer-ai-survey']] * 4)
+        self.assertEqual(run_performance_profiles.scenario_flags('city', 'survey'), ['--lod-survey'])
+
     def test_process_monitor_ignores_defunct_cargo_and_paused_indexer(self):
         rows = ' 10 cargo <defunct> ZN\n 20 baloo_file_extr TNl\n 30 rustc R\n'
         with patch.object(run_performance_profiles.subprocess, 'check_output', return_value=rows):

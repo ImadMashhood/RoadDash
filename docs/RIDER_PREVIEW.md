@@ -1,4 +1,12 @@
-# Local rider preview
+# Rider selection
+
+The original shipped rider is selected. The generated-rider preview loader
+was disabled after the Hunyuan and Pixal3D trials were rejected.
+
+Run the game normally with `./play-bevy20.sh --hills`.
+The earlier generated meshes and Blender files remain local authoring history.
+
+# Archived preview instructions — disabled
 
 The native preview loads a local standing and seated rider bundle and color
 atlas. It uses the game's existing skin and animation path. The preview uses
@@ -25,3 +33,14 @@ The generated rider files and images belong in the local review workspace.
 The local Hills smoke run rendered the seated and standing meshes, reached
 race results and completed two remounts with zero measured pickup error.
 The fitted hull was about 32 × 30 × 34 cm in rider model space.
+
+## Selected Pixal3D rider
+
+Use the prepared Pixal3D preview in a Hills race:
+
+```sh
+ROADDASH_RIDER_PREVIEW="$PWD/art/pixal3d-rider" ./target/debug/road-dash --hills
+```
+
+The native game preview uses the model's baked seating and standing meshes.
+[Pixal3D pose review](testing/pixal3d-rider/REPORT.md).

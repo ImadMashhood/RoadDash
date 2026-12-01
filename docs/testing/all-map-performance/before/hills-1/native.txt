@@ -1,0 +1,42 @@
+LOAD_PROFILE {"elapsed_ms":0.00011999999999999999,"event":"build_app_begin"}
+2026-11-18T00:19:33.423100Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /tmp/rd-allmaps/before/hills-1/logs/performance-1657023.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+LOAD_PROFILE {"duration_ms":474.955734,"elapsed_ms":475.006288,"span":"build_app"}
+LOAD_PROFILE {"duration_ms":4189.034197,"elapsed_ms":5235.708586000001,"span":"hills_terrain"}
+LOAD_PROFILE {"duration_ms":4671.430646,"elapsed_ms":5240.028555,"span":"hills_geometry"}
+LOAD_PROFILE {"duration_ms":0.7910699999999999,"elapsed_ms":5240.836466,"span":"hills_bridge"}
+LOAD_PROFILE {"duration_ms":95.66427700000001,"elapsed_ms":5336.517084,"span":"hills_river"}
+LOAD_PROFILE {"duration_ms":840.794793,"elapsed_ms":6177.330502,"span":"hills_props"}
+LOAD_PROFILE {"duration_ms":4807.278139,"elapsed_ms":10984.637985,"span":"hills_countryside"}
+LOAD_PROFILE {"duration_ms":11455.801497,"elapsed_ms":22440.466473,"span":"hills_woodland"}
+LOAD_PROFILE {"duration_ms":297.118047,"elapsed_ms":22737.613203999997,"span":"hills_dressing"}
+LOAD_PROFILE {"duration_ms":4.175308,"elapsed_ms":22741.815652,"span":"hills_mounted"}
+LOAD_PROFILE {"duration_ms":603.059294,"elapsed_ms":23344.892299000003,"span":"hills_wildlife"}
+LOAD_PROFILE {"duration_ms":0.164799,"elapsed_ms":23345.082394999998,"span":"hills_atmosphere"}
+TERRAIN_CACHE {"hits":1255207,"limit":131072,"misses":2471673,"vertices":131072}
+LOAD_PROFILE {"duration_ms":22779.206807000002,"elapsed_ms":23347.803292999997,"span":"hills_generation"}
+LOAD_PROFILE {"duration_ms":19.39514,"elapsed_ms":23367.215525,"span":"hills_city_source"}
+LOAD_PROFILE {"duration_ms":34.376396,"elapsed_ms":23401.627718,"span":"metro_materials"}
+LOAD_PROFILE {"duration_ms":9.309419,"elapsed_ms":23410.962745,"span":"metro_buildings"}
+LOAD_PROFILE {"duration_ms":19.315481,"elapsed_ms":23430.295378,"span":"metro_surfaces"}
+LOAD_PROFILE {"duration_ms":0.000321,"elapsed_ms":23430.311939,"span":"metro_fences_terrain"}
+LOAD_PROFILE {"duration_ms":1.058139,"elapsed_ms":23431.385385999998,"span":"metro_paint"}
+LOAD_PROFILE {"duration_ms":1.520664,"elapsed_ms":23432.92217,"span":"metro_mesh_build"}
+LOAD_PROFILE {"duration_ms":3.136966,"elapsed_ms":23436.075807999998,"span":"metro_collision"}
+LOAD_PROFILE {"duration_ms":0.5541959999999999,"elapsed_ms":23436.646184,"span":"metro_details_grass"}
+LOAD_PROFILE {"duration_ms":69.478989,"elapsed_ms":23436.729320000002,"span":"metro_geometry"}
+LOAD_PROFILE {"duration_ms":22966.342540999998,"elapsed_ms":23444.406757,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":24178.814851,"event":"wait_facade_kit"}
+LOAD_PROFILE {"elapsed_ms":26531.327,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":26908.576967999998,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26917.841462999997,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26926.104836,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26934.207268000002,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26942.982398,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26950.989693,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26959.643536000003,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":26968.610154,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":26986.637264999998,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":27008.591981999998,"event":"first_race_update"}
+Racer AI native race receipt: frames=1200 completed=false

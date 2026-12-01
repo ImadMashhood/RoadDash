@@ -195,6 +195,7 @@ pub struct Rider {
     pub lean: f32,
     pub finished: Option<f32>,
     pub finished_on_foot: bool,
+    pub(crate) podium_finish: bool,
     pub hop_height: f32,
     pub hop_velocity: f32,
     pub impact_cooldown: f32,
@@ -279,6 +280,7 @@ impl Rider {
             lean: 0.0,
             finished: None,
             finished_on_foot: false,
+            podium_finish: false,
             hop_height: 0.0,
             hop_velocity: 0.0,
             impact_cooldown: 0.0,
@@ -1064,6 +1066,7 @@ pub fn drive(
     };
 
     let mut escape_budget = 1usize;
+    let mut crossings = Vec::new();
     for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
         if !r.racing() {
             if active && !dynamic && r.finished.is_some() && recovery.stage == RecoveryStage::Riding
@@ -1155,15 +1158,14 @@ pub fn drive(
             let profile = r.ai_profile;
             r.combat_mind.tick(dt);
             let character = rr_core::cast::character(r.id);
-            let race_pace = if r.police {
-                profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace)
+            // Use the capped bike class before applying roster pace, preserving
+            // the speed difference needed to earn an overtake or close a fight.
+            let bike_top = if is_player || r.police {
+                tuning.top_speed_mps
             } else {
-                // Keep the planner's passing horizon based on the rider's
-                // intended clear-road pace. The physical motor is capped
-                // separately at the bike-class ceiling; shrinking this horizon
-                // makes a slow queue appear safe to follow indefinitely.
-                profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace)
+                race.rival_difficulty.bike_ceiling(tuning.top_speed_mps)
             };
+            let race_pace = profile.race_pace(bike_top) * character.map_or(1., |c| c.pace);
             rr_core::pursuit::calm(&mut r.relationships, profile, dt);
             r.fight_stamina = (r.fight_stamina + 120.0 * dt).min(profile.stamina);
             let me = rr_core::pursuit::Target {
@@ -1217,6 +1219,13 @@ pub fn drive(
                     .map(|t| t.0)
             } else if is_player {
                 None
+            } else if !r.networked {
+                r.combat_mind.choose_nearby(
+                    race.elapsed,
+                    me,
+                    &fight_targets[..fight_count],
+                    profile.reach,
+                )
             } else {
                 r.combat_mind.choose(
                     race.elapsed,
@@ -1289,26 +1298,30 @@ pub fn drive(
                         .abs()
                 })
                 .fold(0.0_f32, f32::max);
-            let target = if is_player {
-                top
-            } else {
-                top.min(
-                    rr_core::pursuit::race_corner_speed(
-                        curve,
-                        race.rival_difficulty.corner_budget(
-                            rr_core::pursuit::RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2,
-                            !r.networked && !r.police,
-                        ),
-                    )
-                    .max(12.),
-                )
-            };
+            let corner_limit = rr_core::pursuit::race_corner_speed(
+                curve,
+                race.rival_difficulty.corner_budget(
+                    rr_core::pursuit::RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2,
+                    !r.networked && !r.police,
+                ),
+            )
+            .max(12.);
             let surface = track.surface_route(r.route, r.progress, r.lane);
             let on_grass = (r.lane - track.street_offset(r.route, r.progress)).abs()
                 > track.half_width(r.progress);
-            let mut target = surface.speed_limit(if on_grass { target.min(32.0) } else { target });
+            let surface_limit =
+                |pace: f32| surface.speed_limit(if on_grass { pace.min(32.) } else { pace });
+            let mut target = surface_limit(if is_player {
+                top
+            } else {
+                top.min(corner_limit)
+            });
             let corner_braking = !is_player && r.speed > target + 1.5;
-            if corner_braking {
+            let hard_limiter_braking = !is_player
+                && !r.police
+                && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
+                && r.speed > rr_core::pursuit::HARD_RIVAL_TOP_MPS + 0.10;
+            if corner_braking || hard_limiter_braking {
                 brake = true;
                 throttle = false;
             }
@@ -1356,6 +1369,13 @@ pub fn drive(
                 let launching = !r.police && race.elapsed < 5.;
                 let planning_pace = if launching {
                     rr_core::rival_ai::planning_pace(race.elapsed, r.speed, target)
+                } else if !r.police && chase_goal.is_none()
+                    && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
+                {
+                    // Keep the existing braking-leader preview. The motor and
+                    // planner output are still capped by the actual drive target.
+                    let nominal = profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace);
+                    surface_limit(nominal.min(corner_limit))
                 } else {
                     target
                 };
@@ -1769,8 +1789,8 @@ pub fn drive(
                         rr_core::pursuit::rival_drive_ceiling(
                             profile,
                             character.map_or(1., |c| c.pace),
-                            tuning.top_speed_mps,
-                            r.combat_mind.motor_request(tuning.top_speed_mps),
+                            bike_top,
+                            r.combat_mind.motor_request(bike_top),
                         ),
                     ));
                 }
@@ -1840,7 +1860,12 @@ pub fn drive(
                     player_intent.brake_strength()
                 } else {
                     if brake {
-                        if r.police || traffic_braking || corner_braking || backing {
+                        if r.police
+                            || traffic_braking
+                            || corner_braking
+                            || hard_limiter_braking
+                            || backing
+                        {
                             1.0
                         } else {
                             0.25
@@ -2285,15 +2310,19 @@ pub fn drive(
                 progress,
             );
             if !r.police && r.gates.completed_laps >= LAPS && r.racing() {
-                finish_rider(
-                    &mut r,
-                    &mut race,
-                    &mut profile,
-                    persistence.0,
-                    1 + snapshots.iter().filter(|s| s.1 != 0 && s.6).count(),
-                    false,
-                    track.uses_timing_lines(),
-                );
+                let travel = if track.definition.closed {
+                    (progress - previous_progress).rem_euclid(track.length)
+                } else {
+                    progress - previous_progress
+                };
+                let finish = track.race_interval().finish;
+                let remaining = if track.definition.closed {
+                    (finish - previous_progress).rem_euclid(track.length)
+                } else {
+                    finish - previous_progress
+                };
+                let fraction = (remaining / travel.max(0.001)).clamp(0., 1.);
+                crossings.push((fraction, r.id, entity));
             }
         }
         if !dynamic || !active {
@@ -2322,6 +2351,26 @@ pub fn drive(
                     r.speed,
                 )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
                     * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+        }
+    }
+    if !crossings.is_empty() {
+        crossings.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let mut place = 1 + snapshots.iter().filter(|s| s.6).count();
+        for (fraction, _, entity) in crossings {
+            if let Ok((_, mut rider, _, _, _)) = riders.get_mut(entity)
+                && finish_rider(
+                    &mut rider,
+                    &mut race,
+                    &mut profile,
+                    persistence.0,
+                    place,
+                    false,
+                    track.uses_timing_lines(),
+                )
+            {
+                rider.finished = Some((race.elapsed - dt * (1. - fraction)).max(0.));
+                place += 1;
+            }
         }
     }
     if let Some(metrics) = metrics.as_mut() {
@@ -2796,6 +2845,7 @@ pub(crate) fn finish_rider(
     }
     rider.finished = Some(race.elapsed);
     rider.finished_on_foot = on_foot;
+    rider.podium_finish = (1..=3).contains(&place);
     rider.drive_intent = rr_core::VehicleIntent {
         brake: true,
         brake_amount: 1.,
@@ -4295,6 +4345,39 @@ pub(crate) mod tests {
             );
         }
     }
+    #[test]
+    fn only_the_first_three_finishers_trigger_the_podium_pose() {
+        let mut race = Race {
+            phase: Phase::Racing,
+            elapsed: 45.,
+            ..default()
+        };
+        let mut profile = Profile::default();
+        for place in 1..=4 {
+            let mut rider = Rider::new(place);
+            rider.gates.completed_laps = LAPS;
+            assert!(finish_rider(
+                &mut rider,
+                &mut race,
+                &mut profile,
+                false,
+                place,
+                false,
+                true
+            ));
+            assert_eq!(rider.podium_finish, place <= 3);
+            assert!(!finish_rider(
+                &mut rider,
+                &mut race,
+                &mut profile,
+                false,
+                place,
+                false,
+                true
+            ));
+        }
+    }
+
     #[test]
     fn rival_drives_around_player_braking_to_stop_when_next_lane_is_open() {
         let mut app = simulation();

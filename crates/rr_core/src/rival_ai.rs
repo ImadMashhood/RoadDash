@@ -39,6 +39,7 @@ pub struct Mind {
     incident: u32,
     response: Option<(usize, Response, f32)>,
     target: Option<usize>,
+    opportunistic_target: Option<usize>,
     side: f32,
     exchange_age: f32,
     exchange_speed: f32,
@@ -55,6 +56,7 @@ impl Mind {
             incident: 0,
             response: None,
             target: None,
+            opportunistic_target: None,
             side: 1.,
             exchange_age: 0.,
             exchange_speed: 0.,
@@ -155,6 +157,7 @@ impl Mind {
 
     pub fn finish_exchange(&mut self) {
         self.target = None;
+        self.opportunistic_target = None;
         self.exchange_age = 0.;
         self.race_window = 2.;
         self.decision = Decision::Race;
@@ -175,6 +178,9 @@ impl Mind {
     }
 
     pub fn can_fight(&self, target: usize) -> bool {
+        if self.opportunistic_target == Some(target) && self.response() != Some(Response::Flee) {
+            return true;
+        }
         if is_fighter(self.id) {
             !is_fighter(target) && self.response() != Some(Response::Flee)
         } else {
@@ -185,7 +191,43 @@ impl Mind {
     }
 
     pub fn cooldown(&self, base: f32) -> f32 {
-        base
+        (base * 0.8).max(0.65)
+    }
+
+    /// Rivals can initiate a moving exchange against somebody already
+    /// beside them. Long-range pursuit and confirmed retaliation keep their
+    /// existing rules. The strike clock and physical contact still decide hits.
+    pub fn choose_nearby(
+        &mut self,
+        elapsed: f32,
+        me: Target,
+        targets: &[Target],
+        reach: f32,
+    ) -> Option<Target> {
+        if elapsed < 8. || self.race_window > 0. || self.response.is_some() || me.speed < 12. {
+            self.opportunistic_target = None;
+            return self.choose(elapsed, me, targets, reach);
+        }
+        let opportunity = targets
+            .iter()
+            .copied()
+            .filter(|target| {
+                target.id != me.id
+                    && !is_fighter(target.id)
+                    && !target.downed
+                    && target.speed >= 12.
+                    && (target.speed - me.speed).abs() <= 5.
+                    && (target.progress - me.progress).abs() <= 3.5
+                    && (0.95..=2.65).contains(&(target.lane - me.lane).abs())
+                    && (self.exchange_age == 0. || self.target == Some(target.id))
+            })
+            .min_by(|a, b| {
+                distance(me, *a)
+                    .total_cmp(&distance(me, *b))
+                    .then(a.id.cmp(&b.id))
+            });
+        self.opportunistic_target = opportunity.map(|target| target.id);
+        opportunity.or_else(|| self.choose(elapsed, me, targets, reach))
     }
 
     /// Only nearby riders are combat targets. The motion planner independently
@@ -412,6 +454,47 @@ mod tests {
             downed: false,
         }
     }
+    #[test]
+    fn nonfighter_can_start_a_close_moving_exchange() {
+        let mut mind = Mind::new(2);
+        let rider = Target {
+            id: 2,
+            progress: 100.,
+            lane: 0.,
+            speed: 35.,
+            downed: false,
+        };
+        let neighbor = Target {
+            id: 6,
+            progress: 100.5,
+            lane: 1.45,
+            ..rider
+        };
+        let stopped = Target {
+            id: 4,
+            speed: 1.,
+            ..neighbor
+        };
+        let downed = Target {
+            id: 9,
+            downed: true,
+            ..neighbor
+        };
+        assert!(mind.choose(10., rider, &[neighbor], 1.2).is_none());
+        assert!(mind.choose_nearby(6., rider, &[neighbor], 1.2).is_none());
+        assert_eq!(
+            mind.choose_nearby(10., rider, &[stopped, downed, neighbor], 1.2)
+                .unwrap()
+                .id,
+            6
+        );
+        assert!(mind.can_fight(6));
+        assert!(!mind.can_fight(4));
+        mind.finish_exchange();
+        assert!(mind.choose_nearby(11., rider, &[neighbor], 1.2).is_none());
+        assert!(!mind.can_fight(6));
+    }
+
     #[test]
     fn speed_loss_or_floor_releases_an_exchange_and_blocks_immediate_retarget() {
         for (start, keep, release) in [(120., 81., 79.9), (65., 41., 40.)] {

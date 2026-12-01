@@ -52,7 +52,7 @@ pub(super) fn render<'a>(
                 height: percent(100),
                 ..default()
             },
-            BackgroundColor(Color::srgba(0.025, 0.035, 0.05, 0.97)),
+            BackgroundColor(Color::srgba(0.025, 0.035, 0.05, 0.64)),
         ))
         .id();
     commands.entity(canvas).add_child(panel);

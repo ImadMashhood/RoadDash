@@ -63,6 +63,7 @@ pub(crate) fn update_bikes(
     preferences: Option<Res<Preferences>>,
     online: Option<Res<NetState>>,
     controls: Res<crate::controls::Controls>,
+    grid_engine: Option<Res<crate::polish::GridEngine>>,
     mut assets: ResMut<Assets<EngineSource>>,
     listener: Query<&Transform, With<SpatialListener>>,
     riders: Query<(
@@ -149,7 +150,20 @@ pub(crate) fn update_bikes(
             }
             continue;
         }
-        let (rpm, load, gear) = if mounted && race.phase != Phase::Countdown {
+        let (rpm, load, gear) = if mounted && race.phase == Phase::Countdown {
+            if local {
+                grid_engine.as_ref().map_or((IDLE_RPM, 0., 0), |engine| {
+                    (engine.0, controls.buffer.held.throttle_strength(), 0)
+                })
+            } else if !rider.human_controlled() && grid_engine.is_some() {
+                let phase =
+                    (3. - race.countdown) * (2.9 + rider.id as f32 * 0.11) + rider.id as f32 * 2.4;
+                let blip = phase.sin().max(0.).powi(4) * 0.42;
+                (IDLE_RPM + blip * 4700., blip, 0)
+            } else {
+                (IDLE_RPM, 0., 0)
+            }
+        } else if mounted {
             let load = if local && local_slot != 0 {
                 controls.buffer.held.throttle_strength()
             } else if replicated.is_some() {

@@ -774,6 +774,21 @@ pub(crate) fn smoke_test(
                 "nearby bikes have no audible spatial engine sinks"
             );
             println!("Native spatial bike engines audible during racing");
+            commands.queue(|world: &mut World| {
+                use crate::sound::race_music::{RaceMusic, Track};
+                if world.contains_resource::<Track>() {
+                    let (sink, settings) = world
+                        .query_filtered::<(&AudioSink, &PlaybackSettings), With<RaceMusic>>()
+                        .single(world)
+                        .expect("one native race music sink");
+                    assert!(matches!(settings.mode, bevy::audio::PlaybackMode::Loop));
+                    assert!(!sink.is_paused() && !sink.position().is_zero());
+                    println!(
+                        "Native race music playing on repeat at gain {:.2}",
+                        sink.volume().to_linear()
+                    );
+                }
+            });
             capture(&mut commands, "02-racing");
         }
         260 => {

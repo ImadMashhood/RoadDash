@@ -65,4 +65,35 @@ class RoadmapTests(unittest.TestCase):
             status=f"{len(value['task_ids'])} "+('verified complete' if part=='00' else 'open')
             self.assertIn(f"| [{part}](#part-{part}) | {value['title']} | {status} |",text)
 
+    def test_navigation_and_collapsible_sections_are_well_formed(self):
+        text=(ROOT/'README.md').read_text(encoding='utf-8')
+        rows=re.findall(r'^\| \[(\d+)\]\(#part-',text,re.M)
+        self.assertEqual(len(rows),len(set(rows)))
+        self.assertEqual(set(rows),{f'{i:02}' for i in range(17)})
+        depth=0
+        for line in text.splitlines():
+            if '<details' in line:depth+=1
+            if '</details>' in line:depth-=1
+            self.assertGreaterEqual(depth,0)
+        self.assertEqual(depth,0)
+        self.assertNotRegex(sync.todo(),r'(?m)^- \[[ x]\]')
+        self.assertIn('README.md',sync.todo())
+
+    def test_every_open_requirement_has_one_matching_github_ticket(self):
+        text=(ROOT/'README.md').read_text(encoding='utf-8')
+        tracking=json.loads((ROOT/'docs/roadmap/GITHUB_TRACKING.json').read_text())
+        open_tasks={m[2]:line for line in text.splitlines()
+                    for m in [sync.TASK.match(line)] if m and m[1]==' '}
+        self.assertEqual(set(open_tasks),set(tracking['tasks']))
+        assigned=[]
+        for package in tracking['work_packages']:
+            assigned.extend(package['task_ids'])
+            for id in package['task_ids']:
+                self.assertEqual(tracking['tasks'][id]['issue_number'],package['number'])
+        self.assertEqual(len(assigned),len(set(assigned)))
+        self.assertEqual(set(assigned),set(open_tasks))
+        for id,line in open_tasks.items():
+            item=tracking['tasks'][id]
+            self.assertIn(f"[Ticket #{item['issue_number']}]({item['url']})",line)
+
 if __name__=='__main__':unittest.main()

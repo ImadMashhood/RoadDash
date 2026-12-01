@@ -349,6 +349,7 @@ pub fn spawn(
                 ]),
                 Friction::coefficient(0.65),
                 ActiveEvents::COLLISION_EVENTS,
+                ActiveCollisionTypes::all(),
             ))
             .id();
         for (side, hip, knee, thigh, shin) in &rider_legs {

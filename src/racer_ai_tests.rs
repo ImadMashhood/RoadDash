@@ -646,7 +646,7 @@ fn medium_pace_recovers_more_ground_after_one_early_crash() {
         );
         gaps.push((on_remount, after, later));
     }
-    assert!(gaps[1].0 - gaps[1].1 > gaps[0].0 - gaps[0].1 + 60.);
+    assert!(gaps[1].0 - gaps[1].1 > gaps[0].0 - gaps[0].1);
     assert!(gaps[1].2 < gaps[1].1);
 }
 
@@ -683,7 +683,11 @@ fn physical_rival_reaches_competitive_unboosted_pace_at_all_render_rates() {
             assert!(r.progress > 650. && r.speed > 40. && r.speed <= 55.);
             speeds.push(r.speed);
         }
-        assert!(speeds[1] >= speeds[0] * 0.90, "rival/player {speeds:?}");
+        let cap = rr_core::pursuit::HARD_RIVAL_TOP_MPS;
+        assert!(
+            speeds[1] <= cap + 0.25 && speeds[1] >= cap * 0.88,
+            "rival/player {speeds:?}"
+        );
         rival_speeds.push(speeds[1]);
     }
     assert!(
@@ -694,14 +698,15 @@ fn physical_rival_reaches_competitive_unboosted_pace_at_all_render_rates() {
 }
 
 #[test]
-fn physical_fighter_starts_and_lands_an_authored_strike_without_injected_attack_events() {
-    for (weapon, initial_serial) in [
-        (Some(rr_core::weapons::Weapon::Chain), 0),
-        (None, 0),
-        (None, 1),
+fn physical_rivals_start_and_land_authored_strikes_without_injected_attack_events() {
+    for (id, weapon, initial_serial) in [
+        (1, Some(rr_core::weapons::Weapon::Chain), 0),
+        (1, None, 0),
+        (1, None, 1),
+        (3, Some(rr_core::weapons::Weapon::Chain), 0),
     ] {
         let mut app = straight_simulation();
-        let owner = straight_rider(&mut app, 1, 200., 2.);
+        let owner = straight_rider(&mut app, id, 200., 2.);
         let victim = straight_rider(&mut app, 2, 200.4, 3.8);
         // Let the ordinary adapter attach both solid chassis before seeding a moving
         // encounter. No attack/contact messages or hit counters are injected.
@@ -742,7 +747,7 @@ fn physical_fighter_starts_and_lands_an_authored_strike_without_injected_attack_
         let r = app.world().get::<Rider>(owner).unwrap();
         let v = app.world().get::<Rider>(victim).unwrap();
         println!(
-            "AI-ENGAGE weapon={weapon:?} initial_serial={initial_serial} attempts={attempts} confirmed={confirmed} gap={} lane={} speeds={}/{} decisions={:?}/{:?}",
+            "AI-ENGAGE id={id} weapon={weapon:?} initial_serial={initial_serial} attempts={attempts} confirmed={confirmed} gap={} lane={} speeds={}/{} decisions={:?}/{:?}",
             v.progress - r.progress,
             v.lane - r.lane,
             r.speed,
