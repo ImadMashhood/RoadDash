@@ -1,0 +1,42 @@
+[
+  {
+    "track": "hills",
+    "flags": [
+      "--smoke-test"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "783fff037d6cf3bbd95926c6c4bd0d2fe5acdf8fc460b36e8d24c9c5c9e3d23a",
+    "timing_claim": false
+  },
+  {
+    "track": "metro",
+    "flags": [
+      "--smoke-test"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "783fff037d6cf3bbd95926c6c4bd0d2fe5acdf8fc460b36e8d24c9c5c9e3d23a",
+    "timing_claim": false
+  },
+  {
+    "track": "valley",
+    "flags": [
+      "--lod-survey"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "783fff037d6cf3bbd95926c6c4bd0d2fe5acdf8fc460b36e8d24c9c5c9e3d23a",
+    "timing_claim": false
+  },
+  {
+    "track": "city",
+    "flags": [
+      "--lod-survey"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "783fff037d6cf3bbd95926c6c4bd0d2fe5acdf8fc460b36e8d24c9c5c9e3d23a",
+    "timing_claim": false
+  }
+]

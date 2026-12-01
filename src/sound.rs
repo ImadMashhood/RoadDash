@@ -2,6 +2,7 @@
 mod bike_audio;
 mod engine;
 mod engine_signal;
+pub(crate) mod race_music;
 mod traffic_audio;
 pub(crate) use bike_audio::{BikeEmitter, update_bikes};
 pub(crate) use traffic_audio::{PickupEngine, update_traffic};
@@ -225,7 +226,7 @@ pub(crate) fn setup(
     });
 }
 
-#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub(crate) fn update(
     mut commands: Commands,
     controls: Res<crate::controls::Controls>,
@@ -236,7 +237,10 @@ pub(crate) fn update(
     riders: Query<(&Rider, &Recovery, &Transform)>,
     bike_states: Query<(&Rider, &crate::vehicle::BikeState)>,
     mut cues: MessageReader<AudioCue>,
-    mut sinks: Query<(&mut AudioSink, Option<&LoopSound>, Option<&CueGain>)>,
+    mut sinks: Query<
+        (&mut AudioSink, Option<&LoopSound>, Option<&CueGain>),
+        Without<race_music::RaceMusic>,
+    >,
     mut spatial: Query<(&mut bevy::audio::SpatialAudioSink, &CueGain)>,
     mut last_count: Local<i32>,
     mut last_phase: Local<Option<Phase>>,

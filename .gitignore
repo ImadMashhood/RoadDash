@@ -12,3 +12,49 @@
 
 # Local test temporary files and performance captures
 /output/testing/
+
+# User-supplied audio and other local playtest media.
+/local-media/
+
+# Rejected/local-only rider trials: retain privately, never package model outputs.
+/art/approved-rider/
+/docs/testing/approved-rider/*
+!/docs/testing/approved-rider/*.md
+/art/detailed-rider/
+/docs/testing/detailed-rider/*
+!/docs/testing/detailed-rider/*.md
+/art/hunyuan-rider-faceted/
+/docs/testing/hunyuan-rider-faceted/*
+!/docs/testing/hunyuan-rider-faceted/*.md
+/art/hunyuan-rider/
+/docs/testing/hunyuan-rider/*
+!/docs/testing/hunyuan-rider/*.md
+/art/pixal3d-rider/
+/docs/testing/pixal3d-rider/*
+!/docs/testing/pixal3d-rider/*.md
+/art/reference-rider/
+/docs/testing/reference-rider/*
+!/docs/testing/reference-rider/*.md
+/art/stylized-rider/
+/docs/testing/stylized-rider/*
+!/docs/testing/stylized-rider/*.md
+
+# Working captures and generated authoring intermediates; published evidence lives in docs.
+/output/brake-skid/
+/output/graphics-polish/
+/output/hard-ai-combat/
+/output/hills-clouds/
+/output/hills-encounter-captures/
+/output/hills-shimmer-hud/
+/output/hills-slope-infill/
+/output/hills-tree-clearance/
+/output/hills-tree-families/
+/output/hills-woodland-heat/
+/output/hills-woodland-restored/
+/output/hunyuan-rider/
+/output/pixal3d-rider/
+/output/promo/
+
+# Superseded authored rider review images remain local alongside the trials.
+/docs/testing/detailed-menu-rider/*
+!/docs/testing/detailed-menu-rider/*.md

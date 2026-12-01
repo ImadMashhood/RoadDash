@@ -5122,3 +5122,73 @@ Cap Hard pace and physical drive at 175 km/h. Admit nearby moving exchanges
 for Hard rivals that already have a reachable opponent on their flank.
 Resolve contact through the same windup and physical hit path.
 [Evidence](testing/hard-ai-combat/REPORT.md).
+
+
+## ADR217 — Loop the local Asphalt Blur instrumental in races (2026-11-16)
+
+Use one Bevy playback entity for the user-supplied stereo WAV from countdown
+through the race. Keep its gain below the start volume and follow the master
+volume, mute and pause controls. Local playtest media sits outside the
+distributable asset tree. [Evidence](testing/asphalt-blur-race-music/REPORT.md).
+
+
+## ADR218 — Signal the start and celebrate podium crossings (2026-11-16)
+
+Feed countdown RPM into the selected bike engine voices. Use procedural course
+decorations and keep the timing and collision systems independent of the art.
+Start the podium pose on the official finish and sort same-tick bike crossings
+by fractional time. [Evidence](testing/start-finish-polish/REPORT.md).
+
+
+## ADR219 — Restore the polished menu art with local wind motion (2026-11-16)
+
+Use published project-size derivatives of the user-selected polished draft
+style. Animate only scene-specific foliage regions in the menu material and
+use static UI images for the reduced-motion path. Gate the live flyover and
+local original reference art behind explicit options.
+[Evidence](testing/polished-menu-art/REPORT.md).
+
+
+## ADR220 — Author the detailed menu rider as an isolated compatible skin (2026-11-16)
+
+Build on the original project rider and retain all twenty authoring bind frames. The user rejected the rounded smooth draft: preserve low-poly facets and angular silhouette, with detail in deliberate panels and hardware. Supply detailed original geometry, portable PBR textures and the existing contact morph controls in an editable Blender source and skinned GLB. Keep live default promotion separate from visual authoring because it affects every racer, officer and the native material/morph/LOD paths. Do not derive physics from the new mesh or alter either physical rig. [Evidence](testing/detailed-menu-rider/REPORT.md).
+
+
+ADR220 follow-up: the user rejected the detailed candidate and selected a Synty/POLYGON-inspired direction, then rejected chunky proportions. Build original lean athletic geometry with flat colors and simplified forms, keeping the source rig. Do not polish or promote the rejected model. The fresh early style preview is in [stylized rider evidence](testing/stylized-rider/REPORT.md).
+
+
+ADR220 selected-reference follow-up (2026-11-16): the user stopped delegated character work, selected newly generated low-poly front/T-pose and angle/back reference sheets, and requested a 3D reconstruction. Root authored the new geometry locally in Blender. Preserve original twenty authoring bind frames through inverse skinning from the target standing pose; keep all physical anatomy, muscles and recovery unchanged. Use a single palette PBR material with embedded base-color and roughness/metallic maps rather than many material primitives. Keep visual likeness approval and native promotion distinct from GLB structural validation. [Evidence](testing/approved-rider/REPORT.md).
+
+
+ADR220 Hunyuan follow-up. Use generated seed 42 as the visual mesh, with transferred skin weights and projected reference colors. Keep the original bind frames. [Evidence](testing/hunyuan-rider/REPORT.md).
+
+
+ADR220 faceted rider follow-up. Use planar dissolve and geometry reduction before weight transfer. Reduce reference shading to a block-color atlas. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+Local replacement rider preview. Use an explicit local bundle with the stock animation bindings, and fit the anatomical crash helmet hull from the supplied head-weighted vertices. The standard rider and baseline rig retain their existing contacts. [Evidence](RIDER_PREVIEW.md).
+
+## Crossing contacts and nearby combat — 2026-11-17
+
+Use solid contacts for live actors, with the existing species-specific NPC
+ragdolls and horse/cowboy pairing. Use signed vehicle velocity carry for the
+requested arcade impact rule. Enable bounded passing attacks across offline
+difficulties. Preserve physical anatomy, recovery controls and hit geometry.
+[Evidence](testing/crossing-impacts-combat/REPORT.md).
+
+
+## ADR221 — Exact road bounds and conservative scenery groups (2026-11-17)
+
+CPU samples identify repeated crossing road projection in Hills and per-mesh
+visibility work in City Run. Extend conservative road block indexing to all
+courses, rebuild after the baked Metropolis path is installed and seed only
+from real path vertices. Preserve original segment order and bit-exact results.
+
+Cache actual ready-scene mesh extents in facade-owner local space and union
+across LODs. Cull only settled owners wholly beyond their existing distance
+range, using the final propagated camera and transformed full bounds. Pending
+or transitioning content fails open. Keep ready-group lifecycle, opposing
+crossfade branches, atlas/source identity, near geometry, all collision and
+physical simulation settings unchanged. Retain changes only after matched
+four-map release measurements and regression checks.
+[Evidence](testing/all-map-performance/REPORT.md).

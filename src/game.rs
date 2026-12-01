@@ -195,6 +195,7 @@ pub struct Rider {
     pub lean: f32,
     pub finished: Option<f32>,
     pub finished_on_foot: bool,
+    pub(crate) podium_finish: bool,
     pub hop_height: f32,
     pub hop_velocity: f32,
     pub impact_cooldown: f32,
@@ -279,6 +280,7 @@ impl Rider {
             lean: 0.0,
             finished: None,
             finished_on_foot: false,
+            podium_finish: false,
             hop_height: 0.0,
             hop_velocity: 0.0,
             impact_cooldown: 0.0,
@@ -1064,6 +1066,7 @@ pub fn drive(
     };
 
     let mut escape_budget = 1usize;
+    let mut crossings = Vec::new();
     for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
         if !r.racing() {
             if active && !dynamic && r.finished.is_some() && recovery.stage == RecoveryStage::Riding
@@ -1216,10 +1219,8 @@ pub fn drive(
                     .map(|t| t.0)
             } else if is_player {
                 None
-            } else if !r.networked
-                && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
-            {
-                r.combat_mind.choose_hard(
+            } else if !r.networked {
+                r.combat_mind.choose_nearby(
                     race.elapsed,
                     me,
                     &fight_targets[..fight_count],
@@ -2309,15 +2310,19 @@ pub fn drive(
                 progress,
             );
             if !r.police && r.gates.completed_laps >= LAPS && r.racing() {
-                finish_rider(
-                    &mut r,
-                    &mut race,
-                    &mut profile,
-                    persistence.0,
-                    1 + snapshots.iter().filter(|s| s.1 != 0 && s.6).count(),
-                    false,
-                    track.uses_timing_lines(),
-                );
+                let travel = if track.definition.closed {
+                    (progress - previous_progress).rem_euclid(track.length)
+                } else {
+                    progress - previous_progress
+                };
+                let finish = track.race_interval().finish;
+                let remaining = if track.definition.closed {
+                    (finish - previous_progress).rem_euclid(track.length)
+                } else {
+                    finish - previous_progress
+                };
+                let fraction = (remaining / travel.max(0.001)).clamp(0., 1.);
+                crossings.push((fraction, r.id, entity));
             }
         }
         if !dynamic || !active {
@@ -2346,6 +2351,26 @@ pub fn drive(
                     r.speed,
                 )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
                     * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+        }
+    }
+    if !crossings.is_empty() {
+        crossings.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let mut place = 1 + snapshots.iter().filter(|s| s.6).count();
+        for (fraction, _, entity) in crossings {
+            if let Ok((_, mut rider, _, _, _)) = riders.get_mut(entity)
+                && finish_rider(
+                    &mut rider,
+                    &mut race,
+                    &mut profile,
+                    persistence.0,
+                    place,
+                    false,
+                    track.uses_timing_lines(),
+                )
+            {
+                rider.finished = Some((race.elapsed - dt * (1. - fraction)).max(0.));
+                place += 1;
+            }
         }
     }
     if let Some(metrics) = metrics.as_mut() {
@@ -2820,6 +2845,7 @@ pub(crate) fn finish_rider(
     }
     rider.finished = Some(race.elapsed);
     rider.finished_on_foot = on_foot;
+    rider.podium_finish = (1..=3).contains(&place);
     rider.drive_intent = rr_core::VehicleIntent {
         brake: true,
         brake_amount: 1.,
@@ -4319,6 +4345,39 @@ pub(crate) mod tests {
             );
         }
     }
+    #[test]
+    fn only_the_first_three_finishers_trigger_the_podium_pose() {
+        let mut race = Race {
+            phase: Phase::Racing,
+            elapsed: 45.,
+            ..default()
+        };
+        let mut profile = Profile::default();
+        for place in 1..=4 {
+            let mut rider = Rider::new(place);
+            rider.gates.completed_laps = LAPS;
+            assert!(finish_rider(
+                &mut rider,
+                &mut race,
+                &mut profile,
+                false,
+                place,
+                false,
+                true
+            ));
+            assert_eq!(rider.podium_finish, place <= 3);
+            assert!(!finish_rider(
+                &mut rider,
+                &mut race,
+                &mut profile,
+                false,
+                place,
+                false,
+                true
+            ));
+        }
+    }
+
     #[test]
     fn rival_drives_around_player_braking_to_stop_when_next_lane_is_open() {
         let mut app = simulation();

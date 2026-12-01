@@ -7,6 +7,27 @@ pub fn retained_speed(rider_speed: f32, object_speed: f32) -> f32 {
     (rider_speed.max(0.0) - object_speed.abs()).max(0.0)
 }
 
+/// Retain the existing arcade longitudinal speed loss while transferring
+/// the moving object's signed lateral velocity at a crossing.
+/// Vertical collision response stays with gravity and the contact solver.
+pub fn moving_impact_velocity(incoming: [f32; 3], object: [f32; 3]) -> [f32; 3] {
+    if incoming.iter().chain(object.iter()).any(|v| !v.is_finite()) {
+        return [0.; 3];
+    }
+    let speed = incoming[0].hypot(incoming[2]);
+    if speed <= f32::EPSILON {
+        return [object[0], incoming[1].min(0.), object[2]];
+    }
+    let direction = [incoming[0] / speed, incoming[2] / speed];
+    let along = object[0] * direction[0] + object[2] * direction[1];
+    let retained = retained_speed(speed, object[0].hypot(object[2]));
+    [
+        direction[0] * retained + object[0] - direction[0] * along,
+        incoming[1].min(0.),
+        direction[1] * retained + object[2] - direction[1] * along,
+    ]
+}
+
 /// Stationary civilian shares the incoming velocity without creating kinetic energy.
 pub fn shared_speed_fraction(source_mass: f32, target_mass: f32) -> f32 {
     if !source_mass.is_finite() || !target_mass.is_finite() || source_mass <= 0.0 {
@@ -27,6 +48,21 @@ mod tests {
         assert_eq!(retained_speed(10.0, 0.0), 10.0);
         assert_eq!(retained_speed(f32::NAN, 0.0), 0.0);
     }
+    #[test]
+    fn moving_contact_uses_signed_velocity_and_preserves_crossing_motion() {
+        let response = moving_impact_velocity([0., 0., 120. / 3.6], [0., 0., -60. / 3.6]);
+        assert!((response[2] * 3.6 - 60.).abs() < 0.001);
+        assert_eq!(
+            moving_impact_velocity([0., -3., 20.], [5., 0., 0.]),
+            [5., -3., 15.]
+        );
+        assert_eq!(
+            moving_impact_velocity([0., 0., 10.], [0., 0., -20.]),
+            [0., 0., 0.]
+        );
+        assert_eq!(moving_impact_velocity([f32::NAN, 0., 0.], [0.; 3]), [0.; 3]);
+    }
+
     #[test]
     fn civilian_transfer_dissipates_instead_of_duplicating_energy() {
         for source in [200.0, 300.0] {

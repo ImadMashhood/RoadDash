@@ -5,6 +5,7 @@ use crate::{
 };
 use bevy::prelude::*;
 use rr_core::motion::{self, RidePose};
+mod celebration;
 mod grounding;
 mod locomotion;
 #[cfg(test)]
@@ -397,6 +398,7 @@ pub struct Animator {
     return_age: f32,
     return_from: Pose,
     last_race_time: f32,
+    celebration_age: f32,
     pub(crate) bike_bank: f32,
     previous_bank: f32,
     pickup_mirrored: bool,
@@ -424,6 +426,7 @@ impl Default for Animator {
             return_age: 1.0,
             return_from: Pose::default(),
             last_race_time: 0.0,
+            celebration_age: 0.,
             bike_bank: 0.0,
             previous_bank: 0.0,
             pickup_mirrored: false,
@@ -455,7 +458,7 @@ fn update(
     art: Option<Res<crate::world::Art>>,
 ) {
     let Some(race) = race else { return };
-    if !race.phase.simulating() {
+    if !race.phase.simulating() && race.phase != crate::game::Phase::Finished {
         for (_, _, mut a, _) in &mut query {
             a.previous = a.current;
             a.previous_bank = a.bike_bank;
@@ -473,6 +476,16 @@ fn update(
         a.last_race_time = race.elapsed;
         a.previous = a.current;
         a.previous_bank = a.bike_bank;
+        let celebrating = r.podium_finish
+            && a.celebration_age < celebration::DURATION
+            && matches!(rec.stage, RecoveryStage::Riding | RecoveryStage::Running);
+        if !race.phase.simulating() && !celebrating {
+            continue;
+        }
+        if celebrating {
+            a.attack = None;
+            a.serial = r.attack_serial;
+        }
         let entered = rec.stage != a.stage;
         if entered {
             a.gait = default();
@@ -707,6 +720,10 @@ fn update(
                     a.anchor = bike_anchor(*wreck);
                 }
             }
+        }
+        if celebrating {
+            a.celebration_age += dt;
+            a.current = celebration::pump(&lib, a.current, a.celebration_age);
         }
         if matches!(rec.stage, RecoveryStage::Running | RecoveryStage::GettingUp)
             && let Some(runner) = rec.runner

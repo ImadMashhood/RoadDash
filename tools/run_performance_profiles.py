@@ -15,6 +15,19 @@ import time
 from summarize_performance import summarize
 
 
+def selected_tracks(track):
+    if track == 'all':
+        return ['hills', 'metro', 'valley', 'city']
+    return ['hills', 'metro'] if track == 'both' else [track]
+
+
+def scenario_flags(track, scenario):
+    if scenario == 'race':
+        return ['--racer-ai-survey']
+    return ['--hills-revision-survey' if track == 'hills' else
+            '--metro-survey' if track == 'metro' else '--lod-survey']
+
+
 def processes(exclude=()):
     rows = subprocess.check_output(['ps', '-eo', 'pid=,comm=,stat='], text=True)
     return [(int(pid), name) for row in rows.splitlines()
@@ -53,7 +66,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--track', choices=['hills', 'metro', 'both'], default='both')
+    parser.add_argument('--track', choices=['hills', 'metro', 'valley', 'city', 'both', 'all'], default='both')
+    parser.add_argument('--scenario', choices=['survey', 'race'], default='survey')
+    parser.add_argument('--frames', type=int, default=1800, help='Bound the unteleported live race (60 Hz simulation frames).')
     parser.add_argument('--runs', type=int, default=2)
     parser.add_argument('--indexer-pid', type=int)
     parser.add_argument('--gpu', action='store_true')
@@ -67,6 +82,8 @@ def main():
     signal.signal(signal.SIGTERM, interrupt)
     if args.runs < 1:
         parser.error('runs must be positive')
+    if not 600 <= args.frames <= 36000:
+        parser.error('frames must be between 600 and 36000')
     binary = args.binary.resolve()
     binary_digest = hashlib.sha256(binary.read_bytes()).hexdigest()
     manifest = binary.with_suffix('.provenance.json')
@@ -106,7 +123,7 @@ def main():
             signal.pidfd_send_signal(indexer_fd, signal.SIGSTOP)
             suspended = True
         for run in range(args.runs):
-            for track in (['hills', 'metro'] if args.track == 'both' else [args.track]):
+            for track in selected_tracks(args.track):
                 folder = output / f'{track}-{run+1}'
                 folder.mkdir()
                 (folder / 'screenshots').mkdir()
@@ -121,7 +138,9 @@ def main():
                            ROADDASH_SETTINGS=str(folder/'settings.json'),
                            ROADDASH_SAVE_DIR=str(folder/'save'),
                            ROADDASH_DHT='0', ROADDASH_UPNP='0')
-                flags = ['--hills-revision-survey' if track == 'hills' else '--metro-survey']
+                if args.scenario == 'race':
+                    env['ROADDASH_AI_SURVEY_FRAMES'] = str(args.frames)
+                flags = scenario_flags(track, args.scenario)
                 cache_probe = evict_asset_pages(Path(__file__).resolve().parents[1]) if args.cold_assets else None
                 start = time.monotonic()
                 contaminants = set()
@@ -154,11 +173,11 @@ def main():
                               contaminants=sorted(contaminants), indexer_suspended=args.indexer_pid, indexer_identity=indexer_identity,
                               asset_page_cache=cache_probe,
                               cache_state='fresh process; targeted asset pages evicted' if args.cold_assets else 'fresh process; OS/driver caches retained, not certified cold disk',
-                              measurement='fixed-camera traversal/live street actors; manual 60Hz simulation clock; raw wall frames and CPU spans; asynchronous GPU metrics only when present')
+                              measurement=('unteleported opening race/live traffic and combat' if args.scenario == 'race' else 'fixed-camera traversal/live street actors') + '; manual 60Hz simulation clock; raw wall frames and CPU spans; asynchronous GPU metrics only when present')
                 logs = list((folder/'logs').glob('*.jsonl'))
                 if logs:
                     try:
-                        report['runtime'] = summarize(logs[0], racing_only=True, skip_racing_samples=3, raw_skip_frames=180)
+                        report['runtime'] = summarize(logs[0], racing_only=args.scenario == 'race' or track in ('hills', 'metro'), skip_racing_samples=3 if args.scenario == 'race' or track in ('hills', 'metro') else 0, raw_skip_frames=180)
                     except ValueError as error:
                         report['runtime_error'] = str(error)
                 (folder/'summary.json').write_text(json.dumps(report, indent=2)+'\n')

@@ -1,0 +1,19 @@
+LOAD_PROFILE {"elapsed_ms":0.000111,"event":"build_app_begin"}
+2026-11-18T00:44:09.761092Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /tmp/rd-allmaps/after/valley-2/logs/performance-1675033.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+LOAD_PROFILE {"duration_ms":320.98105599999997,"elapsed_ms":321.02734300000003,"span":"build_app"}
+LOAD_PROFILE {"duration_ms":3287.18144,"elapsed_ms":3610.84394,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":4314.712068000001,"event":"wait_facade_identity"}
+LOAD_PROFILE {"elapsed_ms":5332.988775000001,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":6739.239373,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6745.309592,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6751.636711,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6757.879712,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6764.128514,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6770.750564,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6777.325386,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":6784.233341,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":6796.138588,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":6866.049469,"event":"first_race_update"}
+Racer AI native race receipt: frames=1200 completed=false

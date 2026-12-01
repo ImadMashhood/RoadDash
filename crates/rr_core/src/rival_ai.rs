@@ -191,25 +191,20 @@ impl Mind {
     }
 
     pub fn cooldown(&self, base: f32) -> f32 {
-        base
+        (base * 0.8).max(0.65)
     }
 
-    /// Hard riders can initiate a moving exchange against somebody already
+    /// Rivals can initiate a moving exchange against somebody already
     /// beside them. Long-range pursuit and confirmed retaliation keep their
     /// existing rules. The strike clock and physical contact still decide hits.
-    pub fn choose_hard(
+    pub fn choose_nearby(
         &mut self,
         elapsed: f32,
         me: Target,
         targets: &[Target],
         reach: f32,
     ) -> Option<Target> {
-        if is_fighter(self.id)
-            || elapsed < 8.
-            || self.race_window > 0.
-            || self.response.is_some()
-            || me.speed < 12.
-        {
+        if elapsed < 8. || self.race_window > 0. || self.response.is_some() || me.speed < 12. {
             self.opportunistic_target = None;
             return self.choose(elapsed, me, targets, reach);
         }
@@ -460,7 +455,7 @@ mod tests {
         }
     }
     #[test]
-    fn hard_nonfighter_can_start_a_close_moving_exchange() {
+    fn nonfighter_can_start_a_close_moving_exchange() {
         let mut mind = Mind::new(2);
         let rider = Target {
             id: 2,
@@ -486,9 +481,9 @@ mod tests {
             ..neighbor
         };
         assert!(mind.choose(10., rider, &[neighbor], 1.2).is_none());
-        assert!(mind.choose_hard(6., rider, &[neighbor], 1.2).is_none());
+        assert!(mind.choose_nearby(6., rider, &[neighbor], 1.2).is_none());
         assert_eq!(
-            mind.choose_hard(10., rider, &[stopped, downed, neighbor], 1.2)
+            mind.choose_nearby(10., rider, &[stopped, downed, neighbor], 1.2)
                 .unwrap()
                 .id,
             6
@@ -496,7 +491,7 @@ mod tests {
         assert!(mind.can_fight(6));
         assert!(!mind.can_fight(4));
         mind.finish_exchange();
-        assert!(mind.choose_hard(11., rider, &[neighbor], 1.2).is_none());
+        assert!(mind.choose_nearby(11., rider, &[neighbor], 1.2).is_none());
         assert!(!mind.can_fight(6));
     }
 

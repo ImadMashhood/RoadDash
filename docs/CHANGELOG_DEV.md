@@ -1,5 +1,41 @@
 # Development history
 
+## 2026-12-01 — Roadmap and GitHub reconciliation
+
+- Collapse phase checklists, remove duplicate navigation rows and correct stale current-scope text.
+- Verify UI-MENU-MOTION-01 and RIDER-STOCK-01; retain full-course, art, hardware and performance gates.
+- Generate TODO.md from README; map every remaining stable requirement to a GitHub work-package issue, reusing existing tickets.
+- Track REG-RAGDOLL-01 and REG-STATIC-01 as existing failing physics regressions; fix the cinematic test fixture to opt into the flyover it tests.
+- Preserve latest work while integrating current origin/main; keep rejected/local-only model outputs and user soundtrack media unpublished.
+
+## 2026-11-17 — All-map performance follow-up (ADR221)
+
+- Accelerate exact road projection with conservative blocks, useful vertex upper bounds and correct open-grid apron coverage on all courses.
+- Skip whole settled City Run facade owners outside existing distance ranges using actual ready-mesh bounds; retain pending/crossfading groups and collision.
+- Preserve matched four-map release evidence: Hills readiness -35.1%, City Run opening p95 -8.1%; full-route/hardware acceptance remains open.
+
+## 2026-11-17 — Crossing impacts and nearby rival combat
+
+- Make live crossing actors solid, allow herd cattle to ragdoll, pause downed patrols and preserve mounted horse/cowboy separation.
+- Transfer moving-contact velocity with the accepted arcade longitudinal speed loss; test 120 versus 60 km/h yielding 60 km/h forward on both adapters.
+- Enable nearby passing exchanges across offline difficulties and reduce AI cooldowns by 20%, retaining launch grace, stamina and exchange limits.
+- Keep full-race balance and crowd-performance acceptance open under CROSS-IMPACT-01 and AI-NEARBY-FIGHT-01.
+
+## 2026-11-16 — Polished menu artwork and motion (ADR219)
+
+- Restored the polished 3D art direction. Added a Hills plateau backdrop,
+  result-specific artwork and localized foliage animation.
+
+## 2026-11-16 — Grid revs and finish celebrations (ADR218)
+
+- Drive the grid engine voices with countdown RPM, signal the start with a flagger,
+  and mark the finish with a checkered banner. The first three finishers pump one fist.
+
+## 2026-11-16 — Asphalt Blur race music (ADR217)
+
+- Loop the supplied instrumental during races at a reduced gain using the
+  existing pause and master volume controls.
+
 ## 2026-11-15 — Hard rival speed and combat (ADR216)
 
 - Set the Hard rival drive ceiling to 175 km/h and admitted more moving
@@ -2476,3 +2512,39 @@ Combined isolated Bevy 0.20.1 branches for mounted animal support/impact present
 
 Coarsen road aggregate and add mottled meadow shading and exposed rock on
 steep Hills faces. The native Hills survey captured eleven views.
+
+
+## 2026-11-16 — Detailed menu rider authoring (ADR220)
+
+Developed the original rider against the polished menu references with detailed tailoring, protective gear and portable texture maps. Added editable source, skinned GLB, multi-angle and seated review artifacts, preserving original bind matrices and live gameplay assets. MENU-RIDER-01 remains open for visual acceptance and later native promotion. [Evidence](testing/detailed-menu-rider/REPORT.md).
+
+
+## 2026-11-16 — Lean stylized rider restart
+
+Studied official Synty City Characters gallery visually, authored fresh original 1,352-triangle geometry with a single flat palette and retained the original presentation rig. Slimmed the initially chunky proportions after user correction. Supersedes the rejected detailed candidate; no live model replacement. [Preview](testing/stylized-rider/REPORT.md).
+
+
+## 2026-11-16 — Reconstruct the selected low-poly rider in 3D
+
+MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-pose and angle/back sheets; rebuilt angular helmet/visor, suit panels, layered shoulder guards, fingers, knee guards and boots. Added a packed PBR palette, source-compatible skin and grip/fist morphs. Editable source and exported-GLB pose review are isolated from runtime defaults. No simulation changes or native promotion. [Evidence](testing/approved-rider/REPORT.md).
+
+
+2026-11-16 — Fitted and textured the local Hunyuan rider. [Evidence](testing/hunyuan-rider/REPORT.md).
+
+
+2026-11-16 — Rebuilt the local Hunyuan rider with larger polygon faces and a simpler color atlas. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+2026-11-16 — Repainted the faceted rider visor and chest stripe. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+2026-11-16 — Cleaned up the marked rider trim and switched the white stripes to burgundy. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+2026-11-16 — Wrapped the rider chest stripe and corrected the knee and helmet paint. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+2026-11-16 — Joined the rider stripes through the elbows and around the knee pads, and corrected the chin underside. [Evidence](testing/hunyuan-rider-faceted/REPORT.md).
+
+
+2026-11-16 — Added the local native rider preview, fitted its helmet crash hitbox and folded completed checklist work. [Evidence](RIDER_PREVIEW.md).

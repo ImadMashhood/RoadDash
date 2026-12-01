@@ -1,0 +1,26 @@
+[
+  {
+    "case": "hills",
+    "exit_code": 0,
+    "flags": [
+      "--smoke-test"
+    ],
+    "timing_claim": false
+  },
+  {
+    "case": "metro",
+    "exit_code": 0,
+    "flags": [
+      "--smoke-test"
+    ],
+    "timing_claim": false
+  },
+  {
+    "case": "frontend",
+    "exit_code": 0,
+    "flags": [
+      "--frontend-smoke"
+    ],
+    "timing_claim": false
+  }
+]

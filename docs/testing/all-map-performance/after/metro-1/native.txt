@@ -1,0 +1,32 @@
+LOAD_PROFILE {"elapsed_ms":0.00013099999999999999,"event":"build_app_begin"}
+2026-11-18T00:41:25.618773Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /tmp/rd-allmaps/after/metro-1/logs/performance-1673224.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+LOAD_PROFILE {"duration_ms":479.528034,"elapsed_ms":479.587576,"span":"build_app"}
+LOAD_PROFILE {"duration_ms":41.388058,"elapsed_ms":635.106876,"span":"metro_materials"}
+LOAD_PROFILE {"duration_ms":101.536559,"elapsed_ms":736.679061,"span":"metro_buildings"}
+LOAD_PROFILE {"duration_ms":19.267091,"elapsed_ms":755.97707,"span":"metro_surfaces"}
+LOAD_PROFILE {"duration_ms":184.43617600000002,"elapsed_ms":940.4419389999999,"span":"metro_fences_terrain"}
+LOAD_PROFILE {"duration_ms":19.025239,"elapsed_ms":959.49533,"span":"metro_paint"}
+LOAD_PROFILE {"duration_ms":618.452681,"elapsed_ms":1577.96885,"span":"metro_mesh_build"}
+LOAD_PROFILE {"duration_ms":567.14891,"elapsed_ms":2145.147315,"span":"metro_collision"}
+LOAD_PROFILE {"duration_ms":487.353698,"elapsed_ms":2632.5283750000003,"span":"metro_details_grass"}
+LOAD_PROFILE {"duration_ms":2039.5915300000001,"elapsed_ms":2633.309496,"span":"metro_geometry"}
+LOAD_PROFILE {"duration_ms":12.665716,"elapsed_ms":2729.922798,"span":"metro_streetscape"}
+LOAD_PROFILE {"duration_ms":95.927259,"elapsed_ms":2729.957744,"span":"metro_farms_civic"}
+LOAD_PROFILE {"duration_ms":96.64716600000001,"elapsed_ms":2729.976619,"span":"metro_world_details"}
+LOAD_PROFILE {"duration_ms":2156.218629,"elapsed_ms":2729.995374,"span":"metro_generation"}
+LOAD_PROFILE {"duration_ms":2247.6490089999998,"elapsed_ms":2730.017455,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":3679.716776,"event":"wait_facade_kit"}
+LOAD_PROFILE {"elapsed_ms":7295.09786,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":7682.964001,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7690.953211,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7698.335747,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7706.555769,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7713.676965999999,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7722.492081,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7732.046438,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":7741.719948,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":7760.2807680000005,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":7785.483589,"event":"first_race_update"}
+Racer AI native race receipt: frames=1200 completed=false

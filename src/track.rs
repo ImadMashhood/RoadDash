@@ -208,9 +208,7 @@ impl Track {
             track.normalize_hills_stations();
             track.import_hills_city_samples();
         }
-        if matches!(track.definition.id.as_str(), "hills-01" | "hills-east-01") {
-            track.rebuild_projection_blocks();
-        }
+        track.rebuild_projection_blocks();
         if track.is_hills() {
             track.hills_branch = Some(Box::new(Self::from_json(hills::EAST_JSON)?));
         }
@@ -271,7 +269,7 @@ impl Track {
             .step_by(PROJECTION_BLOCK_SEGMENTS)
             .map(|start| {
                 let end = (start + PROJECTION_BLOCK_SEGMENTS).min(self.points.len() - 1);
-                self.points[start..=end].iter().fold(
+                let mut bounds = self.points[start..=end].iter().fold(
                     ProjectionBlock {
                         min: Vec2::splat(f32::INFINITY),
                         max: Vec2::splat(f32::NEG_INFINITY),
@@ -280,7 +278,17 @@ impl Track {
                         min: bounds.min.min(point.xz()),
                         max: bounds.max.max(point.xz()),
                     },
-                )
+                );
+                // The first segment extends behind an open course's grid.
+                // Its conservative block must contain that whole apron too.
+                if start == 0 && !self.definition.closed {
+                    let apron = self.points[0]
+                        - (self.points[1] - self.points[0]).with_y(0.).normalize()
+                            * self.start_apron;
+                    bounds.min = bounds.min.min(apron.xz());
+                    bounds.max = bounds.max.max(apron.xz());
+                }
+                bounds
             })
             .collect();
     }
@@ -362,8 +370,6 @@ impl Track {
         (p, q)
     }
     pub fn project(&self, point: Vec3, near: f32) -> (f32, f32, f32) {
-        // Only Hills has a measured dense-generation bottleneck. Keep every
-        // other course on the original path and its established runtime cost.
         if self.projection_blocks.is_empty() {
             return self.project_full_scan(point, near);
         }
@@ -377,11 +383,34 @@ impl Track {
         if !upper.is_finite() {
             upper = f32::INFINITY;
         }
+        // Patrol support often has no useful station hint. Seed a tighter
+        // upper bound from an actual vertex in the nearest block, never from
+        // the block's lower bound. Still visit candidate segments in original
+        // order below, preserving hairpin and equidistant-segment tie results.
+        if let Some((index, _)) =
+            self.projection_blocks
+                .iter()
+                .enumerate()
+                .min_by(|(_, a), (_, b)| {
+                    let p = point.xz();
+                    p.distance_squared(p.clamp(a.min, a.max))
+                        .total_cmp(&p.distance_squared(p.clamp(b.min, b.max)))
+                })
+        {
+            let start = index * PROJECTION_BLOCK_SEGMENTS;
+            let end = (start + PROJECTION_BLOCK_SEGMENTS).min(self.points.len() - 1);
+            for vertex in &self.points[start..=end] {
+                upper = upper.min(point.xz().distance(vertex.xz()));
+            }
+        }
         for (block_index, block) in self.projection_blocks.iter().enumerate() {
-            let lower = point.xz().clamp(block.min, block.max).distance(point.xz());
+            let lower_squared = point
+                .xz()
+                .clamp(block.min, block.max)
+                .distance_squared(point.xz());
             // Two metres covers floating-point roundoff in the bounded 20 km
             // authoring domain while still rejecting distant route blocks.
-            if lower > upper + 2. {
+            if lower_squared > (upper + 2.).powi(2) {
                 continue;
             }
             let start = block_index * PROJECTION_BLOCK_SEGMENTS;
@@ -755,6 +784,7 @@ mod tests {
         for track in [
             Track::default(),
             Track::from_json(include_str!("../content/tracks/valley.json")).unwrap(),
+            Track::from_json(include_str!("../content/tracks/city5300.json")).unwrap(),
             Track::metropolis().unwrap(),
             Track::hills().unwrap(),
         ] {
@@ -764,14 +794,9 @@ mod tests {
                 } else {
                     &track
                 };
-                let hills = matches!(path.definition.id.as_str(), "hills-01" | "hills-east-01");
                 assert_eq!(
                     path.projection_blocks.len(),
-                    if hills {
-                        (path.points.len() - 1).div_ceil(PROJECTION_BLOCK_SEGMENTS)
-                    } else {
-                        0
-                    }
+                    (path.points.len() - 1).div_ceil(PROJECTION_BLOCK_SEGMENTS)
                 );
                 for index in 0..=24 {
                     let station = path.length * index as f32 / 24.;

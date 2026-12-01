@@ -582,7 +582,7 @@ fn capture_mounted(mut capture: ResMut<MountedContact>, riders: Query<(&Recovery
     }
 }
 #[test]
-fn pedestrian_runner_and_wreck_contacts_apply_vertical_only_chassis_response() {
+fn live_pedestrians_crash_bikes_while_runners_and_wrecks_keep_ride_over() {
     use crate::sound::{AudioCue, Cue};
     for kind in ["pedestrian", "runner", "wreck"] {
         let mut app = game::tests::simulation();
@@ -622,7 +622,11 @@ fn pedestrian_runner_and_wreck_contacts_apply_vertical_only_chassis_response() {
                     Transform::from_translation(point),
                     Visibility::Visible,
                     RigidBody::KinematicPositionBased,
-                    Collider::capsule_y(0.6, 0.25),
+                    Collider::compound(vec![(
+                        Vec3::Y * 0.95,
+                        Quat::IDENTITY,
+                        Collider::capsule_y(0.6, 0.25),
+                    )]),
                 ))
                 .id()
         } else {
@@ -682,6 +686,15 @@ fn pedestrian_runner_and_wreck_contacts_apply_vertical_only_chassis_response() {
         app.world_mut()
             .write_message(recovery::SweptContact(owner, target));
         app.update();
+        if kind == "pedestrian" {
+            assert_eq!(
+                app.world().get::<Recovery>(owner).unwrap().stage,
+                RecoveryStage::Falling
+            );
+            assert!(!app.world().get::<crate::npc::Npc>(target).unwrap().active());
+            assert_eq!(app.world().get::<Rider>(owner).unwrap().hop_velocity, 0.);
+            continue;
+        }
         let runovers: Vec<_> = sounds
             .read(app.world().resource::<Messages<AudioCue>>())
             .filter(|cue| matches!(cue.kind, Cue::Runover | Cue::RunoverBike))

@@ -1,0 +1,4584 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "canonical_source": "README.md",
+  "repository": "ImadMashhood/RoadDash",
+  "project": {
+    "owner": "ImadMashhood",
+    "number": 2,
+    "id": "PVT_kwHOAqCU8c4BuJvM",
+    "url": "https://github.com/users/ImadMashhood/projects/2",
+    "visibility": "private",
+    "status": "verified",
+    "verified_item_count": 143
+  },
+  "counts": {
+    "verified_complete": 260,
+    "open_requirements": 392,
+    "work_packages": 143,
+    "new_issues": 129,
+    "reused_issues": 14
+  },
+  "work_packages": [
+    {
+      "key": "01/REG-RAGDOLL",
+      "part": "01",
+      "task_ids": [
+        "REG-RAGDOLL-01"
+      ],
+      "number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "01/AI",
+      "part": "01",
+      "task_ids": [
+        "AI-SHARED-SCAN-01",
+        "AI-HARD-01",
+        "AI-METRO-01",
+        "AI-ENGAGE-01",
+        "AI-QUEUE-02",
+        "AI-NORMAL-01",
+        "AI-11"
+      ],
+      "number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "title": "[Part 01] AI \u2014 remaining 7 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjI_o",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/ARCH",
+      "part": "01",
+      "task_ids": [
+        "ARCH-001",
+        "ARCH-002",
+        "ARCH-003",
+        "ARCH-007"
+      ],
+      "number": 70,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/70",
+      "title": "[Part 01] ARCH \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJA0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/CAST",
+      "part": "01",
+      "task_ids": [
+        "CAST-AI-01"
+      ],
+      "number": 71,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/71",
+      "title": "[Part 01] Use the approved portrait cast for race names, description-based equipment and distinct driving/combat traits",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJBk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/CRASHREF",
+      "part": "01",
+      "task_ids": [
+        "CRASHREF-004"
+      ],
+      "number": 72,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/72",
+      "title": "[Part 01] Extend original-crash coverage and establish trajectory parity before changing the default",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJCI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/CROSS",
+      "part": "01",
+      "task_ids": [
+        "CROSS-IMPACT-01"
+      ],
+      "number": 73,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/73",
+      "title": "[Part 01] Make live crossing actors and herd cattle crashable with ragdoll response",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJC4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "01/FEEL",
+      "part": "01",
+      "task_ids": [
+        "FEEL-DOWNED-01"
+      ],
+      "number": 74,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/74",
+      "title": "[Part 01] Broaden downed rider/wreck ride-over contact and double its hop height",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJD0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/FOOT",
+      "part": "01",
+      "task_ids": [
+        "FOOT-SPAWN-01"
+      ],
+      "number": 75,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/75",
+      "title": "[Part 01] Validate collision-clear get-up origins without moving legitimate rooftop/car-supported riders",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJEs",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/HILLS",
+      "part": "01",
+      "task_ids": [
+        "HILLS-ESCAPE-RETRY-01",
+        "HILLS-VERGE-ESCAPE-01"
+      ],
+      "number": 76,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/76",
+      "title": "[Part 01] HILLS \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJFY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/P01",
+      "part": "01",
+      "task_ids": [
+        "P01-003",
+        "P01-004",
+        "P01-006",
+        "P01-007",
+        "P01-009",
+        "P01-010",
+        "P01-011",
+        "P01-018"
+      ],
+      "number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "title": "[Part 01] P01 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJGw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/P03",
+      "part": "01",
+      "task_ids": [
+        "P03-010",
+        "P03-011",
+        "P03-020"
+      ],
+      "number": 78,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/78",
+      "title": "[Part 01] P03 \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJHc",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/P04",
+      "part": "01",
+      "task_ids": [
+        "P04-004",
+        "P04-008",
+        "P04-009",
+        "P04-014"
+      ],
+      "number": 79,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/79",
+      "title": "[Part 01] P04 \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJKE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/P06",
+      "part": "01",
+      "task_ids": [
+        "P06-006"
+      ],
+      "number": 80,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/80",
+      "title": "[Part 01] Add independent stamina, bike durability, balance/wobble, police-hit and bad-landing crash thresholds, and one authoritative `CrashStarted` event.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJK0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/PERF",
+      "part": "01",
+      "task_ids": [
+        "PERF-START-01"
+      ],
+      "number": 81,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/81",
+      "title": "[Part 01] Bound repeated AI static work and finish initial scene expansion before play",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJLM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RACE",
+      "part": "01",
+      "task_ids": [
+        "RACE-TIMING-LINES-01"
+      ],
+      "number": 82,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/82",
+      "title": "[Part 01] Use decorated timing lines and preserve solid braking run-out",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJLw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/REG-STATIC",
+      "part": "01",
+      "task_ids": [
+        "REG-STATIC-01"
+      ],
+      "number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "title": "[Part 01] Resolve the tracked Metropolis standalone static-chunk contact parity regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "01/RFU-AI",
+      "part": "01",
+      "task_ids": [
+        "RFU-AI-09",
+        "RFU-AI-10",
+        "RFU-AI-11"
+      ],
+      "number": 84,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/84",
+      "title": "[Part 01] RFU-AI \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMs",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-COMBAT",
+      "part": "01",
+      "task_ids": [
+        "RFU-COMBAT-02"
+      ],
+      "number": 85,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/85",
+      "title": "[Part 01] Assign five persistent fighters that pursue the next nonfighter ahead, drop downed targets immediately, and make all other rivals retaliate after confirmed contact",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJNY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-GROUND",
+      "part": "01",
+      "task_ids": [
+        "RFU-GROUND-01",
+        "RFU-GROUND-02",
+        "RFU-GROUND-03"
+      ],
+      "number": 86,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/86",
+      "title": "[Part 01] RFU-GROUND \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJOA",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-HILLS",
+      "part": "01",
+      "task_ids": [
+        "RFU-HILLS-02",
+        "RFU-HILLS-03",
+        "RFU-HILLS-04",
+        "RFU-HILLS-05",
+        "RFU-HILLS-06"
+      ],
+      "number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "title": "[Part 01] RFU-HILLS \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJOo",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-MOUNT",
+      "part": "01",
+      "task_ids": [
+        "RFU-MOUNT-01",
+        "RFU-MOUNT-02",
+        "RFU-MOUNT-03"
+      ],
+      "number": 88,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/88",
+      "title": "[Part 01] RFU-MOUNT \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJO4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-NPC",
+      "part": "01",
+      "task_ids": [
+        "RFU-NPC-02"
+      ],
+      "number": 89,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/89",
+      "title": "[Part 01] Make drive-through contact with walking pedestrians dependable",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJR4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-RACE",
+      "part": "01",
+      "task_ids": [
+        "RFU-RACE-HEALTH-01",
+        "RFU-RACE-03",
+        "RFU-RACE-04"
+      ],
+      "number": 90,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/90",
+      "title": "[Part 01] RFU-RACE \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJSg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-RENDER",
+      "part": "01",
+      "task_ids": [
+        "RFU-RENDER-01"
+      ],
+      "number": 91,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/91",
+      "title": "[Part 01] Keep following rivals visible near the chase camera",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJTQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-RIVER",
+      "part": "01",
+      "task_ids": [
+        "RFU-RIVER-02"
+      ],
+      "number": 92,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/92",
+      "title": "[Part 01] Raise the bridge river surface to roughly halfway up the canyon",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJTs",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-SKY",
+      "part": "01",
+      "task_ids": [
+        "RFU-SKY-05"
+      ],
+      "number": 93,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/93",
+      "title": "[Part 01] Put more spatial cloud banks into Hills, Metropolis and Valley",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJT8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-TRAFFIC",
+      "part": "01",
+      "task_ids": [
+        "RFU-TRAFFIC-03"
+      ],
+      "number": 94,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/94",
+      "title": "[Part 01] Make ordinary civilian cars encounter and pass slower Hills tractors and semitrailers",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJUY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RFU-WILD",
+      "part": "01",
+      "task_ids": [
+        "RFU-WILD-06"
+      ],
+      "number": 95,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/95",
+      "title": "[Part 01] Bring herds into view and give later Hills animal groups real road crossings",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJVM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/RIGHTS",
+      "part": "01",
+      "task_ids": [
+        "RIGHTS-006",
+        "RIGHTS-008",
+        "RIGHTS-009"
+      ],
+      "number": 96,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/96",
+      "title": "[Part 01] RIGHTS \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJVw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "01/V2",
+      "part": "01",
+      "task_ids": [
+        "V2-01-005",
+        "V2-01-006",
+        "V2-01-007",
+        "V2-01-008"
+      ],
+      "number": 97,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/97",
+      "title": "[Part 01] V2 \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJWU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "02/ANIM",
+      "part": "02",
+      "task_ids": [
+        "ANIM-02",
+        "ANIM-03",
+        "ANIM-04",
+        "ANIM-06",
+        "ANIM-16"
+      ],
+      "number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "title": "[Part 02] ANIM \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJXs",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "02 Animation study",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "02/ARCH",
+      "part": "02",
+      "task_ids": [
+        "ARCH-006"
+      ],
+      "number": 99,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/99",
+      "title": "[Part 02] Define evidence/classic-reference/new-design/rights/QA catalog fields; keep original-source observations distinct from new stats/unlocks/visuals.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJaU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "02 Animation study",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "02/MENU",
+      "part": "02",
+      "task_ids": [
+        "MENU-RIDER-01"
+      ],
+      "number": 100,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/100",
+      "title": "[Part 02] Deferred: the user rejected the replacement trials and restored the shipped rider; a new model is not an active deliverable",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJbg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "02 Animation study",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "02/P11",
+      "part": "02",
+      "task_ids": [
+        "P11-003",
+        "P11-006"
+      ],
+      "number": 101,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/101",
+      "title": "[Part 02] P11 \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJcU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "02 Animation study",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "02/V2",
+      "part": "02",
+      "task_ids": [
+        "V2-02-001",
+        "V2-02-002",
+        "V2-02-003",
+        "V2-02-005",
+        "V2-02-006",
+        "V2-02-007",
+        "V2-02-008"
+      ],
+      "number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "title": "[Part 02] V2 \u2014 remaining 7 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJc0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "02 Animation study",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/ANIM",
+      "part": "03",
+      "task_ids": [
+        "ANIM-09"
+      ],
+      "number": 103,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/103",
+      "title": "[Part 03] Finish native full-body animation acceptance",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJdQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/ART",
+      "part": "03",
+      "task_ids": [
+        "ART-02",
+        "ART-04"
+      ],
+      "number": 104,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/104",
+      "title": "[Part 03] ART \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJeE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/COMBAT",
+      "part": "03",
+      "task_ids": [
+        "COMBAT-FEEL-01"
+      ],
+      "number": 105,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/105",
+      "title": "[Part 03] Synchronize strikes to visible contact keyframes and review impact feel/audio",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJeg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/FEEL",
+      "part": "03",
+      "task_ids": [
+        "FEEL-LEAN-01"
+      ],
+      "number": 106,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/106",
+      "title": "[Part 03] Show whole-body inward rider weight, coordinated shoulder/arm lean, inside knee and high-speed rival corner bank",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJfM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/FOOT",
+      "part": "03",
+      "task_ids": [
+        "FOOT-003",
+        "FOOT-008"
+      ],
+      "number": 107,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/107",
+      "title": "[Part 03] FOOT \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJf8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/P05",
+      "part": "03",
+      "task_ids": [
+        "P05-006"
+      ],
+      "number": 108,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/108",
+      "title": "[Part 03] Implement idle/lean/punch/kick/hit/stagger animation states, input buffering/priorities, anti-spam, and gameplay-owned timing",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJgc",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/P06",
+      "part": "03",
+      "task_ids": [
+        "P06-008",
+        "P06-009",
+        "P06-010",
+        "P06-012",
+        "P06-013"
+      ],
+      "number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "title": "[Part 03] P06 \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJiI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/P11",
+      "part": "03",
+      "task_ids": [
+        "P11-008"
+      ],
+      "number": 110,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/110",
+      "title": "[Part 03] Animate riding, fighting, crash, walking, and remount through a production rig; add lightweight animal animation/AI and safe cliff recovery.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJiw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/RAG",
+      "part": "03",
+      "task_ids": [
+        "RAG-B-01",
+        "RAG-B-02",
+        "RAG-B-03",
+        "RAG-05",
+        "RAG-06"
+      ],
+      "number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "title": "[Part 03] RAG \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJjA",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/RIGHTS",
+      "part": "03",
+      "task_ids": [
+        "RIGHTS-012"
+      ],
+      "number": 112,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/112",
+      "title": "[Part 03] Sessions 16-18: manual foot movement, optional assist, foot finish, remount, no softlocks.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJjc",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "03/V2",
+      "part": "03",
+      "task_ids": [
+        "V2-03-001",
+        "V2-03-002",
+        "V2-03-003",
+        "V2-03-004",
+        "V2-03-005",
+        "V2-03-006",
+        "V2-03-007",
+        "V2-03-008"
+      ],
+      "number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "title": "[Part 03] V2 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJj8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/ARCH",
+      "part": "04",
+      "task_ids": [
+        "ARCH-005"
+      ],
+      "number": 114,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/114",
+      "title": "[Part 04] Author track bundles containing road, ordered checkpoints, spawn groups, props/LOD, original source art, runtime GLB, and separate collider GLB.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJks",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/CITY",
+      "part": "04",
+      "task_ids": [
+        "CITY-WIDTH-01",
+        "CITY-CIVIC-01",
+        "CITY-WALK-02"
+      ],
+      "number": 115,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/115",
+      "title": "[Part 04] CITY \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJlQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/ELEVATION",
+      "part": "04",
+      "task_ids": [
+        "ELEVATION-01"
+      ],
+      "number": 116,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/116",
+      "title": "[Part 04] Make Metropolis elevation moderately more pronounced",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJmU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/ENV",
+      "part": "04",
+      "task_ids": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003",
+        "ENV-005",
+        "ENV-007"
+      ],
+      "number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "title": "[Part 04] ENV \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJnM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/KIT",
+      "part": "04",
+      "task_ids": [
+        "KIT-03"
+      ],
+      "number": 118,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/118",
+      "title": "[Part 04] Finish Valley infill skins and bespoke role geometry",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJnk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/LAYOUT",
+      "part": "04",
+      "task_ids": [
+        "LAYOUT-05",
+        "LAYOUT-04",
+        "LAYOUT-03",
+        "LAYOUT-02",
+        "LAYOUT-01"
+      ],
+      "number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "title": "[Part 04] LAYOUT \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJrA",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/LOD",
+      "part": "04",
+      "task_ids": [
+        "LOD-03"
+      ],
+      "number": 120,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/120",
+      "title": "[Part 04] Match distant facade identity and extend direct fades to optional City Run",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJro",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/MESH",
+      "part": "04",
+      "task_ids": [
+        "MESH-01",
+        "MESH-02"
+      ],
+      "number": 121,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/121",
+      "title": "[Part 04] MESH \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJsQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/P02",
+      "part": "04",
+      "task_ids": [
+        "P02-004"
+      ],
+      "number": 122,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/122",
+      "title": "[Part 04] Replace the generated flat polyline with an authorable Catmull-Rom/Bezier centerline supporting widths, banking, elevation, sectors, and optional route splits/merges.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJtM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/P11",
+      "part": "04",
+      "task_ids": [
+        "P11-002",
+        "P11-004",
+        "P11-005"
+      ],
+      "number": 123,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/123",
+      "title": "[Part 04] P11 \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJt0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/PALETTE",
+      "part": "04",
+      "task_ids": [
+        "PALETTE-01"
+      ],
+      "number": 124,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/124",
+      "title": "[Part 04] Extend Metropolis beyond its twelve source-mapped facade families with curated city-district pools",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJuQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/RIGHTS",
+      "part": "04",
+      "task_ids": [
+        "RIGHTS-007"
+      ],
+      "number": 125,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/125",
+      "title": "[Part 04] Sessions 03-04: spline mesh/collision road and valid start/finish/checkpoint gates.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJu0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/ROUTE",
+      "part": "04",
+      "task_ids": [
+        "ROUTE-SPLIT-01"
+      ],
+      "number": 126,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/126",
+      "title": "[Part 04] Integrate the accepted single split/rejoin into the extended city in a later implementation step",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJvY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/V2",
+      "part": "04",
+      "task_ids": [
+        "V2-04-001",
+        "V2-04-002",
+        "V2-04-003",
+        "V2-04-004",
+        "V2-04-006",
+        "V2-04-007"
+      ],
+      "number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "title": "[Part 04] V2 \u2014 remaining 6 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJv8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/VIS",
+      "part": "04",
+      "task_ids": [
+        "VIS-DEPTH-02"
+      ],
+      "number": 128,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/128",
+      "title": "[Part 04] Evaluate a deeper Metropolis storefront pilot",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJwg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "04/WORLD",
+      "part": "04",
+      "task_ids": [
+        "WORLD-EXTEND-01"
+      ],
+      "number": 129,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/129",
+      "title": "[Part 04] Bake an accepted extended farm-to-city map in a later implementation step",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJzg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "04 Buildings",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "05/DESTRUCTION",
+      "part": "05",
+      "task_ids": [
+        "DESTRUCTION-02"
+      ],
+      "number": 130,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/130",
+      "title": "[Part 05] Author dedicated broken prop variants and review damage readability",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJz4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "05/ENV",
+      "part": "05",
+      "task_ids": [
+        "ENV-004"
+      ],
+      "number": 131,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/131",
+      "title": "[Part 05] E3: place memorable landmarks plus interactive fences, cows, cars, rocks, and tractors; make encounters readable rather than unavoidable surprise spawns.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ0Q",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "05/MAT",
+      "part": "05",
+      "task_ids": [
+        "MAT-03",
+        "MAT-02"
+      ],
+      "number": 132,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/132",
+      "title": "[Part 05] MAT \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ00",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "05/V2",
+      "part": "05",
+      "task_ids": [
+        "V2-05-001",
+        "V2-05-002",
+        "V2-05-003",
+        "V2-05-004",
+        "V2-05-005"
+      ],
+      "number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "title": "[Part 05] V2 \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ1c",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "05/WORLDART",
+      "part": "05",
+      "task_ids": [
+        "WORLDART-01"
+      ],
+      "number": 134,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/134",
+      "title": "[Part 05] Rebuild the world art around the confirmed 3D Come Bye direction and measured property plan",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ18",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/CITY",
+      "part": "06",
+      "task_ids": [
+        "CITY-LIFE-02"
+      ],
+      "number": 135,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/135",
+      "title": "[Part 06] Increase only urban traffic/pedestrian density and eliminate kinematic recycle-speed spikes",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ2M",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/COURSE",
+      "part": "06",
+      "task_ids": [
+        "COURSE-TERRAIN-01",
+        "COURSE-CROSSING-01"
+      ],
+      "number": 136,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/136",
+      "title": "[Part 06] COURSE \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ24",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/CROP",
+      "part": "06",
+      "task_ids": [
+        "CROP-TRAIL-01"
+      ],
+      "number": 137,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/137",
+      "title": "[Part 06] Add farm crops with animated persistent crash, walking and driving deformation",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ3g",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/ENV",
+      "part": "06",
+      "task_ids": [
+        "ENV-008"
+      ],
+      "number": 138,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/138",
+      "title": "[Part 06] Implement cow grazing/startled/turn/cross/react states with simple critical collision proxies; animal ragdolls remain optional cosmetics.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ4Y",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/HILLS",
+      "part": "06",
+      "task_ids": [
+        "HILLS-TREE-LOD-02",
+        "HILLS-BRIDGE-FLOOR-01",
+        "HILLS-HERD-04",
+        "HILLS-HERD-03",
+        "HILLS-SURFACE-POLISH-01",
+        "HILLS-MEADOW-01",
+        "HILLS-POLISH-02",
+        "HILLS-CATTLE-01",
+        "HILLS-TOWN-01",
+        "HILLS-10",
+        "HILLS-07",
+        "HILLS-08",
+        "HILLS-09",
+        "HILLS-04",
+        "HILLS-05",
+        "HILLS-06",
+        "HILLS-01",
+        "HILLS-02",
+        "HILLS-03"
+      ],
+      "number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "title": "[Part 06] HILLS \u2014 remaining 19 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ7I",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/NPC",
+      "part": "06",
+      "task_ids": [
+        "NPC-SEAMS-01"
+      ],
+      "number": 140,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/140",
+      "title": "[Part 06] Repair civilian source binds/weights and visible segment seams",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ7s",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/P08",
+      "part": "06",
+      "task_ids": [
+        "P08-005"
+      ],
+      "number": 141,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/141",
+      "title": "[Part 06] Add traffic gap keeping, braking, lane changes/intersections, and obstacle rerouting.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ8Y",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/POLISH",
+      "part": "06",
+      "task_ids": [
+        "POLISH-ROAD-01"
+      ],
+      "number": 142,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/142",
+      "title": "[Part 06] Compare render-only Hills asphalt materials for readable road texture at speed",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ9E",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/RFU-CITY",
+      "part": "06",
+      "task_ids": [
+        "RFU-CITY-02",
+        "RFU-CITY-03",
+        "RFU-CITY-04"
+      ],
+      "number": 143,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/143",
+      "title": "[Part 06] RFU-CITY \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ9s",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/RFU-HILLS",
+      "part": "06",
+      "task_ids": [
+        "RFU-HILLS-WOODLAND-01"
+      ],
+      "number": 144,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/144",
+      "title": "[Part 06] Populate distant Hills slopes with batched woodland",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ-g",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/SCENERY",
+      "part": "06",
+      "task_ids": [
+        "SCENERY-LOD-01"
+      ],
+      "number": 145,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/145",
+      "title": "[Part 06] Add tiered tree, rock, and small scenery meshes",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ-4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/SCENIC",
+      "part": "06",
+      "task_ids": [
+        "SCENIC-HORIZON-01"
+      ],
+      "number": 146,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/146",
+      "title": "[Part 06] Give the courses distant skylines and ridges, with fuller Hills meadow and woodland",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJ_w",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "06/V2",
+      "part": "06",
+      "task_ids": [
+        "V2-06-001",
+        "V2-06-002",
+        "V2-06-003",
+        "V2-06-004",
+        "V2-06-005",
+        "V2-06-006",
+        "V2-06-007",
+        "V2-06-008"
+      ],
+      "number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "title": "[Part 06] V2 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKAU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/AI",
+      "part": "07",
+      "task_ids": [
+        "AI-NEARBY-FIGHT-01"
+      ],
+      "number": 148,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/148",
+      "title": "[Part 07] Increase nearby offline rival combat",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKA0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "07/ARCH",
+      "part": "07",
+      "task_ids": [
+        "ARCH-004"
+      ],
+      "number": 149,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/149",
+      "title": "[Part 07] Define weapon timing/range/stamina/damage/stagger/knockback/pickup data and bike class/mass/top speed/torque/grip/lean/durability/visual-asset data as authored files.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKEI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/COMBAT",
+      "part": "07",
+      "task_ids": [
+        "COMBAT-CONDITION-01"
+      ],
+      "number": 150,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/150",
+      "title": "[Part 07] Apply authored bike and rider condition damage to confirmed strikes",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKE8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/FEEL",
+      "part": "07",
+      "task_ids": [
+        "FEEL-WEAPON-01",
+        "FEEL-HIT-01"
+      ],
+      "number": 151,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/151",
+      "title": "[Part 07] FEEL \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKFo",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/P05",
+      "part": "07",
+      "task_ids": [
+        "P05-004",
+        "P05-005",
+        "P05-007",
+        "P05-008"
+      ],
+      "number": 152,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/152",
+      "title": "[Part 07] P05 \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKGE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/RIGHTS",
+      "part": "07",
+      "task_ids": [
+        "RIGHTS-011"
+      ],
+      "number": 153,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/153",
+      "title": "[Part 07] Sessions 13-15: punches/kicks, timing/range/stagger validation.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKGo",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "07/V2",
+      "part": "07",
+      "task_ids": [
+        "V2-07-001",
+        "V2-07-002",
+        "V2-07-003",
+        "V2-07-004"
+      ],
+      "number": 154,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/154",
+      "title": "[Part 07] V2 \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKHc",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "07 Combat",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "08/P08",
+      "part": "08",
+      "task_ids": [
+        "P08-004",
+        "P08-009"
+      ],
+      "number": 155,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/155",
+      "title": "[Part 08] P08 \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKH0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "08 Police",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "08/POLICE",
+      "part": "08",
+      "task_ids": [
+        "POLICE-REINTRO-01",
+        "POLICE-ART-01"
+      ],
+      "number": 156,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/156",
+      "title": "[Part 08] POLICE \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKIs",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "08 Police",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "08/RIGHTS",
+      "part": "08",
+      "task_ids": [
+        "RIGHTS-014"
+      ],
+      "number": 157,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/157",
+      "title": "[Part 08] Sessions 23-24: police, town/farm/cliff audio zones, placeholder soundscape.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKJg",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "08 Police",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "08/V2",
+      "part": "08",
+      "task_ids": [
+        "V2-08-001",
+        "V2-08-002",
+        "V2-08-003",
+        "V2-08-004",
+        "V2-08-005",
+        "V2-08-006"
+      ],
+      "number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "title": "[Part 08] V2 \u2014 remaining 6 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKJ4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "08 Police",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/ENV",
+      "part": "09",
+      "task_ids": [
+        "ENV-009"
+      ],
+      "number": 159,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/159",
+      "title": "[Part 09] Verify a distinct silhouette/encounter every 10-25 s at 100-220 km/h and recognizable locations without reading the HUD; record the on-foot hazard audit and frame times.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKNk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/P02",
+      "part": "09",
+      "task_ids": [
+        "P02-010",
+        "P02-011"
+      ],
+      "number": 160,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/160",
+      "title": "[Part 09] P02 \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKOY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/P07",
+      "part": "09",
+      "task_ids": [
+        "P07-003",
+        "P07-004",
+        "P07-005",
+        "P07-006",
+        "P07-008",
+        "P07-009"
+      ],
+      "number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "title": "[Part 09] P07 \u2014 remaining 6 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKO0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/P08",
+      "part": "09",
+      "task_ids": [
+        "P08-003",
+        "P08-008"
+      ],
+      "number": 162,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/162",
+      "title": "[Part 09] P08 \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKPY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/P09",
+      "part": "09",
+      "task_ids": [
+        "P09-AUTO-01",
+        "P09-001",
+        "P09-002",
+        "P09-003",
+        "P09-004",
+        "P09-005",
+        "P09-006",
+        "P09-007"
+      ],
+      "number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "title": "[Part 09] P09 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKQE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "09/RIGHTS",
+      "part": "09",
+      "task_ids": [
+        "RIGHTS-010",
+        "RIGHTS-013",
+        "RIGHTS-015"
+      ],
+      "number": 164,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/164",
+      "title": "[Part 09] RIGHTS \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKQk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "09 Slice gate",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "10/ARCH",
+      "part": "10",
+      "task_ids": [
+        "ARCH-008"
+      ],
+      "number": 165,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/165",
+      "title": "[Part 10] Document snapshot/prediction/reconciliation assumptions and clock offsets; do not require cross-machine bit-identical physics or replicate individual cosmetic fragments.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKRQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "10 Network spike",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "10/P06",
+      "part": "10",
+      "task_ids": [
+        "P06-011"
+      ],
+      "number": 166,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/166",
+      "title": "[Part 10] Separate simulation-critical colliders from cosmetic debris; budget ragdoll bodies/joints and avoid per-fragment replication.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKSU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "10 Network spike",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "10/P10",
+      "part": "10",
+      "task_ids": [
+        "P10-001",
+        "P10-002",
+        "P10-003",
+        "P10-004",
+        "P10-005",
+        "P10-006",
+        "P10-007"
+      ],
+      "number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "title": "[Part 10] P10 \u2014 remaining 7 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKTM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "10 Network spike",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "10/RIGHTS",
+      "part": "10",
+      "task_ids": [
+        "RIGHTS-016"
+      ],
+      "number": 168,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/168",
+      "title": "[Part 10] Sessions 28-30: reproducible two-client/server Lightyear spike and 100 ms test report.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKTk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "10 Network spike",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "11/P11",
+      "part": "11",
+      "task_ids": [
+        "P11-009",
+        "P11-010"
+      ],
+      "number": 169,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/169",
+      "title": "[Part 11] P11 \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKWU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "11 Art acceptance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "11/PERF",
+      "part": "11",
+      "task_ids": [
+        "PERF-08"
+      ],
+      "number": 170,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/170",
+      "title": "[Part 11] Profile and optimize the measured low-FPS bottleneck on the user's hardware",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKW0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "11 Art acceptance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "12/P07",
+      "part": "12",
+      "task_ids": [
+        "P07-007"
+      ],
+      "number": 171,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/171",
+      "title": "[Part 12] Add penalties, practice/free-ride, best records per class/track, and data-driven race length/AI/traffic/police/difficulty settings.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKXE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "12 Career",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "12/P12",
+      "part": "12",
+      "task_ids": [
+        "P12-003",
+        "P12-004",
+        "P12-005",
+        "P12-006",
+        "P12-007",
+        "P12-008"
+      ],
+      "number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "title": "[Part 12] P12 \u2014 remaining 6 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKX8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "12 Career",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "13/DEMO",
+      "part": "13",
+      "task_ids": [
+        "DEMO-VOICE-01"
+      ],
+      "number": 173,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/173",
+      "title": "[Part 13] Add proximity voice to player-hosted online races",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKYU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "13 Online",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "13/FOOT",
+      "part": "13",
+      "task_ids": [
+        "FOOT-009"
+      ],
+      "number": 174,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/174",
+      "title": "[Part 13] Disconnect while on foot -> reconnect/AI timeout preserves authoritative rider/bike state and results.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKZQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "13 Online",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "13/ONLINE",
+      "part": "13",
+      "task_ids": [
+        "ONLINE-PLAY-01"
+      ],
+      "number": 175,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/175",
+      "title": "[Part 13] Implement player-hosted races with Host/Join codes, public/private custom lobbies and map selection, and Quick Play joining an available measured RTT <=250ms lobby or becoming host otherwise",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKZ0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "13 Online",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "13/P13",
+      "part": "13",
+      "task_ids": [
+        "P13-001",
+        "P13-002",
+        "P13-003",
+        "P13-004",
+        "P13-005",
+        "P13-006",
+        "P13-007",
+        "P13-008",
+        "P13-009"
+      ],
+      "number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "title": "[Part 13] P13 \u2014 remaining 9 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKaM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "13 Online",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "14/AI",
+      "part": "14",
+      "task_ids": [
+        "AI-03"
+      ],
+      "number": 177,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/177",
+      "title": "[Part 14] Extend original AI parity to all career levels, full three-axis relationships/events, seeded career speed jitter and rubber-band tables",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKaw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "14 Content",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "14/P14",
+      "part": "14",
+      "task_ids": [
+        "P14-001",
+        "P14-002",
+        "P14-003",
+        "P14-004",
+        "P14-005",
+        "P14-006",
+        "P14-007",
+        "P14-008"
+      ],
+      "number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "title": "[Part 14] P14 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKbY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "14 Content",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/AUDIO",
+      "part": "15",
+      "task_ids": [
+        "AUDIO-001",
+        "AUDIO-002",
+        "AUDIO-003",
+        "AUDIO-004",
+        "AUDIO-005",
+        "AUDIO-006",
+        "AUDIO-007",
+        "AUDIO-008",
+        "AUDIO-009",
+        "AUDIO-010",
+        "AUDIO-011",
+        "AUDIO-IMPACT-01",
+        "AUDIO-012",
+        "AUDIO-013"
+      ],
+      "number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "title": "[Part 15] AUDIO \u2014 remaining 14 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKd8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/DEMO",
+      "part": "15",
+      "task_ids": [
+        "DEMO-ROAD-FX-01"
+      ],
+      "number": 180,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/180",
+      "title": "[Part 15] Add surface-driven tire spray, location cues and recorded race sound",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKeo",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/FX",
+      "part": "15",
+      "task_ids": [
+        "FX-SAND-PLUME-01"
+      ],
+      "number": 181,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/181",
+      "title": "[Part 15] Fade horizontally drifting sand and show rear-wheel kickback on loose surfaces",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKfY",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/P15",
+      "part": "15",
+      "task_ids": [
+        "P15-003",
+        "P15-004",
+        "P15-005",
+        "P15-006",
+        "P15-007",
+        "P15-008",
+        "P15-009"
+      ],
+      "number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "title": "[Part 15] P15 \u2014 remaining 7 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKf8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/POLISH",
+      "part": "15",
+      "task_ids": [
+        "POLISH-GRID-01",
+        "POLISH-POST-FX-01",
+        "POLISH-EXTERNAL-01"
+      ],
+      "number": 183,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/183",
+      "title": "[Part 15] POLISH \u2014 remaining 3 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKgU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/RACE",
+      "part": "15",
+      "task_ids": [
+        "RACE-MIX-HUD-01"
+      ],
+      "number": 184,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/184",
+      "title": "[Part 15] Replace the race HUD, soften wind, and add low-RPM traffic audio",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKgw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/RFU-RACE",
+      "part": "15",
+      "task_ids": [
+        "RFU-RACE-RESULTS-01"
+      ],
+      "number": 185,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/185",
+      "title": "[Part 15] Show all offline race standings and allow observing the remaining racers",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKhw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/UI",
+      "part": "15",
+      "task_ids": [
+        "UI-CITY-TOUR-01",
+        "UI-RETRO-BG-01",
+        "UI-02",
+        "UI-05"
+      ],
+      "number": 186,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/186",
+      "title": "[Part 15] UI \u2014 remaining 4 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKiI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "15/VIS",
+      "part": "15",
+      "task_ids": [
+        "VIS-DEPTH-01"
+      ],
+      "number": 187,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/187",
+      "title": "[Part 15] Evaluate contact shadows and a depth-oriented daylight grade",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKi0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/ART",
+      "part": "16",
+      "task_ids": [
+        "ART-05"
+      ],
+      "number": 188,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/188",
+      "title": "[Part 16] Author distance LODs and validate the detailed rider/bike budget on more hardware",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKjk",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/BASE",
+      "part": "16",
+      "task_ids": [
+        "BASE-001",
+        "BASE-002"
+      ],
+      "number": 189,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/189",
+      "title": "[Part 16] BASE \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKm8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/ENV",
+      "part": "16",
+      "task_ids": [
+        "ENV-006"
+      ],
+      "number": 190,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/190",
+      "title": "[Part 16] E5: stream/LOD by visibility/distance without unloading or hiding authoritative hazards.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKng",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/NFR",
+      "part": "16",
+      "task_ids": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "number": 191,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/191",
+      "title": "[Part 16] NFR \u2014 remaining 2 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKoE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/P08",
+      "part": "16",
+      "task_ids": [
+        "P08-007"
+      ],
+      "number": 192,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/192",
+      "title": "[Part 16] Budget active racers/cars/police by visibility and distance; perception 5-15 Hz, controls 60 Hz, safe spawn/despawn outside view.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKo0",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/P11",
+      "part": "16",
+      "task_ids": [
+        "P11-007"
+      ],
+      "number": 193,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/193",
+      "title": "[Part 16] Give every scenery family LOD, collision, and audio metadata; reveal recognizable landmarks or encounters every 10-25 s without hidden active hazards/pop-in.",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKpQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/P16",
+      "part": "16",
+      "task_ids": [
+        "P16-003",
+        "P16-004",
+        "P16-005",
+        "P16-006",
+        "P16-007",
+        "P16-008",
+        "P16-009",
+        "P16-010"
+      ],
+      "number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "title": "[Part 16] P16 \u2014 remaining 8 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKp4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "16/PERF",
+      "part": "16",
+      "task_ids": [
+        "PERF-ALLMAP-01"
+      ],
+      "number": 195,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/195",
+      "title": "[Part 16] Reduce measured recurring CPU/render work across Hills, Metropolis, Valley and City Run",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKqQ",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "16/RIGHTS",
+      "part": "16",
+      "task_ids": [
+        "RIGHTS-001",
+        "RIGHTS-002",
+        "RIGHTS-003",
+        "RIGHTS-004",
+        "RIGHTS-005"
+      ],
+      "number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "title": "[Part 16] RIGHTS \u2014 remaining 5 requirements",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKrM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/25",
+      "part": "01",
+      "parts": [
+        "01",
+        "16"
+      ],
+      "task_ids": [
+        "RFU-PERF-01",
+        "RFU-PERF-02",
+        "RFU-PERF-03",
+        "RFU-PERF-04",
+        "RFU-PERF-05"
+      ],
+      "number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "title": "perf: reduce Metropolis and Hills loading times and runtime stutter",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKr8",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "existing/26",
+      "part": "01",
+      "parts": [
+        "01"
+      ],
+      "task_ids": [
+        "RFU-AI-01",
+        "RFU-AI-02",
+        "RFU-AI-06",
+        "RFU-AI-08"
+      ],
+      "number": 26,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/26",
+      "title": "fix(ai): investigate racer queuing and killer speed-matching deadlocks",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKso",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "existing/27",
+      "part": "06",
+      "parts": [
+        "06"
+      ],
+      "task_ids": [
+        "RFU-TRAF-01",
+        "RFU-TRAF-02",
+        "RFU-TRAF-03",
+        "RFU-TRAF-04"
+      ],
+      "number": 27,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/27",
+      "title": "feat(traffic): allow civilian vehicles to overtake tractors and trucks",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKvM",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/28",
+      "part": "03",
+      "parts": [
+        "03"
+      ],
+      "task_ids": [
+        "RFU-MOVE-01",
+        "RFU-MOVE-02"
+      ],
+      "number": 28,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/28",
+      "title": "fix(movement): urgent terrain-aware running and correct reverse steering",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKvo",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/29",
+      "part": "01",
+      "parts": [
+        "01"
+      ],
+      "task_ids": [
+        "RFU-SURF-01",
+        "RFU-SURF-02",
+        "RFU-SURF-03"
+      ],
+      "number": 29,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/29",
+      "title": "feat(handling): make sand impose the strongest terrain speed penalty",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKwc",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "existing/30",
+      "part": "06",
+      "parts": [
+        "06"
+      ],
+      "task_ids": [
+        "RFU-SKY-01",
+        "RFU-SKY-02",
+        "RFU-SKY-03",
+        "RFU-SKY-04"
+      ],
+      "number": 30,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/30",
+      "title": "feat(atmosphere): review Metropolis volumetric clouds and birds within performance budgets",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKxE",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/31",
+      "part": "05",
+      "parts": [
+        "05",
+        "06"
+      ],
+      "task_ids": [
+        "RFU-WORLD-01",
+        "RFU-WORLD-02",
+        "RFU-WORLD-03",
+        "RFU-WORLD-04",
+        "RFU-WORLD-05",
+        "RFU-WORLD-06",
+        "RFU-WORLD-07"
+      ],
+      "number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "title": "feat(world): enrich Hills and western scenery, raise river and improve terrain blending",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKxw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/32",
+      "part": "05",
+      "parts": [
+        "05",
+        "06"
+      ],
+      "task_ids": [
+        "RFU-WILD-01",
+        "RFU-WILD-02",
+        "RFU-WILD-03",
+        "RFU-WILD-04",
+        "RFU-WILD-05"
+      ],
+      "number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "title": "feat(wildlife): add wild horse and bison herds to desert Hills",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKyU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "05 Props",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/33",
+      "part": "01",
+      "parts": [
+        "01",
+        "05",
+        "06"
+      ],
+      "task_ids": [
+        "RFU-RAIL-01",
+        "RFU-RAIL-02",
+        "RFU-RAIL-03",
+        "RFU-RAIL-04",
+        "RFU-RAIL-05"
+      ],
+      "number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "title": "fix(guardrails): ground supports, add re-entry gaps and turn-side terminals",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKy4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Queued"
+      }
+    },
+    {
+      "key": "existing/37",
+      "part": "01",
+      "parts": [
+        "01"
+      ],
+      "task_ids": [
+        "RFU-ENGINE-01",
+        "RFU-ENGINE-02",
+        "RFU-ENGINE-03"
+      ],
+      "number": 37,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/37",
+      "title": "Upgrade Bevy to 0.20 with compatible physics, shaders, and regression verification",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKzU",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      }
+    },
+    {
+      "key": "existing/40",
+      "part": "16",
+      "parts": [
+        "16"
+      ],
+      "task_ids": [
+        "RFU-PERF-06",
+        "RFU-PERF-07"
+      ],
+      "number": 40,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/40",
+      "title": "Profile four independent performance candidates and merge the measured winner",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjKz4",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "16 QA and performance",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/41",
+      "part": "03",
+      "parts": [
+        "03"
+      ],
+      "task_ids": [
+        "RFU-MOVE-05",
+        "RFU-MOVE-06"
+      ],
+      "number": 41,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/41",
+      "title": "Correct the urgent running pose and forward-facing hands",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjK0o",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "03 Animation runtime",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/42",
+      "part": "15",
+      "parts": [
+        "15"
+      ],
+      "task_ids": [
+        "RFU-FX-01",
+        "RFU-FX-02",
+        "RFU-FX-03",
+        "RFU-FX-04"
+      ],
+      "number": 42,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/42",
+      "title": "Add bounded map-specific heat, sand and city effects",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjK38",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "15 Presentation",
+        "Execution": "Deferred"
+      }
+    },
+    {
+      "key": "existing/43",
+      "part": "06",
+      "parts": [
+        "06"
+      ],
+      "task_ids": [
+        "RFU-CITY-01"
+      ],
+      "number": 43,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/43",
+      "title": "Increase Metropolis sidewalk life and variety without crowd stalls",
+      "reused": true,
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjK48",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "06 World life",
+        "Execution": "Deferred"
+      }
+    }
+  ],
+  "tasks": {
+    "AI-03": {
+      "issue_number": 177,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/177",
+      "package_key": "14/AI"
+    },
+    "AI-11": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-ENGAGE-01": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-HARD-01": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-METRO-01": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-NEARBY-FIGHT-01": {
+      "issue_number": 148,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/148",
+      "package_key": "07/AI"
+    },
+    "AI-NORMAL-01": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-QUEUE-02": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "AI-SHARED-SCAN-01": {
+      "issue_number": 69,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/69",
+      "package_key": "01/AI"
+    },
+    "ANIM-02": {
+      "issue_number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "package_key": "02/ANIM"
+    },
+    "ANIM-03": {
+      "issue_number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "package_key": "02/ANIM"
+    },
+    "ANIM-04": {
+      "issue_number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "package_key": "02/ANIM"
+    },
+    "ANIM-06": {
+      "issue_number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "package_key": "02/ANIM"
+    },
+    "ANIM-09": {
+      "issue_number": 103,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/103",
+      "package_key": "03/ANIM"
+    },
+    "ANIM-16": {
+      "issue_number": 98,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/98",
+      "package_key": "02/ANIM"
+    },
+    "ARCH-001": {
+      "issue_number": 70,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/70",
+      "package_key": "01/ARCH"
+    },
+    "ARCH-002": {
+      "issue_number": 70,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/70",
+      "package_key": "01/ARCH"
+    },
+    "ARCH-003": {
+      "issue_number": 70,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/70",
+      "package_key": "01/ARCH"
+    },
+    "ARCH-004": {
+      "issue_number": 149,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/149",
+      "package_key": "07/ARCH"
+    },
+    "ARCH-005": {
+      "issue_number": 114,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/114",
+      "package_key": "04/ARCH"
+    },
+    "ARCH-006": {
+      "issue_number": 99,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/99",
+      "package_key": "02/ARCH"
+    },
+    "ARCH-007": {
+      "issue_number": 70,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/70",
+      "package_key": "01/ARCH"
+    },
+    "ARCH-008": {
+      "issue_number": 165,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/165",
+      "package_key": "10/ARCH"
+    },
+    "ART-02": {
+      "issue_number": 104,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/104",
+      "package_key": "03/ART"
+    },
+    "ART-04": {
+      "issue_number": 104,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/104",
+      "package_key": "03/ART"
+    },
+    "ART-05": {
+      "issue_number": 188,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/188",
+      "package_key": "16/ART"
+    },
+    "AUDIO-001": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-002": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-003": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-004": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-005": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-006": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-007": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-008": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-009": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-010": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-011": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-012": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-013": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "AUDIO-IMPACT-01": {
+      "issue_number": 179,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/179",
+      "package_key": "15/AUDIO"
+    },
+    "BASE-001": {
+      "issue_number": 189,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/189",
+      "package_key": "16/BASE"
+    },
+    "BASE-002": {
+      "issue_number": 189,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/189",
+      "package_key": "16/BASE"
+    },
+    "CAST-AI-01": {
+      "issue_number": 71,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/71",
+      "package_key": "01/CAST"
+    },
+    "CITY-CIVIC-01": {
+      "issue_number": 115,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/115",
+      "package_key": "04/CITY"
+    },
+    "CITY-LIFE-02": {
+      "issue_number": 135,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/135",
+      "package_key": "06/CITY"
+    },
+    "CITY-WALK-02": {
+      "issue_number": 115,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/115",
+      "package_key": "04/CITY"
+    },
+    "CITY-WIDTH-01": {
+      "issue_number": 115,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/115",
+      "package_key": "04/CITY"
+    },
+    "COMBAT-CONDITION-01": {
+      "issue_number": 150,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/150",
+      "package_key": "07/COMBAT"
+    },
+    "COMBAT-FEEL-01": {
+      "issue_number": 105,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/105",
+      "package_key": "03/COMBAT"
+    },
+    "COURSE-CROSSING-01": {
+      "issue_number": 136,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/136",
+      "package_key": "06/COURSE"
+    },
+    "COURSE-TERRAIN-01": {
+      "issue_number": 136,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/136",
+      "package_key": "06/COURSE"
+    },
+    "CRASHREF-004": {
+      "issue_number": 72,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/72",
+      "package_key": "01/CRASHREF"
+    },
+    "CROP-TRAIL-01": {
+      "issue_number": 137,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/137",
+      "package_key": "06/CROP"
+    },
+    "CROSS-IMPACT-01": {
+      "issue_number": 73,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/73",
+      "package_key": "01/CROSS"
+    },
+    "DEMO-ROAD-FX-01": {
+      "issue_number": 180,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/180",
+      "package_key": "15/DEMO"
+    },
+    "DEMO-VOICE-01": {
+      "issue_number": 173,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/173",
+      "package_key": "13/DEMO"
+    },
+    "DESTRUCTION-02": {
+      "issue_number": 130,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/130",
+      "package_key": "05/DESTRUCTION"
+    },
+    "ELEVATION-01": {
+      "issue_number": 116,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/116",
+      "package_key": "04/ELEVATION"
+    },
+    "ENV-001": {
+      "issue_number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "package_key": "04/ENV"
+    },
+    "ENV-002": {
+      "issue_number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "package_key": "04/ENV"
+    },
+    "ENV-003": {
+      "issue_number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "package_key": "04/ENV"
+    },
+    "ENV-004": {
+      "issue_number": 131,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/131",
+      "package_key": "05/ENV"
+    },
+    "ENV-005": {
+      "issue_number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "package_key": "04/ENV"
+    },
+    "ENV-006": {
+      "issue_number": 190,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/190",
+      "package_key": "16/ENV"
+    },
+    "ENV-007": {
+      "issue_number": 117,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/117",
+      "package_key": "04/ENV"
+    },
+    "ENV-008": {
+      "issue_number": 138,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/138",
+      "package_key": "06/ENV"
+    },
+    "ENV-009": {
+      "issue_number": 159,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/159",
+      "package_key": "09/ENV"
+    },
+    "FEEL-DOWNED-01": {
+      "issue_number": 74,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/74",
+      "package_key": "01/FEEL"
+    },
+    "FEEL-HIT-01": {
+      "issue_number": 151,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/151",
+      "package_key": "07/FEEL"
+    },
+    "FEEL-LEAN-01": {
+      "issue_number": 106,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/106",
+      "package_key": "03/FEEL"
+    },
+    "FEEL-WEAPON-01": {
+      "issue_number": 151,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/151",
+      "package_key": "07/FEEL"
+    },
+    "FOOT-003": {
+      "issue_number": 107,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/107",
+      "package_key": "03/FOOT"
+    },
+    "FOOT-008": {
+      "issue_number": 107,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/107",
+      "package_key": "03/FOOT"
+    },
+    "FOOT-009": {
+      "issue_number": 174,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/174",
+      "package_key": "13/FOOT"
+    },
+    "FOOT-SPAWN-01": {
+      "issue_number": 75,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/75",
+      "package_key": "01/FOOT"
+    },
+    "FX-SAND-PLUME-01": {
+      "issue_number": 181,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/181",
+      "package_key": "15/FX"
+    },
+    "HILLS-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-02": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-03": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-04": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-05": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-06": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-07": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-08": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-09": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-10": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-BRIDGE-FLOOR-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-CATTLE-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-ESCAPE-RETRY-01": {
+      "issue_number": 76,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/76",
+      "package_key": "01/HILLS"
+    },
+    "HILLS-HERD-03": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-HERD-04": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-MEADOW-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-POLISH-02": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-SURFACE-POLISH-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-TOWN-01": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-TREE-LOD-02": {
+      "issue_number": 139,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/139",
+      "package_key": "06/HILLS"
+    },
+    "HILLS-VERGE-ESCAPE-01": {
+      "issue_number": 76,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/76",
+      "package_key": "01/HILLS"
+    },
+    "KIT-03": {
+      "issue_number": 118,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/118",
+      "package_key": "04/KIT"
+    },
+    "LAYOUT-01": {
+      "issue_number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "package_key": "04/LAYOUT"
+    },
+    "LAYOUT-02": {
+      "issue_number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "package_key": "04/LAYOUT"
+    },
+    "LAYOUT-03": {
+      "issue_number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "package_key": "04/LAYOUT"
+    },
+    "LAYOUT-04": {
+      "issue_number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "package_key": "04/LAYOUT"
+    },
+    "LAYOUT-05": {
+      "issue_number": 119,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/119",
+      "package_key": "04/LAYOUT"
+    },
+    "LOD-03": {
+      "issue_number": 120,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/120",
+      "package_key": "04/LOD"
+    },
+    "MAT-02": {
+      "issue_number": 132,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/132",
+      "package_key": "05/MAT"
+    },
+    "MAT-03": {
+      "issue_number": 132,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/132",
+      "package_key": "05/MAT"
+    },
+    "MENU-RIDER-01": {
+      "issue_number": 100,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/100",
+      "package_key": "02/MENU"
+    },
+    "MESH-01": {
+      "issue_number": 121,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/121",
+      "package_key": "04/MESH"
+    },
+    "MESH-02": {
+      "issue_number": 121,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/121",
+      "package_key": "04/MESH"
+    },
+    "NFR-001": {
+      "issue_number": 191,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/191",
+      "package_key": "16/NFR"
+    },
+    "NFR-002": {
+      "issue_number": 191,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/191",
+      "package_key": "16/NFR"
+    },
+    "NPC-SEAMS-01": {
+      "issue_number": 140,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/140",
+      "package_key": "06/NPC"
+    },
+    "ONLINE-PLAY-01": {
+      "issue_number": 175,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/175",
+      "package_key": "13/ONLINE"
+    },
+    "P01-003": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-004": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-006": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-007": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-009": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-010": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-011": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P01-018": {
+      "issue_number": 77,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/77",
+      "package_key": "01/P01"
+    },
+    "P02-004": {
+      "issue_number": 122,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/122",
+      "package_key": "04/P02"
+    },
+    "P02-010": {
+      "issue_number": 160,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/160",
+      "package_key": "09/P02"
+    },
+    "P02-011": {
+      "issue_number": 160,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/160",
+      "package_key": "09/P02"
+    },
+    "P03-010": {
+      "issue_number": 78,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/78",
+      "package_key": "01/P03"
+    },
+    "P03-011": {
+      "issue_number": 78,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/78",
+      "package_key": "01/P03"
+    },
+    "P03-020": {
+      "issue_number": 78,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/78",
+      "package_key": "01/P03"
+    },
+    "P04-004": {
+      "issue_number": 79,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/79",
+      "package_key": "01/P04"
+    },
+    "P04-008": {
+      "issue_number": 79,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/79",
+      "package_key": "01/P04"
+    },
+    "P04-009": {
+      "issue_number": 79,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/79",
+      "package_key": "01/P04"
+    },
+    "P04-014": {
+      "issue_number": 79,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/79",
+      "package_key": "01/P04"
+    },
+    "P05-004": {
+      "issue_number": 152,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/152",
+      "package_key": "07/P05"
+    },
+    "P05-005": {
+      "issue_number": 152,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/152",
+      "package_key": "07/P05"
+    },
+    "P05-006": {
+      "issue_number": 108,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/108",
+      "package_key": "03/P05"
+    },
+    "P05-007": {
+      "issue_number": 152,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/152",
+      "package_key": "07/P05"
+    },
+    "P05-008": {
+      "issue_number": 152,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/152",
+      "package_key": "07/P05"
+    },
+    "P06-006": {
+      "issue_number": 80,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/80",
+      "package_key": "01/P06"
+    },
+    "P06-008": {
+      "issue_number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "package_key": "03/P06"
+    },
+    "P06-009": {
+      "issue_number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "package_key": "03/P06"
+    },
+    "P06-010": {
+      "issue_number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "package_key": "03/P06"
+    },
+    "P06-011": {
+      "issue_number": 166,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/166",
+      "package_key": "10/P06"
+    },
+    "P06-012": {
+      "issue_number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "package_key": "03/P06"
+    },
+    "P06-013": {
+      "issue_number": 109,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/109",
+      "package_key": "03/P06"
+    },
+    "P07-003": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P07-004": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P07-005": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P07-006": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P07-007": {
+      "issue_number": 171,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/171",
+      "package_key": "12/P07"
+    },
+    "P07-008": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P07-009": {
+      "issue_number": 161,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/161",
+      "package_key": "09/P07"
+    },
+    "P08-003": {
+      "issue_number": 162,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/162",
+      "package_key": "09/P08"
+    },
+    "P08-004": {
+      "issue_number": 155,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/155",
+      "package_key": "08/P08"
+    },
+    "P08-005": {
+      "issue_number": 141,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/141",
+      "package_key": "06/P08"
+    },
+    "P08-007": {
+      "issue_number": 192,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/192",
+      "package_key": "16/P08"
+    },
+    "P08-008": {
+      "issue_number": 162,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/162",
+      "package_key": "09/P08"
+    },
+    "P08-009": {
+      "issue_number": 155,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/155",
+      "package_key": "08/P08"
+    },
+    "P09-001": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-002": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-003": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-004": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-005": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-006": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-007": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P09-AUTO-01": {
+      "issue_number": 163,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/163",
+      "package_key": "09/P09"
+    },
+    "P10-001": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-002": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-003": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-004": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-005": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-006": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P10-007": {
+      "issue_number": 167,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/167",
+      "package_key": "10/P10"
+    },
+    "P11-002": {
+      "issue_number": 123,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/123",
+      "package_key": "04/P11"
+    },
+    "P11-003": {
+      "issue_number": 101,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/101",
+      "package_key": "02/P11"
+    },
+    "P11-004": {
+      "issue_number": 123,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/123",
+      "package_key": "04/P11"
+    },
+    "P11-005": {
+      "issue_number": 123,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/123",
+      "package_key": "04/P11"
+    },
+    "P11-006": {
+      "issue_number": 101,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/101",
+      "package_key": "02/P11"
+    },
+    "P11-007": {
+      "issue_number": 193,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/193",
+      "package_key": "16/P11"
+    },
+    "P11-008": {
+      "issue_number": 110,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/110",
+      "package_key": "03/P11"
+    },
+    "P11-009": {
+      "issue_number": 169,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/169",
+      "package_key": "11/P11"
+    },
+    "P11-010": {
+      "issue_number": 169,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/169",
+      "package_key": "11/P11"
+    },
+    "P12-003": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P12-004": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P12-005": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P12-006": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P12-007": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P12-008": {
+      "issue_number": 172,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/172",
+      "package_key": "12/P12"
+    },
+    "P13-001": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-002": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-003": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-004": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-005": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-006": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-007": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-008": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P13-009": {
+      "issue_number": 176,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/176",
+      "package_key": "13/P13"
+    },
+    "P14-001": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-002": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-003": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-004": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-005": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-006": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-007": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P14-008": {
+      "issue_number": 178,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/178",
+      "package_key": "14/P14"
+    },
+    "P15-003": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-004": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-005": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-006": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-007": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-008": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P15-009": {
+      "issue_number": 182,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/182",
+      "package_key": "15/P15"
+    },
+    "P16-003": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-004": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-005": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-006": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-007": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-008": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-009": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "P16-010": {
+      "issue_number": 194,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/194",
+      "package_key": "16/P16"
+    },
+    "PALETTE-01": {
+      "issue_number": 124,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/124",
+      "package_key": "04/PALETTE"
+    },
+    "PERF-08": {
+      "issue_number": 170,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/170",
+      "package_key": "11/PERF"
+    },
+    "PERF-ALLMAP-01": {
+      "issue_number": 195,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/195",
+      "package_key": "16/PERF"
+    },
+    "PERF-START-01": {
+      "issue_number": 81,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/81",
+      "package_key": "01/PERF"
+    },
+    "POLICE-ART-01": {
+      "issue_number": 156,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/156",
+      "package_key": "08/POLICE"
+    },
+    "POLICE-REINTRO-01": {
+      "issue_number": 156,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/156",
+      "package_key": "08/POLICE"
+    },
+    "POLISH-EXTERNAL-01": {
+      "issue_number": 183,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/183",
+      "package_key": "15/POLISH"
+    },
+    "POLISH-GRID-01": {
+      "issue_number": 183,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/183",
+      "package_key": "15/POLISH"
+    },
+    "POLISH-POST-FX-01": {
+      "issue_number": 183,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/183",
+      "package_key": "15/POLISH"
+    },
+    "POLISH-ROAD-01": {
+      "issue_number": 142,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/142",
+      "package_key": "06/POLISH"
+    },
+    "RACE-MIX-HUD-01": {
+      "issue_number": 184,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/184",
+      "package_key": "15/RACE"
+    },
+    "RACE-TIMING-LINES-01": {
+      "issue_number": 82,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/82",
+      "package_key": "01/RACE"
+    },
+    "RAG-05": {
+      "issue_number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "package_key": "03/RAG"
+    },
+    "RAG-06": {
+      "issue_number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "package_key": "03/RAG"
+    },
+    "RAG-B-01": {
+      "issue_number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "package_key": "03/RAG"
+    },
+    "RAG-B-02": {
+      "issue_number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "package_key": "03/RAG"
+    },
+    "RAG-B-03": {
+      "issue_number": 111,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/111",
+      "package_key": "03/RAG"
+    },
+    "REG-RAGDOLL-01": {
+      "issue_number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "package_key": "01/REG-RAGDOLL"
+    },
+    "REG-STATIC-01": {
+      "issue_number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "package_key": "01/REG-STATIC"
+    },
+    "RFU-AI-01": {
+      "issue_number": 26,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/26",
+      "package_key": "existing/26"
+    },
+    "RFU-AI-02": {
+      "issue_number": 26,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/26",
+      "package_key": "existing/26"
+    },
+    "RFU-AI-06": {
+      "issue_number": 26,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/26",
+      "package_key": "existing/26"
+    },
+    "RFU-AI-08": {
+      "issue_number": 26,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/26",
+      "package_key": "existing/26"
+    },
+    "RFU-AI-09": {
+      "issue_number": 84,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/84",
+      "package_key": "01/RFU-AI"
+    },
+    "RFU-AI-10": {
+      "issue_number": 84,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/84",
+      "package_key": "01/RFU-AI"
+    },
+    "RFU-AI-11": {
+      "issue_number": 84,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/84",
+      "package_key": "01/RFU-AI"
+    },
+    "RFU-CITY-01": {
+      "issue_number": 43,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/43",
+      "package_key": "existing/43"
+    },
+    "RFU-CITY-02": {
+      "issue_number": 143,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/143",
+      "package_key": "06/RFU-CITY"
+    },
+    "RFU-CITY-03": {
+      "issue_number": 143,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/143",
+      "package_key": "06/RFU-CITY"
+    },
+    "RFU-CITY-04": {
+      "issue_number": 143,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/143",
+      "package_key": "06/RFU-CITY"
+    },
+    "RFU-COMBAT-02": {
+      "issue_number": 85,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/85",
+      "package_key": "01/RFU-COMBAT"
+    },
+    "RFU-ENGINE-01": {
+      "issue_number": 37,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/37",
+      "package_key": "existing/37"
+    },
+    "RFU-ENGINE-02": {
+      "issue_number": 37,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/37",
+      "package_key": "existing/37"
+    },
+    "RFU-ENGINE-03": {
+      "issue_number": 37,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/37",
+      "package_key": "existing/37"
+    },
+    "RFU-FX-01": {
+      "issue_number": 42,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/42",
+      "package_key": "existing/42"
+    },
+    "RFU-FX-02": {
+      "issue_number": 42,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/42",
+      "package_key": "existing/42"
+    },
+    "RFU-FX-03": {
+      "issue_number": 42,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/42",
+      "package_key": "existing/42"
+    },
+    "RFU-FX-04": {
+      "issue_number": 42,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/42",
+      "package_key": "existing/42"
+    },
+    "RFU-GROUND-01": {
+      "issue_number": 86,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/86",
+      "package_key": "01/RFU-GROUND"
+    },
+    "RFU-GROUND-02": {
+      "issue_number": 86,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/86",
+      "package_key": "01/RFU-GROUND"
+    },
+    "RFU-GROUND-03": {
+      "issue_number": 86,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/86",
+      "package_key": "01/RFU-GROUND"
+    },
+    "RFU-HILLS-02": {
+      "issue_number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "package_key": "01/RFU-HILLS"
+    },
+    "RFU-HILLS-03": {
+      "issue_number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "package_key": "01/RFU-HILLS"
+    },
+    "RFU-HILLS-04": {
+      "issue_number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "package_key": "01/RFU-HILLS"
+    },
+    "RFU-HILLS-05": {
+      "issue_number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "package_key": "01/RFU-HILLS"
+    },
+    "RFU-HILLS-06": {
+      "issue_number": 87,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/87",
+      "package_key": "01/RFU-HILLS"
+    },
+    "RFU-HILLS-WOODLAND-01": {
+      "issue_number": 144,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/144",
+      "package_key": "06/RFU-HILLS"
+    },
+    "RFU-MOUNT-01": {
+      "issue_number": 88,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/88",
+      "package_key": "01/RFU-MOUNT"
+    },
+    "RFU-MOUNT-02": {
+      "issue_number": 88,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/88",
+      "package_key": "01/RFU-MOUNT"
+    },
+    "RFU-MOUNT-03": {
+      "issue_number": 88,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/88",
+      "package_key": "01/RFU-MOUNT"
+    },
+    "RFU-MOVE-01": {
+      "issue_number": 28,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/28",
+      "package_key": "existing/28"
+    },
+    "RFU-MOVE-02": {
+      "issue_number": 28,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/28",
+      "package_key": "existing/28"
+    },
+    "RFU-MOVE-05": {
+      "issue_number": 41,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/41",
+      "package_key": "existing/41"
+    },
+    "RFU-MOVE-06": {
+      "issue_number": 41,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/41",
+      "package_key": "existing/41"
+    },
+    "RFU-NPC-02": {
+      "issue_number": 89,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/89",
+      "package_key": "01/RFU-NPC"
+    },
+    "RFU-PERF-01": {
+      "issue_number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "package_key": "existing/25"
+    },
+    "RFU-PERF-02": {
+      "issue_number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "package_key": "existing/25"
+    },
+    "RFU-PERF-03": {
+      "issue_number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "package_key": "existing/25"
+    },
+    "RFU-PERF-04": {
+      "issue_number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "package_key": "existing/25"
+    },
+    "RFU-PERF-05": {
+      "issue_number": 25,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/25",
+      "package_key": "existing/25"
+    },
+    "RFU-PERF-06": {
+      "issue_number": 40,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/40",
+      "package_key": "existing/40"
+    },
+    "RFU-PERF-07": {
+      "issue_number": 40,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/40",
+      "package_key": "existing/40"
+    },
+    "RFU-RACE-03": {
+      "issue_number": 90,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/90",
+      "package_key": "01/RFU-RACE"
+    },
+    "RFU-RACE-04": {
+      "issue_number": 90,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/90",
+      "package_key": "01/RFU-RACE"
+    },
+    "RFU-RACE-HEALTH-01": {
+      "issue_number": 90,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/90",
+      "package_key": "01/RFU-RACE"
+    },
+    "RFU-RACE-RESULTS-01": {
+      "issue_number": 185,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/185",
+      "package_key": "15/RFU-RACE"
+    },
+    "RFU-RAIL-01": {
+      "issue_number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "package_key": "existing/33"
+    },
+    "RFU-RAIL-02": {
+      "issue_number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "package_key": "existing/33"
+    },
+    "RFU-RAIL-03": {
+      "issue_number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "package_key": "existing/33"
+    },
+    "RFU-RAIL-04": {
+      "issue_number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "package_key": "existing/33"
+    },
+    "RFU-RAIL-05": {
+      "issue_number": 33,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/33",
+      "package_key": "existing/33"
+    },
+    "RFU-RENDER-01": {
+      "issue_number": 91,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/91",
+      "package_key": "01/RFU-RENDER"
+    },
+    "RFU-RIVER-02": {
+      "issue_number": 92,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/92",
+      "package_key": "01/RFU-RIVER"
+    },
+    "RFU-SKY-01": {
+      "issue_number": 30,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/30",
+      "package_key": "existing/30"
+    },
+    "RFU-SKY-02": {
+      "issue_number": 30,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/30",
+      "package_key": "existing/30"
+    },
+    "RFU-SKY-03": {
+      "issue_number": 30,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/30",
+      "package_key": "existing/30"
+    },
+    "RFU-SKY-04": {
+      "issue_number": 30,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/30",
+      "package_key": "existing/30"
+    },
+    "RFU-SKY-05": {
+      "issue_number": 93,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/93",
+      "package_key": "01/RFU-SKY"
+    },
+    "RFU-SURF-01": {
+      "issue_number": 29,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/29",
+      "package_key": "existing/29"
+    },
+    "RFU-SURF-02": {
+      "issue_number": 29,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/29",
+      "package_key": "existing/29"
+    },
+    "RFU-SURF-03": {
+      "issue_number": 29,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/29",
+      "package_key": "existing/29"
+    },
+    "RFU-TRAF-01": {
+      "issue_number": 27,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/27",
+      "package_key": "existing/27"
+    },
+    "RFU-TRAF-02": {
+      "issue_number": 27,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/27",
+      "package_key": "existing/27"
+    },
+    "RFU-TRAF-03": {
+      "issue_number": 27,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/27",
+      "package_key": "existing/27"
+    },
+    "RFU-TRAF-04": {
+      "issue_number": 27,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/27",
+      "package_key": "existing/27"
+    },
+    "RFU-TRAFFIC-03": {
+      "issue_number": 94,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/94",
+      "package_key": "01/RFU-TRAFFIC"
+    },
+    "RFU-WILD-01": {
+      "issue_number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "package_key": "existing/32"
+    },
+    "RFU-WILD-02": {
+      "issue_number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "package_key": "existing/32"
+    },
+    "RFU-WILD-03": {
+      "issue_number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "package_key": "existing/32"
+    },
+    "RFU-WILD-04": {
+      "issue_number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "package_key": "existing/32"
+    },
+    "RFU-WILD-05": {
+      "issue_number": 32,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/32",
+      "package_key": "existing/32"
+    },
+    "RFU-WILD-06": {
+      "issue_number": 95,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/95",
+      "package_key": "01/RFU-WILD"
+    },
+    "RFU-WORLD-01": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-02": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-03": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-04": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-05": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-06": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RFU-WORLD-07": {
+      "issue_number": 31,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/31",
+      "package_key": "existing/31"
+    },
+    "RIGHTS-001": {
+      "issue_number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "package_key": "16/RIGHTS"
+    },
+    "RIGHTS-002": {
+      "issue_number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "package_key": "16/RIGHTS"
+    },
+    "RIGHTS-003": {
+      "issue_number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "package_key": "16/RIGHTS"
+    },
+    "RIGHTS-004": {
+      "issue_number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "package_key": "16/RIGHTS"
+    },
+    "RIGHTS-005": {
+      "issue_number": 196,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/196",
+      "package_key": "16/RIGHTS"
+    },
+    "RIGHTS-006": {
+      "issue_number": 96,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/96",
+      "package_key": "01/RIGHTS"
+    },
+    "RIGHTS-007": {
+      "issue_number": 125,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/125",
+      "package_key": "04/RIGHTS"
+    },
+    "RIGHTS-008": {
+      "issue_number": 96,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/96",
+      "package_key": "01/RIGHTS"
+    },
+    "RIGHTS-009": {
+      "issue_number": 96,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/96",
+      "package_key": "01/RIGHTS"
+    },
+    "RIGHTS-010": {
+      "issue_number": 164,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/164",
+      "package_key": "09/RIGHTS"
+    },
+    "RIGHTS-011": {
+      "issue_number": 153,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/153",
+      "package_key": "07/RIGHTS"
+    },
+    "RIGHTS-012": {
+      "issue_number": 112,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/112",
+      "package_key": "03/RIGHTS"
+    },
+    "RIGHTS-013": {
+      "issue_number": 164,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/164",
+      "package_key": "09/RIGHTS"
+    },
+    "RIGHTS-014": {
+      "issue_number": 157,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/157",
+      "package_key": "08/RIGHTS"
+    },
+    "RIGHTS-015": {
+      "issue_number": 164,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/164",
+      "package_key": "09/RIGHTS"
+    },
+    "RIGHTS-016": {
+      "issue_number": 168,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/168",
+      "package_key": "10/RIGHTS"
+    },
+    "ROUTE-SPLIT-01": {
+      "issue_number": 126,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/126",
+      "package_key": "04/ROUTE"
+    },
+    "SCENERY-LOD-01": {
+      "issue_number": 145,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/145",
+      "package_key": "06/SCENERY"
+    },
+    "SCENIC-HORIZON-01": {
+      "issue_number": 146,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/146",
+      "package_key": "06/SCENIC"
+    },
+    "UI-02": {
+      "issue_number": 186,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/186",
+      "package_key": "15/UI"
+    },
+    "UI-05": {
+      "issue_number": 186,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/186",
+      "package_key": "15/UI"
+    },
+    "UI-CITY-TOUR-01": {
+      "issue_number": 186,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/186",
+      "package_key": "15/UI"
+    },
+    "UI-RETRO-BG-01": {
+      "issue_number": 186,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/186",
+      "package_key": "15/UI"
+    },
+    "V2-01-005": {
+      "issue_number": 97,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/97",
+      "package_key": "01/V2"
+    },
+    "V2-01-006": {
+      "issue_number": 97,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/97",
+      "package_key": "01/V2"
+    },
+    "V2-01-007": {
+      "issue_number": 97,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/97",
+      "package_key": "01/V2"
+    },
+    "V2-01-008": {
+      "issue_number": 97,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/97",
+      "package_key": "01/V2"
+    },
+    "V2-02-001": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-002": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-003": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-005": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-006": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-007": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-02-008": {
+      "issue_number": 102,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/102",
+      "package_key": "02/V2"
+    },
+    "V2-03-001": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-002": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-003": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-004": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-005": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-006": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-007": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-03-008": {
+      "issue_number": 113,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/113",
+      "package_key": "03/V2"
+    },
+    "V2-04-001": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-04-002": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-04-003": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-04-004": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-04-006": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-04-007": {
+      "issue_number": 127,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/127",
+      "package_key": "04/V2"
+    },
+    "V2-05-001": {
+      "issue_number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "package_key": "05/V2"
+    },
+    "V2-05-002": {
+      "issue_number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "package_key": "05/V2"
+    },
+    "V2-05-003": {
+      "issue_number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "package_key": "05/V2"
+    },
+    "V2-05-004": {
+      "issue_number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "package_key": "05/V2"
+    },
+    "V2-05-005": {
+      "issue_number": 133,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/133",
+      "package_key": "05/V2"
+    },
+    "V2-06-001": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-002": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-003": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-004": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-005": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-006": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-007": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-06-008": {
+      "issue_number": 147,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/147",
+      "package_key": "06/V2"
+    },
+    "V2-07-001": {
+      "issue_number": 154,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/154",
+      "package_key": "07/V2"
+    },
+    "V2-07-002": {
+      "issue_number": 154,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/154",
+      "package_key": "07/V2"
+    },
+    "V2-07-003": {
+      "issue_number": 154,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/154",
+      "package_key": "07/V2"
+    },
+    "V2-07-004": {
+      "issue_number": 154,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/154",
+      "package_key": "07/V2"
+    },
+    "V2-08-001": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "V2-08-002": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "V2-08-003": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "V2-08-004": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "V2-08-005": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "V2-08-006": {
+      "issue_number": 158,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/158",
+      "package_key": "08/V2"
+    },
+    "VIS-DEPTH-01": {
+      "issue_number": 187,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/187",
+      "package_key": "15/VIS"
+    },
+    "VIS-DEPTH-02": {
+      "issue_number": 128,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/128",
+      "package_key": "04/VIS"
+    },
+    "WORLD-EXTEND-01": {
+      "issue_number": 129,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/129",
+      "package_key": "04/WORLD"
+    },
+    "WORLDART-01": {
+      "issue_number": 134,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/134",
+      "package_key": "05/WORLDART"
+    }
+  }
+}

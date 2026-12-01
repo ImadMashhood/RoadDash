@@ -14,6 +14,7 @@ if (( $# == 0 )) && [[ ! -v ROADDASH_TRACK ]]; then
 fi
 
 cd "$game_root"
+unset ROADDASH_RIDER_PREVIEW
 export ROADDASH_SAVE_DIR="${ROADDASH_SAVE_DIR:-$HOME/.local/share/roaddash-bevy20-playtest}"
 export ROADDASH_LOG_DIR="${ROADDASH_LOG_DIR:-$HOME/.local/state/roaddash-bevy20-playtest}"
 export ROADDASH_RAW_FRAMES="${ROADDASH_RAW_FRAMES:-1}"

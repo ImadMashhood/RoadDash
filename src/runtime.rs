@@ -433,6 +433,7 @@ impl Plugin for RoadLifecyclePlugin {
                 Update,
                 (
                     screen,
+                    crate::course_lines::flag_signal,
                     crate::world_gen::hills::woodland::update_backdrop_lods
                         .run_if(resource_exists::<Assets<Mesh>>),
                 ),
@@ -572,7 +573,10 @@ impl Plugin for RoadAudioPlugin {
     fn build(&self, app: &mut App) {
         crate::sound::register_engine(app);
         app.init_resource::<crate::sound::Muted>()
-            .add_systems(Startup, crate::sound::setup.in_set(StartupSet::Audio))
+            .add_systems(
+                Startup,
+                (crate::sound::setup, crate::sound::race_music::load).in_set(StartupSet::Audio),
+            )
             .add_systems(
                 PostUpdate,
                 (crate::sound::update_bikes, crate::sound::update_traffic)
@@ -581,7 +585,12 @@ impl Plugin for RoadAudioPlugin {
             )
             .add_systems(
                 Update,
-                (crate::sound::roadside, crate::sound::update).chain(),
+                (
+                    crate::sound::roadside,
+                    crate::sound::update,
+                    crate::sound::race_music::update,
+                )
+                    .chain(),
             );
     }
 }

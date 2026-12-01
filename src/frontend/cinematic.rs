@@ -4,7 +4,8 @@ use super::*;
 pub(super) struct DisplayBike(usize);
 
 pub(super) fn enabled(front: &Frontend, race: &Race) -> bool {
-    front.owns(race.phase)
+    front.flyover
+        && front.owns(race.phase)
         && !front.online_pause
         && matches!(
             front.flow.page,
@@ -31,6 +32,9 @@ pub(super) fn bikes(
     mut bikes: Query<(&DisplayBike, &mut Transform, &mut Visibility)>,
     mut initialized: Local<bool>,
 ) {
+    if !front.flyover {
+        return;
+    }
     if !*initialized {
         for i in 0..3 {
             let e = crate::world::bike(&mut commands, &art, i + 1, true);
@@ -109,6 +113,8 @@ mod tests {
         let mut app = crate::game::tests::simulation();
         app.init_resource::<Frontend>();
         app.world_mut().resource_mut::<Frontend>().flow.page = Page::Main;
+        // This fixture covers the explicit flyover option; polished art is the default.
+        app.world_mut().resource_mut::<Frontend>().flyover = true;
         app.world_mut().resource_mut::<Race>().phase = Phase::Garage;
         let count = app
             .world_mut()
