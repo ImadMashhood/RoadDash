@@ -1,5 +1,11 @@
 # Development history
 
+## 2026-12-02 — Consolidate tickets into phase epics (ADR222)
+
+- Replace 143 active work-package cards with 16 phase epics and two separate blocking bug tickets.
+- Retain all 392 open requirement IDs and acceptance text; remap README/TODO/progress to their owning epics.
+- Preserve and cross-link superseded issues and archive their project cards; no requirement is completed by consolidation.
+
 ## 2026-12-01 — Roadmap and GitHub reconciliation
 
 - Collapse phase checklists, remove duplicate navigation rows and correct stale current-scope text.

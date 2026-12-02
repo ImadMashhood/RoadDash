@@ -10,12 +10,12 @@ Keep the original shipped rider and the accepted velocity-muscle rig. Replacemen
 
 - [REG-RAGDOLL-01](https://github.com/ImadMashhood/RoadDash/issues/68) — Resolve the tracked wall-impact/high-speed ejection bounds regression.
 - [REG-STATIC-01](https://github.com/ImadMashhood/RoadDash/issues/83) — Resolve the tracked Metropolis standalone static-chunk contact parity regression.
-- [PERF-ALLMAP-01](https://github.com/ImadMashhood/RoadDash/issues/195) — Reduce measured recurring CPU/render work across Hills, Metropolis, Valley and City Run.
-- [CROSS-IMPACT-01](https://github.com/ImadMashhood/RoadDash/issues/73) — Make live crossing actors and herd cattle crashable with ragdoll response.
-- [AI-NEARBY-FIGHT-01](https://github.com/ImadMashhood/RoadDash/issues/148) — Increase nearby offline rival combat.
-- [AI-QUEUE-02](https://github.com/ImadMashhood/RoadDash/issues/69) — Resolve multi-rider slow queues with safe committed overtakes and escape from blocked approaches.
-- [AI-NORMAL-01](https://github.com/ImadMashhood/RoadDash/issues/69) — Validate the Medium comeback window and comparative Hard pace.
-- [POLISH-GRID-01](https://github.com/ImadMashhood/RoadDash/issues/183) — Compare stationary grid revving, piped exhaust and shift or landing camera feedback for stronger motorcycle cues.
+- [PERF-ALLMAP-01](https://github.com/ImadMashhood/RoadDash/issues/213) — Reduce measured recurring CPU/render work across Hills, Metropolis, Valley and City Run.
+- [CROSS-IMPACT-01](https://github.com/ImadMashhood/RoadDash/issues/198) — Make live crossing actors and herd cattle crashable with ragdoll response.
+- [AI-NEARBY-FIGHT-01](https://github.com/ImadMashhood/RoadDash/issues/204) — Increase nearby offline rival combat.
+- [AI-QUEUE-02](https://github.com/ImadMashhood/RoadDash/issues/198) — Resolve multi-rider slow queues with safe committed overtakes and escape from blocked approaches.
+- [AI-NORMAL-01](https://github.com/ImadMashhood/RoadDash/issues/198) — Validate the Medium comeback window and comparative Hard pace.
+- [POLISH-GRID-01](https://github.com/ImadMashhood/RoadDash/issues/212) — Compare stationary grid revving, piped exhaust and shift or landing camera feedback for stronger motorcycle cues.
 
 ## Remaining work by phase
 
@@ -42,6 +42,6 @@ Future phases remain deferred until their prerequisites and acceptance gates are
 
 ## Tracking and evidence
 
-- [GitHub issue mapping](docs/roadmap/GITHUB_TRACKING.json) records one owning ticket per open stable ID; related requirements share work-package issues.
-- [Latest checklist and integration audit](docs/testing/roadmap-sync-2026-12-01/REPORT.md) records verified closures, checks, known failures and publication limits.
+- [GitHub issue mapping](docs/roadmap/GITHUB_TRACKING.json) records one owning ticket per open stable ID; requirements are grouped into 16 phase epics plus two blocking bug tickets.
+- [Latest ticket-consolidation audit](docs/testing/ticket-consolidation-2026-12-02/REPORT.md) records replacement links, preserved requirement states and project verification.
 - Regenerate both views with `python3 tools/sync_progress.py`; verify them with `python3 tools/sync_progress.py --check`.

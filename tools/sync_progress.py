@@ -65,8 +65,8 @@ def todo():
         count=sum(t[0]==' ' and t[1]==part for t in tasks.values())
         rows.append(f'| [{part}](README.md#part-{part}) | {title} | {count} |')
     rows.extend(['## Tracking and evidence',
-                 '- [GitHub issue mapping](docs/roadmap/GITHUB_TRACKING.json) records one owning ticket per open stable ID; related requirements share work-package issues.',
-                 '- [Latest checklist and integration audit](docs/testing/roadmap-sync-2026-12-01/REPORT.md) records verified closures, checks, known failures and publication limits.',
+                 '- [GitHub issue mapping](docs/roadmap/GITHUB_TRACKING.json) records one owning ticket per open stable ID; requirements are grouped into 16 phase epics plus two blocking bug tickets.',
+                 '- [Latest ticket-consolidation audit](docs/testing/ticket-consolidation-2026-12-02/REPORT.md) records replacement links, preserved requirement states and project verification.',
                  '- Regenerate both views with `python3 tools/sync_progress.py`; verify them with `python3 tools/sync_progress.py --check`.'])
     remaining=rows.index('## Remaining work by phase')
     tracking=rows.index('## Tracking and evidence')
