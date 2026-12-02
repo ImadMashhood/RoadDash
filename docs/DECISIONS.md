@@ -5192,3 +5192,15 @@ crossfade branches, atlas/source identity, near geometry, all collision and
 physical simulation settings unchanged. Retain changes only after matched
 four-map release measurements and regression checks.
 [Evidence](testing/all-map-performance/REPORT.md).
+
+
+## ADR222 — Phase epics replace fragmented work packages (2026-12-02)
+
+Use one owning epic per current README phase (01–16) while keeping the two
+blocking physical regressions as separate visible tickets. Preserve every stable
+requirement, acceptance criterion and evidence link. Close superseded tickets
+only as organizational consolidation, never as completed implementation; retain
+replacement links and original issue bodies/comments. Archive old project cards
+and add the epics with the existing Phase/Execution fields. Keep 260 completed
+and 392 open requirements. README remains canonical; TODO/progress and the
+issue/project mapping follow it. [Evidence](testing/ticket-consolidation-2026-12-02/REPORT.md).
