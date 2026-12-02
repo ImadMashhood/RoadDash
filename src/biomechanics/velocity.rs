@@ -121,7 +121,6 @@ pub(super) fn update(
         Option<&Muscle>,
     )>,
     mut velocities: Query<&mut Velocity>,
-    fixed: Query<&RigidBody>,
     mut brains: Query<(&OwnedBody, &mut Brain, &mut Pilot)>,
     mut scratch: Local<HashMap<Entity, Rig>>,
 ) {
@@ -160,7 +159,7 @@ pub(super) fn update(
                     pair.collider1()
                 };
                 if !pair.has_any_active_contact()
-                    || !other.is_some_and(|e| fixed.get(e).is_ok_and(|b| *b == RigidBody::Fixed))
+                    || !other.is_some_and(|e| fixed_support(context, e))
                 {
                     continue;
                 }
@@ -588,7 +587,24 @@ mod tests {
     }
     #[test]
     fn supported_prone_slide_runs_a_bounded_recovery_attempt() {
+        prone_slide_recovery(false);
+    }
+    #[test]
+    fn standalone_world_chunks_support_bounded_prone_recovery() {
+        prone_slide_recovery(true);
+    }
+    fn prone_slide_recovery(standalone_ground: bool) {
         let mut app = lab::fixture(true, lab::Scenario::Drop);
+        if standalone_ground {
+            let floor = app
+                .world_mut()
+                .query_filtered::<(Entity, &Transform), With<Collider>>()
+                .iter(app.world())
+                .find(|(_, t)| t.translation.y < 0.0)
+                .map(|(entity, _)| entity)
+                .expect("fixture ground");
+            app.world_mut().entity_mut(floor).remove::<RigidBody>();
+        }
         for _ in 0..5 {
             app.update();
         }

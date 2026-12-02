@@ -208,6 +208,23 @@ impl Mind {
             self.opportunistic_target = None;
             return self.choose(elapsed, me, targets, reach);
         }
+        // Acquisition is deliberately narrow, but a selected neighbor must
+        // survive alignment and a short overtake. Otherwise reselecting the
+        // closest rider every tick steals the target before its contact frame.
+        // Retention remains local; it never grants a nonfighter a long pursuit.
+        if let Some(id) = self.opportunistic_target
+            && self.target == Some(id)
+            && let Some(target) = targets.iter().find(|target| {
+                target.id == id
+                    && !target.downed
+                    && target.speed >= 12.
+                    && (target.speed - me.speed).abs() <= 6.
+                    && (target.progress - me.progress).abs() <= 8.
+                    && (target.lane - me.lane).abs() <= 4.5
+            })
+        {
+            return Some(*target);
+        }
         let opportunity = targets
             .iter()
             .copied()
@@ -493,6 +510,60 @@ mod tests {
         mind.finish_exchange();
         assert!(mind.choose_nearby(11., rider, &[neighbor], 1.2).is_none());
         assert!(!mind.can_fight(6));
+    }
+
+    #[test]
+    fn nearby_exchange_retains_its_opponent_through_alignment_and_an_overtake() {
+        let mut mind = Mind::new(2);
+        let me = rider(2, 100., 0., 35.);
+        let mut opponent = rider(6, 100.5, 1.45, 35.);
+        let first = mind.choose_nearby(10., me, &[opponent], 1.2);
+        mind.drive(me, first, 40.);
+
+        // A closer rider must not steal the target while the first is aligning.
+        let contender = rider(9, 100., -1.2, 35.);
+        assert_eq!(
+            mind.choose_nearby(10., me, &[contender, opponent], 1.2)
+                .map(|target| target.id),
+            Some(opponent.id)
+        );
+        mind.strike_started(me.speed);
+        opponent.progress = 95.;
+        assert_eq!(
+            mind.choose_nearby(10., me, &[opponent], 1.2)
+                .map(|target| target.id),
+            Some(opponent.id)
+        );
+        assert!(mind.can_fight(opponent.id));
+        mind.drive(me, Some(opponent), 40.);
+        mind.tick(4.1);
+        assert!(mind.choose_nearby(15., me, &[opponent], 1.2).is_none());
+        assert!(!mind.can_fight(opponent.id));
+    }
+
+    #[test]
+    fn nearby_retention_never_pursues_a_downed_stopped_or_distant_rider() {
+        for (progress, lane, speed, downed) in [
+            (100.5, 1.45, 35., true),
+            (100.5, 1.45, 0., false),
+            (109., 1.45, 35., false),
+            (100.5, 5., 35., false),
+        ] {
+            let mut mind = Mind::new(2);
+            let me = rider(2, 100., 0., 35.);
+            let opponent = rider(6, 100.5, 1.45, 35.);
+            let first = mind.choose_nearby(10., me, &[opponent], 1.2);
+            mind.drive(me, first, 40.);
+            let departed = Target {
+                progress,
+                lane,
+                speed,
+                downed,
+                ..opponent
+            };
+            assert!(mind.choose_nearby(10., me, &[departed], 1.2).is_none());
+            assert!(!mind.can_fight(opponent.id));
+        }
     }
 
     #[test]

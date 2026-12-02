@@ -1,5 +1,66 @@
 use super::*;
 #[test]
+fn support_classification_uses_the_contact_colliders_backend_body() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = lab::fixture(true, lab::Scenario::Drop);
+    let standalone = app
+        .world_mut()
+        .spawn((
+            Collider::cuboid(1.0, 0.5, 1.0),
+            Transform::from_xyz(20.0, 0.0, 0.0),
+        ))
+        .id();
+    let sensor = app
+        .world_mut()
+        .spawn((
+            Collider::ball(0.5),
+            Sensor,
+            Transform::from_xyz(25.0, 0.0, 0.0),
+        ))
+        .id();
+    let mut cases = vec![(standalone, true), (sensor, false)];
+    for (index, body) in [
+        RigidBody::Fixed,
+        RigidBody::Dynamic,
+        RigidBody::KinematicPositionBased,
+        RigidBody::KinematicVelocityBased,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let parent = app
+            .world_mut()
+            .spawn((
+                body,
+                Transform::from_xyz(30.0 + index as f32 * 4.0, 0.0, 0.0),
+            ))
+            .id();
+        let child = app
+            .world_mut()
+            .spawn((
+                Collider::cuboid(1.0, 0.5, 1.0),
+                Transform::IDENTITY,
+                ChildOf(parent),
+            ))
+            .id();
+        cases.push((child, body == RigidBody::Fixed));
+    }
+    let not_a_collider = app.world_mut().spawn_empty().id();
+    cases.push((not_a_collider, false));
+    for _ in 0..3 {
+        app.update();
+    }
+    app.world_mut()
+        .run_system_once(move |context: ReadRapierContext| {
+            let context = context.single().unwrap();
+            for &(entity, expected) in &cases {
+                assert_eq!(fixed_support(&context, entity), expected, "{entity:?}");
+            }
+        })
+        .unwrap();
+}
+
+#[test]
 fn comparison_launch_needs_no_keyboard_toggle_and_keeps_explicit_baseline() {
     let args = |values: &[&str]| values.iter().map(|v| (*v).to_owned()).collect::<Vec<_>>();
     assert!(Settings::launch_mode(&[], None).unwrap());

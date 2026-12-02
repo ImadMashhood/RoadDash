@@ -1,5 +1,15 @@
 # Known issues and remaining acceptance
 
+2026-12-02 Epic 01 correction pass (ADR223): nearby target retention, bodyless
+fixed support, NPC child-collider lifecycle and modal remount input are corrected.
+The high-speed ragdoll bounds (#68) and standalone static-contact parity (#83)
+failures remain enabled and unresolved. The offline mount phase correction
+does not resolve online knockdown phase/respawn reconciliation. Full-course
+timing/contact/feel, typed authoritative event contracts, complete subsystem/
+netplay feature boundaries, Windows/controller evidence and matched performance
+remain open; see [all 81 requirement gates](testing/epic01-2026-12-02/VERIFICATION.md).
+
+
 - The polished menu stills use local foliage motion. Career advancement art
   has no native progression screen yet. The broader production art, hardware
   and accessibility review stays open under UI-02 and UI-05.

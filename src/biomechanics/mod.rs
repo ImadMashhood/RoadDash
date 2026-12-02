@@ -11,6 +11,27 @@ pub mod reactions;
 mod tests;
 pub mod velocity;
 pub mod view;
+
+/// Read the backend body owning a contact collider. Immutable world chunks
+/// intentionally have no body, and child colliders inherit their parent's type.
+/// An ECS query for `RigidBody` on the collider misses both representations.
+fn fixed_support(context: &RapierContext<'_>, entity: Entity) -> bool {
+    let Some(handle) = context.colliders.entity2collider().get(&entity) else {
+        return false;
+    };
+    let Some(collider) = context.colliders.colliders.get(*handle) else {
+        return false;
+    };
+    !collider.is_sensor()
+        && collider.parent().is_none_or(|parent| {
+            context
+                .rigidbody_set
+                .bodies
+                .get(parent)
+                .is_some_and(|body| body.is_fixed())
+        })
+}
+
 #[derive(Resource, Clone)]
 pub struct Settings {
     pub enabled: bool,

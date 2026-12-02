@@ -1,0 +1,4 @@
+2026-12-02T19:10:11.736673Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-2026-12-02-native/actor-biomechanical/logs/performance-1696238.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Actor smoke passed: independent human and quadruped ragdolls, solid contacts, bounded bodies

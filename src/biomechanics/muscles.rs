@@ -27,7 +27,6 @@ pub(super) fn update(
     mut brains: Query<(&OwnedBody, &mut Brain, &super::velocity::Pilot)>,
     segments: Query<(Entity, &OwnedBody, &Velocity, &Segment)>,
     mut joints: Query<(&OwnedBody, &Segment, &mut ImpulseJoint, &mut Muscle)>,
-    bodies: Query<&RigidBody>,
     mut scratch: Local<std::collections::HashMap<Entity, Measure>>,
 ) {
     if !settings.enabled || race.is_some_and(|r| !r.phase.simulating()) {
@@ -46,8 +45,7 @@ pub(super) fn update(
                 } else {
                     pair.collider1()
                 };
-                if pair.has_any_active_contact()
-                    && other.is_some_and(|e| bodies.get(e).is_ok_and(|b| *b == RigidBody::Fixed))
+                if pair.has_any_active_contact() && other.is_some_and(|e| fixed_support(context, e))
                 {
                     let first = pair.collider1() == Some(e);
                     let upward = pair.manifolds().any(|m| {

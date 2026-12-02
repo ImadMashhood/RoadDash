@@ -205,9 +205,29 @@ pub fn knockdowns(
         .chain(sweeps.read().map(|c| (c.0, c.1)))
     {
         for (target, source) in [(a, b), (b, a)] {
-            if !npcs.contains(target) {
+            // Rapier reports the collider entity, including a horse's child
+            // limbs. Knockdown state belongs to the collider's rigid-body root.
+            let target = if npcs.contains(target) {
+                target
+            } else if let Some(root) = context.single().ok().and_then(|context| {
+                context
+                    .colliders
+                    .collider_parent(context.rigidbody_set, target)
+            }) && npcs.contains(root)
+            {
+                root
+            } else {
                 continue;
-            }
+            };
+            let source = context
+                .single()
+                .ok()
+                .and_then(|context| {
+                    context
+                        .colliders
+                        .collider_parent(context.rigidbody_set, source)
+                })
+                .unwrap_or(source);
             if let Ok((rider, car, v, patrol, bike, t)) = sources.get(source) {
                 let velocity = if let Some(b) = bike {
                     b.impact_velocity
@@ -284,7 +304,11 @@ pub fn knockdowns(
                 audio.write(crate::sound::AudioCue::new(cue, t.translation));
             }
             *visible = Visibility::Hidden;
-            commands.entity(entity).insert(ColliderDisabled);
+            // A mounted actor also has child limb colliders. Disabling only
+            // the root collider leaves an invisible upright obstacle behind.
+            commands
+                .entity(entity)
+                .insert((ColliderDisabled, RigidBodyDisabled));
             active += 1;
         }
     }
@@ -355,9 +379,12 @@ pub fn knockdowns(
                 commands.entity(part).despawn();
             }
             *t = npc.spawn;
+            crate::environment::teleport_kinematic(&mut commands, entity, npc.spawn);
             *visible = Visibility::Visible;
             npc.hits = default();
-            commands.entity(entity).remove::<ColliderDisabled>();
+            commands
+                .entity(entity)
+                .remove::<(ColliderDisabled, RigidBodyDisabled)>();
         }
     }
 }
@@ -564,6 +591,54 @@ mod tests {
                 .count(),
             0
         );
+    }
+    #[test]
+    fn child_collider_impacts_knock_down_the_owner_and_disable_its_whole_body() {
+        let (mut app, actor) = fixture(NpcKind::Cow);
+        let limb = app
+            .world_mut()
+            .spawn((
+                Transform::from_xyz(0., 0.5, 0.),
+                Collider::cuboid(0.1, 0.5, 0.1),
+                ChildOf(actor),
+            ))
+            .id();
+        let source = app
+            .world_mut()
+            .spawn((
+                Transform::from_xyz(1000., 10., 1000.),
+                Velocity::linear(Vec3::Z * 12.),
+            ))
+            .id();
+        app.update();
+        app.world_mut().write_message(CollisionEvent::Started(
+            limb,
+            source,
+            bevy_rapier3d::rapier::geometry::CollisionEventFlags::empty(),
+        ));
+        app.update();
+        assert!(!app.world().get::<Npc>(actor).unwrap().active());
+        assert!(app.world().get::<RigidBodyDisabled>(actor).is_some());
+        let enabled = |app: &mut App| {
+            let context = app
+                .world_mut()
+                .query::<&RapierContextColliders>()
+                .single(app.world())
+                .unwrap();
+            context
+                .colliders
+                .iter()
+                .find(|(_, collider)| collider.user_data == limb.to_bits() as u128)
+                .unwrap()
+                .1
+                .is_enabled()
+        };
+        assert!(!enabled(&mut app));
+        app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
+        app.update();
+        assert!(app.world().get::<Npc>(actor).unwrap().active());
+        assert!(app.world().get::<RigidBodyDisabled>(actor).is_none());
+        assert!(enabled(&mut app));
     }
     #[test]
     fn knocked_down_crossing_patrol_does_not_advance_its_path_phase() {

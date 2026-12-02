@@ -5204,3 +5204,32 @@ replacement links and original issue bodies/comments. Archive old project cards
 and add the epics with the existing Phase/Execution fields. Keep 260 completed
 and 392 open requirements. README remains canonical; TODO/progress and the
 issue/project mapping follow it. [Evidence](testing/ticket-consolidation-2026-12-02/REPORT.md).
+
+
+## ADR223 — Preserve contact authority while correcting Epic 01 adapters (2026-12-02)
+
+Divide the 81 Epic 01 requirements across five explicitly assigned subagents,
+with three running alongside the coordinator at a time. Keep canonical issue
+ownership and all stable IDs; assignment is not a completion claim or a new
+set of fragmented work-package tickets. The two physical regression tickets
+remain independently visible.
+
+Retain a selected nearby moving combat opponent through the existing bounded
+encounter, while actual contact geometry and the strike clock still award hits.
+Recognize fixed support from the synchronized Rapier collider and owning body,
+including standalone Metropolis chunks and fixed-body children; retain actual
+upward-contact and energy/attempt gates. Preserve all accepted physical rig,
+solver and muscle settings.
+
+Resolve NPC child contacts to their body owner. Disable the entire knocked-down
+NPC body, restore it only after the existing occupancy check, and synchronize
+its kinematic pose at that approved spawn. Pause offline mount path/gait time
+while down; retain the shared absolute clock online until a replicated paused
+phase is designed and verified. Clear a queued remount interaction at the same
+modal input boundary as attacks and pickup/drop, preserving ordinary zero-tick
+input buffering.
+
+Do not weaken either physical regression, promote unmeasured performance, or
+substitute scripted recovery/results fixtures for full-course, human or Windows
+acceptance. No dependency, content schema, protocol or media migration is made.
+[Implementation, evidence and open gates](testing/epic01-2026-12-02/REPORT.md).

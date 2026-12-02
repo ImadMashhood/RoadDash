@@ -26,6 +26,7 @@ const SITES: [(usize, f32, f32); COUNT] = [
 pub struct Mounted {
     pub index: usize,
     last_elapsed: f32,
+    phase_delay: f32,
     cowboy_parts: Vec<Entity>,
 }
 #[derive(Component)]
@@ -319,6 +320,7 @@ pub fn spawn(
                 Mounted {
                     index,
                     last_elapsed: 0.,
+                    phase_delay: 0.,
                     cowboy_parts: Vec::new(),
                 },
                 crate::npc::Npc::new(crate::npc::NpcKind::Cow, pose(track, index, 0.)),
@@ -452,6 +454,7 @@ pub(crate) fn update(
     mut commands: Commands,
     race: Res<Race>,
     track: Res<Track>,
+    online: Option<Res<crate::online::Online>>,
     mut roots: Query<
         (Entity, &mut Mounted, &crate::npc::Npc, &mut Transform),
         Without<MountedLimb>,
@@ -459,29 +462,58 @@ pub(crate) fn update(
     mut limbs: Query<(&MountedLimb, &mut Transform), Without<Mounted>>,
     mut support: Local<super::terrain_cache::RuntimeCache>,
 ) {
+    // Network mounts retain the absolute replicated clock until their paused
+    // path phase is part of the protocol. A local delay must not drift peers.
+    let offline = online.as_ref().is_none_or(|online| online.lobby.is_none());
     support.sample(&track, track.is_changed(), || {
         for (entity, mut mounted, npc, mut transform) in &mut roots {
+            let restarted = race.elapsed < mounted.last_elapsed;
+            let resumed_online = !offline && mounted.phase_delay > 0.;
+            if restarted || !offline {
+                mounted.phase_delay = 0.;
+            } else if !npc.active() {
+                mounted.phase_delay += race.elapsed - mounted.last_elapsed;
+            }
+            mounted.last_elapsed = race.elapsed;
             if !npc.active() {
                 continue;
             }
-            let next = pose(&track, mounted.index, race.elapsed);
-            if race.elapsed < mounted.last_elapsed {
+            let next = pose(&track, mounted.index, race.elapsed - mounted.phase_delay);
+            if restarted || resumed_online {
                 crate::environment::teleport_kinematic(&mut commands, entity, next);
             }
             *transform = next;
-            mounted.last_elapsed = race.elapsed;
         }
     });
+    let mut delays = [0.; COUNT];
+    for (_, mounted, _, _) in &roots {
+        delays[mounted.index] = mounted.phase_delay;
+    }
     for (limb, mut transform) in &mut limbs {
-        transform.rotation = leg_rotation(limb.index, limb.leg, limb.lower, race.elapsed);
+        transform.rotation = leg_rotation(
+            limb.index,
+            limb.leg,
+            limb.lower,
+            race.elapsed - delays[limb.index],
+        );
     }
 }
 pub(crate) fn animate_rider_legs(
     race: Res<Race>,
+    mounts: Query<&Mounted>,
     mut limbs: Query<(&MountedRiderLimb, &mut Transform)>,
 ) {
+    let mut delays = [0.; COUNT];
+    for mounted in &mounts {
+        delays[mounted.index] = mounted.phase_delay;
+    }
     for (limb, mut transform) in &mut limbs {
-        transform.rotation = rider_leg_rotation(limb.index, limb.side, limb.lower, race.elapsed);
+        transform.rotation = rider_leg_rotation(
+            limb.index,
+            limb.side,
+            limb.lower,
+            race.elapsed - delays[limb.index],
+        );
     }
 }
 /// The horse uses the existing quadruped knockdown; its rider gets a separate
@@ -565,6 +597,7 @@ mod tests {
                     Mounted {
                         index: 2,
                         last_elapsed: 0.,
+                        phase_delay: 0.,
                         cowboy_parts: Vec::new(),
                     },
                     crate::npc::Npc::new(crate::npc::NpcKind::Cow, Transform::default()),
@@ -620,6 +653,7 @@ mod tests {
                 Mounted {
                     index: 0,
                     last_elapsed: 0.,
+                    phase_delay: 0.,
                     cowboy_parts: Vec::new(),
                 },
                 crate::npc::Npc::new(crate::npc::NpcKind::Cow, transform),
@@ -652,6 +686,7 @@ mod tests {
             *app.world().get::<Visibility>(mount).unwrap(),
             Visibility::Hidden
         );
+        assert!(app.world().get::<RigidBodyDisabled>(mount).is_some());
         app.world_mut()
             .get_mut::<crate::npc::Npc>(mount)
             .unwrap()
@@ -669,5 +704,78 @@ mod tests {
             *app.world().get::<Visibility>(mount).unwrap(),
             Visibility::Visible
         );
+        assert!(app.world().get::<RigidBodyDisabled>(mount).is_none());
+    }
+
+    #[test]
+    fn offline_knockdown_pauses_mount_path_and_online_keeps_shared_clock() {
+        for networked in [false, true] {
+            let mut app = App::new();
+            app.insert_resource(Track::hills().unwrap())
+                .insert_resource(Race::default())
+                .add_systems(FixedUpdate, update);
+            if networked {
+                app.insert_resource(crate::online::Online {
+                    lobby: Some(crate::online::LobbyView {
+                        code: String::new(),
+                        public: false,
+                        host: true,
+                        map: crate::online::OnlineMap::Hills,
+                        players: Vec::new(),
+                        countdown: None,
+                    }),
+                    ..default()
+                });
+            }
+            let mount = app
+                .world_mut()
+                .spawn((
+                    Mounted {
+                        index: CROSSING_START,
+                        last_elapsed: 0.,
+                        phase_delay: 0.,
+                        cowboy_parts: Vec::new(),
+                    },
+                    crate::npc::Npc::new(crate::npc::NpcKind::Cow, Transform::IDENTITY),
+                    Transform::IDENTITY,
+                ))
+                .id();
+            app.world_mut().resource_mut::<Race>().elapsed = 4.;
+            app.world_mut().run_schedule(FixedUpdate);
+            let before = *app.world().get::<Transform>(mount).unwrap();
+            app.world_mut()
+                .get_mut::<crate::npc::Npc>(mount)
+                .unwrap()
+                .parts
+                .push(mount);
+            for tick in 1..=1200 {
+                app.world_mut().resource_mut::<Race>().elapsed = 4. + tick as f32 / 60.;
+                app.world_mut().run_schedule(FixedUpdate);
+            }
+            app.world_mut()
+                .get_mut::<crate::npc::Npc>(mount)
+                .unwrap()
+                .parts
+                .clear();
+            app.world_mut().resource_mut::<Race>().elapsed += 1. / 60.;
+            app.world_mut().run_schedule(FixedUpdate);
+            let resumed = *app.world().get::<Transform>(mount).unwrap();
+            let elapsed = if networked {
+                24. + 1. / 60.
+            } else {
+                4. + 1. / 60.
+            };
+            let expected = pose(app.world().resource::<Track>(), CROSSING_START, elapsed);
+            assert!(resumed.translation.distance(expected.translation) < 0.001);
+            if !networked {
+                assert!(resumed.translation.distance(before.translation) < 0.10);
+            }
+            app.world_mut().resource_mut::<Race>().elapsed = 0.;
+            app.world_mut().run_schedule(FixedUpdate);
+            assert_eq!(
+                *app.world().get::<Transform>(mount).unwrap(),
+                pose(app.world().resource::<Track>(), CROSSING_START, 0.)
+            );
+        }
     }
 }
