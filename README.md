@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**275 verified tasks complete; 377 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**276 verified tasks complete; 376 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -227,8 +227,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 275 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 68 open |
+| [00](#part-00) | Completed and verified foundations | 276 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 67 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -261,6 +261,9 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **HILLS-ESCAPE-RETRY-01** Return an unavailable escape to the ordinary race planner so a stalled rider can resume driving when traffic clears. This Part 01 task builds on HILLS-VERGE-ESCAPE-01 and traffic snapshots. Verify that a failed escape yields control and replay a queued racer in a native session. [Stopped semitrailer and rider log](docs/testing/hills-slope-infill/REPORT.md). [Earlier evidence](docs/testing/hills-contact-and-scenery/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Verified: physical rear-truck red/green and same-binary complementary native matrix cover ordinary hold when all three routes are unavailable, later resumption and contact-free flow. The original open-rear receipt retains raw passed=false solely for missing negative coverage; the additive sealed case strictly passes all six coverage snapshots. [Matrix](docs/testing/epic01-completion/ai/sealed3ff-targeted-native/matrix.json). Synthetic initial placement is not an exact missing historical snapshot.
+
 
 - [x] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). CI extension verified on actual source9c/a86 Windows and Linux builds: full linking, content/world/license audits and workspace-wide checks execute correctly. The enabled #68 failure and subsequent trap regression keep overall CI/Part01 acceptance open; P01-011 and migration acceptance remain separate. [CI receipt](docs/testing/epic01-completion/ci-source9c-final.json).
 
@@ -848,7 +851,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>68 remaining requirements — expand checklist</summary>
+<summary>67 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -860,7 +863,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 
 - [ ] **CROSS-IMPACT-01** Make live crossing actors and herd cattle crashable with ragdoll response. Reason: crossing cattle were excluded and other actors yielded to mounted bikes; part:01; dependencies: NPC knockdowns, herd contacts and accepted crash recovery; acceptance: solid live actors, both cow and rider fall at speed, mounted cowboy separation, bounded cleanup and signed vehicle carry including 120 versus 60; verification: domain and both-adapter contact tests plus native recovery smoke and full-course review. [Evidence](docs/testing/crossing-impacts-combat/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
-- [ ] **HILLS-ESCAPE-RETRY-01** Return an unavailable escape to the ordinary race planner so a stalled rider can resume driving when traffic clears. This Part 01 task builds on HILLS-VERGE-ESCAPE-01 and traffic snapshots. Verify that a failed escape yields control and replay a queued racer in a native session. [Stopped semitrailer and rider log](docs/testing/hills-slope-infill/REPORT.md). [Earlier evidence](docs/testing/hills-contact-and-scenery/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **HILLS-VERGE-ESCAPE-01** Recover Hills rivals stalled outside the opening city carriageway. Reason: Diamond stopped near 831 m with a zero-speed sidewalk plan; part: 01; dependencies: AI-HILLS-CADENCE-01 and swept escape; acceptance: reachable paved escape goal under a blocked sidewalk target and a native replay of the reported stop; verification: authored-track fixture and native replay. [Evidence](docs/testing/hills-herd-verge-tuning/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 

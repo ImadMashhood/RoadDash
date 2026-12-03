@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 275,
-    "open_requirements": 377,
+    "verified_complete": 276,
+    "open_requirements": 376,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 15
+    "completed_in_epic01_pass": 16
   },
   "work_packages": [
     {
@@ -44,7 +44,6 @@
       "part": "01",
       "task_ids": [
         "CROSS-IMPACT-01",
-        "HILLS-ESCAPE-RETRY-01",
         "HILLS-VERGE-ESCAPE-01",
         "RACE-TIMING-LINES-01",
         "AI-SHARED-SCAN-01",
@@ -171,7 +170,8 @@
         "RFU-ENGINE-01",
         "P01-010",
         "RFU-RENDER-01",
-        "P01-009"
+        "P01-009",
+        "HILLS-ESCAPE-RETRY-01"
       ]
     },
     {
@@ -1297,11 +1297,6 @@
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "HILLS-ESCAPE-RETRY-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "HILLS-HERD-03": {
       "issue_number": 203,
@@ -6447,6 +6442,13 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "P01-009": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "HILLS-ESCAPE-RETRY-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",

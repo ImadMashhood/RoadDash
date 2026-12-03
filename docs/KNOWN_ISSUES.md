@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-03 source3ff complementary native matrix now verifies HILLS-ESCAPE-RETRY-01: the separate sealed control passes all-three-route unavailability, ordinary braking/no reverse and healthy release with zero contacts/overlaps. Original scene raw coverage-only failure remains preserved. Both Hills timing routes pass, but Metropolis/Valley/City cases and the sustained cache pair remain pending. The opening screenshots do not yet verify RFU-HILLS-06 traffic density; no clear nearby ordinary-car cohort is identifiable. No physics parameters changed; #68 remains enabled and failing.
+
 2026-12-03 current source93 replay: gated reverse handoff removes the reproduced
 truck contact and the later fence contact. Original native scene now has zero
 contacts/overlaps, no invalid rider, both healthy Riding with forward progress,

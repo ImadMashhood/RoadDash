@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **14 are
-verified**, plus the separate REG-STATIC-01 blocker:275 complete/377 open globally,
-with68 requirements retained in Part01. The14 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **15 are
+verified**, plus the separate REG-STATIC-01 blocker:276 complete/376 open globally,
+with67 requirements retained in Part01. The15 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010 and HILLS-ESCAPE-RETRY-01. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -222,8 +222,10 @@ not supported. Its flight may follow rider7's crash/accepted hop; takeoff cause
 is unproved. Last-substep kinematic velocity cannot stand in for prescribed
 whole-tick motion. [Checks](passive-motion-final-checks.json),
 [replay](ai/motion855-targeted-native/escape-retry-receipt.json).
-The opening-view
-capture tool is prepared and syntax-checked, but has not run.
+The opening-view capture subsequently ran against the exact PID-matched native
+Hills window. Both images were reviewed; nearby ordinary traffic was not clearly
+identifiable at the sampled 425m/573m views. RFU-HILLS-06 remains unverified;
+these images cannot establish traffic identity, absence or a culling defect.
 
 ADR245 now has a physical red/green reproduction of rider7's retained reverse
 after a forward route reopens. The narrowly gated grounded/aligned handoff keeps
@@ -276,3 +278,24 @@ Do not start the next major part or merge around the retained failure.
 Source609 is committed/pushed; final audit/release/native evidence remains in progress.
 PR215 remains draft and unmerged. This report and its historical receipts are
 implementation evidence, not a declaration that Epic01 is finished.
+
+## Verified escape retry and current course matrix — 2026-12-03
+
+Source3ff adds verification only to runtime policy93. The same frozen binary
+passes the separate sealed unavailable-route control with six actual all-three-
+unavailable snapshots, ordinary braking/no reverse, subsequent healthy progress
+and zero contact/overlap ticks. The original scene retains raw exit1 solely for
+its unavailable-route coverage flag; all its physical/progress predicates pass.
+The [complementary matrix](ai/sealed3ff-targeted-native/matrix.json) preserves both
+raw outcomes. Together with the physical rear-truck red/green, this verifies
+HILLS-ESCAPE-RETRY-01. It does not close the separate historical 831m verge stop.
+
+Both ordinary Hills routes now finish without intervention: route0 records
+367.23779s/place7 and route1 332.82953s/place7. Strict timing reports verify
+real starts, retained official results and solid stopped run-out, no rescues and
+no runtime ERROR. The frozen source/binary hashes remain unchanged. Metropolis0/1,
+Valley0 and City0 are still being verified sequentially; the timing requirement
+remains open until the full matrix passes. The 24,000-tick cache pair is unrun.
+See [route0 receipts](ai/sealed3ff-hills0-quiet-sequence/) and
+[remaining matrix](ai/sealed3ff-remaining-quiet-sequence/). These are functional
+Linux results, not performance, human balance or broad recovery guarantees.

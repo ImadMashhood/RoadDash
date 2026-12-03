@@ -1,0 +1,100 @@
+{
+  "started_utc": "2026-12-03T08:18:21.461855+00:00",
+  "finished_utc": "2026-12-03T08:18:50.514911+00:00",
+  "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+  "script_sha256": "f07e9183e8f80b602f26dc2f7316a555d185a4e36aba1518b55aed304788c761",
+  "native_pid": 2302963,
+  "proc_exe": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/sealed-road-dash",
+  "display": ":0",
+  "requirement": "RFU-HILLS-06",
+  "status": "unverified",
+  "reviewer": "root agent; both images visually inspected",
+  "observations": [
+    "Healthy riding presentation and populated city/pedestrian scenery are visible.",
+    "No clearly identifiable nearby ordinary-car cohort is visible in either sampled foreground-road view.",
+    "Small distant objects are not classified; this is not proof of zero traffic or a culling defect."
+  ],
+  "limits": [
+    "Telemetry is published at one-second cadence and is not frame synchronized.",
+    "No readable authoritative per-vehicle identity/pose/signed-motion trace accompanies these captures.",
+    "No performance, traffic absence, source defect or full-course art acceptance is established."
+  ],
+  "captures": [
+    {
+      "target_progress_m": 400.0,
+      "window": {
+        "id": "0x02600002",
+        "pid": 2302963,
+        "x": 2640,
+        "y": 1686,
+        "width": 1440,
+        "height": 900,
+        "title": "ROAD / DASH \u2014 Hills"
+      },
+      "before_utc": "2026-12-03T08:18:44.754359+00:00",
+      "after_utc": "2026-12-03T08:18:45.559532+00:00",
+      "capture_wall_seconds": 0.8056202830048278,
+      "source_line_offset": 367861,
+      "source_line_sha256": "15232fde274df580d5e6bd721f3764e641e567b6f86751a859da38554d597a99",
+      "filename": "opening-1.png",
+      "png_sha256": "5f8a5d86eada59f49f40eb331f9ad4aab82d5be835792ae2c4eb69a971a831ab",
+      "png_bytes": 1465991,
+      "returncode": 0,
+      "local_image": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-opening-sealed3ff-hills0/opening-1.png",
+      "before_telemetry": {
+        "player_progress_m": 425.245849609375,
+        "race_elapsed_s": 26.383102416992188,
+        "player_route": 0,
+        "racing": true,
+        "frames": 42,
+        "fixed_steps": 42
+      },
+      "after_telemetry": {
+        "player_progress_m": 425.245849609375,
+        "race_elapsed_s": 26.383102416992188,
+        "player_route": 0,
+        "racing": true,
+        "frames": 42,
+        "fixed_steps": 42
+      }
+    },
+    {
+      "target_progress_m": 550.0,
+      "window": {
+        "id": "0x02600002",
+        "pid": 2302963,
+        "x": 2640,
+        "y": 1686,
+        "width": 1440,
+        "height": 900,
+        "title": "ROAD / DASH \u2014 Hills"
+      },
+      "before_utc": "2026-12-03T08:18:49.783883+00:00",
+      "after_utc": "2026-12-03T08:18:50.510006+00:00",
+      "capture_wall_seconds": 0.7265742649906315,
+      "source_line_offset": 414872,
+      "source_line_sha256": "1a05ce8fe02c5d8022fa8bd9fc07b8ca4fd63f5f7331c113b4763c81a7d75690",
+      "filename": "opening-2.png",
+      "png_sha256": "b00173f242f323aece36bac134fd0c1b959c3c2c6545c21a1831901b178b42cf",
+      "png_bytes": 1513755,
+      "returncode": 0,
+      "local_image": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-opening-sealed3ff-hills0/opening-2.png",
+      "before_telemetry": {
+        "player_progress_m": 573.0306396484375,
+        "race_elapsed_s": 29.94971466064453,
+        "player_route": 0,
+        "racing": true,
+        "frames": 42,
+        "fixed_steps": 42
+      },
+      "after_telemetry": {
+        "player_progress_m": 573.0306396484375,
+        "race_elapsed_s": 29.94971466064453,
+        "player_route": 0,
+        "racing": true,
+        "frames": 42,
+        "fixed_steps": 42
+      }
+    }
+  ]
+}
