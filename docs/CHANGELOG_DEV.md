@@ -2704,3 +2704,47 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
 - Retained b35 native7/8 recovery results and City exact-geometry diagnosis: real
   own-wreck collisions, no safe sampled rigid egress, no justified policy or rig
   relaxation. No task closure, hardware/feel approval or next-part work.
+
+
+## 2026-12-03 — Continued Epic01 native acceptance and verifier coverage
+
+- Published1f80 adds exact rendered-foot support, immutable terrain provenance,
+  latched coverage faults, actual mounted cowboy lifecycle registration and
+  scoped recovery/readiness observers. Required checks pass706 app/677 offline,
+  core218/content66; eighteen paired labs remain finite and exact excluding
+  only wall timing. All eleven-body control rows remain exact.
+- Fresh immutable1f80/e504 native recovery passes all8 map/rig cases.
+  FOOT-SPAWN-01 closes against literal placement criteria and35 controls;
+  counts286 verified/366 open,24/81 original Epic01 plus two corrections.
+- Independent mount5 world stage passes; full25-stage attempt later exits1 with
+ 39 acknowledged images: mount5 enters genuine knockdown, while active/ready
+  mount7 reaches1403/1500 samples before its90s watchdog during a gameplay
+  slowdown. Initiator and hotspot remain unproved. Original failures retained.
+- Retained registered mounted contact attempt fails independent contact despite
+  correct10/16 membership and cleanup/recovery/restoration. The distinct v2
+  canonical active-pair method then passes a fresh default mounted hit60 pilot
+  with28 live checks and four reviewed images, without inventing positive
+  impulse, penetration, executed trajectory or CCD-cause claims.
+- Fresh original14-case pedestrian/health matrix passes cleanly with48 decoded
+  acknowledged PNGs; fresh visual review of that set is unclaimed.
+- Fresh Hills/Valley guardrail surveys pass actual controller crossings with
+  zero rescues and eight reviewed images. Seven-case companion recovery plan
+  remains incomplete:4pass/1external-SIGTERM interruption/2unrun.
+- Fresh authored Hills/Metropolis surface surveys both pass, with four reviewed
+  images and supported wheels. Native Metro offroad is Grass, not invented Sand;
+  differing native slopes do not constitute matched-grade measurements.
+- Implemented sixteen-case animal verifier, current-graph procedural hoof
+  measurements and a labelled831m stalled-rival reconstruction. Original
+  production physics/control settings and acceptance predicates stay intact.
+  Integrated checks initially expose Parry ShapeIntersection API misuse and
+  two strict Clippy issues; corrected with earlier receipts retained. Final
+  integrated verification/native cases remain pending at this entry.
+- Added ADR262–264 and bounded private CPU-stack sampling preparation; no
+  profiler attach/performance gain, human feel approval, new task ID or next
+  major development part is claimed.
+
+- Final integrated1190-file source16742a25… passes715 app/686 offline,218core/
+  66content and all10 required commands. Root verifies RFU-RAIL-01/02 and
+  RFU-SURF-02 against original technical criteria; counts289/363,27/81+two
+  corrections/54remaining. Separate human/performance gates remain open.
+  Fresh integrated native matrix is pending; no new task IDs.

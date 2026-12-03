@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 285,
-    "open_requirements": 367,
+    "verified_complete": 289,
+    "open_requirements": 363,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 25
+    "completed_in_epic01_pass": 29
   },
   "work_packages": [
     {
@@ -57,10 +57,7 @@
         "RFU-AI-10",
         "RFU-AI-11",
         "RFU-SURF-01",
-        "RFU-SURF-02",
         "RFU-SURF-03",
-        "RFU-RAIL-01",
-        "RFU-RAIL-02",
         "RFU-PERF-01",
         "RFU-PERF-04",
         "RFU-AI-01",
@@ -82,8 +79,7 @@
         "P04-004",
         "P04-008",
         "P04-009",
-        "P04-014",
-        "FOOT-SPAWN-01"
+        "P04-014"
       ],
       "title": "[Epic 01] Core corrections, race AI and crash response",
       "source_issue_numbers": [
@@ -154,7 +150,11 @@
         "RFU-RACE-HEALTH-01",
         "RFU-RIVER-02",
         "P01-011",
-        "P01-018"
+        "P01-018",
+        "FOOT-SPAWN-01",
+        "RFU-RAIL-01",
+        "RFU-RAIL-02",
+        "RFU-SURF-02"
       ]
     },
     {
@@ -2181,16 +2181,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/212",
       "package_key": "epic/15"
     },
-    "RFU-RAIL-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-RAIL-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-RAIL-03": {
       "issue_number": 202,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/202",
@@ -2232,11 +2222,6 @@
       "package_key": "epic/01"
     },
     "RFU-SURF-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-SURF-02": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -2695,11 +2680,6 @@
       "issue_number": 202,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/202",
       "package_key": "epic/05"
-    },
-    "FOOT-SPAWN-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     }
   },
   "previous_counts": {
@@ -6455,6 +6435,34 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-03",
       "evidence": "docs/testing/epic01-completion/platform/V4.md"
+    },
+    "FOOT-SPAWN-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md"
+    },
+    "RFU-RAIL-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/GUARDRAIL-ACCEPTANCE.md"
+    },
+    "RFU-RAIL-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/GUARDRAIL-ACCEPTANCE.md"
+    },
+    "RFU-SURF-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/SURFACE-CLASSIFICATION-ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [

@@ -97,6 +97,26 @@ pub struct QueryStats {
     pub clipped_pairs: u64,
     pub correction_passes: u64,
 }
+/// Read-only witness for an ACTUAL observed triangle, not a gait forecast.
+#[derive(Clone, Copy)]
+pub(crate) struct ObservedSupport {
+    pub signed_deficit: f64,
+    pub ground_triangle_index: usize,
+}
+fn max_observed_support(old: ObservedSupport, value: f64, index: usize) -> ObservedSupport {
+    let selected = old.signed_deficit.max(value);
+    // f64::max may select a different signed-zero bit pattern even when `>`
+    // reports equality. Attribute the witness to an input with the chosen bits.
+    let ground_triangle_index = if selected.to_bits() == old.signed_deficit.to_bits() {
+        old.ground_triangle_index
+    } else {
+        index
+    };
+    ObservedSupport {
+        signed_deficit: selected,
+        ground_triangle_index,
+    }
+}
 pub struct Builder {
     support: MountedSupport,
 }
@@ -280,6 +300,18 @@ impl MountedSupport {
         foot: [Vec3; 3],
         stats: &mut QueryStats,
     ) -> Result<f64, Error> {
+        self.observed_triangle_support(actor, foot, stats)
+            .map(|v| v.signed_deficit)
+    }
+    pub(crate) fn observed_triangle_support(
+        &self,
+        actor: usize,
+        foot: [Vec3; 3],
+        stats: &mut QueryStats,
+    ) -> Result<ObservedSupport, Error> {
+        if foot.iter().any(|p| !p.is_finite()) {
+            return Err(Error::InvalidMesh);
+        }
         stats.foot_triangle_requests += 1;
         let (min, max) = bounds(foot);
         let domain = self.coverage.get(actor).ok_or(Error::InvalidActor)?;
@@ -289,7 +321,7 @@ impl MountedSupport {
         let lo = (min / 4.).floor().as_ivec2();
         let hi = (max / 4.).floor().as_ivec2();
         let foot = foot.map(|p| p.to_array().map(f64::from));
-        let mut best: Option<f64> = None;
+        let mut best: Option<ObservedSupport> = None;
         // Repeated bucket entries are intentionally harmless: immutable index,
         // no per-query allocation/stamp state, identical max over actual pairs.
         for x in lo.x..=hi.x {
@@ -308,7 +340,13 @@ impl MountedSupport {
                             rr_core::foot_support::support_lift_for_triangles(foot, ground)
                                 .map_err(Error::Kernel)?
                         {
-                            best = Some(best.map_or(value, |old| old.max(value)));
+                            best = Some(match best {
+                                Some(old) => max_observed_support(old, value, index),
+                                None => ObservedSupport {
+                                    signed_deficit: value,
+                                    ground_triangle_index: index,
+                                },
+                            });
                         }
                     }
                 }
@@ -499,6 +537,35 @@ mod tests {
         assert_eq!(support.sources()[0].input_triangles, 1);
         assert_eq!(support.sources()[0].retained_triangles, 1);
         assert_ne!(support.sources()[0].geometry_hash, 0);
+    }
+
+    #[test]
+    fn observed_max_witness_matches_selected_signed_zero_bits() {
+        for (left, right) in [
+            (-0., 0.),
+            (0., -0.),
+            (-0., -0.),
+            (0., 0.),
+            (-1., 0.),
+            (0., -1.),
+            (2., 3.),
+            (3., 2.),
+            (2., 2.),
+        ] {
+            let old = ObservedSupport {
+                signed_deficit: left,
+                ground_triangle_index: 11,
+            };
+            let selected = max_observed_support(old, right, 22);
+            assert_eq!(selected.signed_deficit.to_bits(), left.max(right).to_bits());
+            let witness = if selected.ground_triangle_index == 11 {
+                left
+            } else {
+                assert_eq!(selected.ground_triangle_index, 22);
+                right
+            };
+            assert_eq!(selected.signed_deficit.to_bits(), witness.to_bits());
+        }
     }
 
     #[test]

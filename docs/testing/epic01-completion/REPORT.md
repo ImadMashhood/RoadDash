@@ -1,16 +1,16 @@
 # Epic 01 implementation and acceptance
 
-The verified regression checkpoint is `b785f4a405185fd367dba3ecf5117c732fb2f96b`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
+The latest published software checkpoint is `1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **23 are
-verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:285 complete/367 open globally,
-with58 original requirements retained in Part01. The23 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **27 are
+verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:289 complete/363 open globally,
+with54 original requirements retained in Part01. The27 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011 and P01-018. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011, P01-018, FOOT-SPAWN-01, RFU-RAIL-01/02 and RFU-SURF-02. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -926,3 +926,96 @@ full-state equality, recovery-observer-path passivity or performance.
 
 Counts remain285 complete/367 open,58 Part01 and23 of81 original Epic01
 requirements plus two separate corrections. No new task ID or closure.
+
+
+## Registered native recovery and FOOT-SPAWN-01 acceptance
+
+[Eight fresh native cases](recovery-native/registered-matrix.json) pass on frozen
+source1f80/e504: City, Valley, Hills and Metropolis, default and baseline rigs.
+Original crash/run/remount assertions, natural exit0, no runtime ERROR and
+stable hashes are retained. The [literal acceptance audit](FOOT-SPAWN-ACCEPTANCE.md)
+finds FOOT-SPAWN-01 met together with35 production placement controls: actual
+resident closed-envelope false acceptance is reproduced and rejected, safe
+roof/car origins retain their bits, searches are bounded and deep-invalid
+states terminate explicitly without wreck teleport. Earlier native failures
+and vetoed support-order experiments remain unchanged. Only this row closes:
+286 verified/366 open,57 Part01,24/81 original Epic01 plus two corrections,
+all652 IDs preserved.
+
+The [selected mount5 world stage](world/registered-mount5/summary.json) separately
+passes its original1500-cycle/readiness guards and five decoded images. It is
+not a complete25-stage plan or an animated-hoof certificate. The
+[registered mounted-contact pilot](animal-contact-pilot/registered-mount-default/REVIEW.json)
+remains failed only on its independent contact criterion: correct10/16 lists,
+28 live checks/no errors, cleanup/recovery/restoration and four reviewed PNGs
+pass, while post-solver probe and positive-impulse corroboration counts are0.
+Its independent predicted-shape hit and actual active finite gap within the
+canonical0.02m do not turn that failed receipt into a pass. The subsequent
+method correction is unverified here.
+
+CI run47205730638/source1f80 has eight feature jobs passing; Linux offline and
+Windows build are still in progress at this checkpoint. No completed green
+matrix is claimed for that source.
+
+## Canonical contact candidate and current verification work
+
+The [fresh default mounted hit60 pilot](animal-contact-pilot/canonical-mount-default/REVIEW.json)
+passes using candidate binarya52b1a0d…/source2b9628c7…. It records28 actual live
+geometry checks without errors,10/16 lifecycle membership, separate physical
+batches, original entity cleanup, natural restoration and rider recovery. All
+four acknowledged PNGs were reviewed. Exact post-solver intersection and
+positive-impulse counters remain0; the distinct canonical active solid-pair
+corroboration count is1. The full-shape counterfactual prediction is qualified
+against the original exact active nonsensor pair and matched solver points
+inside the actual backend prediction-plus-skin band. This makes no applied
+impulse, executed-trajectory or CCD-cause claim and adds no geometric margin.
+The earlier registered failed attempt remains failed.
+
+Focused animal tests, strict all-target Clippy and locked release build pass
+for that candidate. Full integrated checks and the remaining animal cases are
+pending; this single case closes no roadmap row. The full original25-stage
+world plan is running separately on the immutable published1f80 source/binary.
+Actual native moving-hoof measurements and an explicitly reconstructed831m
+stalled-rival fixture are being integrated for independent verification.
+
+## Refreshed published-source pedestrian and health matrix
+
+All14 original pedestrian contact/near-pass and race-health cases pass on
+immutable published1f80/e504, with clean native exit0, no runtime ERROR and
+unchanged1188-file source/binary hashes. The wrapper decodes all48 PNGs and
+checks their capture acknowledgement dimensions; this fresh image set has not
+yet received visual review. Near cases do not spawn a rig, so baseline there
+is command provenance rather than a distinct physical rig exercise. Original
+module and independent wrapper assertions remain unchanged. This revalidates
+existing scoped checks and closes no new task.
+[Case receipts and limits](ai/registered-native14-native14/SUMMARY.json).
+
+The full25-stage world run separately exits1 with39 valid acknowledged PNGs:
+mount5 genuinely enters knockdown during its required uninterrupted cycle,
+and mount7 remains active/ready but completes1403/1500 fixed samples before
+its90s stage watchdog. Recorded gameplay time rises sharply; observer geometry
+and JSON work lie outside that gameplay timer, but the responsible subsystem
+is not yet identified. No actor reset, readiness relaxation or watchdog change
+was made. Three relevant images were actually reviewed, not all39.
+[Preserved failure and diagnosis](world/registered-full-plan/REVIEW.md).
+
+## Integrated animal/world verifier software checkpoint
+
+All10 required commands pass on1190-file source16742a25…:715 application
+tests,686 offline tests,218 core (one ignored),66 content; four application
+benchmarks remain ignored. Formatting, strict workspace/all-target Clippy,
+locked workspace/domain tests, debug/release/offline builds, audit and22Python
+checks pass. The first failed API/Clippy attempts remain in sibling folders.
+The new sixteen-case animal verifier, current-local-graph mesh observer and
+labelled831m reconstruction are ready for fresh native execution; their
+software checks alone do not close those requirements.
+[Complete source/log receipt](animal-world-integrated-checks-final/checks.json).
+
+Root reviewed the original guardrail/classification criteria and fresh native
+evidence. RFU-RAIL-01/02 and RFU-SURF-02 close; inherited appended human/performance
+caveats remain with the separate RFU-RAIL-05 and RFU-SURF-01/03 requirements.
+All652 stable IDs and original81 ownership/history remain. Counts289 verified/
+363 open globally,27/81 original Epic01 plus two corrections,54 remaining.
+The companion seven-case guardrail recovery sequence remains4passed/1external
+SIGTERM interruption/2unrun; neither its whole plan nor world acceptance is
+relabelled passed. No new IDs or next major part.

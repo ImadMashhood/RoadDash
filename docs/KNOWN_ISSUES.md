@@ -1,5 +1,9 @@
 # Known issues and remaining acceptance
 
+2026-12-03 integrated verifier checkpoint passes all required checks (715 app/686 offline,218 core/66 content). Literal RFU-RAIL-01/02 and RFU-SURF-02 technical criteria are verified by current physical/schema tests and fresh reviewed native surveys; separate human/performance gates remain open. Epic01 has27/81 original requirements verified plus two corrections,54 remaining (289/363 global). Full-world cycle/watchdog failures remain failed, interrupted guardrail recovery remains partial, and the expanded16-case animal/actual-mesh/Hills831m native cases are pending. [Integrated receipt](testing/epic01-completion/animal-world-integrated-checks-final/checks.json).
+
+2026-12-03 latest scoped checkpoint: FOOT-SPAWN-01 is verified against its literal placement criteria and all8 fresh frozen1f80 map/rig recovery smokes pass. This does not establish a cause for the retained historical City body/wreck blockage or universal recovery. The separate canonical-contact candidate default mounted hit60 pilot now passes with correct ownership, live geometry, cleanup/recovery/restoration and four reviewed images; its distinct speculative active-pair corroboration is recorded without inventing a positive impulse. Full current integrated checks, other15 animal cases, complete world/hoof checks and performance/human gates remain open. Earlier failed attempts below remain unchanged. [Candidate scope](testing/epic01-completion/animal-contact-pilot/canonical-mount-default/REVIEW.json), [placement acceptance](testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md).
+
 2026-12-03 frozen mounted source637a25c6 passes700 app/671 offline tests and paired labs, but its first native pilot exits1. Preflight clears, a real pair is observed, the rider recovers and the animal restores. Lifecycle metadata wrongly assigns five anatomical cowboy bodies to the horse (15/11 lists versus actual10/16 joint components). The older live aggregate clearance and post-solver independent-probe checks also fail. Registration and diagnostic corrections are under verification; no physical retuning or retrospective pass is claimed. [Exact retained outcome](testing/epic01-completion/animal-contact-pilot/mounted-mount-default/REVIEW.json).
 
 2026-12-03 platform v4 verifies P01-011/P01-018 within native synthetic-input/digital-audio scope and the explicit Windows hardware waiver: Fedora44/RTX3080 Vulkan launch, observed W hold/release,23.857086m progress, exact PID/client-owned stereo output and normal OS-close exit0/noERROR/hashstable. Physical keyboard/listening/feel remain unclaimed. Existing measured cadence fixture and all ten CI jobs pass. Current Metro route1 full timing passes318.485474s/place6/frame18693, runout/solidafterfinish and zerorescues; historical route1 failures remain below, other map/cache gates stay open. World query-mount5 still fails readiness after1500 cycles/fivePNGs despite clean exit1/noSIGSEGV; animal query-mount still fails actual hoof Box/Ground overlap after clear40-segment bike approach, without contacts/images. No mount/world row closes or production hoof-placement fix is claimed. [Current scoped receipts](testing/epic01-completion/REPORT.md#platform-v4-and-metropolis-route1-checkpoint).
@@ -1713,3 +1717,17 @@ excluding only headless_wall_ms, without proving recovery-observer-path
 passivity. Software controls do not retrospectively pass contact/cleanup,
 resolve City recovery or identify the earlier pending scene root.
 [Checks and limits](testing/epic01-completion/REPORT.md#mounted-contact-registration-and-verifier-software-checkpoint).
+
+
+2026-12-03 registered native follow-up: all8 fresh map/rig recovery cases pass
+original crash/run/remount assertions with natural exit0/noERROR/hash stability.
+Together with35 production placement controls this satisfies FOOT-SPAWN-01;
+earlier City and support-order failures remain historical evidence, not
+retroactive passes or universal recovery promises. Mount5's selected world stage
+now passes original1500-cycle/readiness/five-image guards; full25-plan and
+animated-hoof certification remain open. Registered mounted-contact pilot still
+fails its independent contact criterion despite correct ownership and successful
+cleanup/recovery/restoration. Predicted shape contact/active finite gap alone
+does not replace its failed criterion; the new method correction is unverified.
+[Acceptance audit](testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md) and
+[failed pilot](testing/epic01-completion/animal-contact-pilot/registered-mount-default/REVIEW.json).

@@ -60,7 +60,9 @@ fn parse_case(name: &str) -> Result<Case, String> {
     })
 }
 fn pilot_supported(case: Case) -> bool {
-    !case.near && case.speed.to_bits() == (60.0f32 / 3.6).to_bits()
+    [60.0_f32 / 3.6, 120.0_f32 / 3.6]
+        .iter()
+        .any(|speed| case.speed.to_bits() == speed.to_bits())
 }
 fn source_name(species: Species) -> &'static str {
     match species {
@@ -87,8 +89,27 @@ struct Trial {
     previous: Option<(Transform, Transform, Vec3, Vec3)>,
     original_shapes: Option<(Collider, Collider)>,
     previous_backend_probe: Option<BackendProbeFrame>,
+    near_was_behind: bool,
+    near_pass_tick: Option<u64>,
+    near_closest_requested: bool,
+    near_clearance_lower: f32,
+    near_clearance_upper: f32,
+    near_interval_count: usize,
+    near_pair_hit_intervals: usize,
+    near_closest: Value,
+    pass_axis: Vec3,
+    pass_origin: Vec3,
+    brake_pressed_tick: Option<u64>,
+    brake_released_tick: Option<u64>,
+    brake_actual_tick: Option<u64>,
+    near_stopped_tick: Option<u64>,
+    brake_policy: Vec<Value>,
+    backend_approach: Vec<Value>,
+    carry_samples: Vec<Value>,
     pre_response_confirmed_probe_hits: usize,
+    canonical_active_pair_probe_hits: usize,
     independent_probe_hits: usize,
+    postsolver_probe_intervals: usize,
     live_static_checks: usize,
     live_geometry: Vec<Value>,
     original_target_colliders: usize,
@@ -157,8 +178,27 @@ pub(crate) fn install(app: &mut App) {
             previous: None,
             original_shapes: None,
             previous_backend_probe: None,
+            near_was_behind: false,
+            near_pass_tick: None,
+            near_closest_requested: false,
+            near_clearance_lower: f32::INFINITY,
+            near_clearance_upper: f32::INFINITY,
+            near_interval_count: 0,
+            near_pair_hit_intervals: 0,
+            near_closest: Value::Null,
+            pass_axis: Vec3::Z,
+            pass_origin: Vec3::ZERO,
+            brake_pressed_tick: None,
+            brake_released_tick: None,
+            brake_actual_tick: None,
+            near_stopped_tick: None,
+            brake_policy: Vec::new(),
+            backend_approach: Vec::new(),
+            carry_samples: Vec::new(),
             pre_response_confirmed_probe_hits: 0,
+            canonical_active_pair_probe_hits: 0,
             independent_probe_hits: 0,
+            postsolver_probe_intervals: 0,
             live_static_checks: 0,
             live_geometry: vec![],
             original_target_colliders: 0,
@@ -611,6 +651,35 @@ fn preflight(
     }
     Ok(())
 }
+type ApproachPaths = (Vec<Transform>, Vec<Transform>, Vec<f32>);
+fn approach_paths(
+    world: &World,
+    target: Entity,
+    station: f32,
+    lane: f32,
+    speed: f32,
+) -> Result<ApproachPaths, String> {
+    let mut bike = Vec::new();
+    let mut animal = Vec::new();
+    let mut times = Vec::new();
+    for step in 0..=40 {
+        let distance = step as f32 * 0.25;
+        let seconds = distance / speed;
+        let (point, rotation) =
+            world
+                .resource::<Track>()
+                .sample_route(0, station - 5. + distance, lane);
+        bike.push(Transform::from_translation(point).with_rotation(rotation));
+        animal.push(forecast(world, target, seconds)?);
+        times.push(
+            world
+                .get::<mounted::Mounted>(target)
+                .map_or(seconds, |m| m.phase_time(seconds)),
+        );
+    }
+    Ok((bike, animal, times))
+}
+
 fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     let owner = s.owner.ok_or("player missing")?;
     let target = s.target.ok_or("original target missing")?;
@@ -633,45 +702,108 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     } else {
         8870.
     };
-    let (station, lane, _) = world
-        .resource::<Track>()
-        .project_route(0, expected.translation, base);
-    let (point, q) = world
-        .resource::<Track>()
-        .sample_route(0, station - 5., lane);
-    let initial = Transform::from_translation(point).with_rotation(q);
-    let forward = q * Vec3::Z;
-    let mut bike_path = vec![];
-    let mut animal_path = vec![];
-    let mut animal_times = vec![];
-    for step in 0..=40 {
-        let d = step as f32 * 0.25;
-        let seconds = d / case.speed;
-        let (p, q) = world
+    let (station, target_lane, _) =
+        world
             .resource::<Track>()
-            .sample_route(0, station - 5. + d, lane);
-        bike_path.push(Transform::from_translation(p).with_rotation(q));
-        animal_path.push(forecast(world, target, seconds)?);
-        animal_times.push(
+            .project_route(0, expected.translation, base);
+    let (bike_template, _) = aggregate(world, owner)?;
+    let (animal_template, _) = aggregate(world, target)?;
+    let phase_capture = if case.near && case.species == Species::Mount {
+        Some(phase_bindings::Capture::new(world, target)?)
+    } else {
+        None
+    };
+    let mut lanes = vec![target_lane];
+    if case.near {
+        let (origin, road_rotation) =
             world
-                .get::<mounted::Mounted>(target)
-                .map_or(seconds, |m| m.phase_time(seconds)),
+                .resource::<Track>()
+                .sample_route(0, station, target_lane);
+        let phase = world
+            .get::<mounted::Mounted>(target)
+            .map_or(5. / case.speed, |m| m.phase_time(5. / case.speed));
+        let shape = phase_capture.as_ref().map_or_else(
+            || Ok(animal_template.clone()),
+            |capture| capture.aggregate_at(expected, phase),
+        )?;
+        let relative = bevy_rapier3d::rapier::math::Pose::from_parts(
+            road_rotation.inverse() * (expected.translation - origin),
+            road_rotation.inverse() * expected.rotation,
         );
+        let animal_bounds = shape.raw.compute_aabb(&relative);
+        let bike_bounds = bike_template
+            .raw
+            .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
+        let full_bike_width = bike_bounds.maxs.x - bike_bounds.mins.x;
+        lanes = vec![
+            target_lane - (animal_bounds.maxs.x - bike_bounds.mins.x + full_bike_width),
+            target_lane - (animal_bounds.mins.x - bike_bounds.maxs.x - full_bike_width),
+        ];
+        lanes.sort_by(|a, b| a.abs().total_cmp(&b.abs()));
+        s.preflight.push(json!({"near_bounded_initial_lane_candidates":lanes,"source":"actual full-phase animal envelope plus one actual full bike width clearance; no target writes",
+            "nominal_arrival_animal_bounds":[animal_bounds.mins.to_array(),animal_bounds.maxs.to_array()],"actual_bike_bounds":[bike_bounds.mins.to_array(),bike_bounds.maxs.to_array()]}));
     }
-    s.preflight.push(json!({"proposal_only":true,"setup_written":false,"route":0,"source_target_name":source_name(case.species),
-        "original_target_actual_pose":world.get::<Transform>(target).map(pose_json),"predicted_target_at_nominal_arrival":pose_json(&expected),
-        "nominal_arrival_seconds":5./case.speed,"projected_target_station":station,"projected_target_lane":lane,
-        "proposed_player_pose":pose_json(&initial),"proposed_player_station":station-5.,"road_half_width":world.resource::<Track>().half_width(station),
-        "bike_path":bike_path.iter().map(pose_json).collect::<Vec<_>>(),"original_target_root_forecast":animal_path.iter().map(pose_json).collect::<Vec<_>>()}));
-    preflight(
-        world,
-        owner,
-        target,
-        &bike_path,
-        &animal_path,
-        &animal_times,
-        &mut s.preflight,
-    )?;
+    let mut selected = None;
+    for (candidate, lane) in lanes.iter().copied().enumerate() {
+        let (bike_path, animal_path, times) =
+            approach_paths(world, target, station, lane, case.speed)?;
+        let initial = bike_path[0];
+        let mut evidence = Vec::new();
+        let mut outcome = preflight(
+            world,
+            owner,
+            target,
+            &bike_path,
+            &animal_path,
+            &times,
+            &mut evidence,
+        );
+        if case.near && outcome.is_ok() {
+            let mut minimum = f32::INFINITY;
+            for (index, (bike_pose, animal_pose)) in bike_path.iter().zip(&animal_path).enumerate()
+            {
+                let shape = phase_capture.as_ref().map_or_else(
+                    || Ok(animal_template.clone()),
+                    |capture| capture.aggregate_at(*animal_pose, times[index]),
+                )?;
+                let distance = bevy_rapier3d::parry::query::distance(
+                    &pose(bike_pose),
+                    bike_template.raw.as_ref(),
+                    &pose(animal_pose),
+                    shape.raw.as_ref(),
+                )
+                .map_err(|_| "near initial actual full-shape distance unsupported")?
+                .distance;
+                minimum = minimum.min(distance);
+                if !distance.is_finite() || distance <= 0. {
+                    outcome = Err(format!("near initial full-volume overlap sample{index}"));
+                    break;
+                }
+            }
+            evidence.push(json!({"near_predicted_full_phase_geometry_minimum_distance":minimum,"scope":"bounded setup samples; native actual per-collider interval proof still required"}));
+        }
+        s.preflight.push(json!({"proposal_only":true,"setup_written":false,"bounded_candidate":candidate,"proposed_lane":lane,
+            "source_target_name":source_name(case.species),"original_target_actual_pose":world.get::<Transform>(target).map(pose_json),
+            "predicted_target_at_nominal_arrival":pose_json(&expected),"nominal_arrival_seconds":5./case.speed,
+            "projected_target_station":station,"projected_target_lane":target_lane,"proposed_player_pose":pose_json(&initial),
+            "proposed_player_station":station-5.,"road_half_width":world.resource::<Track>().half_width(station),
+            "bike_path":bike_path.iter().map(pose_json).collect::<Vec<_>>(),"original_target_root_forecast":animal_path.iter().map(pose_json).collect::<Vec<_>>(),
+            "preflight_error":outcome.as_ref().err(),"evidence":evidence}));
+        if outcome.is_ok() {
+            selected = Some((lane, initial));
+            break;
+        }
+        if !case.near {
+            return outcome;
+        }
+    }
+    let (lane, initial) =
+        selected.ok_or("all bounded authored initial lane candidates blocked; no setup written")?;
+    let point = initial.translation;
+    let q = initial.rotation;
+    let forward = q * Vec3::Z;
+    s.pass_axis = forward.with_y(0.).normalize();
+    s.pass_origin = expected.translation;
     let (target_shape, target_colliders) = aggregate(world, target)?;
     s.original_target_colliders = target_colliders.len();
     s.original_shapes = Some((aggregate(world, owner)?.0, target_shape));
@@ -736,7 +868,8 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
         "original_crossing_cow_roots":world.query_filtered::<Entity,With<wildlife::CrossingCow>>().iter(world).count(),
         "original_mounted_roots":world.query_filtered::<Entity,With<mounted::Mounted>>().iter(world).count(),
         "no_health_target_pose_or_control_changes":true});
-    s.shot_queue.push("pre-contact".into());
+    s.shot_queue
+        .push(if case.near { "pre-pass" } else { "pre-contact" }.into());
     Ok(())
 }
 fn nonlinear(a: &Transform, b: &Transform) -> bevy_rapier3d::geometry::NonlinearMotion {
@@ -867,6 +1000,133 @@ fn backend_probe_frame(
     }
     Ok(BackendProbeFrame { tick, colliders })
 }
+struct FrameClearance {
+    lower: f32,
+    upper: f32,
+    hit: bool,
+    pairs: usize,
+    closest: Value,
+}
+fn actual_frame_clearance(
+    previous: &BackendProbeFrame,
+    current: &BackendProbeFrame,
+    owner: Entity,
+    target: Entity,
+) -> Result<FrameClearance, String> {
+    let identities = |frame: &BackendProbeFrame| {
+        frame
+            .colliders
+            .iter()
+            .filter(|c| c.root == owner || c.root == target)
+            .map(|c| (c.entity, c.root))
+            .collect::<BTreeSet<_>>()
+    };
+    if identities(previous) != identities(current) {
+        return Err("near original collider identity census changed".into());
+    }
+    let mut result = FrameClearance {
+        lower: f32::INFINITY,
+        upper: f32::INFINITY,
+        hit: false,
+        pairs: 0,
+        closest: Value::Null,
+    };
+    if previous.tick.checked_add(1) != Some(current.tick) {
+        return Err("near-pass actual backend frames are not consecutive".into());
+    }
+    for a0 in previous.colliders.iter().filter(|c| c.root == owner) {
+        let a1 = current
+            .colliders
+            .iter()
+            .find(|c| c.entity == a0.entity && c.root == owner)
+            .ok_or("near original chassis collider disappeared")?;
+        for b0 in previous.colliders.iter().filter(|c| c.root == target) {
+            let b1 = current
+                .colliders
+                .iter()
+                .find(|c| c.entity == b0.entity && c.root == target)
+                .ok_or("near original target collider disappeared")?;
+            let (hit, proof) =
+                pair_probe(&a0.pose, &a1.pose, &b0.pose, &b1.pose, &a0.shape, &b0.shape)?;
+            let lower = proof["actual_root_interval_lower_m"]
+                .as_f64()
+                .ok_or("interval lower absent")? as f32;
+            let upper = proof["actual_root_interval_upper_m"]
+                .as_f64()
+                .ok_or("interval upper absent")? as f32;
+            result.hit |= hit;
+            result.pairs += 1;
+            if lower < result.lower {
+                result.lower = lower;
+                result.closest = json!({"from_tick":previous.tick,"to_tick":current.tick,"bike_collider":a0.entity.to_bits(),"target_collider":b0.entity.to_bits(),"query":proof,
+                "scope":"actual complete backend collider shapes/poses; endpoint rigid motion per fixed interval, not analytic intrastep gait"});
+            }
+            result.upper = result.upper.min(upper);
+        }
+    }
+    if result.pairs == 0 || !result.lower.is_finite() || !result.upper.is_finite() {
+        return Err("near actual full-geometry interval absent/nonfinite".into());
+    }
+    Ok(result)
+}
+fn frame_forward_range(
+    frame: &BackendProbeFrame,
+    root: Entity,
+    axis: Vec3,
+    origin: Vec3,
+) -> Option<(f32, f32)> {
+    let mut low = f32::INFINITY;
+    let mut high = f32::NEG_INFINITY;
+    for c in frame.colliders.iter().filter(|c| c.root == root) {
+        let b = c.shape.raw.compute_aabb(&pose(&c.pose));
+        let center = ((b.mins + b.maxs) * 0.5 - origin).dot(axis);
+        let extent = ((b.maxs - b.mins) * 0.5).dot(axis.abs());
+        low = low.min(center - extent);
+        high = high.max(center + extent);
+    }
+    (low.is_finite() && high.is_finite()).then_some((low, high))
+}
+fn record_near_geometry(
+    s: &mut Trial,
+    current: &BackendProbeFrame,
+    owner: Entity,
+    target: Entity,
+) -> Result<(), String> {
+    if s.near_pass_tick.is_some() {
+        return Ok(());
+    }
+    let (bike_low, bike_high) = frame_forward_range(current, owner, s.pass_axis, s.pass_origin)
+        .ok_or("near current chassis envelope absent")?;
+    let (target_low, target_high) =
+        frame_forward_range(current, target, s.pass_axis, s.pass_origin)
+            .ok_or("near current full target envelope absent")?;
+    if bike_high < target_low {
+        s.near_was_behind = true;
+    }
+    if let Some(previous) = s.previous_backend_probe.as_ref() {
+        let result = actual_frame_clearance(previous, current, owner, target)?;
+        s.near_interval_count += 1;
+        s.near_pair_hit_intervals += usize::from(result.hit);
+        if result.lower < s.near_clearance_lower {
+            s.near_clearance_lower = result.lower;
+            s.near_closest = result.closest;
+        }
+        s.near_clearance_upper = s.near_clearance_upper.min(result.upper);
+        if result.hit || result.lower <= 0. {
+            return Err("near actual complete-volume interval not proven clear".into());
+        }
+    }
+    if !s.near_closest_requested && bike_high >= target_low && bike_low <= target_high {
+        s.near_closest_requested = true;
+        s.shot_queue.push("closest-pass".into());
+    }
+    if s.near_was_behind && bike_low > target_high && s.near_interval_count > 0 {
+        s.near_pass_tick = Some(current.tick);
+        s.shot_queue.push("clear-pass".into());
+    }
+    Ok(())
+}
+
 fn matched_positive_solver_impulse(ctx: &RapierContext<'_>, a: Entity, b: Entity) -> (bool, Value) {
     let Some(pair) = ctx.contact_pair(a, b) else {
         return (false, json!({"actual_pair":false}));
@@ -892,6 +1152,99 @@ fn matched_positive_solver_impulse(ctx: &RapierContext<'_>, a: Entity, b: Entity
         json!({"actual_pair":true,"active":pair.has_any_active_contact(),"matched_solver_points":points}),
     )
 }
+fn canonical_point_in_band(solver_distance: f32, geometric_distance: f32, band: f32) -> bool {
+    band.is_finite()
+        && band >= 0.
+        && solver_distance.is_finite()
+        && geometric_distance.is_finite()
+        && solver_distance <= band
+        && geometric_distance <= band
+}
+fn canonical_active_solid_pair(
+    ctx: &RapierContext<'_>,
+    (a, b): (Entity, Entity),
+    (owner, target): (Entity, Entity),
+) -> (bool, Value) {
+    use bevy_rapier3d::rapier::dynamics::RigidBodyType;
+    let collider = |e| {
+        ctx.colliders
+            .entity2collider()
+            .get(&e)
+            .and_then(|h| ctx.colliders.colliders.get(*h))
+    };
+    let (Some(ca), Some(cb)) = (collider(a), collider(b)) else {
+        return (
+            false,
+            json!({"qualified":false,"reason":"current exact-generation collider absent"}),
+        );
+    };
+    let root = |e| {
+        ctx.colliders
+            .collider_parent(ctx.rigidbody_set, e)
+            .unwrap_or(e)
+    };
+    let (ra, rb) = (root(a), root(b));
+    let roots_match = (ra == owner && rb == target) || (ra == target && rb == owner);
+    let body = |c: &bevy_rapier3d::rapier::geometry::Collider| {
+        c.parent().and_then(|h| ctx.rigidbody_set.bodies.get(h))
+    };
+    let (ba, bb) = (body(ca), body(cb));
+    let at = ba.map_or(RigidBodyType::Fixed, |b| b.body_type());
+    let bt = bb.map_or(RigidBodyType::Fixed, |b| b.body_type());
+    let types =
+        ca.active_collision_types().test(at, bt) || cb.active_collision_types().test(at, bt);
+    let groups = ca.collision_groups().test(cb.collision_groups());
+    let solver_groups = ca.solver_groups().test(cb.solver_groups());
+    let enabled = ca.is_enabled()
+        && cb.is_enabled()
+        && ba.is_none_or(|b| b.is_enabled())
+        && bb.is_none_or(|b| b.is_enabled());
+    let solid = !ca.is_sensor() && !cb.is_sensor();
+    let prediction = ctx.simulation.integration_parameters.prediction_distance();
+    let band = prediction + ca.contact_skin() + cb.contact_skin();
+    let mut qualified_point = false;
+    let mut points = Vec::new();
+    let pair = ctx.contact_pair(a, b);
+    let exact_active = pair.as_ref().is_some_and(|p| {
+        p.has_any_active_contact()
+            && ((p.collider1() == Some(a) && p.collider2() == Some(b))
+                || (p.collider1() == Some(b) && p.collider2() == Some(a)))
+    });
+    if let Some(pair) = pair {
+        for m in pair.manifolds() {
+            for solver in m.solver_contacts() {
+                if let Some(g) = m.point(solver.contact_id() as usize) {
+                    let valid = canonical_point_in_band(solver.dist(), g.dist(), band)
+                        && solver.point().is_finite()
+                        && g.local_p1().is_finite()
+                        && g.local_p2().is_finite()
+                        && g.impulse().is_finite();
+                    qualified_point |= valid;
+                    if points.len() < 16 {
+                        points.push(json!({"contact_id":solver.contact_id(),"solver_distance":solver.dist(),"same_geometric_point_distance":g.dist(),"same_point_impulse":g.impulse(),"within_actual_backend_band":valid}));
+                    }
+                }
+            }
+        }
+    }
+    let qualified = roots_match
+        && enabled
+        && solid
+        && groups
+        && solver_groups
+        && types
+        && exact_active
+        && qualified_point;
+    (
+        qualified,
+        json!({"qualified":qualified,"roots_match_original_owner_target":roots_match,"enabled":enabled,"nonsensor":solid,
+        "collision_groups_match":groups,"solver_groups_match":solver_groups,"both_active_type_masks_or":types,
+        "exact_current_active_pair":exact_active,"matched_solver_point_within_band":qualified_point,"matched_points":points,
+        "actual_prediction_distance":prediction,"a_contact_skin":ca.contact_skin(),"b_contact_skin":cb.contact_skin(),"canonical_band":band,
+        "impulse_applied_claim":false,"method":"current solid speculative/active pair in actual backend contact band; not executed trajectory or positive impulse proof"}),
+    )
+}
+
 fn pre_response_probe(
     ctx: &RapierContext<'_>,
     previous: &BackendProbeFrame,
@@ -926,9 +1279,15 @@ fn pre_response_probe(
     let b1 = extrapolate(b0);
     let (hit, geometry) = pair_probe(&a0.pose, &a1, &b0.pose, &b1, &a0.shape, &b0.shape)?;
     let (impulse, actual) = matched_positive_solver_impulse(ctx, a, b);
+    let (canonical, canonical_pair) = canonical_active_solid_pair(ctx, (a, b), (owner, target));
     let metadata = |entity| {
-        ctx.colliders.entity2collider().get(&entity)
-        .and_then(|h|ctx.colliders.colliders.get(*h)).map(|c|json!({"contact_skin":c.contact_skin(),"soft_ccd_prediction":c.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h)).map(|b|b.soft_ccd_prediction())}))
+        ctx.colliders.entity2collider().get(&entity).and_then(|h|ctx.colliders.colliders.get(*h)).map(|c|{
+            let body=c.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h));
+            json!({"contact_skin":c.contact_skin(),"soft_ccd_prediction":body.map(|b|b.soft_ccd_prediction()),
+                "ccd_enabled":body.map(|b|b.is_ccd_enabled()),"ccd_active":body.map(|b|b.is_ccd_active()),
+                "current_backend_linear_velocity":body.map(|b|b.linvel().to_array()),"current_backend_angular_velocity":body.map(|b|b.angvel().to_array()),
+                "ccd_cause_or_clamp_claim":false})
+        })
     };
     Ok((
         hit && impulse,
@@ -938,6 +1297,7 @@ fn pre_response_probe(
         "a_entity":a.to_bits(),"b_entity":b.to_bits(),"a_previous":pose_json(&a0.pose),"a_predicted":pose_json(&a1),"b_previous":pose_json(&b0.pose),"b_predicted":pose_json(&b1),
         "a_linear_velocity":a0.linear_velocity_at_collider.to_array(),"a_angular_velocity":a0.angular_velocity.to_array(),"b_linear_velocity":b0.linear_velocity_at_collider.to_array(),"b_angular_velocity":b0.angular_velocity.to_array(),
         "independent_predicted_full_shape_hit":hit,"same_actual_pair_positive_solver_impulse":impulse,"geometry":geometry,"actual_pair":actual,
+        "independent_predicted_hit_with_canonical_active_solid_pair":hit&&canonical,"canonical_active_solid_pair":canonical_pair,
         "canonical_prediction_distance":ctx.simulation.integration_parameters.prediction_distance(),"a_backend":metadata(a),"b_backend":metadata(b),
         "no_added_margin_or_injected_contact":true}),
     ))
@@ -1096,10 +1456,12 @@ fn observe(world: &mut World) {
             }
         }
     }
-    if s.contact_tick.is_none()
+    if !s.case.as_ref().is_ok_and(|case| case.near)
+        && s.contact_tick.is_none()
         && let (Some((previous_bike, previous_target, _, _)), Some((a, b))) =
             (s.previous, s.original_shapes.as_ref())
     {
+        s.postsolver_probe_intervals += 1;
         match pair_probe(
             &previous_bike,
             &bike_pose,
@@ -1159,6 +1521,7 @@ fn observe(world: &mut World) {
             if pair {
                 if (active || previously_active)
                     && s.pre_response_confirmed_probe_hits == 0
+                    && s.canonical_active_pair_probe_hits == 0
                     && let Some(previous) = s.previous_backend_probe.as_ref()
                 {
                     match pre_response_probe(
@@ -1173,8 +1536,15 @@ fn observe(world: &mut World) {
                             if qualified {
                                 s.pre_response_confirmed_probe_hits += 1;
                             }
+                            if proof["independent_predicted_hit_with_canonical_active_solid_pair"]
+                                .as_bool()
+                                == Some(true)
+                            {
+                                s.canonical_active_pair_probe_hits += 1;
+                            }
                             if s.events.len() < 64 {
-                                s.events.push(json!({"tick":tick,"source":"independent pre-response predicted geometry with actual solver confirmation","qualified":qualified,"proof":proof}));
+                                s.events.push(json!({"tick":tick,"source":"independent pre-response geometry; distinct impulse and canonical active-pair corroboration",
+                                    "positive_impulse_qualified":qualified,"canonical_active_pair_qualified":proof["independent_predicted_hit_with_canonical_active_solid_pair"],"proof":proof}));
                             }
                         }
                         Err(error) => {
@@ -1211,7 +1581,7 @@ fn observe(world: &mut World) {
                 }
             }
         }
-        if s.restored_tick.is_some() {
+        if s.restored_tick.is_some() || s.case.as_ref().is_ok_and(|case| case.near) {
             let enabled = ctx
                 .colliders
                 .entity2collider()
@@ -1241,14 +1611,95 @@ fn observe(world: &mut World) {
                     && !ctx.rigidbody_set.entity2body().contains_key(e)
             });
         }
+        if s.case.as_ref().is_ok_and(|case| case.near)
+            && let Some(body) = ctx
+                .rigidbody_set
+                .entity2body()
+                .get(&owner)
+                .and_then(|handle| ctx.rigidbody_set.bodies.get(*handle))
+        {
+            let signed = body.linvel().dot(body.rotation() * Vec3::Z);
+            let speed = body.linvel().length();
+            let actual_brake = world
+                .get::<BikeState>(owner)
+                .is_some_and(|bike| bike.intent.brake);
+            let dt = world.resource::<Time<Fixed>>().delta_secs();
+            let reverse_eligible =
+                rr_core::reverse::acceleration(signed, false, true, 1., dt).is_some();
+            if s.brake_pressed_tick.is_some() && s.brake_released_tick.is_none() && actual_brake {
+                s.brake_actual_tick.get_or_insert(tick);
+                if s.brake_policy.len() < 32 {
+                    s.brake_policy.push(json!({"tick":tick,"actual_brake_intent":true,"actual_signed_forward_speed":signed,"actual_total_speed":speed,"existing_reverse_policy_eligible":reverse_eligible,
+                    "actual_applied_tire_force":world.get::<BikeState>(owner).map(|bike|bike.applied_tire_force.to_array())}));
+                }
+                if reverse_eligible
+                    && !s
+                        .errors
+                        .iter()
+                        .any(|error| error == "near brake pulse reached reverse eligibility")
+                {
+                    s.errors
+                        .push("near brake pulse reached reverse eligibility".into());
+                }
+            }
+            if s.brake_released_tick.is_some()
+                && s.brake_actual_tick.is_some()
+                && !actual_brake
+                && rr_core::reverse::acceleration(speed, false, true, 1., dt).is_some()
+            {
+                if s.near_stopped_tick.is_none() {
+                    s.brake_policy.push(json!({"tick":tick,"actual_brake_intent":false,"actual_signed_forward_speed":signed,"actual_total_speed":speed,
+                    "stop_witness":"total backend speed inside existing reverse-entry near-zero policy, with brake released; no authored velocity/pose write"}));
+                }
+                s.near_stopped_tick.get_or_insert(tick);
+            }
+        }
         if active && stage == RecoveryStage::Riding && s.contact_tick.is_none() {
             match backend_probe_frame(&ctx, owner, target, tick) {
-                Ok(frame) => s.previous_backend_probe = Some(frame),
+                Ok(frame) => {
+                    if s.backend_approach.len() < 32 {
+                        let bodies=frame.colliders.iter().map(|c|json!({"entity":c.entity.to_bits(),"root":c.root.to_bits(),"pose":pose_json(&c.pose),"actual_linear_velocity_at_collider":c.linear_velocity_at_collider.to_array(),"actual_angular_velocity":c.angular_velocity.to_array(),"speed_mps":c.linear_velocity_at_collider.length()})).collect::<Vec<_>>();
+                        s.backend_approach
+                            .push(json!({"tick":tick,"actual_backend_colliders":bodies}));
+                    }
+                    if s.case.as_ref().is_ok_and(|case| case.near)
+                        && let Err(error) = record_near_geometry(&mut s, &frame, owner, target)
+                        && !s.errors.contains(&error)
+                    {
+                        s.errors.push(error);
+                    }
+                    s.previous_backend_probe = Some(frame);
+                }
                 Err(error) => {
                     if !s.errors.contains(&error) {
                         s.errors.push(error);
                     }
                 }
+            }
+        }
+        if s.knockdown_tick.is_some_and(|first| tick <= first + 120)
+            && (s.carry_samples.is_empty() || tick.is_multiple_of(15))
+        {
+            let mut bodies = Vec::new();
+            let mut momentum = Vec3::ZERO;
+            let mut total_mass = 0.;
+            for (entity, handle) in ctx.rigidbody_set.entity2body() {
+                if world
+                    .get::<OwnedBody>(*entity)
+                    .is_none_or(|o| o.owner != target)
+                {
+                    continue;
+                }
+                if let Some(body) = ctx.rigidbody_set.bodies.get(*handle) {
+                    let mass = body.mass();
+                    let velocity = body.linvel();
+                    momentum += velocity * mass;
+                    total_mass += mass;
+                    bodies.push(json!({"entity":entity.to_bits(),"mass":mass,"backend_velocity":velocity.to_array(),"backend_position":body.translation().to_array()}));
+                }
+            }
+            if !bodies.is_empty() {
+                s.carry_samples.push(json!({"tick":tick,"bodies":bodies,"total_actual_mass":total_mass,"actual_world_linear_momentum":momentum.to_array(),"actual_mass_weighted_velocity":(momentum/total_mass).to_array(),"claim":"post-physics carry observation; no momentum conservation or moving-car gate claim"}));
             }
         }
         // Full actual chassis/target shapes, not a surrogate probe. Discrete
@@ -1344,13 +1795,18 @@ fn maybe_interact(world: &mut World, s: &mut Trial) {
     }
 }
 fn emit_key(world: &mut World, pressed: bool) {
+    emit_key_code(world, KeyCode::KeyE, pressed);
+}
+fn emit_key_code(world: &mut World, key: KeyCode, pressed: bool) {
     let window = world
         .query_filtered::<Entity, With<PrimaryWindow>>()
         .single(world)
         .expect("native primary window");
     world.write_message(bevy::input::keyboard::KeyboardInput {
-        key_code: KeyCode::KeyE,
-        logical_key: bevy::input::keyboard::Key::Character("e".into()),
+        key_code: key,
+        logical_key: bevy::input::keyboard::Key::Character(
+            if key == KeyCode::KeyS { "s" } else { "e" }.into(),
+        ),
         state: if pressed {
             bevy::input::ButtonState::Pressed
         } else {
@@ -1361,6 +1817,92 @@ fn emit_key(world: &mut World, pressed: bool) {
         window,
     });
 }
+fn near_brake_pulse_safe(signed_speed: f32, maximum_input_frame_s: f32, dt: f32) -> bool {
+    signed_speed.is_finite()
+        && maximum_input_frame_s.is_finite()
+        && maximum_input_frame_s >= 0.
+        && rr_core::reverse::acceleration(
+            signed_speed - crate::vehicle::FINISH_BRAKE_MPS2 * maximum_input_frame_s,
+            false,
+            true,
+            1.,
+            dt,
+        )
+        .is_none()
+}
+fn actual_backend_forward_speed(world: &mut World, owner: Entity) -> Result<f32, String> {
+    let mut params = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+    let read = params
+        .get(world)
+        .map_err(|e| format!("near brake backend context {e}"))?;
+    let ctx = read
+        .single()
+        .map_err(|_| "near brake backend context absent")?;
+    let body = ctx
+        .rigidbody_set
+        .entity2body()
+        .get(&owner)
+        .and_then(|h| ctx.rigidbody_set.bodies.get(*h))
+        .ok_or("near brake actual body absent")?;
+    Ok(body.linvel().dot(body.rotation() * Vec3::Z))
+}
+fn maybe_near_brake(world: &mut World, s: &mut Trial) {
+    let tick = world.resource::<SimulationClock>().ticks;
+    let elapsed = tick - s.start.unwrap();
+    if s.near_pass_tick.is_some() && s.brake_pressed_tick.is_none() && elapsed < MAX_TICKS {
+        let Some(owner) = s.owner else {
+            return;
+        };
+        let signed = match actual_backend_forward_speed(world, owner) {
+            Ok(speed) => speed,
+            Err(error) => {
+                if !s.errors.contains(&error) {
+                    s.errors.push(error);
+                }
+                return;
+            }
+        };
+        let dt = world.resource::<Time<Fixed>>().delta_secs();
+        let maximum_input_frame = world.resource::<Time<Virtual>>().max_delta().as_secs_f32() + dt;
+        if !near_brake_pulse_safe(signed, maximum_input_frame, dt) {
+            let error="near initial brake pulse cannot precede reverse entry under existing service-brake frame budget".to_string();
+            if !s.errors.contains(&error) {
+                s.errors.push(error);
+            }
+            return;
+        }
+        // One real input-frame pulse, released immediately after the FIRST
+        // frame that advances physics. Never hold brake awaiting zero speed:
+        // production deliberately interprets held brake as parking reverse.
+        emit_key_code(world, KeyCode::KeyS, true);
+        s.brake_pressed_tick = Some(tick);
+        s.brake_policy.push(json!({"tick":tick,"edge":"pressed","plan":"release after first physics-advancing render frame; then ordinary brake-off coasting",
+            "fixed_dt":dt,"maximum_render_time_delta":world.resource::<Time<Virtual>>().max_delta().as_secs_f32(),
+            "actual_signed_forward_speed_at_press":signed,"maximum_fixed_input_frame_budget":maximum_input_frame,
+            "existing_service_brake_acceleration":crate::vehicle::FINISH_BRAKE_MPS2,"predicted_reverse_entry_under_service_brake_budget":false,
+            "additional_guard":"every actual held-brake fixed observation rejects reverse eligibility; no global force-bound claim",
+            "authority_writes":false}));
+    }
+    if s.brake_pressed_tick.is_some_and(|pressed| tick > pressed) && s.brake_released_tick.is_none()
+    {
+        emit_key_code(world, KeyCode::KeyS, false);
+        s.brake_released_tick = Some(tick);
+        s.brake_policy.push(json!({"tick":tick,"edge":"released","reason":"first physics-advancing input frame completed; stop is observed with brake OFF"}));
+    }
+    if s.near_stopped_tick.is_some()
+        && !s
+            .shot_queue
+            .iter()
+            .any(|s| s == "braked-and-stopped-after-pass")
+        && !s
+            .captures
+            .iter()
+            .any(|s| s["label"] == "braked-and-stopped-after-pass")
+    {
+        s.shot_queue.push("braked-and-stopped-after-pass".into());
+    }
+}
+
 fn review(world: &mut World) {
     let Some(mut s) = world.remove_resource::<Trial>() else {
         return;
@@ -1392,7 +1934,8 @@ fn review(world: &mut World) {
         }
     };
     if !pilot_supported(case) {
-        s.errors.push("case parsed but outside original-hit60 four-case pilot; near/120 not implemented or measured".into());
+        s.errors
+            .push("case speed outside implemented 60/120 matrix".into());
         finish(world, &mut s);
         world.insert_resource(s);
         return;
@@ -1468,9 +2011,14 @@ fn review(world: &mut World) {
             world.insert_resource(s);
             return;
         }
-        maybe_interact(world, &mut s);
+        if case.near {
+            maybe_near_brake(world, &mut s);
+        } else {
+            maybe_interact(world, &mut s);
+        }
         let elapsed = world.resource::<SimulationClock>().ticks - s.start.unwrap();
         if s.rider_recovered
+            && !case.near
             && !s.shot_queue.iter().any(|s| s == "rider-recovered")
             && !s.captures.iter().any(|v| v["label"] == "rider-recovered")
         {
@@ -1500,15 +2048,15 @@ fn camera(world: &mut World) {
     if s.done {
         return;
     }
-    let Some(target) = (if s
-        .shot_queue
-        .first()
-        .is_some_and(|label| label == "rider-recovered")
-    {
-        s.owner
-    } else {
-        s.target
-    }) else {
+    let Some(target) =
+        (if s.shot_queue.first().is_some_and(|label| {
+            label == "rider-recovered" || label == "braked-and-stopped-after-pass"
+        }) {
+            s.owner
+        } else {
+            s.target
+        })
+    else {
         return;
     };
     let focus = if let Some(n) = world.get::<Npc>(target)
@@ -1687,7 +2235,9 @@ fn finish(world: &mut World, s: &mut Trial) {
     let contact = s.contact_tick.is_some()
         && s.knockdown_tick.is_some()
         && s.rider_fell
-        && (s.independent_probe_hits > 0 || s.pre_response_confirmed_probe_hits > 0);
+        && (s.independent_probe_hits > 0
+            || s.pre_response_confirmed_probe_hits > 0
+            || s.canonical_active_pair_probe_hits > 0);
     let lifecycle = s.restored_tick.is_some() && s.cleanup_clear && s.restored_root_valid;
     let recovery = s.rider_recovered
         && s.finite
@@ -1700,30 +2250,83 @@ fn finish(world: &mut World, s: &mut Trial) {
                 .as_str()
                 .is_some_and(|path| std::fs::metadata(path).is_ok_and(|m| m.len() > 0))
         });
-    let complete = contact
-        && separate
-        && lifecycle
-        && recovery
+    let near = s.case.as_ref().is_ok_and(|case| case.near);
+    let requested_speed = s.case.as_ref().map_or(0., |case| case.speed * 3.6);
+    let no_target_owned_bodies = s.target.is_some_and(|target| {
+        world
+            .query::<&OwnedBody>()
+            .iter(world)
+            .all(|body| body.owner != target)
+    });
+    let near_actor_unchanged = s.target.is_some_and(|target| {
+        world
+            .get::<Npc>(target)
+            .is_some_and(|npc| npc.active() && npc.parts.is_empty())
+    }) && no_target_owned_bodies
+        && s.saved_animal.is_empty()
+        && s.saved_cowboy.is_empty()
+        && s.restored_root_valid;
+    let near_rider_healthy = !s.rider_fell
+        && s.owner.is_some_and(|owner| {
+            world
+                .get::<Recovery>(owner)
+                .is_some_and(|r| r.stage == RecoveryStage::Riding && r.rescues == 0)
+        });
+    let near_pass = near
+        && s.near_was_behind
+        && s.near_pass_tick.is_some()
+        && s.near_closest_requested
+        && s.near_interval_count > 0
+        && s.near_pair_hit_intervals == 0
+        && s.near_clearance_lower > 0.
+        && s.contact_tick.is_none()
+        && s.knockdown_tick.is_none()
+        && near_actor_unchanged
+        && near_rider_healthy
+        && s.brake_pressed_tick.is_some()
+        && s.brake_released_tick.is_some()
+        && s.brake_actual_tick.is_some()
+        && s.near_stopped_tick.is_some();
+    let actual_speed_and_carry_recorded =
+        !s.backend_approach.is_empty() && (near || !s.carry_samples.is_empty());
+    let original_hit_contract = contact && separate && lifecycle && recovery;
+    let complete = (if near {
+        near_pass
+    } else {
+        original_hit_contract
+    }) && (!s
+        .case
+        .as_ref()
+        .is_ok_and(|case| case.speed.to_bits() == (120.0_f32 / 3.6).to_bits())
+        || actual_speed_and_carry_recorded)
+        && s.finite
         && s.errors.is_empty()
         && s.foreign.is_empty()
         && s.captures.len() >= 4
         && captures_on_disk;
-    let mut report = json!({"verifier":"original-animal-hit60-pilot/v1","native_case_completed":complete,
+    let mut report = json!({"verifier":"original-animal-contact-matrix/v3","native_case_completed":complete,
         "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_supported(*case)),
-        "coverage":"one requested original-hit60 case only; no16case/full-course/moving-car-carry claim",
+        "coverage":"one requested case of16: mount/cow x default/baseline x hit/near x60/120; aggregate matrix completion needs16 separate matched receipts; no full-course/moving-car-carry claim",
+        "requested_mode":if near{"near"}else{"hit"},"requested_speed_kmh":requested_speed,
+        "actual_backend_approach":s.backend_approach,"actual_postphysics_animal_carry":s.carry_samples,"actual_speed_and_carry_recorded":actual_speed_and_carry_recorded,
+        "near_pass":{"completed":near_pass,"was_fully_behind":s.near_was_behind,"fully_ahead_tick":s.near_pass_tick,"closest_view_requested":s.near_closest_requested,
+            "actual_full_collider_intervals":s.near_interval_count,"intersecting_intervals":s.near_pair_hit_intervals,"minimum_interval_clearance_lower_m":s.near_clearance_lower,"minimum_sampled_clearance_upper_m":s.near_clearance_upper,"closest_interval":s.near_closest,
+            "target_unchanged":near_actor_unchanged,"rider_no_fall_no_rescue":near_rider_healthy,"brake_press_tick":s.brake_pressed_tick,"brake_release_tick":s.brake_released_tick,"actual_brake_tick":s.brake_actual_tick,"actual_stopped_tick":s.near_stopped_tick,"brake_policy_observations":s.brake_policy,
+            "input_scope":"two real KeyS edges after full-volume pass; one physics-advancing input frame only, then brake-off coasting and actual near-zero stop witness; no authority writes/human claim",
+            "geometry_scope":"all actual original backend colliders including animated children; rigid endpoint fixed-interval sweep/distance bound, not exact intrastep articulation"},
         "setup":s.setup,"preflight":s.preflight,"events":s.events,"samples":s.samples,"first_physical_batches":s.batches,"foreign_contacts":s.foreign,
         "real_pair_observed":s.contact_tick,"animal_knockdown":s.knockdown_tick,"natural_restoration":s.restored_tick,
         "expected_animal_physical_parts":10,"expected_cowboy_physical_parts":if mounted {expected_cowboy}else{0},
-        "independent_continuous_probe_hits":s.independent_probe_hits,"independent_pre_response_solver_confirmed_probe_hits":s.pre_response_confirmed_probe_hits,"postsolver_probe_scope":"actual endpoint zero-distance sweep; raw result retained even when speculative solver prevents interpenetration","actual_live_fullbody_static_checks":s.live_static_checks,"live_static_leaf_geometry":s.live_geometry,
+        "independent_continuous_probe_hits":s.independent_probe_hits,"postsolver_probe_intervals_evaluated":s.postsolver_probe_intervals,"independent_pre_response_solver_confirmed_probe_hits":s.pre_response_confirmed_probe_hits,"independent_pre_response_canonical_active_pair_probe_hits":s.canonical_active_pair_probe_hits,"postsolver_probe_scope":"actual endpoint zero-distance sweep; raw result retained even when speculative solver prevents interpenetration","actual_live_fullbody_static_checks":s.live_static_checks,"live_static_leaf_geometry":s.live_geometry,
         "separate_physical_batches":separate,"original_part_entities_retired":s.cleanup_clear,"restored_root_and_child_colliders_valid":s.restored_root_valid});
     let extra = json!({"initial_target_non_sensor_colliders":s.original_target_colliders,"rider_fell":s.rider_fell,"rider_recovered":s.rider_recovered,"finite":s.finite,
         "one_bounded_keyboard_edge":s.input,"capture_requests":s.capture_requests,"captures":s.captures,"acknowledged_pngs_nonempty_on_disk":captures_on_disk,"pending_capture":s.pending.as_ref().map(|p|p.0.to_bits()),"errors":s.errors,
         "observed_contact_and_separation":contact&&separate,"independent_contact_outcome":contact&&separate&&s.foreign.is_empty(),"independent_cleanup_outcome":lifecycle,"independent_recovery_outcome":recovery,
-        "requirement_closures":[],"human_approval":false,"performance_evidence":false,"moving_vehicle_120_60_gate":"not implemented or measured",
+        "requirement_closures":[],"human_approval":false,"performance_evidence":false,"moving_vehicle_120_60_gate":"separate moving-car gate: not claimed by this animal matrix",
         "limits":["source-only until actual runner receipt; a process crash is never completion",
-            "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control changes",
+            "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
             "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
-            "forecast uses exact original root trajectory and initial child binding; animated hoof acceptance remains open",
+            "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
             "all original animals/traffic remain; live interference invalidates clean attribution",
             "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
             "raw source/binary/GPU/window provenance must be retained by runner"]});
@@ -2003,14 +2606,443 @@ mod tests {
         );
     }
 
+    fn speculative_pair_case(speed: f32, lateral: f32) -> (usize, usize, usize, usize) {
+        use bevy::ecs::system::SystemState;
+        let dt = 1.0_f32 / 60.;
+        let prediction =
+            bevy_rapier3d::rapier::dynamics::IntegrationParameters::default().prediction_distance();
+        let gap = if speed > 0. {
+            speed * dt * 2. + prediction * 0.5
+        } else {
+            prediction * 0.5
+        };
+        let mut app = App::new();
+        app.add_plugins((
+            MinimalPlugins,
+            TransformPlugin,
+            RapierPhysicsPlugin::<NoUserData>::default().in_fixed_schedule(),
+        ))
+        .insert_resource(Time::<Fixed>::from_hz(60.))
+        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::from_secs_f64(1. / 60.),
+        ));
+        let moving = app
+            .world_mut()
+            .spawn((
+                RigidBody::KinematicVelocityBased,
+                Collider::cuboid(0.5, 0.5, 0.5),
+                ActiveCollisionTypes::all(),
+                Transform::from_xyz(lateral, 0., -1. - gap),
+                Velocity::linear(Vec3::Z * speed),
+            ))
+            .id();
+        let target = app
+            .world_mut()
+            .spawn((
+                RigidBody::Fixed,
+                Collider::cuboid(0.5, 0.5, 0.5),
+                ActiveCollisionTypes::all(),
+                Transform::IDENTITY,
+            ))
+            .id();
+        let mut previous = None;
+        let mut canonical_geometry = 0;
+        let mut positive_gap_zero_impulse = 0;
+        let mut active_without_geometry = 0;
+        let mut no_pair = 0;
+        for tick in 0..10 {
+            app.update();
+            let world = app.world_mut();
+            let mut params = SystemState::<ReadRapierContext>::new(world);
+            let read = params.get(world).unwrap();
+            let ctx = read.single().unwrap();
+            if let Some(previous) = previous.as_ref() {
+                let (impulse_hit, proof) = pre_response_probe(
+                    &ctx,
+                    previous,
+                    tick,
+                    dt,
+                    (moving, target),
+                    (moving, target),
+                )
+                .unwrap();
+                let (canonical, actual) =
+                    canonical_active_solid_pair(&ctx, (moving, target), (moving, target));
+                if actual["exact_current_active_pair"] == false {
+                    no_pair += 1;
+                }
+                let predicted = proof["independent_predicted_full_shape_hit"]
+                    .as_bool()
+                    .unwrap_or(false);
+                if canonical && !predicted {
+                    active_without_geometry += 1;
+                }
+                if proof["independent_predicted_hit_with_canonical_active_solid_pair"] == true {
+                    canonical_geometry += 1;
+                    assert!(canonical && predicted);
+                    let positive_gap =
+                        actual["matched_points"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|p| {
+                                p["within_actual_backend_band"] == true
+                                    && p["same_geometric_point_distance"]
+                                        .as_f64()
+                                        .is_some_and(|d| d > 0.)
+                            });
+                    if positive_gap && !matched_positive_solver_impulse(&ctx, moving, target).0 {
+                        positive_gap_zero_impulse += 1;
+                        assert!(
+                            !impulse_hit,
+                            "distinct canonical method must not pretend impulse was applied"
+                        );
+                    }
+                }
+            }
+            previous = Some(backend_probe_frame(&ctx, moving, target, tick).unwrap());
+        }
+        (
+            canonical_geometry,
+            positive_gap_zero_impulse,
+            active_without_geometry,
+            no_pair,
+        )
+    }
+
+    fn captured_native_dynamic_ccd_speculative_case() -> (usize, usize) {
+        use bevy::ecs::system::{RunSystemOnce, SystemState};
+        // Exact f32 prior frame from frozen1f80/e504 tick145; actual backend
+        // velocities, not the nominal walking derivative or injected contacts.
+        let bike_pose = Transform::from_translation(Vec3::new(
+            f32::from_bits(0xc40b6d94),
+            f32::from_bits(0x428c0bc1),
+            f32::from_bits(0x459a1d6e),
+        ))
+        .with_rotation(Quat::from_xyzw(
+            f32::from_bits(0x316da190),
+            f32::from_bits(0xbd625d47),
+            f32::from_bits(0x2ec765a8),
+            f32::from_bits(0x3f7f9bd8),
+        ));
+        let mount_pose = Transform::from_translation(Vec3::new(
+            f32::from_bits(0xc40b6433),
+            f32::from_bits(0x428bfd71),
+            f32::from_bits(0x459a2975),
+        ))
+        .with_rotation(Quat::from_xyzw(
+            0.,
+            f32::from_bits(0x3f3ebcfd),
+            0.,
+            f32::from_bits(0xbf2abf86),
+        ));
+        let incoming = Vec3::new(
+            f32::from_bits(0xbfe418d4),
+            f32::from_bits(0x3d6c5eb1),
+            f32::from_bits(0x4180635d),
+        );
+        let substeps = rr_content::biomechanics::Config::from_json(include_str!(
+            "../../content/biomechanics.json"
+        ))
+        .unwrap()
+        .physics_substeps;
+        let mut app = App::new();
+        app.add_plugins((
+            MinimalPlugins,
+            TransformPlugin,
+            RapierPhysicsPlugin::<NoUserData>::default().in_fixed_schedule(),
+        ))
+        .insert_resource(Time::<Fixed>::from_hz(60.))
+        .insert_resource(TimestepMode::Fixed {
+            dt: 1. / 60.,
+            substeps,
+        })
+        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::ZERO,
+        ))
+        .insert_resource(VehiclePhysicsAdapter::Dynamic)
+        .insert_resource(
+            crate::vehicle::Tuning::from_json(include_str!("../../content/handling.json")).unwrap(),
+        );
+        let moving = app.world_mut().spawn((Rider::new(0), bike_pose)).id();
+        app.world_mut()
+            .run_system_once(crate::vehicle::attach)
+            .unwrap();
+        *app.world_mut().get_mut::<Velocity>(moving).unwrap() = Velocity {
+            linear: incoming,
+            angular: Vec3::new(
+                f32::from_bits(0xb3951c21),
+                f32::from_bits(0x22118c10),
+                f32::from_bits(0xb1a179d0),
+            ),
+        };
+        // Frozen actual mounted root compound from unchanged production source;
+        // exclude animated children because the recorded event is root/root.
+        let target = app
+            .world_mut()
+            .spawn((
+                RigidBody::KinematicVelocityBased,
+                mount_pose,
+                Velocity::linear(Vec3::new(
+                    f32::from_bits(0x3c6fffff),
+                    f32::from_bits(0xbb6fffff),
+                    0.,
+                )),
+                Collider::compound(vec![
+                    (
+                        Vec3::new(0., 1.34, 0.),
+                        Quat::IDENTITY,
+                        Collider::cuboid(0.41, 0.44, 0.98),
+                    ),
+                    (
+                        Vec3::new(0., 1.91, 0.85),
+                        Quat::IDENTITY,
+                        Collider::cuboid(0.25, 0.41, 0.55),
+                    ),
+                    (
+                        Vec3::new(0., 2.35, -0.1),
+                        Quat::IDENTITY,
+                        Collider::capsule_y(0.33, 0.19),
+                    ),
+                ]),
+                Friction::coefficient(0.65),
+                ActiveCollisionTypes::all(),
+            ))
+            .id();
+        app.update();
+        // Synchronize the one initial state without advancing it; afterwards
+        // no body/velocity/contact writes, only ordinary accepted physics steps.
+        {
+            let world = app.world_mut();
+            let mut configs = world.query::<&mut RapierConfiguration>();
+            for mut config in configs.iter_mut(world) {
+                config.physics_pipeline_active = false;
+            }
+        }
+        app.world_mut().run_schedule(FixedUpdate);
+        let mut previous = {
+            let world = app.world_mut();
+            let mut params = SystemState::<ReadRapierContext>::new(world);
+            let read = params.get(world).unwrap();
+            let ctx = read.single().unwrap();
+            backend_probe_frame(&ctx, moving, target, 0).unwrap()
+        };
+        {
+            let world = app.world_mut();
+            let mut configs = world.query::<&mut RapierConfiguration>();
+            for mut config in configs.iter_mut(world) {
+                config.physics_pipeline_active = true;
+            }
+        }
+        app.insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::from_secs_f64(1. / 60.),
+        ));
+        let mut canonical_geometry = 0;
+        let mut zero_impulse_positive_gap = 0;
+        for tick in 1..=8 {
+            app.update();
+            let world = app.world_mut();
+            let mut params = SystemState::<ReadRapierContext>::new(world);
+            let read = params.get(world).unwrap();
+            let ctx = read.single().unwrap();
+            let (impulse_hit, proof) = pre_response_probe(
+                &ctx,
+                &previous,
+                tick,
+                1. / 60.,
+                (moving, target),
+                (moving, target),
+            )
+            .unwrap();
+            if proof["independent_predicted_hit_with_canonical_active_solid_pair"] == true {
+                canonical_geometry += 1;
+                let actual = &proof["canonical_active_solid_pair"];
+                let positive_gap =
+                    actual["matched_points"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .any(|point| {
+                            point["within_actual_backend_band"] == true
+                                && point["same_geometric_point_distance"]
+                                    .as_f64()
+                                    .is_some_and(|distance| distance > 0.)
+                        });
+                if positive_gap && !matched_positive_solver_impulse(&ctx, moving, target).0 {
+                    zero_impulse_positive_gap += 1;
+                    assert!(!impulse_hit);
+                }
+            }
+            previous = backend_probe_frame(&ctx, moving, target, tick).unwrap();
+        }
+        (canonical_geometry, zero_impulse_positive_gap)
+    }
     #[test]
-    fn exact_case_parser_does_not_promote_unimplemented_matrix_to_pilot() {
+    fn canonical_active_zero_impulse_speculative_pair_corroborates_only_predicted_full_shape_hit() {
+        let (geometry, zero_impulse) = captured_native_dynamic_ccd_speculative_case();
+        assert!(
+            geometry > 0,
+            "actual enabled nonsensor backend pair plus independent zero-margin geometry"
+        );
+        assert!(
+            zero_impulse > 0,
+            "must exercise POSITIVE-gap same-active-point ZERO-impulse case, no synthetic contacts"
+        );
+        let (geometry, _, active_without_geometry, _) = speculative_pair_case(0., 0.);
+        assert_eq!(
+            geometry, 0,
+            "actual active speculative pair alone is insufficient"
+        );
+        assert!(
+            active_without_geometry > 0,
+            "stationary separated actual pair must remain active inside canonical band"
+        );
+        let (geometry, zero_impulse, _, no_pair) = speculative_pair_case(1., 2.);
+        assert_eq!(geometry, 0);
+        assert_eq!(zero_impulse, 0);
+        assert!(
+            no_pair > 0,
+            "real full-volume lateral near-pass has no pair"
+        );
+    }
+    #[test]
+    fn canonical_contact_band_uses_actual_prediction_and_skins_without_extra_margin() {
+        let prediction =
+            bevy_rapier3d::rapier::dynamics::IntegrationParameters::default().prediction_distance();
+        let skins = [0.003_f32, 0.004_f32];
+        let actual_band = prediction + skins[0] + skins[1];
+        assert!(canonical_point_in_band(
+            actual_band,
+            actual_band,
+            actual_band
+        ));
+        assert!(!canonical_point_in_band(
+            actual_band.next_up(),
+            actual_band,
+            actual_band
+        ));
+        assert!(!canonical_point_in_band(
+            actual_band,
+            actual_band.next_up(),
+            actual_band
+        ));
+        assert!(!canonical_point_in_band(0., f32::NAN, actual_band));
+        assert!(!canonical_point_in_band(0., 0., f32::INFINITY));
+    }
+
+    fn clearance_frame(
+        tick: u64,
+        owner: Entity,
+        target: Entity,
+        child: Entity,
+        bike: Vec3,
+        child_position: Vec3,
+    ) -> BackendProbeFrame {
+        let collider = |entity, root, position| BackendProbeCollider {
+            entity,
+            root,
+            pose: Transform::from_translation(position),
+            shape: Collider::cuboid(0.5, 0.5, 0.5),
+            linear_velocity_at_collider: Vec3::ZERO,
+            angular_velocity: Vec3::ZERO,
+        };
+        BackendProbeFrame {
+            tick,
+            colliders: vec![
+                collider(owner, owner, bike),
+                collider(target, target, Vec3::new(5., 0., 0.)),
+                collider(child, target, child_position),
+            ],
+        }
+    }
+    #[test]
+    fn full_near_interval_sees_child_collision_and_true_completed_volume_pass() {
+        let mut world = World::new();
+        let owner = world.spawn_empty().id();
+        let target = world.spawn_empty().id();
+        let child = world.spawn_empty().id();
+        let before = clearance_frame(1, owner, target, child, Vec3::new(0., 0., -3.), Vec3::ZERO);
+        let after = clearance_frame(2, owner, target, child, Vec3::new(0., 0., 3.), Vec3::ZERO);
+        let collision = actual_frame_clearance(&before, &after, owner, target).unwrap();
+        assert_eq!(
+            collision.pairs, 2,
+            "root AND actual child volume must participate"
+        );
+        assert!(
+            collision.hit,
+            "clear root cannot hide a child full-volume crossing"
+        );
+        let before = clearance_frame(
+            1,
+            owner,
+            target,
+            child,
+            Vec3::new(2., 0., -3.),
+            Vec3::new(0., 0., 5.),
+        );
+        let after = clearance_frame(
+            2,
+            owner,
+            target,
+            child,
+            Vec3::new(2., 0., 3.),
+            Vec3::new(0., 0., 5.),
+        );
+        let clear = actual_frame_clearance(&before, &after, owner, target).unwrap();
+        assert!(!clear.hit && clear.lower > 0.);
+        let bike = frame_forward_range(&after, owner, Vec3::Z, Vec3::ZERO).unwrap();
+        let animal = frame_forward_range(&after, target, Vec3::Z, Vec3::ZERO).unwrap();
+        assert!(
+            bike.0 <= animal.1,
+            "passing only root is NOT completed full-animal pass"
+        );
+        let completed = clearance_frame(
+            3,
+            owner,
+            target,
+            child,
+            Vec3::new(2., 0., 8.),
+            Vec3::new(0., 0., 5.),
+        );
+        assert!(
+            actual_frame_clearance(&after, &completed, owner, target)
+                .unwrap()
+                .lower
+                > 0.
+        );
+        assert!(
+            frame_forward_range(&completed, owner, Vec3::Z, Vec3::ZERO)
+                .unwrap()
+                .0
+                > frame_forward_range(&completed, target, Vec3::Z, Vec3::ZERO)
+                    .unwrap()
+                    .1
+        );
+    }
+
+    #[test]
+    fn bounded_near_brake_pulse_uses_existing_reverse_entry_policy() {
+        let dt = 1. / 60.;
+        let maximum_frame = 0.25 + dt;
+        assert!(near_brake_pulse_safe(60. / 3.6, maximum_frame, dt));
+        assert!(near_brake_pulse_safe(120. / 3.6, maximum_frame, dt));
+        assert!(!near_brake_pulse_safe(0., maximum_frame, dt));
+        assert!(!near_brake_pulse_safe(f32::NAN, maximum_frame, dt));
+        assert!(!near_brake_pulse_safe(
+            crate::vehicle::FINISH_BRAKE_MPS2 * maximum_frame,
+            maximum_frame,
+            dt
+        ));
+    }
+
+    #[test]
+    fn exact_case_parser_accepts_only_implemented_full_animal_matrix() {
         for species in ["mount", "cow"] {
             assert!(pilot_supported(
                 parse_case(&format!("animal-{species}-hit60")).unwrap()
             ));
             for mode in ["near60", "hit120", "near120"] {
-                assert!(!pilot_supported(
+                assert!(pilot_supported(
                     parse_case(&format!("animal-{species}-{mode}")).unwrap()
                 ));
             }

@@ -1,0 +1,32 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> src/verification/animal_contacts.rs:660:6
+    |
+660 | ) -> Result<(Vec<Transform>, Vec<Transform>, Vec<f32>), String> {
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#type_complexity
+    = note: `-D clippy::type-complexity` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: usage of `contains_key` followed by `insert` on a `BTreeMap`
+   --> src/verification/hills_encounters/hoof_evidence.rs:368:13
+    |
+368 | /             if !self.caches.contains_key(&root) {
+369 | |                 self.caches.insert(root, Cache::new(world, root, index)?);
+370 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#map_entry
+    = note: `-D clippy::map-entry` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::map_entry)]`
+help: try
+    |
+368 ~             if let std::collections::btree_map::Entry::Vacant(e) = self.caches.entry(root) {
+369 +                 e.insert(Cache::new(world, root, index)?);
+370 +             }
+    |
+
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

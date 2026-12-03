@@ -6241,3 +6241,120 @@ must validate the method. Apply the same qualified per-leaf Ground policy to
 live mounted checks as to preflight; player, shin and foreign checks remain
 strict. Historical failures remain failed. These changes address existing
 mounted/contact requirements without new task IDs.
+
+2026-12-03 contact-method follow-up: the registered native pilot has a genuine
+full-shape one-step prediction and the exact active solid backend pair, but
+all matched point impulses are zero while their positive gaps lie inside the
+actual backend prediction distance. A positive impulse is therefore retained
+as a separate stronger observation, rather than required for every qualified
+solid predictive contact. Verifier v2 additionally requires enabled nonsensor
+original bodies, matching actual collision/solver groups and active-type masks,
+and a geometrically matched solver point inside the actual prediction-plus-skin
+band. It adds no distance margin and makes no impulse, CCD-cause or executed
+trajectory claim. The zero-distance and positive-impulse counters stay intact.
+A native-shaped physical zero-impulse fixture and the fresh default mounted
+hit60 pilot pass; full integrated checks and the remaining matrix are pending.
+Historical failed pilot receipts remain failed.
+
+
+## ADR262 — Reconstruct the reported Hills verge stop without driving the outcome
+
+2026-12-03. Add an explicit `verge-escape` native verification case for existing
+HILLS-VERGE-ESCAPE-01. Select actual Diamond slot4 and its stable content identity;
+retain all original racers, traffic, content and physical settings. Reconstruct
+the recorded831.19m/lane8.62m mounted zero-speed proposal once. The historical
+contact object, recovery and surrounding state were not recorded, so never call
+this an exact historical replay.
+
+Before writing setup, require the original solid Dynamic chassis, CCD and both
+original wheel-ray supports. Query its full actual volume against resident
+static/dynamic geometry, including Ground, and the proposed old-goal obstruction.
+Explicit unsupported narrow queries fail closed. Use a physical0.9m ball at the
+old sidewalk goal plus the unchanged1.1m escape sweep to reproduce the authored
+2m exclusion. Validate blocked old-goal/reachable paved-goal controls against the
+actual world union the exact proposed sphere before setup, then repeat against
+the actual synchronized native backend. Invalid or blocked positive controls
+remain failed; do not relocate goals, retire hazards or invent a successful path.
+
+After the initial state, observe only: production AI, collision and physics own
+every authoritative pose, velocity, input, target, health and recovery decision.
+Record contiguous bounded physical movement, finite body state, support, actual
+foreign overlap/contact identities, healthy Riding and original actor retention.
+Classify support by actual upward solver manifolds, never a blanket Ground
+exemption. Cap evidence buffers and disclose whether escape was actually visited
+or ordinary planning resumed directly. A presentation camera follows Diamond;
+real game-window captures require loaded/visible target readiness, phase checks
+and screenshot acknowledgements through the requested native frame.
+
+The exact-case runner defaults to preparation and binds explicit frozen binary,
+source and runner hashes, clean unique state directories, the original strict
+native predicates and whole-process-group cleanup. No retry, timeout extension,
+adaptive phase choice or requirement closure is authorized by this verifier.
+Formatting/static checks precede coordinated compilation/native execution;
+human balance and all-course acceptance stay separate. [Scope and test plan](testing/epic01-completion/VERGE.md).
+
+## ADR263 — Observe current native procedural hoof geometry at bounded phases
+
+Extend the opt-in Hills encounter observer with actual current lower-foot mesh
+measurements. FixedPostUpdate follows production mounted motion and physics
+writeback, while render GlobalTransform propagation is later: compose the current
+root/upper/lower local Transform graph parent-first, without substituting a fresh
+leg_bind forecast or decomposing its affine scale. Require unchanged unskinned
+procedural Mesh3d triangle identity, source roles, original unit local scale,
+current mesh availability and the actual Ground coverage audit. Validate CPU
+vertices/indices once per identity; observe asset modification/removal in both
+fixed and render frames so zero-fixed-tick frames cannot hide mutation.
+
+Use the same immutable support index and rr_core triangle kernel through a
+read-only witness API. Preserve exact scalar f64::max behavior; witness selection
+must match the selected value's bits, including either signed zero. Export signed
+rendered deficit, actual graph, source triangle identities and bounded counts in
+separate raw files. Retain original scene/target readiness, screenshot/window
+acknowledgement, nonfoot/foreign/contact gates, actors, clocks and watchdogs.
+
+The animated_hoof_acceptance result is qualified: successful original selected
+observer scope plus complete consecutive actual mesh samples,1500 per crossing
+or480 per scenic view. Current views select indices5..10: three crossings and
+three scenic mounts,5940 expected rows;8340 is only a safe storage ceiling. The
+eleven-mount population census does not establish native hoof coverage for all11. Its adjacent scope explicitly excludes continuous gait,
+full oval recurrence, contact, pixel/art, human feel and performance approval.
+Twenty-five seconds spans a crossing movement cycle, not the78.54-second scenic
+oval. A selected independent stage cannot certify the retained full plan. Prior
+1f80 mount5 PNG/cycle/readiness success remains useful prior evidence but does
+not retroactively contain the new mesh measurement.
+
+This is source integration awaiting coordinated Cargo/native verification, not
+a requirement closure. No skinning port, cow four-beat certification, mesh,
+physical rig, collision policy or production control change is introduced.
+
+## ADR264 — Complete original animal acceptance case coverage without steering physics
+
+2026-12-03. Implement all16 predeclared combinations of mounted/cow target,
+default/eleven-body rig, hit/near and60/120km/h. Preserve original hit60
+initial distance,40-second window, actual contact/separate bodies, cleanup,
+remount and four acknowledged capture contracts.120 records actual backend
+approach and mass/momentum carry; it does not certify the separate moving-car
+carry gate or conservation through external ground/contact forces.
+
+Near setup uses at most two recorded candidate lanes, full actual bike and
+phase-bound animal geometry, unchanged resident obstacles and one initial
+state. Measure identity-stable actual full backend collider intervals until
+the bike is wholly ahead after being wholly behind. The interpolation/query
+scope is recorded; no analytic continuous articulated-gait claim follows.
+Require positive conservative interval clearance, no selected contact,
+knockdown or rider fall, unchanged target, no rescue and40seconds finite.
+
+A real KeyboardInput S press after the full-volume pass lasts exactly one
+physics-advancing input frame; zero-tick frames preserve the edge. Guard the
+pulse with actual signed backend speed, the existing reverse policy and
+service-braking bound. Release before ordinary coasting and require an actual
+near-zero total backend-speed witness with braking off; reverse eligibility
+while braking fails. Holding S until40seconds would engage accepted parking
+reverse, so reject that test-driving policy before execution. No authoritative
+pose, velocity, force, health or lifecycle write is added after initial setup.
+Four near-specific captures retain real request/ack/readiness checks.
+
+This extends verification of existing requirements, creates no task IDs and
+changes no production tuning. Formatting/Python parsing pass; integrated Rust
+checks and native cases are pending. No single case or parser support alone
+closes the matrix, full-course, art/feel or performance gates.

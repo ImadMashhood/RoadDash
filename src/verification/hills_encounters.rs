@@ -20,6 +20,9 @@ use bevy_rapier3d::prelude::{Collider, ColliderDisabled, RigidBodyDisabled, Velo
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+#[path = "hills_encounters/hoof_evidence.rs"]
+mod hoof_evidence;
+
 const CYCLE_TICKS: u64 = 25 * 60;
 const READY_FRAMES: u8 = 8;
 const STAGE_WAIT_SECONDS: f32 = 45.;
@@ -102,6 +105,7 @@ struct Survey {
     pending: Option<Pending>,
     visible_gap_frames: u64,
     cycle: Cycle,
+    hoof: hoof_evidence::Observer,
     rows: Vec<Value>,
     fixed_rows: Vec<Value>,
     captures: Vec<Value>,
@@ -158,6 +162,7 @@ pub(crate) fn install(app: &mut App) {
         pending: None,
         visible_gap_frames: 0,
         cycle: Cycle::default(),
+        hoof: hoof_evidence::Observer::default(),
         rows: vec![],
         fixed_rows: vec![],
         captures: vec![],
@@ -430,6 +435,28 @@ fn observe_fixed(world: &mut World) {
     let Some(mut s) = world.remove_resource::<Survey>() else {
         return;
     };
+    if s.started && !s.done {
+        s.errors.extend(s.hoof.poll_mesh_events(world));
+    }
+    // FixedPostUpdate follows the entire FixedUpdate schedule, including
+    // mounted::update and Rapier writeback. Read the CURRENT local hierarchy;
+    // final render GlobalTransform propagation is later in PostUpdate.
+    if s.started
+        && !s.done
+        && s.begin_tick.is_some()
+        && let Some(View {
+            label,
+            focus: Focus::Mounted { entity, index, .. },
+            ticks,
+            ..
+        }) = s.views.get(s.index).cloned()
+    {
+        let tick = world.resource::<SimulationClock>().ticks;
+        if let Some(error) = s.hoof.observe(world, &label, entity, index, tick, ticks) {
+            s.errors
+                .push(format!("{label} actual native hoof evidence: {error}"));
+        }
+    }
     if s.started
         && !s.done
         && s.begin_tick.is_some()
@@ -987,6 +1014,7 @@ fn review(world: &mut World) {
         world.insert_resource(s);
         return;
     }
+    s.errors.extend(s.hoof.poll_mesh_events(world));
     if s.wall.elapsed().as_secs_f32() > WHOLE_WATCHDOG_SECONDS {
         s.errors.push("whole observer wall watchdog".into());
         finish(world, &mut s);
@@ -1225,7 +1253,9 @@ fn review(world: &mut World) {
             cycle = json!({"observed_full_active_cycle":complete,"route":route,"station":station,
                 "consecutive_fixed_rows":s.cycle.rows,"nominal_period_s":25,"uninterrupted_active":s.cycle.uninterrupted,
                 "min_across_m":s.cycle.min,"max_across_m":s.cycle.max,"moved_both_directions":s.cycle.positive&&s.cycle.negative,
-                "visible_gap_render_frames":s.visible_gap_frames,"animated_hoof_acceptance":false});
+                "visible_gap_render_frames":s.visible_gap_frames,
+                "animated_hoof_acceptance":complete&&s.errors.is_empty()&&s.hoof.stage(&view.label)["discrete_current_geometry_complete"]==true,
+                "animated_hoof_acceptance_scope":"1500 actual current fixed-pose lower-mesh samples only; not continuous-gait, contacts, pixel/art or human approval"});
         }
         let outcome = json!({"label":view.label,"observed":true,"begin_tick":s.begin_tick,
             "end_tick":tick,"actual_elapsed":world.resource::<Race>().elapsed,"cycle":cycle});
@@ -1245,7 +1275,18 @@ fn review(world: &mut World) {
     world.insert_resource(s);
 }
 
-fn advance(s: &mut Survey, outcome: Value) {
+fn advance(s: &mut Survey, mut outcome: Value) {
+    if let Some(label) = outcome.get("label").and_then(Value::as_str) {
+        s.hoof.close_stage(label);
+    }
+    let hoof = outcome
+        .get("label")
+        .and_then(Value::as_str)
+        .map(|label| s.hoof.stage(label))
+        .unwrap_or(Value::Null);
+    if !hoof.is_null() {
+        outcome["sampled_native_hoof_geometry"] = hoof;
+    }
     s.outcomes.push(outcome);
     s.index += 1;
     s.stage_wall = Instant::now();
@@ -1265,8 +1306,16 @@ fn finish(world: &mut World, s: &mut Survey) {
     let finished = s.started && s.index == s.views.len() && s.errors.is_empty();
     let census_raw = write_raw(&s.out, "census-observations.json", &s.rows);
     let fixed_raw = write_raw(&s.out, "fixed-crossing-observations.json", &s.fixed_rows);
+    let hoof_rows_raw = write_raw(&s.out, "native-hoof-observations.json", &s.hoof.rows());
+    let hoof_identity_raw = write_raw(
+        &s.out,
+        "native-hoof-mesh-identities.json",
+        &s.hoof.identities(),
+    );
+    let hoof_summary = s.hoof.summary(&s.views);
+    let hoof_sampled_acceptance = hoof_evidence::sampled_acceptance(finished, &hoof_summary);
     let full_plan_completed = is_full_plan(&s.selection, finished);
-    let report = json!({"verifier":"hills-encounter-observer/v3","observer_plan_completed":full_plan_completed,
+    let report = json!({"verifier":"hills-encounter-observer/v4-sampled-native-hooves","observer_plan_completed":full_plan_completed,
         "full_plan_completed":full_plan_completed,"observer_scope_completed":finished,
         "independent_stage_completed":matches!(&s.selection,Ok(Some(_))) && finished,
         "selected_scope":if matches!(&s.selection,Ok(None)) {"full_plan"} else {"independent_single_stage"},
@@ -1278,7 +1327,10 @@ fn finish(world: &mut World, s: &mut Survey) {
         "census_observations_raw":census_raw,"census_observation_rows":s.rows.len(),
         "fixed_crossing_observations_raw":fixed_raw,"fixed_crossing_observation_rows":s.fixed_rows.len(),"errors":s.errors,
         "requirement_closures":[],"human_art_or_feel_approval":false,"performance_evidence":false,
-        "mounted_or_herd_contact_acceptance":false,"animated_hoof_acceptance":false,
+        "mounted_or_herd_contact_acceptance":false,"animated_hoof_acceptance":hoof_sampled_acceptance,
+        "animated_hoof_acceptance_scope":"only actual fixed-pose procedural lower-mesh geometry in selected stages;1500samples percrossing,480perscenic view; not continuous/wholeoval/art/contact/performance approval",
+        "sampled_native_hoof_evidence":hoof_summary,
+        "native_hoof_observations_raw":hoof_rows_raw,"native_hoof_mesh_identities_raw":hoof_identity_raw,
         "limits":["one synthetic Race start; no actor/control/health/hit/pose writes",
             "camera proximity naturally drives production crossing release and visual LOD",
             "loaded and view-eligible meshes plus game-window PNG acknowledgement require factual image review; not draw/pixel classification",
@@ -1287,6 +1339,9 @@ fn finish(world: &mut World, s: &mut Survey) {
             "runner must retain source/binary hashes, argv, isolated saves, environment and GPU identity",
             "raw files have labelled noncryptographic FNV1a64 digests; archival runner must record SHA256",
             "observer CPU overhead and wall watchdogs are not game-performance measurements",
+            "native hoof evidence checks actual current local Transform graph+immutable CPU Mesh3d triangles, not a fresh gait forecast or stale render GlobalTransform",
+            "1500 native crossing samples do not prove continuous sinusoidal-gait clearance; 480 scenic samples do not cover a 78.54s oval recurrence",
+            "sampled native hoof geometry does not certify contacts, nonfoot/foreign volumes, pixel visibility, art or human feel",
             "independent single-stage completion never changes the retained failed full-plan result",
             "window status changes are diagnostic only; original scene/target/ack-dimension gates stay unchanged"]});
     std::fs::write(

@@ -1,4 +1,4 @@
-"""Run one original-animal hit60 case against an explicitly frozen release."""
+"""Run one original-animal hit/near 60/120 case against an explicitly frozen release."""
 import argparse
 import datetime
 import hashlib
@@ -29,6 +29,8 @@ def main():
     parser.add_argument('--receipt', type=Path, required=True)
     parser.add_argument('--species', choices=['mount', 'cow'], required=True)
     parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--mode', choices=['hit', 'near'], default='hit')
+    parser.add_argument('--speed', type=int, choices=[60, 120], default=60)
     parser.add_argument('--tag', required=True)
     args = parser.parse_args()
     if not args.tag or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.' for c in args.tag):
@@ -42,9 +44,10 @@ def main():
     out = ROOT / 'docs/testing/epic01-completion/animal-contact-pilot' / args.tag
     raw = ROOT / 'output/testing' / ('epic01-animal-' + args.tag)
     out.mkdir(exist_ok=False)
+    raw.parent.mkdir(parents=True, exist_ok=True)
     raw.mkdir(exist_ok=False)
     captures = raw / 'captures'  # The game creates this fresh directory.
-    case = 'animal-' + args.species + '-hit60'
+    case = 'animal-' + args.species + '-' + args.mode + str(args.speed)
     overrides = {
         'ROADDASH_NATIVE_ACCEPTANCE': case, 'ROADDASH_ANIMAL_OUT': str(captures),
         'ROADDASH_TRACK': 'hills', 'ROADDASH_VEHICLE': 'dynamic',
@@ -66,7 +69,8 @@ def main():
         'source_manifest_sha256_before': source, 'source_files': files,
         'runner_sha256': digest(Path(__file__)), 'overrides': overrides,
         'measurement_wall_limit_seconds': 180, 'external_cleanup_bound_seconds': 200,
-        'coverage': 'one original hit60 case; not the full animal matrix',
+        'coverage': 'one original actor case from the16-case matrix; not aggregate completion',
+        'mode': args.mode, 'speed_kmh': args.speed,
         'human_or_performance_claim': False, 'raw_folder': str(raw),
     }
     child = None
@@ -129,13 +133,32 @@ def main():
         failures.append('native exit is not zero')
     if not report or report.get('case') != case or not report.get('native_case_completed'):
         failures.append('requested original native case incomplete')
-    for field in ['observed_contact_and_separation', 'independent_contact_outcome',
+    common_fields = ['finite', 'acknowledged_pngs_nonempty_on_disk']
+    hit_fields = ['observed_contact_and_separation', 'independent_contact_outcome',
                   'independent_cleanup_outcome', 'independent_recovery_outcome',
                   'separate_physical_batches', 'original_part_entities_retired',
-                  'restored_root_and_child_colliders_valid', 'rider_fell',
-                  'rider_recovered', 'finite', 'acknowledged_pngs_nonempty_on_disk']:
+                  'restored_root_and_child_colliders_valid', 'rider_fell', 'rider_recovered']
+    for field in common_fields + (hit_fields if args.mode == 'hit' else []):
         if report.get(field) is not True:
             failures.append(field)
+    if report.get('requested_mode') != args.mode or not math.isclose(report.get('requested_speed_kmh', 0), args.speed, abs_tol=.001):
+        failures.append('requested mode/speed receipt mismatch')
+    if args.speed == 120 and report.get('actual_speed_and_carry_recorded') is not True:
+        failures.append('actual120 speed/carry evidence missing')
+    if args.mode == 'near':
+        near = report.get('near_pass') or {}
+        for field in ['completed', 'was_fully_behind', 'target_unchanged', 'rider_no_fall_no_rescue', 'closest_view_requested']:
+            if near.get(field) is not True:
+                failures.append('near_' + field)
+        if not isinstance(near.get('minimum_interval_clearance_lower_m'), (float, int)) or near['minimum_interval_clearance_lower_m'] <= 0:
+            failures.append('near_full_geometry_positive_clearance')
+        for field in ['fully_ahead_tick', 'brake_press_tick', 'brake_release_tick', 'actual_brake_tick', 'actual_stopped_tick']:
+            if type(near.get(field)) is not int:
+                failures.append('near_' + field)
+        if report.get('rider_fell') is not False:
+            failures.append('near_rider_fell')
+        if any(report.get(field) is not None for field in ['real_pair_observed', 'animal_knockdown', 'natural_restoration']):
+            failures.append('near_selected_contact_or_lifecycle_transition')
     setup = report.get('setup') or {}
     expected_name = 'Hills mounted cowboy 5' if args.species == 'mount' else 'Hills crossing cattle herd 0 member 12'
     if (setup.get('source_name') != expected_name or setup.get('baseline') is not args.baseline
@@ -146,11 +169,13 @@ def main():
         failures.append('physical batch expectations')
     if report.get('errors') or report.get('foreign_contacts') or record.get('runtime_error_lines'):
         failures.append('runtime errors or foreign interference')
-    for field in ['real_pair_observed', 'animal_knockdown', 'natural_restoration']:
-        if type(report.get(field)) is not int:
-            failures.append(field + ' missing real fixed tick')
+    if args.mode == 'hit':
+        for field in ['real_pair_observed', 'animal_knockdown', 'natural_restoration']:
+            if type(report.get(field)) is not int:
+                failures.append(field + ' missing real fixed tick')
     captures_report = report.get('captures') or []
-    expected_labels = {'pre-contact', 'separated-physical-bodies', 'natural-animal-restoration', 'rider-recovered'}
+    expected_labels = ({'pre-contact', 'separated-physical-bodies', 'natural-animal-restoration', 'rider-recovered'}
+                       if args.mode == 'hit' else {'pre-pass', 'closest-pass', 'clear-pass', 'braked-and-stopped-after-pass'})
     if {c.get('label') for c in captures_report} != expected_labels:
         failures.append('four distinct expected capture stages')
     decoded = []
@@ -171,6 +196,8 @@ def main():
     summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
                'failures': failures, 'decoded_images': decoded, 'full_matrix_claim': False,
                'contact_outcome': report.get('independent_contact_outcome'),
+               'near_pass_outcome': (report.get('near_pass') or {}).get('completed'),
+               'mode': args.mode, 'speed_kmh': args.speed,
                'cleanup_outcome': report.get('independent_cleanup_outcome'),
                'recovery_outcome': report.get('independent_recovery_outcome')}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

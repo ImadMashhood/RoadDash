@@ -4149,3 +4149,5 @@ pub(crate) mod civilian_survey;
 
 #[path = "native_acceptance.rs"]
 pub(crate) mod native_acceptance;
+#[path = "verge_acceptance.rs"]
+pub(crate) mod verge_acceptance;

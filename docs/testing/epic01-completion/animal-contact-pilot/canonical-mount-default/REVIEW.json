@@ -1,0 +1,60 @@
+{
+  "verifier": "original-animal-hit60-pilot/v2",
+  "native_case_completed": true,
+  "summary_passed": true,
+  "native_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-canonical-mount-default/captures/animal-native-pilot.json",
+  "native_report_sha256": "e1041c9ef1411a686645e2694f9205663ba59382959d37f356a623014b366b1e",
+  "raw_counts": {
+    "independent_continuous_probe_hits": 0,
+    "independent_pre_response_solver_confirmed_probe_hits": 0,
+    "independent_pre_response_canonical_active_pair_probe_hits": 1,
+    "actual_live_fullbody_static_checks": 28
+  },
+  "scope": "One default-rig mounted hit60 candidate; focused tests/strictClippy/release and native only; full integrated checks and other15cases pending. No roadmap closure.",
+  "png_review": {
+    "reviewed_by": "root",
+    "observations": [
+      "Pre-contact shows upright mounted cowboy and approaching player.",
+      "Separation capture shows coarse fallback horse/cowboy bodies at impact; exact separation is independently corroborated by backend IDs, not inferred from pixels.",
+      "Recovery image shows player mounted again while cowboy remains down.",
+      "Restoration image shows upright cowboy on restored animal and player beyond."
+    ],
+    "images": [
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-canonical-mount-default/captures/00-pre-contact.png",
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": "8645587b0f64717d3815275252675d34b74d76c490bb6e01d66d9f3f5408900a"
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-canonical-mount-default/captures/01-separated-physical-bodies.png",
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": "ccad3135475d6148a665c7fecdc0bf2adff56c9b08317708781c930e8479e4c9"
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-canonical-mount-default/captures/02-rider-recovered.png",
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": "023a87e8b1a11ae898d11841685b6f019a810005ed2b4327d65ecb33a262c365"
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-canonical-mount-default/captures/03-natural-animal-restoration.png",
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": "a2e13e982cd2ee36d0c2dbaa701f3d9032b9969ae93c12344ea4c97f10eb29f0"
+      }
+    ]
+  },
+  "historical_failed_attempt_preserved": "../registered-mount-default/REVIEW.json",
+  "physics_tuning": false,
+  "human_art_approval": false
+}

@@ -206,6 +206,7 @@ pub fn build_app(smoke: bool) -> App {
                 Ok(case) if case.starts_with("health-") => {
                     verification::race_health::install(&mut app)
                 }
+                Ok("verge-escape") => game::verge_acceptance::install(&mut app),
                 _ => game::native_acceptance::install(&mut app),
             }
         } else if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()

@@ -1,0 +1,245 @@
+{
+  "source_commit": "1f80ac00",
+  "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "source_file_count": 1188,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+  "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "runner": {
+    "path": "/tmp/epic01-ai-literal-audit/run_frozen_surfaces.py",
+    "bytes": 7373,
+    "sha256": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78"
+  },
+  "original_validator": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_sand_checks.py",
+    "bytes": 3411,
+    "sha256": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+  },
+  "predeclared_order": [
+    "hills",
+    "metro"
+  ],
+  "whole_sequence_wall_bound": 170,
+  "runs": [
+    {
+      "track": "hills",
+      "failures": [],
+      "before": {
+        "source": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "wrapper": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78",
+        "original_validator": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+      },
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--surface-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills",
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills",
+      "overrides": {
+        "ROADDASH_TRACK": "hills",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/settings.json",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/save",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/performance",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "owned_session_pgid": 2832696,
+      "native_exit": 0,
+      "wall_seconds_functional_only": 27.51188137603458,
+      "after": {
+        "source": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "wrapper": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78",
+        "original_validator": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+      },
+      "original_measurements": [
+        {
+          "case": 0,
+          "grounded": [
+            true,
+            true
+          ],
+          "lane": -2.830491065979004,
+          "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+          "position": [
+            -360.8707580566406,
+            121.90870666503906,
+            9707.8994140625
+          ],
+          "speed_mps": 25.822494506835938,
+          "station": 11047.890625,
+          "surface": "asphalt",
+          "ticks": 240
+        },
+        {
+          "case": 1,
+          "grounded": [
+            true,
+            true
+          ],
+          "lane": 7.4797468185424805,
+          "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+          "position": [
+            -363.5517578125,
+            122.10608673095703,
+            9686.138671875
+          ],
+          "speed_mps": 14.259237289428711,
+          "station": 11028.43359375,
+          "surface": "sand",
+          "ticks": 240
+        }
+      ],
+      "original_validator_passed": true,
+      "runtime_errors": [],
+      "captures": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/screenshots/surface-0.png",
+          "bytes": 1060290,
+          "sha256": "911dea9c2ece13658efdaa8a02911ecb01c9c08f0f312eaa26bdb6b7dc31cc78",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/screenshots/surface-1.png",
+          "bytes": 1022324,
+          "sha256": "1dbe193dbb3677739cd223101eaedc004afa8faf52d33febdb6613b3f88be347",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/screenshots/surface-survey.json",
+          "bytes": 947,
+          "sha256": "4038ec8d4a97772456b15d07881cb084f8d65f7dcde1a2904817d2360b3cb0b1"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/hills/native.txt",
+          "bytes": 887,
+          "sha256": "782d80a0303d1427586f569804c47a0c29b141c2423310a178f58510b5228a2a"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "track": "metro",
+      "failures": [],
+      "before": {
+        "source": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "wrapper": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78",
+        "original_validator": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+      },
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--surface-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro",
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro",
+      "overrides": {
+        "ROADDASH_TRACK": "metro",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/settings.json",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/save",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/performance",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "owned_session_pgid": 2833000,
+      "native_exit": 0,
+      "wall_seconds_functional_only": 19.260840166942216,
+      "after": {
+        "source": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "wrapper": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78",
+        "original_validator": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+      },
+      "original_measurements": [
+        {
+          "case": 0,
+          "grounded": [
+            true,
+            true
+          ],
+          "lane": 2.3820056915283203,
+          "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+          "position": [
+            -776.1737670898438,
+            13.556943893432617,
+            -1578.9158935546875
+          ],
+          "speed_mps": 26.10452651977539,
+          "station": 1248.901123046875,
+          "surface": "asphalt",
+          "ticks": 240
+        },
+        {
+          "case": 1,
+          "grounded": [
+            true,
+            true
+          ],
+          "lane": 12.31245231628418,
+          "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+          "position": [
+            -781.0873413085938,
+            13.280948638916016,
+            -1570.2061767578125
+          ],
+          "speed_mps": 25.519872665405273,
+          "station": 1247.7225341796875,
+          "surface": "grass",
+          "ticks": 240
+        }
+      ],
+      "original_validator_passed": true,
+      "runtime_errors": [],
+      "captures": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/screenshots/surface-0.png",
+          "bytes": 1145995,
+          "sha256": "53aa6c5a255e72b0a25d1993b40acf445f4d5d469ed612f62340c7bd49e85316",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/screenshots/surface-1.png",
+          "bytes": 1020882,
+          "sha256": "3372fdcc49dfae8023e2ed8f3a93414d64ecceb539583787285afeaec414dae7",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/screenshots/surface-survey.json",
+          "bytes": 967,
+          "sha256": "6de674da38eee044a5708883a939bbe301f4f9e4f2c31d80e9d91c6300a7d92b"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/surface-native/registered-e504-two/metro/native.txt",
+          "bytes": 887,
+          "sha256": "e4a4d1d9a55c7b93b4cb2511df1fef21b80992bdf8e2cedab0f53fa4c6cf1d20"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "failures": [],
+  "started_utc": "2026-12-03T22:47:28.854691+00:00",
+  "limits": "Original authored route0 road/offroad two-case survey per map. Complete original surface validator preserved; no every-branch rendered edge claim, human feel, steep-sand reverse, hardware/performance or SURF01/03 closure.",
+  "final_fence": {
+    "source": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+    "binary": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+    "wrapper": "364e1fffc421c2c887ad5a67f3157e0f5668d49e85d55d7f7752ba17e0ea0c78",
+    "original_validator": "44ecd26ebd30fc36e4ed48138ae7218637e389d13db7d0b225e485036a508fc9"
+  },
+  "finished_utc": "2026-12-03T22:48:16.951694+00:00"
+}

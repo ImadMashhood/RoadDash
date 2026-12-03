@@ -400,6 +400,18 @@ impl Capture {
                 .compute_transform(),
         )
     }
+    pub(super) fn aggregate_at(&self, root: Transform, elapsed: f32) -> Result<Collider, String> {
+        let mut leaves = Vec::new();
+        for leaf in &self.leaves {
+            let world = self.leaf_pose(leaf, root, elapsed)?;
+            leaves.push((
+                root.rotation.inverse() * (world.translation - root.translation),
+                root.rotation.inverse() * world.rotation,
+                leaf.shape.clone(),
+            ));
+        }
+        Ok(Collider::compound(leaves))
+    }
     pub(super) fn check(
         &self,
         world: &mut World,
