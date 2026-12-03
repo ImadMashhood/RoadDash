@@ -1,4 +1,4 @@
-//! Opt-in, once-at-terminal observation only. No admission or physical writes.
+//! Opt-in bounded terminal/first-failed-standing observation. No physical writes.
 use super::*;
 use bevy_rapier3d::parry::shape::{Shape, TypedShape};
 use bevy_rapier3d::rapier::math::Pose;
@@ -109,6 +109,7 @@ fn fresh_original_ray(
     torso: Vec3,
     torso_entity: Option<Entity>,
     fixed_tick: Option<u64>,
+    phase: SnapshotPhase,
 ) -> Value {
     let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
         entity != owner
@@ -135,10 +136,10 @@ fn fresh_original_ray(
             "finite":hit.time_of_impact.is_finite() && hit.point.is_finite()
                 && hit.normal.is_finite() && floor.is_finite()})
     });
-    json!({"event":"fresh_terminal_original_support_ray", "owner":identity(owner),
+    json!({"event":if matches!(phase,SnapshotPhase::Terminal) {"fresh_terminal_original_support_ray"}else{"fresh_first_failure_original_support_ray"}, "owner":identity(owner),
         "fixed_tick":fixed_tick,
-        "observation_phase":"recover/RecoveryBlocked check, latest completed backend physics snapshot",
-        "provenance":"fresh diagnostic recomputation at terminal; NOT the prior rejected placement decision",
+        "observation_phase":phase.label(),
+        "provenance":if matches!(phase,SnapshotPhase::Terminal){"fresh diagnostic recomputation at terminal; NOT the prior rejected placement decision"}else{"fresh diagnostic recomputation at first live failed standing observation; NOT retimed terminal or previous rejection"},
         "torso_input":"current ECS torso Transform translation supplied by recover",
         "torso_collider":torso_entity.map(identity),
         "backend_torso_pose":torso_entity.and_then(|entity|context.colliders.entity2collider().get(&entity))
@@ -149,14 +150,64 @@ fn fresh_original_ray(
         "hit":result})
 }
 
-/// The caller gates this work and calls it only at RecoveryBlocked admission.
-/// The pre-existing STANDUP buffer is deliberately neither changed nor retimed.
+#[derive(Clone, Copy)]
+enum SnapshotPhase {
+    Terminal,
+    FirstFailedStanding,
+}
+impl SnapshotPhase {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Terminal => {
+                "recover/RecoveryBlocked check, before setting wasted; latest completed backend snapshot"
+            }
+            Self::FirstFailedStanding => {
+                "recover/Falling center=None, before standup_watch.failed; latest completed backend snapshot"
+            }
+        }
+    }
+}
+/// Existing terminal caller; no policy or capture frequency change.
 pub(super) fn emit(
     context: Option<&RapierContext<'_>>,
     owner: Entity,
     recovery: &Recovery,
     owned: &Query<&OwnedBody>,
     observation: Observation,
+) {
+    emit_at(
+        context,
+        owner,
+        recovery,
+        owned,
+        observation,
+        SnapshotPhase::Terminal,
+    );
+}
+/// A separately bounded first-failure observer supplies authentic state.
+pub(super) fn emit_first_failure(
+    context: Option<&RapierContext<'_>>,
+    owner: Entity,
+    recovery: &Recovery,
+    owned: &Query<&OwnedBody>,
+    observation: Observation,
+) {
+    emit_at(
+        context,
+        owner,
+        recovery,
+        owned,
+        observation,
+        SnapshotPhase::FirstFailedStanding,
+    );
+}
+fn emit_at(
+    context: Option<&RapierContext<'_>>,
+    owner: Entity,
+    recovery: &Recovery,
+    owned: &Query<&OwnedBody>,
+    observation: Observation,
+    phase: SnapshotPhase,
 ) {
     // Recheck the explicit gate so a future direct caller cannot enable work by accident.
     if !enabled() {
@@ -168,10 +219,10 @@ pub(super) fn emit(
         fixed_tick,
         torso,
     } = observation;
-    let header = json!({"event":"recovery_terminal_contacts", "schema":2, "owner":identity(owner),
+    let header = json!({"event":if matches!(phase,SnapshotPhase::Terminal){"recovery_terminal_contacts"}else{"recovery_first_failed_standing_contacts"}, "schema":2, "owner":identity(owner),
         "fixed_tick":fixed_tick, "fixed_tick_source":"optional runtime::SimulationClock; null means unavailable, not estimated",
         "race_elapsed_s":race_elapsed, "fixed_elapsed_s":fixed_elapsed, "recovery_elapsed_s":recovery.elapsed,
-        "decision_phase":"recover/RecoveryBlocked check, before setting wasted; backend is latest completed physics snapshot",
+        "decision_phase":phase.label(),
         "last_rejected_placement_trace":{"fixed_elapsed_s":null,"time_status":"existing last-rejected STANDUP buffer has no stored timestamp; it may predate this fresh terminal observation and is not retimed"},
         "limits":{"bodies":MAX_BODIES,"pairs":MAX_PAIRS,"manifolds_per_pair":MAX_MANIFOLDS,"solver_and_geometric_points_per_manifold":MAX_POINTS,
             "compound_children_per_node":MAX_CHILDREN,"compound_depth":MAX_SHAPE_DEPTH}});
@@ -185,7 +236,15 @@ pub(super) fn emit(
     };
     eprintln!(
         "RECOVERY_CONTACT_SNAPSHOT {}",
-        fresh_original_ray(context, owner, owned, torso, recovery.torso, fixed_tick)
+        fresh_original_ray(
+            context,
+            owner,
+            owned,
+            torso,
+            recovery.torso,
+            fixed_tick,
+            phase
+        )
     );
     let requested: BTreeSet<_> = recovery
         .parts

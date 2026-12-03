@@ -389,6 +389,10 @@ impl Plugin for RoadLifecyclePlugin {
 pub struct RoadWorldPlugin;
 impl Plugin for RoadWorldPlugin {
     fn build(&self, app: &mut App) {
+        app.add_systems(
+            PostStartup,
+            crate::world_gen::hills::mounted_support::validate_scene,
+        );
         app.init_resource::<crate::material_detail::Queue>()
             .init_resource::<crate::tangent_detail::Queue>()
             .add_systems(

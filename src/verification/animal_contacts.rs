@@ -21,6 +21,8 @@ use bevy_rapier3d::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+mod phase_bindings;
+
 const MAX_TICKS: u64 = 40 * 60;
 const WALL_SECONDS: f32 = 180.;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -84,8 +86,11 @@ struct Trial {
     sweep_cursor: MessageCursor<SweptContact>,
     previous: Option<(Transform, Transform, Vec3, Vec3)>,
     original_shapes: Option<(Collider, Collider)>,
+    previous_backend_probe: Option<BackendProbeFrame>,
+    pre_response_confirmed_probe_hits: usize,
     independent_probe_hits: usize,
     live_static_checks: usize,
+    live_geometry: Vec<Value>,
     original_target_colliders: usize,
     restored_root_valid: bool,
     last_active: bool,
@@ -151,8 +156,11 @@ pub(crate) fn install(app: &mut App) {
             sweep_cursor: default(),
             previous: None,
             original_shapes: None,
+            previous_backend_probe: None,
+            pre_response_confirmed_probe_hits: 0,
             independent_probe_hits: 0,
             live_static_checks: 0,
+            live_geometry: vec![],
             original_target_colliders: 0,
             restored_root_valid: false,
             last_active: true,
@@ -203,7 +211,8 @@ fn pose_json(t: &Transform) -> Value {
 fn forecast(world: &World, target: Entity, seconds: f32) -> Result<Transform, String> {
     let track = world.resource::<Track>();
     if let Some(m) = world.get::<mounted::Mounted>(target) {
-        return Ok(mounted::pose(track, m.index, seconds));
+        return mounted::pose_with_support(track, m.index, m.phase_time(seconds), m.support())
+            .map_err(|error| format!("mounted production support forecast {error:?}"));
     }
     let p = world
         .get::<crate::environment::Patrol>(target)
@@ -498,93 +507,107 @@ fn preflight(
     target: Entity,
     bike_path: &[Transform],
     animal_path: &[Transform],
+    animal_times: &[f32],
     rows: &mut Vec<Value>,
 ) -> Result<(), String> {
+    let phase_capture = world
+        .get::<mounted::Mounted>(target)
+        .is_some()
+        .then(|| phase_bindings::Capture::new(world, target))
+        .transpose()?;
     let (bike, bike_rows) = aggregate(world, owner)?;
     let (animal, animal_rows) = aggregate(world, target)?;
-    let mut parameters = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
-    let read = parameters
-        .get(world)
-        .map_err(|e| format!("preflight context {e}"))?;
-    let ctx = read.single().map_err(|_| "preflight context absent")?;
-    let ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
-        world.get::<crate::world::Ground>(e).is_some()
-    };
-    let foreign = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
-        let r = ctx
-            .colliders
-            .collider_parent(ctx.rigidbody_set, e)
-            .unwrap_or(e);
-        r != owner && r != target
-    };
-    rows.push(json!({"bike_original_colliders":bike_rows,"animal_original_colliders":animal_rows,
-        "future_child_animation":"initial relative collider transforms only; actual bound shapes checked during live approach",
+    {
+        let mut parameters = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+        let read = parameters
+            .get(world)
+            .map_err(|e| format!("preflight context {e}"))?;
+        let ctx = read.single().map_err(|_| "preflight context absent")?;
+        let ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
+            world.get::<crate::world::Ground>(e).is_some()
+        };
+        let foreign = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
+            let r = ctx
+                .colliders
+                .collider_parent(ctx.rigidbody_set, e)
+                .unwrap_or(e);
+            r != owner && r != target
+        };
+        rows.push(json!({"bike_original_colliders":bike_rows,"animal_original_colliders":animal_rows,
+        "future_child_animation":if phase_capture.is_some(){"mounted per-phase same-production leg bindings; continuous gait certificate UNPROVEN"}else{"original cow root forecast with initial relative collider transforms"},
         "foreign_admission":"all current live foreign collider volumes included; future foreign motion observed, not forecast as static"}));
-    for (label, path, shape) in [("bike", bike_path, &bike), ("animal", animal_path, &animal)] {
-        let bounds = shape
-            .raw
-            .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
-        for (i, p) in path.iter().enumerate() {
-            let mut blockers = vec![];
-            ctx.intersect_shape(
-                p.translation,
-                p.rotation,
-                shape.raw.as_ref(),
-                QueryFilter::default().exclude_sensors().predicate(&foreign),
-                |e, _| {
-                    blockers.push(e.to_bits());
-                    blockers.len() < 8
-                },
-            );
-            if !blockers.is_empty() {
-                rows.push(json!({"rejected_actor":label,"sample":i,"pose":pose_json(p),
-                    "overlap_blockers":blockers.iter().map(|bits|blocker_metadata(world,&ctx,Entity::from_bits(*bits))).collect::<Vec<_>>()}));
-                return Err(format!(
-                    "{label} full original collider volume blocked at {i}: {blockers:?}"
-                ));
+        for (label, path, shape) in [("bike", bike_path, &bike), ("animal", animal_path, &animal)] {
+            if label == "animal" && phase_capture.is_some() {
+                continue;
             }
-            if let Some(next) = path.get(i + 1)
-                && let Some((e, hit)) = sweep(
-                    &ctx,
-                    p,
-                    next,
-                    shape,
+            let bounds = shape
+                .raw
+                .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
+            for (i, p) in path.iter().enumerate() {
+                let mut blockers = vec![];
+                ctx.intersect_shape(
+                    p.translation,
+                    p.rotation,
+                    shape.raw.as_ref(),
                     QueryFilter::default().exclude_sensors().predicate(&foreign),
-                )
-            {
-                let track = world.resource::<Track>();
-                rows.push(json!({"rejected_actor":label,"segment":i,"route":0,
+                    |e, _| {
+                        blockers.push(e.to_bits());
+                        blockers.len() < 8
+                    },
+                );
+                if !blockers.is_empty() {
+                    rows.push(json!({"rejected_actor":label,"sample":i,"pose":pose_json(p),
+                    "overlap_blockers":blockers.iter().map(|bits|blocker_metadata(world,&ctx,Entity::from_bits(*bits))).collect::<Vec<_>>()}));
+                    return Err(format!(
+                        "{label} full original collider volume blocked at {i}: {blockers:?}"
+                    ));
+                }
+                if let Some(next) = path.get(i + 1)
+                    && let Some((e, hit)) = sweep(
+                        &ctx,
+                        p,
+                        next,
+                        shape,
+                        QueryFilter::default().exclude_sensors().predicate(&foreign),
+                    )
+                {
+                    let track = world.resource::<Track>();
+                    rows.push(json!({"rejected_actor":label,"segment":i,"route":0,
                     "from_route_projection":track.project_route(0,p.translation,if label=="bike" {6055.}else{6060.}),
                     "to_route_projection":track.project_route(0,next.translation,if label=="bike" {6055.}else{6060.}),
                     "failed_sweep":failed_sweep_diagnostic(world,&ctx,e,&hit,p,next,shape)}));
-                return Err(format!(
-                    "{label} whole-path full-body sweep blocked segment{i}: {e:?}"
-                ));
-            }
-            for offset in [
-                Vec3::X * bounds.mins.x,
-                Vec3::X * bounds.maxs.x,
-                Vec3::Z * bounds.mins.z,
-                Vec3::Z * bounds.maxs.z,
-            ] {
-                let origin = p.translation + p.rotation * offset + Vec3::Y * 0.9;
-                let Some((e, h)) = ctx.cast_ray_and_get_normal(
-                    origin,
-                    Vec3::NEG_Y,
-                    1.35,
-                    true,
-                    QueryFilter::default().exclude_sensors().predicate(&ground),
-                ) else {
-                    return Err(format!("{label} support absent sample{i} at{origin:?}"));
-                };
-                if h.normal.y < rr_core::crash_thresholds::Policy::ACCEPTED.support_normal_y {
-                    return Err(format!("{label} rejected support normal sample{i}"));
+                    return Err(format!(
+                        "{label} whole-path full-body sweep blocked segment{i}: {e:?}"
+                    ));
                 }
-                if i == 0 || i + 1 == path.len() {
-                    rows.push(json!({"actor":label,"sample":i,"support_entity":e.to_bits(),"point":h.point.to_array(),"normal":h.normal.to_array()}));
+                for offset in [
+                    Vec3::X * bounds.mins.x,
+                    Vec3::X * bounds.maxs.x,
+                    Vec3::Z * bounds.mins.z,
+                    Vec3::Z * bounds.maxs.z,
+                ] {
+                    let origin = p.translation + p.rotation * offset + Vec3::Y * 0.9;
+                    let Some((e, h)) = ctx.cast_ray_and_get_normal(
+                        origin,
+                        Vec3::NEG_Y,
+                        1.35,
+                        true,
+                        QueryFilter::default().exclude_sensors().predicate(&ground),
+                    ) else {
+                        return Err(format!("{label} support absent sample{i} at{origin:?}"));
+                    };
+                    if h.normal.y < rr_core::crash_thresholds::Policy::ACCEPTED.support_normal_y {
+                        return Err(format!("{label} rejected support normal sample{i}"));
+                    }
+                    if i == 0 || i + 1 == path.len() {
+                        rows.push(json!({"actor":label,"sample":i,"support_entity":e.to_bits(),"point":h.point.to_array(),"normal":h.normal.to_array()}));
+                    }
                 }
             }
         }
+    }
+    if let Some(capture) = phase_capture {
+        capture.check(world, owner, animal_path, animal_times, rows)?;
     }
     Ok(())
 }
@@ -620,6 +643,7 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     let forward = q * Vec3::Z;
     let mut bike_path = vec![];
     let mut animal_path = vec![];
+    let mut animal_times = vec![];
     for step in 0..=40 {
         let d = step as f32 * 0.25;
         let seconds = d / case.speed;
@@ -628,6 +652,11 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
             .sample_route(0, station - 5. + d, lane);
         bike_path.push(Transform::from_translation(p).with_rotation(q));
         animal_path.push(forecast(world, target, seconds)?);
+        animal_times.push(
+            world
+                .get::<mounted::Mounted>(target)
+                .map_or(seconds, |m| m.phase_time(seconds)),
+        );
     }
     s.preflight.push(json!({"proposal_only":true,"setup_written":false,"route":0,"source_target_name":source_name(case.species),
         "original_target_actual_pose":world.get::<Transform>(target).map(pose_json),"predicted_target_at_nominal_arrival":pose_json(&expected),
@@ -640,6 +669,7 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
         target,
         &bike_path,
         &animal_path,
+        &animal_times,
         &mut s.preflight,
     )?;
     let (target_shape, target_colliders) = aggregate(world, target)?;
@@ -778,7 +808,145 @@ fn pair_probe(
         "shape_binding":"original backend aggregate including initial child bindings; live articulation is checked separately"}),
     ))
 }
-fn live_static_clear(world: &mut World, root: Entity) -> Result<(), String> {
+struct BackendProbeCollider {
+    entity: Entity,
+    root: Entity,
+    pose: Transform,
+    shape: Collider,
+    linear_velocity_at_collider: Vec3,
+    angular_velocity: Vec3,
+}
+struct BackendProbeFrame {
+    tick: u64,
+    colliders: Vec<BackendProbeCollider>,
+}
+fn backend_probe_frame(
+    ctx: &RapierContext<'_>,
+    owner: Entity,
+    target: Entity,
+    tick: u64,
+) -> Result<BackendProbeFrame, String> {
+    let mut colliders = Vec::new();
+    for (entity, handle) in ctx.colliders.entity2collider() {
+        let root = ctx
+            .colliders
+            .collider_parent(ctx.rigidbody_set, *entity)
+            .unwrap_or(*entity);
+        if root != owner && root != target {
+            continue;
+        }
+        let c = ctx
+            .colliders
+            .colliders
+            .get(*handle)
+            .ok_or("probe current collider absent")?;
+        if c.is_sensor() || !c.is_enabled() {
+            continue;
+        }
+        let body = c
+            .parent()
+            .and_then(|handle| ctx.rigidbody_set.bodies.get(handle));
+        let linear = body.map_or(Vec3::ZERO, |b| b.velocity_at_point(c.translation()));
+        let angular = body.map_or(Vec3::ZERO, |b| b.angvel());
+        if !c.translation().is_finite()
+            || !c.rotation().is_finite()
+            || !c.rotation().is_normalized()
+            || !linear.is_finite()
+            || !angular.is_finite()
+        {
+            return Err("nonfinite actual backend probe frame".into());
+        }
+        colliders.push(BackendProbeCollider {
+            entity: *entity,
+            root,
+            pose: Transform::from_translation(c.translation()).with_rotation(c.rotation()),
+            shape: Collider::from(c.shared_shape().clone()),
+            linear_velocity_at_collider: linear,
+            angular_velocity: angular,
+        });
+    }
+    Ok(BackendProbeFrame { tick, colliders })
+}
+fn matched_positive_solver_impulse(ctx: &RapierContext<'_>, a: Entity, b: Entity) -> (bool, Value) {
+    let Some(pair) = ctx.contact_pair(a, b) else {
+        return (false, json!({"actual_pair":false}));
+    };
+    let mut points = Vec::new();
+    let mut positive = false;
+    for manifold in pair.manifolds() {
+        for solver in manifold.solver_contacts() {
+            if let Some(point) = manifold.point(solver.contact_id() as usize) {
+                let qualifies = solver.dist().is_finite()
+                    && point.dist().is_finite()
+                    && point.impulse().is_finite()
+                    && point.impulse() > 0.;
+                positive |= qualifies;
+                if points.len() < 16 {
+                    points.push(json!({"contact_id":solver.contact_id(),"solver_distance":solver.dist(),"geometric_distance":point.dist(),"same_geometric_point_normal_impulse":point.impulse(),"positive_finite":qualifies}));
+                }
+            }
+        }
+    }
+    (
+        pair.has_any_active_contact() && positive,
+        json!({"actual_pair":true,"active":pair.has_any_active_contact(),"matched_solver_points":points}),
+    )
+}
+fn pre_response_probe(
+    ctx: &RapierContext<'_>,
+    previous: &BackendProbeFrame,
+    tick: u64,
+    dt: f32,
+    (a, b): (Entity, Entity),
+    (owner, target): (Entity, Entity),
+) -> Result<(bool, Value), String> {
+    let previous_a = previous.colliders.iter().find(|c| c.entity == a);
+    let previous_b = previous.colliders.iter().find(|c| c.entity == b);
+    let (Some(a0), Some(b0)) = (previous_a, previous_b) else {
+        return Ok((
+            false,
+            json!({"qualification":"original exact-generation pair absent from prior frame"}),
+        ));
+    };
+    if previous.tick.checked_add(1) != Some(tick)
+        || !dt.is_finite()
+        || dt <= 0.
+        || !((a0.root == owner && b0.root == target) || (a0.root == target && b0.root == owner))
+    {
+        return Ok((
+            false,
+            json!({"qualification":"nonconsecutive tick/invalid dt/original owner-target mismatch"}),
+        ));
+    }
+    let extrapolate = |c: &BackendProbeCollider| {
+        Transform::from_translation(c.pose.translation + c.linear_velocity_at_collider * dt)
+            .with_rotation(Quat::from_scaled_axis(c.angular_velocity * dt) * c.pose.rotation)
+    };
+    let a1 = extrapolate(a0);
+    let b1 = extrapolate(b0);
+    let (hit, geometry) = pair_probe(&a0.pose, &a1, &b0.pose, &b1, &a0.shape, &b0.shape)?;
+    let (impulse, actual) = matched_positive_solver_impulse(ctx, a, b);
+    let metadata = |entity| {
+        ctx.colliders.entity2collider().get(&entity)
+        .and_then(|h|ctx.colliders.colliders.get(*h)).map(|c|json!({"contact_skin":c.contact_skin(),"soft_ccd_prediction":c.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h)).map(|b|b.soft_ccd_prediction())}))
+    };
+    Ok((
+        hit && impulse,
+        json!({"previous_tick":previous.tick,"current_tick":tick,"fixed_dt":dt,
+        "source":"one-step unconstrained prediction from previous ACTUAL backend poses/velocities; independent geometry plus same-current-pair solver impulse",
+        "counterfactual_not_executed_motion":true,"frozen_child_binding_scope":"actual prior collider shape; no continuous child gait claim",
+        "a_entity":a.to_bits(),"b_entity":b.to_bits(),"a_previous":pose_json(&a0.pose),"a_predicted":pose_json(&a1),"b_previous":pose_json(&b0.pose),"b_predicted":pose_json(&b1),
+        "a_linear_velocity":a0.linear_velocity_at_collider.to_array(),"a_angular_velocity":a0.angular_velocity.to_array(),"b_linear_velocity":b0.linear_velocity_at_collider.to_array(),"b_angular_velocity":b0.angular_velocity.to_array(),
+        "independent_predicted_full_shape_hit":hit,"same_actual_pair_positive_solver_impulse":impulse,"geometry":geometry,"actual_pair":actual,
+        "canonical_prediction_distance":ctx.simulation.integration_parameters.prediction_distance(),"a_backend":metadata(a),"b_backend":metadata(b),
+        "no_added_margin_or_injected_contact":true}),
+    ))
+}
+
+fn live_static_clear(world: &mut World, root: Entity, rows: &mut Vec<Value>) -> Result<(), String> {
+    if world.get::<mounted::Mounted>(root).is_some() {
+        return phase_bindings::live_static_clear(world, root, rows);
+    }
     let current = *world
         .get::<Transform>(root)
         .ok_or("live root transform missing")?;
@@ -918,7 +1086,7 @@ fn observe(world: &mut World) {
     s.last_active = active;
     if active && s.contact_tick.is_none() {
         for root in [owner, target] {
-            match live_static_clear(world, root) {
+            match live_static_clear(world, root, &mut s.live_geometry) {
                 Ok(()) => s.live_static_checks += 1,
                 Err(error) => {
                     if !s.errors.contains(&error) {
@@ -989,6 +1157,33 @@ fn observe(world: &mut World) {
             let (ra, rb) = (root(a), root(b));
             let pair = (ra == owner && rb == target) || (rb == owner && ra == target);
             if pair {
+                if (active || previously_active)
+                    && s.pre_response_confirmed_probe_hits == 0
+                    && let Some(previous) = s.previous_backend_probe.as_ref()
+                {
+                    match pre_response_probe(
+                        &ctx,
+                        previous,
+                        tick,
+                        world.resource::<Time<Fixed>>().delta_secs(),
+                        (a, b),
+                        (owner, target),
+                    ) {
+                        Ok((qualified, proof)) => {
+                            if qualified {
+                                s.pre_response_confirmed_probe_hits += 1;
+                            }
+                            if s.events.len() < 64 {
+                                s.events.push(json!({"tick":tick,"source":"independent pre-response predicted geometry with actual solver confirmation","qualified":qualified,"proof":proof}));
+                            }
+                        }
+                        Err(error) => {
+                            if !s.errors.contains(&error) {
+                                s.errors.push(error);
+                            }
+                        }
+                    }
+                }
                 if active || previously_active {
                     s.contact_tick.get_or_insert(tick);
                 }
@@ -1045,6 +1240,16 @@ fn observe(world: &mut World) {
                     && !ctx.colliders.entity2collider().contains_key(e)
                     && !ctx.rigidbody_set.entity2body().contains_key(e)
             });
+        }
+        if active && stage == RecoveryStage::Riding && s.contact_tick.is_none() {
+            match backend_probe_frame(&ctx, owner, target, tick) {
+                Ok(frame) => s.previous_backend_probe = Some(frame),
+                Err(error) => {
+                    if !s.errors.contains(&error) {
+                        s.errors.push(error);
+                    }
+                }
+            }
         }
         // Full actual chassis/target shapes, not a surrogate probe. Discrete
         // signed contact records supplement rather than replace real events.
@@ -1482,7 +1687,7 @@ fn finish(world: &mut World, s: &mut Trial) {
     let contact = s.contact_tick.is_some()
         && s.knockdown_tick.is_some()
         && s.rider_fell
-        && s.independent_probe_hits > 0;
+        && (s.independent_probe_hits > 0 || s.pre_response_confirmed_probe_hits > 0);
     let lifecycle = s.restored_tick.is_some() && s.cleanup_clear && s.restored_root_valid;
     let recovery = s.rider_recovered
         && s.finite
@@ -1509,7 +1714,7 @@ fn finish(world: &mut World, s: &mut Trial) {
         "setup":s.setup,"preflight":s.preflight,"events":s.events,"samples":s.samples,"first_physical_batches":s.batches,"foreign_contacts":s.foreign,
         "real_pair_observed":s.contact_tick,"animal_knockdown":s.knockdown_tick,"natural_restoration":s.restored_tick,
         "expected_animal_physical_parts":10,"expected_cowboy_physical_parts":if mounted {expected_cowboy}else{0},
-        "independent_continuous_probe_hits":s.independent_probe_hits,"actual_live_fullbody_static_checks":s.live_static_checks,
+        "independent_continuous_probe_hits":s.independent_probe_hits,"independent_pre_response_solver_confirmed_probe_hits":s.pre_response_confirmed_probe_hits,"postsolver_probe_scope":"actual endpoint zero-distance sweep; raw result retained even when speculative solver prevents interpenetration","actual_live_fullbody_static_checks":s.live_static_checks,"live_static_leaf_geometry":s.live_geometry,
         "separate_physical_batches":separate,"original_part_entities_retired":s.cleanup_clear,"restored_root_and_child_colliders_valid":s.restored_root_valid});
     let extra = json!({"initial_target_non_sensor_colliders":s.original_target_colliders,"rider_fell":s.rider_fell,"rider_recovered":s.rider_recovered,"finite":s.finite,
         "one_bounded_keyboard_edge":s.input,"capture_requests":s.capture_requests,"captures":s.captures,"acknowledged_pngs_nonempty_on_disk":captures_on_disk,"pending_capture":s.pending.as_ref().map(|p|p.0.to_bits()),"errors":s.errors,
@@ -1714,6 +1919,88 @@ mod tests {
         let (hit, proof) = pair_probe(&start, &end, &far, &far, &a, &b).unwrap();
         assert!(!hit);
         assert!(proof["actual_root_interval_lower_m"].as_f64().unwrap() > 0.);
+    }
+
+    fn physical_probe_case(lateral: f32) -> (usize, usize, f32) {
+        use bevy::ecs::system::SystemState;
+        let mut app = App::new();
+        app.add_plugins((
+            MinimalPlugins,
+            TransformPlugin,
+            RapierPhysicsPlugin::<NoUserData>::default().in_fixed_schedule(),
+        ))
+        .insert_resource(Time::<Fixed>::from_hz(60.))
+        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::from_secs_f64(1. / 60.),
+        ));
+        let moving = app
+            .world_mut()
+            .spawn((
+                RigidBody::Dynamic,
+                Collider::cuboid(0.5, 0.5, 0.5),
+                GravityScale(0.),
+                Transform::from_xyz(lateral, 0., -4.),
+                Velocity::linear(Vec3::Z * 20.),
+            ))
+            .id();
+        let target = app
+            .world_mut()
+            .spawn((
+                RigidBody::Fixed,
+                Collider::cuboid(0.5, 0.5, 0.5),
+                Transform::IDENTITY,
+            ))
+            .id();
+        let mut previous = None;
+        let mut qualified = 0;
+        let mut impulses = 0;
+        for tick in 0..40 {
+            app.update();
+            let world = app.world_mut();
+            let mut params = SystemState::<ReadRapierContext>::new(world);
+            let read = params.get(world).unwrap();
+            let ctx = read.single().unwrap();
+            if let Some(previous) = previous.as_ref() {
+                let (hit, proof) = pre_response_probe(
+                    &ctx,
+                    previous,
+                    tick,
+                    1. / 60.,
+                    (moving, target),
+                    (moving, target),
+                )
+                .unwrap();
+                qualified += usize::from(hit);
+                let actual = matched_positive_solver_impulse(&ctx, moving, target).0;
+                impulses += usize::from(actual);
+                if hit {
+                    assert!(actual, "geometry alone cannot qualify: {proof}");
+                }
+            }
+            previous = Some(backend_probe_frame(&ctx, moving, target, tick).unwrap());
+        }
+        let z = app.world().get::<Transform>(moving).unwrap().translation.z;
+        (qualified, impulses, z)
+    }
+    #[test]
+    fn pre_response_geometric_probe_requires_actual_pair_impulse_and_rejects_full_volume_near_pass()
+    {
+        let (qualified, impulses, _) = physical_probe_case(0.);
+        assert!(
+            impulses > 0,
+            "real dynamic/fixed response required, no injected message/contact"
+        );
+        assert!(
+            qualified > 0,
+            "full-shape predicted contact must coincide with actual positive same-point solver impulse"
+        );
+        let (qualified, impulses, end_z) = physical_probe_case(2.);
+        assert_eq!(qualified, 0);
+        assert_eq!(impulses, 0);
+        assert!(
+            end_z > 2.,
+            "negative must complete an actual full-volume pass"
+        );
     }
 
     #[test]

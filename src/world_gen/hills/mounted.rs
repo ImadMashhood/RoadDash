@@ -28,12 +28,18 @@ pub struct Mounted {
     last_elapsed: f32,
     phase_delay: f32,
     cowboy_parts: Vec<Entity>,
+    pub(super) support: std::sync::Arc<super::mounted_support::MountedSupport>,
 }
 #[derive(Component)]
 pub struct MountedLimb {
     index: usize,
     leg: usize,
     lower: bool,
+}
+impl MountedLimb {
+    pub fn binding(&self) -> (usize, usize, bool) {
+        (self.index, self.leg, self.lower)
+    }
 }
 #[derive(Component)]
 pub struct MountedRiderLimb {
@@ -113,6 +119,107 @@ fn leg_rotation(index: usize, leg: usize, lower: bool, elapsed: f32) -> Quat {
         0.25 * stride
     })
 }
+/// The unchanged authored bind; one source for factory, animation, support and verification.
+pub fn leg_bind(index: usize, leg: usize, elapsed: f32) -> (Transform, Transform) {
+    let side = if leg.is_multiple_of(2) { -1. } else { 1. };
+    let z = if leg < 2 { 0.64 } else { -0.64 };
+    (
+        Transform::from_xyz(side * 0.29, 1.02, z)
+            .with_rotation(leg_rotation(index, leg, false, elapsed)),
+        Transform::from_xyz(0., -0.48, 0.).with_rotation(leg_rotation(index, leg, true, elapsed)),
+    )
+}
+pub(super) fn support_path_bounds(track: &Track, index: usize, radius: f32) -> (Vec2, Vec2) {
+    let (center, frame) = center(track, index);
+    let (x, z) = if (CROSSING_START..CROSSING_END).contains(&index) {
+        (14., 0.)
+    } else {
+        (6., 14.)
+    };
+    let mut min = Vec2::splat(f32::INFINITY);
+    let mut max = Vec2::splat(f32::NEG_INFINITY);
+    for x in [-x, x] {
+        for z in [-z, z] {
+            let p = (center + frame * Vec3::new(x, 0., z)).xz();
+            min = min.min(p);
+            max = max.max(p);
+        }
+    }
+    (
+        (min - Vec2::splat(radius)).map(f32::next_down),
+        (max + Vec2::splat(radius)).map(f32::next_up),
+    )
+}
+pub fn pose_with_support(
+    track: &Track,
+    index: usize,
+    elapsed: f32,
+    support: &super::mounted_support::MountedSupport,
+) -> Result<Transform, super::mounted_support::Error> {
+    if index >= COUNT || !elapsed.is_finite() {
+        return Err(super::mounted_support::Error::InvalidActor);
+    }
+    let mut result = pose(track, index, elapsed);
+    result.translation.y = support.height(index, elapsed, result)?;
+    Ok(result)
+}
+impl Mounted {
+    pub(crate) fn cowboy_baseline_matches(&self, baseline: &[Entity]) -> bool {
+        baseline.len() == 11 && self.cowboy_parts.as_slice() == baseline
+    }
+    pub(crate) fn register_cowboy_anatomy(
+        &mut self,
+        baseline: &[Entity],
+        extra: &[Entity],
+    ) -> bool {
+        if !self.cowboy_baseline_matches(baseline)
+            || extra.len() != 5
+            || extra
+                .iter()
+                .enumerate()
+                .any(|(i, e)| baseline.contains(e) || extra[..i].contains(e))
+        {
+            return false;
+        }
+        self.cowboy_parts.extend_from_slice(extra);
+        true
+    }
+    pub fn support(&self) -> &super::mounted_support::MountedSupport {
+        &self.support
+    }
+    pub fn phase_time(&self, race_elapsed: f32) -> f32 {
+        race_elapsed - self.phase_delay
+    }
+}
+pub(crate) fn lower_leg_collider() -> Collider {
+    Collider::compound(vec![
+        (
+            -Vec3::Y * 0.22,
+            Quat::IDENTITY,
+            Collider::cuboid(0.07, 0.22, 0.08),
+        ),
+        (
+            Vec3::new(0., -0.43, 0.04),
+            Quat::IDENTITY,
+            Collider::cuboid(0.12, 0.08, 0.17),
+        ),
+    ])
+}
+fn lower_leg_model(hide: [f32; 3]) -> Model {
+    let mut lower = Model::default();
+    lower.rod(Vec3::ZERO, -Vec3::Y * 0.43, 0.065, hide);
+    lower.ellipsoid(
+        Vec3::new(0., -0.43, 0.04),
+        Vec3::new(0.12, 0.08, 0.17),
+        [0.075, 0.05, 0.035],
+        0.,
+    );
+    lower
+}
+pub(super) fn support_foot_mesh() -> Mesh {
+    lower_leg_model([1.; 3]).mesh()
+}
+
 fn rider_leg_rotation(index: usize, side: f32, lower: bool, elapsed: f32) -> Quat {
     let weight = if (CROSSING_START..CROSSING_END).contains(&index) {
         let cycle = crossing_cycle(index, elapsed);
@@ -284,6 +391,7 @@ pub fn spawn(
     meshes: &mut Assets<Mesh>,
     materials: &mut Assets<StandardMaterial>,
     track: &Track,
+    support: std::sync::Arc<super::mounted_support::MountedSupport>,
 ) {
     let material = materials.add(StandardMaterial {
         base_color: Color::WHITE,
@@ -322,15 +430,20 @@ pub fn spawn(
                     last_elapsed: 0.,
                     phase_delay: 0.,
                     cowboy_parts: Vec::new(),
+                    support: support.clone(),
                 },
-                crate::npc::Npc::new(crate::npc::NpcKind::Cow, pose(track, index, 0.)),
+                crate::npc::Npc::new(
+                    crate::npc::NpcKind::Cow,
+                    pose_with_support(track, index, 0., &support)
+                        .expect("validated mounted support"),
+                ),
                 HillsHorse,
                 HillsCowboy,
                 HillsSolid,
                 Obstacle,
                 Mesh3d(meshes.add(body(index).mesh())),
                 MeshMaterial3d(material.clone()),
-                pose(track, index, 0.),
+                pose_with_support(track, index, 0., &support).expect("validated mounted support"),
                 RigidBody::KinematicPositionBased,
                 Collider::compound(vec![
                     (
@@ -383,8 +496,6 @@ pub fn spawn(
             ));
         }
         for leg in 0..4 {
-            let side = if leg % 2 == 0 { -1. } else { 1. };
-            let z = if leg < 2 { 0.64 } else { -0.64 };
             let hide = if index.is_multiple_of(2) {
                 [0.35, 0.16, 0.075]
             } else {
@@ -401,8 +512,7 @@ pub fn spawn(
                     },
                     Mesh3d(meshes.add(upper.mesh())),
                     MeshMaterial3d(material.clone()),
-                    Transform::from_xyz(side * 0.29, 1.02, z)
-                        .with_rotation(leg_rotation(index, leg, false, 0.)),
+                    leg_bind(index, leg, 0.).0,
                     Collider::compound(vec![(
                         -Vec3::Y * 0.24,
                         Quat::IDENTITY,
@@ -410,14 +520,7 @@ pub fn spawn(
                     )]),
                 ))
                 .id();
-            let mut lower = Model::default();
-            lower.rod(Vec3::ZERO, -Vec3::Y * 0.43, 0.065, hide);
-            lower.ellipsoid(
-                Vec3::new(0., -0.43, 0.04),
-                Vec3::new(0.12, 0.08, 0.17),
-                [0.075, 0.05, 0.035],
-                0.,
-            );
+            let lower = lower_leg_model(hide);
             let hoof = commands
                 .spawn((
                     MountedLimb {
@@ -427,20 +530,8 @@ pub fn spawn(
                     },
                     Mesh3d(meshes.add(lower.mesh())),
                     MeshMaterial3d(material.clone()),
-                    Transform::from_xyz(0., -0.48, 0.)
-                        .with_rotation(leg_rotation(index, leg, true, 0.)),
-                    Collider::compound(vec![
-                        (
-                            -Vec3::Y * 0.22,
-                            Quat::IDENTITY,
-                            Collider::cuboid(0.07, 0.22, 0.08),
-                        ),
-                        (
-                            Vec3::new(0., -0.43, 0.04),
-                            Quat::IDENTITY,
-                            Collider::cuboid(0.12, 0.08, 0.17),
-                        ),
-                    ]),
+                    leg_bind(index, leg, 0.).1,
+                    lower_leg_collider(),
                 ))
                 .id();
             commands.entity(joint).add_child(hoof);
@@ -450,6 +541,7 @@ pub fn spawn(
 }
 /// Schedule in FixedUpdate after Gameplay and before PhysicsSet::SyncBackend.
 /// This also runs for guests, whose race elapsed is supplied by host snapshots.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn update(
     mut commands: Commands,
     race: Res<Race>,
@@ -461,10 +553,30 @@ pub(crate) fn update(
     >,
     mut limbs: Query<(&MountedLimb, &mut Transform), Without<Mounted>>,
     mut support: Local<super::terrain_cache::RuntimeCache>,
+    coverage: Option<Res<super::mounted_support::Coverage>>,
+    mut invalid_support: Local<bool>,
 ) {
+    if *invalid_support || coverage.as_ref().is_some_and(|coverage| !coverage.passed) {
+        return;
+    }
+    // Track edits cannot make an immutable scene index valid on the following
+    // tick merely because Changed<Track> clears. A new app owns a fresh latch.
+    if track.is_changed()
+        && let Some((_, mounted, _, _)) = roots
+            .iter()
+            .find(|(_, mounted, _, _)| !mounted.support.matches_track(&track))
+    {
+        *invalid_support = true;
+        error!(
+            "mounted support scene does not match changed Track for {}; support updates disabled",
+            mounted.index
+        );
+        return;
+    }
     // Network mounts retain the absolute replicated clock until their paused
     // path phase is part of the protocol. A local delay must not drift peers.
     let offline = online.as_ref().is_none_or(|online| online.lobby.is_none());
+    let mut failed = [false; COUNT];
     support.sample(&track, track.is_changed(), || {
         for (entity, mut mounted, npc, mut transform) in &mut roots {
             let restarted = race.elapsed < mounted.last_elapsed;
@@ -478,7 +590,19 @@ pub(crate) fn update(
             if !npc.active() {
                 continue;
             }
-            let next = pose(&track, mounted.index, race.elapsed - mounted.phase_delay);
+            let next = match pose_with_support(
+                &track,
+                mounted.index,
+                race.elapsed - mounted.phase_delay,
+                &mounted.support,
+            ) {
+                Ok(next) => next,
+                Err(error) => {
+                    failed[mounted.index] = true;
+                    error!("mounted support failed for {}: {error:?}", mounted.index);
+                    continue;
+                }
+            };
             if restarted || resumed_online {
                 crate::environment::teleport_kinematic(&mut commands, entity, next);
             }
@@ -490,12 +614,15 @@ pub(crate) fn update(
         delays[mounted.index] = mounted.phase_delay;
     }
     for (limb, mut transform) in &mut limbs {
-        transform.rotation = leg_rotation(
-            limb.index,
-            limb.leg,
-            limb.lower,
-            race.elapsed - delays[limb.index],
-        );
+        if failed[limb.index] {
+            continue;
+        }
+        let (upper, lower) = leg_bind(limb.index, limb.leg, race.elapsed - delays[limb.index]);
+        transform.rotation = if limb.lower {
+            lower.rotation
+        } else {
+            upper.rotation
+        };
     }
 }
 pub(crate) fn animate_rider_legs(
@@ -517,7 +644,8 @@ pub(crate) fn animate_rider_legs(
     }
 }
 /// The horse uses the existing quadruped knockdown; its rider gets a separate
-/// eleven-part NPC body and returns only when the horse's occupancy check passes.
+/// humanoid body (baseline11/anatomical16) and returns only when the horse's
+/// occupancy check passes. Its part registry stays separate from the horse.
 pub fn sync_cowboy_ragdolls(
     mut commands: Commands,
     mut mounts: Query<(Entity, &mut Mounted, &crate::npc::Npc, &Transform)>,
@@ -525,6 +653,11 @@ pub fn sync_cowboy_ragdolls(
 ) {
     for (entity, mut mounted, npc, transform) in &mut mounts {
         if npc.active() {
+            if !mounted.cowboy_parts.is_empty() {
+                commands
+                    .entity(entity)
+                    .remove::<crate::biomechanics::PhysicalRig>();
+            }
             for part in mounted.cowboy_parts.drain(..) {
                 commands.entity(part).despawn();
             }
@@ -549,6 +682,35 @@ pub fn sync_cowboy_ragdolls(
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn support_for_tests() -> std::sync::Arc<super::super::mounted_support::MountedSupport> {
+        let track = Track::hills().unwrap();
+        let world = World::new();
+        let mut queue = bevy::ecs::world::CommandQueue::default();
+        let mut meshes = Assets::<Mesh>::default();
+        let mut materials = Assets::<StandardMaterial>::default();
+        let art = crate::world::Art {
+            props: None,
+            models: None,
+            cube: Handle::default(),
+            sphere: Handle::default(),
+            wheel: Handle::default(),
+            dark: Handle::default(),
+            metal: Handle::default(),
+            white: Handle::default(),
+            colors: vec![],
+            helmets: vec![],
+            bike_colors: vec![],
+        };
+        super::super::geometry::spawn(
+            &mut Commands::new(&mut queue, &world),
+            &mut meshes,
+            &mut materials,
+            &art,
+            &track,
+            &mut super::super::Census::default(),
+            None,
+        )
+    }
 
     #[test]
     fn rider_legs_flex_in_opposition_and_stop_during_crossing_waits() {
@@ -597,6 +759,7 @@ mod tests {
                         last_elapsed: 0.,
                         phase_delay: 0.,
                         cowboy_parts: Vec::new(),
+                        support: support_for_tests(),
                     },
                     crate::npc::Npc::new(crate::npc::NpcKind::Cow, Transform::default()),
                     Transform::default(),
@@ -641,6 +804,80 @@ mod tests {
         assert_eq!(*host.world().get::<Transform>(root).unwrap(), start);
     }
     #[test]
+    fn changed_track_mismatch_stays_latched_after_change_flag_clears() {
+        #[derive(Resource, Default)]
+        struct Changes(Vec<bool>);
+        fn observe(track: Res<Track>, mut changes: ResMut<Changes>) {
+            changes.0.push(track.is_changed());
+        }
+        let support = support_for_tests();
+        let mut app = App::new();
+        app.insert_resource(Track::hills().unwrap())
+            .insert_resource(Race::default())
+            .init_resource::<Changes>()
+            .add_systems(FixedUpdate, (observe, update).chain());
+        let mut actors = Vec::new();
+        for index in [2, 3] {
+            actors.push(
+                app.world_mut()
+                    .spawn((
+                        Mounted {
+                            index,
+                            last_elapsed: 0.,
+                            phase_delay: 0.,
+                            cowboy_parts: Vec::new(),
+                            support: support.clone(),
+                        },
+                        crate::npc::Npc::new(crate::npc::NpcKind::Cow, Transform::default()),
+                        Transform::default(),
+                    ))
+                    .id(),
+            );
+            actors.push(
+                app.world_mut()
+                    .spawn((
+                        MountedLimb {
+                            index,
+                            leg: 0,
+                            lower: false,
+                        },
+                        Transform::default(),
+                    ))
+                    .id(),
+            );
+        }
+        app.world_mut().run_schedule(FixedUpdate);
+        app.world_mut().resource_mut::<Race>().elapsed = 0.5;
+        app.world_mut().run_schedule(FixedUpdate);
+        let before: Vec<_> = actors
+            .iter()
+            .map(|&e| *app.world().get::<Transform>(e).unwrap())
+            .collect();
+        let original = app.world().resource::<Track>().points[0];
+        app.world_mut().resource_mut::<Track>().points[0].y += 1.;
+        for elapsed in [1., 1.5, 2., 3.] {
+            app.world_mut().resource_mut::<Race>().elapsed = elapsed;
+            app.world_mut().run_schedule(FixedUpdate);
+            for (&entity, expected) in actors.iter().zip(&before) {
+                assert_eq!(app.world().get::<Transform>(entity).unwrap(), expected);
+            }
+        }
+        // These are actual Res change observations in the same schedule as
+        // update, rather than a synthetic helper pretending the flag cleared.
+        assert_eq!(
+            app.world().resource::<Changes>().0,
+            [true, false, true, false, false, false]
+        );
+        // Restoring input does not implicitly revive a faulted immutable index.
+        app.world_mut().resource_mut::<Track>().points[0] = original;
+        app.world_mut().resource_mut::<Race>().elapsed = 4.;
+        app.world_mut().run_schedule(FixedUpdate);
+        for (&entity, expected) in actors.iter().zip(&before) {
+            assert_eq!(app.world().get::<Transform>(entity).unwrap(), expected);
+        }
+    }
+
+    #[test]
     fn mounted_hit_creates_quadruped_and_cowboy_bodies_then_cleans_up() {
         let mut app = crate::game::tests::simulation();
         app.world_mut().resource_mut::<Race>().phase = crate::game::Phase::Racing;
@@ -653,6 +890,7 @@ mod tests {
                     last_elapsed: 0.,
                     phase_delay: 0.,
                     cowboy_parts: Vec::new(),
+                    support: support_for_tests(),
                 },
                 crate::npc::Npc::new(crate::npc::NpcKind::Cow, transform),
                 transform,
@@ -706,6 +944,161 @@ mod tests {
     }
 
     #[test]
+    fn anatomical_and_baseline_mounted_batches_register_and_retire_separately() {
+        use crate::recovery::{BodyKind, OwnedBody};
+        use bevy::ecs::system::RunSystemOnce;
+        for anatomical in [false, true] {
+            let mut app = crate::game::tests::simulation();
+            app.world_mut()
+                .resource_mut::<crate::biomechanics::Settings>()
+                .enabled = anatomical;
+            app.insert_resource(Track::hills().unwrap());
+            app.world_mut().resource_mut::<Race>().phase = crate::game::Phase::Racing;
+            let support = support_for_tests();
+            let transform =
+                pose_with_support(app.world().resource::<Track>(), 5, 0., &support).unwrap();
+            let owner = app
+                .world_mut()
+                .spawn((
+                    Mounted {
+                        index: 5,
+                        last_elapsed: 0.,
+                        phase_delay: 0.,
+                        cowboy_parts: Vec::new(),
+                        support,
+                    },
+                    crate::npc::Npc::new(crate::npc::NpcKind::Cow, transform),
+                    transform,
+                    Visibility::Visible,
+                    RigidBody::KinematicPositionBased,
+                    Collider::cuboid(0.5, 1., 1.),
+                ))
+                .id();
+            app.world_mut()
+                .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
+            app.update();
+            // Exercise the production initializer explicitly as well; its Segment
+            // filter must make a second call idempotent after scheduled upgrade.
+            crate::biomechanics::initialize(app.world_mut());
+            let horse = app
+                .world()
+                .get::<crate::npc::Npc>(owner)
+                .unwrap()
+                .parts
+                .clone();
+            let cowboy = app
+                .world()
+                .get::<Mounted>(owner)
+                .unwrap()
+                .cowboy_parts
+                .clone();
+            assert_eq!(horse.len(), 10);
+            assert_eq!(cowboy.len(), if anatomical { 16 } else { 11 });
+            let horse_set: std::collections::BTreeSet<_> = horse.iter().copied().collect();
+            let cowboy_set: std::collections::BTreeSet<_> = cowboy.iter().copied().collect();
+            assert_eq!(horse_set.len(), horse.len());
+            assert_eq!(cowboy_set.len(), cowboy.len());
+            assert!(horse_set.is_disjoint(&cowboy_set));
+            for parts in [&horse, &cowboy] {
+                for (i, &entity) in parts.iter().enumerate() {
+                    let body = app.world().get::<OwnedBody>(entity).unwrap();
+                    assert_eq!(body.owner, owner);
+                    assert!(body.kind == BodyKind::Ragdoll);
+                    if let Some(joint) = app.world().get::<ImpulseJoint>(entity) {
+                        assert!(parts.contains(&joint.parent));
+                    } else {
+                        assert_eq!(i, 0);
+                    }
+                }
+            }
+            if anatomical {
+                let rig = &app
+                    .world()
+                    .get::<crate::biomechanics::PhysicalRig>(owner)
+                    .unwrap()
+                    .0;
+                assert_eq!(rig.as_slice(), cowboy.as_slice());
+                for (i, &e) in cowboy.iter().enumerate() {
+                    assert_eq!(
+                        app.world()
+                            .get::<crate::biomechanics::Segment>(e)
+                            .unwrap()
+                            .part,
+                        i
+                    );
+                    if let Some(parent) = crate::biomechanics::specs()[i].parent {
+                        assert_eq!(
+                            app.world().get::<ImpulseJoint>(e).unwrap().parent,
+                            cowboy[parent]
+                        );
+                    }
+                }
+            } else {
+                assert!(
+                    app.world()
+                        .get::<crate::biomechanics::PhysicalRig>(owner)
+                        .is_none()
+                );
+            }
+            let all: std::collections::BTreeSet<_> =
+                horse_set.union(&cowboy_set).copied().collect();
+            let actual: std::collections::BTreeSet<_> = app
+                .world_mut()
+                .query::<(Entity, &OwnedBody)>()
+                .iter(app.world())
+                .filter_map(|(e, b)| (b.owner == owner && b.kind == BodyKind::Ragdoll).then_some(e))
+                .collect();
+            assert_eq!(actual, all);
+            // Ordinary18-second lifecycle and occupancy restoration, no timer or
+            // part deletion injection. Both registries must retire completely.
+            for _ in 0..1250 {
+                app.update();
+                if app.world().get::<crate::npc::Npc>(owner).unwrap().active()
+                    && app
+                        .world()
+                        .get::<Mounted>(owner)
+                        .unwrap()
+                        .cowboy_parts
+                        .is_empty()
+                {
+                    break;
+                }
+            }
+            assert!(app.world().get::<crate::npc::Npc>(owner).unwrap().active());
+            assert!(
+                app.world()
+                    .get::<Mounted>(owner)
+                    .unwrap()
+                    .cowboy_parts
+                    .is_empty()
+            );
+            assert!(
+                app.world()
+                    .get::<crate::biomechanics::PhysicalRig>(owner)
+                    .is_none()
+            );
+            assert!(all.iter().all(|&e| app.world().get_entity(e).is_err()));
+            assert!(app.world().get::<ColliderDisabled>(owner).is_none());
+            assert!(app.world().get::<RigidBodyDisabled>(owner).is_none());
+            assert_eq!(
+                *app.world().get::<Visibility>(owner).unwrap(),
+                Visibility::Visible
+            );
+            app.update();
+            app.world_mut()
+                .run_system_once(move |context: ReadRapierContext| {
+                    let ctx = context.single().unwrap();
+                    assert!(
+                        all.iter()
+                            .all(|e| !ctx.colliders.entity2collider().contains_key(e)
+                                && !ctx.rigidbody_set.entity2body().contains_key(e))
+                    );
+                })
+                .unwrap();
+        }
+    }
+
+    #[test]
     fn offline_knockdown_pauses_mount_path_and_online_keeps_shared_clock() {
         for networked in [false, true] {
             let mut app = App::new();
@@ -733,6 +1126,7 @@ mod tests {
                         last_elapsed: 0.,
                         phase_delay: 0.,
                         cowboy_parts: Vec::new(),
+                        support: support_for_tests(),
                     },
                     crate::npc::Npc::new(crate::npc::NpcKind::Cow, Transform::IDENTITY),
                     Transform::IDENTITY,
@@ -763,7 +1157,13 @@ mod tests {
             } else {
                 4. + 1. / 60.
             };
-            let expected = pose(app.world().resource::<Track>(), CROSSING_START, elapsed);
+            let expected = pose_with_support(
+                app.world().resource::<Track>(),
+                CROSSING_START,
+                elapsed,
+                app.world().get::<Mounted>(mount).unwrap().support(),
+            )
+            .unwrap();
             assert!(resumed.translation.distance(expected.translation) < 0.001);
             if !networked {
                 assert!(resumed.translation.distance(before.translation) < 0.10);
@@ -772,7 +1172,13 @@ mod tests {
             app.world_mut().run_schedule(FixedUpdate);
             assert_eq!(
                 *app.world().get::<Transform>(mount).unwrap(),
-                pose(app.world().resource::<Track>(), CROSSING_START, 0.)
+                pose_with_support(
+                    app.world().resource::<Track>(),
+                    CROSSING_START,
+                    0.,
+                    app.world().get::<Mounted>(mount).unwrap().support()
+                )
+                .unwrap()
             );
         }
     }

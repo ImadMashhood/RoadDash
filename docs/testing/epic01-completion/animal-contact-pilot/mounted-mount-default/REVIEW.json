@@ -1,0 +1,75 @@
+{
+  "status": "FAILED_NATIVE_RETAINED",
+  "raw_report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-mounted-mount-default/captures/animal-native-pilot.json",
+    "sha256": "36564d86f8a3afae7d74108b30371f496c8c327a3b3697142a87d46cb47cb117",
+    "bytes": 1558416
+  },
+  "uncommitted_reencoded_convenience_copy": {
+    "sha256": "cc0b930dd7a13989ab9c23c2e6f3f354a37db24ca814bc582ddb13a8bd501e8c",
+    "bytes": 1558956,
+    "json_semantically_equal_to_retained_original": true,
+    "removed_duplicate_only": true
+  },
+  "source_manifest_sha256": "637a25c6f563f4989a23079891552864754bd122c149c29a6ab0f18b18709456",
+  "observations": {
+    "errors": [
+      "actual animated full-body static/Ground intersection at root13037v0: [(4294966340, None), (4294966338, None)]"
+    ],
+    "finite": true,
+    "real_pair_observed": 164,
+    "independent_continuous_probe_hits": 0,
+    "animal_knockdown": 165,
+    "natural_restoration": 1246,
+    "independent_contact_outcome": false,
+    "independent_cleanup_outcome": true,
+    "independent_recovery_outcome": true,
+    "rider_fell": true,
+    "rider_recovered": true,
+    "separate_physical_batches": false,
+    "observed_contact_and_separation": false
+  },
+  "posthoc_joint_graph": {
+    "body_count": 26,
+    "connected_component_sizes": [
+      10,
+      16
+    ],
+    "recorded_animal_members": 15,
+    "recorded_cowboy_members": 11,
+    "scope": "Existing joint edges only; diagnoses erroneous part-list classification without rewriting original acceptance flags."
+  },
+  "diagnosis": [
+    "Anatomical humanoid initialization appended five cowboy bodies to the horse Npc.parts list, leaving Mounted.cowboy_parts with eleven entries. Production lifecycle registration needs correction without physical-spec changes.",
+    "Live clearance still uses its older aggregate path. Its two Ground hits lack per-leaf live provenance in this run; they are not retrospectively waived.",
+    "The independent post-solver exact-geometry sweep counted zero. Original positive-gap manifold records omit per-point impulses; a new pre-response proof needs fresh execution."
+  ],
+  "image_review": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-mounted-mount-default/captures/00-pre-contact.png",
+      "sha256": "7225072afdea347eab4e573e339a4485bfe0d8bf204998438b8cd34235669d48",
+      "reviewed_by_agent": true,
+      "observation": "Original mount and bike visible before contact; render labels are not exact initial-state proof."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-mounted-mount-default/captures/01-separated-physical-bodies.png",
+      "sha256": "48875ed43d14dd6f4e2c434cb7ad5940e54985ed35666936a6a4a7d18d7d0063",
+      "reviewed_by_agent": true,
+      "observation": "Early knockdown visible; this image alone does not establish complete physical separation."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-mounted-mount-default/captures/02-rider-recovered.png",
+      "sha256": "50822d1b3fcf509d994c883a4efe1c30e80d498d643b2ce6b80ac945a0736a5f",
+      "reviewed_by_agent": true,
+      "observation": "Rider remounted, cowboy down and quadruped box tilted; placeholders remain visible."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-mounted-mount-default/captures/03-natural-animal-restoration.png",
+      "sha256": "0968b1567412a894437a75f06ca1c31c5e72581ce23bcb25c7841128cfe0770d",
+      "reviewed_by_agent": true,
+      "observation": "Original mounted animal and cowboy restored, rider remounted."
+    }
+  ],
+  "human_art_or_feel_approval": false,
+  "performance_claim": false
+}

@@ -1,0 +1,18 @@
+
+running 13 tests
+test foot_support::tests::actual_source_rendered_foot_and_rebased_asphalt ... ok
+test foot_support::tests::affine_slopes_and_partial_overlap ... ok
+test foot_support::tests::both_windings_and_large_f32_world_coordinates ... ok
+test foot_support::tests::explicit_unsupported_nonfinite_and_arithmetic_overflow ... ok
+test foot_support::tests::inclusive_edge_point_and_vertical_foot ... ok
+test foot_support::tests::independent_dense_sample_is_a_lower_bound_and_analytic_maximum ... ok
+test foot_support::tests::raised_triangle_inside_foot_corners_are_insufficient ... ok
+test mounted_support::tests::captured_final_buffers_keep_source_identity_and_roundtrip_vertices ... ok
+test mounted_support::tests::large_floor_indexes_only_scoped_cells_and_preserves_boundary_support ... ok
+test mounted_support::tests::rendered_support_keeps_clear_initial_pose_and_corrects_real_edge_low_pose ... ok
+test mounted_support::tests::unknown_ground_uses_actual_triangles_not_empty_broad_aabb ... ok
+test mounted_support::tests::unsupported_or_outside_scene_never_becomes_empty_ground ... ok
+test mounted_support::tests::vertical_unknown_ground_is_scoped_collision_evidence_not_a_floor ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+

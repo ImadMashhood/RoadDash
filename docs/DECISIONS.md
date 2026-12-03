@@ -6197,3 +6197,47 @@ or art approval. Complete world coverage, production integration, live cadence/
 contact/cleanup/recovery and existing paired rig checks remain required before
 any closure. This corrects existing RFU-MOUNT-01 scope; no new requirement ID or
 next major development part is introduced.
+
+## ADR260 — Observe blocked recovery and pending scene identity before changing behavior
+
+2026-12-03. The City terminal capture is too late to recover the controller's
+remaining work budget. Record the first failed standing attempt with authentic
+controller history, part/joint mapping and current backend contacts when the
+existing recovery diagnostic is enabled. Bound ownership by full entity
+generations and retain exhausted or missing-state outcomes. Observation creates
+no recovery energy, phase, admission exception or physical movement. Private
+solver caches remain unavailable; reconstructed runs must identify that limit.
+
+The mounted survey's final capture has one unready world root but no recorded
+identity. Add bounded identity, asset/instance, visibility and lifecycle details
+for the first eight pending roots. Preserve the original all-roots readiness
+gate. Hidden preparation and direct LOD replacement are hypotheses until an
+actual failed trace identifies the root. These observers address existing
+placement and runtime verification requirements, with no new task IDs or next
+development part. Compilation, observer passivity and native evidence remain
+required before acceptance.
+
+## ADR261 — Register anatomical bodies with their actual lifecycle and corroborate solid contact
+
+2026-12-03. The first integrated mounted pilot has26 physical bodies in separate
+10/16 joint components, but15/11 lifecycle membership. Before anatomical
+conversion, identify the exact ordered eleven candidate bodies and their
+existing lifecycle registry. Append extra cowboy bodies to the mounted cowboy
+list, never the horse list. Preserve registered rider/pedestrian behavior and
+standalone lab owners. Correct two fixture registrations without changing their
+original physical arguments or assertions. Retire the matching mounted rig
+metadata with its actual body generation. No shape, mass, joint, solver or
+controller tuning follows from this bookkeeping correction.
+
+A solid response may prevent an exact post-solver geometric intersection. Keep
+that original zero-hit observation. An additional independent check extrapolates
+the previous actual backend colliders, full shapes and velocities over one fixed
+step; it qualifies only with a consecutive original entity pair and an actual
+matching solver-point positive finite impulse. Add no geometric margin. Record
+the counterfactual scope and current contact skin/prediction settings; do not
+call this the actual travelled trajectory or a continuous gait certificate.
+Real collision and full-volume near-pass controls and fresh native execution
+must validate the method. Apply the same qualified per-leaf Ground policy to
+live mounted checks as to preflight; player, shin and foreign checks remain
+strict. Historical failures remain failed. These changes address existing
+mounted/contact requirements without new task IDs.

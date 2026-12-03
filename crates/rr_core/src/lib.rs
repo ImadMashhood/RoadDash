@@ -5,6 +5,7 @@ pub mod comfort;
 pub mod contact;
 pub mod crash;
 pub mod events;
+pub mod foot_support;
 pub mod frontend;
 pub mod guardrails;
 pub mod original_crash;

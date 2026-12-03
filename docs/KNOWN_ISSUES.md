@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-03 frozen mounted source637a25c6 passes700 app/671 offline tests and paired labs, but its first native pilot exits1. Preflight clears, a real pair is observed, the rider recovers and the animal restores. Lifecycle metadata wrongly assigns five anatomical cowboy bodies to the horse (15/11 lists versus actual10/16 joint components). The older live aggregate clearance and post-solver independent-probe checks also fail. Registration and diagnostic corrections are under verification; no physical retuning or retrospective pass is claimed. [Exact retained outcome](testing/epic01-completion/animal-contact-pilot/mounted-mount-default/REVIEW.json).
+
 2026-12-03 platform v4 verifies P01-011/P01-018 within native synthetic-input/digital-audio scope and the explicit Windows hardware waiver: Fedora44/RTX3080 Vulkan launch, observed W hold/release,23.857086m progress, exact PID/client-owned stereo output and normal OS-close exit0/noERROR/hashstable. Physical keyboard/listening/feel remain unclaimed. Existing measured cadence fixture and all ten CI jobs pass. Current Metro route1 full timing passes318.485474s/place6/frame18693, runout/solidafterfinish and zerorescues; historical route1 failures remain below, other map/cache gates stay open. World query-mount5 still fails readiness after1500 cycles/fivePNGs despite clean exit1/noSIGSEGV; animal query-mount still fails actual hoof Box/Ground overlap after clear40-segment bike approach, without contacts/images. No mount/world row closes or production hoof-placement fix is claimed. [Current scoped receipts](testing/epic01-completion/REPORT.md#platform-v4-and-metropolis-route1-checkpoint).
 
 2026-12-03 current query checkpoint: REG-RAGDOLL-01/#68 is verified. Its original enabled high-speed bound passes strict locked687-app/658-offline tests; published b785 CI run47170868640 succeeds in all ten Linux/Windows jobs. Paired18 lab rows are finite and exact against the previous runtime, including all nine baseline controls. Fresh Hills/Metropolis default/baseline native recovery all passes with natural exit0, no runtime ERROR and unchanged source/binary hashes. [Current receipts and scope](testing/epic01-completion/REPORT.md#reg-ragdoll-01-verified-current-query-checkpoint). The retained b35 City-default actual body/wreck blockage is unresolved; current full-map/route recovery, mounted hoof support, actor/contact, cache and performance acceptance remain open. Windows hardware/controller waivers are not test passes. Earlier entries below are chronological checkpoints; their #68/CI failures remain historical evidence, superseded by this narrow verification.
@@ -1686,3 +1688,28 @@ this failure pending exact own-wreck route replay. The animal preflight blocker
 is the authored road TriMesh; exact private reproduction shows an approximate
 closest-witness/nonlinear-cast mismatch. ADR257 candidate remains private. No
 full native, engine or Epic01 completion is claimed.
+
+
+2026-12-03 mounted support checkpoint: current700-app/671-offline software
+checks pass; the initial new gait-diagnostic failure remains archived and its
+authored-versus-derived scale model is corrected without tolerance changes.
+Root-Y rendered-foot support/index/source-audit/Track-fault changes preserve
+shapes, gait and rigs. Native mounted acceptance is pending: prior hoof-admission
+and global-readiness failures are not retroactively passed. ADR260 adds bounded
+first-failure and pending-root identity observations only; no City recovery fix
+or pending-root cause is established. Exact18-row lab equality excludes only
+headless_wall_ms and does not prove recovery-observer-path passivity, native
+equality or performance. See [current evidence](testing/epic01-completion/REPORT.md#mounted-support-software-checkpoint-native-pending).
+
+
+2026-12-03 mounted contact follow-up: all required software checks pass706 app/
+677 offline tests, with ownership/real both-rig cleanup/model differential and
+current-live leaf/impulse-corroborated probe controls passing. Horse10 and
+cowboy16-or11 ownership bookkeeping is corrected without physical tuning;
+baseline fixture Recovery.parts now receives its actual returned11 bodies.
+The original637 pilot and four-image review remain failed. Fresh native
+acceptance is unrun. The new18-row lab comparison is finite and exact off/on
+excluding only headless_wall_ms, without proving recovery-observer-path
+passivity. Software controls do not retrospectively pass contact/cleanup,
+resolve City recovery or identify the earlier pending scene root.
+[Checks and limits](testing/epic01-completion/REPORT.md#mounted-contact-registration-and-verifier-software-checkpoint).

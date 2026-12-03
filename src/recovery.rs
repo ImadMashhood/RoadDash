@@ -7,6 +7,7 @@ use crate::{
 };
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
+mod first_failure_capture;
 mod standup;
 mod terminal_snapshot;
 mod thresholds;
@@ -800,11 +801,12 @@ pub fn recover(
         ),
         Without<Rider>,
     >,
-    (context, controller_outputs, nav_ground, nav_owned): (
+    (context, controller_outputs, nav_ground, nav_owned, mut first_failure_capture): (
         ReadRapierContext,
         Query<&KinematicCharacterControllerOutput>,
         Query<(), With<crate::world::Ground>>,
         Query<&OwnedBody>,
+        first_failure_capture::Capture,
     ),
     mut audio: MessageWriter<AudioCue>,
     layout: Option<Res<crate::world_gen::layout::WorldLayout>>,
@@ -931,6 +933,23 @@ pub fn recover(
                     )
                 });
                 let Some(center) = center else {
+                    first_failure_capture.observe(
+                        context.single().ok().as_ref(),
+                        owner,
+                        &recovery,
+                        &nav_owned,
+                        first_failure_capture::Inputs {
+                            rider_id: rider.id,
+                            foot: input,
+                            fixed_delta: time.delta_secs(),
+                            clock: terminal_snapshot::Observation {
+                                race_elapsed: race.elapsed,
+                                fixed_elapsed: time.elapsed_secs_f64(),
+                                fixed_tick: clock.as_ref().map(|clock| clock.ticks),
+                                torso: torso_pos,
+                            },
+                        },
+                    );
                     recovery.standup_watch.failed();
                     continue;
                 };

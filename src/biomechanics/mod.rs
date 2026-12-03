@@ -289,6 +289,33 @@ fn release_pose(
     pose
 }
 /// Upgrade immediately after existing spawn/ejection; never change the baseline path.
+#[derive(Clone, Copy)]
+enum PartRegistry {
+    Recovery,
+    MountedCowboy,
+    Npc,
+    Untracked,
+}
+fn part_registry(world: &World, owner: Entity, baseline: &[Entity]) -> Option<PartRegistry> {
+    let recovery = world.get::<Recovery>(owner);
+    let mounted = world.get::<crate::world_gen::hills::mounted::Mounted>(owner);
+    let npc = world.get::<crate::npc::Npc>(owner);
+    let matches = [
+        recovery.is_some_and(|r| r.parts.as_slice() == baseline),
+        mounted.is_some_and(|m| m.cowboy_baseline_matches(baseline)),
+        npc.is_some_and(|n| n.parts.as_slice() == baseline),
+    ];
+    match matches {
+        [true, false, false] => Some(PartRegistry::Recovery),
+        [false, true, false] => Some(PartRegistry::MountedCowboy),
+        [false, false, true] => Some(PartRegistry::Npc),
+        [false, false, false] if recovery.is_none() && mounted.is_none() && npc.is_none() => {
+            Some(PartRegistry::Untracked)
+        }
+        _ => None,
+    }
+}
+
 pub(crate) fn initialize(world: &mut World) {
     if !world.resource::<Settings>().enabled {
         return;
@@ -308,6 +335,19 @@ pub(crate) fn initialize(world: &mut World) {
             continue;
         }
         let mut entities: Vec<_> = entries.iter().map(|e| e.1).collect();
+        if entries.iter().enumerate().any(|(i, (part, entity))| {
+            *part != i
+                || world
+                    .get::<OwnedBody>(*entity)
+                    .is_none_or(|body| body.owner != owner || body.kind != BodyKind::Ragdoll)
+        }) {
+            error!("invalid humanoid baseline ownership/indices for {owner:?}");
+            continue;
+        }
+        let Some(registry) = part_registry(world, owner, &entities) else {
+            error!("humanoid baseline has no unique matching lifecycle registry for {owner:?}");
+            continue;
+        };
         let root = entities[0];
         let inherited_envelope = world.get::<crate::recovery::CrashEnvelope>(root).copied();
         let transform = *world.get::<Transform>(root).unwrap();
@@ -454,11 +494,36 @@ pub(crate) fn initialize(world: &mut World) {
                 *envelope = envelope.with_angular_velocity(omega);
             }
         }
-        if let Some(mut r) = world.get_mut::<Recovery>(owner) {
-            r.parts.extend_from_slice(&entities[11..]);
-        }
-        if let Some(mut n) = world.get_mut::<crate::npc::Npc>(owner) {
-            n.parts.extend_from_slice(&entities[11..]);
+        // These are the same exact baseline identities registered before the
+        // upgrade. A mounted horse shares logical ownership with its cowboy,
+        // but its ten quadruped parts must never receive humanoid anatomy.
+        debug_assert!(entities.iter().all(|e| {
+            world
+                .get::<OwnedBody>(*e)
+                .is_some_and(|body| body.owner == owner && body.kind == BodyKind::Ragdoll)
+        }));
+        match registry {
+            PartRegistry::Recovery => world
+                .get_mut::<Recovery>(owner)
+                .expect("validated recovery registry")
+                .parts
+                .extend_from_slice(&entities[11..]),
+            PartRegistry::Npc => world
+                .get_mut::<crate::npc::Npc>(owner)
+                .expect("validated NPC registry")
+                .parts
+                .extend_from_slice(&entities[11..]),
+            PartRegistry::MountedCowboy => {
+                let registered = world
+                    .get_mut::<crate::world_gen::hills::mounted::Mounted>(owner)
+                    .expect("validated mounted registry")
+                    .register_cowboy_anatomy(&entities[..11], &entities[11..]);
+                assert!(
+                    registered,
+                    "validated mounted cowboy baseline changed during exclusive initialization"
+                );
+            }
+            PartRegistry::Untracked => {}
         }
     }
 }
@@ -480,4 +545,114 @@ impl Plugin for BiomechanicsPlugin {
 }
 pub fn install_debug(app: &mut App) {
     app.add_systems(Update, (debug::draw, velocity::hud));
+}
+
+#[cfg(test)]
+mod registration_tests {
+    use super::*;
+    fn baseline(world: &mut World, owner: Entity) -> Vec<Entity> {
+        let mut queue = bevy::ecs::world::CommandQueue::default();
+        let parts = crate::recovery::humanoid_physical(
+            &mut Commands::new(&mut queue, world),
+            owner,
+            4,
+            Vec3::Y * 3.,
+            Quat::IDENTITY,
+            Vec3::ZERO,
+        );
+        queue.apply(world);
+        parts
+    }
+    fn assert_rig(world: &World, owner: Entity, baseline: &[Entity], registered: &[Entity]) {
+        let rig = &world.get::<PhysicalRig>(owner).unwrap().0;
+        assert_eq!(&rig[..11], baseline);
+        assert_eq!(registered, rig);
+        for (i, &entity) in rig.iter().enumerate() {
+            let body = world.get::<OwnedBody>(entity).unwrap();
+            assert_eq!(body.owner, owner);
+            assert!(body.kind == BodyKind::Ragdoll);
+            assert_eq!(world.get::<Segment>(entity).unwrap().part, i);
+            if let Some(parent) = specs()[i].parent {
+                assert_eq!(
+                    world.get::<ImpulseJoint>(entity).unwrap().parent,
+                    rig[parent]
+                );
+            }
+        }
+    }
+    #[test]
+    fn rider_and_pedestrian_keep_their_exact_registered_baseline_and_sixteen_parts() {
+        let mut world = World::new();
+        world.insert_resource(Settings {
+            enabled: true,
+            ..default()
+        });
+        let rider = world.spawn(crate::game::Rider::new(0)).id();
+        let rider_parts = baseline(&mut world, rider);
+        world.get_mut::<Recovery>(rider).unwrap().parts = rider_parts.clone();
+        let pedestrian = world
+            .spawn(crate::npc::Npc::new(
+                crate::npc::NpcKind::Pedestrian,
+                Transform::IDENTITY,
+            ))
+            .id();
+        let npc_parts = baseline(&mut world, pedestrian);
+        world.get_mut::<crate::npc::Npc>(pedestrian).unwrap().parts = npc_parts.clone();
+        initialize(&mut world);
+        assert_rig(
+            &world,
+            rider,
+            &rider_parts,
+            &world.get::<Recovery>(rider).unwrap().parts,
+        );
+        assert_rig(
+            &world,
+            pedestrian,
+            &npc_parts,
+            &world.get::<crate::npc::Npc>(pedestrian).unwrap().parts,
+        );
+        let before = world.query::<&OwnedBody>().iter(&world).count();
+        initialize(&mut world);
+        assert_eq!(world.query::<&OwnedBody>().iter(&world).count(), before);
+    }
+    #[test]
+    fn untracked_comparison_owners_keep_legacy_upgrade_behavior() {
+        let mut world = World::new();
+        world.insert_resource(Settings {
+            enabled: true,
+            ..default()
+        });
+        let plain = world.spawn_empty().id();
+        let parts = baseline(&mut world, plain);
+        initialize(&mut world);
+        assert_eq!(&world.get::<PhysicalRig>(plain).unwrap().0[..11], &parts);
+        assert!(world.get::<Recovery>(plain).is_none());
+        assert_eq!(world.query::<&OwnedBody>().iter(&world).count(), 16);
+    }
+    #[test]
+    fn invalid_candidate_indices_or_unregistered_active_recovery_do_not_allocate_anatomy() {
+        for bad_indices in [false, true] {
+            let mut world = World::new();
+            world.insert_resource(Settings {
+                enabled: true,
+                ..default()
+            });
+            let owner = world.spawn(crate::game::Rider::new(0)).id();
+            let parts = baseline(&mut world, owner);
+            {
+                let mut recovery = world.get_mut::<Recovery>(owner).unwrap();
+                recovery.stage = crate::recovery::RecoveryStage::Falling;
+                if bad_indices {
+                    recovery.parts = parts.clone();
+                }
+            }
+            if bad_indices {
+                world.get_mut::<Candidate>(parts[3]).unwrap().0 = 2;
+            }
+            initialize(&mut world);
+            assert!(world.get::<PhysicalRig>(owner).is_none());
+            assert_eq!(world.query::<&OwnedBody>().iter(&world).count(), 11);
+            assert!(parts.iter().all(|&e| world.get::<Segment>(e).is_none()));
+        }
+    }
 }

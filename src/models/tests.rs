@@ -812,7 +812,7 @@ fn local_gear_swaps_mesh_and_material_handles_through_recovery() {
                 owner: rider,
                 kind: crate::recovery::BodyKind::Runner,
             });
-            crate::recovery::humanoid(
+            let parts = crate::recovery::humanoid(
                 &mut commands,
                 &art,
                 rider,
@@ -821,6 +821,13 @@ fn local_gear_swaps_mesh_and_material_handles_through_recovery() {
                 Quat::IDENTITY,
                 Vec3::ZERO,
             );
+            // Register the exact baseline identities before anatomy initialization.
+            commands.queue(move |world: &mut World| {
+                world
+                    .get_mut::<crate::recovery::Recovery>(rider)
+                    .expect("Rider requires Recovery")
+                    .parts = parts;
+            });
         })
         .unwrap();
 

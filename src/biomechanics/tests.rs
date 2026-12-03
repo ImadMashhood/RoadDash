@@ -337,7 +337,7 @@ fn repeat_on_foot_knockdown_does_not_reuse_bike_anchor_space_animation() {
                 a.ready = true;
                 a.current = pose;
             });
-            crate::recovery::humanoid(
+            let parts = crate::recovery::humanoid(
                 &mut commands,
                 &art,
                 owner,
@@ -346,6 +346,13 @@ fn repeat_on_foot_knockdown_does_not_reuse_bike_anchor_space_animation() {
                 Quat::IDENTITY,
                 Vec3::ZERO,
             );
+            // Register the exact baseline identities before anatomy initialization.
+            commands.queue(move |world: &mut World| {
+                world
+                    .get_mut::<crate::recovery::Recovery>(owner)
+                    .expect("Rider requires Recovery")
+                    .parts = parts;
+            });
         })
         .unwrap();
     initialize(app.world_mut());

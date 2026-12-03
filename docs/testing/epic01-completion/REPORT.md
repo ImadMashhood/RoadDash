@@ -831,3 +831,98 @@ The existing executed `game::tests::fixed_simulation_matches_at_30_60_and_120_re
 The current exact-query [Metropolis route1 full timing](recovery-native/epic01-epic01-query-metro1-metro-route1-timing/SUMMARY.md) passes: official318.485474s/place6/frame18693, finish retained, run-out complete, solid after-finish bodies, maximum rescues0, normal exit0/no runtime ERROR and unchanged hashes. Timing proof, last slot0 observation and runner receipt remain intact; byte-identical report/native convenience copies are represented by hash indices pointing to unchanged original raw files. Earlier failed route1 captures remain historical. Other full-map/route and sustained cache gates remain open.
 
 The narrow `world/query-mount5-shutdown` native diagnostic still fails:44.54s actual run exits1 cleanly, with no SIGSEGV/runtime ERROR;1500 cycle samples, all-path coverage, fixed cadence and visible-gap0 pass and five PNGs exist, but final readiness is false. The `animal-contact-pilot/query-mount-default` diagnostic also still fails cleanly with exit1: the repaired40-segment bike approach is clear, then an actual hoof Box/Ground overlap blocks admission; no contact/images are produced. Neither observation closes mounted/world requirements. ADR259 records a private placement decision only; no main-runtime placement/hoof repair is claimed.
+
+
+## Mounted support software checkpoint: native pending
+
+The [frozen release receipt](mounted-binary.json) binds1188 source files to
+`637a25c6f563f4989a23079891552864754bd122c149c29a6ab0f18b18709456`
+and binary SHA256
+`4937c97e051261363f0ad6aebe9e9f1f54f4962863b347c2afb4ed4a30901e5c`.
+This is a working-tree source census, not a claim that the preceding build Git
+HEAD already includes every tested change. Native mounted acceptance is pending.
+
+[Required checks](mounted-integrated-checks-retry/checks.json) all pass:700 app
+and671 offline tests (four ignored in each),218 core (one ignored),66 content,
+formatting, strict all-target workspace Clippy, debug/release builds, offline
+compilation, audit and22 Python checks. The [first attempt](mounted-integrated-checks/checks.json)
+retains697 app passes/one new gait diagnostic failure/four ignored. The correction
+models authored versus derived scale explicitly and retains exact authored-scale
+negative controls; it adds no epsilon or normalization and changes no gait.
+
+Mounted placement adjusts only rootY using actual propagated rendered-foot
+triangles against resident support. The scoped immutable index, source coverage
+audit and persistent Track-fault latch reject unsupported coverage or changed
+inputs. Shapes, gait, rigs and physical policy remain unchanged. The
+[support investigation](mounted-ground-support/README.md) retains the earlier
+private measurements and their historical pending-stage caveats.
+
+The [paired18 lab comparison](physics/mounted-observer-passivity/comparison.json)
+is finite and exactly equal between observer-off/on controls outside
+`headless_wall_ms`. The [previous-runtime comparison](physics/mounted-observer-passivity/previous-runtime-comparison.json)
+also matches all18 rows, including nine baseline controls, excluding only that
+timing field. These are measured lab fields, not full-state/native equality,
+performance or proof that the recovery-observer path is passive.
+
+ADR260's bounded first-failed-recovery and pending-world-root diagnostics observe
+existing decisions only. Recovery admission and the all-roots scene-readiness
+gate remain unchanged. They establish neither a City recovery fix nor the
+identity/cause of the earlier single pending root. The prior failed native
+receipts remain failures. A new native mounted pilot is pending at this
+documentation checkpoint. Counts remain285 complete/367 open,58 Part01,
+23 of81 original Epic01 requirements plus two separate regression corrections;
+no requirement is closed here.
+
+## First integrated mount pilot retains two failures
+
+The frozen `637a25c6` source passes preflight and reaches a real collision,
+rider recovery and natural animal restoration. The native case nevertheless
+exits1 and remains failed. All four decoded images were reviewed; [original
+outcomes and diagnosis](animal-contact-pilot/mounted-mount-default/REVIEW.json)
+retain the original raw report and image hashes.
+
+The first body snapshot has two independent joint components of10 and16 bodies,
+but its lifecycle lists classify15 as animal and11 as cowboy. The anatomical
+initializer appends five extra cowboy entities to the horse's `Npc.parts` list.
+Correct registration must keep all ten horse parts and all sixteen cowboy parts
+in their own lists; this is bookkeeping, without changing the physical rig.
+
+The old live aggregate check still reports two Ground hits without live leaf
+provenance, and the exact post-solver geometry probe reports zero intersections.
+Actual pair events include positive-gap speculative contact points, but this
+report lacks their individual impulses. Neither failure is retroactively waived.
+The next verifier must check current leaves and independently observe pre-response
+geometry with actual same-pair impulse evidence. Cleanup and rider-recovery
+subchecks pass; contact/separation acceptance and the overall pilot do not.
+No requirement count changes.
+
+
+## Mounted contact registration and verifier software checkpoint
+
+[Required checks](mounted-contact-integrated-checks/checks.json) all pass:706 app,
+677 offline,218 core (one ignored),66 content, formatting, strict workspace
+Clippy, debug/release builds, offline compilation, audit and Python checks.
+The [release receipt](mounted-contact-binary.json) binds1188 source files to
+`247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049`
+and binary SHA256
+`e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40`.
+Fresh native acceptance is unrun.
+
+Registration now preserves the actual10 horse bodies and16 default/11 baseline
+cowboy bodies in their respective ownership lists. Three ownership controls
+and a real both-rig natural-cleanup regression pass. Two fixture helpers now
+populate the returned baseline11 bodies into `Recovery.parts`; their physical
+arguments and assertions are unchanged. All13 model differential tests pass.
+This corrects lifecycle bookkeeping, with no shape, gait or rig tuning.
+
+The verifier checks current-live leaf geometry and corroborates its pre-response
+probe with a positive impulse from the actual pair. Real-collision positive
+and near-miss negative controls pass. These software controls do not establish
+a native collision/cleanup pass. The [original637 pilot and four-image review](animal-contact-pilot/mounted-mount-default/REVIEW.json)
+remain failed and unchanged. The [new18-row lab comparison](physics/mounted-contact-passivity/comparison.json)
+is finite and exactly equal off/on, excluding only `headless_wall_ms`, on the
+same e5041030… binary. These measured lab fields do not establish native
+full-state equality, recovery-observer-path passivity or performance.
+
+Counts remain285 complete/367 open,58 Part01 and23 of81 original Epic01
+requirements plus two separate corrections. No new task ID or closure.

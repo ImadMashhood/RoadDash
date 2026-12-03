@@ -483,11 +483,112 @@ fn observe_fixed(world: &mut World) {
     world.insert_resource(s);
 }
 
+// Bounded passive diagnostics retain the original global readiness predicate.
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
+struct PendingRootStatus {
+    entity: u64,
+    asset_id: String,
+    asset_path: Option<String>,
+    root_name: Option<String>,
+    root_visibility: Option<String>,
+    inherited_visible: Option<bool>,
+    view_visible: Option<bool>,
+    asset_load_state: &'static str,
+    dependencies_loaded: bool,
+    instance_present: bool,
+    instance_ready: bool,
+    instance_id: Option<String>,
+    roles: Vec<&'static str>,
+    prop_id: Option<String>,
+    prop_family: Option<String>,
+    actor_skin_scene: Option<String>,
+    parent_entity: Option<u64>,
+    parent_name: Option<String>,
+}
+fn pending_root_status(
+    world: &World,
+    entity: Entity,
+    scene: &WorldAssetRoot,
+    instance: Option<&WorldInstance>,
+    dependencies_loaded: bool,
+    instance_ready: bool,
+) -> PendingRootStatus {
+    let short = |value: &str| value.chars().take(256).collect::<String>();
+    let server = world.get_resource::<AssetServer>();
+    let parent = world.get::<ChildOf>(entity).map(ChildOf::parent);
+    let mut roles = Vec::new();
+    let prop = world.get::<crate::props::PropVisual>(entity);
+    if prop.is_some() {
+        roles.push("prop_visual");
+    }
+    let actor = world.get::<crate::props::ActorBinding>(entity);
+    if actor.is_some() {
+        roles.push("actor_skin_world_root");
+    }
+    if let Some(owner) = parent {
+        if let Some(slot) = world.get::<crate::world_gen::architecture::render::Slot>(owner) {
+            if slot.prepared_roots().contains(&entity) {
+                roles.push("architecture_prepared_hidden_candidate");
+            }
+            if slot.scene_roots().contains(&entity) {
+                roles.push("architecture_displayed_or_retiring");
+            }
+        }
+        if world
+            .get::<crate::world_gen::city::visuals::CityLodInstance>(owner)
+            .is_some()
+        {
+            // Active/pending/retiring fields are private: don't invent a role.
+            roles.push("city_lod_owned_group_exact_role_unexported");
+        }
+    }
+    if roles.is_empty() {
+        roles.push("unclassified_world_asset_root");
+    }
+    let asset_load_state = match server.and_then(|s| s.get_load_state(scene.id())) {
+        Some(bevy::asset::LoadState::Loaded) => "Loaded",
+        Some(bevy::asset::LoadState::Loading) => "Loading",
+        Some(bevy::asset::LoadState::NotLoaded) => "NotLoaded",
+        Some(bevy::asset::LoadState::Failed(_)) => "Failed",
+        None => "Unavailable",
+    };
+    PendingRootStatus {
+        entity: entity.to_bits(),
+        asset_id: short(&format!("{:?}", scene.id())),
+        asset_path: server
+            .and_then(|s| s.get_path(scene.id()))
+            .map(|p| short(&p.to_string())),
+        root_name: world.get::<Name>(entity).map(|n| short(n.as_str())),
+        root_visibility: world.get::<Visibility>(entity).map(|v| format!("{v:?}")),
+        inherited_visible: world
+            .get::<InheritedVisibility>(entity)
+            .map(|visibility| visibility.get()),
+        view_visible: world
+            .get::<ViewVisibility>(entity)
+            .map(|visibility| visibility.get()),
+        asset_load_state,
+        dependencies_loaded,
+        instance_present: instance.is_some(),
+        instance_ready,
+        instance_id: instance.map(|i| short(&format!("{:?}", **i))),
+        roles,
+        prop_id: prop.map(|p| short(&p.id)),
+        prop_family: prop.map(|p| short(p.family)),
+        actor_skin_scene: actor.map(|a| short(a.snapshot().1)),
+        parent_entity: parent.map(Entity::to_bits),
+        parent_name: parent
+            .and_then(|p| world.get::<Name>(p))
+            .map(|n| short(n.as_str())),
+    }
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
 struct SceneStatus {
     ready: bool,
     world_asset_roots: usize,
     pending_roots: usize,
+    pending_first8: Vec<PendingRootStatus>,
+    pending_details_omitted: usize,
     material_queue_settled: bool,
     tangent_queue_settled: bool,
     facade_sources_ready: bool,
@@ -496,16 +597,29 @@ struct SceneStatus {
     optional_catalog_ready: bool,
 }
 fn scene_readiness(world: &mut World) -> SceneStatus {
-    let mut roots = world.query::<(&WorldAssetRoot, Option<&WorldInstance>)>();
+    let mut roots = world.query::<(Entity, &WorldAssetRoot, Option<&WorldInstance>)>();
     let server = world.get_resource::<AssetServer>();
     let spawner = world.get_resource::<WorldInstanceSpawner>();
     let mut count = 0;
     let mut pending = 0;
-    for (scene, instance) in roots.iter(world) {
+    let mut pending_first8 = Vec::new();
+    for (entity, scene, instance) in roots.iter(world) {
         count += 1;
-        let ready = server.is_some_and(|s| s.is_loaded_with_dependencies(scene.id()))
-            && instance.is_some_and(|i| spawner.is_some_and(|s| s.instance_is_ready(**i)));
+        let dependencies_loaded = server.is_some_and(|s| s.is_loaded_with_dependencies(scene.id()));
+        let instance_ready =
+            instance.is_some_and(|i| spawner.is_some_and(|s| s.instance_is_ready(**i)));
+        let ready = dependencies_loaded && instance_ready;
         pending += usize::from(!ready);
+        if !ready && pending_first8.len() < 8 {
+            pending_first8.push(pending_root_status(
+                world,
+                entity,
+                scene,
+                instance,
+                dependencies_loaded,
+                instance_ready,
+            ));
+        }
     }
     let materials = world
         .get_resource::<crate::material_detail::Queue>()
@@ -536,6 +650,8 @@ fn scene_readiness(world: &mut World) -> SceneStatus {
             && pending == 0,
         world_asset_roots: count,
         pending_roots: pending,
+        pending_details_omitted: pending.saturating_sub(pending_first8.len()),
+        pending_first8,
         material_queue_settled: materials,
         tangent_queue_settled: tangents,
         facade_sources_ready: facade,

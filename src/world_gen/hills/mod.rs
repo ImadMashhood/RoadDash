@@ -10,6 +10,7 @@ pub(crate) mod encounters;
 mod geometry;
 pub mod guardrails;
 pub mod mounted;
+pub mod mounted_support;
 mod props;
 pub mod river;
 pub(crate) mod terrain_cache;
@@ -67,7 +68,7 @@ pub fn spawn(
     let _terrain_cache = terrain_cache::Scope::new(track);
     let mut census = Census::default();
     let mut trees = woodland::TreeSpacing::default();
-    {
+    let mounted_support = {
         let _span = crate::diagnostics::loading::Span::new("hills_geometry");
         geometry::spawn(
             commands,
@@ -77,8 +78,8 @@ pub fn spawn(
             track,
             &mut census,
             images.as_deref_mut(),
-        );
-    }
+        )
+    };
     {
         let _span = crate::diagnostics::loading::Span::new("hills_bridge");
         bridge::spawn(commands, meshes, materials, art, track);
@@ -122,7 +123,7 @@ pub fn spawn(
     }
     {
         let _span = crate::diagnostics::loading::Span::new("hills_mounted");
-        mounted::spawn(commands, meshes, materials, track);
+        mounted::spawn(commands, meshes, materials, track, mounted_support);
     }
     {
         let _span = crate::diagnostics::loading::Span::new("hills_wildlife");
