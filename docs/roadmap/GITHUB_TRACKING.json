@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "canonical_source": "README.md",
   "repository": "ImadMashhood/RoadDash",
   "project": {
@@ -13,32 +13,15 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 282,
-    "open_requirements": 370,
-    "work_packages": 17,
+    "verified_complete": 283,
+    "open_requirements": 369,
+    "work_packages": 16,
     "phase_epics": 16,
-    "blocking_bug_tickets": 1,
+    "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 22
+    "completed_in_epic01_pass": 23
   },
   "work_packages": [
-    {
-      "key": "01/REG-RAGDOLL",
-      "part": "01",
-      "task_ids": [
-        "REG-RAGDOLL-01"
-      ],
-      "number": 68,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
-      "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
-      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
-      "project_fields": {
-        "Status": "Todo",
-        "Phase": "01 Corrections",
-        "Execution": "Now"
-      },
-      "role": "blocker"
-    },
     {
       "key": "epic/01",
       "part": "01",
@@ -1987,11 +1970,6 @@
       "issue_number": 200,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
       "package_key": "epic/03"
-    },
-    "REG-RAGDOLL-01": {
-      "issue_number": 68,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
-      "package_key": "01/REG-RAGDOLL"
     },
     "RFU-AI-01": {
       "issue_number": 198,
@@ -6466,6 +6444,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-03",
       "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "REG-RAGDOLL-01": {
+      "issue_number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "package_key": "01/REG-RAGDOLL",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
     }
   },
   "completed_work_packages": [
@@ -6485,6 +6470,25 @@
       "role": "blocker",
       "completed_task_ids": [
         "REG-STATIC-01"
+      ],
+      "implementation_state": "verified on focused branch; see integration PR"
+    },
+    {
+      "key": "01/REG-RAGDOLL",
+      "part": "01",
+      "task_ids": [],
+      "number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      },
+      "role": "blocker",
+      "completed_task_ids": [
+        "REG-RAGDOLL-01"
       ],
       "implementation_state": "verified on focused branch; see integration PR"
     }

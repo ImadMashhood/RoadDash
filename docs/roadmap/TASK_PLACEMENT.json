@@ -6,6 +6,7 @@
     "00": {
       "title": "Completed and verified foundations",
       "task_ids": [
+        "REG-RAGDOLL-01",
         "RFU-RIVER-02",
         "RFU-RACE-HEALTH-01",
         "RFU-NPC-02",
@@ -293,7 +294,6 @@
     "01": {
       "title": "Remaining handling, crash response and runtime corrections",
       "task_ids": [
-        "REG-RAGDOLL-01",
         "CROSS-IMPACT-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",

@@ -1,0 +1,396 @@
+{
+  "source_commit": "62aa3d02b1fcb36355c8e307e2f8856dd5ba9436",
+  "run_id": 47144034666,
+  "event": "push",
+  "run_url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47144034666",
+  "overall_completed_matrix_passed": true,
+  "platforms": [
+    {
+      "platform": "Linux",
+      "job_id": 144387006470,
+      "url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47144034666/job/144387006470",
+      "status": "completed",
+      "conclusion": "success",
+      "default": {
+        "passed": 675,
+        "failed": 0,
+        "ignored": 4,
+        "exact_summary": "2026-12-03T16:11:42.8888610Z test result: ok. 675 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 214.09s"
+      },
+      "offline": {
+        "passed": 646,
+        "failed": 0,
+        "ignored": 4,
+        "exact_summary": "2026-12-03T16:24:58.6437751Z test result: ok. 646 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 193.16s"
+      },
+      "failed_test_lines": [],
+      "explicit_control_passes": {
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded": [
+          "2026-12-03T16:08:16.7443559Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+          "2026-12-03T16:21:51.2664153Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok"
+        ],
+        "biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits": [
+          "2026-12-03T16:08:11.8774289Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+          "2026-12-03T16:21:47.1750906Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok"
+        ],
+        "biomechanics::tests::captured_windows_resting_support_survives_both_production_publications": [
+          "2026-12-03T16:08:08.9950532Z test biomechanics::tests::captured_windows_resting_support_survives_both_production_publications ... ok",
+          "2026-12-03T16:21:45.6717075Z test biomechanics::tests::captured_windows_resting_support_survives_both_production_publications ... ok"
+        ],
+        "runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback": [
+          "2026-12-03T16:10:01.3944006Z test runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback ... ok",
+          "2026-12-03T16:23:27.3235070Z test runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback ... ok"
+        ]
+      },
+      "models_pass_count": 26,
+      "models_pass_lines": [
+        "2026-12-03T16:09:34.8508943Z test models::tests::animated_boot_pivots_match_authored_ankles_across_contacts_and_transitions ... ok",
+        "2026-12-03T16:09:34.8647624Z test models::tests::all_four_human_states_use_the_same_skin_and_render_entities_have_no_physics ... ok",
+        "2026-12-03T16:09:34.9085161Z test models::tests::authored_ankle_pivots_preserve_weights_and_neutral_mesh_surface ... ok",
+        "2026-12-03T16:09:34.9526369Z test models::tests::bundle_has_shared_standing_seated_and_bike_geometry_and_rejects_bad_data ... ok",
+        "2026-12-03T16:09:34.9803551Z test models::tests::distal_skin_weights_are_normalized_and_all_five_joints_are_used ... ok",
+        "2026-12-03T16:09:35.0690365Z test models::tests::glove_morphs_are_shared_bounded_and_never_deform_non_hand_vertices ... ok",
+        "2026-12-03T16:09:35.1638739Z test models::tests::local_gear_swaps_mesh_and_material_handles_through_recovery ... ok",
+        "2026-12-03T16:09:35.1664768Z test models::tests::neutral_distal_skin_joints_remain_attached_and_wrist_axes_follow_forearms ... ok",
+        "2026-12-03T16:09:35.2625094Z test models::tests::patrol_presentation_is_exclusive_and_persists_on_wrecks_without_physics ... ok",
+        "2026-12-03T16:09:35.2633921Z test models::tests::visual_chains_keep_anatomical_endpoints_and_hinges_connected_in_every_pose ... ok",
+        "2026-12-03T16:09:35.2851296Z test models::tests::visual_intake_rejects_nonfinite_vertices_bad_joint_ids_and_physics_payloads ... ok",
+        "2026-12-03T16:09:37.2906274Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-03T16:09:38.2227730Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-03T16:23:03.6335385Z test models::tests::all_four_human_states_use_the_same_skin_and_render_entities_have_no_physics ... ok",
+        "2026-12-03T16:23:03.6446601Z test models::tests::animated_boot_pivots_match_authored_ankles_across_contacts_and_transitions ... ok",
+        "2026-12-03T16:23:03.7044878Z test models::tests::authored_ankle_pivots_preserve_weights_and_neutral_mesh_surface ... ok",
+        "2026-12-03T16:23:03.7535138Z test models::tests::bundle_has_shared_standing_seated_and_bike_geometry_and_rejects_bad_data ... ok",
+        "2026-12-03T16:23:03.7805065Z test models::tests::distal_skin_weights_are_normalized_and_all_five_joints_are_used ... ok",
+        "2026-12-03T16:23:03.8595461Z test models::tests::glove_morphs_are_shared_bounded_and_never_deform_non_hand_vertices ... ok",
+        "2026-12-03T16:23:03.9437197Z test models::tests::local_gear_swaps_mesh_and_material_handles_through_recovery ... ok",
+        "2026-12-03T16:23:03.9454956Z test models::tests::neutral_distal_skin_joints_remain_attached_and_wrist_axes_follow_forearms ... ok",
+        "2026-12-03T16:23:04.0389914Z test models::tests::patrol_presentation_is_exclusive_and_persists_on_wrecks_without_physics ... ok",
+        "2026-12-03T16:23:04.0404741Z test models::tests::visual_chains_keep_anatomical_endpoints_and_hinges_connected_in_every_pose ... ok",
+        "2026-12-03T16:23:04.0632225Z test models::tests::visual_intake_rejects_nonfinite_vertices_bad_joint_ids_and_physics_payloads ... ok",
+        "2026-12-03T16:23:05.9814259Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-03T16:23:06.9104215Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok"
+      ],
+      "paired_high_lab_rounded_output": [
+        "2026-12-03T16:12:32.5447570Z RAGDOLL_LAB ejection_high baseline finite=true anchor_max=0.0651 final_speed=0.001 asleep=0",
+        "2026-12-03T16:12:33.9251188Z RAGDOLL_LAB ejection_high biomechanical finite=true anchor_max=0.0012 final_speed=0.000 asleep=16"
+      ],
+      "step_outcomes": [
+        {
+          "name": "Run cargo fmt --all --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo build --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Paired headless rig lab",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only regression suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "conclusion": "success"
+        }
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 295,
+        "reference_observations": 30
+      }
+    },
+    {
+      "platform": "Windows",
+      "job_id": 144387005684,
+      "url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47144034666/job/144387005684",
+      "status": "completed",
+      "conclusion": "success",
+      "default": {
+        "passed": 675,
+        "failed": 0,
+        "ignored": 4,
+        "exact_summary": "2026-12-03T17:08:37.7846204Z test result: ok. 675 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 227.18s"
+      },
+      "offline": {
+        "passed": 646,
+        "failed": 0,
+        "ignored": 4,
+        "exact_summary": "2026-12-03T17:50:05.7560755Z test result: ok. 646 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 227.94s"
+      },
+      "failed_test_lines": [],
+      "explicit_control_passes": {
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded": [
+          "2026-12-03T17:04:57.3394607Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+          "2026-12-03T17:46:23.2632261Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok"
+        ],
+        "biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits": [
+          "2026-12-03T17:04:52.4532745Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+          "2026-12-03T17:46:19.5420190Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok"
+        ],
+        "biomechanics::tests::captured_windows_resting_support_survives_both_production_publications": [
+          "2026-12-03T17:04:50.9487932Z test biomechanics::tests::captured_windows_resting_support_survives_both_production_publications ... ok",
+          "2026-12-03T17:46:18.1353666Z test biomechanics::tests::captured_windows_resting_support_survives_both_production_publications ... ok"
+        ],
+        "runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback": [
+          "2026-12-03T17:06:42.3177243Z test runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback ... ok",
+          "2026-12-03T17:48:05.7977959Z test runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback ... ok"
+        ]
+      },
+      "models_pass_count": 26,
+      "models_pass_lines": [
+        "2026-12-03T17:06:15.2359777Z test models::tests::animated_boot_pivots_match_authored_ankles_across_contacts_and_transitions ... ok",
+        "2026-12-03T17:06:15.3765568Z test models::tests::authored_ankle_pivots_preserve_weights_and_neutral_mesh_surface ... ok",
+        "2026-12-03T17:06:15.5316974Z test models::tests::all_four_human_states_use_the_same_skin_and_render_entities_have_no_physics ... ok",
+        "2026-12-03T17:06:15.7139430Z test models::tests::bundle_has_shared_standing_seated_and_bike_geometry_and_rejects_bad_data ... ok",
+        "2026-12-03T17:06:15.8131133Z test models::tests::distal_skin_weights_are_normalized_and_all_five_joints_are_used ... ok",
+        "2026-12-03T17:06:16.0913497Z test models::tests::glove_morphs_are_shared_bounded_and_never_deform_non_hand_vertices ... ok",
+        "2026-12-03T17:06:16.4287537Z test models::tests::local_gear_swaps_mesh_and_material_handles_through_recovery ... ok",
+        "2026-12-03T17:06:16.4305822Z test models::tests::neutral_distal_skin_joints_remain_attached_and_wrist_axes_follow_forearms ... ok",
+        "2026-12-03T17:06:16.7185407Z test models::tests::visual_chains_keep_anatomical_endpoints_and_hinges_connected_in_every_pose ... ok",
+        "2026-12-03T17:06:16.7204436Z test models::tests::patrol_presentation_is_exclusive_and_persists_on_wrecks_without_physics ... ok",
+        "2026-12-03T17:06:16.7620600Z test models::tests::visual_intake_rejects_nonfinite_vertices_bad_joint_ids_and_physics_payloads ... ok",
+        "2026-12-03T17:06:19.1766161Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-03T17:06:19.3596922Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-03T17:47:39.4594583Z test models::tests::animated_boot_pivots_match_authored_ankles_across_contacts_and_transitions ... ok",
+        "2026-12-03T17:47:39.6374524Z test models::tests::authored_ankle_pivots_preserve_weights_and_neutral_mesh_surface ... ok",
+        "2026-12-03T17:47:39.7447078Z test models::tests::all_four_human_states_use_the_same_skin_and_render_entities_have_no_physics ... ok",
+        "2026-12-03T17:47:39.8967787Z test models::tests::bundle_has_shared_standing_seated_and_bike_geometry_and_rejects_bad_data ... ok",
+        "2026-12-03T17:47:40.0082861Z test models::tests::distal_skin_weights_are_normalized_and_all_five_joints_are_used ... ok",
+        "2026-12-03T17:47:40.3193439Z test models::tests::glove_morphs_are_shared_bounded_and_never_deform_non_hand_vertices ... ok",
+        "2026-12-03T17:47:40.5959674Z test models::tests::local_gear_swaps_mesh_and_material_handles_through_recovery ... ok",
+        "2026-12-03T17:47:40.6020037Z test models::tests::neutral_distal_skin_joints_remain_attached_and_wrist_axes_follow_forearms ... ok",
+        "2026-12-03T17:47:40.7374640Z test models::tests::visual_chains_keep_anatomical_endpoints_and_hinges_connected_in_every_pose ... ok",
+        "2026-12-03T17:47:40.7706392Z test models::tests::visual_intake_rejects_nonfinite_vertices_bad_joint_ids_and_physics_payloads ... ok",
+        "2026-12-03T17:47:40.8495800Z test models::tests::patrol_presentation_is_exclusive_and_persists_on_wrecks_without_physics ... ok",
+        "2026-12-03T17:47:43.2765740Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-03T17:47:43.4441437Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok"
+      ],
+      "paired_high_lab_rounded_output": [
+        "2026-12-03T17:10:36.8508372Z RAGDOLL_LAB ejection_high baseline finite=true anchor_max=0.1905 final_speed=0.001 asleep=0",
+        "2026-12-03T17:10:38.6017452Z RAGDOLL_LAB ejection_high biomechanical finite=true anchor_max=0.0006 final_speed=0.000 asleep=16"
+      ],
+      "step_outcomes": [
+        {
+          "name": "Run cargo fmt --all --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo build --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Paired headless rig lab",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only regression suite",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "conclusion": "success"
+        }
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 295,
+        "reference_observations": 30
+      }
+    }
+  ],
+  "feature_jobs": [
+    {
+      "id": 144387006274,
+      "name": "Features / windows-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006462,
+      "name": "Features / ubuntu-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006500,
+      "name": "Features / windows-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006609,
+      "name": "Features / ubuntu-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006637,
+      "name": "Features / windows-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006689,
+      "name": "Features / ubuntu-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006815,
+      "name": "Features / windows-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006819,
+      "name": "Features / ubuntu-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "raw_large_logs": {
+    "normalization": "Decoded connector log text normalized CRLF to LF, trailing whitespace at end trimmed; complete log lines otherwise retained",
+    "files": [
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ci-source62-completed/linux-decoded.log",
+        "sha256": "1264bd1f71ebf85eef91d9d376f6ca65db2dcf95fea8c5bbe4a6c0856baed60d",
+        "bytes": 394004,
+        "ignored_by_git": true
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ci-source62-completed/windows-decoded.log",
+        "sha256": "e93a269bfaa56011d2df2d305dc91ba75c114d961c8cd4960fb5ae3a72ec6fc0",
+        "bytes": 484499,
+        "ignored_by_git": true
+      }
+    ]
+  },
+  "findings": [
+    "Both mainCI jobs and all8features complete successfully. Default675/0/4 and offline646/0/4 onbothplatforms.",
+    "The original strict High anchor guard, bracing/resting support and all13model controls explicitlypass inbothdefault/offline suites onbothplatforms.",
+    "Formatting, strict Clippy, build, pure domain/content, pairedlab, offline strict suite, content/world validation, roadmap, license/hash audit allpass. Linux numeric benchmark/soak passes; Windows benchmark/soak skipped.",
+    "Audit parity576declareddependencies/295runtimeassetrecords/30referenceobservations."
+  ],
+  "limits": [
+    "Source62aa only; later687/658-sourcequery/AIopt-in, animalfixture and shutdownintegration changes are distinct and notcovered.",
+    "Original stricttest pass isrecorded; exact hidden per-test Highanchor measurement isnotinvented. Pairedlab printedroundedvalues remainrounded.",
+    "Full matrix is softwareCI evidence, notWindowsnativehardware/audio/input orhumanplaytest/performance/legalclearance.",
+    "No localbuild/native/source/checklistedit performed. Large decoded logs remainignored; normalizationandhashes explicit."
+  ]
+}

@@ -1,19 +1,16 @@
 # Epic 01 implementation and acceptance
 
-The escape-policy checkpoint is
-`93a6f88abfd7371da6fa55c050ea498335c6af57`, published on
-`codex/epic-01-corrections` in
-[draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
+The verified regression checkpoint is `b785f4a405185fd367dba3ecf5117c732fb2f96b`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
 The five original workstreams partition all81 epic requirements. **21 are
-verified**, plus the separate REG-STATIC-01 blocker:282 complete/370 open globally,
-with61 requirements retained in Part01. The21 are ARCH-001/002/003/007,
+verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:283 complete/369 open globally,
+with60 original requirements retained in Part01. The21 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 remains open pending fresh native/Windows evidence; its unchanged assertion now passes in the combined local build.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not increase the21 original Epic01 completions.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -762,7 +759,7 @@ frozen binary. No task is closed from software checks alone.
 [previous-runtime equality](physics/shutdown-observer-passivity/previous-runtime-comparison.json).
 
 
-## Current native all-map checkpoint
+## Historical b35 native all-map checkpoint
 
 Frozen b35 runtime executes all8 map/rig recovery smokes:7 pass, Citydefault
 fails during the second episode after the first zero-error remount. Hills,
@@ -812,3 +809,14 @@ predeclared exact setup tick metadata stay outside gameplay digests. The planned
 changing cadence; missed/invalid setup fails. Both policy/cache oracle controls
 and fail-closed preparation tests pass. Native equality/work measurements remain
 unrun, and hidden-state/full-engine/performance claims remain excluded.
+
+
+## REG-RAGDOLL-01 verified: current query checkpoint
+
+The exact existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` remains enabled and passes, without relaxed bounds. The [strict locked checks](query-integrated-checks-retry/checks.json) report687 app/658 offline passes, zero failures,211 core and66 content passes; formatting, strict workspace Clippy, debug/release builds, offline compilation, audit and Python checks also pass. These receipts freeze source manifest `e8b99257…` and [release binary](query-binary.json) `c0ff62d1…`. [CI run47170868640](https://github.com/ImadMashhood/RoadDash/actions/runs/47170868640) has all ten Linux/Windows main/feature jobs successful on published `b785f4a4`; [compact job receipt](ci-query-final.json). This is software CI, not hardware verification.
+
+Both-rig fixed-step tests and the [18-row paired lab](physics/query-observer-passivity/comparison.json) are finite with identical non-timing observer controls. [Previous-runtime comparison](physics/query-observer-passivity/previous-runtime-comparison.json) preserves all18 measured rows exactly, including all nine eleven-body baseline controls. This is measured lab equality, not full-state/native equality or performance.
+
+The same attested release passes four fresh native recovery cases: [Hills default](recovery-native/epic01-query-hills-default-hills-recovery-default/execution.json), [Hills baseline](recovery-native/epic01-query-hills-baseline-hills-recovery-baseline/execution.json), [Metropolis default](recovery-native/epic01-query-metro-default-metro-recovery-default/execution.json) and [Metropolis baseline](recovery-native/epic01-query-metro-baseline-metro-recovery-baseline/execution.json). Every launcher exits0 naturally, all three fixed recovery stages pass, no runtime ERROR is recorded, and source/binary hashes remain unchanged. These satisfy the narrow REG-RAGDOLL-01 native gate; README moves only that additional correction to Part00. All652 IDs remain,283 verified/369 open,60 in Part01; original Epic01 remains21/81 verified.
+
+The historical b35 City-default failure remains preserved: its actual body/wreck obstruction is not dismissed or fixed by Hills/Metropolis passes. Fresh all-map/route recovery, mounted hoof support, actor/contact acceptance, sustained cache and matched performance/reference gates remain open. The exact-query repair does not itself prove hoof clearance, complete maps or human feel. Historical failed receipts above retain their original outcomes; their pending #68/CI descriptions are superseded only by this scoped verification.

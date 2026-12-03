@@ -205,9 +205,9 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**282 verified tasks complete; 370 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**283 verified tasks complete; 369 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
-[RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
+[RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 verified correction tickets
 
 **One live checklist:** every task is now in this README, exactly once. Stable IDs retain their historical numbers; their current section determines execution order. An old `P06` ID under Part 03 does not mean work must wait for Part 06. The [historical blueprint checklist](docs/roadmap/BLUEPRINT_PARTS_01_08.md) is a frozen reference, not a second live backlog. [Progress](docs/PROGRESS.md) is generated from this README.
 
@@ -227,8 +227,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 282 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 61 open |
+| [00](#part-00) | Completed and verified foundations | 283 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 60 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -261,6 +261,8 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the engine upgrade exposed a high-speed ankle bound failure; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68). Verified: unchanged enabled assertion passes in the 687-app/658-offline strict locked checks; both rigs pass fixed-step/lab and fresh Hills/Metropolis native recovery, all nine baseline lab rows remain exact, and all ten Linux/Windows CI jobs succeed at `b785f4a4`. [Acceptance and receipts](docs/testing/epic01-completion/REPORT.md#reg-ragdoll-01-verified-current-query-checkpoint).
 
 - [x] **RFU-RIVER-02** Raise the bridge river surface to roughly halfway up the canyon. Reason: bed-level water is barely visible; part:01; dependencies: resident canyon and bridge geometry; acceptance: broad bank-intersecting water below deck with no hidden physical support plane or changed fall physics; verification: geometry/collision tests and native bridge/under-bridge views. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Verified from resident geometry/no-support-plane tests, bank overview and genuine beneath-deck health captures. The world observer overall remains partial and its under-bridge label is not used as camera proof. [Combined river review](docs/testing/epic01-completion/world/encounters-7ef-r3/river-review/REVIEW.md).
 
@@ -868,13 +870,12 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>61 remaining requirements — expand checklist</summary>
+<summary>60 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
-[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Twenty-one of the original 81 Epic 01 requirements and the separate REG-STATIC-01 correction are verified in Part 00; 61 requirements remain in Part 01, including placement and the ragdoll native/CI gate. Current combined local source passes all 687 app and 658 offline tests with the original high-speed assertion enabled; build, strict Clippy, core/content, audit and paired18 checks pass, with all nine baseline rows unchanged. Source `7b3b47b6` Linux/Windows CI verifies the portable diagnostic paths; published b35 source passes Linux CI and all eight feature jobs, with Windows still pending. The b35 all-map native recovery matrix is seven passes/one City-default own-wreck blockage; the current exact-query repair awaits fresh native/CI checks. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
+[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Twenty-one of the original 81 Epic 01 requirements and the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections are verified in Part 00; 60 original requirements remain in Part 01. Current combined local source passes all 687 app and 658 offline tests with the original high-speed assertion enabled; build, strict Clippy, core/content, audit and paired18 checks pass, with all nine baseline rows unchanged. Published `b785f4a4` passes all ten Linux/Windows CI jobs. Fresh exact-query native recovery passes Hills/Metropolis on both rigs with clean exits and no runtime errors. The retained b35 all-map matrix has seven passes/one City-default own-wreck blockage; current full-map recovery, mounted hoof support and broader native/performance acceptance remain open. Rejected car/CCD experiments are not promoted.
 
-- [ ] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the engine upgrade exposed a high-speed ankle bound failure; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68).
 
 
 
