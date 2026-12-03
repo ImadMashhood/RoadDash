@@ -90,7 +90,11 @@ and both native16/11-body landing controls: real0/11m/s contacts stay Riding
 without CrashStarted;20m/s starts exactly one crash with finite bodies. The
 separate REG-STATIC-01 blocker also passes its unchanged240-case
 contact/support guard, default/baseline native Metropolis recovery and geometry
-survey:271 complete,381 open, with72 requirements still in Part01. Five of six
+survey. RFU-ENGINE-01 also passes its dependency/toolchain, actual Linux/Windows
+locked full-build and strict compilation gates:272 complete,380 open, with71
+requirements still in Part01. The exact CI checkpoint is recorded in
+[ci-source83-checkpoint.json](ci-source83-checkpoint.json); this is not a green
+overall workflow or Windows native hardware receipt. Five of six
 recovery controls pass; Valley Low enters RecoveryBlocked after its first
 successful remount, during the second crash. That failure remains open and under
 diagnosis. Both actor checks and all three geometry/LOD surveys pass; timing and

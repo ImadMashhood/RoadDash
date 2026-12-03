@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**271 verified tasks complete; 381 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**272 verified tasks complete; 380 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -225,8 +225,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 271 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 72 open |
+| [00](#part-00) | Completed and verified foundations | 272 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 71 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -259,6 +259,9 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **RFU-ENGINE-01** Pin a compatible Bevy 0.20.1, bevy_rapier3d 0.37.0 and Rust 1.97.1 toolchain. Reason: user requests the 0.20 upgrade and current 0.17.3 APIs cannot use its rendering improvements; part: 01; dependencies: ADR149 and an isolated old-engine control; acceptance: exact dependency/lockfile/feature/CI pins, native audio backend accounted for, and Linux/Windows compilation gates; verification: locked feature matrix, strict workspace checks, native launch and CI. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
 
 - [x] **P06-006** Add independent stamina, bike durability, balance/wobble, police-hit and bad-landing crash thresholds, and one authoritative `CrashStarted` event. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
 
@@ -835,7 +838,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>72 remaining requirements — expand checklist</summary>
+<summary>71 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -868,7 +871,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 
 - [ ] **PERF-START-01** Bound repeated AI static work and finish initial scene expansion before play. Reason: startup expands the world and subsequent CPU hitches coincide with repeated collision forecasts; part:01; dependencies: existing loading/readiness, AI forecasts and performance logs; acceptance: exact per-rider/per-tick static-query reuse, no stale safety results, complete scene instances/materials plus settled mesh frames before menu, matched cache-enabled/disabled work/timing and authoritative-state comparison, native recovery and checks; partial: early sampled states match with fewer casts; later native trajectories diverge, so sustained matched profiling stays open; verification: [source-matched profiler receipts](docs/testing/hills-weaving-startup/REPORT.md). Full nonblocking generation, GPU and broad hardware/loading gates remain RFU-PERF-01/02/04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
-- [ ] **RFU-ENGINE-01** Pin a compatible Bevy 0.20.1, bevy_rapier3d 0.37.0 and Rust 1.97.1 toolchain. Reason: user requests the 0.20 upgrade and current 0.17.3 APIs cannot use its rendering improvements; part: 01; dependencies: ADR149 and an isolated old-engine control; acceptance: exact dependency/lockfile/feature/CI pins, native audio backend accounted for, and Linux/Windows compilation gates; verification: locked feature matrix, strict workspace checks, native launch and CI. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-ENGINE-02** Port rendering, scenes, UI, shaders, assets and the fixed physics adapter to Bevy 0.20. Reason: 0.18–0.20 have breaking APIs and Rapier solver changes; part: 01; dependencies: RFU-ENGINE-01; acceptance: all existing maps, facade lifecycle, save/control/audio/recovery paths and the accepted velocity-muscle/default and eleven-body baseline rigs work without intentional physics retuning; verification: strict tests/build, all-map native/LOD/survey checks and paired recovery/NPC regressions. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-ENGINE-03** Establish whether the upgraded engine improves RoadDash performance before replacing the baseline. Reason: upstream renderer benchmarks do not measure this game and physics remains a material CPU cost; part: 01; dependencies: RFU-ENGINE-02 and frozen old-engine controls; acceptance: matched cold-load and warm-frame CPU/GPU measurements for Hills and Metropolis, visual parity and no material regression; verification: recorded native comparison, hardware and human review. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-RACE-03** Make first place catchable while giving rivals a stronger, safe grid launch. Reason: latest Hills playtest reaches seventh quickly but cannot reliably catch the lead pack; part:01; dependencies: shared vehicle physics, RFU-AI-09 and race setup; acceptance: full-course human race balance and safe launch without collision or launch queues, no positional rubber band; verification: matched native launch/finish receipts and human race review. The earlier player-relative 5 km/h ceiling is superseded by RFU-RACE-04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).

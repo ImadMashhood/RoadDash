@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 271,
-    "open_requirements": 381,
+    "verified_complete": 272,
+    "open_requirements": 380,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 11
+    "completed_in_epic01_pass": 12
   },
   "work_packages": [
     {
@@ -53,7 +53,6 @@
         "FEEL-DOWNED-01",
         "AI-METRO-01",
         "PERF-START-01",
-        "RFU-ENGINE-01",
         "RFU-ENGINE-02",
         "RFU-ENGINE-03",
         "RFU-RACE-03",
@@ -171,7 +170,8 @@
         "P01-006",
         "P01-007",
         "AI-ENGAGE-01",
-        "P06-006"
+        "P06-006",
+        "RFU-ENGINE-01"
       ]
     },
     {
@@ -2069,11 +2069,6 @@
       "package_key": "epic/06"
     },
     "RFU-COMBAT-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-ENGINE-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6439,6 +6434,13 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "P06-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-ENGINE-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",
