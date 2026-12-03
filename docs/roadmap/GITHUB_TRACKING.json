@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 269,
-    "open_requirements": 383,
-    "work_packages": 18,
+    "verified_complete": 271,
+    "open_requirements": 381,
+    "work_packages": 17,
     "phase_epics": 16,
-    "blocking_bug_tickets": 2,
+    "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 9
+    "completed_in_epic01_pass": 11
   },
   "work_packages": [
     {
@@ -32,23 +32,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
       "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
       "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
-      "project_fields": {
-        "Status": "Todo",
-        "Phase": "01 Corrections",
-        "Execution": "Now"
-      },
-      "role": "blocker"
-    },
-    {
-      "key": "01/REG-STATIC",
-      "part": "01",
-      "task_ids": [
-        "REG-STATIC-01"
-      ],
-      "number": 83,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
-      "title": "[Part 01] Resolve the tracked Metropolis standalone static-chunk contact parity regression",
-      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMI",
       "project_fields": {
         "Status": "Todo",
         "Phase": "01 Corrections",
@@ -130,8 +113,7 @@
         "P04-004",
         "P04-008",
         "P04-009",
-        "P04-014",
-        "P06-006"
+        "P04-014"
       ],
       "title": "[Epic 01] Core corrections, race AI and crash response",
       "source_issue_numbers": [
@@ -188,7 +170,8 @@
         "P01-004",
         "P01-006",
         "P01-007",
-        "AI-ENGAGE-01"
+        "AI-ENGAGE-01",
+        "P06-006"
       ]
     },
     {
@@ -1535,11 +1518,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/204",
       "package_key": "epic/07"
     },
-    "P06-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "P06-008": {
       "issue_number": 200,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
@@ -2034,11 +2012,6 @@
       "issue_number": 68,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
       "package_key": "01/REG-RAGDOLL"
-    },
-    "REG-STATIC-01": {
-      "issue_number": 83,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
-      "package_key": "01/REG-STATIC"
     },
     "RFU-AI-01": {
       "issue_number": 198,
@@ -6457,6 +6430,41 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-02",
       "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "REG-STATIC-01": {
+      "issue_number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "package_key": "01/REG-STATIC",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P06-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
     }
-  }
+  },
+  "completed_work_packages": [
+    {
+      "key": "01/REG-STATIC",
+      "part": "01",
+      "task_ids": [],
+      "number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "title": "[Part 01] Resolve the tracked Metropolis standalone static-chunk contact parity regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      },
+      "role": "blocker",
+      "completed_task_ids": [
+        "REG-STATIC-01"
+      ],
+      "implementation_state": "verified on focused branch; see integration PR"
+    }
+  ]
 }

@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**269 verified tasks complete; 383 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**271 verified tasks complete; 381 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -225,8 +225,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 269 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 74 open |
+| [00](#part-00) | Completed and verified foundations | 271 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 72 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -259,6 +259,12 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **P06-006** Add independent stamina, bike durability, balance/wobble, police-hit and bad-landing crash thresholds, and one authoritative `CrashStarted` event. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+
+- [x] **REG-STATIC-01** Resolved the tracked Metropolis standalone static-chunk contact parity regression. Reason: static chunk construction changed contact trajectories; part:01; dependencies: RFU-ENGINE-02 and resident collision; acceptance: the existing `world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories` passes without weakening CCD/support checks or removing resident hazards; verification: contact trajectory regressions and native Metropolis recovery/survey. [Ticket #83](https://github.com/ImadMashhood/RoadDash/issues/83). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
 
 - [x] **AI-ENGAGE-01** Retain moving melee opponents and predict timed strike contact. Reason: fighters drop a target when overtaking and swing without allowing for windup; part: 01; dependencies: RFU-COMBAT-02, shared strike clock and traffic safety; acceptance: acquire reachable neighboring-lane opponents, finish lateral/speed alignment before a short moving exchange, safely hand off stale passing intent once, bounded catch-up using real drive, timed return to racing, downed/stopped-target rejection, authored contact-time admission and an actual20m physical catch-up ending in an AI-generated confirmed hit; verification: domain, physical pair/queue/contact tests and native sampled attack counters in [pace/combat report](docs/testing/rival-pace-combat/REPORT.md). The final-source physical fixtures include a real20m catch-up, confirmed authored contact and safe handoff; two-minute native Hills/Metropolis runs also record positive attack and confirmed-incident counters with no runtime errors or rescues. The earlier zero-contact runs remain historical evidence. Full-course fight balance and human review remain RFU-COMBAT-02/AI-11. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
 
@@ -829,7 +835,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>74 remaining requirements — expand checklist</summary>
+<summary>72 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -837,7 +843,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 
 - [ ] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the locked workspace test remains red; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68).
 
-- [ ] **REG-STATIC-01** Resolve the tracked Metropolis standalone static-chunk contact parity regression. Reason: the locked workspace test remains red; part:01; dependencies: RFU-ENGINE-02 and resident collision; acceptance: the existing `world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories` passes without weakening CCD/support checks or removing resident hazards; verification: contact trajectory regressions and native Metropolis recovery/survey. [Ticket #83](https://github.com/ImadMashhood/RoadDash/issues/83).
 
 
 - [ ] **CROSS-IMPACT-01** Make live crossing actors and herd cattle crashable with ragdoll response. Reason: crossing cattle were excluded and other actors yielded to mounted bikes; part:01; dependencies: NPC knockdowns, herd contacts and accepted crash recovery; acceptance: solid live actors, both cow and rider fall at speed, mounted cowboy separation, bounded cleanup and signed vehicle carry including 120 versus 60; verification: domain and both-adapter contact tests plus native recovery smoke and full-course review. [Evidence](docs/testing/crossing-impacts-combat/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
@@ -956,7 +961,6 @@ Part01 runtime review: measured vehicle contact observations and low-speed solid
 - [ ] **P04-008** Validate camera clipping, both input devices, comfort-setting persistence, and responsive handling with an external tester. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P04-009** **Exit gate:** riding is fast, comfortable, responsive, and finishable with keyboard and gamepad without unintended auto steering. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P04-014** Verify the default mapping for the OS-discovered controller that Gilrs reports as unmapped; exercise real buttons/axes and add a licensed mapping only if needed. Evidence: [native receipt](docs/testing/PART_04.md); physical mapping acceptance remains open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P06-006** Add independent stamina, bike durability, balance/wobble, police-hit and bad-landing crash thresholds, and one authoritative `CrashStarted` event. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 </details>
 

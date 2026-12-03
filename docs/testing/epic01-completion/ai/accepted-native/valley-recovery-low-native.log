@@ -1,0 +1,16 @@
+2026-12-03T02:30:21.182175Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 3080", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: "0000:0a:00.0", driver: "NVIDIA", driver_info: "620.70.06", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-03T02:30:21.385156Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/epic01-accepted-valley-recovery-low/performance/performance-2042915.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"low","msaa_samples":1,"shadow_map_size":512,"shadow_distance_cap_m":150.0,"cloud_steps":0}
+AI roster verified: fourteen rivals, five fighters
+Audio output initialized: 7 playback sinks
+Native spatial bike engines audible during racing
+Native race music playing on repeat at gain 0.32
+Native local bike engine remained audible at the wreck
+Native remount 1: pickup error 0.0000 m
+Crash report: /home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/epic01-accepted-valley-recovery-low/performance/panic-1796265074-2042915.log
+
+thread 'Compute Task Pool (5)' (2042927) panicked at src/verification.rs:1137:5:
+render smoke test timed out during recovery
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

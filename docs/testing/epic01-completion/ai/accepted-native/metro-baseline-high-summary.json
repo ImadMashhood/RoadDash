@@ -1,0 +1,58 @@
+{
+  "child_user_seconds": 80.996214,
+  "child_system_seconds": 14.138308000000002,
+  "key": "metro-baseline-high",
+  "command": [
+    "python3",
+    "tools/run_racer_ai_checks.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+    "--case",
+    "baseline",
+    "--track",
+    "metro",
+    "--label",
+    "epic01-accepted-metro-baseline-high"
+  ],
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "returncode": 0,
+  "quality": "high",
+  "seed": 25,
+  "performance_claim": false,
+  "wall_seconds": 29.67967211198993,
+  "raw_folder": "docs/testing/issue26-racer-ai/epic01-accepted-metro-baseline-high",
+  "inherited_roaddash_overrides": "all removed",
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25"
+  },
+  "native_sha256": "49254eacadeee78aa4c28c4460ba699aa6d4465a4d7c0f2e0b16897f57799c00",
+  "runtime_error_lines": [],
+  "receipt": {
+    "authority_ticks": null,
+    "authority_complete": null,
+    "survey_finished": false,
+    "recorded_frames": null,
+    "case": "baseline",
+    "track": "metro",
+    "synthetic_segment": false,
+    "segment_passed": null,
+    "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+    "exit_code": 0,
+    "render_errors": false,
+    "completed": true,
+    "requested_frames": null,
+    "route": 0,
+    "timing_required": false,
+    "timing_complete": false,
+    "timing_proof": null,
+    "recorded_finished_ids": [],
+    "elapsed_seconds": 29.623010873794556,
+    "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+  },
+  "reports": {
+    "smoke-metrics.json": {
+      "path": "docs/testing/epic01-completion/ai/accepted-native/metro-baseline-high-smoke-metrics.json",
+      "sha256": "53bb7023191333299e5358ae5aee39baad2faf02cc40860596c4ba8d4dfc0c21"
+    }
+  }
+}

@@ -85,8 +85,16 @@ bit-identity claim. The three local-only profile tests pass, including36 actual
 trajectory cases. Profiles remain explicit opt-in drafts with source/rights,
 whole-body/angular/recovery and human acceptance gates open. Native default/baseline landing fixtures and ordinary Hills/Metropolis engagement
 pass on that binary. AI-ENGAGE-01 joins the eight verified definition rows in
-Part00:269 complete,383 open, with74 requirements still in Part01. The other
-native matrices remain pending. [Frozen binary](frozen-release.json).
+Part00. P06-006 also passes the independent condition/police/event fixtures
+and both native16/11-body landing controls: real0/11m/s contacts stay Riding
+without CrashStarted;20m/s starts exactly one crash with finite bodies. The
+separate REG-STATIC-01 blocker also passes its unchanged240-case
+contact/support guard, default/baseline native Metropolis recovery and geometry
+survey:271 complete,381 open, with72 requirements still in Part01. Five of six
+recovery controls pass; Valley Low enters RecoveryBlocked after its first
+successful remount, during the second crash. That failure remains open and under
+diagnosis. Both actor checks and all three geometry/LOD surveys pass; timing and
+cache comparisons are pending. [Frozen binary](frozen-release.json).
 
 Historical checkpoint: the first combined default workspace run completed
 **593 passed, four failed,
@@ -123,3 +131,37 @@ No new requirement IDs are introduced and future major parts remain deferred.
 
 Final checklist counts, exact executed tests/native receipts, remaining blockers
 and git/PR state are updated after the combined verification checkpoint.
+
+## Files and responsibility boundaries
+
+| Area | Principal implementation |
+| --- | --- |
+| Pure events and authoring | `crates/rr_core/src/events.rs`, `crates/rr_content/src/identity.rs`, crash-threshold/reference/profile validators |
+| Native authority and identity | `src/authority.rs`, `src/content.rs`, `src/runtime.rs` |
+| Actors and fixed subsystems | `src/actors.rs`, `src/runtime/gameplay.rs`, `src/game/{driving,racing,racer_perception,traffic_driving}.rs` |
+| Recovery admission | `src/recovery/standup.rs`, `src/recovery/thresholds.rs`, `content/crash_thresholds.json` |
+| Feature/presentation controls | `Cargo.toml`, `src/online/{offline,transport,presentation,voice_preferences}.rs`, `src/quality.rs`, `.github/workflows/ci.yml` |
+| Physics compatibility | `vendor/bevy_rapier3d-0.37.0/PATCHES.md`, `vendor/rapier3d-0.36.1/PATCHES.md`, `src/biomechanics/mod.rs` |
+| Verification | `src/verification/landing.rs`, `src/racer_ai_survey/authority_digest.rs`, `tools/run_racer_ai_checks.py`, `tools/test_roadmap.py` |
+| Local comparisons | `src/vehicle_profiles.rs`, `tools/bake_vehicle_profiles.py`, `tools/verify_reference_calibration.py` |
+
+No new requirement IDs are introduced. README, generated progress/TODO,
+TASK_PLACEMENT and GITHUB_TRACKING preserve all652 IDs and completed ownership.
+The source commit is83fbc4cb;200ad93a adds native engagement evidence and its
+ninth verified requirement without changing runtime source. Neither commit is
+merged. The integration PR remains draft.
+
+## Remaining work and next steps
+
+REG-RAGDOLL-01/#68 remains open. Private common-minimum CCD experiments passed
+the original bounds but failed independent collision-safety guards; the guarded
+variant also missed the original anchor bound. Neither is promoted. Rejected
+controls and clear-start Independent dynamic limitations remain research
+evidence rather than successful verification; see PHYSICS.md.
+
+Complete the pending frozen-binary recovery, actor, map/LOD, full timing-route and
+scoped cache comparisons, then update only the requirements whose entire stated
+acceptance passes. Windows compilation CI is independent from actual Windows/
+controller input/audio evidence. Human race/feel/art acceptance, full reference
+calibration/source rights and measured performance gates remain open. Do not
+start the next major development part or close the epic around these gates.

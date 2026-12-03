@@ -517,3 +517,108 @@ sleeping and bounded energy. The full strict default/offline/domain/workspace/
 soak/build driver is running under the coordinator; its results, final paired18
 CLI and paired native/feel/hardware gates are **pending**, not claimed here.
 Vendor/license/source hashes are unchanged by the recovery admission resolution.
+
+
+## Final private CommonMinFraction + LegacySineHalf experiment — rejected
+
+A final explicitly authorized causal combination was tested after the frozen
+production native checkpoint; **no production Rust, dependency, flags or tests
+were edited**. The private source snapshot is published source revision
+`83fbc4cbb32319d606d47959e923c7172a151963`, with an independent copy-on-write Cargo
+target. A typed per-joint CcdSynchronizationPolicy defaults to Independent;
+private caller authoring opts anatomical joints into CommonMinFraction. It does
+not infer policy from the angular chart, gameplay identity, user data or body
+count. Enabled impulse-joint connectivity excludes contacts/fixed terrain;
+partial-policy, mixed-tier, inactive or world-attached components retain
+Independent. Uniform automatic groups clamp before the deferred bullet pass;
+uniform bullet groups clamp after it. All member original solved poses are
+snapshotted, including inactive-CCD members. Each uses its original
+Sweep::from_poses(...).transform_at(common_min); no witness SE3, PGS mapping or
+numeric CCD/body/solver changes are present. Sensor cutoffs use that same original
+fraction. Neither this field nor this algorithm is shipped.
+
+The unguarded combination gives an important **causal positive**, not acceptance:
+all20 original/current biomechanics tests pass, including unchanged #68. High
+anchor/excess0.007722052m/0.014306205rad, all16 asleep and energy bounded;
+wall0.0044244574m/0.03662455rad. Both18-case matrices run in the same binary;
+all9 baseline measurements are exactly equal excluding wall-clock timing.
+However, adversarial geometry vetoes the candidate:
+
+| Guard (unchanged2cm clearance cap) | Independent | Unguarded CommonMin |
+| --- | ---: | ---: |
+| Spinning articulated static corner (both tiers) |0.0178103m |0.0206752m **fail** |
+| Bullet group stops into unrelated bullet's path |0.005m |0.195m **fail** |
+| Automatic group stops into moving kinematic traffic |0.005m |0.195m **fail** |
+
+The latter two have initially separate bodies whose nominal motions would clear
+one another. Earlier stopping is an original **individual** motion prefix, but
+changes relative timing and can introduce an inter-body collision. The automatic
+component/external-bullet case stays within0.005m because the target poses are
+updated before the deferred bullet pass; this does not validate other tiers.
+Static prefix reasoning also does not establish full-episode clearance under
+subsequent solver feedback. No bound was relaxed to make these cases pass.
+
+One final safeguarded variant was authorized and then stopped. It preserves the
+Independent/reference endpoints, constructs all CommonMin candidate endpoints
+locally, and commits no pose or sensor fraction until all checks pass. A
+rotation-conservative COM-swept sphere bound rejects nearby **unrelated nonfixed**
+hazards, including moving kinematics/bullets. Actual member geometry is checked
+against fixed obstacles using the existing IntegrationParameters
+allowed_linear_error; unsupported, nonfinite, uncertain or deeper contacts reject
+the entire proposal atomically. No2cm test constant or new physical setting is
+used in the algorithm.
+
+This variant prevents both moving-body adversaries:0.005m and exactly the
+Independent endpoints. It nevertheless **fails #68** again (anchor0.118782036m
+>0.05m, angle0.014306205rad, all16 asleep), and the full spinning-corner episode
+still reaches0.0206752m >0.02m. The endpoint certificate is therefore insufficient
+as a whole-episode correction. Its20-test result is19 pass/1 fail; all9 baseline
+measurements remain exactly equal excluding timing. Both variants are rejected;
+there is no additional algorithm iteration or production promotion.
+
+The38-row guard record also retains genuine pre-existing Independent limitations,
+classified under existing RFU-ENGINE-02 / V2-01-005 research gates, with no new IDs:
+the jointed dynamic-target scene starts with minimum shape clearance0.100000m
+and zero penetration. With automatic group bodies (fixed-only CCD tier) and an
+opposite full-CCD target it reaches0.323057m pair penetration; with full-CCD group
+bodies and an opposite automatic target it reaches0.044589m fixed penetration.
+These are valid clear-start observations of the existing tier/CCD/solver scope,
+not discarded as invalid fixtures. The safeguarded candidate exactly preserves
+those reported penetration/energy metrics; both absolute bounds still fail.
+Do not claim all38 rows pass. Every stock-clear hard gate retained its original
+absolute limit.
+
+Other controls: sensor events2→0 at the earlier synchronized cutoff; all such
+sensor guards pass in both tiers. Mixed-policy/tier fallback pose/velocity digests
+match Independent. An inactive-CCD member is included in the unguarded clamp
+(progress0.125→0.075m without altering its false CCD-active flag); the guarded
+variant rejects that proposal atomically and preserves Independent. The
+collision-free unrelated sentinel's full-step pose/velocity digest is identical
+across all modes. All measured states remain finite and energy ratios stay at
+most1.0 in these guards. Sampled sweep clearance uses32 samples in long corner
+cases and64 in adversaries; it is not a proof between samples, and the discrete
+penetration veto is sufficient regardless.
+
+Evidence: [unguarded source/hash manifest](physics/common-min-legacy-rejected/source-manifest.json),
+[source patch](physics/common-min-legacy-rejected/source.patch),
+[all20 causal positive](physics/common-min-legacy-rejected/common-physics20.txt),
+[common18](physics/common-min-legacy-rejected/common-18.json),
+[Independent18](physics/common-min-legacy-rejected/independent-18.json),
+[baseline differential](physics/common-min-legacy-rejected/baseline-differential.json),
+[original38 guard rows](physics/common-min-legacy-rejected/guards.json),
+[safeguarded source/hash manifest](physics/common-min-legacy-rejected/safeguarded/source-manifest.json),
+[safeguarded20](physics/common-min-legacy-rejected/safeguarded/common-physics20.txt),
+[safeguarded38](physics/common-min-legacy-rejected/safeguarded/guards.json), and
+[safeguarded baseline differential](physics/common-min-legacy-rejected/safeguarded/SAFE-BASELINE_DIFFERENTIAL.json).
+Build logs, per-stage CPU/wall receipts, both artifact SHA256 values and complete
+guard sources accompany each record. A first guarded harness measurement compile
+failed because Parry's distance result is ShapeDistance, not f32; a shell then ran
+the old executable. That stale output was identified before reporting guarded
+success and replaced by a successful checked build/run. Only the latter's
+38-row file (with explicit initial-clearance measurements) is attributed to the
+safeguarded source. The original unguarded rows remain separately archived.
+
+**Current published production remains unchanged; REG-RAGDOLL-01/#68 remains
+open and enabled at its recorded0.16175804m anchor failure.** The frozen native
+matrix resumes with its already recorded binary; all private Cargo/physics/
+guard/hash jobs ended before GPU/native control returned to the coordinator.

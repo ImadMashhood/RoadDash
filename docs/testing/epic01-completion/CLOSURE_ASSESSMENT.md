@@ -1,6 +1,6 @@
 # Independent acceptance assessment — 2026-12-02
 
-The eight definition candidates below have since passed their completed-source CPU gates and moved to Part00. Their quoted remaining conditions describe this pre-closure assessment. AI-ENGAGE-01 now also passes its ordinary native engagement gate. Other native-dependent rows remain conditional; README is the live completion authority.
+The eight definition candidates below have since passed their completed-source CPU gates and moved to Part00. Their quoted remaining conditions describe this pre-closure assessment. AI-ENGAGE-01 now also passes its ordinary native engagement gate. P06-006 passes the actual default/baseline landing contacts and independent threshold/event fixtures; REG-STATIC-01 passes its unchanged contact/support guard and native Metropolis recovery/survey. Other native-dependent rows remain conditional; README is the live completion authority.
 
 This is an implementation/evidence assessment for the coordinator, not a second
 checklist or authority to mark unexecuted checks passed. README remains canonical.

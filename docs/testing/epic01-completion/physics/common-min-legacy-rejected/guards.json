@@ -1,0 +1,570 @@
+[
+  {
+    "case": "adversarial_external_bullet",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      0.0
+    ],
+    "pass_geometry": true,
+    "peak_penetration_m": 0.004999987781047821,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.0,
+    "tier": "bullet"
+  },
+  {
+    "case": "adversarial_external_bullet",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      0.0
+    ],
+    "pass_geometry": true,
+    "peak_penetration_m": 0.004999987781047821,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.0,
+    "tier": "automatic"
+  },
+  {
+    "case": "adversarial_moving_kinematic",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      0.0
+    ],
+    "pass_geometry": true,
+    "peak_penetration_m": 0.004999987781047821,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.0,
+    "tier": "automatic"
+  },
+  {
+    "case": "single_chassis",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.011675871908664703,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.011676003225147724,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_translation",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.007967679761350155,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.007967699319124222,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_spin_corner",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.017810307443141937,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.017810307443141937,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_dynamic_target",
+    "dynamic_pair_penetration_m": 0.32305723428726196,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.006385236978530884,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.006385236978530884,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "sensor_cutoff",
+    "end_z": [
+      0.0950000062584877,
+      1.0
+    ],
+    "pass": true,
+    "policy": "independent",
+    "sensor_events": 2,
+    "tier": "automatic"
+  },
+  {
+    "case": "slow_member",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "automatic"
+  },
+  {
+    "case": "mixed_tier",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "automatic"
+  },
+  {
+    "case": "mixed_policy",
+    "child_ccd_active": false,
+    "digest": 4317306407022283838,
+    "end_z": [
+      0.0026973169296979904,
+      1.3842352628707886,
+      1.5013225078582764
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.0026973169296979904,
+    "tier": "automatic"
+  },
+  {
+    "case": "single_chassis",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.011675871908664703,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.011676003225147724,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_translation",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.007967679761350155,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.007967699319124222,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_spin_corner",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.017810307443141937,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.017810307443141937,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_dynamic_target",
+    "dynamic_pair_penetration_m": 0.004100725054740906,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.04458919167518616,
+    "policy": "independent",
+    "sampled_sweep_penetration_m": 0.04458919167518616,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "sensor_cutoff",
+    "end_z": [
+      0.0950000062584877,
+      1.0
+    ],
+    "pass": true,
+    "policy": "independent",
+    "sensor_events": 2,
+    "tier": "bullet"
+  },
+  {
+    "case": "slow_member",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "bullet"
+  },
+  {
+    "case": "mixed_tier",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "bullet"
+  },
+  {
+    "case": "mixed_policy",
+    "child_ccd_active": false,
+    "digest": 4317306407022283838,
+    "end_z": [
+      0.0026973169296979904,
+      1.3842352628707886,
+      1.5013225078582764
+    ],
+    "policy": "independent",
+    "root_ccd_active": false,
+    "root_progress": 0.0026973169296979904,
+    "tier": "bullet"
+  },
+  {
+    "case": "adversarial_external_bullet",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        0.1850000023841858,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      0.0
+    ],
+    "pass_geometry": false,
+    "peak_penetration_m": 0.19500000774860382,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.19500000774860382,
+    "tier": "bullet"
+  },
+  {
+    "case": "adversarial_external_bullet",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        0.1850000023841858,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      -0.19497740268707275
+    ],
+    "pass_geometry": true,
+    "peak_penetration_m": 0.004999987781047821,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.004958495497703552,
+    "tier": "automatic"
+  },
+  {
+    "case": "adversarial_moving_kinematic",
+    "energy_ratio": 1.0,
+    "group_end": [
+      [
+        0.1850000023841858,
+        1.0,
+        0.0
+      ],
+      [
+        0.1850000023841858,
+        1.0,
+        2.0
+      ]
+    ],
+    "mover_end": [
+      0.18000000715255737,
+      1.0,
+      0.0
+    ],
+    "pass_geometry": false,
+    "peak_penetration_m": 0.19500000774860382,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.19500000774860382,
+    "tier": "automatic"
+  },
+  {
+    "case": "single_chassis",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.011675871908664703,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.011676003225147724,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_translation",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.007967679761350155,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.007967699319124222,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_spin_corner",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.020675165578722954,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.020675165578722954,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "jointed_dynamic_target",
+    "dynamic_pair_penetration_m": 0.32305723428726196,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.009094067849218845,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.009094067849218845,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "automatic"
+  },
+  {
+    "case": "sensor_cutoff",
+    "end_z": [
+      0.0950000062584877,
+      0.0950000062584877
+    ],
+    "pass": true,
+    "policy": "common",
+    "sensor_events": 0,
+    "tier": "automatic"
+  },
+  {
+    "case": "slow_member",
+    "child_ccd_active": true,
+    "digest": 3900342707922221571,
+    "end_z": [
+      0.07500001788139343,
+      1.465000033378601
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.07500001788139343,
+    "tier": "automatic"
+  },
+  {
+    "case": "mixed_tier",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "automatic"
+  },
+  {
+    "case": "mixed_policy",
+    "child_ccd_active": false,
+    "digest": 4317306407022283838,
+    "end_z": [
+      0.0026973169296979904,
+      1.3842352628707886,
+      1.5013225078582764
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.0026973169296979904,
+    "tier": "automatic"
+  },
+  {
+    "case": "single_chassis",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.011675871908664703,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.011676003225147724,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_translation",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": true,
+    "peak_penetration_m": 0.007967679761350155,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.007967699319124222,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_spin_corner",
+    "dynamic_pair_penetration_m": 0.0,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.020675165578722954,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.020675165578722954,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "jointed_dynamic_target",
+    "dynamic_pair_penetration_m": 0.004100725054740906,
+    "energy_ratio": 1.0,
+    "finite": true,
+    "pass_energy": true,
+    "pass_geometry": false,
+    "peak_penetration_m": 0.0328088104724884,
+    "policy": "common",
+    "sampled_sweep_penetration_m": 0.0328088104724884,
+    "sentinel_digest": 8324422056339314045,
+    "tier": "bullet"
+  },
+  {
+    "case": "sensor_cutoff",
+    "end_z": [
+      0.0950000062584877,
+      0.0950000062584877
+    ],
+    "pass": true,
+    "policy": "common",
+    "sensor_events": 0,
+    "tier": "bullet"
+  },
+  {
+    "case": "slow_member",
+    "child_ccd_active": true,
+    "digest": 3900342707922221571,
+    "end_z": [
+      0.07500001788139343,
+      1.465000033378601
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.07500001788139343,
+    "tier": "bullet"
+  },
+  {
+    "case": "mixed_tier",
+    "child_ccd_active": true,
+    "digest": 1650148134371798276,
+    "end_z": [
+      0.125,
+      1.465000033378601
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.125,
+    "tier": "bullet"
+  },
+  {
+    "case": "mixed_policy",
+    "child_ccd_active": false,
+    "digest": 4317306407022283838,
+    "end_z": [
+      0.0026973169296979904,
+      1.3842352628707886,
+      1.5013225078582764
+    ],
+    "policy": "common",
+    "root_ccd_active": false,
+    "root_progress": 0.0026973169296979904,
+    "tier": "bullet"
+  }
+]

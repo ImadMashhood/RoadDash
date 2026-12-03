@@ -6,6 +6,8 @@
     "00": {
       "title": "Completed and verified foundations",
       "task_ids": [
+        "P06-006",
+        "REG-STATIC-01",
         "AI-ENGAGE-01",
         "P01-007",
         "P01-006",
@@ -281,7 +283,6 @@
       "title": "Remaining handling, crash response and runtime corrections",
       "task_ids": [
         "REG-RAGDOLL-01",
-        "REG-STATIC-01",
         "CROSS-IMPACT-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
@@ -350,7 +351,6 @@
         "P04-008",
         "P04-009",
         "P04-014",
-        "P06-006",
         "RACE-TIMING-LINES-01",
         "HILLS-VERGE-ESCAPE-01",
         "HILLS-ESCAPE-RETRY-01"

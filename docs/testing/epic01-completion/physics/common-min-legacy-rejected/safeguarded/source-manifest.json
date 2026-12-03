@@ -1,0 +1,33 @@
+{
+  "status": "REJECTED; NEVER INTEGRATED",
+  "base_head": "83fbc4cbb32319d606d47959e923c7172a151963",
+  "files": [
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs",
+      "base_sha256": "dd03e1802cb282260342289ba779fd474792e3c10902cf835e1295139867b926",
+      "experimental_sha256": "4def795bc99c4b40dbbd4d9c794fcd4d87790fce32abaa34aae163eeb736e28c"
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs",
+      "base_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+      "experimental_sha256": "d93a31503ad5d26780bd690958a5f054259c071c916c0c3102597437bb8c5248"
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+      "base_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+      "experimental_sha256": "34b50cdcf27ef1528615b3ddaa3cf60d9784feefaef0a5f7ce83e4498f54d600"
+    },
+    {
+      "file": "src/biomechanics/mod.rs",
+      "base_sha256": "661b3e1beb6af42c5abfb87c0fc04345d9bb5bd513a889f5a5c461829ba1cdb9",
+      "experimental_sha256": "90a37db1204706ed80008952ee8015c8ff67520bcedba9e5239ad8113cac4f51"
+    },
+    {
+      "file": "src/biomechanics/tests.rs",
+      "base_sha256": "dbadd35dcb57e48c81084efaee13aae3428a7b47df3e4faa88b1666f415e2f59",
+      "experimental_sha256": "70c858822aa74ca10a4b91f9cbbfc34c9614983272f07adaff0691ef9019f5f6"
+    }
+  ],
+  "guard_rows": 38,
+  "stale_guard_output": "first failed measurement-harness compile output was never accepted; guards-build.txt confirms successful rebuild before this guards.txt"
+}
