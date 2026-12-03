@@ -6,6 +6,14 @@ use crate::{
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
 
+pub use crate::actors::AuthoritativeActorsPlugin;
+mod gameplay;
+pub use gameplay::{
+    CombatSimulationPlugin, NpcSimulationPlugin, PoliceSimulationPlugin, RaceSimulationPlugin,
+    RacerTrafficSimulationPlugin, RecoverySimulationPlugin, TrafficSimulationPlugin,
+    VehicleSimulationPlugin,
+};
+
 #[derive(States, Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum AppScreen {
     #[default]
@@ -255,7 +263,11 @@ impl Plugin for RoadSimulationPlugin {
             .get_resource::<crate::biomechanics::Settings>()
             .filter(|s| s.enabled)
             .map_or(3, |s| s.config.physics_substeps);
+        if !app.is_plugin_added::<crate::animation::AuthorityMotionPlugin>() {
+            app.add_plugins(crate::animation::AuthorityMotionPlugin);
+        }
         app.add_plugins(crate::biomechanics::BiomechanicsPlugin)
+            .add_plugins(crate::authority::AuthorityPlugin)
             .init_resource::<crate::vehicle::VehiclePhysicsAdapter>()
             .init_resource::<crate::vehicle::Tuning>()
             .init_resource::<crate::vehicle::VehicleTelemetry>()
@@ -270,6 +282,7 @@ impl Plugin for RoadSimulationPlugin {
             .init_resource::<SimulationClock>()
             .init_resource::<crate::contact_telemetry::VehicleContacts>()
             .init_resource::<recovery::RecoveryTuning>()
+            .init_resource::<recovery::CrashThresholds>()
             .init_resource::<crate::track::Track>()
             .add_message::<crate::sound::AudioCue>()
             .add_message::<recovery::SweptContact>()
@@ -319,70 +332,11 @@ impl Plugin for RoadSimulationPlugin {
             .add_systems(
                 FixedUpdate,
                 (
-                    crate::offscreen_crash::classify,
-                    recovery::impacts,
-                    recovery::race_outcomes,
-                    recovery::recover,
-                    crate::weapons::inventory,
-                    game::drive,
-                    crate::combat::schedule,
-                    crate::combat::melee,
-                    crate::npc::knockdowns,
-                    crate::world_gen::hills::mounted::sync_cowboy_ragdolls,
-                    crate::police::think,
-                    crate::police::dismount,
-                    crate::environment::patrol,
-                    crate::world_gen::metropolis::pedestrians::update,
-                    crate::world_gen::metropolis::crossing_traffic,
-                    game::debris_cleanup,
-                    recovery::slope_friction,
-                    crate::crash_behavior::stagger,
-                    crate::vehicle::forces,
-                    recovery::remember_owned_motion,
-                )
-                    .chain()
-                    .in_set(SimSet::Gameplay),
-            )
-            .add_systems(
-                FixedUpdate,
-                (
                     crate::world_gen::hills::mounted::update,
                     crate::heavy_traffic::update,
                 )
                     .after(SimSet::Gameplay)
                     .before(PhysicsSet::SyncBackend),
-            )
-            .add_systems(
-                Update,
-                (
-                    crate::world_gen::hills::river::animate,
-                    crate::world_gen::hills::mounted::animate_rider_legs,
-                ),
-            )
-            .add_systems(
-                PostUpdate,
-                crate::map_fx::animate
-                    .run_if(resource_exists::<crate::map_fx::MapFxState>)
-                    .after(game::camera)
-                    .before(bevy::transform::TransformSystems::Propagate),
-            )
-            .add_systems(
-                PostUpdate,
-                crate::world_gen::hills::wildlife::animate
-                    .run_if(resource_exists::<crate::world_gen::hills::wildlife::Wildlife>)
-                    .after(game::camera)
-                    .before(bevy::transform::TransformSystems::Propagate),
-            )
-            .add_systems(
-                PostUpdate,
-                (
-                    crate::world_gen::hills::atmosphere::reset,
-                    crate::world_gen::hills::atmosphere::animate,
-                )
-                    .chain()
-                    .run_if(resource_exists::<crate::world_gen::hills::atmosphere::Atmosphere>)
-                    .after(game::camera)
-                    .before(bevy::transform::TransformSystems::Propagate),
             )
             .add_systems(
                 FixedUpdate,
@@ -395,16 +349,8 @@ impl Plugin for RoadSimulationPlugin {
                 )
                     .chain()
                     .in_set(SimSet::AfterPhysics),
-            )
-            .add_systems(
-                Update,
-                (
-                    interpolate_visuals,
-                    crate::vehicle::visuals,
-                    crate::vehicle::live_tuning,
-                )
-                    .chain(),
             );
+        gameplay::install(app);
     }
 }
 pub struct RoadLifecyclePlugin;
@@ -522,10 +468,8 @@ impl Plugin for RoadWorldPlugin {
                     crate::material_detail::paving,
                 ),
             )
-            .add_systems(
-                Startup,
-                (game::setup_race, crate::police::setup).in_set(StartupSet::Race),
-            )
+            .add_plugins(AuthoritativeActorsPlugin)
+            .add_systems(Startup, game::setup_camera.in_set(StartupSet::Race))
             .init_resource::<crate::environment::TrackInspector>()
             .add_systems(
                 Update,
@@ -541,6 +485,40 @@ impl Plugin for RoadPresentationPlugin {
                 Startup,
                 (crate::ui::setup_ui, crate::settings::setup).in_set(StartupSet::Ui),
             )
+            .add_systems(
+                Update,
+                (
+                    crate::world_gen::hills::river::animate,
+                    crate::world_gen::hills::mounted::animate_rider_legs,
+                ),
+            )
+            .add_systems(
+                PostUpdate,
+                crate::map_fx::animate
+                    .run_if(resource_exists::<crate::map_fx::MapFxState>)
+                    .after(game::camera)
+                    .before(bevy::transform::TransformSystems::Propagate),
+            )
+            .add_systems(
+                PostUpdate,
+                crate::world_gen::hills::wildlife::animate
+                    .run_if(resource_exists::<crate::world_gen::hills::wildlife::Wildlife>)
+                    .after(game::camera)
+                    .before(bevy::transform::TransformSystems::Propagate),
+            )
+            .add_systems(
+                PostUpdate,
+                (
+                    crate::world_gen::hills::atmosphere::reset,
+                    crate::world_gen::hills::atmosphere::animate,
+                )
+                    .chain()
+                    .run_if(resource_exists::<crate::world_gen::hills::atmosphere::Atmosphere>)
+                    .after(game::camera)
+                    .before(bevy::transform::TransformSystems::Propagate),
+            )
+            .add_systems(Update, crate::vehicle::live_tuning)
+            .add_plugins(crate::actors::ActorPresentationPlugin)
             .add_systems(Update, (crate::settings::display, crate::feedback::update))
             .add_systems(Startup, crate::feedback::setup.in_set(StartupSet::Ui))
             .add_systems(
@@ -613,3 +591,6 @@ mod startup_warmup_tests {
         assert!(!warm.observe(1000));
     }
 }
+
+#[cfg(test)]
+mod physics_tests;

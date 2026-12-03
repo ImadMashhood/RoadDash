@@ -38,9 +38,8 @@ impl Npc {
         self.parts.is_empty()
     }
 }
-pub(crate) fn cow_ragdoll(
+pub(crate) fn cow_ragdoll_physical(
     commands: &mut Commands,
-    art: &Art,
     owner: Entity,
     t: &Transform,
     velocity: Vec3,
@@ -73,7 +72,6 @@ pub(crate) fn cow_ragdoll(
         }
     }
     let mut bodies = vec![];
-    let mut drivers = vec![];
     for (i, (p, size, parent, mass)) in specs.iter().enumerate() {
         let e = commands
             .spawn((
@@ -98,28 +96,6 @@ pub(crate) fn cow_ragdoll(
                 Debris(f32::INFINITY),
             ))
             .id();
-        if appearance.is_none() || art.props.is_none() {
-            let mesh = world::part(
-                commands,
-                art.cube.clone(),
-                if i == 0 {
-                    art.white.clone()
-                } else {
-                    art.dark.clone()
-                },
-                Vec3::ZERO,
-                *size,
-                Quat::IDENTITY,
-            );
-            crate::runtime::attach_visuals(commands, e, &[mesh]);
-        }
-        if appearance.is_some() && art.props.is_some() {
-            let driver = commands
-                .spawn((Transform::IDENTITY, Visibility::default()))
-                .id();
-            crate::runtime::attach_visuals(commands, e, &[driver]);
-            drivers.push(driver);
-        }
         if let Some((parent, anchor)) = parent {
             let hinge = i >= 3 && i % 2 == 1;
             let mut j = GenericJointBuilder::new(if hinge {
@@ -153,18 +129,79 @@ pub(crate) fn cow_ragdoll(
         }
         bodies.push(e);
     }
+    commands.entity(bodies[0]).insert(PendingCow {
+        bodies: bodies.clone(),
+        appearance: appearance.map(str::to_owned),
+    });
+
+    bodies
+}
+#[derive(Component)]
+pub(crate) struct PendingCow {
+    bodies: Vec<Entity>,
+    appearance: Option<String>,
+}
+fn attach_cow(commands: &mut Commands, art: &Art, bodies: &[Entity], appearance: Option<&str>) {
+    let sizes = [
+        Vec3::new(2.1, 1., 0.9),
+        Vec3::new(0.65, 0.7, 0.65),
+        Vec3::new(0.22, 0.65, 0.22),
+        Vec3::new(0.20, 0.4, 0.20),
+        Vec3::new(0.22, 0.65, 0.22),
+        Vec3::new(0.20, 0.4, 0.20),
+        Vec3::new(0.22, 0.65, 0.22),
+        Vec3::new(0.20, 0.4, 0.20),
+        Vec3::new(0.22, 0.65, 0.22),
+        Vec3::new(0.20, 0.4, 0.20),
+    ];
+    let mut drivers = vec![];
+    for (i, &e) in bodies.iter().enumerate() {
+        if appearance.is_none() || art.props.is_none() {
+            let mesh = world::part(
+                commands,
+                art.cube.clone(),
+                if i == 0 {
+                    art.white.clone()
+                } else {
+                    art.dark.clone()
+                },
+                Vec3::ZERO,
+                sizes[i],
+                Quat::IDENTITY,
+            );
+            crate::runtime::attach_visuals(commands, e, &[mesh]);
+        }
+        if appearance.is_some() && art.props.is_some() {
+            let driver = commands
+                .spawn((Transform::IDENTITY, Visibility::default()))
+                .id();
+            crate::runtime::attach_visuals(commands, e, &[driver]);
+            drivers.push(driver);
+        }
+    }
     if let (Some(props), Some(name)) = (&art.props, appearance) {
         let skin = props.skin(commands, props.named(name), &drivers);
         commands.entity(bodies[0]).add_child(skin);
     }
-    bodies
+}
+pub(crate) fn attach_pending(
+    mut commands: Commands,
+    art: Res<Art>,
+    pending: Query<(Entity, &PendingCow)>,
+    alive: Query<()>,
+) {
+    for (root, cow) in &pending {
+        if cow.bodies.iter().all(|e| alive.contains(*e)) {
+            attach_cow(&mut commands, &art, &cow.bodies, cow.appearance.as_deref());
+        }
+        commands.entity(root).remove::<PendingCow>();
+    }
 }
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn knockdowns(
     mut commands: Commands,
     time: Res<Time<Fixed>>,
     race: Res<Race>,
-    art: Res<Art>,
     mut hits: MessageReader<NpcHit>,
     mut events: MessageReader<CollisionEvent>,
     mut sweeps: MessageReader<recovery::SweptContact>,
@@ -281,10 +318,11 @@ pub fn knockdowns(
             };
             let appearance = appearances.get(entity).ok().map(|a| a.0.as_str());
             npc.parts = match npc.kind {
-                NpcKind::Cow => cow_ragdoll(&mut commands, &art, entity, &t, velocity, appearance),
-                NpcKind::Pedestrian => recovery::humanoid_with_prop(
+                NpcKind::Cow => {
+                    cow_ragdoll_physical(&mut commands, entity, &t, velocity, appearance)
+                }
+                NpcKind::Pedestrian => recovery::humanoid_with_prop_physical(
                     &mut commands,
-                    &art,
                     entity,
                     4,
                     t.translation,

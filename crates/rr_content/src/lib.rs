@@ -5,10 +5,12 @@ use std::collections::HashSet;
 pub mod animation;
 pub mod city;
 pub mod hand_contacts;
+pub mod identity;
 pub mod police;
 pub mod props;
 pub mod riding_model;
 pub mod rivals;
+pub mod vehicle_profiles;
 pub const CONTENT_SCHEMA_VERSION: u32 = 1;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -188,3 +190,7 @@ pub mod weapon_models;
 pub mod weapons;
 
 pub mod wildlife;
+
+pub mod crash_thresholds;
+
+pub mod reference_calibration;

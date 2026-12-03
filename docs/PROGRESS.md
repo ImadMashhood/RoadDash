@@ -1,5 +1,7 @@
 # Development progress
 
+2026-12-02 Continued Epic 01 implementation (ADR224–236). Integrated authoritative event/identity contracts, real netplay isolation, presentation presets, validated stand-up placement, independent crash thresholds and original reference calibration comparisons. Physical actors/startup/inventory/recovery and fixed poses now run without rendering resources; actual race, traffic and 10 Hz perception plugins preserve live 60 Hz safety/control. Corrected Bevy dirty-tree propagation and backend body/joint/collider ordering; anatomical joints explicitly retain their sine-half coordinate interpretation while the eleven-body baseline remains Modern. Actual-shape get-up searches retain all hazards and permit only a verified own-wreck initial separating exit. All96 focused integration checks pass. Default/offline application suites pass620/591 tests with only the enabled high-speed anchor bound failing;205 core and66 content tests, strict feature checks and the simulated soak pass. Eight definition requirements move to Part00 with ownership/history retained (268 complete,384 open;75 in Part01). Native acceptance remains pending in the [current report](testing/epic01-completion/REPORT.md); physical, platform, human, reference and performance gates stay open.
+
 2026-12-02 Epic 01 five-agent correction pass (ADR223). Integrated bounded nearby combat target retention, backend-observed static recovery support, mounted NPC child-collider/respawn lifecycle and modal remount-edge cancellation. All 81 epic requirements and two separate physical blockers remain open pending their full acceptance gates. No task IDs or counts changed. [Implementation and verification](testing/epic01-2026-12-02/REPORT.md); [complete workstream coverage](testing/epic01-2026-12-02/VERIFICATION.md).
 
 2026-12-02 Ticket consolidation. The 143 work-package tickets are regrouped into 16 phase epics plus two blocking physics bugs. All 392 open requirements, stable IDs, acceptance text and historical discussions are preserved; consolidation completes zero requirements. [Audit](testing/ticket-consolidation-2026-12-02/REPORT.md).
@@ -718,6 +720,22 @@ pending terrain and crossing verification gates.
 
 <details><summary>Completed and verified tasks</summary>
 
+- [x] **ARCH-001** Isolate `client`, pure `sim`, `physics`, authoritative `server`, typed `content`, and developer `tools` responsibilities; clients never adjudicate hits/results from reported transforms. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-002** Define stable bike/rider/weapon/track IDs, cosmetic-versus-physics IDs, schema versions, validators, and migration-safe saves/protocols. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-003** Define `AttackIntent`, `AttackResolved`, `CrashStarted`, `RecoveryCompleted`, racer-level `RaceFinished`, and `PoliceBusted` contracts with IDs/ticks and single-result semantics. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-007** Tick/control simulation at 60 Hz, AI perception at 5-15 Hz, interpolate independently, and use explicit adapter-observed components/events rather than renderer or animation authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **P01-003** Split the single-crate prototype into client/server/core/vehicle/combat/race/AI/content/network/tools responsibilities, with a plugin per subsystem and conventional commit rules. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **P01-004** Keep pure simulation independent of UI/rendering; isolate the physics adapter, presentation, typed content, dev tools, and later server authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **P01-006** Add action mapping/input contexts, stable content IDs, schema versions, and the intent -> simulation -> authoritative event -> presentation contract. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
+- [x] **P01-007** Add `devtools`, `debug_physics`, `offline`, and `netplay` feature boundaries and reproducible quality modes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
+
 - [x] **RIDER-STOCK-01** Restore the original shipped rider after rejected generated-model trials. Reason: the user selected the original model; part:02; dependencies: ART-03 and accepted physical rigs; acceptance: standard rider selected for normal play, no generated-preview override, existing colors/animation and stock contacts retained; verification: native Hills restoration capture, model differential physics/recovery tests and disabled preview loader. [Evidence](testing/rider-trials/README.md).
 
 - [x] **UI-MENU-MOTION-01** Display the polished menu artwork, matching Hills key art and outcome art. Reason: user wants the archived polished artwork and foliage motion; part: 15; dependencies: UI-02, UI-04 and display motion settings; acceptance: readable menus, localized wind with static fallback, correct Hills/outcome art and intact navigation; verification: native menu walkthrough, motion inspection and outcome-selection regression. [Evidence](testing/polished-menu-art/REPORT.md).
@@ -1362,27 +1380,11 @@ pending terrain and crossing verification gates.
 
 - [ ] **V2-01-008** Exit gate: accept corrections before authoring motion. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
-- [ ] **ARCH-001** Isolate `client`, pure `sim`, `physics`, authoritative `server`, typed `content`, and developer `tools` responsibilities; clients never adjudicate hits/results from reported transforms. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **ARCH-002** Define stable bike/rider/weapon/track IDs, cosmetic-versus-physics IDs, schema versions, validators, and migration-safe saves/protocols. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **ARCH-003** Define `AttackIntent`, `AttackResolved`, `CrashStarted`, `RecoveryCompleted`, racer-level `RaceFinished`, and `PoliceBusted` contracts with IDs/ticks and single-result semantics. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **ARCH-007** Tick/control simulation at 60 Hz, AI perception at 5-15 Hz, interpolate independently, and use explicit adapter-observed components/events rather than renderer or animation authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
 - [ ] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **P01-003** Split the single-crate prototype into client/server/core/vehicle/combat/race/AI/content/network/tools responsibilities, with a plugin per subsystem and conventional commit rules. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **P01-004** Keep pure simulation independent of UI/rendering; isolate the physics adapter, presentation, typed content, dev tools, and later server authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **P01-006** Add action mapping/input contexts, stable content IDs, schema versions, and the intent -> simulation -> authoritative event -> presentation contract. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **P01-007** Add `devtools`, `debug_physics`, `offline`, and `netplay` feature boundaries and reproducible quality modes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 

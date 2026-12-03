@@ -165,7 +165,7 @@ pub fn shape(s: Spec) -> Collider {
     }
 }
 const AXES: [JointAxis; 3] = [JointAxis::AngX, JointAxis::AngY, JointAxis::AngZ];
-/// Rapier's angular coordinates are 2*asin(relative quaternion imaginary part),
+/// The authored anatomical LegacySineHalf chart is 2*asin(relative quaternion imaginary part),
 /// not Euler angles. Match that solver chart with the quaternion hemisphere w>=0.
 pub fn coordinates(q: Quat) -> Vec3 {
     let q = if q.w < 0.0 { -q } else { q };
@@ -188,6 +188,8 @@ pub fn joint(config: &rr_content::biomechanics::Config, part: usize) -> GenericJ
     .local_anchor1(s[part].anchor - s[parent].position)
     .local_anchor2(s[part].anchor - s[part].position)
     .build();
+    j.raw.angular_coordinate_chart =
+        bevy_rapier3d::rapier::dynamics::AngularCoordinateChart::LegacySineHalf;
     for (i, axis) in AXES.into_iter().enumerate() {
         if c.hinge && i > 0 {
             continue;
@@ -360,12 +362,6 @@ pub(crate) fn initialize(world: &mut World) {
         for _ in 11..16 {
             entities.push(world.spawn_empty().id());
         }
-        let preview_helmet = world
-            .get::<crate::game::Rider>(owner)
-            .filter(|rider| !rider.police)
-            .and_then(|_| world.get_resource::<crate::world::Art>())
-            .and_then(|art| art.models.as_ref())
-            .and_then(crate::models::AuthoredModels::preview_helmet_collider);
         for (i, &e) in entities.iter().enumerate() {
             let t = poses[i];
             let v = Velocity {
@@ -380,11 +376,7 @@ pub(crate) fn initialize(world: &mut World) {
                 },
                 t,
                 RigidBody::Dynamic,
-                if i == 1 {
-                    preview_helmet.clone().unwrap_or_else(|| shape(s[i]))
-                } else {
-                    shape(s[i])
-                },
+                shape(s[i]),
                 ColliderMassProperties::Mass(settings.config.masses[i]),
                 v,
                 Damping {

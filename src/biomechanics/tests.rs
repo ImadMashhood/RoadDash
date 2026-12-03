@@ -497,6 +497,51 @@ fn player_bracing_is_supported_bounded_and_released_without_changing_limits() {
     for _ in 0..900 {
         app.update();
     }
+    if app
+        .world_mut()
+        .query::<&Brain>()
+        .iter(app.world())
+        .any(|b| !b.supported)
+    {
+        use bevy::ecs::system::RunSystemOnce;
+        let records: Vec<_> = app
+            .world_mut()
+            .query::<(Entity, &Segment, &Transform, &Velocity)>()
+            .iter(app.world())
+            .map(|(e, s, t, v)| (e, s.part, *t, *v))
+            .collect();
+        for (_, part, t, v) in &records {
+            eprintln!(
+                "BRACING_SUPPORT part={part} position={:?} rotation={:?} linear={} angular={}",
+                t.translation,
+                t.rotation,
+                v.linear.length(),
+                v.angular.length()
+            );
+        }
+        app.world_mut()
+            .run_system_once(move |context: ReadRapierContext| {
+                let context = context.single().unwrap();
+                for &(entity, part, _, _) in &records {
+                    for pair in context.contact_pairs_with(entity) {
+                        let first = pair.collider1() == Some(entity);
+                        for manifold in pair.manifolds() {
+                            eprintln!(
+                                "BRACING_CONTACT part={part} active={} solvers={} normal={:?}",
+                                pair.has_any_active_contact(),
+                                manifold.num_solver_contacts(),
+                                if first {
+                                    -manifold.normal()
+                                } else {
+                                    manifold.normal()
+                                }
+                            );
+                        }
+                    }
+                }
+            })
+            .unwrap();
+    }
     assert!(
         app.world_mut()
             .query::<&Brain>()
@@ -689,6 +734,121 @@ fn frontal_leg_release_uses_limited_motors_without_a_velocity_impulse() {
         }
         if matches!(s.part, 8 | 10) {
             assert!(coordinates(m.target).x > 0.2 && coordinates(m.target).x <= 1.0);
+        }
+    }
+}
+
+#[test]
+fn queued_human_presentation_preserves_factory_handles_and_physical_motion() {
+    type FactorySnapshot = (
+        usize,
+        Transform,
+        Velocity,
+        u32,
+        Option<u32>,
+        u32,
+        GlobalTransform,
+        Entity,
+        String,
+    );
+    for enabled in [true, false] {
+        let mut immediate = lab::fixture(enabled, lab::Scenario::HingeStress);
+        let mut queued = lab::physical_fixture(enabled, lab::Scenario::HingeStress);
+        assert!(!queued.world().contains_resource::<crate::world::Art>());
+        assert_eq!(
+            queued
+                .world()
+                .resource::<crate::actors::PendingHumans>()
+                .0
+                .len(),
+            1
+        );
+        assert!(
+            !immediate
+                .world()
+                .contains_resource::<crate::actors::PendingHumans>()
+        );
+        // The first rendered update may contain zero fixed ticks. Initialize
+        // actual backend handles before comparing fixed-step trajectories.
+        for _ in 0..3 {
+            immediate.update();
+            queued.update();
+        }
+        for tick in 0..240 {
+            immediate.update();
+            queued.update();
+            let snapshot = |app: &mut App| {
+                let w = app.world_mut();
+                let mut rows: Vec<_> = w
+                    .query::<(
+                        Entity,
+                        &OwnedBody,
+                        &Transform,
+                        &Velocity,
+                        Option<&Segment>,
+                        Option<&Candidate>,
+                        &RapierRigidBodyHandle,
+                        Option<&RapierImpulseJointHandle>,
+                        &RapierColliderHandle,
+                        &GlobalTransform,
+                        Option<&ExternalImpulse>,
+                    )>()
+                    .iter(w)
+                    .map(
+                        |(entity, _, t, v, s, c, body, joint, collider, global, impulse)| {
+                            (
+                                s.map_or_else(|| c.unwrap().0, |s| s.part),
+                                *t,
+                                *v,
+                                body.0.into_raw_parts().0,
+                                joint.map(|j| j.0.into_raw_parts().0),
+                                collider.0.into_raw_parts().0,
+                                *global,
+                                entity,
+                                format!("{impulse:?}"),
+                            )
+                        },
+                    )
+                    .collect();
+                rows.sort_by_key(|row| row.0);
+                rows
+            };
+            let a = snapshot(&mut immediate);
+            let b = snapshot(&mut queued);
+
+            assert_eq!(a.len(), if enabled { 16 } else { 11 });
+            assert_eq!(a.len(), b.len());
+            let handle_rows = |rows: &[FactorySnapshot]| {
+                rows.iter()
+                    .map(|r| (r.0, r.3, r.4, r.5))
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(
+                handle_rows(&a),
+                handle_rows(&b),
+                "factory all body/joint/collider mappings enabled={enabled} tick={tick}"
+            );
+            for (a, b) in a.iter().zip(&b) {
+                assert_eq!(
+                    (a.0, a.3, a.4),
+                    (b.0, b.3, b.4),
+                    "factory backend order at{tick}"
+                );
+                assert!(
+                    a.1.translation.distance(b.1.translation) < 1e-6,
+                    "factory position enabled={enabled} tick={tick}: immediate={a:?} queued={b:?}"
+                );
+                assert!(
+                    (a.1.rotation - b.1.rotation)
+                        .length()
+                        .min((a.1.rotation + b.1.rotation).length())
+                        < 1e-6
+                );
+                assert!(
+                    a.2.linear.distance(b.2.linear) < 1e-6
+                        && a.2.angular.distance(b.2.angular) < 1e-6
+                );
+            }
         }
     }
 }

@@ -1,5 +1,12 @@
 # Known issues and remaining acceptance
 
+2026-12-02 continued Epic 01 implementation: authoritative contracts, active identity,
+real netplay boundaries, presentation presets, stand-up volume admission and explicit
+crash thresholds are integrated. Final combined regressions/native receipts and
+remaining acceptance are tracked in the [current report](testing/epic01-completion/REPORT.md).
+The following first-pass entry describes its historical checkpoint; it is superseded
+where the current report records a later fix and executed verification.
+
 2026-12-02 Epic 01 correction pass (ADR223): nearby target retention, bodyless
 fixed support, NPC child-collider lifecycle and modal remount input are corrected.
 The high-speed ragdoll bounds (#68) and standalone static-contact parity (#83)

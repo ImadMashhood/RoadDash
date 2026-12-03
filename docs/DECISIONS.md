@@ -5233,3 +5233,325 @@ Do not weaken either physical regression, promote unmeasured performance, or
 substitute scripted recovery/results fixtures for full-course, human or Windows
 acceptance. No dependency, content schema, protocol or media migration is made.
 [Implementation, evidence and open gates](testing/epic01-2026-12-02/REPORT.md).
+
+## ADR224 — Validate standing recovery before replacing the ragdoll (2026-12-02)
+
+FOOT-SPAWN-01 requires the complete standing capsule, actual support and authored
+closed envelopes to be checked before get-up. Preserve an already valid origin,
+including roof and vehicle support. Search only a small bounded neighborhood
+reachable through solid-clear space. A deeply enclosed rider cannot be moved
+through a wall to manufacture recovery: after bounded unsuccessful validation,
+report an explicit blocked-recovery race outcome and allow retry, retaining the
+wreck rather than silently teleporting it. Existing valid recovery, passive
+physics, accepted rigs and ordinary controls remain the control fixtures.
+
+## ADR225 — Reproducible presentation quality with preserved default (2026-12-02)
+
+Provide low/medium/high startup quality presets for P01-007. High retains the
+existing four-sample MSAA, 2048 shadow maps, full cloud steps and current course
+shadow distance. Lower presets select bounded MSAA/shadow/cloud budgets without
+removing world collision, changing simulation cadence, altering physical actors
+or introducing a second art/content set. Existing explicit diagnostic cloud and
+shadow-distance overrides retain precedence and effective budgets are logged.
+Quality presets are configuration, not a claim that any hardware meets a frame
+budget. Netplay compile boundaries and their default compatibility are verified
+separately. No save schema or source/media dependency migration is introduced.
+
+## ADR226 — Stable collider initialization across fixed-body representations (2026-12-02)
+
+REG-STATIC-01 investigation isolates the divergence to backend collider handle
+order: Bevy ECS archetype iteration assigns rider/barrier/ground handles in a
+different order when immutable geometry has an explicit fixed body. An original
+minimal Rapier fixture with identical initialization order has exact trajectory
+parity; reproducing the adapter's reversed order reproduces the mismatch.
+
+Vendor the exact installed bevy_rapier3d 0.37.0 source and sort pending collider
+initialization by the public live ECS entity index before allocating backend handles.
+Retain the existing collider shapes, body representation, CCD, constraints,
+forces, mass, damping, substeps and solver settings. Preserve both unchanged
+parity and rig-bound assertions. This is a narrow initialization correction,
+not authority to retune the rig or alter the physical backend algorithms.
+
+The installed crate declares Apache-2.0. Retain its source headers and archive
+the upstream license from dimforge/rapier commit
+475caa3ff4646fd9a796b67d14116256f4962bc7, as identified by the published crate's
+.cargo_vcs_info.json (which reports a dirty release tree). Record the exact
+registry version/checksum and changed source in the vendor patch notes; the
+registry package remains the authoritative source snapshot. Import only build
+source/manifests/readme and required notices, with no example media. Add a
+same-version Cargo patch and regenerate the lockfile deliberately. Validate
+unchanged #83/#68 tests, physical/recovery controls and native checks before
+promoting the correction. Broader source-rights and release gates remain open.
+
+
+## ADR227 — Explicit subsystem phases preserve fixed-step order (2026-12-02)
+
+Extract the shared drive adapter into game/driving.rs while retaining the
+public game::drive entry point. Compose actual recovery, inventory, driving,
+combat, knockdown, police, environment, cleanup and vehicle phases through six
+subsystem plugins. Preserve the exact old twenty-system order, all pre-physics
+and post-writeback dependencies, 60 Hz cadence, input capture and visual-only
+interpolation. The new pure authoritative contracts carry ID/tick/epoch state
+without giving renderer or guests adjudication authority. No empty server crate
+or altered network wire is introduced to manufacture architecture completion.
+
+## ADR228 — Moving melee uses measured bike envelopes (2026-12-02)
+
+The full Hills control completes the race but records zero attacks: the safety
+planner's ordinary extra 1.3 m traffic padding makes the requested 1.05 m
+unarmed encounter line unreachable. It also recreates a held passing endpoint
+immediately after the one-time combat handoff. Keep the target in every physical
+and predictive collision test. For only the selected upright moving same-way
+bike (at least 12 m/s, relative speed at most 6 m/s), use its actual 0.36 m
+half-width plus the attacker's 0.38 m half-width and a 0.27 m clearance margin
+(1.01 m total). All other traffic, downed/oncoming/fast-relative actors retain
+the ordinary safety envelope. Replan an active encounter against the live line
+without persisting an obsolete passing endpoint; normal queue passing keeps
+its persistent commitment. Preserve actual strike geometry, contact-time
+admission, physical collision and damage adjudication. Require an actual
+production-adapter lateral catch-up/contact regression and ordinary native
+contact evidence; no inflated hit volumes or removed target obstacles.
+
+ADR226 measurement clarification: a parity angle computed as 2 acos(dot(q,q))
+can report a nonzero angle for identical slightly non-unit floating quaternions.
+Use the scale-independent relative-quaternion atan2 angle and verify finite,
+near-unit inputs plus known nonzero rotations. Retain the exact existing
+0.001 rad trajectory threshold and every collision/CCD/support assertion.
+
+## ADR229 — Authored vehicle-contact profiles remain an explicit comparison (2026-12-02)
+
+Prototype V2-01-005 car contact profiles from the original registered traffic
+GLB LOD0 semantic geometry and the exact existing fitted vehicle transforms.
+Bake closed convex chassis/body/cabin/roof/tire parts with source hashes and
+pure authoring validation. Preserve solid owner collision independently of
+scene LOD/readiness. No proprietary reference geometry or arbitrary launch ramp
+is imported or invented.
+
+Keep the current box collision as the default and control. An explicit
+ROADDASH_VEHICLE_PROFILES=authored comparison may select the derived profiles
+for ordinary traffic/crossing cars; heavy traffic stays unchanged. Authoring
+must keep profiles inside the existing conservative traffic/reservation envelope
+or provide actual fitted conservative bounds to the same safety forecasts.
+Do not remove targets or relax clearance. Preserve both rider rigs and all
+physical tuning/forces. Measure world/closing velocities, contact-driven pitch,
+whole-body roof clearance, energy, angular bounds and recovery for stopped,
+same-direction and oncoming low/tall cars. No peak-height-only vault claim and
+no default promotion before the physical/user acceptance gates are satisfied.
+
+## ADR230 — Independent crash thresholds preserve ordinary riding (2026-12-02)
+
+Complete P06-006 with a pure policy and schema-validated authored thresholds.
+Keep the accepted three-direct-hit balance ceiling, chain timing and duplicate
+suppression. A separately authored police-hit limit defaults to the same three
+and cannot bypass duplicate checks or make ordinary mixed hits weaker. Expose
+existing fight stamina, temporary balance and permanent bike/rider condition
+separately without changing their values, costs, save schema or wire format.
+
+An extreme hard landing now uses the existing 50 km/h solid-contact normal
+closing severity, measured from pre-solver velocity relative to the real
+support, with an actual upward contact normal at least cos(45 degrees).
+Ordinary support, sidewalls/glances and the existing <=11 m/s jump/ride-over
+range remain below this gate. This is a targeted crash-entry policy requested
+by P06-006, not a change to either rig, body, joint, motor, damping, solver or
+injected launch impulse. Apply the same authored contact policy to both rigs;
+their accepted passive physical specifications remain unchanged. The newly
+classified extreme Riding-to-ground impact is an intentional outcome change,
+not a claim of bit-identical behavior for that newly covered case. Preserve
+pre-impact world momentum, bounded recovery and one authoritative CrashStarted
+per episode. Require low/high/moving-support, both-rig and duplicate tests plus
+native recovery; full-course human feel remains an acceptance gate.
+
+ADR229 source-intake clarification: the existing registered car GLBs remain
+`UNVERIFIED-reference-derived-visual-design`, local-development-only, shipped
+false. Their presence in the repository does not clear production redistribution.
+Track only source IDs/hashes and independent validator fixtures. Derived convex
+points stay in ignored local output, are never embedded in the default binary,
+and require `ROADDASH_VEHICLE_PROFILE_DATA` as well as the explicit authored
+comparison switch. Source-release and user approval remain open.
+
+ADR230 landing admission additionally requires downward relative vertical speed
+at the same 50 km/h threshold. A fast horizontal rider on an upward slope with
+a tiny gravity descent must not be classified as an extreme landing merely
+because its support-normal closing is large. Both gates use pre-solver motion
+relative to support, preserving the accepted ordinary jump/ride-over range.
+
+## ADR231 — Physical lifecycle is independent of client presentation (2026-12-02)
+
+Epic 01 requires actual authority without render, input-device or asset resources.
+Split physical rider, runner, wreck, NPC, officer, pickup and traffic creation from
+client mesh attachment. Production physical APIs queue typed presentation
+requests; a client Update plugin consumes them before transform propagation.
+Legacy Art-taking lab APIs remain explicit compatibility wrappers and do not
+force Art into production authority. Preserve body specifications, collider
+selection, masses, joints, motors, momentum, cleanup and recovery state.
+
+Use a real shared AuthoritativeActorsPlugin for native and headless roster/
+traffic/officer startup. Move camera/weather/render interpolation/live keyboard
+physics tuning to client plugins. Fixed animation poses used by collision remain
+in a simulation-owned authority plugin, installed once independently of visual
+animation. Source model IDs used for physical traffic selection come from the
+same pure catalog/seed policy as the client, without GPU resources or fallback
+geometry divergence. Require startup and complete crash/run/remount with no Art,
+Assets, AssetServer, Mesh3d, UI, input-device or camera resources, plus unchanged
+skin/rig differential and native regressions. This does not certify a production
+WAN server or invent a renderer-derived authority policy.
+
+## ADR232 — Split race and traffic with the same observation tick (2026-12-02)
+
+Separate real fixed-step race clock/adjudication and civilian control from the
+shared player/racer controller. Preserve the prior intra-drive order: clock,
+racer controls, sorted fractional finishes, civilian movement, deferred commands.
+Retain pre-racer traffic targets/routes, prior finished count and player progress
+in DriveFrame; do not rebuild these after racers move. A finish on this tick
+must not skip the civilian update that the former function still executed.
+
+Expose ordered DriveSet phases and move whole-pipeline observation/injection
+anchors accordingly. Weak phase ordering plus an explicit final ApplyDeferred
+preserves the old command-application boundary before combat. Finish awards and
+retry persistence retain the same single-result function, moved verbatim.
+AI work timing now covers its actual controller span separately from race
+adjudication; it is not directly comparable with the former inclusive span.
+Require existing timing/run-out, queue, authority/epoch, police, NPC and both-rig
+recovery checks. Nonempty race and traffic plugins replace shared ownership;
+no empty server/network crates or changed physical settings are introduced.
+
+## ADR233 — Mark fixed-step transform trees before Rapier propagation (2026-12-02)
+
+The unchanged model recovery differential exposed an engine-adapter defect:
+identical character-controller output moved an authored runner immediately but
+its primitive counterpart one tick later. Rapier's manual SyncBackend propagation
+runs sync_simple_transforms and propagate_parent_transforms but omits Bevy 0.20's
+required mark_dirty_trees. Roots with visual children bypass the simple pass;
+recently animated descendants happen to mark their tree dirty in PostUpdate.
+Thus presentation activity accidentally controls authoritative KCC writeback.
+
+Add the existing Bevy mark_dirty_trees system to the same-version Apache-licensed
+adapter propagation chain after character control and before parent propagation.
+This updates invalidation for actual changed physical transforms; it changes no
+body, joint, motor, force, controller threshold or numerical acceptance limit.
+Require an idle-child versus animated-child KCC regression, unchanged full model
+recovery equality, genuine renderer-free startup/recovery, static parity and
+both-rig/native controls. Record both adapter patches and their provenance.
+
+ADR228 measured follow-up: the complete rear/alongside safety check exposed a
+mismatched encounter horizon. At 15.85 m behind, an already selected eligible
+fighter was planned with its actual close-melee footprint, while the recipient's
+8 m incoming gate still applied ordinary comfort padding and requested an evasive
+cross-road line. Mirror the attacker's existing target station window (-8 m
+behind to 40 m ahead, expressed reciprocally for the recipient), rather than
+inventing a longer acquisition range. Require the actual selected identity,
+same corridor, upright >=12 m/s motion, <=6 m/s relative speed and non-flee policy.
+Preserve every actual collider/static forecast and the recipient's ordinary
+requested intent; do not assign it a new combat target or force a hit.
+
+Observed AI lateral velocities must also stop forecasting at their actual
+committed ai_plan endpoint, with existing unwind semantics; a human or actor
+without a plan retains measured extrapolation. Revalidate translated live
+encounter goals every tick. Anticipatory steering correction is bounded between
+current and approved goal and applies only to measured reciprocal pursuit.
+Ordinary return-to-racing fast paths must validate rear/alongside upright riders
+as well as forward queues. Existing physical hit/queue assertions remain gates.
+
+ADR228 authored contact admission: the close-pair trace has zero measured angular
+velocity and a legitimate hairline miss despite a promising constant-velocity
+lateral intercept. Require potential contact from the existing authored clip,
+clock and limb/body sweeps both under measured motion and with current relative
+lateral alignment retained (forward/vertical motion still measured). This enforces
+alignment before windup instead of assuming continued convergence. It changes no
+hit volume, reach, physical force, damage, actual contact resolver or human attack
+input; an admitted attack can still miss when actual motion changes. Preserve
+unarmed, 20 m catch-up, both 7/5 pairs, queue and strike-rate regressions.
+
+Final admission scope: the retained-relative-lateral check applies to Kick.
+Punch uses its existing authored hand Sweep under measured motion and the live
+fixed target pose; the old bespoke lateral heuristic is removed. Both retain
+the existing physical contact resolver. Earlier broader admission wording above
+describes the candidate investigated, not the final Punch policy.
+
+## ADR234 — Preserve physical actor attachment-container construction (2026-12-02)
+
+The first renderer-free refactor removed the body's existing Children container
+until client attachment. That changed rigid-body archetype registration and
+backend handle allocation: the same authored hinge stress moved distal bodies
+from handles 0–4 to 10–14 and failed its unchanged bound. The matched pre-refactor
+artifact passes; body values and collider handle order are unchanged.
+
+Retain the existing local attachment container on each eleven-body physical
+segment before inserting its joint, while leaving it empty until the client
+adds actual visual children. An empty ECS hierarchy component is the preserved
+actor structure, not a fake mesh, asset handle or presentation resource. Server
+startup still creates no meshes/Art/AssetServer and controls its real physical
+actors. This first narrow preservation candidate must reproduce accepted handle
+order and unchanged rig/support/model regressions before integration acceptance.
+Do not tune the rig, relax bounds or silently promote a broad global body/joint
+ordering change. If this fails, investigate a separately documented deterministic
+backend-order correction with paired controls.
+
+ADR234 candidate veto: preserving the empty container passes the existing hinge,
+bracing and model checks, but does not restore the recorded old handle arrays
+and regresses the existing wall angular bound (0.2917 rad versus 0.10). Do not
+accept that candidate or relabel it bit-identical. The newly added raw-handle
+array assertion was an exploratory hypothesis, not an original acceptance gate;
+retain its failed receipt and replace it with a meaningful cross-layout physical
+invariance regression, without changing existing physical thresholds.
+
+## ADR235 — Deterministic physics initialization ignores ECS archetype layout (2026-12-02)
+
+Matched artifacts show identical collider part order and unchanged body values,
+but different rigid-body handle order solely from component/hierarchy creation.
+Physics must not depend on whether client presentation metadata has been attached.
+Test a general same-version adapter correction: initialize pending rigid bodies
+and impulse joints in ascending public live Entity index (authored allocation
+order), extending the existing collider-order correction. All referenced bodies
+are initialized before joints. Leave unused multibody topology behavior untouched.
+
+Revert the vetoed empty-container workaround for this control so it cannot mask
+the effect. Compare identical authored articulated bodies under different unrelated
+ECS/presentation component layouts and actual trajectories. Run all unchanged
+wall/ejection/hinge/bracing/model/contact guards and paired lab controls before
+accepting. No masses, shapes, constraints, limits, motors, damping, CCD settings,
+force or numeric test thresholds change; rejected CCD/legacy-limit experiments
+remain excluded. If this deterministic correction exposes another strict physical
+failure, retain that failure and investigate rather than weakening acceptance.
+
+
+## ADR236 — Explicit angular coordinate compatibility for anatomical joints (2026-12-02)
+
+The actual immediate/client and noArt authoritative humanoid factories have
+identical physical component sets, but distinct archetype/table creation
+chronology. Body and joint backend IDs differ while all collider IDs agree;
+240-step physical parity fails. Stop mimicking unrelated renderer archetypes.
+Restore ADR235's generic pending Entity-index body/impulse-joint ordering.
+
+The unchanged anatomy/controller authoring uses2*asin(quaternion imaginary
+component), while installed Rapier0.36.1 angular limit rows use centered atan2,
+a different Jacobian and bias policy. Isolated exact Apache Rapier0.31 semantics
+correct the exposed hinge/wall failures, but a global switch worsens baseline.
+Authorize same-version Rapier0.36.1 vendoring with a typed per-joint
+AngularCoordinateChart: default Modern, explicit LegacySineHalf only on the
+velocity anatomical joint constructor. Preserve baseline Modern and every
+numeric joint/body/limit/motor/solver/CCD setting. Forward the mode through scalar,
+SIMD lane masks and generic constraint rows; no game IDs, user-data heuristic,
+global environment flag, CCD coherence or PGS mapping is allowed.
+
+Retain original source/author notices and full Apache license; preserve the exact
+crates.io archive checksum/source snapshot, modified file list and old0.31 source
+provenance in vendor PATCHES.md. No other package version changes. Require
+unchanged strict19, paired18, actual factory handle/trajectory parity, model/
+recovery/noArt/contact/AI guards and normal strict workspace checks. Known #68
+high-ejection anchor remains enabled and open if it still fails; compatibility
+is not permission to weaken it or claim Epic completion.
+
+
+ADR236 resolution checkpoint (2026-12-02): the unchanged real noArt
+startup/crash→run→remount loop now passes both rigs within its1800-tick budget,
+with15 stand-up guards green. The reviewed actual-shape group egress and bounded
+support-plane certificate remove floor-query numerical false positives; only a
+verified current-own-wreck initial strictly separating exit can exceed the new
+navigation overlap limit, while raw casts and complete endpoint clearance retain
+the wreck and every foreign solid. No physical rig value, force, ReleaseGrace or
+solver setting changes. Backend82 library tests, factory parity and the exposed
+hinge/wall/bracing/static/KCC gates pass. Original #68 high-ejection anchor stays
+enabled/failing; final strict matrix, paired18/native and human feel remain
+coordinator-owned pending checks. See PHYSICS.md for all rejected controls and
+exact receipts; do not infer complete Epic acceptance from this checkpoint.

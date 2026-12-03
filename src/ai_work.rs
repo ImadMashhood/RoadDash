@@ -270,12 +270,13 @@ impl HillsCorridors {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) struct HeldPlan {
     pub tick: u64,
     pub route: usize,
     pub station: f32,
     pub requested: f32,
+    pub encounter: Option<usize>,
     pub plan: rr_core::traffic_avoidance::Plan,
 }
 
@@ -285,6 +286,28 @@ struct Entry {
     speed: u32,
     clear: bool,
 }
+/// Immutable cadence configuration shared by acquisition and local plan reuse.
+#[derive(bevy::prelude::Resource, Clone, Copy)]
+pub(crate) struct Cadence {
+    period: u64,
+}
+impl Default for Cadence {
+    fn default() -> Self {
+        Self {
+            period: match std::env::var("ROADDASH_AI_REPLAN_HZ").as_deref() {
+                Ok("60") => 1,
+                Ok("20") => 3,
+                _ => 6,
+            },
+        }
+    }
+}
+impl Cadence {
+    pub(crate) fn due(&self, tick: u64, rider: usize) -> bool {
+        (tick + rider as u64).is_multiple_of(self.period)
+    }
+}
+
 pub struct Work {
     cache: RefCell<Vec<Entry>>,
     counters: RefCell<Counters>,
@@ -306,11 +329,7 @@ impl Default for Work {
             enabled: std::env::var("ROADDASH_AI_STATIC_CACHE").as_deref() != Ok("0"),
             reuse_blocked: std::env::var("ROADDASH_AI_BLOCKED_CACHE").as_deref() != Ok("0"),
             shared_enabled: std::env::var("ROADDASH_AI_SHARED_SCAN").as_deref() != Ok("0"),
-            replan_period: match std::env::var("ROADDASH_AI_REPLAN_HZ").as_deref() {
-                Ok("60") => 1,
-                Ok("20") => 3,
-                _ => 6,
-            },
+            replan_period: Cadence::default().period,
             shared_attempted: Cell::new(false),
             shared_current: Cell::new(false),
             shared: RefCell::new(StaticOccupancy::default()),
@@ -355,9 +374,13 @@ impl Work {
         clear
     }
 
+    pub(crate) fn perception_due(&self, tick: u64, rider: usize) -> bool {
+        (tick + rider as u64).is_multiple_of(self.replan_period)
+    }
+
     pub(crate) fn allows_reuse(&self, tick: u64, rider: usize, last_tick: u64) -> bool {
         self.replan_period > 1
-            && !(tick + rider as u64).is_multiple_of(self.replan_period)
+            && !self.perception_due(tick, rider)
             && tick.saturating_sub(last_tick) < self.replan_period
     }
 

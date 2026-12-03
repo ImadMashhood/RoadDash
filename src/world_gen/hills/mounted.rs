@@ -520,7 +520,6 @@ pub(crate) fn animate_rider_legs(
 /// eleven-part NPC body and returns only when the horse's occupancy check passes.
 pub fn sync_cowboy_ragdolls(
     mut commands: Commands,
-    art: Res<crate::world::Art>,
     mut mounts: Query<(Entity, &mut Mounted, &crate::npc::Npc, &Transform)>,
     velocities: Query<&Velocity>,
 ) {
@@ -535,9 +534,8 @@ pub fn sync_cowboy_ragdolls(
                 .first()
                 .and_then(|part| velocities.get(*part).ok())
                 .map_or(Vec3::ZERO, |v| v.linear);
-            mounted.cowboy_parts = crate::recovery::humanoid_with_prop(
+            mounted.cowboy_parts = crate::recovery::humanoid_with_prop_physical(
                 &mut commands,
-                &art,
                 entity,
                 4,
                 transform.translation + Vec3::Y * 0.53,

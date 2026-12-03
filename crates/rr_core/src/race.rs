@@ -40,6 +40,7 @@ pub enum WasteCause {
     Bike,
     Rider,
     River,
+    RecoveryBlocked,
 }
 
 #[derive(Clone, Copy, Debug)]

@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "date": "2026-12-02",
   "canonical_source": "README.md",
   "repository": "ImadMashhood/RoadDash",
@@ -13,12 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 260,
-    "open_requirements": 392,
+    "verified_complete": 268,
+    "open_requirements": 384,
     "work_packages": 18,
     "phase_epics": 16,
     "blocking_bug_tickets": 2,
-    "consolidated_issues": 141
+    "consolidated_issues": 141,
+    "completed_in_epic01_pass": 8
   },
   "work_packages": [
     {
@@ -117,17 +118,9 @@
         "V2-01-006",
         "V2-01-007",
         "V2-01-008",
-        "ARCH-001",
-        "ARCH-002",
-        "ARCH-003",
-        "ARCH-007",
         "RIGHTS-006",
         "RIGHTS-008",
         "RIGHTS-009",
-        "P01-003",
-        "P01-004",
-        "P01-006",
-        "P01-007",
         "P01-009",
         "P01-010",
         "P01-011",
@@ -186,7 +179,17 @@
         "Status": "In Progress",
         "Phase": "01 Corrections",
         "Execution": "Now"
-      }
+      },
+      "completed_task_ids": [
+        "ARCH-001",
+        "ARCH-002",
+        "ARCH-003",
+        "ARCH-007",
+        "P01-003",
+        "P01-004",
+        "P01-006",
+        "P01-007"
+      ]
     },
     {
       "key": "epic/02",
@@ -972,21 +975,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/199",
       "package_key": "epic/02"
     },
-    "ARCH-001": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "ARCH-002": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "ARCH-003": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "ARCH-004": {
       "issue_number": 204,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/204",
@@ -1001,11 +989,6 @@
       "issue_number": 199,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/199",
       "package_key": "epic/02"
-    },
-    "ARCH-007": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "ARCH-008": {
       "issue_number": 207,
@@ -1461,26 +1444,6 @@
       "issue_number": 210,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/210",
       "package_key": "epic/13"
-    },
-    "P01-003": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-004": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-007": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "P01-009": {
       "issue_number": 198,
@@ -6435,5 +6398,63 @@
     "individual_project_items_verified": 18,
     "superseded_issues_closed": 141,
     "archived_project_items_verified": 141
+  },
+  "completed_task_ownership": {
+    "ARCH-001": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-002": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-003": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-003": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-004": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    }
   }
 }

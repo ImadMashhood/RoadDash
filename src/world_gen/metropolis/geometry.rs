@@ -1254,6 +1254,49 @@ mod tests {
             );
         }
     }
+    fn rotation_difference_radians(a: Quat, b: Quat) -> f32 {
+        assert!(
+            a.is_finite() && b.is_finite(),
+            "parity rotations must be finite"
+        );
+        for q in [a, b] {
+            assert!(
+                (q.length_squared() - 1.).abs() < 1e-4,
+                "parity rotations must remain unit length"
+            );
+        }
+        // acos(dot(a,b)) amplifies tiny unit-length drift into a false angle
+        // even when a == b. The relative quaternion's atan2 is scale-invariant
+        // while retaining the real angular difference near zero.
+        let relative = a.inverse() * b;
+        2. * Vec3::new(relative.x, relative.y, relative.z)
+            .length()
+            .atan2(relative.w.abs())
+    }
+    #[test]
+    fn static_parity_angle_rejects_real_rotation_but_not_unit_roundoff() {
+        let q = Quat::from_rotation_y(0.4);
+        let drift = Quat::from_xyzw(
+            q.x * 1.0000001,
+            q.y * 1.0000001,
+            q.z * 1.0000001,
+            q.w * 1.0000001,
+        );
+        assert!(rotation_difference_radians(drift, drift) < 1e-6);
+        assert!(rotation_difference_radians(drift, -drift) < 1e-6);
+        let rotated = drift * Quat::from_rotation_z(0.01);
+        let difference = rotation_difference_radians(drift, rotated);
+        assert!((difference - 0.01).abs() < 1e-6);
+        assert!(
+            difference > 0.001,
+            "the existing parity threshold must still reject real drift"
+        );
+    }
+    #[test]
+    #[should_panic(expected = "unit length")]
+    fn static_parity_angle_does_not_hide_invalid_norms() {
+        rotation_difference_radians(Quat::IDENTITY, Quat::from_xyzw(0., 0., 0., 0.5));
+    }
     fn static_contact_trace(explicit_bodies: bool) -> (Vec<(Transform, Velocity)>, usize) {
         let mut app = App::new();
         app.add_plugins((
@@ -1383,6 +1426,17 @@ mod tests {
         let (control, with_fixed) = static_contact_trace(true);
         let (optimized, without_fixed) = static_contact_trace(false);
         assert_eq!((with_fixed, without_fixed), (3, 1));
+        let identical_rotations = control
+            .iter()
+            .zip(&optimized)
+            .filter(|((a, _), (b, _))| {
+                a.rotation.to_array().map(f32::to_bits) == b.rotation.to_array().map(f32::to_bits)
+            })
+            .count();
+        println!(
+            "STATIC_PARITY bit-identical rotations={identical_rotations}/{}",
+            control.len()
+        );
         let mut max_translation_m = 0.0_f32;
         let mut max_rotation_rad = 0.0_f32;
         let mut max_linear_mps = 0.0_f32;
@@ -1390,7 +1444,7 @@ mod tests {
         for ((a, av), (b, bv)) in control.iter().zip(optimized) {
             max_translation_m = max_translation_m.max(a.translation.distance(b.translation));
             max_rotation_rad =
-                max_rotation_rad.max(2.0 * a.rotation.dot(b.rotation).abs().clamp(0.0, 1.0).acos());
+                max_rotation_rad.max(rotation_difference_radians(a.rotation, b.rotation));
             max_linear_mps = max_linear_mps.max(av.linear.distance(bv.linear));
             max_angular_radps = max_angular_radps.max(av.angular.distance(bv.angular));
         }

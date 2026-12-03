@@ -12,8 +12,9 @@ default-run = "road-dash"
 description = "A modern 3D motorcycle combat racer built with Bevy and Rapier"
 
 [features]
-default = ["offline", "devtools", "parallel_physics"]
+default = ["offline", "devtools", "parallel_physics", "netplay"]
 offline = []
+netplay = ["dep:mainline", "dep:igd-next", "dep:futures-lite", "dep:getrandom", "dep:flate2", "dep:cpal"]
 devtools = []
 parallel_physics = ["bevy_rapier3d/parallel"]
 debug_physics = ["bevy_rapier3d/debug-render-3d"]
@@ -28,12 +29,12 @@ bevy_hanabi = { version = "=0.20.0", optional = true, default-features = false, 
 bevy_rapier3d = { version = "=0.37.0", default-features = false, features = ["dim3"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-getrandom = "=0.3.4"
-flate2 = "=1.1.10"
-cpal = "=0.17.3"
-mainline = "=8.0.1"
-futures-lite = "=2.6.1"
-igd-next = { version = "=0.17.1", default-features = false }
+getrandom = { version = "=0.3.4", optional = true }
+flate2 = { version = "=1.1.10", optional = true }
+cpal = { version = "=0.17.3", optional = true }
+mainline = { version = "=8.0.1", optional = true }
+futures-lite = { version = "=2.6.1", optional = true }
+igd-next = { version = "=0.17.1", default-features = false, optional = true }
 
 [profile.dev]
 opt-level = 1
@@ -42,6 +43,11 @@ opt-level = 1
 opt-level = 3
 
 
-# Recover ALSA poll-level underruns on PipeWire in Bevy 0.20's audio backend.
 [patch.crates-io]
+# ADR226: stable backend collider identity across ECS archetypes.
+bevy_rapier3d = { path = "vendor/bevy_rapier3d-0.37.0" }
+# Recover ALSA poll-level underruns on PipeWire in Bevy 0.20's audio backend.
 cpal = { path = "vendor/cpal-0.17.3" }
+
+# ADR236: explicit legacy coordinate chart on authored anatomical joints only.
+rapier3d = { path = "vendor/rapier3d-0.36.1" }

@@ -3,9 +3,11 @@ pub mod online;
 mod police;
 pub mod wildlife_survey;
 
+pub(crate) mod actors;
 pub mod ai_work;
 pub mod animation;
 pub mod atmosphere_survey;
+pub mod authority;
 pub mod biomechanics;
 pub mod combat;
 pub mod content;
@@ -31,6 +33,7 @@ pub mod offscreen_crash;
 pub mod original_crash;
 mod polish;
 pub mod props;
+pub mod quality;
 pub mod recovery;
 #[cfg(test)]
 mod recovery_hills_tests;
@@ -44,6 +47,7 @@ pub mod tangent_detail;
 pub mod track;
 pub mod ui;
 pub mod vehicle;
+pub mod vehicle_profiles;
 pub mod verification;
 pub mod world;
 pub mod world_gen;
@@ -168,6 +172,7 @@ pub fn build_app(smoke: bool) -> App {
         runtime::RoadAudioPlugin,
         diagnostics::RoadDiagnosticsPlugin,
     ));
+    quality::install(&mut app);
     polish::install(&mut app);
     crash_behavior::install_comparison(&mut app);
     #[cfg(feature = "debug_physics")]
@@ -178,7 +183,11 @@ pub fn build_app(smoke: bool) -> App {
             .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
                 std::time::Duration::from_secs_f64(1.0 / 60.0),
             ));
-        if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
+        if std::env::var("ROADDASH_VERIFY_EXTREME_LANDING").as_deref() == Ok("1")
+            && std::env::args().any(|arg| arg == "--smoke-test")
+        {
+            verification::landing::install(&mut app);
+        } else if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
             || std::env::args().any(|a| a == "--polish-survey")
         {
             polish::survey::install(&mut app);

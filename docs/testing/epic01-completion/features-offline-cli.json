@@ -1,0 +1,34 @@
+[
+  {
+    "flag": "--online-test-node",
+    "arguments_present": false,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "Multiplayer is unavailable in this offline build.",
+    "report_created": false
+  },
+  {
+    "flag": "--online-test-node",
+    "arguments_present": true,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "Multiplayer is unavailable in this offline build.",
+    "report_created": false
+  },
+  {
+    "flag": "--online-native-test",
+    "arguments_present": false,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "Multiplayer is unavailable in this offline build.",
+    "report_created": false
+  },
+  {
+    "flag": "--online-native-test",
+    "arguments_present": true,
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "Multiplayer is unavailable in this offline build.",
+    "report_created": false
+  }
+]

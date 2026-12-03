@@ -129,6 +129,17 @@ pub fn spawn(
                     ))
                     .id();
                 if let Some(props) = &art.props {
+                    let stock = Collider::compound(vec![(
+                        Vec3::Y * 0.95,
+                        Quat::IDENTITY,
+                        Collider::cuboid(0.95, 0.9, 1.95),
+                    )]);
+                    commands
+                        .entity(root)
+                        .insert(crate::vehicle_profiles::traffic_collider(
+                            &props.vehicle_model(i).id,
+                            stock,
+                        ));
                     let visual = props.vehicle(commands, i);
                     if crate::props::vehicle_is_pickup(i) {
                         commands.entity(root).insert(crate::sound::PickupEngine);

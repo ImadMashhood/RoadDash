@@ -1,0 +1,39 @@
+{
+  "package": "rapier3d",
+  "version": "0.36.1",
+  "registry_checksum": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+  "vcs": {
+    "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+    "dirty": true,
+    "path": "crates/rapier3d"
+  },
+  "license": "Apache-2.0",
+  "license_sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+  "modified_files": [
+    {
+      "file": "src/dynamics/joint/generic_joint.rs",
+      "upstream_sha256": "f575e7ae7de97257804519f0e46c933ede1cf3f605085ff23fd84514886295be",
+      "patched_sha256": "dd03e1802cb282260342289ba779fd474792e3c10902cf835e1295139867b926"
+    },
+    {
+      "file": "src/dynamics/solver/joint_constraint/generic_joint_constraint.rs",
+      "upstream_sha256": "f43a32bf32270ae9e5a36d25e6c0a57022ed5561db039dd871231c2c7827f825",
+      "patched_sha256": "8bcc4ebbf38d564de14c0be5732d08a817d3e1ab374df915be9e185eac1af192"
+    },
+    {
+      "file": "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs",
+      "upstream_sha256": "dee52bae526b3211ec5fe89e11e7795ce6a7ab4c56e2c9ab437b3de5da57d1c4",
+      "patched_sha256": "2418bb0bdedfc1433814eeb5b07a99df90af67152ec08f8ee67fdb50c914274c"
+    },
+    {
+      "file": "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+      "upstream_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+      "patched_sha256": "cb3f0b52d60c4aa59c19c174791a94dbdbd2086e7298a950efe9dc90c55c9977"
+    },
+    {
+      "file": "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+      "upstream_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+      "patched_sha256": "bcd8d4af090af3e43636ab79861dd8de7c88b54cd6c72a1307474616f0acbf6f"
+    }
+  ]
+}

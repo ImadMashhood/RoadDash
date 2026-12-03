@@ -1,0 +1,15 @@
+
+running 1 test
+crawling queue car=false obstruction=133.25818 nearest=0.7288378 obstruction_clearance=2.262352 max_lane=7.256923 sustained_ticks=[437, 261, 0, 0] results=[(1, 1058.7966, 44.150467, 2.3626823), (2, 976.5969, 44.941925, -1.2407544), (3, 973.29565, 44.631214, -1.8247857), (4, 133.25818, 2.0050957, 1.9996034)]
+
+thread 'game::tests::crawling_rider_queue_passes_without_a_car_trigger' (1838900) panicked at src/game.rs:2315:13:
+assertion failed: nearest > 1.2 && nearest_obstruction > if car_queue { 2. } else { 1.2 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... FAILED
+
+failures:
+
+failures:
+    game::tests::crawling_rider_queue_passes_without_a_car_trigger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 3.10s

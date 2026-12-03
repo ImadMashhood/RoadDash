@@ -1,4 +1,5 @@
 //! Render the actual crash/get-up/run/remount sequence, then verify results.
+pub(crate) mod landing;
 pub(crate) mod movement;
 use crate::{
     game::{Phase, Race, Rider},

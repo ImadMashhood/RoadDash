@@ -76,6 +76,7 @@ pub(super) fn render<'a>(
         Some(WasteCause::Bike) => "BIKE DESTROYED".into(),
         Some(WasteCause::Rider) => "RIDER INJURED".into(),
         Some(WasteCause::River) => "CRASHED INTO THE RIVER".into(),
+        Some(WasteCause::RecoveryBlocked) => "RECOVERY BLOCKED / RETRY".into(),
         None if race.arrested => "ARRESTED / NO PAYOUT".into(),
         None => format!(
             "P{}     {:02}:{:05.2}     +{} CREDITS",

@@ -1,0 +1,9 @@
+
+running 5 tests
+test content::identity_tests::old_cosmetic_aliases_keep_their_original_meanings_and_wire_version ... ok
+test content::identity_tests::officer_cosmetics_do_not_require_or_grant_police_behavior ... ok
+test content::identity_tests::active_binding_tracks_roster_cosmetics_and_modes_without_mutating_the_actor ... ok
+test content::identity_tests::a_same_tick_inventory_change_is_resolved_before_telemetry ... ok
+test content::identity_tests::real_vehicle_telemetry_uses_stable_ids_and_retains_legacy_slot_fields ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 598 filtered out; finished in 0.00s

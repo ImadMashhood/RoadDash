@@ -106,14 +106,19 @@ impl PropArt {
             family,
         )
     }
+    pub fn vehicle_model(&self, seed: usize) -> &Prop {
+        self.catalog
+            .traffic_vehicle(seed)
+            .expect("known original traffic model")
+    }
     pub fn vehicle(&self, commands: &mut Commands, seed: usize) -> Entity {
-        let p = self.choose(vehicle_kind(seed), seed / TRAFFIC_VEHICLE_MODELS.len());
+        let p = self.vehicle_model(seed);
         self.fitted(
             commands,
             p,
-            Vec3::Y * 0.05,
+            crate::vehicle_profiles::FIT_BASE,
             Quat::IDENTITY,
-            Vec3::new(1.85, 1.65, 3.8),
+            crate::vehicle_profiles::FIT_SIZE,
             "traffic",
         )
     }
@@ -565,13 +570,6 @@ pub fn dress_city(commands: &mut Commands, art: &PropArt, city: &rr_content::cit
     }
 }
 
-const TRAFFIC_VEHICLE_MODELS: [&str; 6] =
-    ["hatchback", "sedan", "sports_car", "taxi", "van", "pickup"];
-
-fn vehicle_kind(seed: usize) -> &'static str {
-    TRAFFIC_VEHICLE_MODELS[seed % TRAFFIC_VEHICLE_MODELS.len()]
-}
-
 pub(crate) fn vehicle_is_pickup(seed: usize) -> bool {
-    vehicle_kind(seed) == "pickup"
+    rr_content::props::traffic_builder(seed) == "pickup"
 }

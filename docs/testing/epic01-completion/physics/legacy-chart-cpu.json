@@ -1,0 +1,39 @@
+[
+  {
+    "mode": "stock",
+    "flags": {},
+    "elapsed_s": 15.177223311038688,
+    "cpu_s": 33.362637,
+    "cases": 18
+  },
+  {
+    "mode": "old-limits",
+    "flags": {
+      "RR_OLD_LIMITS": "1"
+    },
+    "elapsed_s": 16.465961918001994,
+    "cpu_s": 37.75871799999999,
+    "cases": 18
+  },
+  {
+    "mode": "old-limits-se3",
+    "flags": {
+      "RR_OLD_LIMITS": "1",
+      "RR_CCD_COHERENT": "1"
+    },
+    "elapsed_s": 16.420648608997,
+    "cpu_s": 40.640204000000004,
+    "cases": 18
+  },
+  {
+    "mode": "old-limits-se3-pgs8",
+    "flags": {
+      "RR_OLD_LIMITS": "1",
+      "RR_CCD_COHERENT": "1",
+      "RR_PGS_COMPAT": "1"
+    },
+    "elapsed_s": 15.875177870038897,
+    "cpu_s": 38.190267,
+    "cases": 18
+  }
+]

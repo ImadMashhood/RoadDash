@@ -1,0 +1,8 @@
+
+running 3 tests
+test vehicle_profiles::tests::every_authored_profile_is_solid_inside_the_original_forecast_envelope ... ignored, requires explicitly selected local draft geometry; ADR229 release/art gate
+test vehicle_profiles::tests::glazing_slope_produces_an_upward_normal_without_a_force_system ... ignored, requires explicitly selected local draft geometry; ADR229 release/art gate
+test vehicle_profiles::trajectory_tests::authored_and_box_full_body_contact_clearance_energy_and_recovery_matrix ... ignored, requires explicitly selected local draft geometry; ADR229 release/art gate
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 598 filtered out; finished in 0.00s
+

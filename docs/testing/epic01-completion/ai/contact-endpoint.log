@@ -1,0 +1,17 @@
+
+running 1 test
+AI-ENGAGE id=1 weapon=Some(Chain) initial_serial=0 attempts=1 confirmed=true gap=0.4146881 lane=1.8325992 speeds=38.8889/39.051525 decisions=NearbyStrike/Race
+AI-ENGAGE id=1 weapon=None initial_serial=0 attempts=1 confirmed=false gap=0.8470764 lane=1.261734 speeds=38.219265/38.51427 decisions=NearbyStrike/Race
+
+thread 'game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events' (1875114) panicked at src/racer_ai_tests.rs:758:9:
+assertion failed: attempts > 0 && confirmed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 0.38s
+

@@ -1,0 +1,17 @@
+E..........
+======================================================================
+ERROR: test_audit (unittest.loader._FailedTest.test_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_audit
+Traceback (most recent call last):
+  File "/usr/lib64/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/imad/Documents/ChatGPT/RoadRash/tools/test_audit.py", line 2, in <module>
+    from audit import permitted, permitted_dependency, metadata
+ImportError: cannot import name 'permitted' from 'audit' (/usr/lib64/python3.14/site-packages/audit.py)
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.155s
+
+FAILED (errors=1)

@@ -95,6 +95,25 @@ class RoadmapTests(unittest.TestCase):
         for id,line in open_tasks.items():
             item=tracking['tasks'][id]
             self.assertIn(f"[Ticket #{item['issue_number']}]({item['url']})",line)
+        completed=tracking.get('completed_task_ownership',{})
+        self.assertTrue(set(completed).isdisjoint(open_tasks))
+        verified={m[2] for line in text.splitlines()
+                  for m in [sync.TASK.match(line)] if m and m[1]=='x'}
+        self.assertTrue(set(completed).issubset(verified))
+        self.assertEqual(tracking['counts']['verified_complete'],len(verified))
+        self.assertEqual(tracking['counts']['open_requirements'],len(open_tasks))
+        self.assertEqual(tracking['counts']['work_packages'],len(tracking['work_packages']))
+        completed_packages=tracking.get('completed_work_packages',[])
+        completed_assignments=[id for package in tracking['work_packages']+completed_packages
+                               for id in package.get('completed_task_ids',[])]
+        self.assertEqual(len(completed_assignments),len(set(completed_assignments)))
+        self.assertEqual(set(completed_assignments),set(completed))
+        for package in tracking['work_packages']+completed_packages:
+            for id in package.get('completed_task_ids',[]):
+                item=completed[id]
+                self.assertEqual(item['issue_number'],package['number'])
+                self.assertTrue(item['completed_date'])
+                self.assertTrue((ROOT/item['evidence']).is_file())
 
     def test_consolidation_preserves_ownership_and_explicit_replacements(self):
         tracking=json.loads((ROOT/'docs/roadmap/GITHUB_TRACKING.json').read_text())
@@ -104,16 +123,19 @@ class RoadmapTests(unittest.TestCase):
         blockers=[p for p in packages if p.get('role')=='blocker']
         self.assertEqual({p['part']for p in epics},{f'{n:02}'for n in range(1,17)})
         self.assertEqual(len(epics),16)
-        self.assertEqual({p['number']for p in blockers},{68,83})
+        completed_packages=tracking.get('completed_work_packages',[])
+        completed_blockers=[p for p in completed_packages if p.get('role')=='blocker']
+        self.assertEqual({p['number']for p in blockers+completed_blockers},{68,83})
         for epic in epics:
             self.assertTrue(set(epic['task_ids']).issubset(placement[epic['part']]['task_ids']))
         active={p['number']for p in packages}
         retired=tracking['retired_work_packages']
         self.assertTrue(active.isdisjoint(p['number']for p in retired))
         old_ids={id for p in retired for id in p['task_ids']}
-        self.assertEqual(old_ids,{id for p in epics for id in p['task_ids']})
+        self.assertEqual(old_ids,{id for p in epics for id in p['task_ids']+p.get('completed_task_ids',[])})
+        ownership=tracking['tasks']|tracking.get('completed_task_ownership',{})
         for old in retired:
-            successors={tracking['tasks'][id]['issue_number']for id in old['task_ids']}
+            successors={ownership[id]['issue_number']for id in old['task_ids']}
             self.assertEqual(successors,set(old['successor_issue_numbers']))
             self.assertEqual(old['github_state_reason'],'not_planned')
         self.assertEqual(tracking['consolidation']['requirements_completed'],0)

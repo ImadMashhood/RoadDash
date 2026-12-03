@@ -71,14 +71,16 @@ Fedora:
 sudo dnf install gcc-c++ pkgconf-pkg-config libX11-devel libXi-devel libXcursor-devel libXrandr-devel libXinerama-devel libxkbcommon-devel alsa-lib-devel systemd-devel
 ```
 
-Keyboard bindings can be supplied through `ROADDASH_BINDINGS=/path/to/input.json` using the validated [input schema](content/input.json). Features: `offline` + `devtools` + `parallel_physics` by default, minimal serial `--no-default-features --features offline` (add `parallel_physics` to retain multicore solving), optional `--features debug_physics`. This branch includes player-hosted online races; Internet/NAT and production acceptance remain open. See the [multiplayer integration report](docs/testing/online-pass/README.md). [Architecture and developer guide](docs/ARCHITECTURE.md).
+Keyboard bindings can be supplied through `ROADDASH_BINDINGS=/path/to/input.json` using the validated [input schema](content/input.json). Features: `offline` + `devtools` + `parallel_physics` + `netplay` by default. A serial offline build uses `--no-default-features --features offline`; add `parallel_physics` for multicore solving or `netplay` for the real network transport. `debug_physics` enables collider visualization. Offline builds omit multiplayer transport, discovery, NAT and live voice workers. This branch includes player-hosted online races; Internet/NAT and production acceptance remain open. See the [multiplayer integration report](docs/testing/online-pass/README.md). [Architecture and developer guide](docs/ARCHITECTURE.md).
+
+Set `ROADDASH_QUALITY=low`, `medium` or `high` for reproducible presentation budgets. High preserves the existing defaults; lower presets reduce MSAA, shadow resolution/distance and volumetric cloud work. Collision, simulation and population remain authoritative at every preset. Explicit existing cloud/shadow overrides take precedence. These budgets do not establish a measured FPS target.
 
 The Linux build uses X11 (and XWayland on Wayland desktops). Windows and macOS are supported by the engine, but have not yet been runtime-tested for this project.
 
 Review the new course with `cargo run -- --metro-survey`; inspect its manifest with `cargo run -- --inspect-metropolis`. Review legacy facade transitions with `ROADDASH_TRACK=valley cargo run -- --lod-survey` or `ROADDASH_TRACK=city cargo run -- --lod-survey`. [Implementation and native evidence](docs/testing/facade-lod/README.md).
 
 Physics uses Rapier's parallel island solver by default. To compare the serial backend,
-run `cargo run --release --locked --no-default-features --features offline,devtools`.
+run `cargo run --release --locked --no-default-features --features offline,devtools,netplay`.
 This changes scheduling, not body/joint/substep tuning. [Benchmarks and limits](docs/testing/parallel-physics/README.md).
 
 Course loading now reuses exact terrain queries, uses eight material jobs during
@@ -203,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**260 verified tasks complete; 392 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**268 verified tasks complete; 384 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -223,8 +225,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 260 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 83 open |
+| [00](#part-00) | Completed and verified foundations | 268 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 75 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -254,6 +256,28 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Completed and verified tasks</summary>
+
+<details>
+<summary>Epic 01 verified core corrections</summary>
+
+- [x] **ARCH-001** Isolate `client`, pure `sim`, `physics`, authoritative `server`, typed `content`, and developer `tools` responsibilities; clients never adjudicate hits/results from reported transforms. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-002** Define stable bike/rider/weapon/track IDs, cosmetic-versus-physics IDs, schema versions, validators, and migration-safe saves/protocols. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-003** Define `AttackIntent`, `AttackResolved`, `CrashStarted`, `RecoveryCompleted`, racer-level `RaceFinished`, and `PoliceBusted` contracts with IDs/ticks and single-result semantics. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **ARCH-007** Tick/control simulation at 60 Hz, AI perception at 5-15 Hz, interpolate independently, and use explicit adapter-observed components/events rather than renderer or animation authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **P01-003** Split the single-crate prototype into client/server/core/vehicle/combat/race/AI/content/network/tools responsibilities, with a plugin per subsystem and conventional commit rules. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **P01-004** Keep pure simulation independent of UI/rendering; isolate the physics adapter, presentation, typed content, dev tools, and later server authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **P01-006** Add action mapping/input contexts, stable content IDs, schema versions, and the intent -> simulation -> authoritative event -> presentation contract. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **P01-007** Add `devtools`, `debug_physics`, `offline`, and `netplay` feature boundaries and reproducible quality modes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+</details>
+
 
 <details>
 <summary>Rider selection and verified menu artwork</summary>
@@ -802,9 +826,11 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>83 remaining requirements — expand checklist</summary>
+<summary>75 remaining requirements — expand checklist</summary>
 
-[Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixes nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. All 81 epic requirements and the two separate physics blockers retain their open acceptance gates; [workstream coverage](docs/testing/epic01-2026-12-02/VERIFICATION.md) records the remaining implementation, native, human, platform and performance work.
+[Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
+
+[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Eight definition requirements are verified in Part 00; 73 epic requirements and the two separate physics blockers remain in Part 01. Default/offline application suites pass every test except the enabled high-speed anchor bound; strict feature checks and core/content tests pass. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
 
 - [ ] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the locked workspace test remains red; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68).
 
@@ -914,17 +940,9 @@ Part01 runtime review: measured vehicle contact observations and low-speed solid
 
 #### Carried-forward requirements — still unfinished
 
-- [ ] **ARCH-001** Isolate `client`, pure `sim`, `physics`, authoritative `server`, typed `content`, and developer `tools` responsibilities; clients never adjudicate hits/results from reported transforms. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **ARCH-002** Define stable bike/rider/weapon/track IDs, cosmetic-versus-physics IDs, schema versions, validators, and migration-safe saves/protocols. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **ARCH-003** Define `AttackIntent`, `AttackResolved`, `CrashStarted`, `RecoveryCompleted`, racer-level `RaceFinished`, and `PoliceBusted` contracts with IDs/ticks and single-result semantics. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **ARCH-007** Tick/control simulation at 60 Hz, AI perception at 5-15 Hz, interpolate independently, and use explicit adapter-observed components/events rather than renderer or animation authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P01-003** Split the single-crate prototype into client/server/core/vehicle/combat/race/AI/content/network/tools responsibilities, with a plugin per subsystem and conventional commit rules. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P01-004** Keep pure simulation independent of UI/rendering; isolate the physics adapter, presentation, typed content, dev tools, and later server authority. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P01-006** Add action mapping/input contexts, stable content IDs, schema versions, and the intent -> simulation -> authoritative event -> presentation contract. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P01-007** Add `devtools`, `debug_physics`, `offline`, and `netplay` feature boundaries and reproducible quality modes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-010** Validate a native Fedora/NVIDIA launch, Windows launch, and 100 pause/reset cycles without state corruption. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-011** **Exit gate:** independent 60 Hz ticks are measured, both platform launches are verified, and the required CI matrix passes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
@@ -946,7 +964,7 @@ Part01 runtime review: measured vehicle contact observations and low-speed solid
 
 ## Animation production — complete reference-to-game pipeline
 
-**Status: unfinished.** The authored rider/bike, seat/contact reference pose and connected visual joints are a starting point. They are not a complete animation library. This work is split into **Part 02: study, create and approve keyframes**, then **Part 03: animate, interpolate and integrate them**. The latest user request starts Part 02 now; remaining Part 01 crash choreography is represented by draft candidates, with its acceptance still open. Buildings, props, NPCs/landscape, weapons and police follow this animation work.
+**Status: unfinished.** The authored rider/bike, seat/contact reference pose and connected visual joints are a starting point. They are not a complete animation library. This work is split into **Part 02: study, create and approve keyframes**, then **Part 03: animate, interpolate and integrate them**. The current request finishes Part 01 before another major part starts. Existing keyframe drafts remain available; Part 01 crash choreography acceptance is still open. Buildings, props, NPCs/landscape, weapons and police follow this animation work.
 
 The player handling already feels right: preserve it. Motion must express gradual steering, grounded movement and readable contact without driving authoritative physics from cosmetic poses. Keep the accepted passive ragdoll as the regression fixture. Any active recovery is a separate, bounded, tested option.
 

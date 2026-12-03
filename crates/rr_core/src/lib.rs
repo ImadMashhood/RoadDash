@@ -4,6 +4,7 @@ pub mod civilian;
 pub mod comfort;
 pub mod contact;
 pub mod crash;
+pub mod events;
 pub mod frontend;
 pub mod guardrails;
 pub mod original_crash;
@@ -19,7 +20,8 @@ use serde::{Deserialize, Serialize};
 
 pub const SIMULATION_HZ: f64 = 60.0;
 pub const SAVE_SCHEMA_VERSION: u32 = 1;
-pub const PROTOCOL_SCHEMA_VERSION: u32 = 1;
+/// Compatibility name for the actual wire version; changing this alias does not migrate packets.
+pub const PROTOCOL_SCHEMA_VERSION: u32 = online::PROTOCOL;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Phase {
@@ -331,3 +333,7 @@ pub mod online;
 pub mod pedestrian_crossing;
 
 pub mod landscape;
+
+pub mod crash_thresholds;
+
+pub mod reference_calibration;

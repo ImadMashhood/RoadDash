@@ -10,7 +10,7 @@ import unittest
 
 
 class ReceiptGateTests(unittest.TestCase):
-    def run_fixture(self, report=None, *, segment=False, case='race'):
+    def run_fixture(self, report=None, *, segment=False, case='race', timing=False, authority=False):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / 'tools').mkdir()
@@ -23,8 +23,12 @@ class ReceiptGateTests(unittest.TestCase):
             binary.chmod(0o755)
             command = [sys.executable, str(runner), '--binary', str(binary),
                        '--case', case, '--frames', '180']
+            if authority:
+                command += ['--authority-ticks', '180']
             if segment:
                 command.append('--segment')
+            if timing:
+                command.append('--timing-lines')
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             receipt = next(root.glob('docs/testing/issue26-racer-ai/*/receipt.json'))
             return result.returncode, json.loads(receipt.read_text())
@@ -51,6 +55,51 @@ class ReceiptGateTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertTrue(receipt['segment_passed'])
         self.assertFalse(receipt['completed'])
+
+    def test_finish_flag_does_not_replace_start_and_solid_braking_evidence(self):
+        for report in [{'frames': 400, 'completed': True},
+                       {'frames': 400, 'completed': True, 'timing_complete': True}]:
+            code, receipt = self.run_fixture(report, timing=True)
+            self.assertNotEqual(code, 0)
+            self.assertFalse(receipt['timing_complete'])
+
+    def test_complete_timing_receipt_rejects_ghosting_rescue_or_changed_result(self):
+        proof = dict(start_frame=10, finish_frame=200, finish_seconds=120., finish_place=3,
+                     runout_complete=True, finish_retained=True, solid_after_finish=True,
+                     maximum_rescues=0, route=0,
+                     official_finish=dict(racer=0, on_foot=False, place=3, elapsed_seconds=120.,
+                                          stamp=dict(epoch=0, tick=300, sequence=20)))
+        report = dict(frames=400, completed=True, timing_complete=True, timing_proof=proof)
+        code, receipt = self.run_fixture(report, timing=True)
+        self.assertEqual(code, 0)
+        self.assertTrue(receipt['timing_complete'])
+        for field, invalid in [('start_frame', None), ('solid_after_finish', False),
+                               ('finish_retained', False), ('maximum_rescues', 1), ('route', 1),
+                               ('official_finish', None),
+                               ('official_finish', dict(proof['official_finish'], place=4)),
+                               ('official_finish', dict(proof['official_finish'], racer=1))]:
+            code, _ = self.run_fixture(dict(report, timing_proof=dict(proof, **{field: invalid})), timing=True)
+            self.assertNotEqual(code, 0, field)
+
+    def test_authority_window_requires_every_actual_tick_and_valid_fields(self):
+        trace = dict(version=1, algorithm='FNV-1a64; test', requested_ticks=180,
+                     complete=True, truncated=False, simulation_stopped=False,
+                     gaps=0, duplicate_keys=0, missing_ids_or_bodies=0, nonfinite_fields=0,
+                     work_observed_ticks=180, field_coverage=['test field'], exclusions='test limits',
+                     first_tick=450, last_tick=629,
+                     ticks=[dict(index=i, tick=450+i, digest='0123456789abcdef', records=16) for i in range(180)])
+        report = dict(frames=20, completed=False, authority_digest=trace)
+        code, receipt = self.run_fixture(report, authority=True)
+        self.assertEqual(code, 0)
+        self.assertTrue(receipt['authority_complete'])
+        for key, invalid in [('complete',False),('gaps',1),('duplicate_keys',1),
+                             ('truncated',True),('missing_ids_or_bodies',1),('nonfinite_fields',1),
+                             ('ticks',trace['ticks'][:-1]),('last_tick',630),('work_observed_ticks',179),
+                             ('ticks',[dict(tick,index=99) if i==30 else tick for i,tick in enumerate(trace['ticks'])])]:
+            code, _ = self.run_fixture(dict(report,authority_digest=dict(trace,**{key:invalid})),authority=True)
+            self.assertNotEqual(code,0,key)
+        code, _ = self.run_fixture(dict(frames=180,completed=True),authority=True)
+        self.assertNotEqual(code,0)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,47 @@
+
+running 1 test
+HEADLESS_RECOVERY rig=true stage=Falling elapsed=4.816674 watch=StandUpWatch { blocked: Some(2.9999979), retry: 0.18333334 } wasted=Some(RecoveryBlocked) torso=Some(104v0) pose=Some(Transform { translation: Vec3(317.45743, 0.16970718, 6.2572117), rotation: Quat(0.705473, 0.08875262, -0.05939938, 0.7006444), scale: Vec3(1.0, 1.0, 1.0) }) velocity=Some(Velocity { linear: Vec3(0.00047637103, -0.0013232648, 0.0005552163), angular: Vec3(-0.0020536738, 0.00040579954, -0.0014979256) }) sleeping=Some(false) brain=Some((CrashControl { state: Resting, age: 5.7166862, activation: 0.0, severity: 0.18296881, quiet: 4.066664 }, true)) pilot=Some((Recovery { phase: Rest, age: 5.7000194, attempts: 2, direction: 1.0, work: 79.60661084152713, elapsed: 0.0, best: -0.99974567, cooldown: 0.0, progress: 0.0, quiet: 4.3500013 }, true, true))
+HEADLESS_BODIES count=17 finite=true
+HEADLESS_BODY (104v0, 0, Transform { translation: Vec3(317.45743, 0.16970718, 6.2572117), rotation: Quat(0.705473, 0.08875262, -0.05939938, 0.7006444), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.00047637103, -0.0013232648, 0.0005552163), angular: Vec3(-0.0020536738, 0.00040579954, -0.0014979256) }))
+HEADLESS_BODY (105v0, 0, Transform { translation: Vec3(317.59143, 0.1713309, 6.7901006), rotation: Quat(0.6984144, 0.12572195, -0.08360119, 0.69958717), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.00091091194, -7.2873663e-6, 0.0009986147), angular: Vec3(0.005818619, 0.00063213945, -0.005305648) }))
+HEADLESS_BODY (106v0, 0, Transform { translation: Vec3(317.39264, 0.14989759, 5.813667), rotation: Quat(0.70522535, 0.052414495, -0.05261153, 0.7050831), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.00016220137, -9.123078e-5, -0.0012118848), angular: Vec3(-0.008059174, -3.1432744e-6, -0.0010786519) }))
+HEADLESS_BODY (107v0, 0, Transform { translation: Vec3(316.999, 0.11351177, 6.414734), rotation: Quat(0.72306776, 0.2971697, -0.08443687, 0.6178459), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.0005181534, -0.00021048984, 0.0015186464), angular: Vec3(-0.0071027013, 0.0063617015, 0.011654093) }))
+HEADLESS_BODY (108v0, 0, Transform { translation: Vec3(316.7556, 0.098395966, 6.0839753), rotation: Quat(0.6777057, 0.30237818, -0.063273646, 0.6672923), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.0006482351, 9.114012e-5, -0.00085428637), angular: Vec3(-0.008832302, -1.5513889e-6, 0.0067022364) }))
+HEADLESS_BODY (109v0, 0, Transform { translation: Vec3(317.97437, 0.23667417, 6.3140006), rotation: Quat(0.24048313, -0.009312682, 0.44804734, 0.86100805), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.002316299, -0.0005982478, -0.012301528), angular: Vec3(-0.117375664, 0.04728732, 0.034192722) }))
+HEADLESS_BODY (110v0, 0, Transform { translation: Vec3(318.15897, 0.10984245, 6.4300013), rotation: Quat(-0.53820837, -0.3616875, 0.26463246, 0.7137813), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.0006211919, -0.0009250766, -0.0041565225), angular: Vec3(-0.037044484, 0.070472285, -0.029357864) }))
+HEADLESS_BODY (111v0, 0, Transform { translation: Vec3(317.07117, 0.1242315, 5.514239), rotation: Quat(0.6505392, 0.2907821, -0.14435211, 0.6865909), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.00042380812, -0.00020580228, -0.0006481348), angular: Vec3(-0.007468879, -0.0020808985, -0.005617392) }))
+HEADLESS_BODY (112v0, 0, Transform { translation: Vec3(316.7857, 0.1383354, 5.1348433), rotation: Quat(0.7424854, 0.26696184, -0.18465374, 0.58596057), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.006138407, 0.001955216, -0.0029004284), angular: Vec3(0.0015252037, 0.0208107, 0.007267365) }))
+HEADLESS_BODY (113v0, 0, Transform { translation: Vec3(317.63715, 0.124340065, 5.443107), rotation: Quat(0.65514374, -0.18616027, 0.1235205, 0.7217158), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.0025188576, -2.6284608e-5, -0.0015851968), angular: Vec3(0.0008070524, -0.011186716, -0.0043469453) }))
+HEADLESS_BODY (114v0, 0, Transform { translation: Vec3(317.8427, 0.14780597, 5.0168967), rotation: Quat(0.76247305, -0.1639454, 0.15181465, 0.6072142), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.0026478404, -0.0006576079, 0.004610512), angular: Vec3(0.0020405028, 0.061743557, 0.0066790152) }))
+HEADLESS_BODY (116v0, 0, Transform { translation: Vec3(317.4174, 0.15884988, 6.0115247), rotation: Quat(0.6659121, 0.042198963, -0.020994501, 0.7445399), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.0011242871, 0.00027316491, 0.00047885565), angular: Vec3(-8.754425e-5, 0.009840322, -0.00043802534) }))
+HEADLESS_BODY (117v0, 0, Transform { translation: Vec3(316.63254, 0.06115275, 5.8595123), rotation: Quat(0.6011117, 0.32050782, -0.033251096, 0.7313233), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.010775252, -0.00061371864, 0.002923863), angular: Vec3(0.0069442787, 0.10740862, -0.03406626) }))
+HEADLESS_BODY (118v0, 0, Transform { translation: Vec3(318.13535, 0.055744734, 6.6802793), rotation: Quat(-0.6554674, -0.36430627, 0.18664202, 0.63467187), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(0.020813517, 0.0014696592, -0.0023310964), angular: Vec3(0.054692812, 0.067312814, -0.02278006) }))
+HEADLESS_BODY (119v0, 0, Transform { translation: Vec3(316.6666, 0.144548, 4.9431496), rotation: Quat(0.921845, 0.11235821, -0.16889188, 0.3302317), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.00022978151, 0.00036143578, 0.00012523918), angular: Vec3(0.0008874593, 0.00028538716, 0.0017210089) }))
+HEADLESS_BODY (120v0, 0, Transform { translation: Vec3(317.92252, 0.15393706, 4.8074536), rotation: Quat(0.92200553, -0.039921187, 0.09979396, 0.37195867), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(-0.003621939, 0.00020565376, 0.0015637563), angular: Vec3(0.010057916, 0.000605825, 0.023723055) }))
+HEADLESS_BODY (115v0, 1, Transform { translation: Vec3(317.50012, 0.6471669, 5.873829), rotation: Quat(0.028995305, -0.011222538, 0.79002374, 0.6122874), scale: Vec3(1.0, 1.0, 1.0) }, Some(Velocity { linear: Vec3(9.9687975e-5, 0.0004891777, 0.00021760925), angular: Vec3(0.00023776811, -0.00019393368, 0.0002691626) }))
+HEADLESS_GROUND entity=104v0 active=true solvers=3 normal=Vec3(0.0, 1.0, 0.0)
+HEADLESS_GROUND entity=105v0 active=true solvers=3 normal=Vec3(-0.00035598633, 0.9999998, 0.00035598633)
+HEADLESS_GROUND entity=106v0 active=true solvers=4 normal=Vec3(0.0, 1.0, 0.0)
+HEADLESS_GROUND entity=107v0 active=true solvers=3 normal=Vec3(0.00053753576, 0.9999998, 0.0)
+HEADLESS_GROUND entity=108v0 active=true solvers=3 normal=Vec3(0.00052229036, 0.9999998, 0.00031030786)
+HEADLESS_GROUND entity=110v0 active=true solvers=2 normal=Vec3(-0.00032442572, 0.99999994, -0.00016221286)
+HEADLESS_GROUND entity=111v0 active=true solvers=2 normal=Vec3(0.00051749835, 0.9999999, 0.00015363233)
+HEADLESS_GROUND entity=113v0 active=true solvers=2 normal=Vec3(0.00025833095, 0.9999999, 0.00025833095)
+HEADLESS_GROUND entity=117v0 active=true solvers=3 normal=Vec3(-0.0010629739, 0.9999994, -0.00026224)
+HEADLESS_GROUND entity=118v0 active=true solvers=3 normal=Vec3(-0.00030577695, 1.0, 0.0)
+HEADLESS_GROUND entity=119v0 active=true solvers=2 normal=Vec3(0.0, 1.0, 0.0)
+HEADLESS_GROUND entity=120v0 active=true solvers=2 normal=Vec3(0.0, 1.0, 0.0)
+HEADLESS_GROUND entity=115v0 active=true solvers=1 normal=Vec3(0.0, 1.0, 0.0)
+
+thread 'actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources' (1958386) panicked at src/actors.rs:364:13:
+real recovery did not complete: rig=true, stages=[true, false, false, false], final=Falling
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources ... FAILED
+
+failures:
+
+failures:
+    actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 3.13s
+

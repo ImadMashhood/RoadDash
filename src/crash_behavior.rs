@@ -121,7 +121,7 @@ pub fn stagger(
     mut commands: Commands,
     time: Res<Time<Fixed>>,
     race: Res<Race>,
-    art: Res<crate::world::Art>,
+
     context: ReadRapierContext,
     mut riders: Query<(
         Entity,
@@ -158,9 +158,8 @@ pub fn stagger(
         rider.drive_intent.steer = steer;
         rider.raw_steer = steer;
         if release {
-            crate::recovery::crash(
+            crate::recovery::crash_physical(
                 &mut commands,
-                &art,
                 entity,
                 &mut rider,
                 &mut recovery,
@@ -228,7 +227,7 @@ fn comparison(
     mut commands: Commands,
     mut c: ResMut<Compare>,
     mut race: ResMut<Race>,
-    art: Res<crate::world::Art>,
+
     context: ReadRapierContext,
     mut riders: Query<(
         Entity,
@@ -270,9 +269,8 @@ fn comparison(
         }
     }
     if action == 8 && !recovery.active_crash_behavior {
-        crate::recovery::crash(
+        crate::recovery::crash_physical(
             &mut commands,
-            &art,
             entity,
             &mut rider,
             &mut recovery,
@@ -290,9 +288,8 @@ fn comparison(
         commands
             .entity(entity)
             .insert(crate::biomechanics::reactions::FrontalRelease);
-        crate::recovery::crash(
+        crate::recovery::crash_physical(
             &mut commands,
-            &art,
             entity,
             &mut rider,
             &mut recovery,

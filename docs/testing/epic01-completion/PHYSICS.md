@@ -1,0 +1,519 @@
+# Epic 01 physical compatibility completion — 2026-12-02
+
+## REG-STATIC-01: source of divergence and correction
+
+The static-world fixture initially reported 1.611353 m translation and 2.058868
+rad rotation divergence between explicit Fixed bodies and identical parentless
+static colliders. All contact, CCD, ground-ray, exclusion and 3-versus-1 body
+count assertions remained active.
+
+A minimal original raw-Rapier0.36.1 probe isolated the cause. With identical
+collider insertion order both representations have exact zero translation
+divergence. With Bevy's actual orders (explicit: rider/barrier/ground;
+parentless: barrier/ground/rider), the raw probe exactly reproduces the first
+wall-contact state at tick24 and later diverges by1.62m. Thus the root cause is
+archetype-dependent backend collider identity/contact-side order, not a need
+to reintroduce thousands of static rigid bodies.
+
+ADR226 authorizes a narrow same-version Apache-2.0 `bevy_rapier3d0.37.0` source
+patch: sort pending collider initialization by public live Entity index before
+allocating backend handles. Root Cargo.lock changes only this package from
+registry to the exact local source; no dependency version changes. All original
+source/runtime author notices are retained; no example/media assets are copied.
+See `vendor/bevy_rapier3d-0.37.0/PATCHES.md` and archived upstream license.
+
+An initial opaque `Entity::to_bits()` ordering reversed allocation direction
+and changed rig contact convergence, exposing an extra Linux hinge failure.
+That candidate was rejected. Public `Entity::index_u32()` preserves authored
+allocation direction; wall/ejection/hinge observations match the former Linux
+control again. No solver, joint, mass, motor, muscle, CCD flag or rig setting
+is retuned.
+
+Index ordering makes all240 compared orientations bit-identical, and all
+translation/linear/angular differences zero. The former `2*acos(abs(dot))`
+angular metric nevertheless reports0.001196rad for identical non-perfect-unit
+quaternions. The corrected relative-quaternion atan2 metric measures actual
+orientation independently of tiny f32 norm drift. Explicit finite and near-unit
+norm assertions reject invalid states. The same0.001rad tolerance and all
+physical/contact/CCD assertions remain unchanged. Added regressions require
+identical hemisphere-equivalent rotations to give zero, a real0.01rad turn to
+remain above the existing threshold, and a0.5-norm quaternion to fail.
+
+The source-built minimal Bevy fixture and the two math regressions pass3/3,
+with240/240 bit-identical orientations. The coordinator's final whole-tree
+Rust/native checks remain separate.
+
+[Raw source](physics/raw_static_probe.rs), [probe manifest](physics/raw_static_probe.Cargo.toml),
+[raw ordering results](physics/raw-static-order.txt),
+[actual adapter handles/first divergence](physics/static-initialization-order.txt),
+[before angular correction](physics/static-index-before-angle-fix.txt),
+[three passing corrected checks](physics/static-index-and-relative-angle.txt).
+
+## REG-RAGDOLL-01: still requires a physical correction
+
+Stable index initialization alone does not resolve high-speed anatomical
+ejection: peak anchor error0.1662408m and limit excess0.19046322rad still exceed
+the unchanged0.05m/0.10rad assertions. The Linux wall and hinge controls remain
+within their original gates. Windows additionally exposes hinge/wall variation
+in its prior registry build; no threshold was relaxed.
+
+A lab-only diagnostic compared existing eight-extra-substep semantics to the
+new eight-extra-PGS API, with/without context CCD. No combination passes every
+wall/high-ejection/hinge gate, so none is integrated. Production solver and CCD
+settings remain unchanged.
+
+[ejection control](physics/ejection-index-sorted.txt),
+[hinge control](physics/hinge-index-sorted.txt),
+[diagnostic matrix](physics/compatibility-matrix.txt).
+
+## Rejected coherent-CCD prototype
+
+An isolated same-binary experiment copied the already-pinned Apache-2.0 Rapier
+0.36.1 source under `/tmp` and changed only CCD pose clamping. It snapshots the
+original desired poses and applies the earliest impact fraction to each
+persistent dynamic island, retaining velocities/settings and consistent sensor
+cutoff fractions. It excludes fixed/kinematic bodies and uses persistent
+connectivity, never the global awake bucket. No repository Rapier dependency or
+production backend source was changed.
+
+The experiment isolates the anchor-stretch mechanism, but **fails acceptance**:
+
+| Selected rig scenario | Stock anchor / limit | Coherent CCD anchor / limit |
+| --- | --- | --- |
+| High-speed ejection |0.166241m /0.190463rad |0.003717m /0.259701rad |
+| Wall |0.008089m /0.045158rad |0.001220m /0.377673rad |
+| Hinge stress |0.007670m /0.009550rad |0.001989m /0.087519rad |
+
+All states remain finite and peak mechanical energy stays bounded. However,
+angular-limit convergence worsens and the baseline wall/high-ejection limit
+behavior also deteriorates. The baseline high-speed case is awake at900ticks
+in both stock and candidate; this is not claimed as a new sleep regression.
+The candidate is rejected and no solver, CCD, joint or muscle tuning is applied
+to disguise its failures.
+
+[Same-binary stock measurements](physics/control-ccd.json),
+[candidate measurements](physics/coherent-ccd.json),
+[exact rejected local patch](physics/coherent-ccd-rejected.patch),
+[package/probe provenance and veto](physics/coherent-probe-provenance.json).
+The patch is research evidence, **not** a production patch or approved option.
+
+REG-RAGDOLL-01 remains a real blocker: the existing backend/angular constraints
+do not meet the accepted bounds, and neither the compatibility matrix nor a
+coherent-CCD correction preserves all control gates. Any next backend/solver
+change requires separate physical evidence and the same unchanged assertions.
+No known-regression assertion was weakened or disabled.
+
+## Final bounded comparisons: rigid SE(3) correction and prior PGS8 mapping
+
+A stronger experiment selects the earliest TOI witness in each persistent
+dynamic component and applies one left rigid transform
+`hit_pose * inverse(solved_next_pose)` to every solved next pose. This preserves
+all solved relative joint poses rather than interpolating each limb separately.
+Single-body components retain the exact stock path; fixed/kinematic bodies are
+not rewound. All settings, masses, joints, velocities and CCD flags remain.
+
+A final causally targeted combination interprets the existing eight-extra-
+iteration request through the newer eight-extra-PGS API rather than eight
+extra solver substeps. This is an explicit numerical semantic change, not an
+assertion that newer PGS work equals the old solver's computational budget.
+The probe changes the builder/setter interpretation without changing ECS
+components/archetype order, avoiding that confound. No arbitrary16/32-value
+search or production tuning is performed.
+
+The exact same final binary ran all18paired900-tick cases in each mode:
+
+| Selected rig scenario | Stock anchor / limit | SE(3) anchor / limit | SE(3) + PGS8 anchor / limit |
+| --- | --- | --- | --- |
+| High ejection |0.166241m /0.190463rad |0.000467m /0.169922rad |0.001003m /0.261760rad |
+| Wall |0.008089m /0.045158rad |0.001704m /0.050965rad |0.001255m /0.492631rad |
+| Hinge |0.007670m /0.009550rad |0.002112m /0.023785rad |0.000473m /0.011429rad |
+
+Both candidates fail the unchanged high-ejection0.10rad limit; the PGS8
+combination also breaks the wall gate. All54measurements are finite. Baseline
+physical measurements are bit-identical between SE(3) and SE(3)+PGS8 after
+excluding the observational wall-time field, because the baseline requests
+zero extras. The SE(3) correction itself still changes baseline trajectories.
+For those two candidates no positive mechanical control exists, so neither is integrated or
+claimed to pass whole-component hazard/penetration/vehicle acceptance.
+
+Observed process CPU for one serialized debug-profile18-case process was
+32.82s stock,30.68s SE(3),39.02s SE(3)+PGS8. Shared-machine load materially
+changes elapsed wall time; these are fixture-process observations, not a
+matched release performance improvement or a RoadDash FPS claim.
+
+[Stock18case measurements](physics/final-stock.json),
+[SE(3)18case measurements](physics/final-se3.json),
+[SE(3)+PGS8 measurements](physics/final-se3-pgs8.json),
+[CPU/flags receipt](physics/final-cpu-comparison.json),
+[SE(3) local patch](physics/witness-se3-local.patch),
+[final rejected combined patch](physics/witness-se3-pgs8-rejected.patch).
+All patches are isolated Apache-2.0 dependency research evidence, not production
+backend options. Repository Rapier remains the original registry0.36.1 package.
+
+## Legacy angular-coordinate compatibility: positive default control, global veto
+
+A final source comparison found an actual semantic mismatch, rather than a new
+numerical value to tune. `biomechanics::coordinates`, the passive resistance and
+lab limits use the accepted `2*asin(q.xyz)` chart. Rapier0.31.0's angular limit
+rows compare quaternion components to `sin(min/2), sin(max/2)`, use `ang_basis`
+Jacobians and the old uncapped positional bias. Installed0.36.1 instead uses a
+centered/wrapped `2*atan2(q_axis,q_w)` limit chart, plain-axis Jacobians and capped
+bias, while angular motor positions still use the sine chart. The charts differ
+under combined-axis rotations. No production measurement or rig was changed to
+hide that difference.
+
+The old source was verified byte-for-byte against the cached0.31.0 crate archive
+SHA256 `68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f`.
+Its Apache2.0 LICENSE is retained verbatim with individual source hashes in the
+[provenance](physics/legacy-chart-source-provenance.json). The archive contains
+no VCS metadata; no commit is invented. The0.36.1 base is the same previously
+recorded registry package/source snapshot. The [three-file local patch](physics/legacy-chart-only.patch)
+restores those three exact old limit semantics under a probe-only switch, across
+scalar/SIMD packing and generic rows. Original source notices remain. This is
+isolated licensed source research, not a production backend option.
+
+One binary ran four18-case paired900-tick modes: stock, old limits only, old
+limits plus the previously measured SE(3) correction, and that combination with
+the existing8-extra request interpreted through the prior PGS mapping. No new
+values, masses, constraints, motors, CCD flags or timestep settings were chosen.
+The stock physical results exactly reproduce the prior control (excluding time).
+
+| Default scenario | Stock anchor / limit | Old limits only | Old limits + SE(3) | Plus existing PGS8 mapping |
+| --- | --- | --- | --- | --- |
+| High ejection |0.166241 /0.190463 |0.108633 /0.026191 |0.002032 /0.016552 |0.002458 /0.091697 |
+| Wall |0.008089 /0.045158 |0.004238 /0.035365 |0.003768 /0.045503 |0.002340 /0.096773 |
+| Hinge |0.007670 /0.009550 |0.004040 /0.006314 |0.004040 /0.006314 |0.000854 /0.005666 |
+
+Old limits alone fail high-ejection anchor and sleep (0/16 at900ticks). The
+combined mode passes the unchanged default bounds and sleeps16/16, including the
+high-ejection case. All72 measurements remain finite and energy-bounded. The
+extra PGS mapping has worse default angular margin, and leaves baseline physics
+bit-identical to the non-PGS combined mode because baseline requests zero extras.
+
+This is **not global acceptance**. The accepted historical velocity-selection
+[0.31 baseline receipt](../../velocity-popin/ragdoll-lab.json) records high-ejection
+anchor0.046063m, limit excess0.219737rad,0/11asleep. Current stock is0.065091m/
+0.312384rad; the combined global experiment worsens it further to0.080050m/
+0.464584rad. It cannot be presented as restoring the accepted baseline.
+
+The actual root's unmodified tests were built through the isolated dependency
+graph and executed against the combined backend: biomechanics19passed (including
+unchanged#68), models13passed, collision16passed, vehicle36passed/one existing
+ignored, solid targets1passed,100high-speed drops1passed, static parity1passed
+with240/240bit-identical rotations. The initial broad static filter selected
+zero tests; the named actual test was then explicitly executed and its receipt
+is archived. These passing suites do not override the baseline/world hazards.
+
+An independently authored [general CCD guard](physics/legacy-chart-ccd-guards.rs)
+checks a lone chassis, three fixed-jointed cuboids translating, a spinning chain
+in a floor/front-wall/ceiling/side-wall corner, and that chain contacting an
+unrelated dynamic target. Initial rigid motion is consistent, with no forces or
+gravity;300steps at1/240s sample all dynamic shapes against all static geometry,
+including32interpolated poses per step. The predeclared penetration cap is0.02m,
+energy cap1.02times initial. Single-body and pure translation match stock exactly;
+all energies remain at most initial and all states are finite. However:
+
+| General guard | Stock worst penetration | Combined worst penetration |
+| --- | ---: | ---: |
+| Spinning jointed corner |0.017810m (pass) |0.025184m (fail) |
+| With unrelated dynamic target |0.018567m (pass) |0.035463m (fail) |
+
+The sampled sweep maxima equal those discrete maxima in these cases;32samples
+cannot prove continuous clearance between samples. The extra penetration itself
+is enough to veto the unchanged witness correction. A hypothetical explicit
+per-joint legacy-coordinate mode and per-body articulated-CCD opt-in could retain
+baseline's modern solver path, and joint-only connected groups would avoid
+contact-island contamination, but activation gates alone do not fix this corner
+hazard. No such production mode is implemented or approved.
+
+The global candidate remains **rejected** despite the positive default causal
+control. No baseline criterion, contact guard or existing assertion is weakened.
+A future coherent articulation CCD algorithm must account for every member's
+hazards, rather than only the selected witness, before a separate decision.
+
+[Four-mode stock](physics/legacy-chart-stock.json),
+[old limits](physics/legacy-chart-old-limits.json),
+[combined](physics/legacy-chart-old-limits-se3.json),
+[combined PGS8](physics/legacy-chart-old-limits-se3-pgs8.json),
+[stock guards](physics/legacy-chart-ccd-guards-stock.json),
+[combined guards](physics/legacy-chart-ccd-guards-old-limits-se3.json),
+[CPU receipt](physics/legacy-chart-cpu.json).
+Process CPU was33.36/37.76/40.64/38.19s respectively; these shared-machine debug
+observations are not release FPS/performance certification. Independent Btrfs
+copy-on-write artifacts avoided the root Cargo lock; no production dependency,
+Cargo.lock, physics source or settings changed for the experiment.
+
+## Handoff
+
+REG-STATIC-01 has a targeted adapter/measurement correction with passing
+physical and math evidence; the coordinator must run final integrated native
+and strict checks. REG-RAGDOLL-01 remains explicitly failing. No rig/body/joint/
+CCD/solver/muscle production settings changed, and no test threshold was
+relaxed or disabled. No task IDs, content/media assets or physics engine
+versions were added. ADR226's same-version adapter source intake is the only
+dependency-source change. The temporary lab probe visibility and ignored test were removed. Rejected
+backend experiments leave production physics numerics untouched. A separately
+authorized renderer-boundary cleanup removes the proven always-None preview
+helmet lookup: the same `shape(s[i])` fallback remains. Its preserved pre-change
+source/hash proof is in `preview-helmet-dead-branch.json`; fresh shared-artifact checks subsequently pass all13 model tests (including
+strict recovery timing and both180-tick zero-error physics traces), renderer-free
+startup/recovery for both rigs, and23 recovery tests. See ACTOR_BOUNDARIES.md and
+KCC_PROPAGATION.md for the separate adapter schedule correction.
+
+
+## Actor boundary initialization controls (ADR234/ADR235)
+
+The noArt physical/presentation split exposed a real backend initialization
+coupling. Pending colliders retained identical part order, but body and joint
+query iteration depended on the archetype sequence. The pre-boundary hinge
+fixture measured angular excess0.009550095; the split measured0.105731726
+against the unchanged0.08 bound. An independent pre-boundary fixture adding
+ADR233's `mark_dirty_trees` produced exactly the same anchor0.007670259 and
+excess0.009550095 with the marker absent/present. This does not implicate the
+accepted KCC schedule correction.
+
+ADR234's empty existing-child-container preservation experiment improved hinge
+excess to0.049916565 and restored bracing, but failed to restore actual backend
+handle mapping and worsened the unchanged wall limit to0.29169583 (>0.10).
+It was rejected and the container insertion was reverted. The exploratory new
+raw-handle-array hypothesis test was archived and replaced by a cross-layout
+physical contract test; no preexisting assertion was altered.
+
+ADR235's canonical body/impulse-joint pending Entity-index order makes backend
+identity and all240 fixed-step articulated positions, rotations and velocities
+independent of client-only metadata/child attachment. The same new test fails
+before canonical ordering and passes afterwards. However, **this control is not
+accepted for production promotion**: unchanged hinge excess remains0.105731726
+and wall worsens to0.33568227. A stable adapter identity alone does not establish
+accepted rig behavior. Multibody initialization and every physical numeric
+setting are unchanged.
+
+A further isolated, same-binary causal control uses the previously documented
+Apache-licensed Rapier0.31 angular-limit semantics only. CCD coherence and PGS
+compatibility flags are explicitly absent. All19 unchanged biomechanics tests
+are executed against the current canonical adapter and temporary backend:
+
+| Mode | Pass/fail | Hinge excess | Wall excess | High-ejection anchor |
+| --- | --- | ---: | ---: | ---: |
+| Modern stock |17/2 |0.105731726 |0.33568227 |Not reached by wall-first assertion |
+| Old limit chart only |18/1 |0.00387536 |0.052673936 |0.16175804 (>0.05) |
+
+The old-chart high ejection sleeps all16 bodies, angular excess0.031487882, and
+still fails the original anchor bound. This is a causal correction candidate for
+the newly exposed angular failures, **not** a completed #68 fix. No old-limit
+backend is integrated in the production graph. Any future mode would require an
+explicit per-joint coordinate-chart field, Modern by default, including proper
+scalar/SIMD lane forwarding; enabling a global flag would alter the baseline and
+is not an acceptable production design.
+
+Receipts: [stock19](initialization-order/canonical-stock-biomechanics.txt),
+[old-chart19](initialization-order/canonical-old-limits-biomechanics.txt), and
+[pre-boundary marker control](initialization-order/pre-boundary-mark-dirty-control.txt).
+The paired same-binary all18-scenario matrix is complete:
+[canonical Modern18](initialization-order/canonical-stock-18.json),
+[global old-chart18](initialization-order/canonical-old-limits-18.json), and
+[CPU receipt](initialization-order/canonical-chart-cpu.json). All36 observations
+are finite. Default high-ejection anchor changes0.10438775→0.16175804, angular
+excess0.124758184→0.031487882; neither mode passes the0.05 anchor bound.
+Default road-tumble angular excess changes0.6278215→0.02570373 and pileup
+0.26237196→0.03854984, all16/240 bodies sleeping in both modes. The global
+old-chart baseline high ejection worsens0.065090716/0.3123844 to
+0.08004999/0.46458444 (anchor/angle); baseline pileup sleepers110→55. Thus the
+global mode is vetoed, irrespective of its correction of the new default angular
+failures. Baseline Modern trajectories have the same measured bounds/sleep counts
+as the earlier stock18; floating summation order changes a few energy totals by
+~1e-11 J and a tied peak-speed part differs, so no bit-identity claim is made.
+
+The test artifact SHA256 is
+`4a745b733a816cadda34af68f79186a2e882a19659368cec77cf385dc2c60e6e`,
+the18-case probe SHA256 is
+`6ac1d8333792e48c00b528b1adfc7ed52a7936c67dbd295a88fa9391dd83afd5`.
+Measured shared-machine process CPU30.80s/38.98s and wall14.19s/15.08s are
+diagnostic receipts, not a release performance guarantee. The private COW target
+and temporary manifest preserve production Cargo.toml/Cargo.lock and backend.
+An explicit per-joint compatibility mode remains a design proposal requiring a
+separate decision and independent Modern-control differential checks.
+
+
+### Combined construction cause control and selected correction
+
+A further independent snapshot reverted ADR235 body/joint sorting, preserved
+`Children` immediately after Candidate and before each original eleven-body
+joint, and removed the transient presentation marker insertion on the physical
+torso. The immediate compatibility wrapper had inserted then removed
+`PendingHuman`; even a transient component transition moves rows in the body
+archetype table. A final-component inventory therefore did not detect the cause.
+No backend limit/CCD/PGS patch was present in this experiment.
+
+The unchanged19 tests pass18, with only the existing high-ejection test failing.
+Hinge anchor/excess return **exactly** to0.007670259/0.009550095. Wall
+anchor/excess0.0019037749/0.08628535 pass both original bounds. Bracing passes.
+High ejection improves anchor0.1662408→0.061644778 but worsens angular
+excess0.19046322→0.44384086; this remains an explicit #68 failure, not an
+accepted crash-response result. All16 bodies sleep. In the complete paired18
+control, baseline all9 anchor/angular/sleep measurements exactly match the
+pre-boundary stock18; default limb-force/torso/hinge measurements also match.
+Default road-tumble excess0.27984524 (prior0.27074516), wall0.08628535
+(prior0.04515809), pileup0.325598 (prior0.89775366), all16/240 bodies sleep.
+No claim of universal trajectory identity is made.
+
+Receipts: [combined unchanged19](initialization-order/combined-constructor-biomechanics.txt),
+[paired18](initialization-order/combined-constructor-18.json),
+[actual handles and raw probe](initialization-order/combined-constructor-probe.txt).
+This snapshot had no presentation requests solely to isolate physical cause;
+production instead uses a genuine typed `PendingHumans` resource queue. The
+immediate wrapper cancels its queued description, while the normal client Update
+consumer attaches the same visuals. Generation-aware pruning in the authoritative
+plugin removes descriptions whose physical bodies have died, including noArt
+operation. No presentation marker is inserted on a physical humanoid body.
+
+ADR235 canonical body/joint initialization changes are fully reverted. Vendored
+adapter runtime changes return to exactly collider ordering and the accepted KCC
+mark-dirty propagation call. The rejected generic layout test was replaced by
+an actual immediate-vs-queued humanoid factory test checking both rigs' backend
+handles and240 fixed-step transforms/velocities without Art. Fresh integrated
+factory/model/noArt checks are pending at this source-freeze checkpoint; no
+Rapier backend import or per-joint semantic migration is needed to address the
+new hinge/wall/bracing regressions.
+
+
+The first production queue attempt was also rejected: the immediate compatibility
+wrapper briefly enqueued/cancelled a data request, lazily creating the queue
+resource between body construction and anatomical initialization. In Bevy0.20 a
+resource has an entity, so this still changed allocation order. Its original19
+suite had18 passes but failed at **wall**, excess0.73422575, not the later
+high-ejection case. A preliminary name-only summary incorrectly called this the
+known high failure; the actual per-case measurement corrected that report before
+acceptance. The new factory test additionally needed the existing three-update
+backend initialization warmup before testing handles; its first failure had zero
+backend bodies and established no trajectory result.
+
+The corrected source separates the pure eleven-body constructor from both
+wrappers. The immediate legacy wrapper never requests/cancels/initializes the
+queue; only the physical production wrapper emits a description. The real
+authoritative plugin initializes the queue before actors. The noArt test fixture
+allocates the queue in place of Art at the pre-actor resource slot and never
+creates/removes Art, avoiding entity recycling before distal allocation.
+Verification of this corrected artifact remains pending; no failed intermediate
+artifact is treated as accepted.
+
+
+### Identical component sets establish the adapter boundary (ADR236)
+
+The corrected pure-constructor/queue experiment still fails **actual** noArt/
+client physical parity: every one of16 parts has identical physical component
+names before backend initialization, but table chronology differs (root client
+Archetype59/Table33 vs noArt52/26; originalparts1–10 client60/34 vs noArt50/24;
+distal client61/35 vs noArt51/25). Collider handles agree. Body/joint order differs
+across entire groups; checking only the root before a pose assertion had hidden
+that distinction. The new test now asserts **all** role-mapped body/joint/collider
+handles together before any pose comparison. This is a causal veto of further
+renderer-archetype mimicry, not a missing physical field.
+[Full pre-backend component/table inventory](initialization-order/identical-components-layout-veto.txt).
+
+ADR236 records the decision before importing the exact installed Apache
+Rapier0.36.1 source. Generic pending body/joint index ordering is restored in the
+adapter. A typed per-joint AngularCoordinateChart defaults to Modern, including
+serde missing-field defaults; **only** the anatomical velocity joint constructor
+opts into LegacySineHalf. The legacy sine-half coordinate, matching Jacobian and
+bias are forwarded through scalar, SIMD per-lane masks and generic angular rows.
+No environment flag, game/user-data/body-count heuristic, CCD/PGS algorithm or
+numeric body/joint/motor/limit/solver value is changed. The baseline constructor
+continues to create ordinary Modern joints. Exact registry/VCS/Apache/old0.31
+provenance and five modified source-file notices are recorded in
+vendor/rapier3d-0.36.1/PATCHES.md; the adapter again has four modified files.
+
+First integrated ADR236 artifact road_dash-16177445c288376c passes the new actual
+factory parity (both rigs' all-role handles and240-step pose/velocity<1e-6), and
+18/19 original biomechanics tests. Hinge excess0.0063141584 and wall
+0.052673936 pass; bracing passes. The high-ejection anchor remains0.16175804
+(>0.05), angular excess0.031487882, all16 sleep. The original high-ejection
+assertion remains enabled and failing. This is19/20 including the new test,
+**not** full Epic completion.
+
+Independent backend tests pass alternating Modern/Legacy SIMD rows against
+independent scalar RHS/bounds/Jacobians, with a fixture that distinguishes the
+charts. The existing upstream Modern near-antipode slope test also passes.
+[Mixed SIMD receipt](initialization-order/adr236-mixed-simd.txt),
+[Modern receipt](initialization-order/adr236-modern-antipode.txt).
+These use a private manifest pointing to the exact vendored source with the
+upstream lock/dev test dependencies; no additional production package versions
+or workspace members are introduced. The private unit graph was necessary
+because Cargo refuses dependency-package tests needing dev dependencies when the
+package is not a workspace member. The primary production lock changes only the
+same-version Rapier package source/checksum, alongside the existing adapter patch.
+
+**A real noArt recovery veto remains open at this checkpoint.**87 other owned
+model/recovery/authority/NPC/contact guards pass, but actual startup/inventory/
+crash→run→remount does not complete for anatomy within1800 ticks. All17 owned
+bodies are finite; torso(317.45743,0.16970718,6.25721) is nearly motionless,
+Brain/Pilot Rest and supported. Stand-up placement exhausts its3s watch and
+explicitly records RecoveryBlocked, freezing Falling at4.8167s. Wreck pose is
+(317.50012,0.6471669,5.873829), so the actual overlap/clear-route admission must
+be diagnosed rather than tuning rest/timeout thresholds. This fixture uses the
+default Assisted adapter (no BikeState cache); assisted crash origin intentionally
+comes from Track::sample_route, explaining the world X coordinate despite a test
+Transform::ZERO assignment. [Actual failure](initialization-order/adr236-headless-veto.txt).
+No claim of accepted native feel, full recovery success or final paired18 is made.
+
+
+The next combined final-source artifact (same -16177445c288376c filename, freshly
+linked after Modern-only precompute cleanup and whole-shape stand-up source)
+repeats19/20 biomechanics: original18/19 plus the new both-rig factory parity
+pass. Wall is0.009747991m anchor/0.052673936rad excess (pass), high ejection is
+0.16175804m/0.031487882rad (anchor fails); all16 sleep and energy stays bounded.
+Static full trajectory1, static measurement math2 and idle/animated KCC1 pass.
+All **82** upstream/internal backend library unit tests pass in2.15s on the
+private default-feature debug unit artifact, including the added mixed-lane
+case and retained Modern near-antipode guard. This does not claim external
+upstream integration datasets, other feature matrices or hardware validation.
+[Final20](initialization-order/adr236-biomechanics-final.txt),
+[static](initialization-order/adr236-static-final.txt),
+[static math](initialization-order/adr236-static-math-final.txt),
+[KCC](initialization-order/adr236-kcc-final.txt),
+[all82 library tests](initialization-order/adr236-backend-all.txt).
+Modern precompute does not evaluate unused legacy sine for free/infinite bounds.
+The exact five-file upstream/patched SHA manifest is
+[adr236-source-manifest.json](initialization-order/adr236-source-manifest.json).
+
+
+### Current resolution — actual noArt recovery admission is green
+
+The earlier handoff/checkpoints above are chronological evidence; this section
+supersedes their current-source/admission status without removing failed controls.
+The unchanged real noArt startup/inventory/crash→GettingUp→Running→Mounting→Riding
+fixture now passes **both rigs within its unchanged1800-tick budget**. All15
+stand-up tests pass, including captured actual rotated foot/wrist poses, low
+under-wreck egress, shared floor/wall/ceiling rejection, deep initial wall
+penetration, far-coordinate uncertainty, wrong-owner/wrong-kind/stale wreck
+identity and later-feature re-entry. [Actual noArt result](initialization-order/adr236-headless-resolved.txt),
+[all15 stand-up guards](initialization-order/adr236-standup-resolved.txt).
+
+The resolution uses the actual owned collider shapes/world poses as a rigid group
+for bounded lateral egress then rise. Every part's route and endpoint are checked;
+no body/wreck pose, velocity, force, geometry, ReleaseGrace or solver setting is
+edited. A shared support-half-space certificate resolves noisy zero-TOI floor
+casts and capsule-floor contact-query disagreement. It covers the whole obstacle
+AABB and whole fixed-rotation swept shape, applies only to actual initial
+intersections, refuses nonfinite inputs or uncertainty beyond the existing3cm
+contact budget, and subtracts uncertainty from that budget. Above-plane shared
+walls/ceilings retain ordinary casts.
+
+The final measured blocker was a foot4.0685cm inside its **current own wreck**.
+Only the exact current recovery.wreck Entity, validated by owner and BodyKind,
+can exit this existing overlap on the first lateral leg with strictly separating
+motion. All other objects retain the3cm limit. The own wreck cannot be certified
+away as floor and remains in every raw cast; all lateral endpoints must be fully
+clear of it before the rise. Foreign/stale/wrong-kind identities and a later
+feature of the same own-wreck collider are rejected. This is a bounded recovery
+admission correction, not passive-ragdoll/engine tuning or a waiver of physical
+bounds.
+
+ADR236's targeted backend library82/82, actual both-rig factory parity,
+hinge/wall/bracing, static trajectory/math and KCC results remain as recorded.
+**REG-RAGDOLL-01/#68 remains enabled and failing:** latest high-speed ejection
+anchor0.16175804m exceeds0.05m, despite angular excess0.031487882rad, all16
+sleeping and bounded energy. The full strict default/offline/domain/workspace/
+soak/build driver is running under the coordinator; its results, final paired18
+CLI and paired native/feel/hardware gates are **pending**, not claimed here.
+Vendor/license/source hashes are unchanged by the recovery admission resolution.

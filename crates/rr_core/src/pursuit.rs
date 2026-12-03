@@ -220,6 +220,25 @@ mod tests {
 
 /// Rate-limited lane correction for rivals, normalized to the existing tire response.
 /// Small lane errors request small banks instead of full-lock left/right chatter.
+/// Begin unwinding a clear encounter approach before existing lateral motion
+/// carries the bike through its approved endpoint. The 0.4 s reaction interval
+/// is the traffic forecast's existing steering-unwind delay, not a new force.
+/// Never request a point outside the already approved current-to-goal segment.
+pub fn alignment_goal(current: f32, approved: f32, relative_lateral_speed: f32) -> f32 {
+    if [current, approved, relative_lateral_speed]
+        .iter()
+        .any(|v| !v.is_finite())
+    {
+        return current;
+    }
+    if (approved - current) * relative_lateral_speed > 0. {
+        (approved - relative_lateral_speed * 0.4)
+            .clamp(current.min(approved), current.max(approved))
+    } else {
+        approved
+    }
+}
+
 pub fn lane_steering(
     error: f32,
     lateral_speed: f32,
@@ -247,6 +266,19 @@ pub fn lane_steering(
 #[cfg(test)]
 mod steering_tests {
     use super::*;
+    #[test]
+    fn encounter_alignment_unwinds_closing_motion_inside_the_approved_path() {
+        let unwind = alignment_goal(1.8, 1.05, -1.2);
+        assert!(unwind > 1.05 && unwind < 1.8);
+        assert_eq!(alignment_goal(1.2, 1.05, -2.), 1.2);
+        assert_eq!(alignment_goal(-1.2, -1.05, 2.), -1.2);
+        assert_eq!(alignment_goal(1.8, 1.05, 1.2), 1.05);
+        assert_eq!(alignment_goal(1.8, 1.05, 0.), 1.05);
+        for speed in [-8., -2., 0., 2., 8.] {
+            assert!((1.05..=1.8).contains(&alignment_goal(1.8, 1.05, speed)));
+        }
+    }
+
     #[test]
     fn routine_corrections_stay_shallow_and_reversals_unwind_gradually() {
         let mut steer = 0.0;

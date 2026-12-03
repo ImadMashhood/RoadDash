@@ -583,6 +583,7 @@ pub fn live_tuning(keys: Res<ButtonInput<KeyCode>>, mut tuning: ResMut<Tuning>) 
         tuning.assist = if tuning.assist > 0.4 { 0.15 } else { 0.6 };
     }
 }
+#[allow(clippy::type_complexity)]
 pub fn telemetry(
     race: Res<Race>,
     tuning: Res<Tuning>,
@@ -590,6 +591,7 @@ pub fn telemetry(
         &Rider,
         &BikeState,
         Option<&crate::content::ContentIdentity>,
+        Option<&crate::content::ResolvedIdentity>,
         &Recovery,
     )>,
     mut log: ResMut<VehicleTelemetry>,
@@ -599,12 +601,19 @@ pub fn telemetry(
         return;
     }
     log.tick += 1;
-    if let Some((r, b, identity, recovery)) = bikes.iter().find(|(r, _, _, _)| r.id == 0) {
+    if let Some((r, b, identity, resolved, recovery)) =
+        bikes.iter().find(|(r, _, _, _, _)| r.id == 0)
+    {
         if log.samples.len() >= 3600 {
             log.samples.pop_front();
         }
         let tick = log.tick;
-        log.samples.push_back(serde_json::json!({"tick":tick,"dt":time.delta_secs(),"bike_id":identity.map_or("prototype-bike-01",|id|id.bike.as_str()),"rider_id":r.id,"health":r.health,"crash_state":format!("{:?}",recovery.stage),"surface_mu":b.surface_mu,"preset":tuning.presets[tuning.selected].id,"position":b.position.to_array(),"velocity":b.velocity.to_array(),"speed_mps":r.speed,"rpm":b.rpm,"gear":b.gear+1,"slip":b.slip,"grounded":b.grounded,"suspension_m":b.suspension,"spring_force_n":b.wheel_forces,"grip_force_n":b.grip_force,"tire_force_n":b.applied_tire_force.to_array(),"slip_angle":b.slip_angle,"yaw_rate":b.yaw_rate,"raw_steer":b.raw_steer,"steering_force":b.intent.steer,"intent":b.intent,"lean":b.lean,"lane":r.lane}));
+        let active = resolved.map(|id| &id.selection);
+        let bike_id = active
+            .map(|id| id.physics.bike.as_str())
+            .or_else(|| identity.map(|id| id.bike.as_str()))
+            .unwrap_or("prototype-bike-01");
+        log.samples.push_back(serde_json::json!({"tick":tick,"dt":time.delta_secs(),"bike_id":bike_id,"rider_id":r.id,"racer_slot":r.id,"stable_rider_id":active.map(|id|id.rider.as_str()),"track_id":active.map(|id|id.track.as_str()),"weapon_id":active.and_then(|id|id.weapon.as_ref().map(rr_core::ContentId::as_str)),"handling_id":active.map(|id|id.physics.handling.as_str()),"physics_adapter_id":active.map(|id|id.physics.adapter.as_str()),"rider_rig_id":active.map(|id|id.physics.rig.as_str()),"active_content":active,"protocol_schema_version":rr_core::PROTOCOL_SCHEMA_VERSION,"health":r.health,"conditions":r.conditions(),"crash_state":format!("{:?}",recovery.stage),"surface_mu":b.surface_mu,"preset":tuning.presets[tuning.selected].id,"position":b.position.to_array(),"velocity":b.velocity.to_array(),"speed_mps":r.speed,"rpm":b.rpm,"gear":b.gear+1,"slip":b.slip,"grounded":b.grounded,"suspension_m":b.suspension,"spring_force_n":b.wheel_forces,"grip_force_n":b.grip_force,"tire_force_n":b.applied_tire_force.to_array(),"slip_angle":b.slip_angle,"yaw_rate":b.yaw_rate,"raw_steer":b.raw_steer,"steering_force":b.intent.steer,"intent":b.intent,"lean":b.lean,"lane":r.lane}));
     }
 }
 

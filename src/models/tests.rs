@@ -95,7 +95,7 @@ fn all_four_human_states_use_the_same_skin_and_render_entities_have_no_physics()
         .query_filtered::<(Entity, &Mesh3d), With<AuthoredMotorcycle>>()
         .iter(w)
     {
-        assert!(w.get::<Collider>(e).is_none());
+        assert!(w.get::<bevy_rapier3d::prelude::Collider>(e).is_none());
         assert!(w.get::<RigidBody>(e).is_none());
     }
     // Three standing states share mesh/material handles; seated uses the same atlas materials.
@@ -280,6 +280,31 @@ fn recovery_parity(palette: usize) {
         };
         let a = state(&mut old);
         let b = state(&mut new);
+        if a.0 != b.0 {
+            for (label, app) in [("old", &mut old), ("new", &mut new)] {
+                let w = app.world_mut();
+                let mut query = w.query::<&Recovery>();
+                let rec = query.single(w).unwrap();
+                eprintln!(
+                    "RECOVERY_PARITY {label} palette={palette} tick={tick} stage={:?} elapsed={} runner={:?} wreck={:?} walkvel={:?} pose={:?} global={:?} shape={:?} controller={:?}",
+                    rec.stage,
+                    rec.elapsed,
+                    rec.runner.and_then(|e| w.get::<Transform>(e)),
+                    rec.wreck.and_then(|e| w.get::<Transform>(e)),
+                    rec.walk_velocity,
+                    rec.pose.and_then(|e| w.get::<Transform>(e)),
+                    rec.runner
+                        .and_then(|e| w.get::<GlobalTransform>(e))
+                        .map(|t| t.compute_transform()),
+                    rec.runner
+                        .and_then(|e| w.get::<bevy_rapier3d::prelude::Collider>(e))
+                        .map(|c| c.raw.compute_local_aabb()),
+                    rec.runner
+                        .and_then(|e| w
+                            .get::<bevy_rapier3d::prelude::KinematicCharacterControllerOutput>(e))
+                );
+            }
+        }
         assert_eq!(a.0, b.0, "recovery timing changed at {tick}");
         assert!(
             (a.1 - b.1).abs() < 0.0001

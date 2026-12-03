@@ -1,5 +1,13 @@
 fn main() {
     let args: Vec<_> = std::env::args().collect();
+    if !road_dash::online::AVAILABLE
+        && args
+            .iter()
+            .any(|arg| matches!(arg.as_str(), "--online-test-node" | "--online-native-test"))
+    {
+        eprintln!("{}", road_dash::online::UNAVAILABLE);
+        std::process::exit(2);
+    }
     if let Some(i) = args.iter().position(|a| a == "--online-test-node") {
         road_dash::online::verification::run(
             args.get(i + 1).is_some_and(|s| s == "host"),

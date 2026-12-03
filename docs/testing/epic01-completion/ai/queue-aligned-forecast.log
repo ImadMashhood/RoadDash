@@ -1,0 +1,19 @@
+
+running 1 test
+crawling entry threshold=1.8 tick=500 ids=2/3 pos=Vec3(229.516, -2.1457672e-6, 212.90985)/Vec3(230.90858, -2.6226044e-6, 214.04675) v=Vec3(-26.803316, 1.7125221e-5, 29.563955)/Vec3(-26.485292, 2.1352878e-5, 28.78588) lanes=1.8730117/0.07918948 targets=Some(3)/Some(2) plans=Some(Plan { lane: 1.1319759, speed: 38.72338, avoiding: false })/Some(Plan { lane: 0.10340884, speed: 39.538757, avoiding: true }) steering=-0.058589/0
+crawling entry threshold=1.4 tick=901 ids=2/3 pos=Vec3(-22.763288, -2.0861626e-6, 315.38742)/Vec3(-22.877943, -2.4437904e-6, 316.77823) v=Vec3(-43.17734, 1.785438e-5, -3.20532)/Vec3(-43.246082, 1.9811894e-5, -3.480339) lanes=-1.2441537/-2.639676 targets=Some(3)/Some(2) plans=Some(Plan { lane: 0.50222147, speed: 43.61301, avoiding: true })/Some(Plan { lane: -3.1538844, speed: 43.251156, avoiding: true }) steering=0/0.016024157
+
+thread 'game::tests::crawling_rider_queue_passes_without_a_car_trigger' (1886170) panicked at src/game.rs:2244:21:
+assertion `left == right` failed: car_queue=false id=3 progress=571.64
+  left: 66.666664
+ right: 100.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... FAILED
+
+failures:
+
+failures:
+    game::tests::crawling_rider_queue_passes_without_a_car_trigger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 607 filtered out; finished in 2.24s
+

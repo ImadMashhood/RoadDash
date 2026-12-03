@@ -1,0 +1,60 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/encounter-road-dash",
+  "binary_sha256": "4ce9e8726b4d095dd175f25a46fa8df707fddacfc41510adc7eb794a30341ea1",
+  "source_hashes": {
+    "crates/rr_core/src/rival_ai.rs": "a3e8096db52a3814058f2f1929c2b915f80b73897c0d7d8ca863462d048f84b5",
+    "crates/rr_core/src/traffic_avoidance.rs": "cbc00f61cad2c2157e8b3466814c4702b9405d2774f2f34b4f352872740589d8",
+    "src/game/driving.rs": "ba9658f572399449e6ed0c0dd1f4308f792c3ce65f8bd2a020d099fc162fb129",
+    "src/racer_ai_tests.rs": "aaf2bb536023993e44eda679166c5ef8da396bb6526119b1304084f899769793"
+  },
+  "seed": 25,
+  "quality": "high production default; no override",
+  "dispatch": "production default; no override",
+  "inherited_roaddash_overrides": "all removed",
+  "synthetic_segment": false,
+  "performance_claim": false,
+  "platform": "Linux imads-pc 7.3.3-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Nov  6 20:34:09 UTC 2026 x86_64 GNU/Linux",
+  "gpu": "NVIDIA GeForce RTX 3080, 620.70.06",
+  "cases": [
+    {
+      "track": "hills",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/encounter-road-dash",
+        "--case",
+        "race",
+        "--track",
+        "hills",
+        "--frames",
+        "7200",
+        "--label",
+        "epic01-hills-encounter-7200"
+      ],
+      "returncode": 0,
+      "wall_seconds": 197.88548615400214,
+      "raw_folder": "docs/testing/issue26-racer-ai/epic01-hills-encounter-7200"
+    },
+    {
+      "track": "metro",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/encounter-road-dash",
+        "--case",
+        "race",
+        "--track",
+        "metro",
+        "--frames",
+        "7200",
+        "--label",
+        "epic01-metro-encounter-7200"
+      ],
+      "returncode": 1,
+      "wall_seconds": 224.89043358701747,
+      "raw_folder": "docs/testing/issue26-racer-ai/epic01-metro-encounter-7200"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 9.45s
+     Running unittests src/lib.rs (target/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 3 tests
+test events::tests::crash_interrupts_a_pending_attack_and_preserves_episode_identity ... ok
+test events::tests::attacks_resolve_once_and_cannot_cross_race_epochs ... ok
+test events::tests::lifecycle_results_are_per_racer_and_survive_journal_pruning ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+

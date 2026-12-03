@@ -117,7 +117,7 @@ pub fn run(host: bool, endpoint: String, output: String) {
     .add_systems(
         FixedUpdate,
         crash
-            .after(crate::game::drive)
+            .after(crate::game::DriveSet::Complete)
             .before(crate::runtime::SimSet::AfterPhysics),
     )
     .add_systems(Last, observe);
@@ -355,7 +355,7 @@ pub fn run_native(host: bool, endpoint: String, output: String) {
         .add_systems(
             FixedUpdate,
             crash
-                .after(crate::game::drive)
+                .after(crate::game::DriveSet::Complete)
                 .before(crate::runtime::SimSet::AfterPhysics),
         )
         .add_systems(Last, observe);

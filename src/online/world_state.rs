@@ -135,24 +135,21 @@ pub(super) fn apply(world: &mut World, state: State) {
                 world.despawn(e);
             }
         } else if npc.parts.is_empty() {
-            let art = world.resource::<crate::world::Art>();
             let appearance = world
                 .get::<crate::props::ActorAppearance>(entity)
                 .map(|a| a.0.as_str());
             let mut queue = bevy::ecs::world::CommandQueue::default();
             let mut commands = Commands::new(&mut queue, world);
             npc.parts = match npc.kind {
-                crate::npc::NpcKind::Cow => crate::npc::cow_ragdoll(
+                crate::npc::NpcKind::Cow => crate::npc::cow_ragdoll_physical(
                     &mut commands,
-                    art,
                     entity,
                     &actor.pose.transform(),
                     Vec3::ZERO,
                     appearance,
                 ),
-                crate::npc::NpcKind::Pedestrian => crate::recovery::humanoid_with_prop(
+                crate::npc::NpcKind::Pedestrian => crate::recovery::humanoid_with_prop_physical(
                     &mut commands,
-                    art,
                     entity,
                     11,
                     Vec3::ZERO,

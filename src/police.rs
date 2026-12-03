@@ -3,7 +3,6 @@ use crate::{
     game::{Phase, Race, Rider},
     recovery::{Recovery, RecoveryStage},
     track::Track,
-    world::{self, Art},
 };
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
@@ -125,7 +124,7 @@ impl Police {
         )
     }
 }
-pub fn setup(mut commands: Commands, art: Res<Art>, track: Res<Track>, police: Res<Police>) {
+pub fn setup(mut commands: Commands, track: Res<Track>, police: Res<Police>) {
     if !police.deployment_enabled {
         return;
     }
@@ -137,7 +136,7 @@ pub fn setup(mut commands: Commands, art: Res<Art>, track: Res<Track>, police: R
     // The officer only fights the observed player during active pursuit.
     r.combat_mind.struck_by(0);
     let (p, q) = track.sample_route(r.route, r.progress, r.lane);
-    let root = world::bike(&mut commands, &art, r.palette_index, true);
+    let root = crate::actors::bike(&mut commands, r.palette_index, true);
     commands.entity(root).insert((
         Name::new("Resident police motorcycle"),
         r,
@@ -362,7 +361,7 @@ pub fn dismount(
     mut commands: Commands,
     mut police: ResMut<Police>,
     race: Res<Race>,
-    art: Res<Art>,
+
     context: ReadRapierContext,
     mut riders: Query<(
         Entity,
@@ -453,7 +452,7 @@ pub fn dismount(
         let Some(point) = safe else {
             continue;
         };
-        let wreck = world::bike(&mut commands, &art, r.palette_index, false);
+        let wreck = crate::actors::bike(&mut commands, r.palette_index, false);
         commands.entity(wreck).insert((
             *t,
             RigidBody::KinematicPositionBased,
@@ -482,7 +481,7 @@ pub fn dismount(
             },
             ActiveEvents::COLLISION_EVENTS,
         ));
-        let (runner, pose) = world::runner(&mut commands, &art, r.palette_index);
+        let (runner, pose) = crate::actors::runner(&mut commands, r.palette_index);
         commands.entity(runner).insert((
             Transform::from_translation(point).with_rotation(t.rotation),
             RigidBody::KinematicPositionBased,

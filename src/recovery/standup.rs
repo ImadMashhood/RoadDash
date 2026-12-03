@@ -1,0 +1,496 @@
+//! Placement of the real standing capsule. Surface overlap alone cannot detect
+//! the interior of a hollow, closed building mesh, so authored envelope volume
+//! is checked independently of detail visibility and collision representation.
+use super::*;
+
+fn enclosed(
+    track: &Track,
+    center: Vec3,
+    slice: Option<&crate::world_gen::hills::city_slice::CitySlice>,
+) -> bool {
+    let (source, point, only) = if let Some(city) = &track.metropolis {
+        (city.as_ref(), center, None)
+    } else if let Some(slice) = slice.filter(|_| track.is_hills()) {
+        let source = Track::hills_city_source_track();
+        let Some(city) = &source.metropolis else {
+            return false;
+        };
+        let point = center + Track::hills_city_source_origin() - Vec3::Y * 8.;
+        (city.as_ref(), point, Some(slice))
+    } else {
+        return false;
+    };
+    source.buildings.iter().any(|building| {
+        if only.is_some_and(|slice| !slice.source_building_ids.contains(&building.id))
+            || !rr_core::recovery::inside_closed_footprint(
+                point.xz().to_array(),
+                &building.shape.rings,
+            )
+        {
+            return false;
+        }
+        // These are the exact resident envelope roof and foundation levels,
+        // independent of model LOD/readiness. A valid rooftop foot stays above
+        // the roof and must never be rejected by a two-dimensional footprint.
+        let roof = building
+            .shape
+            .vertices()
+            .map(|[x, z]| {
+                let local = if only.is_some() {
+                    Vec2::new(x, z) - Track::hills_city_source_origin().xz()
+                } else {
+                    Vec2::new(x, z)
+                };
+                track.terrain_height(local.x, local.y)
+            })
+            .fold(f32::NEG_INFINITY, f32::max)
+            + 0.12
+            + building.height;
+        let foundation = track.terrain_height(center.x, center.z) - 0.8;
+        center.y - 0.93 < roof - 0.01 && center.y + 0.93 > foundation
+    })
+}
+
+/// Admit a conservative prone envelope above the actual starting support.
+/// Initial overlap is allowed only as verified shallow support-plane contact;
+/// walls/curbs/ceilings remain in every query, including the vertical rise.
+fn prone_start(
+    context: &RapierContext<'_>,
+    torso: Vec3,
+    rotation: Quat,
+    prone: &Collider,
+    support: (Vec3, Vec3),
+    filter: QueryFilter<'_>,
+) -> Option<Vec3> {
+    let (surface, normal) = support;
+    let axis = rotation * Vec3::Y;
+    let extent = 0.28 + 0.65 * axis.dot(normal).abs();
+    let rise = ((extent + 0.03 - (torso - surface).dot(normal)) / normal.y).max(0.);
+    if rise <= f32::EPSILON {
+        return Some(torso);
+    }
+    let mut overlaps = Vec::new();
+    context.intersect_shape(torso, rotation, prone.raw.as_ref(), filter, |entity, _| {
+        overlaps.push(entity);
+        true
+    });
+    for entity in overlaps {
+        let only_entity = |other, _: &bevy_rapier3d::rapier::geometry::Collider| other == entity;
+        let (_, hit) = context.cast_shape(
+            torso,
+            rotation,
+            -normal,
+            prone.raw.as_ref(),
+            ShapeCastOptions {
+                max_time_of_impact: f32::EPSILON,
+                stop_at_penetration: true,
+                ..default()
+            },
+            QueryFilter::default()
+                .exclude_sensors()
+                .predicate(&only_entity),
+        )?;
+        let details = hit.details?;
+        if details.normal1.y < std::f32::consts::FRAC_1_SQRT_2
+            || (details.witness1 - surface).dot(normal).abs() > 0.03
+        {
+            return None;
+        }
+    }
+    // Separating initial floor penetration is the only admitted initial overlap.
+    // A second hit during the rise, including a shared-mesh wall, still blocks.
+    if context
+        .cast_shape(
+            torso,
+            rotation,
+            Vec3::Y,
+            prone.raw.as_ref(),
+            ShapeCastOptions {
+                max_time_of_impact: rise,
+                stop_at_penetration: false,
+                ..default()
+            },
+            filter,
+        )
+        .is_some()
+    {
+        return None;
+    }
+    let start = torso + Vec3::Y * rise;
+    let mut blocked = false;
+    context.intersect_shape(start, rotation, prone.raw.as_ref(), filter, |_, _| {
+        blocked = true;
+        false
+    });
+    (!blocked).then_some(start)
+}
+
+/// Certify all geometry, including swept endpoints, against one verified
+/// support half-space. Uncertain/nonfinite bounds retain ordinary collision tests.
+fn support_certificate(
+    body_bounds: &bevy_rapier3d::parry::bounding_volume::Aabb,
+    movement: Vec3,
+    support: (Vec3, Vec3),
+    obstacle_bounds: &bevy_rapier3d::parry::bounding_volume::Aabb,
+) -> bool {
+    let (surface, normal) = support;
+    let plane = surface.dot(normal);
+    let minimum = ((body_bounds.mins + body_bounds.maxs) * 0.5).dot(normal)
+        - ((body_bounds.maxs - body_bounds.mins) * 0.5).dot(normal.abs());
+    let swept_minimum = minimum.min(minimum + movement.dot(normal));
+    let numeric_tolerance = f32::EPSILON * surface.length().max(1.);
+    let maximum = ((obstacle_bounds.mins + obstacle_bounds.maxs) * 0.5).dot(normal)
+        + ((obstacle_bounds.maxs - obstacle_bounds.mins) * 0.5).dot(normal.abs());
+    movement.is_finite()
+        && surface.is_finite()
+        && normal.is_finite()
+        && minimum.is_finite()
+        && numeric_tolerance.is_finite()
+        && numeric_tolerance <= 0.03
+        && plane.is_finite()
+        && swept_minimum.is_finite()
+        && maximum.is_finite()
+        && swept_minimum >= plane - 0.03 + numeric_tolerance
+        && maximum <= plane + numeric_tolerance
+}
+
+/// Check one exact translated body against every solid. Only shallow contact on
+/// the verified support plane, or a strictly separating initial contact, is valid.
+#[allow(clippy::too_many_arguments)]
+fn actual_contacts_clear(
+    context: &RapierContext<'_>,
+    body: &bevy_rapier3d::rapier::geometry::Collider,
+    offset: Vec3,
+    movement: Option<Vec3>,
+    support: (Vec3, Vec3),
+    own_wreck: Option<Entity>,
+    first_leg: bool,
+    filter: QueryFilter<'_>,
+) -> bool {
+    let mut pose = *body.position();
+    pose.translation += offset;
+    let mut overlaps = Vec::new();
+    context.intersect_shape(
+        pose.translation,
+        pose.rotation,
+        body.shape(),
+        filter,
+        |entity, _| {
+            overlaps.push(entity);
+            true
+        },
+    );
+    for entity in overlaps {
+        let Some(other) = context
+            .colliders
+            .entity2collider()
+            .get(&entity)
+            .and_then(|handle| context.colliders.colliders.get(*handle))
+        else {
+            return false;
+        };
+        if Some(entity) != own_wreck
+            && support_certificate(
+                &body.shape().compute_aabb(&pose),
+                movement.unwrap_or(Vec3::ZERO),
+                support,
+                &other.compute_aabb(),
+            )
+        {
+            continue;
+        }
+        let contact_result = bevy_rapier3d::parry::query::contact(
+            &pose,
+            body.shape(),
+            other.position(),
+            other.shape(),
+            0.03,
+        );
+        let Ok(Some(contact)) = contact_result else {
+            #[cfg(test)]
+            if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some() {
+                eprintln!(
+                    "ACTUAL_ROUTE no_contact entity={entity:?} body={:?} offset={offset:?} movement={movement:?} result={contact_result:?}",
+                    body.position()
+                );
+            }
+            return false;
+        };
+        if contact.dist > 0. {
+            continue;
+        }
+        let floor = Some(entity) != own_wreck
+            && contact.dist >= -0.03
+            && contact.normal2.y >= std::f32::consts::FRAC_1_SQRT_2
+            && (contact.point2 - support.0).dot(support.1).abs() <= 0.03;
+        let separating = contact.dist >= -0.03
+            && movement.is_some_and(|delta| contact.normal2.dot(delta) > f32::EPSILON);
+        let initial_own_wreck_exit = Some(entity) == own_wreck
+            && first_leg
+            && offset == Vec3::ZERO
+            && movement.is_some_and(|delta| contact.normal2.dot(delta) > f32::EPSILON);
+        if !floor && !separating && !initial_own_wreck_exit {
+            #[cfg(test)]
+            if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some() {
+                eprintln!(
+                    "ACTUAL_ROUTE contact_block entity={entity:?} body={:?} offset={offset:?} movement={movement:?} support={support:?} contact={contact:?}",
+                    body.position()
+                );
+            }
+            return false;
+        }
+    }
+    true
+}
+
+/// GJK can report a time-zero floor approach for a tangential contact. Prove
+/// that whole collider/whole swept shape analytically instead of trusting that
+/// noisy normal. A shared floor/wall compound cannot satisfy this half-space proof.
+fn actual_sweep_clear(
+    context: &RapierContext<'_>,
+    body: &bevy_rapier3d::rapier::geometry::Collider,
+    offset: Vec3,
+    movement: Vec3,
+    support: (Vec3, Vec3),
+    own_wreck: Option<Entity>,
+    filter: QueryFilter<'_>,
+) -> bool {
+    let pose = body.position();
+    let start = pose.translation + offset;
+    let mut world_pose = *pose;
+    world_pose.translation = start;
+    let bounds = body.shape().compute_aabb(&world_pose);
+    let mut initial_overlaps = Vec::new();
+    context.intersect_shape(start, pose.rotation, body.shape(), filter, |entity, _| {
+        initial_overlaps.push(entity);
+        true
+    });
+    let checked = |entity, collider: &bevy_rapier3d::rapier::geometry::Collider| {
+        if filter
+            .predicate
+            .is_some_and(|predicate| !predicate(entity, collider))
+        {
+            return false;
+        }
+        if Some(entity) != own_wreck
+            && initial_overlaps.contains(&entity)
+            && support_certificate(&bounds, movement, support, &collider.compute_aabb())
+        {
+            return false;
+        }
+        true
+    };
+    let checked_filter = QueryFilter {
+        predicate: Some(&checked),
+        ..filter
+    };
+    let hit = context.cast_shape(
+        start,
+        pose.rotation,
+        movement.normalize(),
+        body.shape(),
+        ShapeCastOptions {
+            max_time_of_impact: movement.length(),
+            stop_at_penetration: false,
+            ..default()
+        },
+        checked_filter,
+    );
+    #[cfg(test)]
+    if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some()
+        && let Some((entity, hit)) = &hit
+    {
+        eprintln!(
+            "ACTUAL_ROUTE cast_block entity={entity:?} body={pose:?} offset={offset:?} movement={movement:?} hit={hit:?}"
+        );
+    }
+    hit.is_none()
+}
+
+/// A conservative capsule may overlap a wreck above a real flat prone rig.
+/// Validate its actual owned shapes: lateral egress first, then rise. This only
+/// admits a route; it never edits a body pose, collider, force or wreck.
+#[allow(clippy::too_many_arguments)]
+fn actual_prone_escape(
+    context: &RapierContext<'_>,
+    torso: Vec3,
+    center: Vec3,
+    original_support: (Vec3, Vec3),
+    destination_support: (Vec3, Vec3),
+    own_ragdoll: &impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+    filter: QueryFilter<'_>,
+) -> bool {
+    let bodies: Vec<_> = context
+        .colliders
+        .entity2collider()
+        .iter()
+        .filter(|(entity, _)| own_ragdoll(**entity))
+        .filter_map(|(_, handle)| context.colliders.colliders.get(*handle))
+        .collect();
+    if bodies.is_empty() || bodies.len() > 16 {
+        return false;
+    }
+    let lateral = (center - torso).with_y(0.);
+    let rise = Vec3::Y * (center.y - torso.y);
+    for body in bodies {
+        let mut offset = Vec3::ZERO;
+        for (leg, (movement, start_support, end_support)) in [
+            (lateral, original_support, destination_support),
+            (rise, destination_support, destination_support),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            if !actual_contacts_clear(
+                context,
+                body,
+                offset,
+                Some(movement),
+                start_support,
+                own_wreck,
+                leg == 0,
+                filter,
+            ) {
+                return false;
+            }
+            if movement.length_squared() > f32::EPSILON
+                && !actual_sweep_clear(
+                    context,
+                    body,
+                    offset,
+                    movement,
+                    start_support,
+                    own_wreck,
+                    filter,
+                )
+            {
+                return false;
+            }
+            offset += movement;
+            if !actual_contacts_clear(
+                context,
+                body,
+                offset,
+                None,
+                end_support,
+                own_wreck,
+                false,
+                filter,
+            ) {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+/// Return the unchanged original centre if valid, otherwise the first nearby
+/// supported standing volume reachable by a swept prone-body envelope. Never
+/// return a point across a solid wall or relocate the wreck to manufacture reach.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn place(
+    context: &RapierContext<'_>,
+    track: &Track,
+    torso: Vec3,
+    rotation: Quat,
+    owner: Entity,
+    slice: Option<&crate::world_gen::hills::city_slice::CitySlice>,
+    own_ragdoll: impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+) -> Option<Vec3> {
+    let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
+        entity != owner && !own_ragdoll(entity)
+    };
+    let filter = QueryFilter::default()
+        .exclude_sensors()
+        .predicate(&predicate);
+    let support_filter =
+        QueryFilter::from(QueryFilterFlags::EXCLUDE_DYNAMIC | QueryFilterFlags::EXCLUDE_SENSORS)
+            .predicate(&predicate);
+    let standing = Collider::capsule_y(0.65, 0.28);
+    let prone = Collider::capsule_y(0.65, 0.28);
+    let prone_rotation = rotation * Quat::from_rotation_x(std::f32::consts::FRAC_PI_2);
+    let mut original_support = None;
+    let mut route_start = None;
+    for [x, z] in rr_core::recovery::standup_offsets() {
+        let point = torso + rotation * Vec3::new(x, 0., z);
+        let Some((_, hit)) = context.cast_ray_and_get_normal(
+            point + Vec3::Y * 0.2,
+            Vec3::NEG_Y,
+            4.,
+            true,
+            support_filter,
+        ) else {
+            continue;
+        };
+        if hit.normal.y < std::f32::consts::FRAC_1_SQRT_2 {
+            continue;
+        }
+        let floor = point.y + 0.2 - hit.time_of_impact;
+        if point.y - floor > 1.6 {
+            continue;
+        }
+        if x == 0. && z == 0. {
+            original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
+        }
+        // Preserve the old two additions exactly for original-position parity.
+        let center = Vec3::new(point.x, floor + 0.03, point.z) + Vec3::Y * 0.95;
+        if enclosed(track, center, slice) {
+            continue;
+        }
+        let mut blocked = false;
+        context.intersect_shape(center, rotation, standing.raw.as_ref(), filter, |_, _| {
+            blocked = true;
+            false
+        });
+        if blocked {
+            continue;
+        }
+        if x != 0. || z != 0. {
+            let Some(support) = original_support else {
+                continue;
+            };
+            let capsule_clear = route_start
+                .get_or_insert_with(|| {
+                    prone_start(context, torso, prone_rotation, &prone, support, filter)
+                })
+                .is_some_and(|start| {
+                    let delta = center - start;
+                    context
+                        .cast_shape(
+                            start,
+                            prone_rotation,
+                            delta.normalize_or_zero(),
+                            prone.raw.as_ref(),
+                            ShapeCastOptions {
+                                max_time_of_impact: delta.length(),
+                                stop_at_penetration: true,
+                                ..default()
+                            },
+                            filter,
+                        )
+                        .is_none()
+                });
+            if !capsule_clear
+                && !actual_prone_escape(
+                    context,
+                    torso,
+                    center,
+                    support,
+                    (Vec3::new(point.x, floor, point.z), hit.normal),
+                    &own_ragdoll,
+                    own_wreck,
+                    filter,
+                )
+            {
+                continue;
+            }
+        }
+        return Some(center);
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests;

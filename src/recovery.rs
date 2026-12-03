@@ -7,6 +7,9 @@ use crate::{
 };
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
+mod standup;
+mod thresholds;
+pub use thresholds::CrashThresholds;
 
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
 pub enum RecoveryStage {
@@ -43,6 +46,7 @@ pub struct Recovery {
     pub walk_distance: f32,
     pub walk_velocity: Vec3,
     pub landing: Option<Vec<Transform>>,
+    pub standup_watch: rr_core::recovery::StandUpWatch,
 }
 #[derive(Resource)]
 pub struct RecoveryTuning(pub rr_content::recovery::Config);
@@ -254,8 +258,6 @@ pub fn humanoid(
         commands, art, owner, color, origin, rotation, velocity, None,
     )
 }
-
-/// Optional civilian appearance uses the same eleven authoritative bodies.
 #[allow(clippy::too_many_arguments)]
 pub fn humanoid_with_prop(
     commands: &mut Commands,
@@ -267,9 +269,89 @@ pub fn humanoid_with_prop(
     velocity: Vec3,
     appearance: Option<&str>,
 ) -> Vec<Entity> {
+    let bodies = humanoid_bodies(commands, owner, origin, rotation, velocity);
+
+    attach_humanoid(commands, art, owner, color, &bodies, appearance);
+    bodies
+}
+#[allow(clippy::too_many_arguments)]
+pub fn crash(
+    commands: &mut Commands,
+    art: &Art,
+    owner: Entity,
+    rider: &mut Rider,
+    recovery: &mut Recovery,
+    origin: Vec3,
+    rotation: Quat,
+    kick: Vec3,
+    context: &ReadRapierContext,
+) {
+    let old_wreck = recovery.wreck;
+    crash_physical(
+        commands, owner, rider, recovery, origin, rotation, kick, context,
+    );
+    if !recovery.parts.is_empty() {
+        crate::actors::cancel_human(commands, recovery.parts[0]);
+        attach_humanoid(
+            commands,
+            art,
+            owner,
+            rider.palette_index,
+            &recovery.parts,
+            None,
+        );
+    }
+    if let Some(wreck) = recovery.wreck.filter(|wreck| Some(*wreck) != old_wreck) {
+        commands
+            .entity(wreck)
+            .remove::<crate::actors::PendingActor>();
+        world::attach_bike(commands, art, wreck, rider.palette_index, false);
+    }
+}
+
+pub fn humanoid_physical(
+    commands: &mut Commands,
+    owner: Entity,
+    color: usize,
+    origin: Vec3,
+    rotation: Quat,
+    velocity: Vec3,
+) -> Vec<Entity> {
+    humanoid_with_prop_physical(commands, owner, color, origin, rotation, velocity, None)
+}
+
+/// Optional civilian appearance uses the same eleven authoritative bodies.
+#[allow(clippy::too_many_arguments)]
+pub fn humanoid_with_prop_physical(
+    commands: &mut Commands,
+    owner: Entity,
+    color: usize,
+    origin: Vec3,
+    rotation: Quat,
+    velocity: Vec3,
+    appearance: Option<&str>,
+) -> Vec<Entity> {
+    let bodies = humanoid_bodies(commands, owner, origin, rotation, velocity);
+    crate::actors::request_human(
+        commands,
+        crate::actors::PendingHuman {
+            owner,
+            color,
+            bodies: bodies.clone(),
+            appearance: appearance.map(str::to_owned),
+        },
+    );
+    bodies
+}
+fn humanoid_bodies(
+    commands: &mut Commands,
+    owner: Entity,
+    origin: Vec3,
+    rotation: Quat,
+    velocity: Vec3,
+) -> Vec<Entity> {
     let specs = crate::human::SPECS;
     let mut bodies = Vec::new();
-    let mut visual_joints = Vec::new();
     for (i, (p, size, parent)) in specs.iter().enumerate() {
         let e = commands
             .spawn((
@@ -306,6 +388,30 @@ pub fn humanoid_with_prop(
             ))
             .id();
         commands.entity(e).insert(crate::biomechanics::Candidate(i));
+        // Preserve the legacy physical container before joint archetype insertion.
+        commands.entity(e).insert(Children::default());
+        if let Some((parent, anchor)) = parent {
+            let joint = anatomical_joint(i, *anchor - specs[*parent].0, *anchor - *p);
+            commands.entity(e).insert(ImpulseJoint::new(
+                bodies[*parent],
+                TypedJoint::GenericJoint(joint),
+            ));
+        }
+        bodies.push(e);
+    }
+    bodies
+}
+
+pub(crate) fn attach_humanoid(
+    commands: &mut Commands,
+    art: &Art,
+    owner: Entity,
+    color: usize,
+    bodies: &[Entity],
+    appearance: Option<&str>,
+) {
+    let mut visual_joints = Vec::new();
+    for (i, &e) in bodies.iter().enumerate() {
         // Child geometry keeps the physics transform unscaled.
         let visual = if appearance.is_some() && art.props.is_some() {
             commands
@@ -320,14 +426,6 @@ pub fn humanoid_with_prop(
         };
         visual_joints.push(visual);
         crate::runtime::attach_visuals(commands, e, &[visual]);
-        if let Some((parent, anchor)) = parent {
-            let joint = anatomical_joint(i, *anchor - specs[*parent].0, *anchor - *p);
-            commands.entity(e).insert(ImpulseJoint::new(
-                bodies[*parent],
-                TypedJoint::GenericJoint(joint),
-            ));
-        }
-        bodies.push(e);
     }
     if let (Some(props), Some(name)) = (&art.props, appearance) {
         let skin = props.skin(commands, props.named(name), &visual_joints);
@@ -335,15 +433,13 @@ pub fn humanoid_with_prop(
     } else {
         crate::models::ragdoll(commands, art, owner, color, &visual_joints);
     }
-    bodies
 }
 
 /// A real articulated rigid-body ragdoll. Adjacent body parts cannot collide;
 /// ball joints constrain translation while allowing the limbs to tumble.
 #[allow(clippy::too_many_arguments)]
-pub fn crash(
+pub fn crash_physical(
     commands: &mut Commands,
-    art: &Art,
     owner: Entity,
     rider: &mut Rider,
     recovery: &mut Recovery,
@@ -353,14 +449,13 @@ pub fn crash(
     context: &ReadRapierContext,
 ) {
     crash_with_response(
-        commands, art, owner, rider, recovery, origin, rotation, kick, context, None, origin,
+        commands, owner, rider, recovery, origin, rotation, kick, context, None, origin,
     );
 }
 
 #[allow(clippy::too_many_arguments)]
 fn crash_with_response(
     commands: &mut Commands,
-    art: &Art,
     owner: Entity,
     rider: &mut Rider,
     recovery: &mut Recovery,
@@ -379,6 +474,8 @@ fn crash_with_response(
             .race_health
             .crash(rider.speed.abs().max(rider.motion_velocity.length()));
     }
+    let racer = rider.id;
+    commands.queue(move |world: &mut World| crate::authority::crash_started(world, racer));
     commands.write_message(AudioCue::new(Cue::Crash, contact));
     if crate::offscreen_crash::start(commands, owner, rider, recovery, origin) {
         return;
@@ -411,6 +508,7 @@ fn crash_with_response(
     recovery.path_refresh = 0.0;
     recovery.walk_watch = default();
     recovery.walk_live_retry = 0.;
+    recovery.standup_watch = default();
     let forward = (rotation * Vec3::Z).with_y(0.0).normalize_or_zero();
     let rotation = Quat::from_rotation_y(forward.x.atan2(forward.z));
     let momentum = original.map_or_else(
@@ -441,9 +539,8 @@ fn crash_with_response(
     // Release into an unstable lean, with zero spin: gravity topples the wreck.
     // Tilting lowers its centre of mass instead of adding an angular impulse.
     let wreck_rotation = rotation * Quat::from_rotation_z(0.45 * separation_side);
-    let bodies = humanoid(
+    let bodies = humanoid_physical(
         commands,
-        art,
         owner,
         rider.palette_index,
         rider_origin,
@@ -454,7 +551,7 @@ fn crash_with_response(
         commands.entity(wreck).insert(RigidBody::Dynamic);
         wreck
     } else {
-        let wreck = world::bike(commands, art, rider.palette_index, false);
+        let wreck = crate::actors::bike(commands, rider.palette_index, false);
         commands.entity(wreck).insert((
             Transform::from_translation(origin).with_rotation(wreck_rotation),
             RigidBody::Dynamic,
@@ -550,8 +647,7 @@ fn crash_with_response(
 pub(crate) fn race_outcomes(
     mut commands: Commands,
     mut race: ResMut<Race>,
-    (art, track, river): (
-        Res<Art>,
+    (track, river): (
         Res<Track>,
         Option<Res<crate::world_gen::hills::river::RiverSurface>>,
     ),
@@ -595,9 +691,8 @@ pub(crate) fn race_outcomes(
                     .runner
                     .and_then(|runner| bodies.get(runner).ok())
                     .unwrap_or(pose);
-                crash(
+                crash_physical(
                     &mut commands,
-                    &art,
                     entity,
                     &mut rider,
                     &mut recovery,
@@ -675,7 +770,6 @@ pub fn recover(
     mut profile: ResMut<crate::game::Profile>,
     persistence: Res<crate::game::Persistence>,
     track: Res<Track>,
-    art: Res<Art>,
     mut riders: Query<(
         Entity,
         &mut Rider,
@@ -700,10 +794,11 @@ pub fn recover(
     ),
     mut audio: MessageWriter<AudioCue>,
     layout: Option<Res<crate::world_gen::layout::WorldLayout>>,
-    (city, metro_navigation, rail_runs): (
+    (city, metro_navigation, rail_runs, city_slice): (
         Option<Res<crate::world_gen::city::GeneratedCity>>,
         Option<Res<crate::world_gen::metropolis::navigation::Navigation>>,
         Option<Res<crate::world_gen::hills::guardrails::RailRuns>>,
+        Option<Res<crate::world_gen::hills::city_slice::CitySlice>>,
     ),
 ) {
     if race.phase != Phase::Racing {
@@ -765,33 +860,54 @@ pub fn recover(
                 if recovery.elapsed < 1.8 || (!settled && recovery.elapsed < 7.0) {
                     continue;
                 }
-                // Find the actual supporting surface, including a tree or a car roof.
-                let floor = context
-                    .single()
-                    .ok()
-                    .and_then(|c| {
-                        c.cast_ray(
-                            torso_pos + Vec3::Y * 0.2,
-                            -Vec3::Y,
-                            4.0,
-                            true,
-                            QueryFilter::from(
-                                QueryFilterFlags::EXCLUDE_DYNAMIC
-                                    | QueryFilterFlags::EXCLUDE_SENSORS,
-                            ),
-                        )
-                    })
-                    .map(|(_, t)| torso_pos.y + 0.2 - t);
-                let Some(floor) = floor else {
-                    continue;
-                };
-                if torso_pos.y - floor > 1.6 {
+                let below_world = torso_pos.y < track.terrain_height(torso_pos.x, torso_pos.z) - 8.;
+                recovery.standup_watch.tick(dt, settled || below_world);
+                if recovery.standup_watch.exhausted() {
+                    // An enclosed invalid placement cannot be repaired by a
+                    // wall-crossing teleport. End this racer explicitly, leaving
+                    // the real wreck and articulated body exactly where they are.
+                    rider.wasted = Some(rr_core::race::WasteCause::RecoveryBlocked);
+                    rider.speed = 0.;
+                    commands.entity(owner).insert(ColliderDisabled);
+                    if rider.id == 0 {
+                        race.player_wasted =
+                            Some((rr_core::race::WasteCause::RecoveryBlocked, race.elapsed));
+                        race.message = "RECOVERY BLOCKED — RETRY".into();
+                        race.message_time = 3.;
+                    }
                     continue;
                 }
-                let foot = Vec3::new(torso_pos.x, floor + 0.03, torso_pos.z);
-                let (runner, pose) = world::runner(&mut commands, &art, rider.palette_index);
+                if !recovery.standup_watch.ready() {
+                    continue;
+                }
+                let center = context.single().ok().and_then(|context| {
+                    standup::place(
+                        &context,
+                        &track,
+                        torso_pos,
+                        road_rotation,
+                        owner,
+                        city_slice.as_deref(),
+                        |entity| {
+                            nav_owned.get(entity).is_ok_and(|body| {
+                                body.owner == owner && body.kind == BodyKind::Ragdoll
+                            })
+                        },
+                        recovery.wreck.filter(|entity| {
+                            nav_owned.get(*entity).is_ok_and(|body| {
+                                body.owner == owner && body.kind == BodyKind::Wreck
+                            })
+                        }),
+                    )
+                });
+                let Some(center) = center else {
+                    recovery.standup_watch.failed();
+                    continue;
+                };
+                recovery.standup_watch = default();
+                let (runner, pose) = crate::actors::runner(&mut commands, rider.palette_index);
                 commands.entity(runner).insert((
-                    Transform::from_translation(foot + Vec3::Y * 0.95).with_rotation(road_rotation),
+                    Transform::from_translation(center).with_rotation(road_rotation),
                     RigidBody::KinematicPositionBased,
                     Collider::capsule_y(0.65, 0.28),
                     runner_controller(),
@@ -810,7 +926,7 @@ pub fn recover(
                     }
                 }
                 recovery.landing = Some(landing);
-                recovery.previous_foot = Some(foot + Vec3::Y * 0.95);
+                recovery.previous_foot = Some(center);
                 for part in recovery.parts.drain(..) {
                     commands.entity(part).despawn();
                 }
@@ -821,17 +937,6 @@ pub fn recover(
                 recovery.elapsed = 0.0;
             }
             RecoveryStage::GettingUp => {
-                if let Some(pose) = recovery.pose
-                    && let Ok((mut t, _, _, _)) = bodies.get_mut(pose)
-                {
-                    let fraction = (recovery.elapsed / 0.9).min(1.0);
-                    t.scale.y = if art.models.is_some() {
-                        1.0
-                    } else {
-                        0.4 + 0.6 * fraction
-                    };
-                    t.translation.y = -0.95;
-                }
                 if recovery.elapsed >= 0.9 {
                     recovery.stage = RecoveryStage::Running;
                     recovery.elapsed = 0.0;
@@ -1300,17 +1405,6 @@ pub fn recover(
                         t.translation.y += (floor + 0.13 - t.translation.y) * (dt * 8.0).min(1.0);
                     }
                 }
-                if let Some(pose) = recovery.pose
-                    && let Ok((mut t, _, _, _)) = bodies.get_mut(pose)
-                {
-                    if art.models.is_none() {
-                        t.rotation = Quat::from_rotation_z(-fraction * 0.4);
-                        t.translation.y = -0.95 + fraction * 0.35;
-                    } else {
-                        t.rotation = Quat::IDENTITY;
-                        t.translation.y = -0.95;
-                    }
-                }
                 if fraction >= 1.0 {
                     let (progress, lane, _) =
                         track.project_route(rider.route, wreck_pos, rider.progress);
@@ -1348,6 +1442,10 @@ pub fn recover(
                         commands.entity(runner).despawn();
                     }
                     commands.entity(wreck).despawn();
+                    let racer = rider.id;
+                    commands.queue(move |world: &mut World| {
+                        crate::authority::recovery_completed(world, racer)
+                    });
                     *recovery = Recovery::default();
                 }
             }
@@ -1415,7 +1513,6 @@ pub fn impacts(
     mut events: MessageReader<CollisionEvent>,
     mut swept: MessageReader<SweptContact>,
     mut commands: Commands,
-    art: Res<Art>,
     mut race: ResMut<Race>,
     mut riders: Query<(&mut Rider, &mut Recovery, &mut Visibility)>,
     (transforms, shapes, track, clock, mut observations, actor_paths): (
@@ -1453,8 +1550,14 @@ pub fn impacts(
         MessageWriter<crate::combat::NpcHit>,
     ),
     context: ReadRapierContext,
-    original: Option<Res<crate::original_crash::OriginalCrashes>>,
+    (original, mut threshold_settings): (
+        Option<Res<crate::original_crash::OriginalCrashes>>,
+        Option<ResMut<CrashThresholds>>,
+    ),
 ) {
+    let policy = threshold_settings
+        .as_ref()
+        .map_or(rr_core::crash_thresholds::Policy::ACCEPTED, |s| s.policy);
     let mut pairs: Vec<_> = events
         .read()
         .filter_map(|e| match e {
@@ -1484,7 +1587,8 @@ pub fn impacts(
                 if pair.has_any_active_contact()
                     && (cars.contains(other)
                         || cross_cars.contains(other)
-                        || soft_targets.crossing_cattle.contains(other))
+                        || soft_targets.crossing_cattle.contains(other)
+                        || ground.contains(other))
                 {
                     pairs.push((rider, other));
                 }
@@ -1603,6 +1707,64 @@ pub fn impacts(
                 .get(bike)
                 .map_or(rider.motion_velocity, |s| s.impact_velocity);
             let speed = velocity.length();
+            if ground.contains(other) {
+                if let Ok(ctx) = context.single() {
+                    let supporting_body = ctx
+                        .colliders
+                        .collider_parent(ctx.rigidbody_set, other)
+                        .unwrap_or(other);
+                    let support_point = contact(bike, other);
+                    let support_velocity = if let Ok(motion) = velocities.get(supporting_body) {
+                        previous.get(supporting_body).map_or(motion.linear, |p| p.0)
+                            + transforms.get(supporting_body).map_or(Vec3::ZERO, |pose| {
+                                motion.angular.cross(support_point - pose.translation)
+                            })
+                    } else {
+                        ctx.rigidbody_set
+                            .velocity_at_point(supporting_body, support_point)
+                            .unwrap_or(Vec3::ZERO)
+                    };
+                    if let Some((normal, closing)) = thresholds::support_contact(
+                        &ctx,
+                        bike,
+                        other,
+                        velocity,
+                        support_velocity,
+                        policy,
+                    ) {
+                        let downward_relative = support_velocity.y - velocity.y;
+                        // Assisted road-follow transforms can have a large Y
+                        // correction even though the rider is not falling. Only
+                        // the dynamic pre-impact cache or actual ballistic hop
+                        // descent can authorize this new ground-contact outcome.
+                        let physical_or_ballistic = bike_states.contains(bike)
+                            || support_velocity.y - rider.hop_velocity
+                                >= policy.bad_landing_closing_mps;
+                        let crash =
+                            physical_or_ballistic && policy.bad_landing(closing, downward_relative);
+                        if closing >= 0.5
+                            && let Some(settings) = threshold_settings.as_mut()
+                        {
+                            settings.record(thresholds::LandingObservation {
+                                tick: clock.ticks,
+                                racer: rider.id,
+                                support: other.to_bits(),
+                                incoming: velocity.to_array(),
+                                support_velocity: support_velocity.to_array(),
+                                support_normal: normal.to_array(),
+                                normal_closing_mps: closing,
+                                downward_relative_mps: downward_relative,
+                                physical_or_ballistic,
+                                crash,
+                            });
+                        }
+                        if crash {
+                            actions.push(Impact::Crash(bike, None, contact(bike, other)));
+                        }
+                    }
+                }
+                continue;
+            }
             if let Ok((other_rider, other_recovery, _)) = riders.get(other) {
                 if other_recovery.stage != RecoveryStage::Riding
                     || other_rider.wasted.is_some()
@@ -2003,7 +2165,6 @@ pub fn impacts(
                         }
                         crash_with_response(
                             &mut commands,
-                            &art,
                             owner,
                             &mut rider,
                             &mut recovery,
@@ -2147,7 +2308,6 @@ pub fn impacts(
                         };
                     crash_with_response(
                         &mut commands,
-                        &art,
                         owner,
                         &mut rider,
                         &mut recovery,

@@ -1,5 +1,29 @@
 # Development history
 
+## 2026-12-02 — Epic 01 integrated contracts and runtime corrections (ADR224–230)
+
+- Add typed bounded authoritative lifecycle events with actual host-only publishers,
+  epoch reset and single-result semantics; bind validated active content identities
+  independently of cosmetics and preserve saves/protocol 4.
+- Compile actual transport/discovery/NAT/live voice behind netplay; preserve default
+  multiplayer, add offline rejection tests and Linux/Windows feature CI configurations.
+- Add low/medium/high presentation budgets; retain high defaults and all collision.
+- Validate full stand-up capsules and authored building interiors before removing
+  ragdolls; retain valid roof/car origins, bounded swept local search and explicit
+  blocked-recovery outcome.
+- Make condition/crash thresholds explicit, preserving ordinary three-hit balance
+  and requiring authenticated extreme support impacts instead of inferred world speed.
+- Correct moving encounter retention/alignment and stale-clock completion; investigate
+  whole-suite queue safety before accepting ordinary native combat evidence.
+- Stabilize backend collider initialization and correct the parity angle metric
+  without changing its tolerance; retain the independent high-speed bounds gate.
+- Keep measured authored car profiles opt-in and derived geometry local while
+  whole-body/tall-car/recovery, source-release and user acceptance remain open.
+- Split the shared driving adapter and install six real fixed-step subsystem
+  plugins while preserving the existing system order.
+- Preserve failed/rejected experiment receipts and independent human, hardware,
+  original-calibration and performance gates. [Integration evidence](testing/epic01-completion/REPORT.md).
+
 ## 2026-12-02 — Consolidate tickets into phase epics (ADR222)
 
 - Replace 143 active work-package cards with 16 phase epics and two separate blocking bug tickets.

@@ -16,6 +16,32 @@ pub enum Decision {
     Flee,
 }
 
+fn retained_station_window(target_minus_attacker: f32) -> bool {
+    (-8.0..40.0).contains(&target_minus_attacker)
+}
+
+/// Observe one actual incoming fighter without assigning the recipient a
+/// combat target or changing its race/flee intent. Route/collider eligibility
+/// is supplied by the adapter; all semantic pair bounds remain pure.
+pub fn incoming_encounter(
+    me: Target,
+    attacker: Target,
+    selected: Option<usize>,
+    fleeing: bool,
+) -> bool {
+    !fleeing
+        && !is_fighter(me.id)
+        && !me.downed
+        && me.speed >= 12.
+        && is_fighter(attacker.id)
+        && !attacker.downed
+        && selected == Some(me.id)
+        && attacker.speed >= 12.
+        && (attacker.speed - me.speed).abs() <= 6.
+        && retained_station_window(me.progress - attacker.progress)
+        && (attacker.lane - me.lane).abs() <= 4.5
+}
+
 /// At launch forecast a small speed increment, not instant terminal velocity.
 /// Actual speed, real obstacle velocities and the existing safety tests remain
 /// in the planner. This is a forecast only; it does not limit engine throttle.
@@ -37,11 +63,15 @@ pub fn is_fighter(id: usize) -> bool {
 pub struct Mind {
     id: usize,
     incident: u32,
+    perception_dirty: bool,
+    perceived_target: Option<usize>,
+    perception_moving: bool,
     response: Option<(usize, Response, f32)>,
     target: Option<usize>,
     opportunistic_target: Option<usize>,
     side: f32,
     exchange_age: f32,
+    approach_age: f32,
     exchange_speed: f32,
     race_window: f32,
     lane_handoff: bool,
@@ -54,11 +84,15 @@ impl Mind {
         Self {
             id,
             incident: 0,
+            perception_dirty: true,
+            perceived_target: None,
+            perception_moving: false,
             response: None,
             target: None,
             opportunistic_target: None,
             side: 1.,
             exchange_age: 0.,
+            approach_age: 0.,
             exchange_speed: 0.,
             race_window: 0.,
             lane_handoff: false,
@@ -70,6 +104,7 @@ impl Mind {
     /// A reproducible fair coin per confirmed incident, independent of frame rate.
     pub fn struck_by(&mut self, attacker: usize) -> Response {
         self.incident = self.incident.wrapping_add(1);
+        self.perception_dirty = true;
         // SplitMix64 gives a reproducible, well-mixed bit for each incident.
         // This avoids a predictable fight/flee alternation in a repeated duel.
         let mut roll = (self.id as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15)
@@ -93,6 +128,14 @@ impl Mind {
             if self.exchange_age >= 4. {
                 self.finish_exchange();
             }
+        } else if self.target.is_some() {
+            // Equal physical terminal speeds can make a selected rival
+            // unreachable. Alignment is bounded independently from the actual
+            // strike window, so a failed catch-up returns to ordinary racing.
+            self.approach_age += dt.max(0.);
+            if self.approach_age >= 12. {
+                self.finish_exchange();
+            }
         }
         if let Some((_, _, life)) = &mut self.response {
             *life -= dt.max(0.);
@@ -114,6 +157,16 @@ impl Mind {
 
     pub fn target_id(&self) -> Option<usize> {
         self.target
+    }
+
+    /// Current acquisition output for the pre-controller safety snapshot.
+    /// A flee response observes its pursuer without selecting a combat victim.
+    pub fn selected_target_id(&self) -> Option<usize> {
+        if self.response() == Some(Response::Flee) {
+            None
+        } else {
+            self.perceived_target.or(self.target)
+        }
     }
 
     /// A local pursuit needs available engine headroom, not merely a higher
@@ -145,6 +198,21 @@ impl Mind {
         }
     }
 
+    /// Track a physically nearby moving opponent with the existing urgent
+    /// lane-intent rate. Slow queue/flee/unreachable targets never gain this
+    /// priority; the adapter still uses the same gradual steering controller.
+    pub fn aligning_nearby(&self, me: Target, target: Option<Target>) -> bool {
+        target.is_some_and(|target| {
+            self.target == Some(target.id)
+                && self.can_fight(target.id)
+                && !target.downed
+                && me.speed >= 12.
+                && target.speed >= 12.
+                && (target.speed - me.speed).abs() <= 6.
+                && (target.progress - me.progress).abs() <= 8.
+        })
+    }
+
     /// The actual attack scheduler starts the bounded exchange, not an
     /// approximate road-space distance several bike lengths before contact.
     /// Repeated attacks never extend the same four-second window.
@@ -156,9 +224,11 @@ impl Mind {
     }
 
     pub fn finish_exchange(&mut self) {
+        self.perceived_target = None;
         self.target = None;
         self.opportunistic_target = None;
         self.exchange_age = 0.;
+        self.approach_age = 0.;
         self.race_window = 2.;
         self.decision = Decision::Race;
     }
@@ -188,6 +258,16 @@ impl Mind {
                 attacker == target && response == Response::Fight
             })
         }
+    }
+
+    /// Explicit race-only decision window; no physical state or input changes.
+    pub fn defer_combat(&mut self, seconds: f32) {
+        self.finish_exchange();
+        self.race_window = if seconds.is_finite() {
+            seconds.max(0.)
+        } else {
+            0.
+        };
     }
 
     pub fn cooldown(&self, base: f32) -> f32 {
@@ -247,6 +327,57 @@ impl Mind {
         opportunity.or_else(|| self.choose(elapsed, me, targets, reach))
     }
 
+    /// A newly moving rider must not spend its first control ticks steering a
+    /// stale parked race line before the scheduled perception phase arrives.
+    pub fn observe_motion(&mut self, speed: f32) -> bool {
+        let moving = speed >= 12.;
+        let started = moving && !self.perception_moving;
+        self.perception_moving = moving;
+        if started {
+            self.perception_dirty = true;
+        }
+        started
+    }
+
+    pub fn needs_perception(&self, due: bool) -> bool {
+        due || self.perception_dirty
+    }
+
+    /// Acquisition runs on the staggered perception tick. Between searches,
+    /// track only the selected live identity in current observations: a stopped,
+    /// downed or departed target is rejected immediately. Confirmed incidents
+    /// invalidate acquisition immediately instead of waiting for the cadence.
+    pub fn choose_sampled(
+        &mut self,
+        elapsed: f32,
+        me: Target,
+        targets: &[Target],
+        reach: f32,
+        nearby: bool,
+        due: bool,
+    ) -> Option<Target> {
+        let dirty = std::mem::take(&mut self.perception_dirty);
+        let search = due || dirty;
+        let tracked = self
+            .response
+            .map(|(id, _, _)| id)
+            .or(self.target)
+            .or(self.perceived_target);
+        let current = targets.iter().find(|t| Some(t.id) == tracked);
+        let observations = if search {
+            targets
+        } else {
+            current.map_or(&[][..], std::slice::from_ref)
+        };
+        let chosen = if nearby {
+            self.choose_nearby(elapsed, me, observations, reach)
+        } else {
+            self.choose(elapsed, me, observations, reach)
+        };
+        self.perceived_target = chosen.map(|t| t.id);
+        chosen
+    }
+
     /// Only nearby riders are combat targets. The motion planner independently
     /// passes slower traffic, so an absent target never makes a rider follow.
     pub fn choose(
@@ -275,7 +406,7 @@ impl Mind {
                     && self.can_fight(id)
                     && !t.downed
                     && t.speed >= 8.
-                    && (-8.0..40.0).contains(&(t.progress - me.progress))
+                    && retained_station_window(t.progress - me.progress)
                     && (t.lane - me.lane).abs() < 10.
             })
         {
@@ -330,6 +461,7 @@ impl Mind {
         if self.response() == Some(Response::Flee) {
             self.target = None;
             self.exchange_age = 0.;
+            self.approach_age = 0.;
             self.decision = Decision::Flee;
             self.desired_speed = cruise + 4.;
             let lane = target.map_or(me.lane, |attacker| {
@@ -341,16 +473,19 @@ impl Mind {
             self.target = None;
             self.decision = Decision::Race;
             self.exchange_age = 0.;
+            self.approach_age = 0.;
             return None;
         };
         if target.speed < 8. {
             self.target = None;
             self.exchange_age = 0.;
+            self.approach_age = 0.;
             self.decision = Decision::Race;
             return None;
         }
         if self.target != Some(target.id) {
             self.exchange_age = 0.;
+            self.approach_age = 0.;
             self.lane_handoff = false;
             self.target = Some(target.id);
             self.side =
@@ -471,6 +606,159 @@ mod tests {
             downed: false,
         }
     }
+    #[test]
+    fn sampled_acquisition_tracks_live_motion_and_rejects_invalid_targets_between_searches() {
+        let me = rider(1, 100., 0., 35.);
+        let old = rider(2, 110., 2., 35.);
+        let newcomer = rider(3, 105., -2., 35.);
+        let mut mind = Mind::new(me.id);
+        let chosen = mind.choose_sampled(10., me, &[old], 2., true, true);
+        assert_eq!(chosen.map(|t| t.id), Some(2));
+        mind.drive(me, chosen, 40.);
+        let moved = Target {
+            progress: 112.,
+            lane: 2.2,
+            ..old
+        };
+        let retained = mind
+            .choose_sampled(10.01, me, &[moved, newcomer], 2., true, false)
+            .unwrap();
+        assert_eq!(
+            (retained.id, retained.progress, retained.lane),
+            (2, 112., 2.2)
+        );
+        let downed = Target {
+            downed: true,
+            ..moved
+        };
+        assert!(
+            mind.choose_sampled(10.02, me, &[downed, newcomer], 2., true, false)
+                .is_none()
+        );
+        assert_eq!(
+            mind.choose_sampled(10.1, me, &[downed, newcomer], 2., true, true)
+                .map(|t| t.id),
+            Some(3)
+        );
+    }
+
+    #[test]
+    fn newly_moving_rider_wakes_perception_once_then_returns_to_cadence() {
+        let me = rider(1, 100., 0., 35.);
+        let target = rider(2, 110., 2., 35.);
+        let mut mind = Mind::new(me.id);
+        assert!(!mind.observe_motion(0.));
+        mind.choose_sampled(10., Target { speed: 0., ..me }, &[], 2., true, false);
+        assert!(!mind.needs_perception(false));
+        assert!(mind.observe_motion(me.speed));
+        assert!(mind.needs_perception(false));
+        assert_eq!(
+            mind.choose_sampled(10.01, me, &[target], 2., true, false)
+                .map(|t| t.id),
+            Some(2)
+        );
+        assert!(!mind.observe_motion(36.));
+        assert!(!mind.needs_perception(false));
+        assert!(!mind.observe_motion(0.));
+        assert!(mind.observe_motion(12.));
+    }
+
+    #[test]
+    fn confirmed_incident_bypasses_the_perception_wait() {
+        let me = rider(9, 100., 0., 35.);
+        let attacker = rider(1, 101., 2., 35.);
+        let mut mind = Mind::new(me.id);
+        assert!(mind.choose_sampled(10., me, &[], 2., true, true).is_none());
+        assert_eq!(mind.struck_by(attacker.id), Response::Fight);
+        assert_eq!(
+            mind.choose_sampled(10.01, me, &[attacker], 2., true, false)
+                .map(|t| t.id),
+            Some(1)
+        );
+    }
+
+    #[test]
+    fn incoming_pair_requires_real_fighter_intent_and_nearby_matched_moving_bikes() {
+        let me = rider(9, 100., 0., 35.);
+        let attacker = rider(13, 100.1, 1.05, 35.);
+        assert!(incoming_encounter(me, attacker, Some(me.id), false));
+        for progress in [84.15, 60.001, 108.] {
+            assert!(incoming_encounter(
+                me,
+                Target {
+                    progress,
+                    ..attacker
+                },
+                Some(me.id),
+                false
+            ));
+        }
+        for progress in [59.99, 108.01] {
+            assert!(!incoming_encounter(
+                me,
+                Target {
+                    progress,
+                    ..attacker
+                },
+                Some(me.id),
+                false
+            ));
+        }
+        assert!(!incoming_encounter(me, attacker, Some(2), false));
+        assert!(!incoming_encounter(me, attacker, None, false));
+        assert!(!incoming_encounter(me, attacker, Some(me.id), true));
+        for other in [
+            Target { id: 2, ..attacker },
+            Target {
+                downed: true,
+                ..attacker
+            },
+            Target {
+                speed: 0.,
+                ..attacker
+            },
+            Target {
+                speed: -35.,
+                ..attacker
+            },
+            Target {
+                speed: 42.,
+                ..attacker
+            },
+            Target {
+                progress: 109.,
+                ..attacker
+            },
+            Target {
+                lane: 5.,
+                ..attacker
+            },
+        ] {
+            assert!(!incoming_encounter(me, other, Some(me.id), false));
+        }
+    }
+
+    #[test]
+    fn unreachable_pre_strike_pursuit_returns_to_racing_without_extending_the_exchange() {
+        let mut mind = Mind::new(1);
+        let me = rider(1, 100., 0., 40.);
+        let target = rider(2, 120., 2., 40.);
+        let selected = mind.choose(10., me, &[target], 1.2);
+        assert!(mind.drive(me, selected, 40.).is_some());
+        mind.tick(11.9);
+        assert_eq!(mind.target_id(), Some(2));
+        mind.tick(0.2);
+        assert_eq!(mind.target_id(), None);
+        assert_eq!(mind.decision, Decision::Race);
+        assert!(mind.choose(22.1, me, &[target], 1.2).is_none());
+        mind.tick(2.1);
+        let selected = mind.choose(24.2, me, &[target], 1.2);
+        assert!(mind.drive(me, selected, 40.).is_some());
+        mind.strike_started(40.);
+        mind.tick(4.1);
+        assert_eq!(mind.target_id(), None);
+    }
+
     #[test]
     fn nonfighter_can_start_a_close_moving_exchange() {
         let mut mind = Mind::new(2);

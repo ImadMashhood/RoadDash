@@ -1,0 +1,15 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: unused variable: `owner`
+   --> src/verification/landing.rs:224:9
+    |
+224 |     let owner = state.owner.unwrap();
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_owner`
+    |
+    = note: `-D unused-variables` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(unused_variables)]`
+
+error: could not compile `road-dash` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 1 previous error

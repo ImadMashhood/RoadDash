@@ -1123,7 +1123,19 @@ pub(crate) fn spawn_crossing(
             ))
             .id();
         if let Some(props) = &art.props {
-            let visual = props.vehicle(commands, if offset < 0.0 { 2 } else { 9 });
+            let seed = if offset < 0.0 { 2 } else { 9 };
+            let stock = Collider::compound(vec![(
+                Vec3::Y,
+                Quat::IDENTITY,
+                Collider::cuboid(0.95, 0.9, 1.95),
+            )]);
+            commands
+                .entity(root)
+                .insert(crate::vehicle_profiles::traffic_collider(
+                    &props.vehicle_model(seed).id,
+                    stock,
+                ));
+            let visual = props.vehicle(commands, seed);
             crate::runtime::attach_visuals(commands, root, &[visual]);
             continue;
         }
