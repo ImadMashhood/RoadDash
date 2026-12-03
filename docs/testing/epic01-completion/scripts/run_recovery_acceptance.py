@@ -132,6 +132,7 @@ def main():
         timeout = 900
         cwd = raw
     else:
+        overrides['ROADDASH_AI_STOP_OBSERVER'] = '1'
         # Existing original validation is executed by its original runner.
         command = [sys.executable, str(ROOT/'tools/run_racer_ai_checks.py'), '--binary', str(binary),
                    '--case', 'race', '--track', 'metro', '--route', '1', '--frames', '36000',

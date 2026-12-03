@@ -6160,3 +6160,40 @@ existing start path. Export requested/actual setup and first Racing ticks as
 metadata outside gameplay digests. This controls a known startup-phase confound
 in advance rather than rerunning until a favorable outcome appears. Native
 matching and covered-state equality remain unverified until actual execution.
+
+
+## ADR259 — Match mounted-foot support to the animated rendered footprint
+
+2026-12-03. The repaired bike sweep exposes a different animal preflight issue.
+At phase0 the four hoof hitboxes overlap asphalt by2–8mm while rendered feet
+remain5–32mm above it. They are box envelopes of rotated ellipsoids. This does
+not prove initial visible sinking or an intentional historical Ground exemption.
+Later actual-source patrol replay proves about96mm of rendered sinking where
+nominal support points leave raised asphalt while the animated footprint still
+overlaps it. Sampling only box corners also misses interior raised surfaces.
+
+Select exact rendered-triangle versus support-triangle footprint evaluation for
+a private placement candidate. Preserve all mesh/shapes, bind offsets, gait
+angles, XY/yaw, physical rigs and collision policies; change only support-derived
+root height when needed. Use the same final world triangles and local-origin
+float round trip, complete indexed coverage, finite/error handling and bounded
+directed representable-height re-evaluation. No arbitrary clipping tolerance or
+new per-frame mesh allocation. Conservative full-box support remains a control:
+it produces substantial visible floating in the scoped comparison and cannot
+be promoted merely to satisfy the diagnostic.
+
+A future verifier correction must retain strict nonfoot and foreign-solid
+volumes/sweeps, actual per-phase bindings, original leaf identity and native
+backend collision-policy evidence. It may describe a known hoof hitbox/support
+overlap separately only with exact rendered-foot/support geometry and current
+policy qualifications; never label the intersecting box empty, waive all Ground,
+exempt a whole shin/hoof compound or infer intent from defaults. Discrete poses
+and rigid connecting casts do not establish exact continuous sinusoidal-gait
+clearance. Missing coverage or unsupported proof remains explicitly incomplete.
+
+The pure fixed-storage clipping kernel and scoped all11-mount comparisons are
+private evidence, not a formal float certificate, performance, native acceptance
+or art approval. Complete world coverage, production integration, live cadence/
+contact/cleanup/recovery and existing paired rig checks remain required before
+any closure. This corrects existing RFU-MOUNT-01 scope; no new requirement ID or
+next major development part is introduced.

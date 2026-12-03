@@ -6,11 +6,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **21 are
-verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:283 complete/369 open globally,
-with60 original requirements retained in Part01. The21 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **23 are
+verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:285 complete/367 open globally,
+with58 original requirements retained in Part01. The23 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not increase the21 original Epic01 completions.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011 and P01-018. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -820,3 +820,14 @@ Both-rig fixed-step tests and the [18-row paired lab](physics/query-observer-pas
 The same attested release passes four fresh native recovery cases: [Hills default](recovery-native/epic01-query-hills-default-hills-recovery-default/execution.json), [Hills baseline](recovery-native/epic01-query-hills-baseline-hills-recovery-baseline/execution.json), [Metropolis default](recovery-native/epic01-query-metro-default-metro-recovery-default/execution.json) and [Metropolis baseline](recovery-native/epic01-query-metro-baseline-metro-recovery-baseline/execution.json). Every launcher exits0 naturally, all three fixed recovery stages pass, no runtime ERROR is recorded, and source/binary hashes remain unchanged. These satisfy the narrow REG-RAGDOLL-01 native gate; README moves only that additional correction to Part00. All652 IDs remain,283 verified/369 open,60 in Part01; original Epic01 remains21/81 verified.
 
 The historical b35 City-default failure remains preserved: its actual body/wreck obstruction is not dismissed or fixed by Hills/Metropolis passes. Fresh all-map/route recovery, mounted hoof support, actor/contact acceptance, sustained cache and matched performance/reference gates remain open. The exact-query repair does not itself prove hoof clearance, complete maps or human feel. Historical failed receipts above retain their original outcomes; their pending #68/CI descriptions are superseded only by this scoped verification.
+
+
+## Platform v4 and Metropolis route1 checkpoint
+
+P01-011 and P01-018 are verified within their original native-receipt criteria and the explicit Windows hardware waiver: actual Fedora44/RTX3080 NVIDIA620.70.06 Vulkan launch, synthetic client-window X11→Winit→Bevy W press/hold/release,23.857086m player progress and exact-owned-process digital stereo output through Scarlett Solo ALSA. Fourteen attribution observations each resolve one consistent PID/client stream; stereo RMS0.066459/0.065834 is nonzero. Normal OS-close exits0 without runtime ERROR and preserves source/binary hashes. [Compact proof and limits](platform/V4.md), [raw manifest](platform/v4-raw-manifest.json), [12 pure input/ownership controls](platform/ownership-pure-tests.json). No physical keyboard, human listening/feel, independent PipeWire graph isolation or performance claim is made. Historical failed/incomplete attempts remain preserved.
+
+The existing executed `game::tests::fixed_simulation_matches_at_30_60_and_120_render_fps` measures exactly120 ticks over two simulation seconds at each render cadence and equal rider state; the current ten-job Linux/Windows CI succeeds. Together these satisfy P01-011; native logger window counters alone are not a wall-clock accuracy benchmark. Counts now285 verified/367 open,58 Part01;23/81 original Epic01 verified plus two additional regression corrections. Other requirements remain open.
+
+The current exact-query [Metropolis route1 full timing](recovery-native/epic01-epic01-query-metro1-metro-route1-timing/SUMMARY.md) passes: official318.485474s/place6/frame18693, finish retained, run-out complete, solid after-finish bodies, maximum rescues0, normal exit0/no runtime ERROR and unchanged hashes. Timing proof, last slot0 observation and runner receipt remain intact; byte-identical report/native convenience copies are represented by hash indices pointing to unchanged original raw files. Earlier failed route1 captures remain historical. Other full-map/route and sustained cache gates remain open.
+
+The narrow `world/query-mount5-shutdown` native diagnostic still fails:44.54s actual run exits1 cleanly, with no SIGSEGV/runtime ERROR;1500 cycle samples, all-path coverage, fixed cadence and visible-gap0 pass and five PNGs exist, but final readiness is false. The `animal-contact-pilot/query-mount-default` diagnostic also still fails cleanly with exit1: the repaired40-segment bike approach is clear, then an actual hoof Box/Ground overlap blocks admission; no contact/images are produced. Neither observation closes mounted/world requirements. ADR259 records a private placement decision only; no main-runtime placement/hoof repair is claimed.

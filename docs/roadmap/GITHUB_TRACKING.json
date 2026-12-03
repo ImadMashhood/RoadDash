@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 283,
-    "open_requirements": 369,
+    "verified_complete": 285,
+    "open_requirements": 367,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 23
+    "completed_in_epic01_pass": 25
   },
   "work_packages": [
     {
@@ -76,8 +76,6 @@
         "V2-01-006",
         "V2-01-007",
         "V2-01-008",
-        "P01-011",
-        "P01-018",
         "P03-010",
         "P03-011",
         "P03-020",
@@ -154,7 +152,9 @@
         "RIGHTS-009",
         "RFU-NPC-02",
         "RFU-RACE-HEALTH-01",
-        "RFU-RIVER-02"
+        "RFU-RIVER-02",
+        "P01-011",
+        "P01-018"
       ]
     },
     {
@@ -1395,16 +1395,6 @@
       "issue_number": 210,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/210",
       "package_key": "epic/13"
-    },
-    "P01-011": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-018": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "P02-004": {
       "issue_number": 201,
@@ -6451,6 +6441,20 @@
       "package_key": "01/REG-RAGDOLL",
       "completed_date": "2026-12-03",
       "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-011": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/platform/V4.md"
+    },
+    "P01-018": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/platform/V4.md"
     }
   },
   "completed_work_packages": [
