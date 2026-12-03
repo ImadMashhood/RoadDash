@@ -1670,7 +1670,7 @@ mod tests {
             "production_patrol_elapsed":0.25,"native_execution":false,
             "limits":"Explicit archived old-terrain placement control followed by the integrated shared production floor. No x/z relocation, replacement plane, shape or force change. A downward footprint ray alone is not a full-volume clearance certificate."});
         std::fs::write(
-            "/tmp/epic01-hills-human-floor-correction.json",
+            std::env::temp_dir().join("epic01-hills-human-floor-correction.json"),
             serde_json::to_vec_pretty(&report).unwrap(),
         )
         .unwrap();
@@ -1782,7 +1782,7 @@ mod tests {
             app.world_mut().despawn(target);
         }
         std::fs::write(
-            "/tmp/epic01-hills-human-floor-four-paths.json",
+            std::env::temp_dir().join("epic01-hills-human-floor-four-paths.json"),
             serde_json::to_vec_pretty(&reports).unwrap(),
         )
         .unwrap();
@@ -1896,7 +1896,7 @@ mod tests {
             reports.push(serde_json::json!({"speed":speed,"failures_max3":failures}));
         }
         std::fs::write(
-            "/tmp/epic01-near-bike-ground-sweep-diagnosis.json",
+            std::env::temp_dir().join("epic01-near-bike-ground-sweep-diagnosis.json"),
             serde_json::to_vec_pretty(&reports).unwrap(),
         )
         .unwrap();

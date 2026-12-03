@@ -2624,3 +2624,15 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
 - Archived the private legacy-heap safety veto; no candidate physics is integrated.
   New continuous-separation work remains private and unverified. No new task IDs,
   asset/license imports, performance claims or next-major-part work.
+
+
+## 2026-12-03 — Preserve incomplete native survey and repair Windows diagnostics
+
+- Corrected-camera survey:25 stages/40 acknowledged captures, no runtime ERROR;
+  overall exit1 retains walker160 capture readiness loss and mount5 interrupted
+  cycle. Mount6/7 each pass1500 active visible fixed rows. Real bank/underdeck
+  images reviewed; no new checklist closure or performance claim.
+- Replaced3 cfg(test) absolute/tmp receipt paths with OS temp paths, preserving
+  all assertions and write failures. Full required checks pass except#68 with
+ 648 app passes; Windows runner confirmation remains pending.
+- No production physics change, new requirement IDs or asset imports.

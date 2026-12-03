@@ -576,3 +576,44 @@ No geometry assertion fails in those three Windows cases. All8 feature jobs,
 fmt/strict Clippy/build/audits pass. These software failures are not covered by
 the hardware waiver; a portable temp-directory repair remains pending.
 [Exact CI receipt](ci-sourcecfb-final.json).
+
+
+## Corrected-camera native survey and Windows diagnostic paths
+
+The frozen observer v2 completes all25 stage attempts and40 acknowledged PNGs
+with unchanged before/after source and binary hashes and no runtime ERROR.
+The overall native exit remains1: walker160 loses readiness during one capture
+chain, and mount5 is knocked down during its required continuous cycle.
+Mount6 and7 each pass1500 consecutive active/visible fixed rows with both crossing
+directions and full lateral extent. The walker stays active in every stored
+census observation, so the cause of its transient readiness failure is unknown.
+Mount5 recovers normally after approximately18 simulation seconds. No production
+actor reset or watchdog relaxation is justified. These are camera-assisted views,
+not ordinary player traversal or frame-performance evidence.
+[Summary](world/encounters-observer-v2/summary.json),
+[full compact report](world/encounters-observer-v2/observer-report.json),
+[raw hashes](world/encounters-observer-v2/raw-manifest.json).
+
+Root reviewed the actual overview and repaired underdeck images: water visibly
+intersects the banks below the deck, and the bridge underside is now overhead.
+The upward underdeck image does not show water; its above-water position comes
+from actual camera/geometry records. [Exact reviewed images](world/encounters-observer-v2/river-image-review.json).
+No additional requirement is closed by the incomplete world run.
+
+The three Windows diagnostic writes now use `std::env::temp_dir().join(...)`
+with unchanged filenames, serialization/write errors and geometry assertions.
+This test-only portability correction has no production runtime behavior change.
+Fresh required checks and future Windows CI are recorded separately below.
+
+Portable diagnostic correction checks are complete: fmt, strict all-target
+Clippy, locked debug/release builds, offline all-target compilation, audit and
+22 Python checks pass. App648 pass/1 original#68 fail/4 ignored, core211 pass/1
+ignored and content66 pass. Release binary is separately hashed; it differs
+from the observer freeze, so no byte-identical binary claim is made.
+Windows software CI still needs to verify the fix on its actual runner.
+[Required checks](portable-diagnostic-checks/checks.json),
+[release receipt](portable-diagnostic-checks/release-comparison.json).
+
+All three repaired cases additionally pass individually with TMPDIR/TMP/TEMP
+pointed to a new non-default directory; all three JSON files are verified there.
+[Exact custom-directory receipt](portable-diagnostic-checks/custom-temp-directory.json).

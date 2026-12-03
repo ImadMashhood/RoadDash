@@ -1636,3 +1636,12 @@ in diagnostic source, with full required checks except#68 and unchanged18-row
 lab physics; the corrected native survey remains pending. The private legacy-heap
 candidate is rejected for real penetration regressions. Main#68 and FOOT-SPAWN-01
 remain open; no full Epic01 completion or performance/human acceptance is claimed.
+
+
+2026-12-03 observer-v2 follow-up: the lighter survey saves40 acknowledged images
+with no runtime ERROR but remains exit1 for walker160 transient capture readiness
+loss (active in all148 census samples; cause unrecorded) and mount5 real knockdown
+during its25s cycle. Mount6/7 full1500-row cycles pass. The repaired underdeck image
+now actually shows the underside overhead; no overall survey closure is claimed.
+The three Windows diagnostic/tmp path errors are corrected to OS temp paths and
+pass full local checks except#68; actual Windows CI confirmation remains pending.
