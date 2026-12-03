@@ -1,5 +1,6 @@
 //! Render the actual crash/get-up/run/remount sequence, then verify results.
 pub(crate) mod actor_contacts;
+pub(crate) mod animal_contacts;
 pub(crate) mod hills_encounters;
 pub(crate) mod landing;
 pub(crate) mod movement;

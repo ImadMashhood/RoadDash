@@ -1068,6 +1068,17 @@ impl RigidBodyForces {
     }
 }
 
+/// per-body opt-in buffer certificate; hard/soft flags unchanged.
+#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CcdCompatibility {
+    /// Current algorithm and eligibility, unchanged.
+    #[default]
+    Modern,
+    /// Private checked static-cuboid whole-sweep separation certificate.
+    CertifiedBufferSeparation,
+}
+
 #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
 #[derive(Clone, Debug, Copy, PartialEq)]
 /// Information used for Continuous-Collision-Detection.
@@ -1085,6 +1096,9 @@ pub struct RigidBodyCcd {
     /// Fast dynamic bodies always sweep *fixed* colliders; `true` upgrades this body to also
     /// sweep kinematic and dynamic bodies.
     pub ccd_enabled: bool,
+    /// per-body buffer-certificate policy.
+    #[cfg_attr(feature = "serde-serialize", serde(default))]
+    pub compatibility: CcdCompatibility,
     /// The soft-CCD prediction distance for this rigid-body.
     pub soft_ccd_prediction: Real,
     /// Allow this body to exceed the angular speed cap.
@@ -1100,6 +1114,7 @@ impl Default for RigidBodyCcd {
             ccd_thickness: Real::MAX,
             ccd_active: false,
             ccd_enabled: false,
+            compatibility: CcdCompatibility::Modern,
             soft_ccd_prediction: 0.0,
             allow_fast_rotation: false,
         }

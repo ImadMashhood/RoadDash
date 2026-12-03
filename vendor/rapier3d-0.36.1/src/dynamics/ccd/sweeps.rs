@@ -327,6 +327,7 @@ fn cast_collider_pair(
     dt: Real,
     linear_slop: Real,
     is_pseudo: bool,
+    allow_buffer_certificate: bool,
 ) -> Option<Real> {
     let target_pose = target_collider_pose(co2, rb2);
     #[cfg(feature = "std")]
@@ -381,6 +382,10 @@ fn cast_collider_pair(
             max_fraction,
             linear_slop,
             is_pseudo,
+            fast,
+            co2,
+            rb2,
+            allow_buffer_certificate,
         ) {
             best = Some(fraction);
             max_fraction = fraction;
@@ -399,7 +404,12 @@ fn cast_sub_shape(
     max_fraction: Real,
     linear_slop: Real,
     is_pseudo: bool,
+    fast: &FastColliderInfo,
+    co2: &Collider,
+    rb2: Option<&RigidBody>,
+    allow_buffer_certificate: bool,
 ) -> Option<Real> {
+    let _ = (fast, co2, rb2, allow_buffer_certificate);
     let output = match target {
         TargetKind::Proxy(target_proxy) => {
             let target_sweep = Sweep::constant(target_pose, Vector::ZERO);
@@ -463,6 +473,33 @@ fn cast_sub_shape(
         };
     }
 
+    if 0.0 <= output.fraction && output.fraction < max_fraction {
+        #[cfg(all(
+            feature = "std",
+            feature = "dim3",
+            feature = "f32",
+            target_arch = "x86_64",
+            target_feature = "sse2",
+            not(target_feature = "fma"),
+            not(feature = "enhanced-determinism")
+        ))]
+        if allow_buffer_certificate
+            && output.status == SweepToiStatus::Hit
+            && linear_slop > 0.0
+            && certified_buffer_hit(
+                fast,
+                sub,
+                co2,
+                rb2,
+                target_pose,
+                max_fraction,
+                output.fraction,
+            )
+        {
+            return None;
+        }
+    }
+    // Preserve original Modern handling when proof is absent/unknown, including t=0.
     if 0.0 < output.fraction && output.fraction < max_fraction {
         return Some(output.fraction);
     }
@@ -648,6 +685,7 @@ pub(super) fn sweep_fast_body(
                 dt,
                 linear_slop,
                 is_pseudo,
+                pseudo_mode == PseudoHitMode::Record,
             ) {
                 if is_pseudo {
                     pseudo_hits.push(PseudoHit {
@@ -762,4 +800,171 @@ pub(super) fn map_bodies_parallel<T>(
     f: impl Fn(RigidBodyHandle, &dyn PhysicsHooks) -> T,
 ) -> Vec<T> {
     handles.iter().map(|h| f(*h, hooks)).collect()
+}
+
+// candidate counters: selected Hit, checked capability, certified discard,
+// geometric/interval unknown, capability unsupported. Not gameplay state.
+#[cfg(all(
+    feature = "std",
+    feature = "dim3",
+    feature = "f32",
+    target_arch = "x86_64",
+    target_feature = "sse2",
+    not(target_feature = "fma"),
+    not(feature = "enhanced-determinism")
+))]
+static BUFFER_COVERAGE: [std::sync::atomic::AtomicU64; 6] =
+    [const { std::sync::atomic::AtomicU64::new(0) }; 6];
+#[cfg(all(
+    feature = "std",
+    feature = "dim3",
+    feature = "f32",
+    target_arch = "x86_64",
+    target_feature = "sse2",
+    not(target_feature = "fma"),
+    not(feature = "enhanced-determinism")
+))]
+pub fn private_buffer_certificate_coverage() -> [u64; 6] {
+    BUFFER_COVERAGE
+        .each_ref()
+        .map(|v| v.load(std::sync::atomic::Ordering::Relaxed))
+}
+#[cfg(all(
+    feature = "std",
+    feature = "dim3",
+    feature = "f32",
+    target_arch = "x86_64",
+    target_feature = "sse2",
+    not(target_feature = "fma"),
+    not(feature = "enhanced-determinism")
+))]
+fn certified_buffer_hit(
+    fast: &FastColliderInfo,
+    sub: &FastSubShape,
+    co2: &Collider,
+    rb2: Option<&RigidBody>,
+    target_pose: &Pose,
+    max_fraction: Real,
+    hit_fraction: Real,
+) -> bool {
+    use super::band_certificate::{Input, certify};
+    use crate::dynamics::CcdCompatibility;
+    use std::sync::atomic::Ordering::Relaxed;
+    // Policy does NOT change active eligibility, tiers, hard flags or solver values.
+    if fast.body.ccd.compatibility != CcdCompatibility::CertifiedBufferSeparation
+        || fast.body.ccd.ccd_enabled
+    {
+        return false;
+    }
+    BUFFER_COVERAGE[0].fetch_add(1, Relaxed);
+    let make_input = || -> Option<Input> {
+        // Pinned glam scalar-math Quat alignment=4; SSE2 Quat alignment=16.
+        // Source-graph audit is pinned to0.33.12 and compile cfg excludes FMA/other architectures.
+        if core::mem::align_of::<crate::math::Rotation>() != 16
+            || core::any::type_name::<crate::math::Rotation>() != "glam::f32::sse2::quat::Quat"
+        {
+            return None;
+        }
+        let moving = fast.collider.shape.as_cuboid()?;
+        let fixed = co2.shape.as_cuboid()?;
+        let body2 = rb2?;
+        if !body2.is_fixed() || fast.body.colliders.0.len() != 1 {
+            return None;
+        }
+        let same_pose = |a: &Pose, b: &Pose| {
+            a.translation.to_array().map(f32::to_bits) == b.translation.to_array().map(f32::to_bits)
+                && a.rotation.to_array().map(f32::to_bits)
+                    == b.rotation.to_array().map(f32::to_bits)
+        };
+        let identity = Pose::IDENTITY;
+        let parent = fast.collider.parent.as_ref()?;
+        if !same_pose(&parent.pos_wrt_parent, &identity)
+            || fast.body.mprops.local_mprops.local_com != Vector::ZERO
+            || sub.sweep.local_center != Vector::ZERO
+        {
+            return None;
+        }
+        if !same_pose(&body2.pos.position, &body2.pos.next_position)
+            || !same_pose(co2.position(), target_pose)
+            || target_pose.rotation.to_array() != [0.0, 0.0, 0.0, 1.0]
+        {
+            return None;
+        }
+        // Bind the ACTUAL queried collider Sweep to the body Sweep used at commit.
+        if sub.sweep.c1.to_array().map(f32::to_bits)
+            != fast
+                .body
+                .pos
+                .position
+                .translation
+                .to_array()
+                .map(f32::to_bits)
+            || sub.sweep.c2.to_array().map(f32::to_bits)
+                != fast
+                    .body
+                    .pos
+                    .next_position
+                    .translation
+                    .to_array()
+                    .map(f32::to_bits)
+            || sub.sweep.q1.to_array().map(f32::to_bits)
+                != fast.body.pos.position.rotation.to_array().map(f32::to_bits)
+            || sub.sweep.q2.to_array().map(f32::to_bits)
+                != fast
+                    .body
+                    .pos
+                    .next_position
+                    .rotation
+                    .to_array()
+                    .map(f32::to_bits)
+            || !sub.sweep.q1.is_normalized()
+            || !sub.sweep.q2.is_normalized()
+        {
+            return None;
+        }
+        Some(Input {
+            c1: sub.sweep.c1.to_array(),
+            c2: sub.sweep.c2.to_array(),
+            q1: sub.sweep.q1.to_array(),
+            q2: sub.sweep.q2.to_array(),
+            moving_half: moving.half_extents.to_array(),
+            fixed_center: target_pose.translation.to_array(),
+            fixed_half: fixed.half_extents.to_array(),
+            incoming_fraction: max_fraction,
+        })
+    };
+    let Some(input) = make_input() else {
+        BUFFER_COVERAGE[4].fetch_add(1, Relaxed);
+        return false;
+    };
+    BUFFER_COVERAGE[1].fetch_add(1, Relaxed);
+    if certify(input).is_some() {
+        BUFFER_COVERAGE[2].fetch_add(1, Relaxed);
+        if hit_fraction > 0.0 {
+            let n = BUFFER_COVERAGE[5].fetch_add(1, Relaxed);
+            static TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+            if n < 16
+                && *TRACE.get_or_init(|| {
+                    std::env::var_os("ROADDASH_TRACE_BUFFER_CERTIFICATE").is_some_and(|v| v == "1")
+                })
+            {
+                std::eprintln!(
+                    "RAGDOLL_BUFFER_CERTIFICATE positive_discard=true body_user_data={} moving_collider_user_data={} target_collider_user_data={} hit_fraction={} incoming_fraction={} sweep={:?} target_pose={:?} moving_half={:?} fixed_half={:?}",
+                    fast.body.user_data,
+                    fast.collider.user_data,
+                    co2.user_data,
+                    hit_fraction,
+                    max_fraction,
+                    sub.sweep,
+                    target_pose,
+                    input.moving_half,
+                    input.fixed_half
+                );
+            }
+        }
+        true
+    } else {
+        BUFFER_COVERAGE[3].fetch_add(1, Relaxed);
+        false
+    }
 }

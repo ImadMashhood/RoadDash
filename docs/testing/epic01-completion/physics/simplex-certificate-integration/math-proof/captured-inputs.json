@@ -1,0 +1,46 @@
+{
+  "source_trace_sha256": "3334bc6fca6f4e7177b5016aa4a5ac6e5a4ca21faad6eeba356deb97e220fed9",
+  "source_line": "RAGDOLL_JOINT_PHASE phase=cast_query tick=67 adapter=3 inner=1 cast=2 body=RigidBodyHandle(Index { index: 16, generation: 0 }) collider1=ColliderHandle(Index { index: 16, generation: 0 }) collider2=ColliderHandle(Index { index: 0, generation: 0 }) max_fraction=1.0 pseudo=false dt=0.004166667 linear_slop=0.005 fast_collider_start=Pose3 { rotation: Quat(0.6907167, 0.023951333, 0.036108244, 0.7218262), translation: Vec3(0.17871533, 0.17747663, 75.68757), padding: 0 } fast_collider_end=Pose3 { rotation: Quat(0.66158956, -0.0052461955, 0.003680192, 0.74983877), translation: Vec3(0.17267178, 0.16657566, 75.96262), padding: 0 } target_current_collider_pose=Pose3 { rotation: Quat(0.0, 0.0, 0.0, 1.0), translation: Vec3(0.0, -0.5, 0.0), padding: 0 } target_shape_type=Cuboid target_user_data=4294967268 target_parent=Some(RigidBodyHandle(Index { index: 0, generation: 0 })) target_body_type=Some(Fixed) cast_thread_scope=serial_current_thread",
+  "input": {
+    "c1": [
+      0.17871533,
+      0.17747663,
+      75.68757
+    ],
+    "c2": [
+      0.17267178,
+      0.16657566,
+      75.96262
+    ],
+    "q1": [
+      0.6907167,
+      0.023951333,
+      0.036108244,
+      0.7218262
+    ],
+    "q2": [
+      0.66158956,
+      -0.0052461955,
+      0.003680192,
+      0.74983877
+    ],
+    "moving_half": [
+      0.1,
+      0.06,
+      0.16
+    ],
+    "fixed_center": [
+      0.0,
+      -0.5,
+      0.0
+    ],
+    "fixed_half": [
+      500.0,
+      0.5,
+      500.0
+    ],
+    "incoming_fraction": 1.0,
+    "capability_verified": true
+  },
+  "scope": "Exact trace Debug round-trip poses; source-derived box extents; manual capability only isolated helper, not production backend validation"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "layout_policy": "guards-original-modern",
+    "case": "jointed_dynamic_target",
+    "tier": "automatic",
+    "fixed_depth": 0.006385236978530884,
+    "sampled_depth": 0.006385236978530884,
+    "dynamic_pair_depth": 0.32305723428726196
+  },
+  {
+    "layout_policy": "guards-original-modern",
+    "case": "jointed_dynamic_target",
+    "tier": "bullet",
+    "fixed_depth": 0.04458919167518616,
+    "sampled_depth": 0.04458919167518616,
+    "dynamic_pair_depth": 0.004100725054740906
+  },
+  {
+    "layout_policy": "guards-original-candidate",
+    "case": "jointed_dynamic_target",
+    "tier": "automatic",
+    "fixed_depth": 0.006385236978530884,
+    "sampled_depth": 0.006385236978530884,
+    "dynamic_pair_depth": 0.32305723428726196
+  },
+  {
+    "layout_policy": "guards-original-candidate",
+    "case": "jointed_dynamic_target",
+    "tier": "bullet",
+    "fixed_depth": 0.04458919167518616,
+    "sampled_depth": 0.04458919167518616,
+    "dynamic_pair_depth": 0.004100725054740906
+  },
+  {
+    "layout_policy": "guards-parented-modern",
+    "case": "jointed_dynamic_target",
+    "tier": "automatic",
+    "fixed_depth": 0.006385236978530884,
+    "sampled_depth": 0.006385236978530884,
+    "dynamic_pair_depth": 0.32305723428726196
+  },
+  {
+    "layout_policy": "guards-parented-modern",
+    "case": "jointed_dynamic_target",
+    "tier": "bullet",
+    "fixed_depth": 0.04458919167518616,
+    "sampled_depth": 0.04458919167518616,
+    "dynamic_pair_depth": 0.004100725054740906
+  },
+  {
+    "layout_policy": "guards-parented-candidate",
+    "case": "jointed_dynamic_target",
+    "tier": "automatic",
+    "fixed_depth": 0.006385236978530884,
+    "sampled_depth": 0.006385236978530884,
+    "dynamic_pair_depth": 0.32305723428726196
+  },
+  {
+    "layout_policy": "guards-parented-candidate",
+    "case": "jointed_dynamic_target",
+    "tier": "bullet",
+    "fixed_depth": 0.04458919167518616,
+    "sampled_depth": 0.04458919167518616,
+    "dynamic_pair_depth": 0.004100725054740906
+  }
+]

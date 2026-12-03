@@ -569,11 +569,19 @@ impl Ccd {
 ///
 /// It is a generally cheaper variant of regular CCD (that can be enabled with
 /// [`Ccd`]) since it relies on predictive constraints instead of shape-cast and substeps.
+#[cfg_attr(
+    feature = "serde-serialize",
+    derive(serde::Serialize, serde::Deserialize)
+)]
 #[derive(Copy, Clone, Debug, Default, PartialEq, Component, Reflect)]
 #[reflect(Component, Default, PartialEq)]
 pub struct SoftCcd {
-    /// The soft CCD prediction distance.
+    /// The soft CCD prediction distance, unchanged by compatibility selection.
     pub prediction: f32,
+    /// independent algorithm policy; does not enable hard CCD or alter prediction.
+    #[reflect(default)]
+    #[cfg_attr(feature = "serde-serialize", serde(default))]
+    pub compatibility: CcdCompatibility,
 }
 
 /// The dominance groups of a [`RigidBody`].
@@ -751,5 +759,38 @@ impl GyroscopicForces {
 impl Default for GyroscopicForces {
     fn default() -> Self {
         Self::enabled()
+    }
+}
+
+/// typed policy value; carried on existing SoftCcd, not a new component.
+#[derive(Reflect, Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[cfg_attr(
+    feature = "serde-serialize",
+    derive(serde::Serialize, serde::Deserialize)
+)]
+pub enum CcdCompatibility {
+    /// Current backend algorithm.
+    #[default]
+    Modern,
+    /// Private checked buffer-only solid-hit certificate.
+    CertifiedBufferSeparation,
+}
+impl From<CcdCompatibility> for rapier::dynamics::CcdCompatibility {
+    fn from(value: CcdCompatibility) -> Self {
+        match value {
+            CcdCompatibility::Modern => Self::Modern,
+            CcdCompatibility::CertifiedBufferSeparation => Self::CertifiedBufferSeparation,
+        }
+    }
+}
+
+impl From<rapier::dynamics::CcdCompatibility> for CcdCompatibility {
+    fn from(value: rapier::dynamics::CcdCompatibility) -> Self {
+        match value {
+            rapier::dynamics::CcdCompatibility::Modern => Self::Modern,
+            rapier::dynamics::CcdCompatibility::CertifiedBufferSeparation => {
+                Self::CertifiedBufferSeparation
+            }
+        }
     }
 }

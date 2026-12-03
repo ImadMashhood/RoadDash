@@ -488,6 +488,254 @@ fn actual_prone_escape(
     true
 }
 
+/// A malformed backend rotation cannot supply meaningful contact normals. Use
+/// the math library's unit-quaternion predicate; never normalize or repair a pose.
+fn grounding_pose_valid(pose: &bevy_rapier3d::rapier::math::Pose) -> bool {
+    pose.translation.is_finite() && pose.rotation.is_finite() && pose.rotation.is_normalized()
+}
+
+/// A current solver contact may support a foot even when the independent closest
+/// feature is a side face. Match its exact geometric point/impulse, then rebuild
+/// both anchors and the external normal from CURRENT collider/subshape poses.
+/// Stored world anchors/normal/impulse alone cannot certify a moved fixed surface.
+fn current_fixed_solver_support(
+    context: &RapierContext<'_>,
+    foot_entity: Entity,
+    foot: &bevy_rapier3d::rapier::geometry::Collider,
+    external_fixed: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+) -> bool {
+    use bevy_rapier3d::rapier::math::Pose;
+    for pair in context.contact_pairs_with(foot_entity) {
+        if !pair.has_any_active_contact() {
+            continue;
+        }
+        let first = pair.collider1() == Some(foot_entity);
+        let other_entity = if first {
+            pair.collider2()
+        } else {
+            pair.collider1()
+        };
+        let Some(other_entity) = other_entity else {
+            continue;
+        };
+        let Some(other) = context
+            .colliders
+            .entity2collider()
+            .get(&other_entity)
+            .and_then(|handle| context.colliders.colliders.get(*handle))
+        else {
+            continue;
+        };
+        if !external_fixed(other_entity, other) {
+            continue;
+        }
+        let (collider1, collider2) = if first { (foot, other) } else { (other, foot) };
+        for manifold in pair.manifolds() {
+            if manifold.num_solver_contacts() == 0 {
+                continue;
+            }
+            let sub1 = manifold
+                .raw
+                .subshape_pos1()
+                .copied()
+                .unwrap_or(Pose::IDENTITY);
+            let sub2 = manifold
+                .raw
+                .subshape_pos2()
+                .copied()
+                .unwrap_or(Pose::IDENTITY);
+            if !grounding_pose_valid(&sub1) || !grounding_pose_valid(&sub2) {
+                continue;
+            }
+            let current1 = *collider1.position() * sub1;
+            let current2 = *collider2.position() * sub2;
+            if !grounding_pose_valid(&current1) || !grounding_pose_valid(&current2) {
+                continue;
+            }
+            let outward = if first {
+                current2.rotation * manifold.local_n2()
+            } else {
+                current1.rotation * manifold.local_n1()
+            };
+            if !outward.is_finite()
+                || !outward.is_normalized()
+                || outward.y < std::f32::consts::FRAC_1_SQRT_2
+            {
+                continue;
+            }
+            for solver in manifold.solver_contacts() {
+                let Some(geometric) = manifold.point(solver.contact_id() as usize) else {
+                    continue;
+                };
+                if !geometric.impulse().is_finite()
+                    || geometric.impulse() <= 0.
+                    || !geometric.dist().is_finite()
+                    || geometric.dist() < -0.03
+                    || geometric.dist() > 0.03
+                    || !solver.dist().is_finite()
+                    || solver.dist() < -0.03
+                    || solver.dist() > 0.03
+                    || !geometric.local_p1().is_finite()
+                    || !geometric.local_p2().is_finite()
+                {
+                    continue;
+                }
+                let point1 = current1.transform_point(geometric.local_p1());
+                let point2 = current2.transform_point(geometric.local_p2());
+                if point1.is_finite() && point2.is_finite() && point1.distance(point2) <= 0.03 {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+/// Narrow eligibility for caching a rejected original ray. Two actual feet (or
+/// the baseline's two lower-leg boxes) must touch external fixed geometry while
+/// the complete backend rig is resting. Strict geometry admits only nonpositive
+/// gaps; the separate solver branch requires the same current point's positive
+/// impulse and recomputed current anchors. No cached Pilot/support flag is used.
+/// The archived fixed-pose control still uses the unchanged geometric branch.
+fn grounded_start(
+    context: &RapierContext<'_>,
+    owner: Entity,
+    own_ragdoll: &impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+) -> bool {
+    let parts: Vec<_> = context
+        .colliders
+        .entity2collider()
+        .iter()
+        .filter(|(entity, _)| own_ragdoll(**entity))
+        .filter_map(|(entity, handle)| {
+            context
+                .colliders
+                .colliders
+                .get(*handle)
+                .map(|shape| (*entity, shape))
+        })
+        .collect();
+    let foot_halves = match parts.len() {
+        11 => [
+            crate::human::SPECS[8].1 * 0.5,
+            crate::human::SPECS[10].1 * 0.5,
+        ],
+        16 => {
+            let specs = crate::biomechanics::specs();
+            [specs[14].size * 0.5, specs[15].size * 0.5]
+        }
+        _ => return false,
+    };
+    if foot_halves
+        .iter()
+        .any(|half| !half.is_finite() || !half.cmpgt(Vec3::ZERO).all())
+        || foot_halves[0] != foot_halves[1]
+    {
+        // Current bilateral specs are identical; unsupported/asymmetric future
+        // authoring fails closed instead of silently treating one foot as both.
+        return false;
+    }
+    // The physical foot boxes are identical on both sides. Match the accepted
+    // authoring spec, never collider iteration order or a guessed Entity index.
+    let mut feet = Vec::new();
+    for (entity, part) in &parts {
+        if part.is_sensor() || !part.is_enabled() || !grounding_pose_valid(part.position()) {
+            return false;
+        }
+        let Some(body) = part
+            .parent()
+            .and_then(|h| context.rigidbody_set.bodies.get(h))
+        else {
+            return false;
+        };
+        if !body.is_enabled() || !grounding_pose_valid(body.position())
+            || (!body.is_dynamic() && !body.is_fixed())
+            || !body.linvel().is_finite() || !body.angvel().is_finite()
+            // Existing shared resting_fixed_support limits, not new tuning.
+            || body.linvel().length() >= 0.05 || body.angvel().length() >= 0.1
+        {
+            return false;
+        }
+        if part
+            .shape()
+            .as_cuboid()
+            .is_some_and(|shape| foot_halves.iter().all(|half| shape.half_extents == *half))
+        {
+            feet.push((*entity, *part));
+        }
+    }
+    if feet.len() != 2 {
+        return false;
+    }
+    let external_fixed = |entity: Entity, other: &bevy_rapier3d::rapier::geometry::Collider| {
+        let parent = context
+            .colliders
+            .collider_parent(context.rigidbody_set, entity)
+            .unwrap_or(entity);
+        entity != owner
+            && parent != owner
+            && !own_ragdoll(entity)
+            && !own_ragdoll(parent)
+            && Some(entity) != own_wreck
+            && Some(parent) != own_wreck
+            && !other.is_sensor()
+            && other.is_enabled()
+            && grounding_pose_valid(other.position())
+            && other.parent().is_none_or(|handle| {
+                context
+                    .rigidbody_set
+                    .bodies
+                    .get(handle)
+                    .is_some_and(|body| {
+                        body.is_enabled()
+                            && body.is_fixed()
+                            && grounding_pose_valid(body.position())
+                    })
+            })
+    };
+    for (foot_entity, foot) in feet {
+        let mut supported = false;
+        context.intersect_shape(
+            foot.position().translation,
+            foot.position().rotation,
+            foot.shape(),
+            QueryFilter::default()
+                .exclude_sensors()
+                .predicate(&external_fixed),
+            |_, other| {
+                let contact = bevy_rapier3d::parry::query::contact(
+                    foot.position(),
+                    foot.shape(),
+                    other.position(),
+                    other.shape(),
+                    0.03,
+                );
+                if let Ok(Some(contact)) = contact {
+                    // normal2 is the external shape's outward world normal,
+                    // pointing toward this owned foot. Existing shallow budget.
+                    supported |= contact.dist.is_finite()
+                        && contact.dist >= -0.03
+                        && contact.dist <= 0.
+                        && contact.point1.is_finite()
+                        && contact.point2.is_finite()
+                        && contact.normal1.is_finite()
+                        && contact.normal2.is_finite()
+                        && contact.normal2.y >= std::f32::consts::FRAC_1_SQRT_2;
+                }
+                !supported
+            },
+        );
+        if !supported {
+            supported = current_fixed_solver_support(context, foot_entity, foot, &external_fixed);
+        }
+        if !supported {
+            return false;
+        }
+    }
+    true
+}
+
 /// Return the unchanged original centre if valid, otherwise the first nearby
 /// supported standing volume reachable by a swept prone-body envelope. Never
 /// return a point across a solid wall or relocate the wreck to manufacture reach.
@@ -534,6 +782,7 @@ pub(super) fn place(
     let prone_rotation = rotation * Quat::from_rotation_x(std::f32::consts::FRAC_PI_2);
     let mut original_support = None;
     let mut route_start = None;
+    let mut grounded = None;
     for [x, z] in rr_core::recovery::standup_offsets() {
         let point = torso + rotation * Vec3::new(x, 0., z);
         let Some((_, hit)) = context.cast_ray_and_get_normal(
@@ -560,6 +809,16 @@ pub(super) fn place(
         }
         let floor = point.y + 0.2 - hit.time_of_impact;
         if point.y - floor > 1.6 {
+            if x == 0.
+                && z == 0.
+                && *grounded
+                    .get_or_insert_with(|| grounded_start(context, owner, &own_ragdoll, own_wreck))
+            {
+                // Only preserve an origin-plane input for the existing route
+                // checks. The over-height original standing candidate remains
+                // rejected, as do ALL over-height neighboring candidates.
+                original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
+            }
             continue;
         }
         if x == 0. && z == 0. {

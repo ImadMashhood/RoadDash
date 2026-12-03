@@ -1,0 +1,18 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: recursion limit reached while expanding `$crate::json_internal!`
+    --> src/verification/animal_contacts.rs:1367:18
+     |
+1367 |       let report = json!({"verifier":"original-animal-hit60-pilot/v1","native_case_completed":complete,
+     |  __________________^
+1368 | |         "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_sup...
+1369 | |         "coverage":"one requested original-hit60 case only; no16case/full-course/moving-car-carry claim",
+1370 | |         "setup":s.setup,"preflight":s.preflight,"events":s.events,"samples":s.samples,"first_physical_batches":s.batches,"foreig...
+...    |
+1384 | |             "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+1385 | |             "raw source/binary/GPU/window provenance must be retained by runner"]});
+     | |___________________________________________________________________________________^
+     |
+     = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`road_dash`)
+     = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `road-dash` (lib) due to 1 previous error

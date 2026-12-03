@@ -926,3 +926,7 @@ fn captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue() {
         );
     }
 }
+
+// Preserve the archived five-control source byte-for-byte as review evidence.
+#[rustfmt::skip]
+mod support_order_tests;

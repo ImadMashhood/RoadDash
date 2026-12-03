@@ -918,9 +918,10 @@ pub fn recover(
                         owner,
                         city_slice.as_deref(),
                         |entity| {
-                            nav_owned.get(entity).is_ok_and(|body| {
-                                body.owner == owner && body.kind == BodyKind::Ragdoll
-                            })
+                            recovery.parts.contains(&entity)
+                                && nav_owned.get(entity).is_ok_and(|body| {
+                                    body.owner == owner && body.kind == BodyKind::Ragdoll
+                                })
                         },
                         recovery.wreck.filter(|entity| {
                             nav_owned.get(*entity).is_ok_and(|body| {

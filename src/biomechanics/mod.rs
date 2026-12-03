@@ -393,7 +393,10 @@ pub(crate) fn initialize(world: &mut World) {
                 ActiveEvents::COLLISION_EVENTS | ActiveEvents::CONTACT_FORCE_EVENTS,
             ));
             world.entity_mut(e).insert((
-                SoftCcd { prediction: 0.35 },
+                SoftCcd {
+                    prediction: 0.35,
+                    compatibility: CcdCompatibility::CertifiedBufferSeparation,
+                },
                 ContactForceEventThreshold(100.0),
             ));
             world.entity_mut(e).remove::<Ccd>();

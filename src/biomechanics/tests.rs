@@ -1082,3 +1082,236 @@ fn captured_windows_resting_support_survives_both_production_publications() {
         );
     }
 }
+
+#[test]
+fn private_soft_field_selector_preserves_before_first_fixed_physical_inputs() {
+    fn snapshot(app: &mut App) -> Vec<(usize, serde_json::Value)> {
+        let world = app.world_mut();
+        assert_eq!(
+            world.resource::<Time<Fixed>>().elapsed(),
+            std::time::Duration::ZERO
+        );
+        let mut query = world.query::<(Entity, &OwnedBody, &Transform, &Velocity)>();
+        let mut rows: Vec<_> = query.iter(world).filter_map(|(e, owned, pose, velocity)| {
+            if owned.kind != crate::recovery::BodyKind::Ragdoll { return None; }
+            let part = world.get::<Segment>(e).map(|s|s.part).or_else(||world.get::<Candidate>(e).map(|c|c.0)).unwrap();
+            assert!(pose.translation.is_finite() && pose.rotation.is_finite() && pose.scale.is_finite());
+            assert!(velocity.linear.is_finite() && velocity.angular.is_finite());
+            assert!(world.get::<RapierRigidBodyHandle>(e).is_none());
+            assert!(world.get::<RapierImpulseJointHandle>(e).is_none());
+            let joint = world.get::<ImpulseJoint>(e).map(|j| {
+                let parent_part=world.get::<Segment>(j.parent).map(|s|s.part).or_else(||world.get::<Candidate>(j.parent).map(|c|c.0)).unwrap();
+                serde_json::json!({"parent_part":parent_part,"description":format!("{:?}",j.data.as_ref())})
+            });
+            let state=serde_json::json!({
+                "translation":pose.translation.to_array(),"rotation":pose.rotation.to_array(),"scale":pose.scale.to_array(),
+                "translation_bits":pose.translation.to_array().map(f32::to_bits),"rotation_bits":pose.rotation.to_array().map(f32::to_bits),"scale_bits":pose.scale.to_array().map(f32::to_bits),
+                "global_matrix":world.get::<GlobalTransform>(e).map(|g|g.to_matrix().to_cols_array()),
+                "global_matrix_bits":world.get::<GlobalTransform>(e).map(|g|g.to_matrix().to_cols_array().map(f32::to_bits)),
+                "linear":velocity.linear.to_array(),"angular":velocity.angular.to_array(),
+                "linear_bits":velocity.linear.to_array().map(f32::to_bits),"angular_bits":velocity.angular.to_array().map(f32::to_bits),
+                "shape":world.get::<Collider>(e).map(|c|format!("{:?}",c.raw.as_typed_shape())),
+                "mass":format!("{:?}",world.get::<ColliderMassProperties>(e)),
+                "read_mass":format!("{:?}",world.get::<ReadMassProperties>(e)),
+                "rigid_body":format!("{:?}",world.get::<RigidBody>(e)),
+                "damping":format!("{:?}",world.get::<Damping>(e)),"sleep":format!("{:?}",world.get::<Sleeping>(e)),
+                "friction":format!("{:?}",world.get::<Friction>(e)),"restitution":format!("{:?}",world.get::<Restitution>(e)),
+                "hard_ccd":format!("{:?}",world.get::<Ccd>(e)),"soft_ccd":format!("{:?}",world.get::<SoftCcd>(e)),
+                "extra_solver":format!("{:?}",world.get::<AdditionalSolverIterations>(e)),
+                "extra_pgs":format!("{:?}",world.get::<AdditionalPgsIterations>(e)),
+                "muscle":world.get::<Muscle>(e).map(|m|(m.activation,m.target.to_array())),
+                "brain":world.get::<Brain>(e).map(|b|serde_json::json!({"control":format!("{:?}",b.control),"targets":b.targets.map(|q|q.to_array()),"supported":b.supported,"roll_assisted":b.roll_assisted,"frontal_release":b.frontal_release})),
+                "pilot":world.get::<velocity::Pilot>(e).map(|p|serde_json::json!({"state":format!("{:?}",p.state),"impulses":p.impulses,"supported":p.supported,"supine":p.supine,"guide_impulses":p.guide_impulses,"guide_blocked":p.guide_blocked})),
+                "external_force":format!("{:?}",world.get::<ExternalForce>(e)),"external_impulse":format!("{:?}",world.get::<ExternalImpulse>(e)),
+                "gravity":format!("{:?}",world.get::<GravityScale>(e)),"locked_axes":format!("{:?}",world.get::<LockedAxes>(e)),
+                "collision_groups":format!("{:?}",world.get::<CollisionGroups>(e)),"solver_groups":format!("{:?}",world.get::<SolverGroups>(e)),
+                "joint":joint,
+                "backend_body_absent":world.get::<RapierRigidBodyHandle>(e).is_none(),
+                "backend_joint_absent":world.get::<RapierImpulseJointHandle>(e).is_none()
+            });
+            Some((part,state))
+        }).collect();
+        rows.sort_by_key(|row| row.0);
+        rows
+    }
+    for enabled in [true, false] {
+        let mut immediate = lab::fixture(enabled, lab::Scenario::HingeStress);
+        let mut queued = lab::physical_fixture(enabled, lab::Scenario::HingeStress);
+        let a = snapshot(&mut immediate);
+        let b = snapshot(&mut queued);
+        assert_eq!(a.len(), if enabled { 16 } else { 11 });
+        assert_eq!(
+            a, b,
+            "before-first-Fixed physical inputs must match; no body IDs or presentation components are compared"
+        );
+        eprintln!(
+            "RAGDOLL_PRE_FIXED_INPUTS anatomy={enabled} parts={} exact=true fixed_elapsed_ns=0",
+            a.len()
+        );
+    }
+}
+
+#[test]
+fn private_band_policy_marks_actual16_and_certifies_buffer_hits() {
+    const CHILD_FLAG: &str = "ROADDASH_TEST_BUFFER_POLICY_CHILD";
+    if !std::env::var_os(CHILD_FLAG).is_some_and(|v| v == "1") {
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .arg(
+                "biomechanics::tests::private_band_policy_marks_actual16_and_certifies_buffer_hits",
+            )
+            .args(["--exact", "--nocapture", "--test-threads=1"])
+            .env(CHILD_FLAG, "1")
+            .output()
+            .expect("spawn isolated buffer-policy regression");
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(
+            output.status.success(),
+            "isolated buffer-policy child failed: {stdout}\n{stderr}"
+        );
+        assert!(
+            stdout.contains("running 1 test") && stdout.contains("1 passed;"),
+            "expected exactly one successful child test: {stdout}\n{stderr}"
+        );
+        eprintln!("{stdout}{stderr}");
+        return;
+    }
+
+    use bevy::ecs::system::RunSystemOnce;
+    for enabled in [false, true] {
+        let before = bevy_rapier3d::rapier::dynamics::private_buffer_certificate_coverage();
+        let mut app = lab::fixture(enabled, lab::Scenario::EjectionHigh);
+        for _ in 0..180 {
+            app.update();
+        }
+        let expected = if enabled { 16 } else { 11 };
+        app.world_mut().run_system_once(move |context:ReadRapierContext, parts:Query<(Entity,&OwnedBody,Option<&Ccd>,Option<&SoftCcd>)>| {
+            let context=context.single().unwrap();
+            let rows:Vec<_>=parts.iter().filter(|(_,owned,..)|owned.kind==crate::recovery::BodyKind::Ragdoll).collect();
+            assert_eq!(rows.len(),expected);
+            let mut marked=0;
+            for (entity,_,hard,soft) in rows {
+                let handle=context.rigidbody_set.entity2body()[&entity];
+                let body=&context.rigidbody_set.bodies[handle];
+                if enabled {
+                    assert!(hard.is_none());
+                    assert_eq!(soft.unwrap().prediction,0.35);
+                    assert_eq!(soft.unwrap().compatibility,CcdCompatibility::CertifiedBufferSeparation);
+                    assert!(!body.is_ccd_enabled());
+                    assert_eq!(body.soft_ccd_prediction(),0.35);
+                    assert_eq!(body.ccd_compatibility(),bevy_rapier3d::rapier::dynamics::CcdCompatibility::CertifiedBufferSeparation);
+                    marked+=1;
+                } else {
+                    assert!(hard.is_some_and(|flag|flag.enabled));
+                    assert!(soft.is_none());
+                    assert!(body.is_ccd_enabled());
+                    assert_eq!(body.ccd_compatibility(),bevy_rapier3d::rapier::dynamics::CcdCompatibility::Modern);
+                }
+            }
+            let after=bevy_rapier3d::rapier::dynamics::private_buffer_certificate_coverage();
+            let delta=std::array::from_fn::<_,6,_>(|j|after[j]-before[j]);
+            assert_eq!(marked,if enabled {16} else {0});
+            if enabled {assert!(delta[1]>0 && delta[5]>0,"actual eligible and certified witness required: {delta:?}");} else {assert_eq!(delta,[0;6]);}
+            eprintln!("RAGDOLL_BUFFER_POLICY_WITNESS anatomy={enabled} bodies={expected} marked={marked} buffer_coverage={delta:?}");
+        }).unwrap();
+    }
+}
+
+#[test]
+fn gjk_tetrahedron_face_reduction_preserves_all_previous_vertices() {
+    use bevy_rapier3d::rapier::{
+        math::Vector,
+        parry::query::gjk::{CsoPoint, VoronoiSimplex},
+    };
+    let a = Vector::new(-1., -1., 1.);
+    let b = Vector::new(1., -1., 1.);
+    let c = Vector::new(0., 1., 1.);
+    for (d, expected_active) in [
+        (Vector::new(0., 2., 0.2), [a, b, Vector::new(0., 2., 0.2)]),
+        (Vector::new(2., -1., 0.2), [a, Vector::new(2., -1., 0.2), c]),
+        (
+            Vector::new(-2., -1., 0.2),
+            [Vector::new(-2., -1., 0.2), b, c],
+        ),
+    ] {
+        let mut simplex = VoronoiSimplex::new();
+        simplex.reset(CsoPoint::single_point(a));
+        simplex.project_origin_and_reduce();
+        assert!(simplex.add_point(CsoPoint::single_point(b)));
+        simplex.project_origin_and_reduce();
+        assert!(simplex.add_point(CsoPoint::single_point(c)));
+        simplex.project_origin_and_reduce();
+        assert_eq!(simplex.dimension(), 2);
+        let previous = std::array::from_fn::<_, 3, _>(|i| *simplex.point(i));
+        let weights = std::array::from_fn::<_, 3, _>(|i| simplex.proj_coord(i));
+        assert!(simplex.add_point(CsoPoint::single_point(d)));
+        assert!(simplex.project_origin_and_reduce().is_finite());
+        assert_eq!(simplex.dimension(), 2);
+        assert_eq!(simplex.prev_dimension(), 2);
+        for i in 0..3 {
+            assert_eq!(*simplex.prev_point(i), previous[i]);
+            assert_eq!(simplex.prev_proj_coord(i), weights[i]);
+            assert_eq!(simplex.point(i).point, expected_active[i]);
+        }
+    }
+}
+
+#[test]
+fn separated_rotated_cuboid_contact_agrees_with_distance_and_intersection() {
+    use bevy_rapier3d::rapier::{
+        math::{Pose, Rotation, Vector},
+        parry::{query, shape::Cuboid},
+    };
+    // Exact saved first-excess sample; all eight corners lie below the ceiling.
+    // Prior witness reconstruction mixed old barycentric weights with overwritten vertices.
+    let moving_pose = Pose::from_parts(
+        Vector::new(
+            f32::from_bits(0x3e6462ba),
+            f32::from_bits(0x3ffa762b),
+            f32::from_bits(0xc159cce6),
+        ),
+        Rotation::from_xyzw(
+            f32::from_bits(0x3e06000f),
+            f32::from_bits(0xbf44de7e),
+            f32::from_bits(0x3e1d06b1),
+            f32::from_bits(0x3f1b4a6e),
+        ),
+    );
+    let target_pose = Pose::from_parts(
+        Vector::new(
+            f32::from_bits(0x00000000),
+            f32::from_bits(0x400e6666),
+            f32::from_bits(0x00000000),
+        ),
+        Rotation::IDENTITY,
+    );
+    let moving = Cuboid::new(Vector::new(0.45, 0.18, 0.18));
+    let target = Cuboid::new(Vector::new(20., 0.025, 20.));
+    assert!(moving_pose.rotation.is_normalized());
+    let mut maximum_y = f32::NEG_INFINITY;
+    for mask in 0..8 {
+        let h = moving.half_extents;
+        let corner = Vector::new(
+            if mask & 1 == 0 { -h.x } else { h.x },
+            if mask & 2 == 0 { -h.y } else { h.y },
+            if mask & 4 == 0 { -h.z } else { h.z },
+        );
+        let world = moving_pose.transform_point(corner);
+        assert!(world.is_finite());
+        maximum_y = maximum_y.max(world.y);
+    }
+    assert!(maximum_y < target_pose.translation.y - target.half_extents.y);
+    assert!(
+        !query::intersection_test(&moving_pose, &moving, &target_pose, &target)
+            .unwrap()
+            .intersecting
+    );
+    assert!(
+        query::distance(&moving_pose, &moving, &target_pose, &target)
+            .unwrap()
+            .distance
+            > 0.0
+    );
+    let contact = query::contact(&moving_pose, &moving, &target_pose, &target, 0.0).unwrap();
+    assert!(contact.is_none_or(|c| c.dist >= 0.0));
+}

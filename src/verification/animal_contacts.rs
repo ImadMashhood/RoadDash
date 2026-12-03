@@ -1,0 +1,1448 @@
+//! Controlled original-animal native pilot. Source-only until a runner executes
+//! it. One player initial state; production animals/contact/cleanup thereafter.
+//! No injected collision/NpcHit, target writes, foreign retirement, or speed loop.
+use crate::{
+    game::{ChaseCamera, Phase, Race, Rider},
+    npc::Npc,
+    recovery::{BodyKind, OwnedBody, Recovery, RecoveryStage, SweptContact},
+    runtime::{AppScreen, SimulationClock},
+    track::Track,
+    vehicle::{BikeState, VehiclePhysicsAdapter},
+    world_gen::hills::{mounted, wildlife},
+};
+use bevy::{
+    ecs::message::MessageCursor,
+    prelude::*,
+    render::view::screenshot::{Screenshot, ScreenshotCaptured, save_to_disk},
+    window::PrimaryWindow,
+    world_serialization::{WorldInstance, WorldInstanceSpawner},
+};
+use bevy_rapier3d::prelude::*;
+use serde_json::{Value, json};
+use std::{collections::BTreeSet, path::PathBuf, time::Instant};
+
+const MAX_TICKS: u64 = 40 * 60;
+const WALL_SECONDS: f32 = 180.;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Species {
+    Mount,
+    Cow,
+}
+#[derive(Clone, Copy, Debug)]
+struct Case {
+    species: Species,
+    speed: f32,
+    near: bool,
+}
+fn parse_case(name: &str) -> Result<Case, String> {
+    let parts: Vec<_> = name.split('-').collect();
+    if parts.len() != 3 || parts[0] != "animal" {
+        return Err(format!("unknown exact animal case {name}"));
+    }
+    let species = match parts[1] {
+        "mount" => Species::Mount,
+        "cow" => Species::Cow,
+        _ => return Err(format!("unknown animal species {name}")),
+    };
+    let (speed, near) = match parts[2] {
+        "hit60" => (60. / 3.6, false),
+        "hit120" => (120. / 3.6, false),
+        "near60" => (60. / 3.6, true),
+        "near120" => (120. / 3.6, true),
+        _ => return Err(format!("unknown exact animal speed/mode {name}")),
+    };
+    Ok(Case {
+        species,
+        speed,
+        near,
+    })
+}
+fn pilot_supported(case: Case) -> bool {
+    !case.near && case.speed.to_bits() == (60.0f32 / 3.6).to_bits()
+}
+fn source_name(species: Species) -> &'static str {
+    match species {
+        Species::Mount => "Hills mounted cowboy 5",
+        Species::Cow => "Hills crossing cattle herd 0 member 12",
+    }
+}
+#[derive(Resource)]
+struct Trial {
+    wall: Instant,
+    out: PathBuf,
+    name: String,
+    case: Result<Case, String>,
+    owner: Option<Entity>,
+    target: Option<Entity>,
+    start: Option<u64>,
+    ready_frames: u8,
+    setup: Value,
+    preflight: Vec<Value>,
+    errors: Vec<String>,
+    done: bool,
+    collision_cursor: MessageCursor<CollisionEvent>,
+    sweep_cursor: MessageCursor<SweptContact>,
+    previous: Option<(Transform, Transform, Vec3, Vec3)>,
+    original_shapes: Option<(Collider, Collider)>,
+    independent_probe_hits: usize,
+    live_static_checks: usize,
+    original_target_colliders: usize,
+    restored_root_valid: bool,
+    last_active: bool,
+    contact_tick: Option<u64>,
+    knockdown_tick: Option<u64>,
+    restored_tick: Option<u64>,
+    rider_fell: bool,
+    rider_recovered: bool,
+    saved_animal: BTreeSet<Entity>,
+    saved_cowboy: BTreeSet<Entity>,
+    cleanup_clear: bool,
+    events: Vec<Value>,
+    samples: Vec<Value>,
+    batches: Vec<Value>,
+    foreign: Vec<Value>,
+    finite: bool,
+    input: Value,
+    input_pressed: bool,
+    input_released: bool,
+    shot_queue: Vec<String>,
+    pending: Option<(Entity, PathBuf, u64, u32, u32)>,
+    captures: Vec<Value>,
+    capture_requests: Vec<Value>,
+    pending_ready: bool,
+    pending_wall: Option<Instant>,
+    acknowledgement: Option<(u64, u32, u32)>,
+    capture_wait: Option<Instant>,
+}
+pub(crate) fn install(app: &mut App) {
+    super::query_warmup::install(app);
+    let name = std::env::var("ROADDASH_NATIVE_ACCEPTANCE").expect("explicit animal case");
+    let case = parse_case(&name);
+    let out = std::env::var_os("ROADDASH_ANIMAL_OUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| {
+            PathBuf::from(format!(
+                "output/testing/animal-pilot-{}",
+                std::process::id()
+            ))
+        });
+    if let Some(p) = out.parent() {
+        std::fs::create_dir_all(p).expect("animal output parent");
+    }
+    std::fs::create_dir(&out).expect("fresh animal output directory required");
+    // Explicit existing adapter selection, matching human contact verification.
+    // No suspension, force, mass, collision, rig or recovery coefficient changes.
+    app.insert_resource(VehiclePhysicsAdapter::Dynamic)
+        .insert_resource(bevy::winit::WinitSettings::continuous())
+        .insert_resource(Trial {
+            wall: Instant::now(),
+            out,
+            name,
+            case,
+            owner: None,
+            target: None,
+            start: None,
+            ready_frames: 0,
+            setup: Value::Null,
+            preflight: vec![],
+            errors: vec![],
+            done: false,
+            collision_cursor: default(),
+            sweep_cursor: default(),
+            previous: None,
+            original_shapes: None,
+            independent_probe_hits: 0,
+            live_static_checks: 0,
+            original_target_colliders: 0,
+            restored_root_valid: false,
+            last_active: true,
+            contact_tick: None,
+            knockdown_tick: None,
+            restored_tick: None,
+            rider_fell: false,
+            rider_recovered: false,
+            saved_animal: BTreeSet::new(),
+            saved_cowboy: BTreeSet::new(),
+            cleanup_clear: false,
+            events: vec![],
+            samples: vec![],
+            batches: vec![],
+            foreign: vec![],
+            finite: true,
+            input: Value::Null,
+            input_pressed: false,
+            input_released: false,
+            shot_queue: vec![],
+            pending: None,
+            captures: vec![],
+            capture_requests: vec![],
+            pending_ready: true,
+            pending_wall: None,
+            acknowledgement: None,
+            capture_wait: None,
+        })
+        .add_systems(Update, review.after(crate::ui::update_ui))
+        .add_systems(FixedPostUpdate, observe)
+        .add_systems(
+            PostUpdate,
+            camera
+                .after(crate::game::camera)
+                .before(crate::game::camera_occlusion)
+                .before(crate::world_gen::hills::atmosphere::reset)
+                .before(crate::world_gen::hills::wildlife::animate)
+                .before(bevy::transform::TransformSystems::Propagate),
+        )
+        .add_systems(Last, capture_review);
+}
+fn pose(t: &Transform) -> bevy_rapier3d::rapier::math::Pose {
+    bevy_rapier3d::rapier::math::Pose::from_parts(t.translation, t.rotation)
+}
+fn pose_json(t: &Transform) -> Value {
+    json!({"position":t.translation.to_array(),"rotation":t.rotation.to_array()})
+}
+fn forecast(world: &World, target: Entity, seconds: f32) -> Result<Transform, String> {
+    let track = world.resource::<Track>();
+    if let Some(m) = world.get::<mounted::Mounted>(target) {
+        return Ok(mounted::pose(track, m.index, seconds));
+    }
+    let p = world
+        .get::<crate::environment::Patrol>(target)
+        .ok_or("original cow Patrol missing")?;
+    let phase = (seconds * p.speed / p.extent + p.phase).rem_euclid(4.);
+    let fraction = if phase < 2. { phase - 1. } else { 3. - phase };
+    let mut point = p.center + p.axis * fraction * p.extent;
+    point.y = world
+        .get::<wildlife::CrossingGround>(target)
+        .ok_or("original cow support cache missing")?
+        .at(fraction)
+        + 0.015;
+    Ok(
+        Transform::from_translation(point).with_rotation(wildlife::cattle_heading(
+            p.axis * if phase < 2. { 1. } else { -1. },
+        )),
+    )
+}
+fn global_ready(world: &mut World) -> bool {
+    let mut roots = world.query::<(&WorldAssetRoot, Option<&WorldInstance>)>();
+    let Some(server) = world.get_resource::<AssetServer>() else {
+        return false;
+    };
+    let spawner = world.get_resource::<WorldInstanceSpawner>();
+    roots.iter(world).all(|(asset, instance)| {
+        server.is_loaded_with_dependencies(asset.id())
+            && instance.is_some_and(|i| spawner.is_some_and(|p| p.instance_is_ready(**i)))
+    }) && world
+        .get_resource::<crate::material_detail::Queue>()
+        .is_some_and(|q| q.settled())
+        && world
+            .get_resource::<crate::tangent_detail::Queue>()
+            .is_some_and(|q| q.settled())
+        && world
+            .get_resource::<crate::world_gen::metropolis::facades::Kit>()
+            .is_none_or(|q| q.ready())
+        && world
+            .get_resource::<crate::world_gen::architecture::identity::Identity>()
+            .is_none_or(|q| q.ready())
+        && world
+            .get_resource::<crate::world_gen::architecture::render::Streaming>()
+            .is_none_or(|q| q.ready(server))
+        && world
+            .get_resource::<crate::world_gen::city::visuals::ModelCatalog>()
+            .is_none_or(|q| q.ready(server))
+}
+fn drawable(world: &World, roots: &[Entity]) -> bool {
+    let mut stack = roots.to_vec();
+    let mut seen = BTreeSet::new();
+    let mut count = 0;
+    let mut visible = 0;
+    while let Some(e) = stack.pop() {
+        if !seen.insert(e) {
+            continue;
+        }
+        if seen.len() > 4096 {
+            return false;
+        }
+        if let Some(c) = world.get::<Children>(e) {
+            stack.extend(c.iter());
+        }
+        if let Some(mesh) = world.get::<Mesh3d>(e) {
+            count += 1;
+            let loaded = world
+                .get_resource::<Assets<Mesh>>()
+                .is_some_and(|m| m.contains(mesh.0.id()))
+                || world
+                    .get_resource::<AssetServer>()
+                    .is_some_and(|s| s.is_loaded_with_dependencies(mesh.0.id()));
+            let material = world
+                .get::<MeshMaterial3d<StandardMaterial>>(e)
+                .is_some_and(|h| {
+                    world
+                        .get_resource::<Assets<StandardMaterial>>()
+                        .is_some_and(|m| m.contains(h.0.id()))
+                });
+            if !loaded || !material {
+                return false;
+            }
+            visible += usize::from(
+                world.get::<ViewVisibility>(e).is_some_and(|v| v.get())
+                    && world.get::<InheritedVisibility>(e).is_some_and(|v| v.get()),
+            );
+        }
+    }
+    count > 0 && visible > 0
+}
+/// Query-only aggregate of every actual non-sensor collider bound to a root.
+/// Child animation is also inspected live; forecast keeps initial relative limb
+/// transforms and is never described as full animated-hoof acceptance.
+fn aggregate(world: &mut World, root: Entity) -> Result<(Collider, Vec<Value>), String> {
+    let origin = *world
+        .get::<Transform>(root)
+        .ok_or("original root pose missing")?;
+    let mut params = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+    let read = params
+        .get(world)
+        .map_err(|e| format!("aggregate context: {e}"))?;
+    let ctx = read
+        .single()
+        .map_err(|_| "aggregate backend context missing")?;
+    let mut shapes = vec![];
+    let mut rows = vec![];
+    for (e, handle) in ctx.colliders.entity2collider() {
+        let owner = ctx
+            .colliders
+            .collider_parent(ctx.rigidbody_set, *e)
+            .unwrap_or(*e);
+        if owner != root {
+            continue;
+        }
+        let c = ctx
+            .colliders
+            .colliders
+            .get(*handle)
+            .ok_or("selected backend collider missing")?;
+        if c.is_sensor() {
+            continue;
+        }
+        let p = origin.rotation.inverse() * (c.translation() - origin.translation);
+        let q = origin.rotation.inverse() * c.rotation();
+        shapes.push((p, q, Collider::from(c.shared_shape().clone())));
+        rows.push(json!({"entity":e.to_bits(),"root":root.to_bits(),"shape_type":format!("{:?}",c.shape().shape_type()),
+            "local_translation":p.to_array(),"local_rotation":q.to_array(),"backend_translation":c.translation().to_array()}));
+    }
+    if shapes.is_empty() {
+        return Err("selected original root has no enabled backend colliders".into());
+    }
+    Ok((Collider::compound(shapes), rows))
+}
+fn sweep(
+    ctx: &RapierContext<'_>,
+    a: &Transform,
+    b: &Transform,
+    shape: &Collider,
+    filter: QueryFilter<'_>,
+) -> Option<Entity> {
+    if a.rotation == b.rotation {
+        ctx.cast_shape(
+            a.translation,
+            a.rotation,
+            b.translation - a.translation,
+            shape.raw.as_ref(),
+            ShapeCastOptions {
+                max_time_of_impact: 1.,
+                stop_at_penetration: true,
+                ..default()
+            },
+            filter,
+        )
+        .map(|(e, _)| e)
+    } else {
+        let mut rotation = b.rotation * a.rotation.inverse();
+        if rotation.w < 0. {
+            rotation = -rotation;
+        }
+        let motion = bevy_rapier3d::geometry::NonlinearMotion {
+            translation: a.translation,
+            rotation: a.rotation,
+            local_center: Vec3::ZERO,
+            linear_velocity: b.translation - a.translation,
+            angular_velocity: rotation.to_scaled_axis(),
+        };
+        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter)
+            .map(|(e, _)| e)
+    }
+}
+fn preflight(
+    world: &mut World,
+    owner: Entity,
+    target: Entity,
+    bike_path: &[Transform],
+    animal_path: &[Transform],
+) -> Result<Vec<Value>, String> {
+    let (bike, bike_rows) = aggregate(world, owner)?;
+    let (animal, animal_rows) = aggregate(world, target)?;
+    let mut parameters = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+    let read = parameters
+        .get(world)
+        .map_err(|e| format!("preflight context {e}"))?;
+    let ctx = read.single().map_err(|_| "preflight context absent")?;
+    let ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
+        world.get::<crate::world::Ground>(e).is_some()
+    };
+    let foreign = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
+        let r = ctx
+            .colliders
+            .collider_parent(ctx.rigidbody_set, e)
+            .unwrap_or(e);
+        r != owner && r != target
+    };
+    let mut rows = vec![
+        json!({"bike_original_colliders":bike_rows,"animal_original_colliders":animal_rows,
+        "future_child_animation":"initial relative collider transforms only; actual bound shapes checked during live approach",
+        "foreign_admission":"all current live foreign collider volumes included; future foreign motion observed, not forecast as static"}),
+    ];
+    for (label, path, shape) in [("bike", bike_path, &bike), ("animal", animal_path, &animal)] {
+        let bounds = shape
+            .raw
+            .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
+        for (i, p) in path.iter().enumerate() {
+            let mut blockers = vec![];
+            ctx.intersect_shape(
+                p.translation,
+                p.rotation,
+                shape.raw.as_ref(),
+                QueryFilter::default().exclude_sensors().predicate(&foreign),
+                |e, _| {
+                    blockers.push(e.to_bits());
+                    blockers.len() < 8
+                },
+            );
+            if !blockers.is_empty() {
+                return Err(format!(
+                    "{label} full original collider volume blocked at {i}: {blockers:?}"
+                ));
+            }
+            if let Some(next) = path.get(i + 1)
+                && let Some(e) = sweep(
+                    &ctx,
+                    p,
+                    next,
+                    shape,
+                    QueryFilter::default().exclude_sensors().predicate(&foreign),
+                )
+            {
+                return Err(format!(
+                    "{label} whole-path full-body sweep blocked segment{i}: {e:?}"
+                ));
+            }
+            for offset in [
+                Vec3::X * bounds.mins.x,
+                Vec3::X * bounds.maxs.x,
+                Vec3::Z * bounds.mins.z,
+                Vec3::Z * bounds.maxs.z,
+            ] {
+                let origin = p.translation + p.rotation * offset + Vec3::Y * 0.9;
+                let Some((e, h)) = ctx.cast_ray_and_get_normal(
+                    origin,
+                    Vec3::NEG_Y,
+                    1.35,
+                    true,
+                    QueryFilter::default().exclude_sensors().predicate(&ground),
+                ) else {
+                    return Err(format!("{label} support absent sample{i} at{origin:?}"));
+                };
+                if h.normal.y < rr_core::crash_thresholds::Policy::ACCEPTED.support_normal_y {
+                    return Err(format!("{label} rejected support normal sample{i}"));
+                }
+                if i == 0 || i + 1 == path.len() {
+                    rows.push(json!({"actor":label,"sample":i,"support_entity":e.to_bits(),"point":h.point.to_array(),"normal":h.normal.to_array()}));
+                }
+            }
+        }
+    }
+    Ok(rows)
+}
+fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
+    let owner = s.owner.ok_or("player missing")?;
+    let target = s.target.ok_or("original target missing")?;
+    let race = world.resource::<Race>();
+    if !matches!(race.phase, Phase::Garage | Phase::Countdown) || race.elapsed != 0. {
+        return Err("ordinary initial Countdown elapsed before global readiness; no clock/target reset attempted".into());
+    }
+    if !world.get::<Npc>(target).is_some_and(Npc::active) {
+        return Err("original actor not active; no forced restoration".into());
+    }
+    if world
+        .get::<Recovery>(owner)
+        .is_none_or(|r| r.stage != RecoveryStage::Riding)
+    {
+        return Err("player not Riding at one-time setup".into());
+    }
+    let expected = forecast(world, target, 5. / case.speed)?;
+    let base = if case.species == Species::Mount {
+        6060.
+    } else {
+        8870.
+    };
+    let (station, lane, _) = world
+        .resource::<Track>()
+        .project_route(0, expected.translation, base);
+    let (point, q) = world
+        .resource::<Track>()
+        .sample_route(0, station - 5., lane);
+    let initial = Transform::from_translation(point).with_rotation(q);
+    let forward = q * Vec3::Z;
+    let mut bike_path = vec![];
+    let mut animal_path = vec![];
+    for step in 0..=40 {
+        let d = step as f32 * 0.25;
+        let seconds = d / case.speed;
+        let (p, q) = world
+            .resource::<Track>()
+            .sample_route(0, station - 5. + d, lane);
+        bike_path.push(Transform::from_translation(p).with_rotation(q));
+        animal_path.push(forecast(world, target, seconds)?);
+    }
+    s.preflight = preflight(world, owner, target, &bike_path, &animal_path)?;
+    let (target_shape, target_colliders) = aggregate(world, target)?;
+    s.original_target_colliders = target_colliders.len();
+    s.original_shapes = Some((aggregate(world, owner)?.0, target_shape));
+    if world.get::<Velocity>(owner).is_none()
+        || world.get::<BikeState>(owner).is_none()
+        || world.get::<Rider>(owner).is_none()
+    {
+        return Err("original Dynamic player components incomplete; no setup written".into());
+    }
+    let before = *world
+        .get::<Transform>(owner)
+        .ok_or("player Transform missing")?;
+    let original_target = *world
+        .get::<Transform>(target)
+        .ok_or("target Transform missing")?;
+    let incoming = forward * case.speed;
+    *world
+        .get_mut::<Transform>(owner)
+        .ok_or("player pose missing")? = initial;
+    *world
+        .get_mut::<Velocity>(owner)
+        .ok_or("player velocity missing")? = Velocity::linear(incoming);
+    {
+        let mut rider = world
+            .get_mut::<Rider>(owner)
+            .ok_or("player Rider missing")?;
+        rider.progress = station - 5.;
+        rider.route = 0;
+        rider.lane = lane;
+        rider.speed = case.speed;
+        rider.motion_velocity = incoming;
+        rider.motion_angular_velocity = Vec3::ZERO;
+    }
+    {
+        let mut bike = world
+            .get_mut::<BikeState>(owner)
+            .ok_or("production Dynamic BikeState missing")?;
+        bike.position = point;
+        bike.velocity = incoming;
+        bike.impact_velocity = incoming;
+        bike.yaw = forward.x.atan2(forward.z);
+    }
+    if let Some(mut h) = world.get_mut::<crate::runtime::PoseHistory>(owner) {
+        h.previous = initial;
+        h.current = initial;
+    }
+    let mut race = world.resource_mut::<Race>();
+    race.phase = Phase::Racing;
+    race.elapsed = 0.;
+    race.countdown = 0.;
+    race.race_in_progress = true;
+    world
+        .resource_mut::<NextState<AppScreen>>()
+        .set(AppScreen::Race);
+    crate::authority::begin_race(world);
+    s.start = Some(world.resource::<SimulationClock>().ticks);
+    s.previous = Some((initial, original_target, incoming, Vec3::ZERO));
+    s.setup = json!({"label":"one initial player state; all original animals unchanged",
+        "before_player":pose_json(&before),"player":pose_json(&initial),"target":pose_json(&original_target),"source_name":source_name(case.species),
+        "incoming_velocity":incoming.to_array(),"route":0,"station":station-5.,"lane":lane,"adapter":"Dynamic",
+        "baseline":!world.resource::<crate::biomechanics::Settings>().enabled,
+        "original_crossing_cow_roots":world.query_filtered::<Entity,With<wildlife::CrossingCow>>().iter(world).count(),
+        "original_mounted_roots":world.query_filtered::<Entity,With<mounted::Mounted>>().iter(world).count(),
+        "no_health_target_pose_or_control_changes":true});
+    s.shot_queue.push("pre-contact".into());
+    Ok(())
+}
+fn nonlinear(a: &Transform, b: &Transform) -> bevy_rapier3d::geometry::NonlinearMotion {
+    let mut rotation = b.rotation * a.rotation.inverse();
+    if rotation.w < 0. {
+        rotation = -rotation;
+    }
+    bevy_rapier3d::geometry::NonlinearMotion {
+        translation: a.translation,
+        rotation: a.rotation,
+        local_center: Vec3::ZERO,
+        linear_velocity: b.translation - a.translation,
+        angular_velocity: rotation.to_scaled_axis(),
+    }
+}
+fn pair_probe(
+    a0: &Transform,
+    a1: &Transform,
+    b0: &Transform,
+    b1: &Transform,
+    a: &Collider,
+    b: &Collider,
+) -> Result<(bool, Value), String> {
+    let radius = |shape: &Collider| {
+        let bounds = shape
+            .raw
+            .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
+        bounds.mins.abs().max(bounds.maxs.abs()).length()
+    };
+    let movement = a0.translation.distance(a1.translation)
+        + b0.translation.distance(b1.translation)
+        + a0.rotation.angle_between(a1.rotation) * radius(a)
+        + b0.rotation.angle_between(b1.rotation) * radius(b);
+    let mut upper = f32::INFINITY;
+    for i in 0..=16 {
+        let f = i as f32 / 16.;
+        let pa = Transform::from_translation(a0.translation.lerp(a1.translation, f))
+            .with_rotation(a0.rotation.slerp(a1.rotation, f));
+        let pb = Transform::from_translation(b0.translation.lerp(b1.translation, f))
+            .with_rotation(b0.rotation.slerp(b1.rotation, f));
+        let distance = bevy_rapier3d::parry::query::distance(
+            &pose(&pa),
+            a.raw.as_ref(),
+            &pose(&pb),
+            b.raw.as_ref(),
+        )
+        .map_err(|_| "unsupported original-body distance query")?
+        .distance;
+        if !distance.is_finite() {
+            return Err("nonfinite original-body distance".into());
+        }
+        upper = upper.min(distance);
+    }
+    let lower = upper - movement / 32.;
+    let hit = bevy_rapier3d::parry::query::cast_shapes_nonlinear(
+        &nonlinear(a0, a1).into_rapier(),
+        a.raw.as_ref(),
+        &nonlinear(b0, b1).into_rapier(),
+        b.raw.as_ref(),
+        0.,
+        1.,
+        true,
+    )
+    .map_err(|_| "unsupported original-body pair sweep")?
+    .is_some();
+    Ok((
+        hit,
+        json!({"actual_root_interval_lower_m":lower,"actual_root_interval_upper_m":upper,"continuous_shape_hit":hit,
+        "shape_binding":"original backend aggregate including initial child bindings; live articulation is checked separately"}),
+    ))
+}
+fn live_static_clear(world: &mut World, root: Entity) -> Result<(), String> {
+    let current = *world
+        .get::<Transform>(root)
+        .ok_or("live root transform missing")?;
+    let (shape, _) = aggregate(world, root)?;
+    let mut state = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+    let read = state
+        .get(world)
+        .map_err(|e| format!("live geometry context {e}"))?;
+    let ctx = read.single().map_err(|_| "live geometry context missing")?;
+    let mut hits = vec![];
+    ctx.intersect_shape(
+        current.translation,
+        current.rotation,
+        shape.raw.as_ref(),
+        QueryFilter::only_fixed().exclude_sensors(),
+        |e, _| {
+            hits.push((
+                e.to_bits(),
+                world.get::<Name>(e).map(|n| n.as_str().to_owned()),
+            ));
+            hits.len() < 8
+        },
+    );
+    if hits.is_empty() {
+        Ok(())
+    } else {
+        Err(format!(
+            "actual animated full-body static/Ground intersection at root{root:?}: {hits:?}"
+        ))
+    }
+}
+fn observe(world: &mut World) {
+    let Some(mut s) = world.remove_resource::<Trial>() else {
+        return;
+    };
+    let Some(start) = s.start else {
+        world.insert_resource(s);
+        return;
+    };
+    if s.done {
+        world.insert_resource(s);
+        return;
+    }
+    let tick = world.resource::<SimulationClock>().ticks;
+    if tick - start > MAX_TICKS {
+        world.insert_resource(s);
+        return;
+    }
+    let (Some(owner), Some(target)) = (s.owner, s.target) else {
+        world.insert_resource(s);
+        return;
+    };
+    let Some(bike_pose) = world.get::<Transform>(owner).copied() else {
+        s.errors.push("player pose lost".into());
+        world.insert_resource(s);
+        return;
+    };
+    let Some(target_pose) = world.get::<Transform>(target).copied() else {
+        s.errors.push("original target lost".into());
+        world.insert_resource(s);
+        return;
+    };
+    let Some(npc) = world.get::<Npc>(target) else {
+        s.errors.push("original target Npc lost".into());
+        world.insert_resource(s);
+        return;
+    };
+    let active = npc.active();
+    let previously_active = s.last_active;
+    let animal_parts: BTreeSet<_> = npc.parts.iter().copied().collect();
+    let (stage, rescues, wreck, parts) = world
+        .get::<Recovery>(owner)
+        .map(|r| (r.stage, r.rescues, r.wreck, r.parts.len()))
+        .unwrap_or((RecoveryStage::Falling, u32::MAX, None, 0));
+    let bike = world.get::<BikeState>(owner);
+    let incoming = bike.map_or(Vec3::ZERO, |b| b.impact_velocity);
+    let target_v = s.previous.map_or(Vec3::ZERO, |(_, previous, _, _)| {
+        (target_pose.translation - previous.translation) * 60.
+    });
+    let grounded = bike.is_some_and(|b| b.grounded.iter().all(|v| *v));
+    if stage != RecoveryStage::Riding {
+        s.rider_fell = true;
+    } else if s.rider_fell {
+        s.rider_recovered = true;
+    }
+    s.finite &= bike_pose.translation.is_finite()
+        && target_pose.translation.is_finite()
+        && incoming.is_finite();
+    let mut physical = vec![];
+    let mut animal = BTreeSet::new();
+    let mut cowboy = BTreeSet::new();
+    let mut bodies = world.query::<(
+        Entity,
+        &OwnedBody,
+        &Transform,
+        &Velocity,
+        &RigidBody,
+        &Collider,
+        Option<&ImpulseJoint>,
+    )>();
+    for (e, o, t, v, body, shape, joint) in bodies.iter(world) {
+        if o.owner != target {
+            continue;
+        }
+        s.finite &= t.translation.is_finite()
+            && t.rotation.is_finite()
+            && v.linear.is_finite()
+            && v.angular.is_finite();
+        if animal_parts.contains(&e) {
+            animal.insert(e);
+        } else {
+            cowboy.insert(e);
+        }
+        physical.push(json!({"entity":e.to_bits(),"owner":o.owner.to_bits(),"kind":match o.kind{BodyKind::Ragdoll=>"Ragdoll",BodyKind::Wreck=>"Wreck",BodyKind::Runner=>"Runner"},
+            "position":t.translation.to_array(),"rotation":t.rotation.to_array(),"velocity":v.linear.to_array(),"angular_velocity":v.angular.to_array(),
+            "body":format!("{body:?}"),"shape":format!("{:?}",shape.raw.shape_type()),"joint_parent":joint.map(|j|j.parent.to_bits()),
+            "animal_factory_part":animal_parts.contains(&e)}));
+    }
+    if s.last_active && !active {
+        s.knockdown_tick.get_or_insert(tick);
+        s.shot_queue.push("separated-physical-bodies".into());
+    }
+    if !animal.is_empty() && s.saved_animal.is_empty() {
+        s.saved_animal = animal.clone();
+        s.batches
+            .push(json!({"tick":tick,"label":"animal first physical batch","bodies":physical}));
+    }
+    if !cowboy.is_empty() && s.saved_cowboy.is_empty() {
+        s.saved_cowboy = cowboy.clone();
+        s.batches
+            .push(json!({"tick":tick,"label":"cowboy separate physical batch","bodies":physical}));
+    }
+    if !s.last_active && active {
+        s.restored_tick.get_or_insert(tick);
+        s.shot_queue.push("natural-animal-restoration".into());
+    }
+    s.last_active = active;
+    if active && s.contact_tick.is_none() {
+        for root in [owner, target] {
+            match live_static_clear(world, root) {
+                Ok(()) => s.live_static_checks += 1,
+                Err(error) => {
+                    if !s.errors.contains(&error) {
+                        s.errors.push(error);
+                    }
+                }
+            }
+        }
+    }
+    if s.contact_tick.is_none()
+        && let (Some((previous_bike, previous_target, _, _)), Some((a, b))) =
+            (s.previous, s.original_shapes.as_ref())
+    {
+        match pair_probe(
+            &previous_bike,
+            &bike_pose,
+            &previous_target,
+            &target_pose,
+            a,
+            b,
+        ) {
+            Ok((hit, proof)) => {
+                if hit {
+                    s.independent_probe_hits += 1;
+                    if s.events.len() < 64 {
+                        s.events.push(json!({"tick":tick,"source":"independent continuous original-body interval","proof":proof}));
+                    }
+                }
+            }
+            Err(error) => {
+                if !s.errors.contains(&error) {
+                    s.errors.push(error);
+                }
+            }
+        }
+    }
+    // Retain genuine event messages. Independent cursors never emit them or
+    // consume them on behalf of the production knockdown/recovery systems.
+    let mut event_pairs = vec![];
+    for e in s
+        .collision_cursor
+        .read(world.resource::<Messages<CollisionEvent>>())
+    {
+        if let CollisionEvent::Started(a, b, _) = e {
+            event_pairs.push((*a, *b, "CollisionEvent"));
+        }
+    }
+    for e in s
+        .sweep_cursor
+        .read(world.resource::<Messages<SweptContact>>())
+    {
+        event_pairs.push((e.0, e.1, "production SweptContact"));
+    }
+    let mut parameters = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
+    if let Ok(read) = parameters.get(world)
+        && let Ok(ctx) = read.single()
+    {
+        let root = |e| {
+            let body = ctx
+                .colliders
+                .collider_parent(ctx.rigidbody_set, e)
+                .unwrap_or(e);
+            world
+                .get::<OwnedBody>(body)
+                .map_or(body, |owned| owned.owner)
+        };
+        for (a, b, source) in event_pairs {
+            let (ra, rb) = (root(a), root(b));
+            let pair = (ra == owner && rb == target) || (rb == owner && ra == target);
+            if pair {
+                if active || previously_active {
+                    s.contact_tick.get_or_insert(tick);
+                }
+                if s.events.len() < 64 {
+                    let manifolds=ctx.contact_pair(a,b).map(|p|p.manifolds().map(|m|{
+                        let normal=m.normal();
+                        let previous_relative=s.previous.map(|(_,_,bike,target)|bike-target);
+                        json!({"normal":normal.to_array(),"previous_relative_dot_raw_manifold_normal":previous_relative.map(|v|v.dot(normal)),
+                            "manifold_collider1_root":p.collider1().map(root).map(Entity::to_bits),
+                            "solver_contacts":m.solver_contacts().map(|c|json!({"point":c.point().to_array(),"signed_distance":c.dist()})).collect::<Vec<_>>()})
+                    }).collect::<Vec<_>>());
+                    s.events.push(json!({"tick":tick,"source":source,"collider1":a.to_bits(),"collider2":b.to_bits(),"root1":ra.to_bits(),"root2":rb.to_bits(),
+                        "manifolds":manifolds,"previous_tick_actual":s.previous.map(|(p,t,v,tv)|json!({"bike_pose":pose_json(&p),"target_pose":pose_json(&t),"incoming":v.to_array(),"target_velocity":tv.to_array()})),
+                        "current_bike_impact_velocity":incoming.to_array(),"current_target_derivative":target_v.to_array(),"current_grounded":grounded,
+                        "shared_speed_fraction":rr_core::crash::shared_speed_fraction(world.get::<Rider>(owner).map_or(240.,|r|r.bike_mass+70.),363.),
+                        "expected_civilian_seed_from_previous_actual_incoming":s.previous.map(|(_,_,v,_)|
+                            (v*rr_core::crash::shared_speed_fraction(world.get::<Rider>(owner).map_or(240.,|r|r.bike_mass+70.),363.)).to_array()),
+                        "launch_limit":"seed expectation is policy input, not a claim that post-solver body velocities equal it"}));
+                }
+            } else if ra != rb && (ra == owner || rb == owner || ra == target || rb == target) {
+                let other = if ra == owner || ra == target { b } else { a };
+                let is_ground = world.get::<crate::world::Ground>(other).is_some();
+                if !is_ground && s.foreign.len() < 64 {
+                    s.foreign.push(json!({"tick":tick,"source":source,"collider1":a.to_bits(),"collider2":b.to_bits(),"root1":ra.to_bits(),"root2":rb.to_bits(),"other_name":world.get::<Name>(other).map(Name::as_str)}));
+                }
+            }
+        }
+        if s.restored_tick.is_some() {
+            let enabled = ctx
+                .colliders
+                .entity2collider()
+                .iter()
+                .filter(|(e, h)| {
+                    ctx.colliders
+                        .collider_parent(ctx.rigidbody_set, **e)
+                        .unwrap_or(**e)
+                        == target
+                        && ctx
+                            .colliders
+                            .colliders
+                            .get(**h)
+                            .is_some_and(|c| !c.is_sensor())
+                })
+                .count();
+            s.restored_root_valid = active
+                && world.get::<ColliderDisabled>(target).is_none()
+                && world.get::<RigidBodyDisabled>(target).is_none()
+                && world
+                    .get::<Visibility>(target)
+                    .is_some_and(|v| *v == Visibility::Visible)
+                && enabled == s.original_target_colliders;
+            s.cleanup_clear = s.saved_animal.iter().chain(s.saved_cowboy.iter()).all(|e| {
+                world.get_entity(*e).is_err()
+                    && !ctx.colliders.entity2collider().contains_key(e)
+                    && !ctx.rigidbody_set.entity2body().contains_key(e)
+            });
+        }
+        // Full actual chassis/target shapes, not a surrogate probe. Discrete
+        // signed contact records supplement rather than replace real events.
+        if s.events.len() < 64
+            && s.contact_tick.is_none()
+            && let (Some(a), Some(b)) =
+                (world.get::<Collider>(owner), world.get::<Collider>(target))
+            && let Ok(Some(c)) = bevy_rapier3d::parry::query::contact(
+                &pose(&bike_pose),
+                a.raw.as_ref(),
+                &pose(&target_pose),
+                b.raw.as_ref(),
+                0.,
+            )
+        {
+            s.events.push(json!({"tick":tick,"source":"independent actual root-shape contact","signed_distance":c.dist,
+                "bike_world_witness":c.point1.to_array(),"target_world_witness":c.point2.to_array(),"normal":c.normal1.to_array()}));
+        }
+    }
+    if rescues != 0
+        && !s
+            .errors
+            .iter()
+            .any(|e| e == "exceptional rider rescue observed")
+    {
+        s.errors.push("exceptional rider rescue observed".into());
+    }
+    if s.samples.len() < 512 && (tick - start < 120 || tick.is_multiple_of(15)) {
+        s.samples.push(json!({"tick":tick,"race_elapsed":world.resource::<Race>().elapsed,"bike":pose_json(&bike_pose),"target":pose_json(&target_pose),
+            "incoming_velocity":incoming.to_array(),"target_derivative":target_v.to_array(),"grounded":grounded,"rider_stage":format!("{stage:?}"),"rider_rescues":rescues,"rider_parts":parts,
+            "wreck":wreck.map(Entity::to_bits),"wreck_velocity":wreck.and_then(|e|world.get::<Velocity>(e)).map(|v|v.linear.to_array()),
+            "npc_active":active,"npc_parts":animal_parts.len(),"physical_animal_count":animal.len(),"physical_cowboy_count":cowboy.len(),
+            "disabled_root":world.get::<ColliderDisabled>(target).is_some(),"disabled_body":world.get::<RigidBodyDisabled>(target).is_some()}));
+    }
+    s.previous = Some((bike_pose, target_pose, incoming, target_v));
+    world.insert_resource(s);
+}
+fn maybe_interact(world: &mut World, s: &mut Trial) {
+    if s.input_pressed && !s.input_released {
+        emit_key(world, false);
+        s.input_released = true;
+        return;
+    }
+    if s.input_pressed
+        || s.start
+            .is_none_or(|start| world.resource::<SimulationClock>().ticks - start > MAX_TICKS)
+    {
+        return;
+    }
+    let Some(owner) = s.owner else {
+        return;
+    };
+    let Some(r) = world.get::<Recovery>(owner) else {
+        return;
+    };
+    if r.stage != RecoveryStage::Running || r.foot.mode != rr_core::recovery::FootMode::Manual {
+        return;
+    }
+    let (Some(runner), Some(wreck)) = (r.runner, r.wreck) else {
+        return;
+    };
+    let (Some(person), Some(bike), Some(v)) = (
+        world.get::<Transform>(runner),
+        world.get::<Transform>(wreck),
+        world.get::<Velocity>(wreck),
+    ) else {
+        return;
+    };
+    if world
+        .get::<OwnedBody>(wreck)
+        .is_none_or(|body| body.owner != owner)
+    {
+        return;
+    }
+    let config = &world.resource::<crate::recovery::RecoveryTuning>().0;
+    let contact = crate::recovery::bike_contact_point(bike, person.translation);
+    let reach = contact - person.translation;
+    let direction = (bike.translation + bike.rotation * Vec3::Y * 0.85 - person.translation)
+        .with_y(0.)
+        .normalize_or_zero();
+    let facing = reach.with_y(0.).length() < 0.1
+        || (person.rotation * Vec3::Z).dot(direction) >= config.mount_facing;
+    if reach.with_y(0.).length() <= config.mount_radius
+        && reach.y.abs() <= config.mount_height
+        && v.linear.length() <= config.mount_speed
+        && facing
+    {
+        s.input = json!({"label":"one genuine KeyboardInput E edge; no OS-human claim","tick":world.resource::<SimulationClock>().ticks,
+            "runner":runner.to_bits(),"owned_wreck":wreck.to_bits(),"horizontal_distance":reach.with_y(0.).length(),"vertical_distance":reach.y.abs(),"wreck_speed":v.linear.length(),"facing":facing});
+        emit_key(world, true);
+        s.input_pressed = true;
+    }
+}
+fn emit_key(world: &mut World, pressed: bool) {
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .expect("native primary window");
+    world.write_message(bevy::input::keyboard::KeyboardInput {
+        key_code: KeyCode::KeyE,
+        logical_key: bevy::input::keyboard::Key::Character("e".into()),
+        state: if pressed {
+            bevy::input::ButtonState::Pressed
+        } else {
+            bevy::input::ButtonState::Released
+        },
+        text: None,
+        repeat: false,
+        window,
+    });
+}
+fn review(world: &mut World) {
+    let Some(mut s) = world.remove_resource::<Trial>() else {
+        return;
+    };
+    if s.done {
+        world.insert_resource(s);
+        return;
+    }
+    if s.wall.elapsed().as_secs_f32() > WALL_SECONDS {
+        s.errors.push("180s wall watchdog".into());
+        finish(world, &mut s);
+        world.insert_resource(s);
+        return;
+    }
+    if matches!(
+        world.resource::<State<AppScreen>>().get(),
+        AppScreen::Boot | AppScreen::Loading
+    ) {
+        world.insert_resource(s);
+        return;
+    }
+    let case = match &s.case {
+        Ok(case) => *case,
+        Err(error) => {
+            s.errors.push(error.clone());
+            finish(world, &mut s);
+            world.insert_resource(s);
+            return;
+        }
+    };
+    if !pilot_supported(case) {
+        s.errors.push("case parsed but outside original-hit60 four-case pilot; near/120 not implemented or measured".into());
+        finish(world, &mut s);
+        world.insert_resource(s);
+        return;
+    }
+    if s.pending_wall
+        .is_some_and(|time| time.elapsed().as_secs_f32() > 15.)
+    {
+        s.errors
+            .push("15s game-window capture acknowledgement bound".into());
+        finish(world, &mut s);
+        world.insert_resource(s);
+        return;
+    }
+    if s.start.is_none() {
+        if !world.resource::<Track>().is_hills() || !crate::online::has_authority(world) {
+            s.errors.push("offline Hills required".into());
+            finish(world, &mut s);
+            world.insert_resource(s);
+            return;
+        }
+        s.owner = world
+            .query::<(Entity, &Rider)>()
+            .iter(world)
+            .find(|(_, r)| r.id == 0)
+            .map(|(e, _)| e);
+        s.target = world
+            .query::<(Entity, &Name)>()
+            .iter(world)
+            .find(|(_, n)| n.as_str() == source_name(case.species))
+            .map(|(e, _)| e);
+        if s.owner.is_none() || s.target.is_none() {
+            s.errors.push(format!(
+                "original player/target missing: {}",
+                source_name(case.species)
+            ));
+            finish(world, &mut s);
+            world.insert_resource(s);
+            return;
+        }
+        match super::query_warmup::ready(world) {
+            Ok(true) => {}
+            Ok(false) => {
+                world.insert_resource(s);
+                return;
+            }
+            Err(e) => {
+                s.errors.push(e);
+                finish(world, &mut s);
+                world.insert_resource(s);
+                return;
+            }
+        }
+        let ready = global_ready(world) && drawable(world, &[s.target.unwrap()]);
+        s.ready_frames = if ready {
+            s.ready_frames.saturating_add(1)
+        } else {
+            0
+        };
+        if s.ready_frames >= 8
+            && let Err(e) = setup(world, &mut s, case)
+        {
+            s.errors
+                .push(format!("single authored setup rejected: {e}"));
+            finish(world, &mut s);
+        }
+    } else {
+        if world.resource::<Race>().phase != Phase::Racing {
+            s.errors.push(format!(
+                "production race left Racing: {:?}",
+                world.resource::<Race>().phase
+            ));
+            finish(world, &mut s);
+            world.insert_resource(s);
+            return;
+        }
+        maybe_interact(world, &mut s);
+        let elapsed = world.resource::<SimulationClock>().ticks - s.start.unwrap();
+        if s.rider_recovered
+            && !s.shot_queue.iter().any(|s| s == "rider-recovered")
+            && !s.captures.iter().any(|v| v["label"] == "rider-recovered")
+        {
+            s.shot_queue.push("rider-recovered".into());
+        }
+        if elapsed >= MAX_TICKS {
+            if s.pending.is_none() && s.shot_queue.is_empty() {
+                finish(world, &mut s);
+            } else if s.capture_wait.is_none() {
+                s.capture_wait = Some(Instant::now());
+            } else if s
+                .capture_wait
+                .is_some_and(|t| t.elapsed().as_secs_f32() > 15.)
+            {
+                s.errors
+                    .push("final screenshot acknowledgement bound".into());
+                finish(world, &mut s);
+            }
+        }
+    }
+    world.insert_resource(s);
+}
+fn camera(world: &mut World) {
+    let Some(s) = world.get_resource::<Trial>() else {
+        return;
+    };
+    if s.done {
+        return;
+    }
+    let Some(target) = (if s
+        .shot_queue
+        .first()
+        .is_some_and(|label| label == "rider-recovered")
+    {
+        s.owner
+    } else {
+        s.target
+    }) else {
+        return;
+    };
+    let focus = if let Some(n) = world.get::<Npc>(target)
+        && let Some(e) = n.parts.first()
+    {
+        world.get::<Transform>(*e).copied()
+    } else {
+        world.get::<Transform>(target).copied()
+    };
+    if let Some(focus) = focus {
+        let pose = Transform::from_translation(focus.translation + Vec3::new(7., 4., 8.))
+            .looking_at(focus.translation + Vec3::Y, Vec3::Y);
+        for mut t in world
+            .query_filtered::<&mut Transform, With<ChaseCamera>>()
+            .iter_mut(world)
+        {
+            *t = pose;
+        }
+    }
+}
+fn captured(event: On<ScreenshotCaptured>, mut s: ResMut<Trial>, clock: Res<SimulationClock>) {
+    let Some((entity, _, _, _, _)) = s.pending.as_ref() else {
+        return;
+    };
+    if *entity != event.entity {
+        return;
+    }
+    let size = event.image.texture_descriptor.size;
+    s.acknowledgement = Some((clock.ticks, size.width, size.height));
+}
+
+fn capture_review(world: &mut World) {
+    let Some(mut s) = world.remove_resource::<Trial>() else {
+        return;
+    };
+    if s.done || s.shot_queue.is_empty() {
+        world.insert_resource(s);
+        return;
+    }
+    let Some(target) = s.target else {
+        world.insert_resource(s);
+        return;
+    };
+    let label = s.shot_queue[0].clone();
+    let active = world.get::<Npc>(target).is_some_and(Npc::active);
+    let phase_ready = !(label == "separated-physical-bodies" && active
+        || label == "pre-contact" && s.contact_tick.is_some());
+    if !phase_ready && s.pending.is_none() {
+        s.errors.push(format!(
+            "{label} capture window expired; current state is not relabelled"
+        ));
+        s.shot_queue.remove(0);
+        world.insert_resource(s);
+        return;
+    }
+    let roots: Vec<_> = if label == "rider-recovered" {
+        s.owner.into_iter().collect()
+    } else if active {
+        vec![target]
+    } else {
+        s.saved_animal
+            .iter()
+            .chain(s.saved_cowboy.iter())
+            .copied()
+            .filter(|e| world.get_entity(*e).is_ok())
+            .collect()
+    };
+    let separated_ready = label != "separated-physical-bodies"
+        || (drawable(world, &s.saved_animal.iter().copied().collect::<Vec<_>>())
+            && (s
+                .case
+                .as_ref()
+                .is_ok_and(|case| case.species == Species::Cow)
+                || drawable(world, &s.saved_cowboy.iter().copied().collect::<Vec<_>>())));
+    let ready = global_ready(world) && drawable(world, &roots) && separated_ready;
+    if let Some((_, path, request_tick, width, height)) = s.pending.clone() {
+        s.pending_ready &= ready && phase_ready;
+        if let Some((ack_tick, actual_width, actual_height)) = s.acknowledgement
+            && std::fs::metadata(&path).is_ok_and(|m| m.len() > 0)
+        {
+            let dimensions_match = width == actual_width
+                && height == actual_height
+                && actual_width > 0
+                && actual_height > 0;
+            if !dimensions_match {
+                s.errors.push("capture dimension mismatch".into());
+            }
+            if !s.pending_ready {
+                s.errors.push(
+                    "global/target readiness lost through game-window acknowledgement".into(),
+                );
+            }
+            s.captures.push(json!({"label":label,"file":path,"request_tick":request_tick,"ack_tick":ack_tick,
+                "width":actual_width,"height":actual_height,"ready_through_ack":s.pending_ready,"dimensions_match":dimensions_match}));
+            s.pending = None;
+            s.pending_wall = None;
+            s.acknowledgement = None;
+            s.shot_queue.remove(0);
+        }
+        world.insert_resource(s);
+        return;
+    }
+    if !ready {
+        world.insert_resource(s);
+        return;
+    }
+    let window = world
+        .query_filtered::<(Entity, &Window), With<PrimaryWindow>>()
+        .iter(world)
+        .map(|(e, w)| (e, w.physical_width(), w.physical_height()))
+        .collect::<Vec<_>>();
+    let cameras = world
+        .query_filtered::<(Entity, &Camera, &GlobalTransform), With<ChaseCamera>>()
+        .iter(world)
+        .map(|(e, c, t)| (e, c.is_active, t.translation().to_array()))
+        .collect::<Vec<_>>();
+    if window.len() != 1
+        || cameras.len() != 1
+        || !cameras[0].1
+        || window[0].1 == 0
+        || window[0].2 == 0
+    {
+        s.errors
+            .push("ready primary game window/chase camera required".into());
+        world.insert_resource(s);
+        return;
+    }
+    let target = world
+        .get::<bevy::camera::RenderTarget>(cameras[0].0)
+        .cloned()
+        .unwrap_or_default();
+    let expected = bevy::camera::RenderTarget::Window(bevy::window::WindowRef::Entity(window[0].0));
+    if target.normalize(Some(window[0].0)) != expected.normalize(Some(window[0].0)) {
+        s.errors
+            .push("chase camera is not rendering the captured primary window".into());
+        world.insert_resource(s);
+        return;
+    }
+    let label = s.shot_queue[0].clone();
+    s.capture_requests.push(json!({"label":label,"tick":world.resource::<SimulationClock>().ticks,
+        "primary_window":window[0].0.to_bits(),"physical_dimensions":[window[0].1,window[0].2],"final_camera":cameras[0].2,
+        "global_loaded_ready":true,"target_loaded_visible":true,"animal_active":active}));
+    s.pending_ready = true;
+    s.pending_wall = Some(Instant::now());
+    s.acknowledgement = None;
+    let path = s.out.join(format!("{:02}-{label}.png", s.captures.len()));
+    let entity = world
+        .spawn(Screenshot::window(window[0].0))
+        .observe(save_to_disk(path.clone()))
+        .observe(captured)
+        .id();
+    s.pending = Some((
+        entity,
+        path,
+        world.resource::<SimulationClock>().ticks,
+        window[0].1,
+        window[0].2,
+    ));
+    world.insert_resource(s);
+}
+fn finish(world: &mut World, s: &mut Trial) {
+    if s.done {
+        return;
+    }
+    s.done = true;
+    let mounted = s.case.as_ref().is_ok_and(|c| c.species == Species::Mount);
+    let expected_cowboy = if world.resource::<crate::biomechanics::Settings>().enabled {
+        16
+    } else {
+        11
+    };
+    let separate = s.saved_animal.len() == 10
+        && (!mounted
+            || (s.saved_cowboy.len() == expected_cowboy
+                && s.saved_animal.is_disjoint(&s.saved_cowboy)));
+    let contact = s.contact_tick.is_some()
+        && s.knockdown_tick.is_some()
+        && s.rider_fell
+        && s.independent_probe_hits > 0;
+    let lifecycle = s.restored_tick.is_some() && s.cleanup_clear && s.restored_root_valid;
+    let recovery = s.rider_recovered
+        && s.finite
+        && s.owner
+            .and_then(|e| world.get::<Recovery>(e))
+            .is_some_and(|r| r.rescues == 0);
+    let captures_on_disk = !s.captures.is_empty()
+        && s.captures.iter().all(|capture| {
+            capture["file"]
+                .as_str()
+                .is_some_and(|path| std::fs::metadata(path).is_ok_and(|m| m.len() > 0))
+        });
+    let complete = contact
+        && separate
+        && lifecycle
+        && recovery
+        && s.errors.is_empty()
+        && s.foreign.is_empty()
+        && s.captures.len() >= 4
+        && captures_on_disk;
+    let mut report = json!({"verifier":"original-animal-hit60-pilot/v1","native_case_completed":complete,
+        "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_supported(*case)),
+        "coverage":"one requested original-hit60 case only; no16case/full-course/moving-car-carry claim",
+        "setup":s.setup,"preflight":s.preflight,"events":s.events,"samples":s.samples,"first_physical_batches":s.batches,"foreign_contacts":s.foreign,
+        "real_pair_observed":s.contact_tick,"animal_knockdown":s.knockdown_tick,"natural_restoration":s.restored_tick,
+        "expected_animal_physical_parts":10,"expected_cowboy_physical_parts":if mounted {expected_cowboy}else{0},
+        "independent_continuous_probe_hits":s.independent_probe_hits,"actual_live_fullbody_static_checks":s.live_static_checks,
+        "separate_physical_batches":separate,"original_part_entities_retired":s.cleanup_clear,"restored_root_and_child_colliders_valid":s.restored_root_valid});
+    let extra = json!({"initial_target_non_sensor_colliders":s.original_target_colliders,"rider_fell":s.rider_fell,"rider_recovered":s.rider_recovered,"finite":s.finite,
+        "one_bounded_keyboard_edge":s.input,"capture_requests":s.capture_requests,"captures":s.captures,"acknowledged_pngs_nonempty_on_disk":captures_on_disk,"pending_capture":s.pending.as_ref().map(|p|p.0.to_bits()),"errors":s.errors,
+        "observed_contact_and_separation":contact&&separate,"independent_contact_outcome":contact&&separate&&s.foreign.is_empty(),"independent_cleanup_outcome":lifecycle,"independent_recovery_outcome":recovery,
+        "requirement_closures":[],"human_approval":false,"performance_evidence":false,"moving_vehicle_120_60_gate":"not implemented or measured",
+        "limits":["source-only until actual runner receipt; a process crash is never completion",
+            "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control changes",
+            "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+            "forecast uses exact original root trajectory and initial child binding; animated hoof acceptance remains open",
+            "all original animals/traffic remain; live interference invalidates clean attribution",
+            "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+            "raw source/binary/GPU/window provenance must be retained by runner"]});
+    let Value::Object(extra) = extra else {
+        unreachable!("report extension is an object")
+    };
+    report
+        .as_object_mut()
+        .expect("report is an object")
+        .extend(extra);
+    std::fs::write(
+        s.out.join("animal-native-pilot.json"),
+        serde_json::to_vec_pretty(&report).unwrap(),
+    )
+    .expect("write animal pilot report");
+    world.write_message(if complete {
+        AppExit::Success
+    } else {
+        AppExit::error()
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn independent_original_body_interval_detects_crossing_and_separated_path() {
+        let a = Collider::cuboid(0.5, 0.5, 0.5);
+        let b = Collider::cuboid(0.5, 0.5, 0.5);
+        let start = Transform::from_xyz(0., 0., -3.);
+        let end = Transform::from_xyz(0., 0., 3.);
+        let target = Transform::IDENTITY;
+        let (hit, _) = pair_probe(&start, &end, &target, &target, &a, &b).unwrap();
+        assert!(
+            hit,
+            "continuous physical interval cannot miss an between-endpoint impact"
+        );
+        let far = Transform::from_xyz(5., 0., 0.);
+        let (hit, proof) = pair_probe(&start, &end, &far, &far, &a, &b).unwrap();
+        assert!(!hit);
+        assert!(proof["actual_root_interval_lower_m"].as_f64().unwrap() > 0.);
+    }
+
+    #[test]
+    fn exact_case_parser_does_not_promote_unimplemented_matrix_to_pilot() {
+        for species in ["mount", "cow"] {
+            assert!(pilot_supported(
+                parse_case(&format!("animal-{species}-hit60")).unwrap()
+            ));
+            for mode in ["near60", "hit120", "near120"] {
+                assert!(!pilot_supported(
+                    parse_case(&format!("animal-{species}-{mode}")).unwrap()
+                ));
+            }
+        }
+        for bad in [
+            "",
+            "animal-mount",
+            "animal-horse-hit60",
+            "animal-cow-hit61",
+            "animal-cow-hit60-extra",
+        ] {
+            assert!(parse_case(bad).is_err());
+        }
+    }
+}

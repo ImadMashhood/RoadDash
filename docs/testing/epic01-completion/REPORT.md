@@ -13,7 +13,7 @@ The five original workstreams partition all81 epic requirements. **21 are
 verified**, plus the separate REG-STATIC-01 blocker:282 complete/370 open globally,
 with61 requirements retained in Part01. The21 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 remains open pending fresh native/Windows evidence; its unchanged assertion now passes in the combined local build.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -635,3 +635,81 @@ additive parented-Fixed version of the unchanged spinning-corner guard reports
 Original unparented fixtures are unsupported/unchanged Modern, explicitly not
 certificate coverage. No candidate is integrated; the surprising sampled contact
 witness needs investigation and cannot excuse the enabled guard failure.
+
+
+## Independent v3 world cases retain narrow outcomes
+
+Walker160 completes its exact selected stage with native exit0, one acknowledged
+ready image, unchanged source/binary and no runtime ERROR. Root sees the walking
+actor and streetscape; this is not a continuous-motion, foot-art or density pass.
+The separate mount5 run records1500 uninterrupted active/visible fixed rows, both
+directions and±14m extent, but fails overall: the final screenshot chain sees
+one pending WorldAssetRoot at tick1640 (resolved1641), while all13 target meshes
+and window remain ready. Its native exit is SIGSEGV−11 after the report/five PNGs.
+Core first thread is inside NVIDIA620.70.06 Vulkan render-pipeline creation; the
+underlying cause is unproven. Preserve that failure, do not call it clean exit.
+[Independent summary](world/v3-independent-case-summary.json),
+[walker exact receipt](world/encounters-v3-Hills-city-metro-walker-160/execution.json),
+[mount failure and first stack](world/encounters-v3-mount-5-route0-6060/execution.json).
+Both reports explicitly deny full-plan completion. No requirement is closed.
+
+
+## Current recovery and animal-pilot verification checkpoint
+
+The contact-qualified origin-cache candidate passes all35 focused stand-up tests,
+including original17 and archived5 unchanged controls, genuine Dynamic-foot
+support and stale-pose/own/moving/unforced-gap counterexamples. Strict geometric
+grounding remains nonpositive-distance; the separate current-solver branch
+requires the same active contact point/positive impulse, current transformed
+anchors/normal and existing3cm/rest limits. The first own-wreck negative selected
+one of several valid supports; its corrected fixture proves a sole foot anchor
+before excluding it, preserving the rejection assertion. Original failed receipts
+and source remain. No full articulated/native Metro1 success is inferred.
+[Targeted pass](recovery-contact-candidate/targeted-pass.json).
+
+The opt-in original-animal hit60 pilot compiles and its two parser/continuous
+probe controls pass. Four default/baseline mounted/cow cases are implemented for
+future native execution; near/120 labels explicitly remain unsupported. It retains
+all original actors, permits one player setup and one guarded real input edge,
+and separates contact, cleanup and rider recovery outcomes. Actual native pilot
+coverage remains unrun and closes no requirements. [Checks](animal-contact-pilot/).
+
+Completed source7b CI verifies the portable paths on BOTH platforms: default
+648 pass/1 original#68 fail/4 ignored, offline619/1/4; all three path tests pass
+in all four suites. All8 feature jobs/builds/audits pass. These are exact source7b
+software receipts, not current candidate or hardware evidence.
+[Full final CI receipt](ci-source7b-final.json).
+
+
+## Integrated software checkpoint: all required checks pass
+
+The exact combined source now passes675 app tests/0 failures/4 ignored, core211
+passes/1 ignored and content66 passes. Offline app646/0/4 passes. The original
+#68 assertion stays enabled and passes. Formatting, strict workspace/all-target
+Clippy, locked debug/release builds, offline all-target compilation, audit and22
+Python controls pass. An initial diagnostic logging lint is preserved, then
+corrected with the equivalent standard integer method. One dependency-only
+missing-API-doc warning remains; strict workspace command exits0.
+[Final combined checks](integrated-physics-recovery-checks-retry/checks.json),
+[frozen release/source](integrated-binary.json).
+
+The paired18 main release lab is finite; gated/ungated observers match all
+non-timing fields and ALL9 baseline rows match the previous accepted runtime
+exactly. No physics parameter, collision shape, hard-CCD flag, substep/solver
+count, motor, damping or baseline behavior is intentionally retuned. The
+certificate acts only on a checked positive-clearance full motion; unsupported
+or uncertain queries retain Modern. The same-version generic Parry repair
+retains previous simplex vertices rather than changing contact thresholds.
+[Main passivity](physics/integrated-observer-passivity/comparison.json),
+[baseline equality](physics/integrated-observer-passivity/baseline-comparison.json),
+[private factorial/safety/provenance archive](physics/simplex-certificate-integration/README.md).
+
+The new Parry source is the declared Apache2 package0.31.1, archive/hash pinned;
+unused non-library manifest targets are pruned with library/features/dependencies
+unchanged. Published VCS metadata says dirty=true; no pristine Git-source claim
+or legal clearance is made. Earlier legacy-heap/certificate-only vetoes remain
+visible. Safety rows retain known stock-negative controls rather than falsely
+claiming every physical row green. Current native reruns, new-source Windows CI,
+Metro1 and the remaining world/human/performance/reference gates remain open.
+Counts stay282 complete/370 open globally,61 Part01;21 of81 original Epic01
+requirements verified plus separate REG-STATIC-01. No next part is started.

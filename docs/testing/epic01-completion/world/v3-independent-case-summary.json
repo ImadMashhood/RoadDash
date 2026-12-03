@@ -1,0 +1,65 @@
+{
+  "walker160": {
+    "native_exit_code": 0,
+    "independent_exact_case_passed": true,
+    "captures": 1
+  },
+  "mount5": {
+    "native_exit_code": -11,
+    "independent_exact_case_passed": false,
+    "captures": 5,
+    "cycle": {
+      "animated_hoof_acceptance": false,
+      "consecutive_fixed_rows": 1500,
+      "max_across_m": 13.999953269958496,
+      "min_across_m": -13.999953269958496,
+      "moved_both_directions": true,
+      "nominal_period_s": 25,
+      "observed_full_active_cycle": true,
+      "route": 0,
+      "station": 6060.0,
+      "uninterrupted_active": true,
+      "visible_gap_render_frames": 0
+    },
+    "capture_first_loss": {
+      "acknowledgement_dimensions": null,
+      "last_observed_snapshot": {
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 1,
+          "ready": false,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2825
+        },
+        "target": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        },
+        "tick": 1640,
+        "window": {
+          "active": true,
+          "camera_entity": 4294951948,
+          "chase_camera_count": 1,
+          "height": 900,
+          "primary_window_count": 1,
+          "target_matches": true,
+          "width": 1440,
+          "window_entity": 4294967223
+        }
+      },
+      "loss_mask": 1,
+      "observed_tick": 1640
+    },
+    "segfault_first_stack": "core-first-stack.txt",
+    "segfault_cause_established": false
+  },
+  "full_plan_passed": false,
+  "new_task_closures": [],
+  "performance_claim": false
+}

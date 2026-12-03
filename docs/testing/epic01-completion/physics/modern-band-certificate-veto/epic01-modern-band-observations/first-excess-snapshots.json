@@ -1,0 +1,239 @@
+[
+  {
+    "before_rotation": [
+      3.799022749717551e-07,
+      -6.946779649297241e-07,
+      -2.3879536570348137e-07,
+      1.0
+    ],
+    "before_translation": [
+      1.3279154300689697,
+      1.0388141870498657,
+      1.7264447212219238
+    ],
+    "body": "RigidBodyHandle(Index { index: 7, generation: 0 })",
+    "case": "jointed_dynamic_target",
+    "final_rotation": [
+      3.98976993665201e-07,
+      -7.295573141163914e-07,
+      -2.5078512067011616e-07,
+      1.0
+    ],
+    "final_translation": [
+      1.3945891857147217,
+      1.040763020515442,
+      1.7263484001159668
+    ],
+    "layout": "additive_parented_fixed",
+    "moving_collider": "ColliderHandle(Index { index: 7, generation: 0 })",
+    "moving_shape": "Ball(Ball { radius: 0.25 })",
+    "normal1": [
+      1.0,
+      0.0,
+      -1.1368683772161603e-13
+    ],
+    "normal2": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "point1": [
+      1.621670126914978,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "point2": [
+      1.600000023841858,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "policy": "Modern",
+    "sample_fraction": 0.65625,
+    "sample_model": "glamx Pose3::lerp = SLERP rotation + origin LERP; actual existing guard unchanged",
+    "sample_rotation": [
+      3.9242007687789737e-07,
+      -7.175675591497566e-07,
+      -2.4666366016390384e-07,
+      1.0
+    ],
+    "sample_translation": [
+      1.371670126914978,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "signed_distance": -0.021670132875442505,
+    "target_collider": "ColliderHandle(Index { index: 3, generation: 0 })",
+    "target_rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "target_shape": "Cuboid(Cuboid { half_extents: Vec3(0.025, 1.0, 20.0) })",
+    "target_translation": [
+      1.625,
+      1.0,
+      0.0
+    ],
+    "tick": 24,
+    "tier": "bullet"
+  },
+  {
+    "before_rotation": [
+      0.13118526339530945,
+      -0.7688481211662292,
+      0.1537463366985321,
+      0.606650710105896
+    ],
+    "before_translation": [
+      0.22274978458881378,
+      1.956648588180542,
+      -13.6095609664917
+    ],
+    "body": "RigidBodyHandle(Index { index: 4, generation: 0 })",
+    "case": "jointed_spin_corner",
+    "final_rotation": [
+      0.1259699910879135,
+      -0.7715713381767273,
+      0.14733299612998962,
+      0.6058897376060486
+    ],
+    "final_translation": [
+      0.22727882862091064,
+      1.9579689502716064,
+      -13.656973838806152
+    ],
+    "layout": "additive_parented_fixed",
+    "moving_collider": "ColliderHandle(Index { index: 4, generation: 0 })",
+    "moving_shape": "Cuboid(Cuboid { half_extents: Vec3(0.45, 0.18, 0.18) })",
+    "normal1": [
+      -0.05399322509765625,
+      0.9981800317764282,
+      -0.026855409145355225
+    ],
+    "normal2": [
+      0.05399322509765625,
+      -0.9981800317764282,
+      0.026855409145355225
+    ],
+    "point1": [
+      0.41744616627693176,
+      2.1999833583831787,
+      -14.025237083435059
+    ],
+    "point2": [
+      6.392208099365234,
+      2.1999998092651367,
+      -14.02523136138916
+    ],
+    "policy": "CertifiedBufferSeparation",
+    "sample_fraction": 0.0625,
+    "sample_model": "glamx Pose3::lerp = SLERP rotation + origin LERP; actual existing guard unchanged",
+    "sample_rotation": [
+      0.1308595985174179,
+      -0.7690199613571167,
+      0.15334583818912506,
+      0.6066044569015503
+    ],
+    "sample_translation": [
+      0.2230328619480133,
+      1.9567312002182007,
+      -13.612524032592773
+    ],
+    "signed_distance": -0.32258009910583496,
+    "target_collider": "ColliderHandle(Index { index: 2, generation: 0 })",
+    "target_rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "target_shape": "Cuboid(Cuboid { half_extents: Vec3(20.0, 0.025, 20.0) })",
+    "target_translation": [
+      0.0,
+      2.2249999046325684,
+      0.0
+    ],
+    "tick": 299,
+    "tier": "automatic"
+  },
+  {
+    "before_rotation": [
+      3.799022749717551e-07,
+      -6.946779649297241e-07,
+      -2.3879536570348137e-07,
+      1.0
+    ],
+    "before_translation": [
+      1.3279154300689697,
+      1.0388141870498657,
+      1.7264447212219238
+    ],
+    "body": "RigidBodyHandle(Index { index: 7, generation: 0 })",
+    "case": "jointed_dynamic_target",
+    "final_rotation": [
+      3.98976993665201e-07,
+      -7.295573141163914e-07,
+      -2.5078512067011616e-07,
+      1.0
+    ],
+    "final_translation": [
+      1.3945891857147217,
+      1.040763020515442,
+      1.7263484001159668
+    ],
+    "layout": "additive_parented_fixed",
+    "moving_collider": "ColliderHandle(Index { index: 7, generation: 0 })",
+    "moving_shape": "Ball(Ball { radius: 0.25 })",
+    "normal1": [
+      1.0,
+      0.0,
+      -1.1368683772161603e-13
+    ],
+    "normal2": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "point1": [
+      1.621670126914978,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "point2": [
+      1.600000023841858,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "policy": "CertifiedBufferSeparation",
+    "sample_fraction": 0.65625,
+    "sample_model": "glamx Pose3::lerp = SLERP rotation + origin LERP; actual existing guard unchanged",
+    "sample_rotation": [
+      3.9242007687789737e-07,
+      -7.175675591497566e-07,
+      -2.4666366016390384e-07,
+      1.0
+    ],
+    "sample_translation": [
+      1.371670126914978,
+      1.040093183517456,
+      1.726381540298462
+    ],
+    "signed_distance": -0.021670132875442505,
+    "target_collider": "ColliderHandle(Index { index: 3, generation: 0 })",
+    "target_rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "target_shape": "Cuboid(Cuboid { half_extents: Vec3(0.025, 1.0, 20.0) })",
+    "target_translation": [
+      1.625,
+      1.0,
+      0.0
+    ],
+    "tick": 24,
+    "tier": "bullet"
+  }
+]

@@ -1,0 +1,182 @@
+"""Run one original-animal hit60 case against an explicitly frozen release."""
+import argparse
+import datetime
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import runpy
+import signal
+import subprocess
+import time
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[4]
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1048576), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--receipt', type=Path, required=True)
+    parser.add_argument('--species', choices=['mount', 'cow'], required=True)
+    parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--tag', required=True)
+    args = parser.parse_args()
+    if not args.tag or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.' for c in args.tag):
+        parser.error('tag must be a simple unique label')
+    receipt = json.loads(args.receipt.read_text())
+    binary = Path(receipt['binary'])
+    helpers = runpy.run_path(str(ROOT / 'docs/testing/epic01-completion/scripts/run_native14.py'), run_name='animal_source_import')
+    files, source = helpers['source_snapshot'](ROOT)
+    assert source == receipt['source_manifest_sha256']
+    assert digest(binary) == receipt['binary_sha256']
+    out = ROOT / 'docs/testing/epic01-completion/animal-contact-pilot' / args.tag
+    raw = ROOT / 'output/testing' / ('epic01-animal-' + args.tag)
+    out.mkdir(exist_ok=False)
+    raw.mkdir(exist_ok=False)
+    captures = raw / 'captures'  # The game creates this fresh directory.
+    case = 'animal-' + args.species + '-hit60'
+    overrides = {
+        'ROADDASH_NATIVE_ACCEPTANCE': case, 'ROADDASH_ANIMAL_OUT': str(captures),
+        'ROADDASH_TRACK': 'hills', 'ROADDASH_VEHICLE': 'dynamic',
+        'ROADDASH_RACE_SEED': '25', 'ROADDASH_QUALITY': 'high',
+        'ROADDASH_DHT': '0', 'ROADDASH_UPNP': '0',
+        'ROADDASH_SAVE_DIR': str(raw / 'save'),
+        'ROADDASH_SETTINGS': str(raw / 'settings.json'),
+        'ROADDASH_LOG_DIR': str(raw / 'performance'),
+    }
+    env = {k: v for k, v in os.environ.items() if not k.startswith('ROADDASH_')}
+    env.update(overrides)
+    command = [str(binary), '--hills', '--smoke-test']
+    if args.baseline:
+        command.append('--ragdoll-baseline')
+    record = {
+        'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'case': case, 'baseline': args.baseline, 'command': command,
+        'binary': str(binary), 'binary_sha256_before': digest(binary),
+        'source_manifest_sha256_before': source, 'source_files': files,
+        'runner_sha256': digest(Path(__file__)), 'overrides': overrides,
+        'measurement_wall_limit_seconds': 180, 'external_cleanup_bound_seconds': 200,
+        'coverage': 'one original hit60 case; not the full animal matrix',
+        'human_or_performance_claim': False, 'raw_folder': str(raw),
+    }
+    child = None
+    start = time.monotonic()
+    last = 0
+
+    def interrupted(number, _frame):
+        record['wrapper_signal'] = number
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupted)
+    signal.signal(signal.SIGINT, interrupted)
+    try:
+        with (raw / 'native.txt').open('w') as log:
+            child = subprocess.Popen(command, cwd=raw, env=env, stdout=log,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+            record['child_pid'] = child.pid
+            print('ANIMAL_START', case, args.baseline, child.pid, flush=True)
+            while child.poll() is None:
+                elapsed = time.monotonic() - start
+                if elapsed > 200:
+                    raise subprocess.TimeoutExpired(command, 200)
+                if elapsed - last >= 15:
+                    last = elapsed
+                    print('ANIMAL_PROGRESS', round(elapsed), 'captures', len(list(captures.glob('*.png'))), flush=True)
+                time.sleep(.25)
+            record['native_exit_code'] = child.returncode
+    except (KeyboardInterrupt, subprocess.TimeoutExpired) as error:
+        record['interruption'] = type(error).__name__
+        if child is not None and child.poll() is None:
+            os.killpg(child.pid, signal.SIGKILL)
+            child.wait()
+            record['owned_process_group_killed'] = True
+            record['native_exit_code'] = child.returncode
+    finally:
+        record['wall_seconds_functional_only'] = time.monotonic() - start
+        record['source_manifest_sha256_after'] = helpers['source_snapshot'](ROOT)[1]
+        record['binary_sha256_after'] = digest(binary)
+        record['finished_utc'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        native = raw / 'native.txt'
+        if native.exists():
+            text = native.read_text(errors='replace')
+            (out / 'native.txt').write_text(text)
+            record['runtime_error_lines'] = [line for line in text.splitlines() if ' ERROR ' in line or 'panicked at' in line]
+        record['raw_manifest'] = [{'path': str(p), 'bytes': p.stat().st_size, 'sha256': digest(p)}
+                                  for p in sorted(captures.glob('*')) if p.is_file()]
+        (out / 'execution.json').write_text(json.dumps(record, indent=2) + '\n')
+
+    failures = []
+    report_path = captures / 'animal-native-pilot.json'
+    report = {}
+    if report_path.exists():
+        try:
+            report = json.loads(report_path.read_text())
+        except (OSError, json.JSONDecodeError) as error:
+            failures.append('native report could not be decoded: ' + str(error))
+    if report:
+        (out / report_path.name).write_text(json.dumps(report, indent=2) + '\n')
+    if record.get('native_exit_code') != 0:
+        failures.append('native exit is not zero')
+    if not report or report.get('case') != case or not report.get('native_case_completed'):
+        failures.append('requested original native case incomplete')
+    for field in ['observed_contact_and_separation', 'independent_contact_outcome',
+                  'independent_cleanup_outcome', 'independent_recovery_outcome',
+                  'separate_physical_batches', 'original_part_entities_retired',
+                  'restored_root_and_child_colliders_valid', 'rider_fell',
+                  'rider_recovered', 'finite', 'acknowledged_pngs_nonempty_on_disk']:
+        if report.get(field) is not True:
+            failures.append(field)
+    setup = report.get('setup') or {}
+    expected_name = 'Hills mounted cowboy 5' if args.species == 'mount' else 'Hills crossing cattle herd 0 member 12'
+    if (setup.get('source_name') != expected_name or setup.get('baseline') is not args.baseline
+            or setup.get('original_crossing_cow_roots') != 40 or setup.get('original_mounted_roots') != 11):
+        failures.append('original actor/rig/roster integrity')
+    expected_cowboy = (11 if args.baseline else 16) if args.species == 'mount' else 0
+    if report.get('expected_animal_physical_parts') != 10 or report.get('expected_cowboy_physical_parts') != expected_cowboy:
+        failures.append('physical batch expectations')
+    if report.get('errors') or report.get('foreign_contacts') or record.get('runtime_error_lines'):
+        failures.append('runtime errors or foreign interference')
+    for field in ['real_pair_observed', 'animal_knockdown', 'natural_restoration']:
+        if type(report.get(field)) is not int:
+            failures.append(field + ' missing real fixed tick')
+    captures_report = report.get('captures') or []
+    expected_labels = {'pre-contact', 'separated-physical-bodies', 'natural-animal-restoration', 'rider-recovered'}
+    if {c.get('label') for c in captures_report} != expected_labels:
+        failures.append('four distinct expected capture stages')
+    decoded = []
+    for capture in captures_report:
+        path = Path(capture['file'])
+        try:
+            with Image.open(path) as picture:
+                picture.load()
+                size = list(picture.size)
+            assert size == [capture['width'], capture['height']]
+            assert all(v > 0 and math.isfinite(v) for v in size)
+            assert capture['ready_through_ack'] is True and capture['dimensions_match'] is True
+            decoded.append({'path': str(path), 'size': size, 'sha256': digest(path)})
+        except (OSError, AssertionError, KeyError) as error:
+            failures.append('PNG invalid: ' + str(error))
+    if record['source_manifest_sha256_before'] != record['source_manifest_sha256_after'] or record['binary_sha256_before'] != record['binary_sha256_after']:
+        failures.append('source/binary changed during native run')
+    summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
+               'failures': failures, 'decoded_images': decoded, 'full_matrix_claim': False,
+               'contact_outcome': report.get('independent_contact_outcome'),
+               'cleanup_outcome': report.get('independent_cleanup_outcome'),
+               'recovery_outcome': report.get('independent_recovery_outcome')}
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print('ANIMAL_END', case, args.baseline, 'passed', summary['passed'], 'native_exit', record.get('native_exit_code'), flush=True)
+    return 0 if summary['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

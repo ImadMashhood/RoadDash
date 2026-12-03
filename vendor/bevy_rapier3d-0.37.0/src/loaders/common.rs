@@ -51,6 +51,7 @@ pub(crate) fn insert_rigid_body(entity: &mut EntityCommands, rb: &RapierRigidBod
         },
         SoftCcd {
             prediction: rb.soft_ccd_prediction(),
+            compatibility: rb.ccd_compatibility().into(),
         },
         Dominance::group(rb.dominance_group()),
         Sleeping {

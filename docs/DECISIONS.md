@@ -5983,3 +5983,74 @@ retaining all original factories, actors, shots,1500-row cycle and watchdogs. It
 report must explicitly deny full-plan completion and distinguish scope completion;
 unknown/empty/non-UTF8 labels fail before synthetic Race setup. A passing selected
 case cannot rewrite or repair the historical full-plan failure.
+
+## ADR254 — Test bilateral physical-foot support before caching rejected origin support (2026-12-03)
+
+FOOT-SPAWN-01 remains open. The old policy rejects a controlled supported upright
+snapshot with a clear neighboring standing volume; unconditional original-ray
+caching also admits its unsupported airborne counterpart and is rejected. Test a
+narrow contact-qualified cache exception: both accepted rig foot boxes must have
+finite shallow actual-shape contact with enabled external Fixed/bodyless geometry,
+with existing upward-normal/depth and whole-rig resting limits. Positive geometric
+gaps cannot qualify as physical support. Preserve the original1.6m rejection,
+neighbor guards,33 offsets, full capsule/prone routes, solids/closed envelopes,
+roof/car origins, own-wreck exclusions and deep-interlock terminal behavior.
+
+Only generation-checked current recovery part identities may qualify or be
+excluded as owned geometry. The witness permits exact frozen snapshot geometry;
+it is not a claim of solver-force support or full articulated natural rest.
+Existing17 controls and archived five-way differential remain unchanged; additive
+sensor/foreign/disabled/stale/deep/gap and Dynamic-foot controls must be evaluated.
+The original ray and actual contact planes can differ, so route validity remains
+independent. Current native Metro1 contacts and any positive solver-gap support
+are unverified; do not widen distances or claim an automatic native rescue.
+This is a candidate under verification, not a checklist closure or physics tune.
+
+## ADR255 — Preserve previous-simplex witnesses before considering CCD compatibility (2026-12-03)
+
+The private clearance-band certificate remains vetoed by the unchanged spinning
+corner guard. A same-pose microprobe reproduces contact distance−0.322580099m
+while distance is positive and intersection is false. Passive tracing of pinned
+Parry0.31.1 identifies an existing tetrahedron-face reduction overwriting a vertex
+still referenced by the saved previous-simplex weights; the next previous-result
+reconstruction uses the overwritten vertex. Preserve this exact failing query,
+all original guard thresholds and the earlier candidate veto.
+
+Evaluate a generic previous-vertex-preserving repair privately, independently of
+any CCD certificate. Current simplex coordinates/geometry must remain identical;
+only documented previous-simplex retention is repaired. Test all face reductions,
+separated/touching/overlap queries and the actual captured pose. Compare Modern
+with and without that repair before any coupled certificate candidate. Existing
+biomechanics, paired rigs/baseline equality and original plus additive safety
+rows remain binding. No invalid query may simply be suppressed or declared safe.
+
+Parry is currently a locked registry dependency. A possible later source patch
+must retain exact0.31.1 and existing features/transitive versions, its declared
+Apache2 license/provenance and auditable narrow diff. This records investigation
+and a potential vendoring decision before migration; no main dependency/source
+patch, legal clearance, accepted physics change or checklist closure is implied.
+
+ADR254 measured follow-up: the Dynamic-foot probe reaches zero velocity/sleep
+with both feet having active external Fixed solver support and positive normal
+impulses. One deepest geometric query chooses a side normal below the existing
+upward limit, while its current manifold supplies upward load-bearing contacts.
+Thus a deepest-query-only witness is insufficient; this is not established as a
+positive-gap-only failure. Preserve the red study and strict geometric branch.
+Evaluate a separate per-foot solver witness: current active pair, corresponding
+active solver contact ID and positive finite geometric-point impulse, current
+external Fixed/bodyless ownership filters, recomputed current subshape/world
+witnesses within the existing3cm budget and current external upward normal.
+Whole-rig rest, current identities and all placement/route bounds remain required.
+Never treat a cached impulse alone, unrelated solver point or positive geometric
+prediction gap as grounding. Add stale-pose, unforced-gap and own/foreign-support
+negatives before promotion; no new physical tolerance or solver setting is added.
+
+ADR255 integration decision: the private coupled candidate passes original21,
+paired18/all9 baseline equality,84 differential safety rows,8 actual-backend
+certificate checks and92 backend units. The old certificate-only veto remains
+archived. Integrate the exact-version Parry source repair and the separately
+checked solid-buffer certificate for combined main verification. Certificate
+Unknown/unsupported keeps Modern, baseline11 stays Modern, all accepted physical
+constants/flags remain. Vendoring prunes only unused example/test/bench target
+metadata while preserving library/features/dependencies. Main full tests, Windows
+CI and paired native recovery/NPC/route acceptance remain gates; no closure yet.

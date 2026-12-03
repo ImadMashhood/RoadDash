@@ -335,6 +335,7 @@ pub fn reset_removed_rigid_body_components(
     });
     reset_removed(&mut removed_soft_ccd, sets, |_, rb| {
         rb.set_soft_ccd_prediction(SoftCcd::default().prediction);
+        rb.set_ccd_compatibility(SoftCcd::default().compatibility.into());
     });
     reset_removed(&mut removed_fast_rotation, sets, |_, rb| {
         rb.set_allow_fast_rotation(false);

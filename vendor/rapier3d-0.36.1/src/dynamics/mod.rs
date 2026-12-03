@@ -53,3 +53,14 @@ mod rigid_body;
 mod rigid_body_set;
 #[cfg(feature = "alloc")]
 mod soft_body;
+
+#[cfg(all(
+    feature = "std",
+    feature = "dim3",
+    feature = "f32",
+    target_arch = "x86_64",
+    target_feature = "sse2",
+    not(target_feature = "fma"),
+    not(feature = "enhanced-determinism")
+))]
+pub use self::ccd::private_buffer_certificate_coverage;

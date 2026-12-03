@@ -1645,3 +1645,20 @@ during its25s cycle. Mount6/7 full1500-row cycles pass. The repaired underdeck i
 now actually shows the underside overhead; no overall survey closure is claimed.
 The three Windows diagnostic/tmp path errors are corrected to OS temp paths and
 pass full local checks except#68; actual Windows CI confirmation remains pending.
+
+
+2026-12-03 v3 independent-native follow-up: walker160 passes its selected stage.
+Mount5 records a full1500-row uninterrupted cycle but is NOT an accepted native
+pass: final capture readiness loses one global pending scene root for one tick,
+then process SIGSEGV−11 occurs after report/5PNGs. The core first thread is NVIDIA
+620.70.06 Vulkan pipeline creation; cause is not established. Retain under the
+open RFU-ENGINE-02/native acceptance scope. No original full-survey failure is
+rewritten or roadmap ID closed. [Receipts](testing/epic01-completion/world/v3-independent-case-summary.json).
+
+
+2026-12-03 source7b CI reconciliation: all three OS-temp diagnostic tests now
+pass on Linux and Windows, default and offline. Both default suites648/1/4 and
+offline619/1/4 retain only#68. All8 feature jobs pass. This resolves the recorded
+Windows software path defect; the user-waived hardware checks remain unverified.
+The current contact-qualified stand-up source passes35 focused controls but
+full combined/native acceptance remains pending; FOOT-SPAWN-01 stays unchecked.

@@ -1,0 +1,1091 @@
+diff --git a/src/recovery.rs b/src/recovery.rs
+index e648d860..ee6702a2 100644
+--- a/src/recovery.rs
++++ b/src/recovery.rs
+@@ -918,9 +918,10 @@ pub fn recover(
+                         owner,
+                         city_slice.as_deref(),
+                         |entity| {
+-                            nav_owned.get(entity).is_ok_and(|body| {
+-                                body.owner == owner && body.kind == BodyKind::Ragdoll
+-                            })
++                            recovery.parts.contains(&entity)
++                                && nav_owned.get(entity).is_ok_and(|body| {
++                                    body.owner == owner && body.kind == BodyKind::Ragdoll
++                                })
+                         },
+                         recovery.wreck.filter(|entity| {
+                             nav_owned.get(*entity).is_ok_and(|body| {
+diff --git a/src/recovery/standup.rs b/src/recovery/standup.rs
+index 14a03886..24206cde 100644
+--- a/src/recovery/standup.rs
++++ b/src/recovery/standup.rs
+@@ -488,6 +488,153 @@ fn actual_prone_escape(
+     true
+ }
+ 
++/// A malformed backend rotation cannot supply meaningful contact normals. Use
++/// the math library's unit-quaternion predicate; never normalize or repair a pose.
++fn grounding_pose_valid(pose: &bevy_rapier3d::rapier::math::Pose) -> bool {
++    pose.translation.is_finite() && pose.rotation.is_finite() && pose.rotation.is_normalized()
++}
++
++/// Narrow eligibility for caching a rejected original ray. Two actual feet (or
++/// the baseline's two lower-leg boxes) must touch external fixed geometry while
++/// the complete backend rig is resting. This is geometry, not a cached Pilot flag
++/// or a claim of solver force support. In particular, positive prediction gaps
++/// are NOT support. The archived fixed-pose control can use the same exact shapes.
++fn grounded_start(
++    context: &RapierContext<'_>,
++    owner: Entity,
++    own_ragdoll: &impl Fn(Entity) -> bool,
++    own_wreck: Option<Entity>,
++) -> bool {
++    let parts: Vec<_> = context
++        .colliders
++        .entity2collider()
++        .iter()
++        .filter(|(entity, _)| own_ragdoll(**entity))
++        .filter_map(|(entity, handle)| {
++            context
++                .colliders
++                .colliders
++                .get(*handle)
++                .map(|shape| (*entity, shape))
++        })
++        .collect();
++    let foot_halves = match parts.len() {
++        11 => [
++            crate::human::SPECS[8].1 * 0.5,
++            crate::human::SPECS[10].1 * 0.5,
++        ],
++        16 => {
++            let specs = crate::biomechanics::specs();
++            [specs[14].size * 0.5, specs[15].size * 0.5]
++        }
++        _ => return false,
++    };
++    if foot_halves
++        .iter()
++        .any(|half| !half.is_finite() || !half.cmpgt(Vec3::ZERO).all())
++        || foot_halves[0] != foot_halves[1]
++    {
++        // Current bilateral specs are identical; unsupported/asymmetric future
++        // authoring fails closed instead of silently treating one foot as both.
++        return false;
++    }
++    // The physical foot boxes are identical on both sides. Match the accepted
++    // authoring spec, never collider iteration order or a guessed Entity index.
++    let mut feet = Vec::new();
++    for (entity, part) in &parts {
++        if part.is_sensor() || !part.is_enabled() || !grounding_pose_valid(part.position()) {
++            return false;
++        }
++        let Some(body) = part
++            .parent()
++            .and_then(|h| context.rigidbody_set.bodies.get(h))
++        else {
++            return false;
++        };
++        if !body.is_enabled() || !grounding_pose_valid(body.position())
++            || (!body.is_dynamic() && !body.is_fixed())
++            || !body.linvel().is_finite() || !body.angvel().is_finite()
++            // Existing shared resting_fixed_support limits, not new tuning.
++            || body.linvel().length() >= 0.05 || body.angvel().length() >= 0.1
++        {
++            return false;
++        }
++        if part
++            .shape()
++            .as_cuboid()
++            .is_some_and(|shape| foot_halves.iter().all(|half| shape.half_extents == *half))
++        {
++            feet.push((*entity, *part));
++        }
++    }
++    if feet.len() != 2 {
++        return false;
++    }
++    let external_fixed = |entity: Entity, other: &bevy_rapier3d::rapier::geometry::Collider| {
++        let parent = context
++            .colliders
++            .collider_parent(context.rigidbody_set, entity)
++            .unwrap_or(entity);
++        entity != owner
++            && parent != owner
++            && !own_ragdoll(entity)
++            && !own_ragdoll(parent)
++            && Some(entity) != own_wreck
++            && Some(parent) != own_wreck
++            && !other.is_sensor()
++            && other.is_enabled()
++            && grounding_pose_valid(other.position())
++            && other.parent().is_none_or(|handle| {
++                context
++                    .rigidbody_set
++                    .bodies
++                    .get(handle)
++                    .is_some_and(|body| {
++                        body.is_enabled()
++                            && body.is_fixed()
++                            && grounding_pose_valid(body.position())
++                    })
++            })
++    };
++    for (_, foot) in feet {
++        let mut supported = false;
++        context.intersect_shape(
++            foot.position().translation,
++            foot.position().rotation,
++            foot.shape(),
++            QueryFilter::default()
++                .exclude_sensors()
++                .predicate(&external_fixed),
++            |_, other| {
++                let contact = bevy_rapier3d::parry::query::contact(
++                    foot.position(),
++                    foot.shape(),
++                    other.position(),
++                    other.shape(),
++                    0.03,
++                );
++                if let Ok(Some(contact)) = contact {
++                    // normal2 is the external shape's outward world normal,
++                    // pointing toward this owned foot. Existing shallow budget.
++                    supported |= contact.dist.is_finite()
++                        && contact.dist >= -0.03
++                        && contact.dist <= 0.
++                        && contact.point1.is_finite()
++                        && contact.point2.is_finite()
++                        && contact.normal1.is_finite()
++                        && contact.normal2.is_finite()
++                        && contact.normal2.y >= std::f32::consts::FRAC_1_SQRT_2;
++                }
++                !supported
++            },
++        );
++        if !supported {
++            return false;
++        }
++    }
++    true
++}
++
+ /// Return the unchanged original centre if valid, otherwise the first nearby
+ /// supported standing volume reachable by a swept prone-body envelope. Never
+ /// return a point across a solid wall or relocate the wreck to manufacture reach.
+@@ -534,6 +681,7 @@ pub(super) fn place(
+     let prone_rotation = rotation * Quat::from_rotation_x(std::f32::consts::FRAC_PI_2);
+     let mut original_support = None;
+     let mut route_start = None;
++    let mut grounded = None;
+     for [x, z] in rr_core::recovery::standup_offsets() {
+         let point = torso + rotation * Vec3::new(x, 0., z);
+         let Some((_, hit)) = context.cast_ray_and_get_normal(
+@@ -560,6 +708,16 @@ pub(super) fn place(
+         }
+         let floor = point.y + 0.2 - hit.time_of_impact;
+         if point.y - floor > 1.6 {
++            if x == 0.
++                && z == 0.
++                && *grounded
++                    .get_or_insert_with(|| grounded_start(context, owner, &own_ragdoll, own_wreck))
++            {
++                // Only preserve an origin-plane input for the existing route
++                // checks. The over-height original standing candidate remains
++                // rejected, as do ALL over-height neighboring candidates.
++                original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
++            }
+             continue;
+         }
+         if x == 0. && z == 0. {
+diff --git a/src/recovery/standup/tests.rs b/src/recovery/standup/tests.rs
+index fc7424aa..ff8ce332 100644
+--- a/src/recovery/standup/tests.rs
++++ b/src/recovery/standup/tests.rs
+@@ -926,3 +926,7 @@ fn captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue() {
+         );
+     }
+ }
++
++// Preserve the archived five-control source byte-for-byte as review evidence.
++#[rustfmt::skip]
++mod support_order_tests;
+diff --git a/src/recovery/standup/tests/metro_upright_snapshot.json b/src/recovery/standup/tests/metro_upright_snapshot.json
+new file mode 100644
+index 00000000..2a2681c1
+--- /dev/null
++++ b/src/recovery/standup/tests/metro_upright_snapshot.json
+@@ -0,0 +1,335 @@
++{
++  "provenance": {
++    "source": "docs/testing/issue26-racer-ai/epic01-sealed3ff-continuation-metro-route1-timing/native.txt",
++    "sha256": "c4e2c6407e5fa929b78559be81c16636af090a37515ae837f8032611f66917ff",
++    "source_commit": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
++    "limits": "Exact captured 16 owned shapes plus own wreck only. Floor, pads and sidewalk in test are CONTROLLED replacements, not a reconstructed native scene. Foreign 10922 has no captured complete shape and is not reconstructed."
++  },
++  "torso": [
++    206.74184,
++    59.93269,
++    3192.6692
++  ],
++  "rotation": [
++    -0.009817039,
++    0.08014626,
++    0.0007893766,
++    0.99673444
++  ],
++  "floor": 58.263237,
++  "sidewalk": 58.375412,
++  "parts": [
++    {
++      "entity": "77201v2",
++      "rotation": [
++        -0.28734657,
++        -0.25252497,
++        0.2533201,
++        0.8885337
++      ],
++      "position": [
++        206.65376,
++        60.413548,
++        3192.4954
++      ],
++      "kind": "capsule",
++      "half_segment": 0.039000005,
++      "radius": 0.17099999
++    },
++    {
++      "entity": "65537v3",
++      "rotation": [
++        0.036734093,
++        0.07049396,
++        0.0026743854,
++        0.996832
++      ],
++      "position": [
++        206.94865,
++        58.64077,
++        3192.6157
++      ],
++      "kind": "capsule",
++      "half_segment": 0.071,
++      "radius": 0.099
++    },
++    {
++      "entity": "77200v2",
++      "rotation": [
++        -0.044052072,
++        0.07137522,
++        0.02494888,
++        0.99616396
++      ],
++      "position": [
++        206.74184,
++        59.93269,
++        3192.6692
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.25,
++        0.29,
++        0.16
++      ]
++    },
++    {
++      "entity": "77203v2",
++      "rotation": [
++        0.0010214802,
++        -0.0069415253,
++        -0.039933093,
++        0.99917775
++      ],
++      "position": [
++        206.27667,
++        59.932594,
++        3192.6965
++      ],
++      "kind": "capsule",
++      "half_segment": 0.09200001,
++      "radius": 0.107999995
++    },
++    {
++      "entity": "65539v3",
++      "rotation": [
++        0.025487494,
++        0.07649185,
++        -0.10835565,
++        0.9908372
++      ],
++      "position": [
++        206.45605,
++        58.64666,
++        3192.6846
++      ],
++      "kind": "capsule",
++      "half_segment": 0.071,
++      "radius": 0.099
++    },
++    {
++      "entity": "65659v3",
++      "rotation": [
++        0.14723086,
++        -0.013706714,
++        -0.055314712,
++        0.98745906
++      ],
++      "position": [
++        206.18103,
++        59.2721,
++        3192.6687
++      ],
++      "kind": "capsule",
++      "half_segment": 0.026,
++      "radius": 0.053999998
++    },
++    {
++      "entity": "77202v2",
++      "rotation": [
++        0.015120605,
++        0.06935644,
++        0.013709435,
++        0.9973831
++      ],
++      "position": [
++        206.77252,
++        59.484947,
++        3192.6665
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.22,
++        0.14,
++        0.15
++      ]
++    },
++    {
++      "entity": "65657v3",
++      "rotation": [
++        0.0052537825,
++        0.07037644,
++        0.0049063787,
++        0.99749464
++      ],
++      "position": [
++        206.94644,
++        59.120094,
++        3192.636
++      ],
++      "kind": "capsule",
++      "half_segment": 0.1075,
++      "radius": 0.1125
++    },
++    {
++      "entity": "77205v2",
++      "rotation": [
++        -0.009707301,
++        0.20130973,
++        -0.079289675,
++        0.976265
++      ],
++      "position": [
++        207.14456,
++        59.92095,
++        3192.5598
++      ],
++      "kind": "capsule",
++      "half_segment": 0.09200001,
++      "radius": 0.107999995
++    },
++    {
++      "entity": "77204v2",
++      "rotation": [
++        6.408804e-05,
++        -0.0069631906,
++        -0.03994974,
++        0.9991775
++      ],
++      "position": [
++        206.20409,
++        59.527103,
++        3192.6953
++      ],
++      "kind": "capsule",
++      "half_segment": 0.05550001,
++      "radius": 0.0945
++    },
++    {
++      "entity": "76571v3",
++      "rotation": [
++        0.009027068,
++        0.053393655,
++        -0.0053135892,
++        0.99851865
++      ],
++      "position": [
++        206.95668,
++        58.45467,
++        3192.6843
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.1,
++        0.06,
++        0.16
++      ]
++    },
++    {
++      "entity": "65727v3",
++      "rotation": [
++        -0.030082282,
++        0.203032,
++        -0.07500689,
++        0.97583145
++      ],
++      "position": [
++        207.12228,
++        59.50989,
++        3192.5728
++      ],
++      "kind": "capsule",
++      "half_segment": 0.05550001,
++      "radius": 0.0945
++    },
++    {
++      "entity": "76570v3",
++      "rotation": [
++        0.21844254,
++        0.18362772,
++        -0.027753284,
++        0.95801544
++      ],
++      "position": [
++        207.08748,
++        59.26084,
++        3192.551
++      ],
++      "kind": "capsule",
++      "half_segment": 0.026,
++      "radius": 0.053999998
++    },
++    {
++      "entity": "65535v3",
++      "rotation": [
++        0.02816777,
++        0.07020124,
++        0.055736575,
++        0.9955762
++      ],
++      "position": [
++        206.76094,
++        59.684227,
++        3192.6755
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.18,
++        0.09,
++        0.125
++      ]
++    },
++    {
++      "entity": "77143v3",
++      "rotation": [
++        -0.02758496,
++        0.10659373,
++        -0.20005211,
++        0.973579
++      ],
++      "position": [
++        206.42567,
++        58.469685,
++        3192.7622
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.1,
++        0.06,
++        0.16
++      ]
++    },
++    {
++      "entity": "65623v3",
++      "rotation": [
++        0.0006477529,
++        0.079180315,
++        -0.106483154,
++        0.99115664
++      ],
++      "position": [
++        206.55919,
++        59.115273,
++        3192.689
++      ],
++      "kind": "capsule",
++      "half_segment": 0.1075,
++      "radius": 0.1125
++    }
++  ],
++  "wreck": {
++    "entity": "65622v3",
++    "rotation": [
++      0.0068625114,
++      0.10892232,
++      0.15269521,
++      0.98222864
++    ],
++    "position": [
++      206.38843,
++      58.160976,
++      3193.7405
++    ],
++    "kind": "compound_cuboid",
++    "local_position": [
++      0,
++      0.85,
++      0
++    ],
++    "half_extents": [
++      0.22,
++      0.65,
++      1.12
++    ]
++  }
++}
+diff --git a/src/recovery/standup/tests/support_order_tests.rs b/src/recovery/standup/tests/support_order_tests.rs
+new file mode 100644
+index 00000000..83602b6e
+--- /dev/null
++++ b/src/recovery/standup/tests/support_order_tests.rs
+@@ -0,0 +1,294 @@
++//! UNRUN controlled differential fixture: captured owned geometry, authored test
++//! support/sidewalk. This is not an exact Metro native-scene reconstruction.
++use super::*;
++use bevy::ecs::system::RunSystemOnce;
++
++struct Fixture {
++    app: App,
++    owner: Entity,
++    torso: Vec3,
++    rotation: Quat,
++    parts: Vec<Entity>,
++    wreck: Entity,
++    pads: Vec<Entity>,
++    sidewalk_top: f32,
++}
++fn vector(value: &serde_json::Value) -> Vec3 {
++    Vec3::from_array(serde_json::from_value(value.clone()).unwrap())
++}
++fn quaternion(value: &serde_json::Value) -> Quat {
++    Quat::from_array(serde_json::from_value(value.clone()).unwrap())
++}
++fn fixture(airborne: bool, original_floor: bool, shared_wall: bool) -> Fixture {
++    let data: serde_json::Value =
++        serde_json::from_str(include_str!("metro_upright_snapshot.json")).unwrap();
++    let mut app = scene(Track::metropolis().unwrap());
++    let owner = owner(&mut app);
++    let lift = if airborne { Vec3::Y } else { Vec3::ZERO };
++    let torso = vector(&data["torso"]) + lift;
++    let rotation = quaternion(&data["rotation"]);
++    let yaw = Quat::from_rotation_y((rotation * Vec3::Z).x.atan2((rotation * Vec3::Z).z));
++    let base = vector(&data["torso"]);
++    let floor = data["floor"].as_f64().unwrap() as f32;
++    let sidewalk_top = data["sidewalk"].as_f64().unwrap() as f32 + lift.y;
++    if original_floor {
++        // CONTROLLED horizontal replacement for uncaptured Metro trimesh.
++        // Shared-wall control deliberately keeps floor+wall in ONE collider.
++        let shape = if shared_wall {
++            Collider::compound(vec![
++                (Vec3::ZERO, Quat::IDENTITY, Collider::cuboid(15., 0.1, 15.)),
++                (
++                    Vec3::new(0.8, 2.6, 0.),
++                    Quat::IDENTITY,
++                    Collider::cuboid(0.1, 2.5, 12.),
++                ),
++            ])
++        } else {
++            Collider::cuboid(15., 0.1, 15.)
++        };
++        app.world_mut().spawn((
++            RigidBody::Fixed,
++            world::Ground,
++            shape,
++            Transform::from_xyz(base.x, floor - 0.1, base.z).with_rotation(yaw),
++        ));
++    }
++    // CONTROLLED raised sidewalk, clear initial station and first .6m ring.
++    app.world_mut().spawn((
++        RigidBody::Fixed,
++        world::Ground,
++        Collider::cuboid(1.4, 0.05, 4.5),
++        Transform::from_translation(
++            Vec3::new(base.x, sidewalk_top - 0.05, base.z) + yaw * Vec3::X * 2.3,
++        )
++        .with_rotation(yaw),
++    ));
++    let mut parts = Vec::new();
++    let mut pads = Vec::new();
++    for part in data["parts"].as_array().unwrap() {
++        let position = vector(&part["position"]);
++        let q = quaternion(&part["rotation"]);
++        let shape = if part["kind"] == "cuboid" {
++            let half = vector(&part["half_extents"]);
++            if original_floor && half == Vec3::new(0.1, 0.06, 0.16) {
++                // CONTROLLED sole pads certify geometric limb support without
++                // inventing contacts in the native capture. 1mm initial overlap
++                // is fixture setup, not a production collision tolerance.
++                let mut lowest = position;
++                for (axis, extent) in [(Vec3::X, half.x), (Vec3::Y, half.y), (Vec3::Z, half.z)] {
++                    let axis = q * axis;
++                    lowest -= axis * extent * if axis.y >= 0. { 1. } else { -1. };
++                }
++                pads.push(
++                    app.world_mut()
++                        .spawn((
++                            RigidBody::Fixed,
++                            world::Ground,
++                            Collider::cuboid(0.04, 0.025, 0.04),
++                            Transform::from_translation(lowest - Vec3::Y * 0.024),
++                        ))
++                        .id(),
++                );
++            }
++            Collider::cuboid(half.x, half.y, half.z)
++        } else {
++            Collider::capsule_y(
++                part["half_segment"].as_f64().unwrap() as f32,
++                part["radius"].as_f64().unwrap() as f32,
++            )
++        };
++        parts.push(
++            app.world_mut()
++                .spawn((
++                    RigidBody::Fixed,
++                    Velocity::zero(),
++                    shape,
++                    Transform::from_translation(position + lift).with_rotation(q),
++                    OwnedBody {
++                        owner,
++                        kind: BodyKind::Ragdoll,
++                    },
++                ))
++                .id(),
++        );
++    }
++    let wreck = app
++        .world_mut()
++        .spawn((
++            RigidBody::Dynamic,
++            GravityScale(0.),
++            LockedAxes::all(),
++            Collider::compound(vec![(
++                Vec3::Y * 0.85,
++                Quat::IDENTITY,
++                Collider::cuboid(0.22, 0.65, 1.12),
++            )]),
++            Transform::from_translation(vector(&data["wreck"]["position"]) + lift)
++                .with_rotation(quaternion(&data["wreck"]["rotation"])),
++            OwnedBody {
++                owner,
++                kind: BodyKind::Wreck,
++            },
++        ))
++        .id();
++    app.world_mut().get_mut::<Recovery>(owner).unwrap().wreck = Some(wreck);
++    sync(&mut app);
++    Fixture {
++        app,
++        owner,
++        torso,
++        rotation,
++        parts,
++        wreck,
++        pads,
++        sidewalk_top,
++    }
++}
++impl Fixture {
++    fn place(&mut self) -> Option<Vec3> {
++        let owner = self.owner;
++        let torso = self.torso;
++        let rotation = self.rotation;
++        let wreck = self.wreck;
++        let parts = self.parts.clone();
++        let poses: Vec<_> = parts
++            .iter()
++            .chain(std::iter::once(&wreck))
++            .map(|e| (*e, *self.app.world().get::<Transform>(*e).unwrap()))
++            .collect();
++        let result = self
++            .app
++            .world_mut()
++            .run_system_once(move |ctx: ReadRapierContext, track: Res<Track>| {
++                place(
++                    &ctx.single().unwrap(),
++                    &track,
++                    torso,
++                    rotation,
++                    owner,
++                    None,
++                    |e| parts.contains(&e),
++                    Some(wreck),
++                )
++            })
++            .unwrap();
++        for (e, before) in poses {
++            assert_eq!(
++                *self.app.world().get::<Transform>(e).unwrap(),
++                before,
++                "admission must not move physical geometry"
++            );
++        }
++        result
++    }
++    fn validate_sole_support(&mut self, expected: bool) {
++        let parts = self.parts.clone();
++        let pads = self.pads.clone();
++        assert_eq!(pads.len(), 2);
++        self.app
++            .world_mut()
++            .run_system_once(
++                move |ctx: ReadRapierContext, shapes: Query<(&Collider, &Transform)>| {
++                    let ctx = ctx.single().unwrap();
++                    let mut hits = Vec::new();
++                    for part in &parts {
++                        let (shape, pose) = shapes.get(*part).unwrap();
++                        ctx.intersect_shape(
++                            pose.translation,
++                            pose.rotation,
++                            shape.raw.as_ref(),
++                            QueryFilter::default(),
++                            |e, _| {
++                                if pads.contains(&e) {
++                                    hits.push(e);
++                                }
++                                true
++                            },
++                        );
++                    }
++                    hits.sort();
++                    hits.dedup();
++                    assert_eq!(
++                        hits.len(),
++                        if expected { 2 } else { 0 },
++                        "actual captured sole shapes versus controlled fixed support pads"
++                    );
++                },
++            )
++            .unwrap();
++    }
++}
++#[test]
++fn support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor() {
++    let mut f = fixture(false, true, false);
++    assert_eq!(f.parts.len(), 16);
++    f.validate_sole_support(true);
++    let torso = f.torso;
++    let chosen = f.place().expect("old source must reject; reordered support may admit ONLY after all existing geometric rules pass");
++    assert!(chosen.is_finite());
++    assert!(Vec2::new(chosen.x - torso.x, chosen.z - torso.z).length() <= 3.001);
++    assert!(torso.y - f.sidewalk_top < 1.6);
++    assert!((chosen.y - (f.sidewalk_top + 0.03 + 0.95)).abs() < 0.001);
++    // Independently verify returned standing capsule against all foreign/own
++    // wreck solids. Captured owned limb shapes are excluded just as production.
++    let parts = f.parts.clone();
++    let owner = f.owner;
++    let rotation = f.rotation;
++    f.app
++        .world_mut()
++        .run_system_once(move |ctx: ReadRapierContext| {
++            let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
++                e != owner && !parts.contains(&e)
++            };
++            let mut hits = Vec::new();
++            ctx.single().unwrap().intersect_shape(
++                chosen,
++                rotation,
++                Collider::capsule_y(0.65, 0.28).raw.as_ref(),
++                QueryFilter::default()
++                    .exclude_sensors()
++                    .predicate(&predicate),
++                |e, _| {
++                    hits.push(e);
++                    true
++                },
++            );
++            assert!(
++                hits.is_empty(),
++                "actual standing volume must be collision clear: {hits:?}"
++            );
++        })
++        .unwrap();
++}
++#[test]
++fn support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected() {
++    let mut f = fixture(true, true, false);
++    f.validate_sole_support(false);
++    assert!(
++        f.place().is_none(),
++        "a distant downward ray must not substitute for actual start support; this hard negative may VETO the simple reorder"
++    );
++}
++#[test]
++fn support_order_no_original_support_must_remain_rejected() {
++    let mut f = fixture(false, false, false);
++    assert!(f.place().is_none());
++}
++#[test]
++fn support_order_shared_floor_wall_must_remain_solid() {
++    let mut f = fixture(false, true, true);
++    assert!(
++        f.place().is_none(),
++        "retaining support cannot erase the shared wall or bypass actual owned-shape casts"
++    );
++}
++
++#[test]
++fn support_order_captured_deep_interlock_must_remain_blocked() {
++    // Reuse the exact existing full Valley captured-shape negative, including
++    // actual get-up timeout/no-rescue/no-pose-write assertions unchanged.
++    super::captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue();
++}
++
++// Additive controls; all archived tests above are preserved verbatim.
++mod grounding_tests;
+diff --git a/src/recovery/standup/tests/support_order_tests/grounding_tests.rs b/src/recovery/standup/tests/support_order_tests/grounding_tests.rs
+new file mode 100644
+index 00000000..fe79593b
+--- /dev/null
++++ b/src/recovery/standup/tests/support_order_tests/grounding_tests.rs
+@@ -0,0 +1,231 @@
++use super::*;
++
++fn feet(f: &Fixture) -> Vec<Entity> {
++    f.parts
++        .iter()
++        .copied()
++        .filter(|e| {
++            f.app.world().get::<Collider>(*e).is_some_and(|s| {
++                s.raw
++                    .as_cuboid()
++                    .is_some_and(|s| s.half_extents == Vec3::new(0.1, 0.06, 0.16))
++            })
++        })
++        .collect()
++}
++fn qualified(f: &mut Fixture) -> bool {
++    let owner = f.owner;
++    let wreck = f.wreck;
++    let current = f.parts.clone();
++    f.app
++        .world_mut()
++        .run_system_once(move |ctx: ReadRapierContext, owned: Query<&OwnedBody>| {
++            grounded_start(
++                &ctx.single().unwrap(),
++                owner,
++                &|e| {
++                    current.contains(&e)
++                        && owned
++                            .get(e)
++                            .is_ok_and(|b| b.owner == owner && b.kind == BodyKind::Ragdoll)
++                },
++                Some(wreck),
++            )
++        })
++        .unwrap()
++}
++#[test]
++fn both_exact_feet_support_but_positive_prediction_gap_is_not_grounding() {
++    let mut f = fixture(false, true, false);
++    assert!(
++        qualified(&mut f),
++        "intended1mm pad contacts must be verified by actual Parry query"
++    );
++    let pad = f.pads[0];
++    f.app
++        .world_mut()
++        .get_mut::<Transform>(pad)
++        .unwrap()
++        .translation
++        .y -= 2. * (0.025 - 0.024);
++    sync(&mut f.app);
++    assert!(
++        !qualified(&mut f),
++        "one separated foot is not support, even inside existing3cm prediction"
++    );
++    assert!(f.place().is_none());
++}
++#[test]
++fn sensors_and_dynamic_or_kinematic_support_cannot_qualify_the_exception() {
++    for kind in ["sensor", "dynamic", "kinematic", "disabled"] {
++        let mut f = fixture(false, true, false);
++        for &pad in &f.pads {
++            match kind {
++                "sensor" => {
++                    f.app.world_mut().entity_mut(pad).insert(Sensor);
++                }
++                "disabled" => {
++                    f.app.world_mut().entity_mut(pad).insert(RigidBodyDisabled);
++                }
++                "dynamic" => {
++                    f.app.world_mut().entity_mut(pad).insert(RigidBody::Dynamic);
++                }
++                _ => {
++                    f.app
++                        .world_mut()
++                        .entity_mut(pad)
++                        .insert(RigidBody::KinematicPositionBased);
++                }
++            }
++        }
++        sync(&mut f.app);
++        assert!(!qualified(&mut f), "{kind} is not external fixed support");
++        assert!(f.place().is_none());
++    }
++}
++#[test]
++fn current_own_wreck_is_not_a_fixed_ground_anchor() {
++    let mut f = fixture(false, true, false);
++    // Same exact contact geometry: identity alone changes its eligibility.
++    let pad = f.pads[0];
++    f.wreck = pad;
++    f.app.world_mut().entity_mut(pad).insert(OwnedBody {
++        owner: f.owner,
++        kind: BodyKind::Wreck,
++    });
++    assert!(!qualified(&mut f));
++    assert!(f.place().is_none());
++}
++#[test]
++fn wrong_owner_and_stale_current_part_entities_cannot_certify_feet() {
++    let mut f = fixture(false, true, false);
++    let foot = feet(&f)[0];
++    let foreign = f.app.world_mut().spawn_empty().id();
++    f.app.world_mut().get_mut::<OwnedBody>(foot).unwrap().owner = foreign;
++    assert!(!qualified(&mut f));
++    f.app.world_mut().get_mut::<OwnedBody>(foot).unwrap().owner = f.owner;
++    assert!(qualified(&mut f));
++    let pose = *f.app.world().get::<Transform>(foot).unwrap();
++    let shape = f.app.world().get::<Collider>(foot).unwrap().clone();
++    f.app.world_mut().despawn(foot);
++    let replacement = f
++        .app
++        .world_mut()
++        .spawn((
++            pose,
++            shape,
++            RigidBody::Fixed,
++            Velocity::zero(),
++            OwnedBody {
++                owner: f.owner,
++                kind: BodyKind::Ragdoll,
++            },
++        ))
++        .id();
++    assert_ne!(replacement, foot, "full Entity generations must differ");
++    sync(&mut f.app);
++    assert!(
++        !qualified(&mut f),
++        "fresh collider must not satisfy a stale recovery.parts entry"
++    );
++}
++#[test]
++fn deep_fixed_contact_is_not_promoted_to_grounding() {
++    let mut f = fixture(false, true, false);
++    for &pad in &f.pads {
++        f.app
++            .world_mut()
++            .get_mut::<Transform>(pad)
++            .unwrap()
++            .translation
++            .y += 2. * 0.03;
++    }
++    sync(&mut f.app);
++    assert!(!qualified(&mut f));
++    assert!(f.place().is_none());
++}
++#[test]
++fn real_dynamic_feet_settle_under_normal_solver_without_collision_only_or_injected_contacts() {
++    let mut f = fixture(false, true, false);
++    let feet = feet(&f);
++    assert_eq!(feet.len(), 2);
++    let config = crate::biomechanics::Settings::default().config;
++    for &foot in &feet {
++        // Isolated contact probes from the actual captured foot shapes, with
++        // accepted foot mass/damping/material. Other frozen geometry is unchanged.
++        // This is NOT a claim of an articulated rig's natural settling response.
++        f.app.world_mut().entity_mut(foot).insert((
++            RigidBody::Dynamic,
++            ColliderMassProperties::Mass(config.masses[14]),
++            Damping {
++                linear_damping: config.linear_damping,
++                angular_damping: config.angular_damping,
++            },
++            Friction::coefficient(0.8),
++            Restitution::coefficient(0.02),
++            Sleeping::default(),
++        ));
++    }
++    let mut real_solver_support = false;
++    let mut admitted = false;
++    for _ in 0..600 {
++        f.app.update();
++        let ids = feet.clone();
++        real_solver_support |= f
++            .app
++            .world_mut()
++            .run_system_once(move |ctx: ReadRapierContext| {
++                let ctx = ctx.single().unwrap();
++                ids.iter().any(|&foot| {
++                    ctx.contact_pairs_with(foot).any(|pair| {
++                        if !pair.has_any_active_contact() {
++                            return false;
++                        }
++                        let first = pair.collider1() == Some(foot);
++                        pair.manifolds().any(|m| {
++                            m.num_solver_contacts() > 0
++                                && (if first { -m.normal() } else { m.normal() }).y
++                                    >= std::f32::consts::FRAC_1_SQRT_2
++                                && m.points().any(|point| point.impulse() > 0.)
++                        })
++                    })
++                })
++            })
++            .unwrap();
++        if qualified(&mut f) {
++            admitted = true;
++            break;
++        }
++    }
++    assert!(
++        real_solver_support,
++        "real normal solver must support a moving Dynamic foot"
++    );
++    assert!(
++        admitted,
++        "strict geometric witness may fail on positive solver gap: retain this red evidence, do not enlarge its distance bound"
++    );
++    assert!(f.place().is_some());
++}
++
++#[test]
++fn grounding_rejects_nonfinite_or_nonunit_poses_without_repairing_them() {
++    use bevy_rapier3d::rapier::math::Pose;
++    assert!(grounding_pose_valid(&Pose::IDENTITY));
++    for (position, rotation) in [
++        (Vec3::new(f32::NAN, 0., 0.), Quat::IDENTITY),
++        (Vec3::ZERO, Quat::from_xyzw(0., 0., 0., 2.)),
++        (Vec3::ZERO, Quat::from_xyzw(0., 0., 0., 0.)),
++        (Vec3::ZERO, Quat::from_xyzw(0., f32::INFINITY, 0., 1.)),
++    ] {
++        assert!(!grounding_pose_valid(&Pose::from_parts(position, rotation)));
++    }
++    let data: serde_json::Value =
++        serde_json::from_str(include_str!("../metro_upright_snapshot.json")).unwrap();
++    for part in data["parts"].as_array().unwrap() {
++        assert!(grounding_pose_valid(&Pose::from_parts(
++            vector(&part["position"]),
++            quaternion(&part["rotation"])
++        )));
++    }
++}

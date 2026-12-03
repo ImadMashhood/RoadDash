@@ -51,3 +51,6 @@ cpal = { path = "vendor/cpal-0.17.3" }
 
 # ADR236: explicit legacy coordinate chart on authored anatomical joints only.
 rapier3d = { path = "vendor/rapier3d-0.36.1" }
+
+# ADR255: same-version generic previous-simplex retention repair.
+parry3d = { path = "vendor/parry3d-0.31.1" }

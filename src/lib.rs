@@ -195,6 +195,9 @@ pub fn build_app(smoke: bool) -> App {
             && std::env::var_os("ROADDASH_NATIVE_ACCEPTANCE").is_some()
         {
             match std::env::var("ROADDASH_NATIVE_ACCEPTANCE").as_deref() {
+                Ok(case) if case.starts_with("animal-") => {
+                    verification::animal_contacts::install(&mut app)
+                }
                 Ok(case) if case.starts_with("human-") => {
                     verification::actor_contacts::install(&mut app)
                 }

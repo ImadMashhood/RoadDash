@@ -1,0 +1,15 @@
+{
+  "result": "35 passed;0 failed",
+  "original17_and_archived5_preserved": true,
+  "all_added_contact_and_stale_support_controls_pass": true,
+  "no_placement_bound_or_physical_parameter_change": true,
+  "fixture_correction": "The first negative selected one of multiple valid anchors; corrected setup proves one foot has a sole qualifying external anchor and no alternative after current-wreck exclusion. Rejection assertion is preserved.",
+  "prior_failures_preserved": true,
+  "source_sha256": {
+    "src/recovery.rs": "335df4eaa6489af14cb40f46279941951db86ec93f6a800dfcbf90ad27b4509f",
+    "src/recovery/standup.rs": "b2a68c65f719913f8a4ea5534ec17f1dc0f657dba574934f80db768cf1bc9278",
+    "src/recovery/standup/tests/support_order_tests/grounding_tests.rs": "d281f6312ce4332d3815e04be48979deb6a9222ce24cf5a6f27356b8c9a117b3"
+  },
+  "native_verification": false,
+  "full_workspace_check": false
+}

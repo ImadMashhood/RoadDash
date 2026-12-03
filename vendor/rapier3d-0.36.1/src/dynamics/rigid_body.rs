@@ -597,6 +597,15 @@ impl RigidBody {
         self.ccd.ccd_enabled = enabled;
     }
 
+    /// Returns the per-body buffer-certificate policy, independent of CCD tier flags.
+    pub fn ccd_compatibility(&self) -> crate::dynamics::CcdCompatibility {
+        self.ccd.compatibility
+    }
+    /// buffer-certificate policy; does not enable/disable any CCD tier.
+    pub fn set_ccd_compatibility(&mut self, mode: crate::dynamics::CcdCompatibility) {
+        self.ccd.compatibility = mode;
+    }
+
     /// Checks if full ("bullet") CCD is enabled: whether this body sweeps against all bodies
     /// rather than only fixed colliders. Independent from whether CCD is *active* this frame
     /// ([`RigidBody::is_ccd_active`]) and from the automatic fixed-collider CCD of fast dynamic bodies.
@@ -1661,6 +1670,9 @@ pub struct RigidBodyBuilder {
     /// built. Fast dynamic bodies always sweep fixed colliders; this also sweeps kinematic and
     /// dynamic bodies. CCD prevents tunneling but may allow limited interpenetration of colliders.
     pub ccd_enabled: bool,
+    /// per-body buffer-certificate policy.
+    #[cfg_attr(feature = "serde-serialize", serde(default))]
+    pub ccd_compatibility: crate::dynamics::CcdCompatibility,
     /// The maximum prediction distance Soft Continuous Collision-Detection.
     ///
     /// When set to 0, soft CCD is disabled. Soft-CCD helps prevent tunneling especially of
@@ -1722,6 +1734,7 @@ impl RigidBodyBuilder {
             can_sleep: true,
             sleeping: false,
             ccd_enabled: false,
+            ccd_compatibility: crate::dynamics::CcdCompatibility::Modern,
             soft_ccd_prediction: 0.0,
             allow_fast_rotation: false,
             dominance_group: 0,
@@ -2059,6 +2072,12 @@ impl RigidBodyBuilder {
         self
     }
 
+    /// Selects the per-body buffer-certificate policy without enabling a CCD tier.
+    pub fn ccd_compatibility(mut self, mode: crate::dynamics::CcdCompatibility) -> Self {
+        self.ccd_compatibility = mode;
+        self
+    }
+
     /// Enables full ("bullet") Continuous Collision Detection: fast dynamic bodies already sweep
     /// **fixed** colliders automatically; this upgrades the body to also sweep **kinematic and
     /// dynamic** bodies at extra cost — for projectiles and fast small
@@ -2156,6 +2175,7 @@ impl RigidBodyBuilder {
         rb.dominance = RigidBodyDominance(self.dominance_group);
         rb.enabled = self.enabled;
         rb.enable_ccd(self.ccd_enabled);
+        rb.ccd.compatibility = self.ccd_compatibility;
         rb.set_soft_ccd_prediction(self.soft_ccd_prediction);
         rb.set_allow_fast_rotation(self.allow_fast_rotation);
 

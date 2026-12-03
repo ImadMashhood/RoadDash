@@ -4,7 +4,7 @@ use crate::plugin::context::systemparams::RAPIER_CONTEXT_EXPECT_ERROR;
 use crate::plugin::context::{
     RapierContextColliders, RapierContextEntityLink, RapierContextSimulation, RapierRigidBodySet,
 };
-use crate::plugin::{configuration::TimestepMode, RapierConfiguration};
+use crate::plugin::{RapierConfiguration, configuration::TimestepMode};
 use crate::{dynamics::RigidBody, plugin::context::SimulationToRenderTime};
 use crate::{prelude::*, utils};
 use bevy::prelude::*;
@@ -448,6 +448,7 @@ pub fn apply_rigid_body_user_changes(
             .into_inner();
         if let Some(rb) = rigidbody_set.bodies.get_mut(handle.0) {
             rb.set_soft_ccd_prediction(soft_ccd.prediction);
+            rb.set_ccd_compatibility(soft_ccd.compatibility.into());
         }
     }
 
@@ -716,7 +717,9 @@ pub fn init_rigid_bodies(
         }
 
         if let Some(soft_ccd) = soft_ccd {
-            builder = builder.soft_ccd_prediction(soft_ccd.prediction)
+            builder = builder
+                .soft_ccd_prediction(soft_ccd.prediction)
+                .ccd_compatibility(soft_ccd.compatibility.into())
         }
 
         if let Some(dominance) = dominance {
@@ -786,7 +789,9 @@ pub fn init_rigid_bodies(
         };
 
         let Ok((_, mut rigidbody_set)) = rigidbody_sets.get_mut(context_entity) else {
-            log::error!("Could not find entity {context_entity} with rapier context while initializing {entity}");
+            log::error!(
+                "Could not find entity {context_entity} with rapier context while initializing {entity}"
+            );
             continue;
         };
         let handle = rigidbody_set.bodies.insert(rb);
@@ -892,7 +897,13 @@ mod tests {
                     angular_damping: 2.0,
                 },
                 GravityScale(3.0),
-                (Ccd::enabled(), SoftCcd { prediction: 4.0 }),
+                (
+                    Ccd::enabled(),
+                    SoftCcd {
+                        prediction: 4.0,
+                        ..Default::default()
+                    },
+                ),
                 Dominance::group(5),
                 LockedAxes::ROTATION_LOCKED,
                 AdditionalMassProperties::Mass(6.0),

@@ -1,0 +1,12 @@
+{
+  "all18_exact": false,
+  "differences": [
+    {
+      "scenario": "fifteen_crashes",
+      "mode": "biomechanical",
+      "field": "max_elbow_flex_rad",
+      "C": 0.84014386,
+      "D": 0.85463893
+    }
+  ]
+}

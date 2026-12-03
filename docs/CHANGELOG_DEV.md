@@ -2648,3 +2648,18 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
   with all9 baseline rows exact, but is vetoed by additive unchanged-geometry
   spinning-corner safety evidence. No physics candidate promoted, no altered
   thresholds, task closures, asset imports or next-part work.
+
+
+## 2026-12-03 — Integrate verified conservative CCD/query and support fixes
+
+- Fixed same-version Parry previous-simplex witness retention with3preserving
+  swaps. Added bounded, backend-checked solid-buffer certification for anatomy16;
+  baseline11 and accepted physical settings stay unchanged. Old vetoes retained.
+- Added current-foot geometric/solver support caching with35 focused guards and
+  the opt-in original-animal four-case hit60 pilot (native cases still unrun).
+- Full local source now675 app/646 offline passes,0 failures,4 ignored; core211/1
+  ignored, content66, all required builds/checks/audit/Python pass. Original#68
+  assertion is enabled/passing. Main18 observer pair finite/equal, all9 baseline
+  rows exact. New-source Windows/native acceptance and existing gates stay open.
+- Recorded exact Parry source/license/metadata intake, source7b completed CI and
+  independent-world failure/core evidence. No checklist closure or next-part work.
