@@ -1,0 +1,22 @@
+{
+  "source_commit": "93a6f88abfd7371da6fa55c050ea498335c6af57",
+  "before_source_manifest_sha256": "660ee8dbb9482720c35adc1aebc2ee80618500f9e6d1e5d8db7d2d2ebc5d918c",
+  "after_source_manifest_sha256": "660ee8dbb9482720c35adc1aebc2ee80618500f9e6d1e5d8db7d2d2ebc5d918c",
+  "source_unchanged": true,
+  "binary_sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+  "runner_exit": 1,
+  "command": [
+    "python3",
+    "/tmp/run_epic01_targeted_native.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/handoff-road-dash",
+    "--sha256",
+    "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+    "--tag",
+    "handoff93",
+    "--case",
+    "escape-retry"
+  ],
+  "finished_utc": "2026-12-03T07:47:42.218515+00:00",
+  "scope": "Original strict queue only; unchanged geometry/predicates"
+}

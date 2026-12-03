@@ -5795,3 +5795,30 @@ and stand-up controls. A newly added test initially misread held digital throttl
 with analog zero as no input; correct only that test to existing semantics and
 retain an explicit digital-zero positive control. No input/policy law changes
 were made for that fixture mistake. Full checks and native replay are next.
+
+## ADR246 — Separate route-available flow from sealed negative coverage (2026-12-03)
+
+The original source93 native scene now has zero contacts/overlaps, no invalid
+rider and healthy forward progress after release. Its raw passed flag remains
+false because preferred-only unavailable_escape_seen is false. Passive240/480
+snapshots show a real alternative candidate route. The current planner is expected
+to keep that valid alternative; the preferred-only witness does not cover it.
+
+Keep the original scene, conjunction, raw exit1 and false coverage result intact.
+Add a separate sealed-escape-retry verification case: the same world actors,
+riders, front trucks,480tick release and2280tick duration, with one fixed rear
+closure at station4330/lane0 (cuboid half-extents4.0/1.8/0.2). Require at least
+four closed-phase snapshots covering both riders and all three real candidate
+routes unavailable. Ordinary hold requires inactive escape, neither reverse
+state, zero throttle strength and positive brake strength. Retain every existing
+contact/overlap/health/sealed/progress/truck-motion guard; the new case adds this
+negative coverage rather than relaxing the original case.
+
+Run the sealed case first, then the original on the identical frozen binary.
+The matrix must retain raw outcomes separately: original exit1 is attributable
+only to its missing negative coverage when every physical guard passes; the new
+sealed case must strictly pass. No original raw result is renamed. This changes
+only opt-in verification, not controller policy, production geometry or physics.
+The source93 City Medium control meanwhile passes its two actual remounts and
+30m/s initialization with no runtime errors; earlier intermittent failure remains
+recorded. Full/new-case native results remain pending.

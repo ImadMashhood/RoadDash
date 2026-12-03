@@ -1,7 +1,7 @@
 # Epic 01 implementation and acceptance
 
 The runtime policy checkpoint is
-`609ee01726d5c22ef3594a71bd99459218b72906`, published on
+`93a6f88abfd7371da6fa55c050ea498335c6af57`, published on
 `codex/epic-01-corrections` in
 [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
@@ -161,6 +161,7 @@ attributes reproduce9943vs9532 world bytes and17096vs16723 license bytes.
 | sourcea86/c03986f0… | New queue run removes the early stop contact and passes final progress/speed, but37 later contacts/36 overlaps with moving truck/fences keep its strict result failed. |
 | runtime609/metadata89f/d42ec250… | Strict queue2280ticks fails: active_contact_ticks89, physical_overlap_ticks16, invalid_rider=true, progress_ok=false. Contact748 rider7/ordinary semitrailer Traffic27; contact984 rider14/fence. Sequence stops before City/Hills. Exact artifact/source hashes and raw receipt retained. |
 | source855/1714c88a… | Passive diagnostic replay fails191contacts/21overlaps; first7contact748 retained,14firstcontact1006. Controls/fixtures unchanged; this is a functional reproduction with later trajectory variation, not bitwise equivalence. |
+| source93/87488621… | Original queue has0contacts/0overlaps/noinvalidrider; both healthyRiding and progressing, sealed/truck-motion guards true. Rawpassed staysfalse/exit1 ONLY for unavailable_escape_seen=false; an actual alternative is available. City Medium separately passes both remounts/actual30m/s initialization/noERROR; earlier intermittent failure retained. |
 
 [Endpoint89 sequence](ai/endpoint89-quiet-sequence/provenance.json) and
 [frozen binary](endpoint-binary.json) are functional failures, not acceptance.
@@ -228,8 +229,18 @@ ADR245 now has a physical red/green reproduction of rider7's retained reverse
 after a forward route reopens. The narrowly gated grounded/aligned handoff keeps
 forces/timers/search unchanged and removes the crash in that same fixture.
 All focused groups pass, including26 AI scenarios, the original trap and both
-queues, models13, standup17 and core211 (one ignored). Full handoff checks and
-native replay remain pending. [Focused commands](ai/handoff-focused-checks.json).
+queues, models13, standup17 and core211 (one ignored). Required handoff checks,
+including release/audit, pass apart from unchanged#68 (631/1/4). The native result
+above removes both original contacts without changing rider14 physics.
+[Focused commands](ai/handoff-focused-checks.json),
+[full commands](handoff-final-checks.json).
+
+ADR246 adds a separate sealed-escape-retry negative control with one rear closure;
+original scene/predicate/rawcoveragefailure remain intact. The new case requires
+all three routes unavailable plus ordinary nonreverse hold in repeated closed-phase
+snapshots, and every existing physical/progress guard. Its full software checks
+and release also pass except#68; the same-binary sealed/original native matrix is
+next. City93's source/binary attestation is retained separately.
 
 ## Files, research and decisions
 

@@ -1,5 +1,16 @@
 # Known issues and remaining acceptance
 
+2026-12-03 current source93 replay: gated reverse handoff removes the reproduced
+truck contact and the later fence contact. Original native scene now has zero
+contacts/overlaps, no invalid rider, both healthy Riding with forward progress,
+and moved front trucks. Overall passed remains false solely because the old
+preferred-goal-only unavailable-escape coverage flag is false: actual candidate1
+has a valid route before release. Keep that result intact; add a separate truly
+sealed negative control to cover all-goals-unavailable handling. No rider14
+force/hop/rig changes were made. Full app631/1/4 retains only#68; all other
+required checks/builds/audit pass. Full-course timing/cache and other native
+acceptance remain open.
+
 2026-12-03 passive source855 replay: full software checks/release retain630/1/4,
 but native strict queue still fails (active_contact_ticks191/overlap_ticks21).
 First rider7 contact remains748; rider14 first contact is1006. Added data shows

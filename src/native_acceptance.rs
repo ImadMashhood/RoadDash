@@ -39,7 +39,20 @@ fn backend_state(
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Case {
     EscapeRetry,
+    SealedEscapeRetry,
     FollowingVisibility,
+}
+impl Case {
+    fn is_queue(self) -> bool {
+        matches!(self, Self::EscapeRetry | Self::SealedEscapeRetry)
+    }
+    fn label(self) -> &'static str {
+        match self {
+            Self::EscapeRetry => "escape-retry",
+            Self::SealedEscapeRetry => "sealed-escape-retry",
+            Self::FollowingVisibility => "following-visibility",
+        }
+    }
 }
 #[derive(Resource)]
 struct Fixture {
@@ -54,6 +67,7 @@ struct Fixture {
     released: bool,
     sealed_safe: bool,
     unavailable_escape_seen: bool,
+    sealed_route_snapshots: Vec<serde_json::Value>,
     overlaps: u64,
     contacts: u64,
     detail_keys: Vec<(u8, Entity, Entity)>,
@@ -80,6 +94,7 @@ impl Fixture {
             released: false,
             sealed_safe: true,
             unavailable_escape_seen: false,
+            sealed_route_snapshots: vec![],
             overlaps: 0,
             contacts: 0,
             detail_keys: vec![],
@@ -97,9 +112,10 @@ impl Fixture {
 pub(crate) fn install(app: &mut App) {
     let case = match std::env::var("ROADDASH_NATIVE_ACCEPTANCE").as_deref() {
         Ok("escape-retry") => Case::EscapeRetry,
+        Ok("sealed-escape-retry") => Case::SealedEscapeRetry,
         Ok("following-visibility") => Case::FollowingVisibility,
         _ => panic!(
-            "unknown ROADDASH_NATIVE_ACCEPTANCE; expected escape-retry or following-visibility"
+            "unknown ROADDASH_NATIVE_ACCEPTANCE; expected escape-retry, sealed-escape-retry or following-visibility"
         ),
     };
     if case == Case::FollowingVisibility {
@@ -156,7 +172,7 @@ fn setup(
         "native acceptance scenarios require Hills"
     );
     std::fs::create_dir_all("screenshots").expect("fixture output directory");
-    let start = if fixture.case == Case::EscapeRetry {
+    let start = if fixture.case.is_queue() {
         4360.
     } else {
         1200.
@@ -166,11 +182,7 @@ fn setup(
             continue;
         }
         let station = start - if rider.id == 14 { 5. } else { 0. };
-        let lane = if fixture.case == Case::EscapeRetry {
-            -1.5
-        } else {
-            0.
-        };
+        let lane = if fixture.case.is_queue() { -1.5 } else { 0. };
         let (point, rotation) = track.sample_route(0, station, lane);
         rider.route = 0;
         rider.progress = station;
@@ -203,7 +215,7 @@ fn setup(
         2,
         "two actual production racers required"
     );
-    if fixture.case == Case::EscapeRetry {
+    if fixture.case.is_queue() {
         // Resident fixture fences seal verge bypass; two real semis seal the
         // remaining road. Only their cruise requests change at release.
         for station in (4330..=4490).step_by(5) {
@@ -217,6 +229,18 @@ fn setup(
                     Transform::from_translation(point + Vec3::Y * 1.5).with_rotation(rotation),
                 ));
             }
+        }
+        if fixture.case == Case::SealedEscapeRetry {
+            // Additive negative control only: the original scene remains open
+            // behind the riders and retains its original coverage predicate.
+            let (point, rotation) = track.sample_route(0, 4330., 0.);
+            commands.spawn((
+                Name::new("Native sealed queue rear closure"),
+                world::Obstacle,
+                RigidBody::Fixed,
+                Collider::cuboid(4.0, 1.8, 0.2),
+                Transform::from_translation(point + Vec3::Y * 1.5).with_rotation(rotation),
+            ));
         }
         for (index, lane) in [-1.5, 1.5].into_iter().enumerate() {
             let station = start + 15.;
@@ -259,11 +283,7 @@ fn setup(
     fixture.initialized = true;
 }
 fn release_blockers(mut fixture: ResMut<Fixture>, mut trucks: Query<&mut TrafficYield>) {
-    if fixture.case != Case::EscapeRetry
-        || !fixture.initialized
-        || fixture.released
-        || fixture.ticks < 480
-    {
+    if !fixture.case.is_queue() || !fixture.initialized || fixture.released || fixture.ticks < 480 {
         return;
     }
     for entity in &fixture.trucks {
@@ -488,7 +508,7 @@ fn observe_fixed(
                 }
             }
         }
-        if fixture.case == Case::EscapeRetry && !fixture.released {
+        if fixture.case.is_queue() && !fixture.released {
             fixture.sealed_safe &= rider.progress < 4370.;
             if fixture.ticks >= 240 {
                 // Read-only exact escape-route witness using the production
@@ -526,6 +546,32 @@ fn observe_fixed(
                 .is_none();
                 fixture.unavailable_escape_seen |= unavailable && !rider.ai_escape.active();
             }
+        }
+        if fixture.case == Case::SealedEscapeRetry
+            && !fixture.released
+            && fixture.ticks >= 240
+            && fixture.ticks.is_multiple_of(120)
+        {
+            // Probe all current production candidates, using the same shape,
+            // bounded search and filters as the passive endpoint diagnostic.
+            // These observations never select a route or alter rider state.
+            let candidates = endpoint_diagnostics();
+            let all_unavailable = candidates.len() == 3
+                && candidates
+                    .iter()
+                    .all(|candidate| candidate["route_available"] == false);
+            let inactive_hold = !rider.ai_escape.active()
+                && !rider.ai_escape.reverse
+                && !rider.ai_drive.reversing()
+                && rider.drive_intent.throttle_strength() == 0.
+                && rider.drive_intent.brake_strength() > 0.;
+            let tick = fixture.ticks;
+            fixture.sealed_route_snapshots.push(serde_json::json!({
+                "tick":tick,"racer_id":rider.id,"candidates":candidates,
+                "all_three_unavailable":all_unavailable,"inactive_ordinary_hold":inactive_hold,
+                "escape_active":rider.ai_escape.active(),"escape_reverse":rider.ai_escape.reverse,
+                "ai_drive_reverse":rider.ai_drive.reversing(),"control":observation["control"],
+            }));
         }
         if fixture.ticks.is_multiple_of(30) {
             let tick = fixture.ticks;
@@ -567,7 +613,7 @@ fn frame_camera(
     };
     let pose = crate::runtime::interpolated(physical, history, fixed.overstep_fraction());
     let center = pose.translation + Vec3::Y * 1.3;
-    if fixture.case == Case::EscapeRetry {
+    if fixture.case.is_queue() {
         *camera = Transform::from_translation(center + pose.rotation * Vec3::new(12., 10., -18.))
             .looking_at(center + pose.rotation * Vec3::Z * 10., Vec3::Y);
     } else {
@@ -662,7 +708,7 @@ fn observe_render(
                 .observe(save_to_disk(name));
         }
     }
-    let finished = if fixture.case == Case::EscapeRetry {
+    let finished = if fixture.case.is_queue() {
         fixture.ticks >= 2280
     } else {
         fixture.renders >= 900
@@ -684,10 +730,21 @@ fn observe_render(
             .get(*entity)
             .is_ok_and(|(rider, _, _, _)| rider.progress > 1220. && rider.speed > 5.)
     });
-    let passed = if fixture.case == Case::EscapeRetry {
+    let sealed_all_candidates_unavailable = fixture.sealed_route_snapshots.len() >= 4
+        && [7, 14].into_iter().all(|id| {
+            fixture
+                .sealed_route_snapshots
+                .iter()
+                .any(|sample| sample["racer_id"] == id)
+        })
+        && fixture.sealed_route_snapshots.iter().all(|sample| {
+            sample["all_three_unavailable"] == true && sample["inactive_ordinary_hold"] == true
+        });
+    let passed = if fixture.case.is_queue() {
         fixture.released
             && fixture.sealed_safe
             && fixture.unavailable_escape_seen
+            && (fixture.case != Case::SealedEscapeRetry || sealed_all_candidates_unavailable)
             && progress_ok
             && trucks_moved
             && !fixture.invalid_rider
@@ -703,7 +760,7 @@ fn observe_render(
             && fixture.overlaps == 0
             && fixture.contacts == 0
     };
-    let report = serde_json::json!({"fixture":if fixture.case==Case::EscapeRetry{"escape-retry"}else{"following-visibility"},"passed":passed,"synthetic_initial_state":true,"historical_exact_replay":false,"rider_motion":"production planner/controller/Rapier only after initial setup; locomotion control defers combat","ticks":fixture.ticks,"render_frames":fixture.renders,"sealed_safe":fixture.sealed_safe,"unavailable_escape_seen":fixture.unavailable_escape_seen,"released_by_cruise_request":fixture.released,"progress_ok":progress_ok,"trucks_moved_under_actual_traffic_drive":trucks_moved,"invalid_rider":fixture.invalid_rider,"physical_overlap_ticks":fixture.overlaps,"active_contact_ticks":fixture.contacts,"bounded_contact_details":fixture.contact_details,"visible_far_frames":fixture.visible_far_frames,"hidden_near_frames":fixture.hidden_near_frames,"far_zero_fixed_tick_frames":fixture.far_zero_tick_frames,"visibility_failures":fixture.visibility_failures,"max_visible_mesh_entities":fixture.max_visible_meshes,"moving_followers":moving_followers,"samples":fixture.samples,"limits":"Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance."});
+    let report = serde_json::json!({"fixture":fixture.case.label(),"passed":passed,"synthetic_initial_state":true,"historical_exact_replay":false,"rider_motion":"production planner/controller/Rapier only after initial setup; locomotion control defers combat","ticks":fixture.ticks,"render_frames":fixture.renders,"sealed_safe":fixture.sealed_safe,"unavailable_escape_seen":fixture.unavailable_escape_seen,"sealed_all_candidates_unavailable":sealed_all_candidates_unavailable,"sealed_route_snapshots":fixture.sealed_route_snapshots,"released_by_cruise_request":fixture.released,"progress_ok":progress_ok,"trucks_moved_under_actual_traffic_drive":trucks_moved,"invalid_rider":fixture.invalid_rider,"physical_overlap_ticks":fixture.overlaps,"active_contact_ticks":fixture.contacts,"bounded_contact_details":fixture.contact_details,"visible_far_frames":fixture.visible_far_frames,"hidden_near_frames":fixture.hidden_near_frames,"far_zero_fixed_tick_frames":fixture.far_zero_tick_frames,"visibility_failures":fixture.visibility_failures,"max_visible_mesh_entities":fixture.max_visible_meshes,"moving_followers":moving_followers,"samples":fixture.samples,"limits":"Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance."});
     std::fs::write(
         "screenshots/native-acceptance.json",
         serde_json::to_vec_pretty(&report).unwrap(),
