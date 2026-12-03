@@ -529,7 +529,6 @@ impl Plugin for RoadPresentationPlugin {
                     crate::environment::animate_civilians,
                     crate::world_gen::hills::encounters::animate,
                     crate::environment::animate_cow_legs,
-                    game::camera_occlusion,
                     crate::ui::update_ui,
                 )
                     .chain(),
@@ -543,6 +542,12 @@ impl Plugin for RoadPresentationPlugin {
             .add_systems(
                 PostUpdate,
                 game::camera.before(bevy::transform::TransformSystems::Propagate),
+            )
+            .add_systems(
+                PostUpdate,
+                game::camera_occlusion
+                    .after(game::camera)
+                    .before(bevy::transform::TransformSystems::Propagate),
             );
     }
 }

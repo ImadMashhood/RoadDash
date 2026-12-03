@@ -3,6 +3,84 @@
 //! is checked independently of detail visibility and collision representation.
 use super::*;
 
+thread_local! {
+    static FAILURE_TRACE: std::cell::RefCell<Option<Vec<String>>> = const { std::cell::RefCell::new(None) };
+}
+static REJECTED_TRACES: std::sync::LazyLock<
+    std::sync::Mutex<std::collections::BTreeMap<Entity, Vec<String>>>,
+> = std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::BTreeMap::new()));
+
+fn begin_capture() {
+    if std::env::var_os("ROADDASH_CAPTURE_STANDUP_FAILURE").is_some() {
+        FAILURE_TRACE.with(|trace| *trace.borrow_mut() = Some(Vec::new()));
+    }
+}
+
+fn finish_capture(owner: Entity, rejected: bool) {
+    let lines = FAILURE_TRACE.with(|trace| trace.borrow_mut().take());
+    if let Some(lines) = lines
+        && let Ok(mut traces) = REJECTED_TRACES.lock()
+    {
+        traces.remove(&owner);
+        if rejected {
+            if traces.len() >= 32
+                && let Some(first) = traces.keys().next().copied()
+            {
+                traces.remove(&first);
+            }
+            traces.insert(owner, lines);
+        }
+    }
+}
+
+pub(super) fn emit_failure(owner: Entity) {
+    if let Ok(mut traces) = REJECTED_TRACES.lock()
+        && let Some(lines) = traces.remove(&owner)
+    {
+        eprintln!(
+            "STANDUP terminal_failure owner={owner:?} buffered_lines={}",
+            lines.len()
+        );
+        for line in lines {
+            eprintln!("{line}");
+        }
+    }
+}
+
+pub(super) fn trace_line(args: std::fmt::Arguments<'_>) {
+    let buffered = FAILURE_TRACE.with(|trace| {
+        let mut trace = trace.borrow_mut();
+        if let Some(lines) = trace.as_mut() {
+            if lines.len() < 192 {
+                let mut line = args.to_string();
+                if line.len() > 4096 {
+                    let mut end = 4096;
+                    while !line.is_char_boundary(end) {
+                        end -= 1;
+                    }
+                    line.truncate(end);
+                }
+                lines.push(line);
+            }
+            true
+        } else {
+            false
+        }
+    });
+    if !buffered {
+        eprintln!("{args}");
+    }
+}
+
+pub(super) fn trace_at(height: f32) -> bool {
+    (std::env::var_os("ROADDASH_TRACE_STANDUP").is_some()
+        || FAILURE_TRACE.with(|trace| trace.borrow().is_some()))
+        && std::env::var("ROADDASH_TRACE_STANDUP_MIN_Y")
+            .ok()
+            .and_then(|v| v.parse::<f32>().ok())
+            .is_none_or(|minimum| height >= minimum)
+}
+
 fn enclosed(
     track: &Track,
     center: Vec3,
@@ -207,12 +285,11 @@ fn actual_contacts_clear(
             0.03,
         );
         let Ok(Some(contact)) = contact_result else {
-            #[cfg(test)]
-            if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some() {
-                eprintln!(
+            if trace_at(body.position().translation.y) {
+                trace_line(format_args!(
                     "ACTUAL_ROUTE no_contact entity={entity:?} body={:?} offset={offset:?} movement={movement:?} result={contact_result:?}",
                     body.position()
-                );
+                ));
             }
             return false;
         };
@@ -230,12 +307,11 @@ fn actual_contacts_clear(
             && offset == Vec3::ZERO
             && movement.is_some_and(|delta| contact.normal2.dot(delta) > f32::EPSILON);
         if !floor && !separating && !initial_own_wreck_exit {
-            #[cfg(test)]
-            if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some() {
-                eprintln!(
+            if trace_at(body.position().translation.y) {
+                trace_line(format_args!(
                     "ACTUAL_ROUTE contact_block entity={entity:?} body={:?} offset={offset:?} movement={movement:?} support={support:?} contact={contact:?}",
                     body.position()
-                );
+                ));
             }
             return false;
         }
@@ -296,13 +372,12 @@ fn actual_sweep_clear(
         },
         checked_filter,
     );
-    #[cfg(test)]
-    if std::env::var_os("ROADDASH_TRACE_STANDUP").is_some()
+    if trace_at(pose.translation.y)
         && let Some((entity, hit)) = &hit
     {
-        eprintln!(
+        trace_line(format_args!(
             "ACTUAL_ROUTE cast_block entity={entity:?} body={pose:?} offset={offset:?} movement={movement:?} hit={hit:?}"
-        );
+        ));
     }
     hit.is_none()
 }
@@ -399,6 +474,24 @@ pub(super) fn place(
     own_ragdoll: impl Fn(Entity) -> bool,
     own_wreck: Option<Entity>,
 ) -> Option<Vec3> {
+    begin_capture();
+    let trace = trace_at(torso.y);
+    if trace {
+        trace_line(format_args!(
+            "STANDUP begin owner={owner:?} torso={torso:?} rotation={rotation:?} own_wreck={own_wreck:?}"
+        ));
+        for (entity, handle) in context.colliders.entity2collider() {
+            if (own_ragdoll(*entity) || Some(*entity) == own_wreck)
+                && let Some(body) = context.colliders.colliders.get(*handle)
+            {
+                trace_line(format_args!(
+                    "STANDUP owned entity={entity:?} pose={:?} shape={:?}",
+                    body.position(),
+                    body.shape().as_typed_shape()
+                ));
+            }
+        }
+    }
     let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
         entity != owner && !own_ragdoll(entity)
     };
@@ -422,8 +515,18 @@ pub(super) fn place(
             true,
             support_filter,
         ) else {
+            if trace {
+                trace_line(format_args!(
+                    "STANDUP candidate x={x} z={z} no_support point={point:?}"
+                ));
+            }
             continue;
         };
+        if trace {
+            trace_line(format_args!(
+                "STANDUP candidate x={x} z={z} point={point:?} hit={hit:?}"
+            ));
+        }
         if hit.normal.y < std::f32::consts::FRAC_1_SQRT_2 {
             continue;
         }
@@ -440,11 +543,23 @@ pub(super) fn place(
             continue;
         }
         let mut blocked = false;
-        context.intersect_shape(center, rotation, standing.raw.as_ref(), filter, |_, _| {
-            blocked = true;
-            false
-        });
+        context.intersect_shape(
+            center,
+            rotation,
+            standing.raw.as_ref(),
+            filter,
+            |entity, _| {
+                if trace {
+                    trace_line(format_args!("STANDUP standing_hit entity={entity:?}"));
+                }
+                blocked = true;
+                false
+            },
+        );
         if blocked {
+            if trace {
+                trace_line(format_args!("STANDUP standing_block center={center:?}"));
+            }
             continue;
         }
         if x != 0. || z != 0. {
@@ -487,8 +602,16 @@ pub(super) fn place(
                 continue;
             }
         }
+        if trace {
+            trace_line(format_args!("STANDUP admitted center={center:?}"));
+        }
+        finish_capture(owner, false);
         return Some(center);
     }
+    if trace {
+        trace_line(format_args!("STANDUP rejected torso={torso:?}"));
+    }
+    finish_capture(owner, true);
     None
 }
 

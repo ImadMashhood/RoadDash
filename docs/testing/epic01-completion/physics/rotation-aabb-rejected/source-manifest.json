@@ -1,0 +1,33 @@
+{
+  "base_head": "83fbc4cbb32319d606d47959e923c7172a151963",
+  "status": "REJECTED: untouched narrow positive fails actual CCD fraction assertion; no production edit or promotion",
+  "files": [
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "base_sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9",
+      "private_sha256": "805f3b2d7e75e52bd7d045a87bd8e452ddcee4f8af0feab12d7418018249843b"
+    },
+    {
+      "path": "src/biomechanics/tests.rs",
+      "base_sha256": "dbadd35dcb57e48c81084efaee13aae3428a7b47df3e4faa88b1666f415e2f59",
+      "private_sha256": "c2bfd9a294df700a7a34c7064166932e6c2143d644e5d5717cd1b900206622d1"
+    }
+  ],
+  "artifact": "output/testing/epic01-common-min-target/debug/deps/rapier3d-4b02aa561c0a47d7",
+  "artifact_sha256": "bf1233444b02a5cf813709715918a264bab37133a5f1dc9674fc0dbdb9f5517e",
+  "unit_result": {
+    "passed": 0,
+    "failed": 1,
+    "filtered_out": 82,
+    "compile_seconds": 8.51,
+    "returned_fraction": 1
+  },
+  "not_run": [
+    "original20",
+    "paired18",
+    "adversarial38"
+  ],
+  "private_comparator": "RR_OLD_ENDPOINT_QUERY_BOUNDS; proposed unconditional repair not promoted",
+  "freshness_note": "Initial copied dep-info ran old artifact with 0 matching tests, not counted. Cleaned only private rapier3d package and rebuilt; archived log is fresh actual 1-test failure.",
+  "command": "CARGO_TARGET_DIR=output/testing/epic01-common-min-target cargo test --manifest-path /tmp/rr-rotation-aabb-unit/Cargo.toml --lib rotating_box_midstep_floor_hit_survives_broadphase_culling -- --nocapture"
+}

@@ -622,3 +622,52 @@ safeguarded source. The original unguarded rows remain separately archived.
 open and enabled at its recorded0.16175804m anchor failure.** The frozen native
 matrix resumes with its already recorded binary; all private Cargo/physics/
 guard/hash jobs ended before GPU/native control returned to the coordinator.
+
+### Private rotational query-bounds correctness probe — rejected
+
+A subsequent read-only review found a separate geometric limitation in
+`dynamics/ccd/sweeps.rs`: the union of only the start/end shape AABBs does not
+bound an arbitrary rotating shape throughout its sweep. This is independent of
+the rejected articulated group-clamp algorithms. The private candidate restored
+all original CCD/joint/pipeline code from published source
+`83fbc4cbb32319d606d47959e923c7172a151963`, then replaced only that query bound
+with the COM-segment AABB expanded by a rotation-conservative bounding-sphere
+radius (including the local sphere-center/COM offset). An environment switch
+exists solely in this private comparator; no production code was changed.
+
+The independently written narrow test uses a box with half extents
+(1, 0.05, 0.05), center Y=0.98, rotating about Z from 70 to 110 degrees above a
+flat floor. Its 40-degree sweep starts and ends clear, but its actual original
+Sweep midpoint intersects the floor. The test verified that the old endpoint
+union misses the floor even with the existing prediction expansion, while the
+candidate query bound includes it. The body also passes the actual fast-CCD
+eligibility check. **Nevertheless, the actual `sweep_fast_body` result remains
+fraction 1**, so the unchanged positive collision assertion fails. Fresh result:
+0 pass / 1 fail / 82 filtered out, after an 8.51-second compile. No fixture,
+threshold, CCD setting, rig parameter or narrowphase algorithm was adjusted to
+make this pass.
+
+The read-only narrowphase review found a consistent explanation, not a new
+implemented repair: Parry 0.31.1 `query/sweep_toi/sweep_toi.rs` initializes the
+separation search at `t_max` and can immediately return `Separated` when the
+final configuration is separated along the current axis. Endpoint separation
+does not prove separation throughout this rotating motion. No branch trace was
+captured, so that explanation remains a source-based inference; the measured
+full-CCD miss is established by the failing test. Expanded broadphase bounds
+alone therefore do not establish a usable collision correction or a #68 fix.
+
+The bounded candidate was stopped at its own failing positive. The original20,
+paired18 and adversarial38 suites were **not run** for this candidate. All CPU,
+Cargo and GPU work was released directly to the verification coordinator before
+lightweight archiving. Production remains unchanged; REG-RAGDOLL-01/#68 and the
+existing RFU-ENGINE-02 / V2-01-005 CCD research gates stay open. No new task ID,
+physics tuning, group clamp, SE(3) correction or backend migration was added.
+
+Evidence: [exact private source patch](physics/rotation-aabb-rejected/source.patch),
+[source and artifact manifest](physics/rotation-aabb-rejected/source-manifest.json),
+and [fresh failing build/test receipt](physics/rotation-aabb-rejected/regression-build-and-test.txt).
+The private unit artifact SHA256 is
+`bf1233444b02a5cf813709715918a264bab37133a5f1dc9674fc0dbdb9f5517e`.
+An initial copied-target freshness attempt ran an old binary with zero matching
+tests; it is not counted. Only the subsequent package-clean/rebuild receipt
+containing the actual one-test failure is attributed to this source.

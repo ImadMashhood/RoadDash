@@ -6,6 +6,14 @@ live checklist; the phase epic remains open until every owned acceptance passes.
 The prior [81-requirement inspection](../epic01-2026-12-02/VERIFICATION.md) remains
 historical evidence, not the current implementation inventory.
 
+## Explicit scope exception
+
+On2026-12-02 the user replied “thats fine ignore that” to the question about a
+real Windows launch/input/audio check and human gamepad playtests. These hardware
+and gamepad portions are excluded from the current completion scope, while their
+original IDs/clauses remain recorded as unverified. This is not a hardware test
+pass or a blanket waiver of other human, software, physics or performance gates.
+
 ## Integrated changes
 
 - [Authoritative contracts](CONTRACTS.md): engine-independent bounded tick/epoch/
@@ -55,6 +63,13 @@ historical evidence, not the current implementation inventory.
 
 ## Verification record
 
+ADR237 checkpoint: the render-frame visibility fix and bounded recovery diagnostics
+pass the actual-system camera regression and updated workspace checks:622 passed,
+one enabled#68 failure, four ignored. Locked debug build, offline all-target check
+and declaration audit pass. Final formatting, strict Clippy, locked debug/release builds, offline all-target
+compilation and declaration audit pass;22 Python checks and roadmap sync pass.
+Native verification on the new binary remains pending; the detailed source83 record below remains the previous frozen checkpoint.
+
 The current integrated source passes formatting, strict workspace/all-target
 Clippy in default and offline modes, and all four feature configurations. The
 locked default workspace command returns101: its application library has
@@ -99,6 +114,12 @@ recovery controls pass; Valley Low enters RecoveryBlocked after its first
 successful remount, during the second crash. That failure remains open and under
 diagnosis. Both actor checks and all three geometry/LOD surveys pass; timing and
 cache comparisons are pending. [Frozen binary](frozen-release.json).
+
+Remote Linux CI on runtime83 also completes with the same enabled#68 failure:
+620 default/591 offline passed, one failed each. Domain/content, paired lab,
+strict compilation, simulated soak and subsequent roadmap/content/declaration
+audits pass. [Timestamped result extract](ci-source83-linux-results.txt) retains
+the failed commands rather than presenting the overall workflow as green.
 
 Historical checkpoint: the first combined default workspace run completed
 **593 passed, four failed,
@@ -151,9 +172,16 @@ and git/PR state are updated after the combined verification checkpoint.
 
 No new requirement IDs are introduced. README, generated progress/TODO,
 TASK_PLACEMENT and GITHUB_TRACKING preserve all652 IDs and completed ownership.
-The source commit is83fbc4cb;200ad93a adds native engagement evidence and its
-ninth verified requirement without changing runtime source. Neither commit is
-merged. The integration PR remains draft.
+Published runtime source83fbc4cb and subsequent native/build evidence commits
+remain historical checkpoints. ADR237 source is committed after its completed
+CPU checks and receives a new frozen binary/provenance before native execution.
+The integration PR remains draft and unmerged.
+
+ADR237 adds `src/native_acceptance.rs` (opt-in queue/visibility controls),
+render-frame occlusion in `src/game.rs`/`src/runtime.rs`, and bounded failure-only
+capture in `src/recovery.rs`/`src/recovery/standup.rs`. The actual-system camera
+and capture-bound regressions are retained beside their source; no rig definition,
+collision shape, force or solver parameter changes.
 
 ## Remaining work and next steps
 
@@ -166,6 +194,7 @@ evidence rather than successful verification; see PHYSICS.md.
 Complete the pending frozen-binary recovery, actor, map/LOD, full timing-route and
 scoped cache comparisons, then update only the requirements whose entire stated
 acceptance passes. Windows compilation CI is independent from actual Windows/
-controller input/audio evidence. Human race/feel/art acceptance, full reference
+controller input/audio evidence; the latter is now explicitly waived from this
+completion scope, as recorded above. Human race/feel/art acceptance, full reference
 calibration/source rights and measured performance gates remain open. Do not
 start the next major development part or close the epic around these gates.

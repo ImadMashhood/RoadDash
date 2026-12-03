@@ -469,6 +469,18 @@ fn crash_with_response(
     if recovery.deferred.is_some() {
         return;
     }
+    if rider.id == 0 && standup::trace_at(origin.y) {
+        eprintln!(
+            "STANDUP crash_entry owner={owner:?} origin={origin:?} rotation={rotation:?} speed={} velocity={:?} angular={:?} hop={} kick={kick:?} original={original:?} station={} lane={} stage={:?}",
+            rider.speed,
+            rider.motion_velocity,
+            rider.motion_angular_velocity,
+            rider.hop_velocity,
+            rider.progress,
+            rider.lane,
+            recovery.stage
+        );
+    }
     if !rider.police && !rider.networked && rider.racing() {
         rider
             .race_health
@@ -863,6 +875,7 @@ pub fn recover(
                 let below_world = torso_pos.y < track.terrain_height(torso_pos.x, torso_pos.z) - 8.;
                 recovery.standup_watch.tick(dt, settled || below_world);
                 if recovery.standup_watch.exhausted() {
+                    standup::emit_failure(owner);
                     // An enclosed invalid placement cannot be repaired by a
                     // wall-crossing teleport. End this racer explicitly, leaving
                     // the real wreck and articulated body exactly where they are.

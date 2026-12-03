@@ -1,0 +1,141 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.667308763950132,
+    "log": "docs/testing/epic01-completion/logs/visibility-fmt.txt",
+    "utc": "2026-12-03T02:57:06.980968+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 101,
+    "seconds": 20.701400888036005,
+    "log": "docs/testing/epic01-completion/logs/visibility-clippy.txt",
+    "utc": "2026-12-03T02:57:27.682879+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 228.45210064103594,
+    "log": "docs/testing/epic01-completion/logs/visibility-workspace.txt",
+    "utc": "2026-12-03T03:01:16.135453+00:00"
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 43.64344511501258,
+    "log": "docs/testing/epic01-completion/logs/visibility-build.txt",
+    "utc": "2026-12-03T03:01:59.779653+00:00"
+  },
+  {
+    "name": "offline-check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 0,
+    "seconds": 17.314204720023554,
+    "log": "docs/testing/epic01-completion/logs/visibility-offline-check.txt",
+    "utc": "2026-12-03T03:02:17.094579+00:00"
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.9782641109777614,
+    "log": "docs/testing/epic01-completion/logs/visibility-audit.txt",
+    "utc": "2026-12-03T03:02:18.073484+00:00"
+  },
+  {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 94.65129549999256,
+    "log": "docs/testing/epic01-completion/logs/visibility-release.txt",
+    "utc": "2026-12-03T03:03:52.725605+00:00"
+  },
+  {
+    "name": "fmt-final",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.6451800229842775,
+    "log": "docs/testing/epic01-completion/logs/visibility-fmt-final.txt",
+    "utc": "2026-12-03T03:04:07.591751+00:00"
+  },
+  {
+    "name": "clippy-final",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 19.987347324029543,
+    "log": "docs/testing/epic01-completion/logs/visibility-clippy-final.txt",
+    "utc": "2026-12-03T03:04:27.579831+00:00"
+  },
+  {
+    "name": "workspace-final",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 102.14359553297982,
+    "log": "docs/testing/epic01-completion/logs/visibility-workspace-final.txt",
+    "utc": "2026-12-03T03:06:09.724053+00:00"
+  }
+]

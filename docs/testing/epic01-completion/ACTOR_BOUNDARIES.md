@@ -290,3 +290,42 @@ Evidence: `logs/accepted-own-wreck-*.txt` (headless, standup, models, recovery,
 authority, NPC, police, weapons, KCC, replication, world-state, bank and bracing).
 The separate standup15 run overlaps recovery33 and is not double-counted in96.
 No Cargo/source changes were made during these direct executable checks.
+
+## Native Valley investigation — unresolved intermittent veto
+
+The original accepted e5 binary failed Valley Low after its first exact remount:
+slot0 remained Falling and became RecoveryBlocked at race16.40s, station6324.228.
+This is a real terminal placement failure, not merely a slow renderer. The6000-frame
+assertion and all policy/physics values remain unchanged.
+
+An env-gated diagnostic exposes candidate support, standing-hit entity, exact owned
+backend shapes/poses, actual contact/cast rejection and accepted crash entry. Three
+initial diagnostic runs and one filtered run (minY50 suppresses first-crash I/O)
+completed both remounts. The immutable original e5 binary also completed both exact
+remounts on a clean repeat. These passes do **not** resolve the original failure.
+The first failed episode has no torso/contact snapshot, and no production admission
+change is justified from passing trajectories alone.
+
+The filtered entry records scalar speed30m/s but actual motion velocity approximately
+(-.15565,-.00874,.01593)m/s; crash correctly preserves the measured momentum. The
+script sets health after a render-frame delay, so native fixed-step timing can alter
+the physical state at that entry. This observation is not permission to replace or
+weaken the existing native gate. A captured failing admission state is still needed
+for a meaningful corrective regression.
+
+Committable compact evidence is archived in
+[native/valley-investigation](native/valley-investigation/README.md), with per-run
+native logs, receipts, smoke metrics and exact binary/command/source-difference
+[metadata](native/valley-investigation/metadata.json). The original failed summary
+remains separately in
+[accepted-native](ai/accepted-native/valley-recovery-low-summary.json).
+The private filtered diagnostic source omits only the then-unfinished
+native_acceptance fixture module/dispatch; ordinary Valley smoke uses its original
+code. The production e5 binary was never overwritten.
+
+Failure-only capture is now available with `ROADDASH_CAPTURE_STANDUP_FAILURE=1`.
+It buffers the most recent rejected placement per owner (at most32owners,192lines
+per owner and4096UTF-8bytes per line), clears that snapshot on admission, and emits
+once only when the existing3s watch actually terminates. It does not emit during
+normal candidate checks or change their results. Immediate tracing remains a
+separate opt-in. The bounded-buffer regression awaits the next combined build.

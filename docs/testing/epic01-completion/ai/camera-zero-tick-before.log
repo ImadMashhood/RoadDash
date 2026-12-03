@@ -1,0 +1,17 @@
+
+running 1 test
+
+thread 'game::native_acceptance::tests::moving_camera_reveals_riding_rival_without_a_fixed_tick_and_preserves_recovery_hide' (2064033) panicked at src/native_acceptance.rs:563:9:
+assertion `left == right` failed: outside1.4m must be visible on a zero-fixed-tick render
+  left: Hidden
+ right: Visible
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::native_acceptance::tests::moving_camera_reveals_riding_rival_without_a_fixed_tick_and_preserves_recovery_hide ... FAILED
+
+failures:
+
+failures:
+    game::native_acceptance::tests::moving_camera_reveals_riding_rival_without_a_fixed_tick_and_preserves_recovery_hide
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 626 filtered out; finished in 0.00s
+

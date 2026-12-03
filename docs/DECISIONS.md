@@ -5555,3 +5555,21 @@ hinge/wall/bracing/static/KCC gates pass. Original #68 high-ejection anchor stay
 enabled/failing; final strict matrix, paired18/native and human feel remain
 coordinator-owned pending checks. See PHYSICS.md for all rejected controls and
 exact receipts; do not infer complete Epic acceptance from this checkpoint.
+
+
+## ADR237 — Render-frame rider occlusion and failure-only recovery evidence (2026-12-03)
+
+Camera overlap is a presentation decision. The fixed controller may hide a
+recovering model, but a rival leaving camera overlap must not wait for another
+60Hz tick to reappear. Evaluate nonlocal rider visibility every render frame
+after the final chase-camera position and before visibility propagation, using
+the same interpolated/network-displayed pose as its visuals. Recovery roots stay
+hidden. Do not write authoritative poses, collision or combat state. A real-system
+regression captures the previous zero-fixed-tick Hidden latch; native144Hz
+visibility verification must exercise the registered production system.
+
+The intermittent Valley recovery failure remains an independent veto. Add only
+opt-in bounded evidence buffering, emitted at the existing RecoveryBlocked
+terminal; successful admissions discard it. Do not weaken placement checks, the
+3s watch or the6000-frame native assertion, and do not infer a fix from passing
+repeats. Tests and native outcomes belong in the current Epic01 report.

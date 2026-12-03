@@ -187,6 +187,10 @@ pub fn build_app(smoke: bool) -> App {
             && std::env::args().any(|arg| arg == "--smoke-test")
         {
             verification::landing::install(&mut app);
+        } else if std::env::args().any(|arg| arg == "--smoke-test")
+            && std::env::var_os("ROADDASH_NATIVE_ACCEPTANCE").is_some()
+        {
+            game::native_acceptance::install(&mut app);
         } else if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
             || std::env::args().any(|a| a == "--polish-survey")
         {

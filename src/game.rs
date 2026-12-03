@@ -1054,21 +1054,42 @@ const CAMERA_OCCLUSION_RADIUS_M: f32 = 1.4;
 fn rival_obscures_camera(camera: Vec3, rival: Vec3) -> bool {
     camera.distance(rival + Vec3::Y * 1.3) < CAMERA_OCCLUSION_RADIUS_M
 }
+#[allow(clippy::type_complexity)]
 pub fn camera_occlusion(
     state: Option<Res<crate::online::NetState>>,
+    fixed: Res<Time<Fixed>>,
     camera: Query<&Transform, With<ChaseCamera>>,
-    mut riders: Query<(&Rider, &Transform, &mut Visibility), Without<ChaseCamera>>,
+    mut riders: Query<
+        (
+            &Rider,
+            &Recovery,
+            &Transform,
+            Option<&crate::runtime::PoseHistory>,
+            Option<&crate::online::replication::NetworkPose>,
+            &mut Visibility,
+        ),
+        Without<ChaseCamera>,
+    >,
 ) {
     let Ok(camera) = camera.single() else {
         return;
     };
-    let local_slot = state.as_ref().map_or(0, |s| s.local_slot);
-    for (rider, transform, mut visibility) in &mut riders {
-        if rider.id != local_slot
-            && rival_obscures_camera(camera.translation, transform.translation)
-        {
-            *visibility = Visibility::Hidden;
+    let local_slot = state.as_ref().map_or(0, |state| state.local_slot);
+    for (rider, recovery, transform, history, network, mut visibility) in &mut riders {
+        if rider.id == local_slot {
+            continue;
         }
+        let shown = network.map_or_else(
+            || crate::runtime::interpolated(transform, history, fixed.overstep_fraction()),
+            |network| network.shown(),
+        );
+        *visibility = if recovery.stage != RecoveryStage::Riding
+            || rival_obscures_camera(camera.translation, shown.translation)
+        {
+            Visibility::Hidden
+        } else {
+            Visibility::Visible
+        };
     }
 }
 
@@ -4125,3 +4146,6 @@ pub(crate) mod racer_ai_survey;
 
 #[path = "civilian_survey.rs"]
 pub(crate) mod civilian_survey;
+
+#[path = "native_acceptance.rs"]
+pub(crate) mod native_acceptance;

@@ -764,3 +764,27 @@ fn own_wreck_egress_still_tests_later_features_of_the_same_collider() {
         "initial separating contact must not hide later wreck features"
     );
 }
+
+#[test]
+fn failure_capture_is_bounded_and_success_removes_the_rejected_snapshot() {
+    let mut world = World::new();
+    let owner = world.spawn_empty().id();
+    FAILURE_TRACE.with(|trace| *trace.borrow_mut() = Some(Vec::new()));
+    let oversized = "é".repeat(3000);
+    for _ in 0..250 {
+        trace_line(format_args!("{oversized}"));
+    }
+    // Capture buffers rather than emitting during any candidate check.
+    FAILURE_TRACE.with(|trace| {
+        let trace = trace.borrow();
+        let lines = trace.as_ref().unwrap();
+        assert_eq!(lines.len(), 192);
+        assert!(lines.iter().all(|line| line.len() <= 4096));
+    });
+    finish_capture(owner, true);
+    assert_eq!(REJECTED_TRACES.lock().unwrap()[&owner].len(), 192);
+    FAILURE_TRACE.with(|trace| *trace.borrow_mut() = Some(Vec::new()));
+    finish_capture(owner, false);
+    assert!(!REJECTED_TRACES.lock().unwrap().contains_key(&owner));
+    assert!(FAILURE_TRACE.with(|trace| trace.borrow().is_none()));
+}

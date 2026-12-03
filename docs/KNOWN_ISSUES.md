@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-02 current user scope exception: actual Windows hardware launch/input/audio and human gamepad/controller playtests are explicitly waived for this Epic01 completion. Historical hardware limitations below remain factual unverified records, not current blockers or test passes. Other software/physics/native/performance and human gates remain unchanged.
+
 2026-12-02 continued Epic 01 implementation: authoritative contracts, active identity,
 real netplay boundaries, presentation presets, stand-up volume admission and explicit
 crash thresholds are integrated. Final combined regressions/native receipts and

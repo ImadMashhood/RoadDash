@@ -1,5 +1,13 @@
 # Development history
 
+## 2026-12-03 — Epic01 native evidence and render-frame visibility (ADR237)
+
+- Verify independent crash thresholds on both native rigs, Metropolis static-contact parity/recovery/survey, and actual locked Linux/Windows compilation. Preserve all652 requirement IDs;11 original epic rows and one separate blocker are verified at this checkpoint.
+- Capture the real zero-fixed-tick camera Hidden latch and correct visibility using the displayed rider pose after the final camera update. Preserve recovery hiding and all authoritative transforms/collision; final native visibility verification remains pending.
+- Retain the intermittent Valley second-recovery failure alongside passing repeats. Add opt-in bounded failure-only evidence capture without changing admission or timers.
+- Reject private common-minimum CCD and rotational query-bounds candidates on their actual safety/regression failures; retain#68 unchanged and open. No private physics experiment is promoted.
+- Record the user’s explicit Windows hardware/gamepad test waiver without claiming hardware verification or deleting the original requirement history. Keep other acceptance gates open and the integration PR draft.
+
 ## 2026-12-02 — Epic 01 integrated contracts and runtime corrections (ADR224–230)
 
 - Add typed bounded authoritative lifecycle events with actual host-only publishers,

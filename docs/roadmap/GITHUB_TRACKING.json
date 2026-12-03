@@ -6468,5 +6468,28 @@
       ],
       "implementation_state": "verified on focused branch; see integration PR"
     }
+  ],
+  "scope_exceptions": [
+    {
+      "date": "2026-12-02",
+      "epic_issue": 198,
+      "source": "explicit user reply in current implementation chat",
+      "user_reply": "thats fine ignore that",
+      "excluded_checks": [
+        "real Windows hardware launch/input/audio",
+        "human gamepad playtests and physical controller mapping/feedback"
+      ],
+      "affected_ids": [
+        "P01-010",
+        "P01-011",
+        "P01-018",
+        "P03-010",
+        "P04-008",
+        "P04-009",
+        "P04-014"
+      ],
+      "status": "waived for current completion scope; not verified; original IDs/acceptance retained",
+      "remaining_scope": "all other software, physics, native, performance and human acceptance gates"
+    }
   ]
 }
