@@ -1,0 +1,19 @@
+
+running 5 tests
+test recovery::standup::tests::support_order_tests::support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected ... 
+thread 'recovery::standup::tests::support_order_tests::support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected' (2334110) panicked at src/recovery/standup/support_order_tests.rs:267:5:
+a distant downward ray must not substitute for actual start support; this hard negative may VETO the simple reorder
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test recovery::standup::tests::support_order_tests::support_order_captured_deep_interlock_must_remain_blocked ... ok
+test recovery::standup::tests::support_order_tests::support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor ... ok
+test recovery::standup::tests::support_order_tests::support_order_no_original_support_must_remain_rejected ... ok
+test recovery::standup::tests::support_order_tests::support_order_shared_floor_wall_must_remain_solid ... ok
+
+failures:
+
+failures:
+    recovery::standup::tests::support_order_tests::support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 642 filtered out; finished in 0.35s
+

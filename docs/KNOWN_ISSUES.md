@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-03 Metro1 source3ff ordinary timing fails with actual RecoveryBlocked at6559.08m/570.07159s/frame34391, native/runner1, no runtimeERROR. Its earlier facade stop is captured separately. The terminal17-shape/33-candidate capture shows torso-to-floor1.669453m above the existing1.6m guard; this is not yet a proven clear-placement false rejection or the same deep-interlock case as Valley. No threshold/physics edit. Completed source3ff Windows/Linux CI each has631/1/4 default and602/1/4 offline, solely unchanged#68. Full timing/cache/recovery acceptance remains open.
+
 2026-12-03 source3ff complementary native matrix now verifies HILLS-ESCAPE-RETRY-01: the separate sealed control passes all-three-route unavailability, ordinary braking/no reverse and healthy release with zero contacts/overlaps. Original scene raw coverage-only failure remains preserved. Both Hills timing routes pass, but Metropolis/Valley/City cases and the sustained cache pair remain pending. The opening screenshots do not yet verify RFU-HILLS-06 traffic density; no clear nearby ordinary-car cohort is identifiable. No physics parameters changed; #68 remains enabled and failing.
 
 2026-12-03 current source93 replay: gated reverse handoff removes the reproduced

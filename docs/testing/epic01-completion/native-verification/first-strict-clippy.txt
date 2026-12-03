@@ -1,0 +1,85 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: this `if` statement can be collapsed
+   --> src/verification/actor_contacts.rs:324:5
+    |
+324 | /     if active {
+325 | |         if let Some(previous) = state.previous_target {
+326 | |             state.walked += Vec3::new(
+327 | |                 previous.translation.x - target_pose.translation.x,
+...   |
+333 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+324 ~     if active
+325 ~         && let Some(previous) = state.previous_target {
+326 |             state.walked += Vec3::new(
+...
+331 |             .length();
+332 ~         }
+    |
+
+error: this `if` statement can be collapsed
+   --> src/verification/actor_contacts.rs:334:5
+    |
+334 | /     if was_active {
+335 | |         if let (Some(previous), Some(previous_target), Some(shape)) = (
+336 | |             state.previous_bike,
+337 | |             state.previous_target,
+...   |
+349 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+334 ~     if was_active
+335 ~         && let (Some(previous), Some(previous_target), Some(shape)) = (
+336 |             state.previous_bike,
+...
+347 |             }
+348 ~         }
+    |
+
+error: called `unwrap` on `s.start` after checking its variant with `is_none`
+   --> src/verification/actor_contacts.rs:639:79
+    |
+446 |     if s.start.is_none() {
+    |     -------------------- help: try: `if let Some(<item>) = s.start`
+...
+639 |         let age = world.resource::<crate::runtime::SimulationClock>().ticks - s.start.unwrap();
+    |                                                                               ^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#unnecessary_unwrap
+    = note: `-D clippy::unnecessary-unwrap` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_unwrap)]`
+
+error: this `if` statement can be collapsed
+   --> src/verification/actor_contacts.rs:966:9
+    |
+966 | /         if let Some(next) = path.get(i + 1) {
+967 | |             if let Some((e, hit)) = ctx.cast_shape_nonlinear(
+968 | |                 &motion(p, next),
+969 | |                 collider.raw.as_ref(),
+...   |
+982 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+966 ~         if let Some(next) = path.get(i + 1)
+967 ~             && let Some((e, hit)) = ctx.cast_shape_nonlinear(
+968 |                 &motion(p, next),
+...
+980 |                 ));
+981 ~             }
+    |
+
+error: could not compile `road-dash` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 4 previous errors

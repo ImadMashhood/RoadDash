@@ -1,0 +1,641 @@
+--- a/src/recovery/standup/tests.rs
++++ b/src/recovery/standup/tests.rs
+@@ -926,3 +926,6 @@
+         );
+     }
+ }
++
++#[path = "support_order_tests.rs"]
++mod support_order_tests;
+--- /dev/null
++++ b/src/recovery/standup/support_order_tests.rs
+@@ -0,0 +1,291 @@
++//! UNRUN controlled differential fixture: captured owned geometry, authored test
++//! support/sidewalk. This is not an exact Metro native-scene reconstruction.
++use super::*;
++use bevy::ecs::system::RunSystemOnce;
++
++struct Fixture {
++    app: App,
++    owner: Entity,
++    torso: Vec3,
++    rotation: Quat,
++    parts: Vec<Entity>,
++    wreck: Entity,
++    pads: Vec<Entity>,
++    sidewalk_top: f32,
++}
++fn vector(value: &serde_json::Value) -> Vec3 {
++    Vec3::from_array(serde_json::from_value(value.clone()).unwrap())
++}
++fn quaternion(value: &serde_json::Value) -> Quat {
++    Quat::from_array(serde_json::from_value(value.clone()).unwrap())
++}
++fn fixture(airborne: bool, original_floor: bool, shared_wall: bool) -> Fixture {
++    let data: serde_json::Value =
++        serde_json::from_str(include_str!("metro_upright_snapshot.json")).unwrap();
++    let mut app = scene(Track::metropolis().unwrap());
++    let owner = owner(&mut app);
++    let lift = if airborne { Vec3::Y } else { Vec3::ZERO };
++    let torso = vector(&data["torso"]) + lift;
++    let rotation = quaternion(&data["rotation"]);
++    let yaw = Quat::from_rotation_y((rotation * Vec3::Z).x.atan2((rotation * Vec3::Z).z));
++    let base = vector(&data["torso"]);
++    let floor = data["floor"].as_f64().unwrap() as f32;
++    let sidewalk_top = data["sidewalk"].as_f64().unwrap() as f32 + lift.y;
++    if original_floor {
++        // CONTROLLED horizontal replacement for uncaptured Metro trimesh.
++        // Shared-wall control deliberately keeps floor+wall in ONE collider.
++        let shape = if shared_wall {
++            Collider::compound(vec![
++                (Vec3::ZERO, Quat::IDENTITY, Collider::cuboid(15., 0.1, 15.)),
++                (
++                    Vec3::new(0.8, 2.6, 0.),
++                    Quat::IDENTITY,
++                    Collider::cuboid(0.1, 2.5, 12.),
++                ),
++            ])
++        } else {
++            Collider::cuboid(15., 0.1, 15.)
++        };
++        app.world_mut().spawn((
++            RigidBody::Fixed,
++            world::Ground,
++            shape,
++            Transform::from_xyz(base.x, floor - 0.1, base.z).with_rotation(yaw),
++        ));
++    }
++    // CONTROLLED raised sidewalk, clear initial station and first .6m ring.
++    app.world_mut().spawn((
++        RigidBody::Fixed,
++        world::Ground,
++        Collider::cuboid(1.4, 0.05, 4.5),
++        Transform::from_translation(
++            Vec3::new(base.x, sidewalk_top - 0.05, base.z) + yaw * Vec3::X * 2.3,
++        )
++        .with_rotation(yaw),
++    ));
++    let mut parts = Vec::new();
++    let mut pads = Vec::new();
++    for part in data["parts"].as_array().unwrap() {
++        let position = vector(&part["position"]);
++        let q = quaternion(&part["rotation"]);
++        let shape = if part["kind"] == "cuboid" {
++            let half = vector(&part["half_extents"]);
++            if original_floor && half == Vec3::new(0.1, 0.06, 0.16) {
++                // CONTROLLED sole pads certify geometric limb support without
++                // inventing contacts in the native capture. 1mm initial overlap
++                // is fixture setup, not a production collision tolerance.
++                let mut lowest = position;
++                for (axis, extent) in [(Vec3::X, half.x), (Vec3::Y, half.y), (Vec3::Z, half.z)] {
++                    let axis = q * axis;
++                    lowest -= axis * extent * if axis.y >= 0. { 1. } else { -1. };
++                }
++                pads.push(
++                    app.world_mut()
++                        .spawn((
++                            RigidBody::Fixed,
++                            world::Ground,
++                            Collider::cuboid(0.04, 0.025, 0.04),
++                            Transform::from_translation(lowest - Vec3::Y * 0.024),
++                        ))
++                        .id(),
++                );
++            }
++            Collider::cuboid(half.x, half.y, half.z)
++        } else {
++            Collider::capsule_y(
++                part["half_segment"].as_f64().unwrap() as f32,
++                part["radius"].as_f64().unwrap() as f32,
++            )
++        };
++        parts.push(
++            app.world_mut()
++                .spawn((
++                    RigidBody::Fixed,
++                    Velocity::zero(),
++                    shape,
++                    Transform::from_translation(position + lift).with_rotation(q),
++                    OwnedBody {
++                        owner,
++                        kind: BodyKind::Ragdoll,
++                    },
++                ))
++                .id(),
++        );
++    }
++    let wreck = app
++        .world_mut()
++        .spawn((
++            RigidBody::Dynamic,
++            GravityScale(0.),
++            LockedAxes::all(),
++            Collider::compound(vec![(
++                Vec3::Y * 0.85,
++                Quat::IDENTITY,
++                Collider::cuboid(0.22, 0.65, 1.12),
++            )]),
++            Transform::from_translation(vector(&data["wreck"]["position"]) + lift)
++                .with_rotation(quaternion(&data["wreck"]["rotation"])),
++            OwnedBody {
++                owner,
++                kind: BodyKind::Wreck,
++            },
++        ))
++        .id();
++    app.world_mut().get_mut::<Recovery>(owner).unwrap().wreck = Some(wreck);
++    sync(&mut app);
++    Fixture {
++        app,
++        owner,
++        torso,
++        rotation,
++        parts,
++        wreck,
++        pads,
++        sidewalk_top,
++    }
++}
++impl Fixture {
++    fn place(&mut self) -> Option<Vec3> {
++        let owner = self.owner;
++        let torso = self.torso;
++        let rotation = self.rotation;
++        let wreck = self.wreck;
++        let parts = self.parts.clone();
++        let poses: Vec<_> = parts
++            .iter()
++            .chain(std::iter::once(&wreck))
++            .map(|e| (*e, *self.app.world().get::<Transform>(*e).unwrap()))
++            .collect();
++        let result = self
++            .app
++            .world_mut()
++            .run_system_once(move |ctx: ReadRapierContext, track: Res<Track>| {
++                place(
++                    &ctx.single().unwrap(),
++                    &track,
++                    torso,
++                    rotation,
++                    owner,
++                    None,
++                    |e| parts.contains(&e),
++                    Some(wreck),
++                )
++            })
++            .unwrap();
++        for (e, before) in poses {
++            assert_eq!(
++                *self.app.world().get::<Transform>(e).unwrap(),
++                before,
++                "admission must not move physical geometry"
++            );
++        }
++        result
++    }
++    fn validate_sole_support(&mut self, expected: bool) {
++        let parts = self.parts.clone();
++        let pads = self.pads.clone();
++        assert_eq!(pads.len(), 2);
++        self.app
++            .world_mut()
++            .run_system_once(
++                move |ctx: ReadRapierContext, shapes: Query<(&Collider, &Transform)>| {
++                    let ctx = ctx.single().unwrap();
++                    let mut hits = Vec::new();
++                    for part in &parts {
++                        let (shape, pose) = shapes.get(*part).unwrap();
++                        ctx.intersect_shape(
++                            pose.translation,
++                            pose.rotation,
++                            shape.raw.as_ref(),
++                            QueryFilter::default(),
++                            |e, _| {
++                                if pads.contains(&e) {
++                                    hits.push(e);
++                                }
++                                true
++                            },
++                        );
++                    }
++                    hits.sort();
++                    hits.dedup();
++                    assert_eq!(
++                        hits.len(),
++                        if expected { 2 } else { 0 },
++                        "actual captured sole shapes versus controlled fixed support pads"
++                    );
++                },
++            )
++            .unwrap();
++    }
++}
++#[test]
++fn support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor() {
++    let mut f = fixture(false, true, false);
++    assert_eq!(f.parts.len(), 16);
++    f.validate_sole_support(true);
++    let torso = f.torso;
++    let chosen = f.place().expect("old source must reject; reordered support may admit ONLY after all existing geometric rules pass");
++    assert!(chosen.is_finite());
++    assert!(Vec2::new(chosen.x - torso.x, chosen.z - torso.z).length() <= 3.001);
++    assert!(torso.y - f.sidewalk_top < 1.6);
++    assert!((chosen.y - (f.sidewalk_top + 0.03 + 0.95)).abs() < 0.001);
++    // Independently verify returned standing capsule against all foreign/own
++    // wreck solids. Captured owned limb shapes are excluded just as production.
++    let parts = f.parts.clone();
++    let owner = f.owner;
++    let rotation = f.rotation;
++    f.app
++        .world_mut()
++        .run_system_once(move |ctx: ReadRapierContext| {
++            let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
++                e != owner && !parts.contains(&e)
++            };
++            let mut hits = Vec::new();
++            ctx.single().unwrap().intersect_shape(
++                chosen,
++                rotation,
++                Collider::capsule_y(0.65, 0.28).raw.as_ref(),
++                QueryFilter::default()
++                    .exclude_sensors()
++                    .predicate(&predicate),
++                |e, _| {
++                    hits.push(e);
++                    true
++                },
++            );
++            assert!(
++                hits.is_empty(),
++                "actual standing volume must be collision clear: {hits:?}"
++            );
++        })
++        .unwrap();
++}
++#[test]
++fn support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected() {
++    let mut f = fixture(true, true, false);
++    f.validate_sole_support(false);
++    assert!(
++        f.place().is_none(),
++        "a distant downward ray must not substitute for actual start support; this hard negative may VETO the simple reorder"
++    );
++}
++#[test]
++fn support_order_no_original_support_must_remain_rejected() {
++    let mut f = fixture(false, false, false);
++    assert!(f.place().is_none());
++}
++#[test]
++fn support_order_shared_floor_wall_must_remain_solid() {
++    let mut f = fixture(false, true, true);
++    assert!(
++        f.place().is_none(),
++        "retaining support cannot erase the shared wall or bypass actual owned-shape casts"
++    );
++}
++
++#[test]
++fn support_order_captured_deep_interlock_must_remain_blocked() {
++    // Reuse the exact existing full Valley captured-shape negative, including
++    // actual get-up timeout/no-rescue/no-pose-write assertions unchanged.
++    super::captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue();
++}
+--- /dev/null
++++ b/src/recovery/standup/metro_upright_snapshot.json
+@@ -0,0 +1,335 @@
++{
++  "provenance": {
++    "source": "docs/testing/issue26-racer-ai/epic01-sealed3ff-continuation-metro-route1-timing/native.txt",
++    "sha256": "c4e2c6407e5fa929b78559be81c16636af090a37515ae837f8032611f66917ff",
++    "source_commit": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
++    "limits": "Exact captured 16 owned shapes plus own wreck only. Floor, pads and sidewalk in test are CONTROLLED replacements, not a reconstructed native scene. Foreign 10922 has no captured complete shape and is not reconstructed."
++  },
++  "torso": [
++    206.74184,
++    59.93269,
++    3192.6692
++  ],
++  "rotation": [
++    -0.009817039,
++    0.08014626,
++    0.0007893766,
++    0.99673444
++  ],
++  "floor": 58.263237,
++  "sidewalk": 58.375412,
++  "parts": [
++    {
++      "entity": "77201v2",
++      "rotation": [
++        -0.28734657,
++        -0.25252497,
++        0.2533201,
++        0.8885337
++      ],
++      "position": [
++        206.65376,
++        60.413548,
++        3192.4954
++      ],
++      "kind": "capsule",
++      "half_segment": 0.039000005,
++      "radius": 0.17099999
++    },
++    {
++      "entity": "65537v3",
++      "rotation": [
++        0.036734093,
++        0.07049396,
++        0.0026743854,
++        0.996832
++      ],
++      "position": [
++        206.94865,
++        58.64077,
++        3192.6157
++      ],
++      "kind": "capsule",
++      "half_segment": 0.071,
++      "radius": 0.099
++    },
++    {
++      "entity": "77200v2",
++      "rotation": [
++        -0.044052072,
++        0.07137522,
++        0.02494888,
++        0.99616396
++      ],
++      "position": [
++        206.74184,
++        59.93269,
++        3192.6692
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.25,
++        0.29,
++        0.16
++      ]
++    },
++    {
++      "entity": "77203v2",
++      "rotation": [
++        0.0010214802,
++        -0.0069415253,
++        -0.039933093,
++        0.99917775
++      ],
++      "position": [
++        206.27667,
++        59.932594,
++        3192.6965
++      ],
++      "kind": "capsule",
++      "half_segment": 0.09200001,
++      "radius": 0.107999995
++    },
++    {
++      "entity": "65539v3",
++      "rotation": [
++        0.025487494,
++        0.07649185,
++        -0.10835565,
++        0.9908372
++      ],
++      "position": [
++        206.45605,
++        58.64666,
++        3192.6846
++      ],
++      "kind": "capsule",
++      "half_segment": 0.071,
++      "radius": 0.099
++    },
++    {
++      "entity": "65659v3",
++      "rotation": [
++        0.14723086,
++        -0.013706714,
++        -0.055314712,
++        0.98745906
++      ],
++      "position": [
++        206.18103,
++        59.2721,
++        3192.6687
++      ],
++      "kind": "capsule",
++      "half_segment": 0.026,
++      "radius": 0.053999998
++    },
++    {
++      "entity": "77202v2",
++      "rotation": [
++        0.015120605,
++        0.06935644,
++        0.013709435,
++        0.9973831
++      ],
++      "position": [
++        206.77252,
++        59.484947,
++        3192.6665
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.22,
++        0.14,
++        0.15
++      ]
++    },
++    {
++      "entity": "65657v3",
++      "rotation": [
++        0.0052537825,
++        0.07037644,
++        0.0049063787,
++        0.99749464
++      ],
++      "position": [
++        206.94644,
++        59.120094,
++        3192.636
++      ],
++      "kind": "capsule",
++      "half_segment": 0.1075,
++      "radius": 0.1125
++    },
++    {
++      "entity": "77205v2",
++      "rotation": [
++        -0.009707301,
++        0.20130973,
++        -0.079289675,
++        0.976265
++      ],
++      "position": [
++        207.14456,
++        59.92095,
++        3192.5598
++      ],
++      "kind": "capsule",
++      "half_segment": 0.09200001,
++      "radius": 0.107999995
++    },
++    {
++      "entity": "77204v2",
++      "rotation": [
++        6.408804e-05,
++        -0.0069631906,
++        -0.03994974,
++        0.9991775
++      ],
++      "position": [
++        206.20409,
++        59.527103,
++        3192.6953
++      ],
++      "kind": "capsule",
++      "half_segment": 0.05550001,
++      "radius": 0.0945
++    },
++    {
++      "entity": "76571v3",
++      "rotation": [
++        0.009027068,
++        0.053393655,
++        -0.0053135892,
++        0.99851865
++      ],
++      "position": [
++        206.95668,
++        58.45467,
++        3192.6843
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.1,
++        0.06,
++        0.16
++      ]
++    },
++    {
++      "entity": "65727v3",
++      "rotation": [
++        -0.030082282,
++        0.203032,
++        -0.07500689,
++        0.97583145
++      ],
++      "position": [
++        207.12228,
++        59.50989,
++        3192.5728
++      ],
++      "kind": "capsule",
++      "half_segment": 0.05550001,
++      "radius": 0.0945
++    },
++    {
++      "entity": "76570v3",
++      "rotation": [
++        0.21844254,
++        0.18362772,
++        -0.027753284,
++        0.95801544
++      ],
++      "position": [
++        207.08748,
++        59.26084,
++        3192.551
++      ],
++      "kind": "capsule",
++      "half_segment": 0.026,
++      "radius": 0.053999998
++    },
++    {
++      "entity": "65535v3",
++      "rotation": [
++        0.02816777,
++        0.07020124,
++        0.055736575,
++        0.9955762
++      ],
++      "position": [
++        206.76094,
++        59.684227,
++        3192.6755
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.18,
++        0.09,
++        0.125
++      ]
++    },
++    {
++      "entity": "77143v3",
++      "rotation": [
++        -0.02758496,
++        0.10659373,
++        -0.20005211,
++        0.973579
++      ],
++      "position": [
++        206.42567,
++        58.469685,
++        3192.7622
++      ],
++      "kind": "cuboid",
++      "half_extents": [
++        0.1,
++        0.06,
++        0.16
++      ]
++    },
++    {
++      "entity": "65623v3",
++      "rotation": [
++        0.0006477529,
++        0.079180315,
++        -0.106483154,
++        0.99115664
++      ],
++      "position": [
++        206.55919,
++        59.115273,
++        3192.689
++      ],
++      "kind": "capsule",
++      "half_segment": 0.1075,
++      "radius": 0.1125
++    }
++  ],
++  "wreck": {
++    "entity": "65622v3",
++    "rotation": [
++      0.0068625114,
++      0.10892232,
++      0.15269521,
++      0.98222864
++    ],
++    "position": [
++      206.38843,
++      58.160976,
++      3193.7405
++    ],
++    "kind": "compound_cuboid",
++    "local_position": [
++      0,
++      0.85,
++      0
++    ],
++    "half_extents": [
++      0.22,
++      0.65,
++      1.12
++    ]
++  }
++}

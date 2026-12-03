@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **16 are
-verified**, plus the separate REG-STATIC-01 blocker:277 complete/375 open globally,
-with66 requirements retained in Part01. The16 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **15 are
+verified**, plus the separate REG-STATIC-01 blocker:276 complete/376 open globally,
+with67 requirements retained in Part01. The15 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01 and FOOT-SPAWN-01. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010 and HILLS-ESCAPE-RETRY-01. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -311,9 +311,9 @@ predicate. A combat-only miss does not invalidate a verified timing result or
 become a combat pass. All three completed courses retain positive strict raw
 timing proof; the full timing row stays open pending the remaining three.
 
-## Verified stand-up placement scope — 2026-12-03
+## Earlier stand-up acceptance review — superseded below
 
-FOOT-SPAWN-01 is verified by the exact closed-envelope production-adapter
+At that checkpoint FOOT-SPAWN-01 was marked verified by the exact closed-envelope production-adapter
 reproduction, bit-exact valid roof/car origins, bounded three-metre volume/sweep
 search, solid-wall/courtyard admission and the captured16-part deep Valley
 interlock. The latter requires rejection and actual bounded RecoveryBlocked,
@@ -324,3 +324,73 @@ and [deep-state receipts](native/valley-investigation/README.md) retain the init
 failed hypotheses and reverted candidates. This row does not require an ordinary-
 crash incidence estimate or guarantee every crash can recover. Earlier City
 intermittence and broader recovery/migration gates remain separately open.
+
+Completed source3ff Linux CI independently reproduces631 application passes,
+one enabled#68 failure and4 ignored; offline602/1/4, core211 (one ignored) and
+content66. Full linking, formatting, strict checks, world/license audits and all
+eight cross-platform feature jobs pass. Linux high-speed maximum anchor remains
+0.16175804m against the unchanged0.05m bound. Windows main CI is still pending.
+[Completed Linux receipt](ci-source3ff-linux.json). No hardware/performance claim.
+
+Windows source3ff CI subsequently completes with the same631/1/4 default and
+602/1/4 offline counts; core211 (one ignored) and content66 pass. Both platforms
+pass full builds, formatting, strict compilation and world/license audits; all
+eight feature jobs pass. Only the original#68 test fails. Windows high-speed
+anchor remains0.087137625m against0.05m; Linux remains0.16175804m.
+[Completed cross-platform receipt](ci-source3ff-final.json). This is software CI,
+not a waived hardware launch/input/audio test.
+
+Metropolis route1 ends in actual RecoveryBlocked at6559.08m/570.07159s,
+frame34391; native/runner exit1, raw timing incomplete, no runtime ERROR.
+The original36000-frame bound and failure are preserved, and Valley0/City0 are
+being collected independently. The separate combat predicate passes on this run.
+The terminal capture contains17 owned shapes including the wreck,33 support
+candidates and bounded foreign-collider metadata. Its original torso-to-floor
+gap1.669453m exceeds the existing1.6m support guard, unlike the earlier Valley
+interlock. This is a diagnostic observation, not yet proof that an alternative
+standing placement is collision-clear. No support threshold, geometry assertion
+or physics parameter has changed. The full timing requirement remains open.
+
+## Placement requirement reopened after new differential evidence
+
+The earlier FOOT-SPAWN-01 closure is superseded. A controlled supported upright
+rig with captured body shapes and a clear nearby standing route fails the old
+policy; its four safety controls pass. Retaining the original ray before the
+unchanged1.6m guard admits that positive, but also admits the unsupported
+airborne-with-neighbor negative. That candidate is rejected and absent from
+production. The requirement is reopened until a supported-origin correction is
+verified. Existing roof/car/wall/blocked-terminal evidence remains valid, but
+no longer suffices for closure after this new case. Current counts are276/376
+globally,67 Part01;15 original Epic01 requirements verified plus REG-STATIC-01.
+[Full experiment](recovery-support-order/README.md).
+
+## Current follow-up build and verification — 2026-12-03
+
+The frozen follow-up release is be2460bd… with744 source/config/content records,
+manifest07dfd38d…. [Build receipt](outcomes-binary.json),
+[required commands](followup-checks/checks.json) and
+[metadata-only continuation](followup-continuation-checks/checks.json) preserve
+all exits. The source changes existing Hills car starts only, plus opt-in
+verification/observation and tests. Accepted forces/rigs, physics numbers,
+controls, authoritative actor counts, model selection and save identities remain.
+
+Formatting and strict workspace/all-target Clippy pass. App tests:637 passed,
+one unchanged enabled#68 failure,4 ignored. Core211 (one old ignored) and
+content66 pass separately after the workspace command returns101. Locked debug/
+release builds and offline all-target compilation pass. All22 Python checks
+pass; audit verifies576 dependency declarations,295 runtime records and30
+reference observations. Its first stale bridge-source hash failure is retained;
+only the original MIT row was refreshed for the cfg(test) helper, with no external
+intake or runtime bridge-geometry change.
+
+The corrected13-case civilian suite now passes in the full run, including actual
+articulated44-fleet/grid geometry,774 real support samples, six frozen identities
+and synchronized full reset. Earlier incomplete-fixture, AABB-contact and
+pre-backend quaternion-comparison failures are retained.
+[Traffic evidence](TRAFFIC_ARRIVAL.md). New native human/health modes require
+actual pair/condition/outcome evidence, acknowledged screenshots and real retry;
+all14 native cases remain unrun. [Preparation](native14-preparation.json).
+The standalone terminal contact recorder is explicitly opt-in and does not
+change placement. The support-order candidate remains rejected; FOOT-SPAWN-01
+stays open. Counts remain276 complete/376 open globally,67 Part01;15 of81
+original Epic01 requirements verified plus REG-STATIC-01. No next part started.

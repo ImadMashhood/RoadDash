@@ -8,6 +8,7 @@ use crate::{
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
 mod standup;
+mod terminal_snapshot;
 mod thresholds;
 pub use thresholds::CrashThresholds;
 
@@ -876,6 +877,16 @@ pub fn recover(
                 recovery.standup_watch.tick(dt, settled || below_world);
                 if recovery.standup_watch.exhausted() {
                     standup::emit_failure(owner);
+                    if terminal_snapshot::enabled() {
+                        terminal_snapshot::emit(
+                            context.single().ok().as_ref(),
+                            owner,
+                            &recovery,
+                            &nav_owned,
+                            race.elapsed,
+                            time.elapsed_secs_f64(),
+                        );
+                    }
                     // An enclosed invalid placement cannot be repaired by a
                     // wall-crossing teleport. End this racer explicitly, leaving
                     // the real wreck and articulated body exactly where they are.

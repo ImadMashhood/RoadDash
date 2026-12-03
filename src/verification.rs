@@ -1,6 +1,8 @@
 //! Render the actual crash/get-up/run/remount sequence, then verify results.
+pub(crate) mod actor_contacts;
 pub(crate) mod landing;
 pub(crate) mod movement;
+pub(crate) mod race_health;
 use crate::{
     game::{Phase, Race, Rider},
     recovery::{Recovery, RecoveryStage},

@@ -1,5 +1,10 @@
 # Production stand-up placement — FOOT-SPAWN-01
 
+Current status: reopened after a new supported-neighbor differential case. The
+simple support-order candidate fails an airborne safety control and is rejected.
+See [the preserved experiment](recovery-support-order/README.md). Earlier passes
+below remain valid but do not complete the requirement.
+
 The real Falling-to-GettingUp path now validates the complete standing capsule
 and supporting normal before discarding the physical ragdoll. Its original
 position remains the first choice, with the same support-ray origin, range and

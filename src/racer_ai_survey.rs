@@ -3,6 +3,8 @@
 use super::*;
 #[path = "racer_ai_survey/authority_digest.rs"]
 mod authority_digest;
+#[path = "racer_ai_survey/stop_observer.rs"]
+mod stop_observer;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 #[derive(Resource, Default)]
 struct Survey {
@@ -71,6 +73,9 @@ impl TimingProof {
     }
 }
 pub(crate) fn install(app: &mut App) {
+    if std::env::var("ROADDASH_AI_STOP_OBSERVER").as_deref() == Ok("1") {
+        stop_observer::install(app);
+    }
     assert!(
         !(std::env::var("ROADDASH_AI_SURVEY_TIMING").as_deref() == Ok("1")
             && std::env::var("ROADDASH_AI_SURVEY_SEGMENT").as_deref() == Ok("1")),
@@ -111,6 +116,7 @@ fn run(
     mut commands: Commands,
     mut state: ResMut<Survey>,
     mut capture: Option<ResMut<authority_digest::Capture>>,
+    stop_observations: Option<Res<stop_observer::Capture>>,
     screen: Res<State<crate::runtime::AppScreen>>,
     mut next: ResMut<NextState<crate::runtime::AppScreen>>,
     mut race: ResMut<Race>,
@@ -310,6 +316,7 @@ fn run(
         let report = serde_json::json!({"frames":state.frame, "elapsed":race.elapsed,"finished_ids":finished,
             "completed":completed,"samples":state.rows,"phase":format!("{:?}", race.phase),
             "authority_digest":capture.as_deref(),
+            "passive_stop_observations":stop_observations.as_deref().map(stop_observer::Capture::report),
             "timing_required":timing_required, "timing_complete":timing_complete,"timing_proof":state.timing,
             "hold_w_player":std::env::var("ROADDASH_AI_SURVEY_HOLD_W").as_deref()==Ok("1"),
             "synthetic_segment":segment,"segment_passed":segment_passed,

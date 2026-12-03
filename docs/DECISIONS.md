@@ -5822,3 +5822,68 @@ only opt-in verification, not controller policy, production geometry or physics.
 The source93 City Medium control meanwhile passes its two actual remounts and
 30m/s initialization with no runtime errors; earlier intermittent failure remains
 recorded. Full/new-case native results remain pending.
+
+## ADR247 — Place the existing opening cars for rider arrival (2026-12-03)
+
+Exact-window Hills views near 425 m and 573 m show no clearly identifiable nearby
+ordinary-car cohort. Source inspection finds six existing cars whose original
+500–850 m starts disperse before the observed 26–30 second arrival. This is a
+placement hypothesis, not evidence of a culling defect or zero traffic.
+
+Test initial stations [880, 80, 920, 960, 150, 1000] m for existing IDs 38–43,
+respectively. Preserve their routes, signed cruise speeds, models, counts,
+colliders, reset/save/network identity and ordinary traffic controller. No new
+actors, player-relative activation, replenishment or rubber band is introduced.
+All six starts use the inclusive imported-city sampler; the 1000 m seam must be
+verified. Constant-cruise arrival projections are design calculations only.
+
+Replace the old synthetic station+70 spacing check with actual full-fleet and
+grid collider distances, generated pavement footprint support and real reset
+checks. Existing conflicts must remain visible failures. Verify native arrival
+views and moving traffic before completing RFU-HILLS-06; source descriptors are
+not visual readiness or performance evidence. No physics parameters change.
+
+## ADR248 — Verify native contacts and outcomes without injecting results (2026-12-03)
+
+The older actor smoke injects NpcHit and cannot prove drive-through contact. Add
+opt-in per-process walking-human hit/near-miss fixtures using the real factory,
+Dynamic bike and ordinary production movement after one labeled initial setup.
+Require actual pair provenance, one stable selected-rig knockdown batch, a real
+CrashStarted, continued walking/pass for misses, and bounded foreign-obstruction
+attribution. A notification alone cannot pass. Preflight the one supported
+approach; fail rather than repeatedly relocating actors. Preserve all production
+contacts, forces, body specifications, controls and existing smoke selectors.
+
+Add independent bike/rider exhaustion boundary setups and real-river gravity
+entry to verify production WASTED, positioned splash, rendered Results and real
+keyboard retry. These initial-boundary cases do not replace causal weapon/crash
+damage tests or claim exact impact speed. Both accepted rig modes, decoded native
+captures and immutable source/binary receipts are required before closure.
+
+The Metro sampled stops also need an opt-in bounded postphysics observer. It may
+read existing backend/control/escape state and re-evaluate candidate geometry,
+with separate query counters, but never feed queries to plans, enable trace_ai,
+disable cache/staggering or mutate controller state. Its results are diagnostics,
+not predrive receipts, exact historical replay or performance measurements.
+
+All new verification remains disabled in ordinary play. No task is complete
+because an unrun fixture or observer has been authored.
+
+## ADR249 — Reject unsupported support-order recovery and capture real contacts (2026-12-03)
+
+The Metro terminal capture has an original torso-to-ray-floor gap above1.6m,
+which prevents storing the original support for nearby route tests. A controlled
+supported-neighbor fixture is red on the old policy. Simply moving that storage
+before the unchanged guard makes it green but also admits an unsupported
+airborne-with-neighbor fixture. Reject the reorder; retain every original
+height, volume, sweep, body-group and deep-interlock guard. FOOT-SPAWN-01 is
+reopened rather than hiding the new gap. No physical setting is changed.
+
+Add a separate once-at-RecoveryBlocked observer gated by
+ROADDASH_CAPTURE_RECOVERY_CONTACTS=1. Capture fresh backend body state and bounded
+actual contact pairs, oriented normals, solver points/depths and available
+primitive geometry/ownership. Preserve the earlier last-rejected placement trace
+unchanged and explicitly label its missing timestamp. Counts and truncations
+are explicit; omitted mesh payloads are not invented provenance or absence proof.
+Do not infer grounding from an airborne ray or stale controller boolean. No
+grounding/admission correction is promoted from this diagnostic alone.

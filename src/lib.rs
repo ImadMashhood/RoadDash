@@ -190,7 +190,15 @@ pub fn build_app(smoke: bool) -> App {
         } else if std::env::args().any(|arg| arg == "--smoke-test")
             && std::env::var_os("ROADDASH_NATIVE_ACCEPTANCE").is_some()
         {
-            game::native_acceptance::install(&mut app);
+            match std::env::var("ROADDASH_NATIVE_ACCEPTANCE").as_deref() {
+                Ok(case) if case.starts_with("human-") => {
+                    verification::actor_contacts::install(&mut app)
+                }
+                Ok(case) if case.starts_with("health-") => {
+                    verification::race_health::install(&mut app)
+                }
+                _ => game::native_acceptance::install(&mut app),
+            }
         } else if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
             || std::env::args().any(|a| a == "--polish-survey")
         {

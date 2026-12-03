@@ -1,0 +1,28 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0503]: cannot use `s.foreign_count` because it was mutably borrowed
+   --> src/verification/actor_contacts.rs:635:24
+    |
+632 |         finish(
+    |         ------ borrow later used by call
+633 |             world,
+634 |             &mut s,
+    |             ------ `s` is borrowed here
+635 |             (!valid || s.foreign_count > 0 || s.clearance_error.is_some())
+    |                        ^^^^^^^^^^^^^^^ use of borrowed `s`
+
+error[E0502]: cannot borrow `s.clearance_error` as immutable because it is also borrowed as mutable
+   --> src/verification/actor_contacts.rs:635:47
+    |
+632 |         finish(
+    |         ------ mutable borrow later used by call
+633 |             world,
+634 |             &mut s,
+    |             ------ mutable borrow occurs here
+635 |             (!valid || s.foreign_count > 0 || s.clearance_error.is_some())
+    |                                               ^^^^^^^^^^^^^^^^^ immutable borrow occurs here
+
+Some errors have detailed explanations: E0502, E0503.
+For more information about an error, try `rustc --explain E0502`.
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

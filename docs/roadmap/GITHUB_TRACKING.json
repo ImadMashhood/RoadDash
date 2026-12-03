@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 277,
-    "open_requirements": 375,
+    "verified_complete": 276,
+    "open_requirements": 376,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 17
+    "completed_in_epic01_pass": 16
   },
   "work_packages": [
     {
@@ -107,7 +107,8 @@
         "P04-004",
         "P04-008",
         "P04-009",
-        "P04-014"
+        "P04-014",
+        "FOOT-SPAWN-01"
       ],
       "title": "[Epic 01] Core corrections, race AI and crash response",
       "source_issue_numbers": [
@@ -170,8 +171,7 @@
         "P01-010",
         "RFU-RENDER-01",
         "P01-009",
-        "HILLS-ESCAPE-RETRY-01",
-        "FOOT-SPAWN-01"
+        "HILLS-ESCAPE-RETRY-01"
       ]
     },
     {
@@ -2757,6 +2757,11 @@
       "issue_number": 202,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/202",
       "package_key": "epic/05"
+    },
+    "FOOT-SPAWN-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01"
     }
   },
   "previous_counts": {
@@ -6444,13 +6449,6 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "HILLS-ESCAPE-RETRY-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01",
-      "completed_date": "2026-12-03",
-      "evidence": "docs/testing/epic01-completion/REPORT.md"
-    },
-    "FOOT-SPAWN-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",

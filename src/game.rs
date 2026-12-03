@@ -385,7 +385,7 @@ fn hills_car_start(index: usize) -> Option<f32> {
         0 => Some(350.),  // follows the 450 m semi
         3 => Some(2650.), // follows the 2750 m tractor
         i if (HILLS_HEAVY_END..HILLS_HEAVY_END + HILLS_OPENING_CARS).contains(&i) => {
-            Some(500. + (i - HILLS_HEAVY_END) as f32 * 70.)
+            Some([880., 80., 920., 960., 150., 1000.][i - HILLS_HEAVY_END])
         }
         _ => None,
     }
