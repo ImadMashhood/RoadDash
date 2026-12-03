@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 272,
-    "open_requirements": 380,
+    "verified_complete": 274,
+    "open_requirements": 378,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 12
+    "completed_in_epic01_pass": 14
   },
   "work_packages": [
     {
@@ -57,7 +57,6 @@
         "RFU-ENGINE-03",
         "RFU-RACE-03",
         "RFU-RACE-04",
-        "RFU-RENDER-01",
         "RFU-COMBAT-02",
         "RFU-NPC-02",
         "RFU-SKY-05",
@@ -103,7 +102,6 @@
         "RIGHTS-008",
         "RIGHTS-009",
         "P01-009",
-        "P01-010",
         "P01-011",
         "P01-018",
         "P03-010",
@@ -171,7 +169,9 @@
         "P01-007",
         "AI-ENGAGE-01",
         "P06-006",
-        "RFU-ENGINE-01"
+        "RFU-ENGINE-01",
+        "P01-010",
+        "RFU-RENDER-01"
       ]
     },
     {
@@ -1428,11 +1428,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "P01-010": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "P01-011": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
@@ -2267,11 +2262,6 @@
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "RFU-RENDER-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-RIVER-02": {
       "issue_number": 198,
@@ -6441,6 +6431,20 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "RFU-ENGINE-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-010": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RENDER-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",

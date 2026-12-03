@@ -25,6 +25,8 @@ struct Fixture {
     unavailable_escape_seen: bool,
     overlaps: u64,
     contacts: u64,
+    detail_keys: Vec<(u8, Entity, Entity)>,
+    contact_details: Vec<serde_json::Value>,
     invalid_rider: bool,
     max_visible_meshes: usize,
     visible_far_frames: u32,
@@ -49,6 +51,8 @@ impl Fixture {
             unavailable_escape_seen: false,
             overlaps: 0,
             contacts: 0,
+            detail_keys: vec![],
+            contact_details: vec![],
             invalid_rider: false,
             max_visible_meshes: 0,
             visible_far_frames: 0,
@@ -247,6 +251,17 @@ fn observe_fixed(
     context: ReadRapierContext,
     ground: Query<(), With<world::Ground>>,
     owned: Query<&recovery::OwnedBody>,
+    metadata: Query<(
+        Option<&Name>,
+        Option<&crate::online::TrafficId>,
+        Option<&recovery::OwnedBody>,
+        Has<world::Ground>,
+        Option<&ChildOf>,
+        Option<&Collider>,
+        Option<&Transform>,
+        Option<&GlobalTransform>,
+        Option<&Rider>,
+    )>,
 ) {
     if !fixture.initialized {
         return;
@@ -254,6 +269,33 @@ fn observe_fixed(
     fixture.ticks = clock.ticks.saturating_sub(fixture.start_tick);
     let Ok(ctx) = context.single() else {
         return;
+    };
+    // Bounded read-only semantic records; all existing overlap/contact predicates
+    // and geometry remain unchanged for this diagnostic replay.
+    let describe = |entity: Entity| {
+        let mut chain = Vec::new();
+        let mut current = Some(entity);
+        for _ in 0..8 {
+            let Some(entity) = current else {
+                break;
+            };
+            let Ok((name, traffic, owned, ground, parent, shape, local, global, rider)) =
+                metadata.get(entity)
+            else {
+                break;
+            };
+            chain.push(serde_json::json!({
+                "entity":format!("{entity:?}"),"name":name.map(|name|name.as_str()),
+                "traffic_id":traffic.map(|traffic|traffic.0),"racer_id":rider.map(|rider|rider.id),
+                "owned_by":owned.map(|owned|format!("{:?}",owned.owner)),"world_ground":ground,
+                "local_translation":local.map(|pose|pose.translation.to_array()),
+                "global_translation":global.map(|pose|pose.translation().to_array()),
+                "shape":shape.map(|shape|format!("{:?}",shape.raw.shape_type())),
+                "bounds_in_collider_frame":shape.map(|shape|{let(a,b)=recovery::collider_bounds(&Transform::IDENTITY,shape);[a.to_array(),b.to_array()]}),
+            }));
+            current = parent.map(|parent| parent.parent());
+        }
+        chain
     };
     let entities = fixture.riders.clone();
     for entity in entities {
@@ -275,17 +317,27 @@ fn observe_fixed(
             .exclude_sensors()
             .predicate(&rapier_predicate);
         let mut overlap = false;
+        let mut first_overlap = None;
         ctx.intersect_shape(
             pose.translation,
             pose.rotation,
             shape.raw.as_ref(),
             filter,
-            |_, _| {
+            |other, _| {
                 overlap = true;
+                first_overlap = Some(other);
                 false
             },
         );
         fixture.overlaps += u64::from(overlap);
+        if let Some(other) = first_overlap
+            && fixture.detail_keys.len() < 32
+            && !fixture.detail_keys.contains(&(0, entity, other))
+        {
+            let tick = fixture.ticks;
+            fixture.detail_keys.push((0, entity, other));
+            fixture.contact_details.push(serde_json::json!({"kind":"overlap","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"other":describe(other)}));
+        }
         for pair in ctx.contact_pairs_with(entity) {
             let other = if pair.collider1() == Some(entity) {
                 pair.collider2()
@@ -294,6 +346,22 @@ fn observe_fixed(
             };
             if pair.has_any_active_contact() && other.is_some_and(predicate) {
                 fixture.contacts += 1;
+                if let Some(other) = other
+                    && fixture.detail_keys.len() < 32
+                    && !fixture.detail_keys.contains(&(1, entity, other))
+                {
+                    let tick = fixture.ticks;
+                    let manifold = pair.manifold(0);
+                    let normal = manifold
+                        .as_ref()
+                        .map(|manifold| manifold.normal().to_array());
+                    let distance = manifold
+                        .as_ref()
+                        .and_then(|manifold| manifold.solver_contact(0))
+                        .map(|contact| contact.dist());
+                    fixture.detail_keys.push((1, entity, other));
+                    fixture.contact_details.push(serde_json::json!({"kind":"active-contact","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"normal":normal,"solver_distance":distance,"other":describe(other)}));
+                }
             }
         }
         if fixture.case == Case::EscapeRetry && !fixture.released {
@@ -511,7 +579,7 @@ fn observe_render(
             && fixture.overlaps == 0
             && fixture.contacts == 0
     };
-    let report = serde_json::json!({"fixture":if fixture.case==Case::EscapeRetry{"escape-retry"}else{"following-visibility"},"passed":passed,"synthetic_initial_state":true,"historical_exact_replay":false,"rider_motion":"production planner/controller/Rapier only after initial setup; locomotion control defers combat","ticks":fixture.ticks,"render_frames":fixture.renders,"sealed_safe":fixture.sealed_safe,"unavailable_escape_seen":fixture.unavailable_escape_seen,"released_by_cruise_request":fixture.released,"progress_ok":progress_ok,"trucks_moved_under_actual_traffic_drive":trucks_moved,"invalid_rider":fixture.invalid_rider,"physical_overlap_ticks":fixture.overlaps,"active_contact_ticks":fixture.contacts,"visible_far_frames":fixture.visible_far_frames,"hidden_near_frames":fixture.hidden_near_frames,"far_zero_fixed_tick_frames":fixture.far_zero_tick_frames,"visibility_failures":fixture.visibility_failures,"max_visible_mesh_entities":fixture.max_visible_meshes,"moving_followers":moving_followers,"samples":fixture.samples,"limits":"Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance."});
+    let report = serde_json::json!({"fixture":if fixture.case==Case::EscapeRetry{"escape-retry"}else{"following-visibility"},"passed":passed,"synthetic_initial_state":true,"historical_exact_replay":false,"rider_motion":"production planner/controller/Rapier only after initial setup; locomotion control defers combat","ticks":fixture.ticks,"render_frames":fixture.renders,"sealed_safe":fixture.sealed_safe,"unavailable_escape_seen":fixture.unavailable_escape_seen,"released_by_cruise_request":fixture.released,"progress_ok":progress_ok,"trucks_moved_under_actual_traffic_drive":trucks_moved,"invalid_rider":fixture.invalid_rider,"physical_overlap_ticks":fixture.overlaps,"active_contact_ticks":fixture.contacts,"bounded_contact_details":fixture.contact_details,"visible_far_frames":fixture.visible_far_frames,"hidden_near_frames":fixture.hidden_near_frames,"far_zero_fixed_tick_frames":fixture.far_zero_tick_frames,"visibility_failures":fixture.visibility_failures,"max_visible_mesh_entities":fixture.max_visible_meshes,"moving_followers":moving_followers,"samples":fixture.samples,"limits":"Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance."});
     std::fs::write(
         "screenshots/native-acceptance.json",
         serde_json::to_vec_pretty(&report).unwrap(),

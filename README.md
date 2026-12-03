@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**272 verified tasks complete; 380 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**274 verified tasks complete; 378 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -227,8 +227,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 272 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 71 open |
+| [00](#part-00) | Completed and verified foundations | 274 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 69 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -261,6 +261,11 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **RFU-RENDER-01** Keep following rivals visible near the chase camera. Reason: close trailing riders sometimes disappear behind the player; part:01; dependencies: RIDE-01 and camera presentation; acceptance: riders more than 1.4 m from the camera remain rendered while direct camera overlap can still be hidden, with collision/combat unchanged; verification: camera-distance regression, native rear-grid and moving-follower review, measured render budget. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
+- [x] **P01-010** Validate a native Fedora/NVIDIA launch, Windows launch, and 100 pause/reset cycles without state corruption. Current accepted scope: Fedora/NVIDIA launch and100-cycle state safety verified; Windows hardware launch explicitly waived by the user on2026-12-02 and remains unverified. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
 
 - [x] **RFU-ENGINE-01** Pin a compatible Bevy 0.20.1, bevy_rapier3d 0.37.0 and Rust 1.97.1 toolchain. Reason: user requests the 0.20 upgrade and current 0.17.3 APIs cannot use its rendering improvements; part: 01; dependencies: ADR149 and an isolated old-engine control; acceptance: exact dependency/lockfile/feature/CI pins, native audio backend accounted for, and Linux/Windows compilation gates; verification: locked feature matrix, strict workspace checks, native launch and CI. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
 
@@ -840,7 +845,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>71 remaining requirements — expand checklist</summary>
+<summary>69 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -877,7 +882,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 - [ ] **RFU-ENGINE-03** Establish whether the upgraded engine improves RoadDash performance before replacing the baseline. Reason: upstream renderer benchmarks do not measure this game and physics remains a material CPU cost; part: 01; dependencies: RFU-ENGINE-02 and frozen old-engine controls; acceptance: matched cold-load and warm-frame CPU/GPU measurements for Hills and Metropolis, visual parity and no material regression; verification: recorded native comparison, hardware and human review. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-RACE-03** Make first place catchable while giving rivals a stronger, safe grid launch. Reason: latest Hills playtest reaches seventh quickly but cannot reliably catch the lead pack; part:01; dependencies: shared vehicle physics, RFU-AI-09 and race setup; acceptance: full-course human race balance and safe launch without collision or launch queues, no positional rubber band; verification: matched native launch/finish receipts and human race review. The earlier player-relative 5 km/h ceiling is superseded by RFU-RACE-04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-RACE-04** Use full launch throttle and a 155 km/h rival ceiling. Reason: player reaches seventh almost immediately while front rivals remain hard to catch; part:01; dependencies: RFU-RACE-03, shared vehicle adapter and safety planner; acceptance: each rival requests 100% throttle for the first five racing seconds whenever drive is permitted, rival physical and AI speed ceilings agree at 155 km/h, player/police limits and safety braking stay intact; verification: pure cap/intent tests, dynamic grid fixture, native launch and full-race review. Historical 155 km/h ceiling superseded by the latest user request and AI-PACE-01; retain the safe full-throttle launch, but use the bike-class ceiling. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **RFU-RENDER-01** Keep following rivals visible near the chase camera. Reason: close trailing riders sometimes disappear behind the player; part:01; dependencies: RIDE-01 and camera presentation; acceptance: riders more than 1.4 m from the camera remain rendered while direct camera overlap can still be hidden, with collision/combat unchanged; verification: camera-distance regression, native rear-grid and moving-follower review, measured render budget. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-COMBAT-02** Assign five persistent fighters that pursue the next nonfighter ahead, drop downed targets immediately, and make all other rivals retaliate after confirmed contact. Reason: too few fights are visible; part:01; dependencies: RFU-AI-09, contact events and roster reset; acceptance: exact five identities, acquire the next moving nonfighter ahead within reachable neighboring lanes and retain it through a short nearby overtake (AI-ENGAGE-01), no speed-matching stop loop, deterministic response/restart and physically confirmed attacks; verification: pure decision tests, native fight/contact counts and full-race queue review. Hard additionally admits close moving strikes from other rivals. [Hard speed and combat](docs/testing/hard-ai-combat/REPORT.md). This supersedes the RFU-AI-10/11 role-free and 50/50 proposals without deleting their history. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-NPC-02** Make drive-through contact with walking pedestrians dependable. Reason: rider sometimes visually passes through a walker without a hit; part:01; dependencies: NPC kinematic collider and Rapier event path; acceptance: body-sized contact, high-speed sweep coverage and one knockdown per physical hit while sidewalk near misses stay misses; verification: physical crossing/contact fixtures and native drive-through review. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-SKY-05** Put more spatial cloud banks into Hills, Metropolis and Valley. Reason: clouds look too sparse or remain in the flat backdrop; part:01; dependencies: shared WESL cloud material and RFU-SKY-04 budget; acceptance: moving-camera parallax and route-wide coverage with frustum-limited cost; verification: bank/height tests, three-map native views and matched release GPU/frame measurements. Partial: Hills banks now spread over both sides of the route at varied heights. [Hills evidence](docs/testing/hills-cloud-field/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
@@ -955,7 +959,6 @@ Part01 runtime review: measured vehicle contact observations and low-speed solid
 - [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **P01-010** Validate a native Fedora/NVIDIA launch, Windows launch, and 100 pause/reset cycles without state corruption. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-011** **Exit gate:** independent 60 Hz ticks are measured, both platform launches are verified, and the required CI matrix passes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-018** Obtain actual Windows and Fedora/NVIDIA native launch/input/audio receipts in addition to the CI build matrix; record the measured adapter and keep unmet hardware gates open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P03-010** Run a ten-minute aggressive-turning soak without NaNs/tunneling/unexplained flips; record at least ten test rides and controller feedback. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).

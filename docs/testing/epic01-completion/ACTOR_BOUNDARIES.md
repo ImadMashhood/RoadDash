@@ -329,3 +329,44 @@ per owner and4096UTF-8bytes per line), clears that snapshot on admission, and em
 once only when the existing3s watch actually terminates. It does not emit during
 normal candidate checks or change their results. Immediate tracing remains a
 separate opt-in. The bounded-buffer regression awaits the next combined build.
+
+## Captured Valley state and corrected expectation
+
+Failure-only native capture subsequently reproduced the exact rejected state twice.
+A full16-part snapshot and unchanged production road chunk reproduce the veto in a
+headless query. The initial expectation that this snapshot must admit a rigid group
+translation was **incorrect**: the public Parry contact probe proves parts deeply
+penetrate opposite faces of the same wreck (approximately25cm versus20cm). A strict
+translation cannot initially separate both faces. The bounded over-wreck apex
+candidate also struck the actual underside and was rejected. Its failed trace is
+retained in `native/valley-investigation/captured-apex-first-test.txt`; that candidate
+was removed, and no tangency/depth/cast predicate was waived.
+
+The corrected full-snapshot regression therefore requires placement None and the
+real existing3s RecoveryBlocked terminal outcome, with no early termination, rescue
+or wreck/part teleport. This changes the expectation of a new, disproven test; it
+does not weaken an existing accepted gameplay regression. Its combined execution
+is pending. The separately feasible captured-foot/real-road test determines whether
+the support-height-following correction is retained.
+
+The native script had set scalar speed30 while measured authoritative velocity was
+near zero. Root owns the explicit fixture-state correction and refreshed native
+gates. Previous passing repeats and the original failure remain historical evidence,
+not proof that all native requirements now pass.
+
+The independent off-origin foot-helper candidate also failed its raw road cast.
+Its exact source and failed log are archived as
+`native/valley-investigation/rejected-foot-support-height-experiment.rs` and
+`captured-foot-slope-positive.txt`. Both support-height and apex production
+candidates were reverted; the original b1 placement checks remain unchanged.
+This was an unpromoted experiment, not a formerly accepted regression being
+ignored or counted as passing. No live ignored comparison was introduced.
+
+The foot-only helper experiment omits the wreck and directly forces an alternate
+route; real production placement first retains a clear original standing volume.
+Its failure therefore does not establish a production placement failure. Sloped
+off-origin helper generality remains unverified under the existing broader
+recovery/engine gates; no new requirement ID or closure is claimed. The full
+interlocked16-part snapshot remains a live strict negative with actual terminal
+policy assertions. Refreshed native controls use the separately corrected measured
+30m/s initial state, while preserving the failed near-zero-velocity history.

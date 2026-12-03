@@ -1,5 +1,12 @@
 # Development history
 
+## 2026-12-03 — Consistent moving-crash smoke and captured blocked state (ADR238)
+
+- Prove the stationary Valley capture has deeply interlocked parts on opposite wreck faces. Preserve it as a strict placement rejection and actual3s RecoveryBlocked negative, with no rescue or object motion;17 standup guards pass.
+- Revert every unproven slope/apex production candidate; retain failed probes and their limited interpretation in the evidence archive.
+- Initialize the smoke's actual second-crash velocity consistently with its requested30m/s, matching the first Hills setup. Retain original two-remount/contact/rescue/timeout assertions and record initialized vectors without calling them solver impact measurements. Refreshed native/CPU verification remains pending.
+- Record RFU-RENDER-01 and P01-010 current-scope completion from the900-frame real moving-camera control, zero-tick visibility and explicit Windows hardware waiver.
+
 ## 2026-12-03 — Epic01 native evidence and render-frame visibility (ADR237)
 
 - Verify independent crash thresholds on both native rigs, Metropolis static-contact parity/recovery/survey, and actual locked Linux/Windows compilation. Preserve all652 requirement IDs;11 original epic rows and one separate blocker are verified at this checkpoint.

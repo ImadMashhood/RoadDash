@@ -63,12 +63,27 @@ pass or a blanket waiver of other human, software, physics or performance gates.
 
 ## Verification record
 
+ADR238 checkpoint: all17 stand-up guards pass, including the actual captured
+interlocked rig's strict blocked placement and existing3s RecoveryBlocked outcome
+without rescue or moved objects. Slope/apex proposals failed their new probes and
+are fully reverted; production placement remains identical to b1. The captured
+positive expectation was corrected using the exact opposed-face contact proof.
+The second moving-crash smoke now initializes actual velocity consistently with
+its requested30m/s; original two-remount/contact/time assertions remain intact.
+All six corrected native recovery controls and final CPU checks are pending.
+
 ADR237 checkpoint: the render-frame visibility fix and bounded recovery diagnostics
 pass the actual-system camera regression and updated workspace checks:622 passed,
 one enabled#68 failure, four ignored. Locked debug build, offline all-target check
 and declaration audit pass. Final formatting, strict Clippy, locked debug/release builds, offline all-target
 compilation and declaration audit pass;22 Python checks and roadmap sync pass.
-Native verification on the new binary remains pending; the detailed source83 record below remains the previous frozen checkpoint.
+The new binary’s native moving-camera control passes900frames/374ticks:450
+far-visible,450 overlap-hidden,265 far zero-tick frames,0 visibility failures,
+0 body overlaps/active contacts, both racers moving. This verifies RFU-RENDER-01.
+The clean Fedora/NVIDIA launch plus the current100-cycle regression verifies
+P01-010 under the explicit Windows-launch waiver; no Windows hardware pass is
+claimed. Counts:274 complete,378 open;69 remain inPart01. Other native checks
+remain pending; the detailed source83 record below remains the previous frozen checkpoint.
 
 The current integrated source passes formatting, strict workspace/all-target
 Clippy in default and offline modes, and all four feature configurations. The

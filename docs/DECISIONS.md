@@ -5573,3 +5573,38 @@ opt-in bounded evidence buffering, emitted at the existing RecoveryBlocked
 terminal; successful admissions discard it. Do not weaken placement checks, the
 3s watch or the6000-frame native assertion, and do not infer a fix from passing
 repeats. Tests and native outcomes belong in the current Epic01 report.
+
+
+## ADR238 — Consistent crash fixtures and support-following recovery (2026-12-03)
+
+The Valley failure capture establishes a deeply interlocked stationary rig with
+parts on opposite wreck faces. A rigid-group success expectation was incorrect:
+retain that exact snapshot as a strict blocked-placement/3s RecoveryBlocked
+negative, with no rescue or moved wreck. Rejected slope-only/full-rig and apex
+positive attempts remain evidence; do not bypass the wreck or accept a relaxed
+collision margin to make them pass. Rotated/articulated escapes are unverified.
+
+The existing second moving-crash smoke parked the real body, then changed only
+scalar speed to30m/s. Initialize actual motion and backend velocity consistently
+once at crash setup, as the first Hills fixture already does; record both
+vectors and preserve every two-remount, contact, rescue and timeout assertion.
+Refresh all six native recovery controls. This is fixture initialization, not a
+solver-observed impact-speed claim or a change to ordinary riding physics.
+
+A feasible get-up path must follow the verified support-height change rather than
+move grounded feet horizontally into a slope. Keep the original path volume,
+raw casts, complete endpoints, strict initial own-wreck separation and all
+foreign-solid/deep-overlap bounds. Retain this narrow correction only if a
+captured-foot/production-road positive and all existing negative guards pass.
+No apex, local-mesh exception, new slop, body force or rig parameter is authorized
+by this decision. Final source/native evidence belongs in the Epic01 report.
+
+ADR238 resolution: the off-origin captured-foot comparison still returned a
+conservative time-zero road hit. It invoked an internal helper without a wreck;
+the actual placement path can retain a valid original standing origin before
+that helper is needed. This does not establish a production placement failure.
+All support-following/apex candidates were reverted and their exact failed
+probes archived. Keep the existing b1 placement logic and the new strict captured
+interlock negative. Only consistent native moving-crash initialization and
+read-only queue contact diagnostics proceed to final verification; no broader
+geometry certificate, tangency waiver or new collision policy is promoted.
