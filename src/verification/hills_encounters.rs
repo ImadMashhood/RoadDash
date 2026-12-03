@@ -349,14 +349,9 @@ fn camera(world: &mut World) {
             let track = world.resource::<Track>();
             let (p, q) = bridge::deck_sample(track, bridge::CENTER, 0.);
             if below {
-                let water = world.resource::<crate::world_gen::hills::river::RiverCensus>();
-                let mut eye = p + q * Vec3::new(100., -35., -110.);
-                eye.y = eye
-                    .y
-                    .max(bridge::canyon_ground_height(track, eye.x, eye.z) + 25.);
-                Some(
-                    Transform::from_translation(eye)
-                        .looking_at(p.with_y(p.y - water.minimum_deck_clearance_m), Vec3::Y),
+                under_bridge_view(
+                    track,
+                    world.resource::<crate::world_gen::hills::river::RiverSurface>(),
                 )
             } else {
                 Some(
@@ -374,6 +369,20 @@ fn camera(world: &mut World) {
             *t = pose;
         }
     }
+}
+
+/// Fixed authored observer eye inside the river reach, not on its high bank.
+/// contact() supplies the actual RiverSurface level at this XZ footprint; the
+/// finite minimum-Y probe is only a footprint query and never a body/pose write.
+fn under_bridge_view(
+    track: &Track,
+    surface: &crate::world_gen::hills::river::RiverSurface,
+) -> Option<Transform> {
+    let (deck, frame) = bridge::deck_sample(track, bridge::CENTER, 0.);
+    let footprint = deck + frame * Vec3::new(32., 0., -8.);
+    let water = surface.contact(footprint.with_y(f32::MIN))?;
+    let eye = footprint.with_y(water.y + 8.);
+    Some(Transform::from_translation(eye).looking_at(deck - Vec3::Y * 2., Vec3::Y))
 }
 
 fn pose_json(t: &GlobalTransform) -> Value {
@@ -459,23 +468,29 @@ fn observe_fixed(world: &mut World) {
     world.insert_resource(s);
 }
 
-fn scene_readiness(world: &mut World) -> (bool, Value) {
-    let roots: Vec<_> = world
-        .query::<(Entity, &WorldAssetRoot, Option<&WorldInstance>)>()
-        .iter(world)
-        .map(|(e, scene, instance)| (e, scene.id(), instance.map(|i| **i)))
-        .collect();
-    let Some(server) = world.get_resource::<AssetServer>() else {
-        return (false, json!({"missing":"AssetServer"}));
-    };
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
+struct SceneStatus {
+    ready: bool,
+    world_asset_roots: usize,
+    pending_roots: usize,
+    material_queue_settled: bool,
+    tangent_queue_settled: bool,
+    facade_sources_ready: bool,
+    optional_identity_ready: bool,
+    optional_streaming_ready: bool,
+    optional_catalog_ready: bool,
+}
+fn scene_readiness(world: &mut World) -> SceneStatus {
+    let mut roots = world.query::<(&WorldAssetRoot, Option<&WorldInstance>)>();
+    let server = world.get_resource::<AssetServer>();
     let spawner = world.get_resource::<WorldInstanceSpawner>();
-    let mut pending = vec![];
-    for (e, id, instance) in &roots {
-        let ready = server.is_loaded_with_dependencies(*id)
-            && instance.is_some_and(|i| spawner.is_some_and(|p| p.instance_is_ready(i)));
-        if !ready && pending.len() < 32 {
-            pending.push(format!("{e:?}/{id:?}"));
-        }
+    let mut count = 0;
+    let mut pending = 0;
+    for (scene, instance) in roots.iter(world) {
+        count += 1;
+        let ready = server.is_some_and(|s| s.is_loaded_with_dependencies(scene.id()))
+            && instance.is_some_and(|i| spawner.is_some_and(|s| s.instance_is_ready(**i)));
+        pending += usize::from(!ready);
     }
     let materials = world
         .get_resource::<crate::material_detail::Queue>()
@@ -483,97 +498,106 @@ fn scene_readiness(world: &mut World) -> (bool, Value) {
     let tangents = world
         .get_resource::<crate::tangent_detail::Queue>()
         .is_some_and(|q| q.settled());
-    let facade = world.get_resource::<crate::world_gen::metropolis::facades::Kit>();
-    let facade_ready = facade.is_some_and(|kit| kit.ready());
+    let facade = world
+        .get_resource::<crate::world_gen::metropolis::facades::Kit>()
+        .is_some_and(|q| q.ready());
     let identity = world
         .get_resource::<crate::world_gen::architecture::identity::Identity>()
-        .is_none_or(|r| r.ready());
+        .is_none_or(|q| q.ready());
     let streaming = world
         .get_resource::<crate::world_gen::architecture::render::Streaming>()
-        .is_none_or(|r| r.ready(server));
+        .is_none_or(|q| server.is_some_and(|s| q.ready(s)));
     let catalog = world
         .get_resource::<crate::world_gen::city::visuals::ModelCatalog>()
-        .is_none_or(|r| r.ready(server));
-    let ready = materials
-        && tangents
-        && facade_ready
-        && identity
-        && streaming
-        && catalog
-        && pending.is_empty();
-    (
-        ready,
-        json!({"ready":ready,"world_asset_roots":roots.len(),"pending_first32":pending,
-        "material_queue_settled":materials,"tangent_queue_settled":tangents,"facade_sources_ready":facade_ready,
-        "facade":facade.map(|kit|kit.evidence()),"optional_identity_ready":identity,
-        "optional_streaming_ready":streaming,"optional_catalog_ready":catalog,"lifecycle":"production LOD/readiness/fades unchanged"}),
-    )
+        .is_none_or(|q| server.is_some_and(|s| q.ready(s)));
+    SceneStatus {
+        ready: server.is_some()
+            && materials
+            && tangents
+            && facade
+            && identity
+            && streaming
+            && catalog
+            && pending == 0,
+        world_asset_roots: count,
+        pending_roots: pending,
+        material_queue_settled: materials,
+        tangent_queue_settled: tangents,
+        facade_sources_ready: facade,
+        optional_identity_ready: identity,
+        optional_streaming_ready: streaming,
+        optional_catalog_ready: catalog,
+    }
 }
-
-fn group_geometry(world: &World, root: Entity) -> (bool, Value) {
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
+struct GeometryStatus {
+    mesh_instances: usize,
+    loaded_mesh_instances: usize,
+    eligible_visible_mesh_instances: usize,
+    hierarchy_bound_exceeded: bool,
+}
+impl GeometryStatus {
+    fn ready(&self) -> bool {
+        !self.hierarchy_bound_exceeded
+            && self.mesh_instances > 0
+            && self.loaded_mesh_instances == self.mesh_instances
+            && self.eligible_visible_mesh_instances > 0
+    }
+}
+fn group_geometry(world: &World, root: Entity, detailed: bool) -> (GeometryStatus, Vec<Value>) {
     let mut stack = vec![root];
     let mut seen = BTreeSet::new();
-    let mut rows = vec![];
-    let mut total = 0;
-    let mut ready_count = 0;
-    let mut visible_count = 0;
+    let mut rows = Vec::new();
+    let mut status = GeometryStatus::default();
     while let Some(e) = stack.pop() {
         if !seen.insert(e) {
             continue;
         }
         if seen.len() > 4096 {
-            return (
-                false,
-                json!({"error":"group hierarchy exceeds observer bound"}),
-            );
+            status.hierarchy_bound_exceeded = true;
+            break;
         }
         if let Some(children) = world.get::<Children>(e) {
             stack.extend(children.iter());
         }
         if let Some(mesh) = world.get::<Mesh3d>(e) {
-            total += 1;
+            status.mesh_instances += 1;
             let cpu = world
                 .get_resource::<Assets<Mesh>>()
                 .is_some_and(|m| m.contains(mesh.0.id()));
-            let source_loaded = world
+            let source = world
                 .get_resource::<AssetServer>()
                 .is_some_and(|s| s.is_loaded_with_dependencies(mesh.0.id()));
-            let material = world.get::<MeshMaterial3d<StandardMaterial>>(e);
-            let material_ready = material.is_some_and(|h| {
-                world
-                    .get_resource::<Assets<StandardMaterial>>()
-                    .is_some_and(|m| m.contains(h.0.id()))
-            });
-            let ready = (cpu || source_loaded) && material_ready;
+            let material = world
+                .get::<MeshMaterial3d<StandardMaterial>>(e)
+                .is_some_and(|h| {
+                    world
+                        .get_resource::<Assets<StandardMaterial>>()
+                        .is_some_and(|m| m.contains(h.0.id()))
+                });
+            let loaded = (cpu || source) && material;
             let visible = world.get::<ViewVisibility>(e).is_some_and(|v| v.get())
                 && world.get::<InheritedVisibility>(e).is_some_and(|v| v.get());
-            ready_count += usize::from(ready);
-            visible_count += usize::from(ready && visible);
-            rows.push(json!({"entity":e.to_bits(),"mesh":format!("{:?}",mesh.0.id()),
-                "cpu_mesh_present":cpu,"source_asset_loaded":source_loaded,"standard_material_present":material_ready,
+            status.loaded_mesh_instances += usize::from(loaded);
+            status.eligible_visible_mesh_instances += usize::from(loaded && visible);
+            if detailed {
+                rows.push(json!({"entity":e.to_bits(),"mesh":format!("{:?}",mesh.0.id()),
+                "cpu_mesh_present":cpu,"source_asset_loaded":source,"standard_material_present":material,
                 "view_and_inherited_visible":visible,"global_pose":world.get::<GlobalTransform>(e).map(pose_json)}));
+            }
         }
     }
-    let ready = total > 0 && ready_count == total && visible_count > 0;
-    (
-        ready,
-        json!({"ready_for_capture":ready,"mesh_instances":total,"loaded_mesh_instances":ready_count,
-        "eligible_visible_mesh_instances":visible_count,"instances":rows,
-        "art_complete":false,"limit":"ViewVisibility is a culling result, not object recognition or proof of a GPU draw"}),
-    )
+    (status, rows)
 }
-
-fn visible_scene_geometry(world: &mut World) -> (bool, Value) {
-    let entities: Vec<_> = world
-        .query::<(Entity, &Mesh3d, &ViewVisibility, &InheritedVisibility)>()
-        .iter(world)
-        .filter(|(_, _, v, i)| v.get() && i.get())
-        .map(|(e, _, _, _)| e)
-        .collect();
-    let mut rows = Vec::with_capacity(entities.len());
-    let mut all_loaded = !entities.is_empty();
-    for entity in entities {
-        let mesh = world.get::<Mesh3d>(entity).expect("queried mesh");
+fn visible_scene_geometry(world: &mut World, detailed: bool) -> (GeometryStatus, Vec<Value>) {
+    let mut entities = world.query::<(Entity, &Mesh3d, &ViewVisibility, &InheritedVisibility)>();
+    let mut rows = Vec::new();
+    let mut status = GeometryStatus::default();
+    for (entity, mesh, visible, inherited) in entities.iter(world) {
+        if !visible.get() || !inherited.get() {
+            continue;
+        }
+        status.mesh_instances += 1;
         let cpu = world.resource::<Assets<Mesh>>().contains(mesh.0.id());
         let source = world
             .resource::<AssetServer>()
@@ -620,18 +644,38 @@ fn visible_scene_geometry(world: &mut World) -> (bool, Value) {
             });
         let loaded =
             (cpu || source) && [standard, facade, grass, cloud, solar].contains(&Some(true));
-        all_loaded &= loaded;
-        rows.push(json!({"entity":entity.to_bits(),"name":world.get::<Name>(entity).map(Name::as_str),
+        status.loaded_mesh_instances += usize::from(loaded);
+        status.eligible_visible_mesh_instances += usize::from(loaded);
+        if detailed {
+            rows.push(json!({"entity":entity.to_bits(),"name":world.get::<Name>(entity).map(Name::as_str),
             "mesh_source_id":format!("{:?}",mesh.0.id()),"cpu_mesh_present":cpu,"source_loaded":source,
             "standard_material":standard,"facade_material":facade,"grass_material":grass,
-            "cloud_material":cloud,"solar_material":solar,
-            "loaded":loaded,"global_pose":world.get::<GlobalTransform>(entity).map(pose_json)}));
+            "cloud_material":cloud,"solar_material":solar,"loaded":loaded,
+            "global_pose":world.get::<GlobalTransform>(entity).map(pose_json)}));
+        }
     }
-    (
-        all_loaded,
-        json!({"all_known_loaded":all_loaded,"view_and_inherited_visible_meshes":rows,
-        "limit":"all primary-view-eligible meshes; not source-building count, draw confirmation or art approval"}),
-    )
+    (status, rows)
+}
+// Deliberately labelled noncryptographic. Archival runner records SHA256 over
+// these immutable raw files; no hashing subprocess or dependency is added here.
+fn evidence_digest(bytes: &[u8]) -> String {
+    let hash = bytes.iter().fold(0xcbf29ce484222325u64, |h, b| {
+        (h ^ u64::from(*b)).wrapping_mul(0x100000001b3)
+    });
+    format!("{hash:016x}")
+}
+fn write_raw<T: serde::Serialize>(out: &std::path::Path, name: &str, value: &T) -> Value {
+    use std::io::Write;
+    let bytes = serde_json::to_vec(value).expect("serialize observer raw evidence");
+    let path = out.join(name);
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&path)
+        .expect("create fresh observer evidence file");
+    file.write_all(&bytes).expect("write observer raw evidence");
+    json!({"file":path,"bytes":bytes.len(),"digest_algorithm":"fnv1a64-noncryptographic",
+        "digest":evidence_digest(&bytes),"archival_sha256_required":true})
 }
 
 fn captured(
@@ -689,18 +733,16 @@ fn review(world: &mut World) {
         return;
     };
     let tick = world.resource::<SimulationClock>().ticks;
-    let (scene_ready, scene) = scene_readiness(world);
-    let (visible_scene_ready, visible_scene) = visible_scene_geometry(world);
-    let (geometry_ready, geometry) = view.entity().map_or_else(
-        || {
-            (
-                visible_scene_ready,
-                json!({"city_prefix_visible_scene":visible_scene}),
-            )
-        },
-        |entity| group_geometry(world, entity),
-    );
-    let ready = scene_ready && geometry_ready;
+    let scene = scene_readiness(world);
+    // Global visible geometry is part of the original overview readiness gate.
+    // Actor/river stages retain the original target-group-only geometry gate.
+    let geometry = if let Some(entity) = view.entity() {
+        group_geometry(world, entity, false).0
+    } else {
+        visible_scene_geometry(world, false).0
+    };
+    let geometry_ready = geometry.ready();
+    let ready = scene.ready && geometry_ready;
     if s.begin_tick.is_some() && !geometry_ready {
         s.visible_gap_frames += 1;
     }
@@ -732,12 +774,14 @@ fn review(world: &mut World) {
             };
         } else if s.stage_wall.elapsed().as_secs_f32() > STAGE_WAIT_SECONDS {
             s.errors.push(format!(
-                "{} never became capture-ready: scene={scene} geometry={geometry}",
+                "{} never became capture-ready: scene={scene:?} geometry={geometry:?}",
                 view.label
             ));
             advance(
                 &mut s,
-                json!({"label":view.label,"observed":false,"reason":"readiness watchdog"}),
+                json!({"label":view.label,"observed":false,"reason":"readiness watchdog",
+                    "scene_readiness":scene,"target_geometry":geometry,
+                    "current_source_actor":view.entity().map(|e|actor(world,e))}),
             );
         }
         world.insert_resource(s);
@@ -816,12 +860,37 @@ fn review(world: &mut World) {
             "{:02}-{}-{:02}.png",
             s.index, view.label, s.next_shot
         ));
+        let detailed_scene = scene_readiness(world);
+        let (visible_status, visible_rows) = visible_scene_geometry(world, true);
+        let (target_status, target_rows) = view.entity().map_or_else(
+            || (visible_status.clone(), Vec::new()),
+            |entity| group_geometry(world, entity, true),
+        );
+        // Same immutable frame: detail collection may not change the gating
+        // result/counts. A mismatch is an observer error, never a relaxed gate.
+        if detailed_scene != scene || target_status != geometry {
+            s.errors
+                .push(format!("{} fast/detailed readiness mismatch", view.label));
+            finish(world, &mut s);
+            world.insert_resource(s);
+            return;
+        }
+        let raw = write_raw(
+            &s.out,
+            &format!("geometry-{:02}-{:02}.json", s.index, s.next_shot),
+            &json!({"stage":s.index,"label":view.label,"tick":tick,
+                "scene_status":detailed_scene,
+                "facade":world.get_resource::<crate::world_gen::metropolis::facades::Kit>().map(|q|q.evidence()),
+                "target_status":target_status,"target_instances":target_rows,
+                "all_visible_status":visible_status,"all_view_eligible_instances":visible_rows,
+                "art_complete":false,"limit":"ViewVisibility is not pixel recognition or proof of a GPU draw"}),
+        );
         let request = json!({"stage":s.index,"label":view.label,"source_entity":view.entity().map(Entity::to_bits),
             "tick":tick,"elapsed":world.resource::<Race>().elapsed,"stage_age_ticks":age,
             "window":window.to_bits(),"window_title":title,"camera":camera.to_bits(),
             "final_propagated_camera":pose_json(global),"source_actor":view.entity().map(|e|actor(world,e)),
             "scene_readiness":scene,"loaded_visible_geometry":geometry,
-            "all_view_eligible_geometry":visible_scene_geometry(world).1});
+            "geometry_detail_raw":raw,"fast_detailed_equivalence":true});
         let entity = world
             .spawn(Screenshot::window(*window))
             .observe(save_to_disk(path.clone()))
@@ -875,7 +944,9 @@ fn review(world: &mut World) {
             .push(format!("{} stage completion watchdog", view.label));
         advance(
             &mut s,
-            json!({"label":view.label,"observed":false,"reason":"completion watchdog"}),
+            json!({"label":view.label,"observed":false,"reason":"completion watchdog",
+                "scene_readiness":scene,"target_geometry":geometry,
+                "current_source_actor":view.entity().map(|e|actor(world,e))}),
         );
     }
     world.insert_resource(s);
@@ -899,9 +970,12 @@ fn finish(world: &mut World, s: &mut Survey) {
     }
     s.done = true;
     let finished = s.started && s.index == s.views.len() && s.errors.is_empty();
-    let report = json!({"verifier":"hills-encounter-observer/v1","observer_plan_completed":finished,
+    let census_raw = write_raw(&s.out, "census-observations.json", &s.rows);
+    let fixed_raw = write_raw(&s.out, "fixed-crossing-observations.json", &s.fixed_rows);
+    let report = json!({"verifier":"hills-encounter-observer/v2","observer_plan_completed":finished,
         "initial_setup":s.initial,"outcomes":s.outcomes,"capture_acknowledgements":s.captures,
-        "census_observations":s.rows,"fixed_crossing_observations":s.fixed_rows,"errors":s.errors,
+        "census_observations_raw":census_raw,"census_observation_rows":s.rows.len(),
+        "fixed_crossing_observations_raw":fixed_raw,"fixed_crossing_observation_rows":s.fixed_rows.len(),"errors":s.errors,
         "requirement_closures":[],"human_art_or_feel_approval":false,"performance_evidence":false,
         "mounted_or_herd_contact_acceptance":false,"animated_hoof_acceptance":false,
         "limits":["one synthetic Race start; no actor/control/health/hit/pose writes",
@@ -909,7 +983,9 @@ fn finish(world: &mut World, s: &mut Survey) {
             "loaded and view-eligible meshes plus game-window PNG acknowledgement require factual image review; not draw/pixel classification",
             "no ray query is labelled a physical impact; natural contacts are not certified here",
             "human feel/art, matched performance and source-ID half-retention remain independent",
-            "runner must retain source/binary hashes, argv, isolated saves, environment and GPU identity"]});
+            "runner must retain source/binary hashes, argv, isolated saves, environment and GPU identity",
+            "raw files have labelled noncryptographic FNV1a64 digests; archival runner must record SHA256",
+            "observer CPU overhead and wall watchdogs are not game-performance measurements"]});
     std::fs::write(
         s.out.join("observer-report.json"),
         serde_json::to_vec_pretty(&report).expect("serialize observer facts"),
@@ -920,4 +996,176 @@ fn finish(world: &mut World, s: &mut Survey) {
     } else {
         AppExit::error()
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fast_and_detailed_geometry_preserve_missing_and_hidden_mesh_gates() {
+        let mut app = App::new();
+        app.add_plugins((MinimalPlugins, bevy::asset::AssetPlugin::default()))
+            .init_resource::<Assets<Mesh>>()
+            .init_resource::<Assets<StandardMaterial>>();
+        let mesh = app
+            .world_mut()
+            .resource_mut::<Assets<Mesh>>()
+            .add(Cuboid::new(1., 1., 1.));
+        let material = app
+            .world_mut()
+            .resource_mut::<Assets<StandardMaterial>>()
+            .add(StandardMaterial::default());
+        let root = app
+            .world_mut()
+            .spawn((
+                Mesh3d(mesh),
+                MeshMaterial3d(material.clone()),
+                ViewVisibility::VISIBLE,
+                InheritedVisibility::VISIBLE,
+            ))
+            .id();
+        let fast = group_geometry(app.world(), root, false);
+        let detailed = group_geometry(app.world(), root, true);
+        assert_eq!(fast.0, detailed.0);
+        assert!(fast.0.ready());
+        assert!(fast.1.is_empty());
+        assert_eq!(detailed.1.len(), 1);
+        assert_eq!(
+            visible_scene_geometry(app.world_mut(), false).0,
+            visible_scene_geometry(app.world_mut(), true).0
+        );
+        let missing = app
+            .world_mut()
+            .spawn((
+                Mesh3d(Handle::default()),
+                MeshMaterial3d(material),
+                ViewVisibility::VISIBLE,
+                InheritedVisibility::VISIBLE,
+                ChildOf(root),
+            ))
+            .id();
+        let fast = group_geometry(app.world(), root, false).0;
+        assert_eq!(fast, group_geometry(app.world(), root, true).0);
+        assert!(
+            !fast.ready(),
+            "one loaded visible mesh cannot hide an unloaded child"
+        );
+        let visible = visible_scene_geometry(app.world_mut(), false).0;
+        assert_eq!(visible, visible_scene_geometry(app.world_mut(), true).0);
+        assert!(
+            !visible.ready(),
+            "overview still requires every eligible mesh loaded"
+        );
+        app.world_mut()
+            .entity_mut(missing)
+            .insert(InheritedVisibility::HIDDEN);
+        assert!(visible_scene_geometry(app.world_mut(), false).0.ready());
+        assert!(
+            !group_geometry(app.world(), root, false).0.ready(),
+            "target gate still includes hidden descendants"
+        );
+        app.world_mut()
+            .entity_mut(root)
+            .insert(InheritedVisibility::HIDDEN);
+        assert!(!visible_scene_geometry(app.world_mut(), false).0.ready());
+        assert_eq!(
+            group_geometry(app.world(), root, false).0,
+            group_geometry(app.world(), root, true).0
+        );
+    }
+
+    #[test]
+    fn authored_under_bridge_eye_is_above_real_water_below_span_and_static_clear() {
+        use bevy::ecs::system::RunSystemOnce;
+        use bevy_rapier3d::prelude::*;
+        let mut app = bridge::fleet_collision_test_scene();
+        app.world_mut()
+            .run_system_once(
+                |mut commands: Commands,
+                 mut meshes: ResMut<Assets<Mesh>>,
+                 mut materials: ResMut<Assets<StandardMaterial>>,
+                 track: Res<Track>| {
+                    crate::world_gen::hills::river::spawn(
+                        &mut commands,
+                        &mut meshes,
+                        &mut materials,
+                        None,
+                        &track,
+                    );
+                },
+            )
+            .unwrap();
+        for _ in 0..3 {
+            app.update();
+        }
+        let track = app.world().resource::<Track>();
+        let surface = app
+            .world()
+            .resource::<crate::world_gen::hills::river::RiverSurface>();
+        let pose = under_bridge_view(track, surface)
+            .expect("authored eye must lie inside actual water footprint");
+        let water = surface.contact(pose.translation.with_y(f32::MIN)).unwrap();
+        let minimum_deck = (0..=((bridge::END - bridge::START) as usize))
+            .map(|i| bridge::deck_sample(track, bridge::START + i as f32, 0.).0.y)
+            .fold(f32::INFINITY, f32::min);
+        assert!(pose.translation.is_finite() && pose.rotation.is_finite());
+        assert!(
+            pose.translation.y - 1. > water.y,
+            "camera envelope must remain above actual water"
+        );
+        assert!(
+            pose.translation.y + 1. < minimum_deck,
+            "eye must be below the complete deck span"
+        );
+        assert!(
+            pose.translation.y - 1.
+                > bridge::canyon_ground_height(track, pose.translation.x, pose.translation.z)
+        );
+        let mut parameters =
+            bevy::ecs::system::SystemState::<ReadRapierContext>::new(app.world_mut());
+        let read = parameters.get(app.world()).unwrap();
+        let context = read.single().unwrap();
+        // One-metre observer envelope contains the near-plane region; the real
+        // resident canyon/bridge geometry must be clear, with no collider waiver.
+        let envelope = Collider::ball(1.);
+        let mut hits = Vec::new();
+        context.intersect_shape(
+            pose.translation,
+            pose.rotation,
+            envelope.raw.as_ref(),
+            QueryFilter::only_fixed().exclude_sensors(),
+            |e, _| {
+                hits.push(e);
+                true
+            },
+        );
+        assert!(
+            hits.is_empty(),
+            "under-deck camera intersects resident geometry: {hits:?}"
+        );
+        let floor = context
+            .cast_ray_and_get_normal(
+                pose.translation,
+                Vec3::NEG_Y,
+                200.,
+                true,
+                QueryFilter::only_fixed().exclude_sensors(),
+            )
+            .expect("resident canyon floor below camera");
+        assert!(
+            floor.1.point.y + 1. < pose.translation.y,
+            "camera must clear actual resident floor"
+        );
+        println!(
+            "UNDER_BRIDGE_AUTHORED_EYE position={:?} water_y={} min_deck_y={} actual_floor={:?}",
+            pose.translation, water.y, minimum_deck, floor.1.point
+        );
+    }
+
+    #[test]
+    fn raw_evidence_digest_matches_labelled_fnv1a64_vectors() {
+        assert_eq!(evidence_digest(b""), "cbf29ce484222325");
+        assert_eq!(evidence_digest(b"hello"), "a430d84680aabd0b");
+    }
 }

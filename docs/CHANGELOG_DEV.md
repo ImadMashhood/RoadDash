@@ -2608,3 +2608,19 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
 
 
 2026-11-16 — Added the local native rider preview, fitted its helmet crash hitbox and folded completed checklist work. [Evidence](RIDER_PREVIEW.md).
+
+
+## 2026-12-03 — Epic01 river evidence and diagnostic survey follow-up
+
+- Verified RFU-RIVER-02 using existing geometry controls and independently reviewed
+  overview/real native beneath-deck captures. README/PROGRESS now record21 of81
+  original Epic01 requirements verified,282 complete/370 open globally,61 Part01.
+- Preserved the25-stage native encounter survey with32 captures and four real
+  actor-readiness/completion failures; no false full-survey closure.
+- Streamed observer detail without changing readiness gates or actors; repaired
+  diagnostic underdeck camera using actual river/bridge geometry. Required checks
+  pass except enabled#68;648 app controls pass. Same/prior-build18-row labs agree
+  on all non-timing fields. Corrected-camera native acceptance remains pending.
+- Archived the private legacy-heap safety veto; no candidate physics is integrated.
+  New continuous-separation work remains private and unverified. No new task IDs,
+  asset/license imports, performance claims or next-major-part work.

@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **20 are
-verified**, plus the separate REG-STATIC-01 blocker:281 complete/371 open globally,
-with62 requirements retained in Part01. The20 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **21 are
+verified**, plus the separate REG-STATIC-01 blocker:282 complete/370 open globally,
+with61 requirements retained in Part01. The21 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02 and RFU-RACE-HEALTH-01. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -521,3 +521,58 @@ checks stop20/21 on queued/immediate factory parity BEFORE any heap execution.
 That candidate remains unpromoted. The same-algorithm initialization plumbing
 is being investigated privately, preserving the original failure and all guards;
 main#68 remains enabled and failing. [Private evidence](physics/legacy-modern-tier-first/).
+
+
+## Partial world survey and independent river verification
+
+The source7ef observer attempts all25 stages and saves32 acknowledged images,
+but retains four real watchdog failures: city walkers160/304 and mounted5/7.
+Some subjects become/stay inactive under ordinary production contacts; hidden
+models correctly do not pass readiness. No actor reset, visibility bypass or
+watchdog extension is promoted. All3desert and bothriver stages are observed;
+only mounted6 meets the complete1500-fixed-row cycle guard. The overallplan
+remainsfalse. [Compact outcomes/raw hash](world/encounters-7ef-r3/summary.json).
+The full large report remains in ignored output with its exact SHA, not omitted
+evidence. Observer overhead is substantial and is not game performance evidence.
+
+RFU-RIVER-02 is independently verified from geometry/no hidden support-plane
+controls, actual bank-intersection overview and genuine beneath-deck accepted
+health captures. The new under-bridge-labelled camera is above deck and does
+not supply that clause. [Exact combined river review](world/encounters-7ef-r3/river-review/REVIEW.md).
+Counts:282 complete/370 open globally,61 Part01;21 of81 original Epic01 verified
+plus REG-STATIC-01. Desert visibility/movement alone does not close animated
+hoof, full patrol, clearance, art or performance requirements.
+
+An observer-only optimization now shares exact fast/detail readiness predicates
+and writes detailed geometry/census data only on capture into separately hashed
+raw files. It preserves every8-frame/visibility/load/ack/watchdog gate and actor
+behavior. The final source passes fmt, strict all-target Clippy, debug/release builds,
+offline all-target check, content/domain controls, audit and22 Python controls.
+Workspace has648 app passes/4 ignored and the single original enabled#68
+failure; core211 passes/1 ignored and content66 pass. Three new observer tests
+cover fast/detail readiness, raw digest vectors and a true above-water/below-span
+static-clear camera. The former bank-clamped camera has been corrected in the
+observer only. No new world task is closed from that unrun native camera.
+[Final checks](observer-final-checks/checks.json), [frozen release](observer-binary.json).
+
+Both18-row observer-gated/ungated labs match every non-timing field, and the
+new ungated18 rows match the prior pavement release exactly except timing.
+This supports observer passivity; it does not certify the world survey or game
+performance. [Same-build comparison](physics/observer-v2-passivity/comparison.json),
+[prior release comparison](physics/observer-v2-passivity/prior-runtime-comparison.json).
+
+The later private legacy-heap experiment restores factory parity but is rejected
+by the unchanged physical safety guards: clear single-chassis and rotating-corner
+cases exceed the0.02m limit, with a pre-existing fast bullet case also worsened.
+It is not integrated. [Preserved safety veto](physics/legacy-modern-tier-first/soft-field-safety-veto/).
+A narrower whole-motion separation certificate is being checked privately against
+the unchanged Modern CCD path; main#68 remains enabled and failing.
+
+
+The completed published cfb CI run adds a portability defect: Linux default
+645/1/4 and offline616/1/4 fail only#68; Windows default642/4/4 and
+offline613/4/4 also fail three diagnostic file writes to absolute `/tmp`.
+No geometry assertion fails in those three Windows cases. All8 feature jobs,
+fmt/strict Clippy/build/audits pass. These software failures are not covered by
+the hardware waiver; a portable temp-directory repair remains pending.
+[Exact CI receipt](ci-sourcecfb-final.json).

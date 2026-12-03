@@ -1,0 +1,280 @@
+{
+  "source_verifier": "hills-encounter-observer/v1",
+  "source": "7ef-r3 native run; observer overall false; no new native run",
+  "images_personally_reviewed": [
+    {
+      "file": "20-mount-8-route0-9550-00.png",
+      "sha256": "3d2a79b0024102029dfca1e69419281c128d586dbd4a5da055f45aa4f6ea81f4",
+      "tick": 7167,
+      "label": "mount-8-route0-9550",
+      "camera": [
+        -485.656494140625,
+        73.8232192993164,
+        8390.5478515625
+      ],
+      "source_position": [
+        -488.0484313964844,
+        70.8232192993164,
+        8381.6435546875
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "20-mount-8-route0-9550-01.png",
+      "sha256": "6f86612f4754fc4a38ef4302ec50ea15ea715813d143c8ee3f140a5fd7cebcf5",
+      "tick": 7646,
+      "label": "mount-8-route0-9550",
+      "camera": [
+        -493.1044921875,
+        73.50153350830078,
+        8397.9990234375
+      ],
+      "source_position": [
+        -492.778564453125,
+        70.50153350830078,
+        8388.78515625
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "21-mount-9-route0-10600-00.png",
+      "sha256": "39be26510e6bf3d2b881f67e509e251798b5d987fa43fd31e46a4816d884fce4",
+      "tick": 7657,
+      "label": "mount-9-route0-10600",
+      "camera": [
+        -410.3117980957031,
+        100.54987335205078,
+        9283.2529296875
+      ],
+      "source_position": [
+        -405.4064636230469,
+        97.54987335205078,
+        9275.4462890625
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "21-mount-9-route0-10600-01.png",
+      "sha256": "cbc97dbbffa96d25ced1ac2b21961b39d7dcfda5d9294fe4b1debc68cc9cf490",
+      "tick": 8136,
+      "label": "mount-9-route0-10600",
+      "camera": [
+        -419.65924072265625,
+        98.53182983398438,
+        9276.484375
+      ],
+      "source_position": [
+        -410.6804504394531,
+        95.53182983398438,
+        9274.3916015625
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "22-mount-10-route0-11600-00.png",
+      "sha256": "dac145d4c6ac619f817d2efbbc5e2730d14008b37bce6517a7c44f8b6ff87d1e",
+      "tick": 8155,
+      "label": "mount-10-route0-11600",
+      "camera": [
+        -674.5272827148438,
+        115.59703826904297,
+        10162.283203125
+      ],
+      "source_position": [
+        -671.6918334960938,
+        112.59703826904297,
+        10171.0556640625
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "22-mount-10-route0-11600-01.png",
+      "sha256": "13ea8b33977c07b68b8d4e7b2661e04bbbeb7a6e32266e55c6dcc8a75d296eb2",
+      "tick": 8634,
+      "label": "mount-10-route0-11600",
+      "camera": [
+        -666.3707885742188,
+        115.17665100097656,
+        10156.259765625
+      ],
+      "source_position": [
+        -667.9138793945312,
+        112.17665100097656,
+        10165.349609375
+      ],
+      "npc_active": true,
+      "ready_through_ack": true
+    },
+    {
+      "file": "23-river-deck-overview-00.png",
+      "sha256": "7e89274d84c9a22eaa23b904ec016a27bffb81578e05dbe1630345afc0d5f5be",
+      "tick": 8704,
+      "label": "river-deck-overview",
+      "camera": [
+        -462.2314758300781,
+        187.5927734375,
+        3547.4208984375
+      ],
+      "source_position": [
+        -526.1712036132812,
+        129.6383514404297,
+        3675.4716796875
+      ],
+      "npc_active": null,
+      "ready_through_ack": true
+    },
+    {
+      "file": "24-river-under-bridge-00.png",
+      "sha256": "2af09e87508d9cbee312d9a0a9d18e852ef5cafd8889123c4a8f46ae10b57f8b",
+      "tick": 8774,
+      "label": "river-under-bridge",
+      "camera": [
+        -464.0997314453125,
+        177.86363220214844,
+        3541.597412109375
+      ],
+      "source_position": [
+        -526.1712036132812,
+        129.6383514404297,
+        3675.4716796875
+      ],
+      "npc_active": null,
+      "ready_through_ack": true
+    }
+  ],
+  "desert_movement": [
+    {
+      "label": "mount-8-route0-9550",
+      "start_tick": 7167,
+      "end_tick": 7646,
+      "displacement_3d_m": 8.572054208832803,
+      "start_position": [
+        -488.0484313964844,
+        70.8232192993164,
+        8381.6435546875
+      ],
+      "end_position": [
+        -492.778564453125,
+        70.50153350830078,
+        8388.78515625
+      ],
+      "both_active": true
+    },
+    {
+      "label": "mount-9-route0-10600",
+      "start_tick": 7657,
+      "end_tick": 8136,
+      "displacement_3d_m": 5.7445454392051785,
+      "start_position": [
+        -405.4064636230469,
+        97.54987335205078,
+        9275.4462890625
+      ],
+      "end_position": [
+        -410.6804504394531,
+        95.53182983398438,
+        9274.3916015625
+      ],
+      "both_active": true
+    },
+    {
+      "label": "mount-10-route0-11600",
+      "start_tick": 8155,
+      "end_tick": 8634,
+      "displacement_3d_m": 6.8562907424791995,
+      "start_position": [
+        -671.6918334960938,
+        112.59703826904297,
+        10171.0556640625
+      ],
+      "end_position": [
+        -667.9138793945312,
+        112.17665100097656,
+        10165.349609375
+      ],
+      "both_active": true
+    }
+  ],
+  "failed_stage_states": [
+    {
+      "stage": 9,
+      "source_name": "Hills city metro-walker-160",
+      "sample_count": 11,
+      "first": {
+        "npc_active": true,
+        "collider_disabled": false,
+        "body_disabled": false
+      },
+      "last": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      }
+    },
+    {
+      "stage": 14,
+      "source_name": "Hills city metro-walker-304",
+      "sample_count": 7,
+      "first": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      },
+      "last": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      }
+    },
+    {
+      "stage": 17,
+      "source_name": "Hills mounted cowboy 5",
+      "sample_count": 12,
+      "first": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      },
+      "last": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      }
+    },
+    {
+      "stage": 19,
+      "source_name": "Hills mounted cowboy 7",
+      "sample_count": 26,
+      "first": {
+        "npc_active": false,
+        "collider_disabled": true,
+        "body_disabled": true
+      },
+      "last": {
+        "npc_active": true,
+        "collider_disabled": false,
+        "body_disabled": false
+      }
+    }
+  ],
+  "limits": [
+    "agent factual image review, not human art/feel approval",
+    "observer timing is not game performance",
+    "static screenshots do not prove animated hoof contact",
+    "under-bridge-labelled image is an elevated overview, not an under-deck view"
+  ],
+  "river_census": {
+    "bank_triangles": 1280,
+    "length_m": 327.2502746582031,
+    "maximum_longitudinal_grade": 0.06344941258430481,
+    "maximum_width_m": 208.0,
+    "minimum_deck_clearance_m": 34.68440246582031,
+    "surface_lift_m": 35.044403076171875,
+    "water_triangles": 7680
+  }
+}

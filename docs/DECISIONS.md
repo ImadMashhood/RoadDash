@@ -5953,3 +5953,23 @@ Do not treat sampled endpoint clearance as a continuous proof or claim a vendor
 root cause from the disagreement. Preserve the original red diagnostic and
 all strict full-body checks. Six focused cases now pass; final full/native
 acceptance remains a separate gate. No new roadmap requirement is introduced.
+
+
+## ADR253 — Stream diagnostic detail and preserve world acceptance failures (2026-12-03)
+
+The first full camera-assisted Hills encounter survey retains four production
+actor-readiness failures. Preserve those receipts; do not reset actors, extend
+watchdogs or bypass visibility. Readiness uses the same typed fast/detail checks,
+while large per-frame geometry serialization is replaced with capture-time detail
+and streamed raw census/fixed observations. FNV1a64 identifies diagnostic detail;
+archival receipts independently use SHA256. Camera-only underdeck setup must use
+the actual river footprint and a static-clear above-water/below-span eye rather
+than an elevated bank clamp. Observer gates and production actor policy are unchanged.
+The paired lab and prior-release equality checks support passivity, not performance.
+RFU-RIVER-02 closes from independent reviewed bank/deck geometry, no extra support
+plane and genuine native river-health underdeck images, not the old mislabelled view.
+
+The private legacy-heap compatibility approach is rejected after genuine unchanged
+penetration-guard failures, despite its repaired factory parity. A continuous
+separation certificate remains an unpromoted experiment pending all safety gates.
+No CCD flag, shape, mass, motor, solver count or original threshold is relaxed.

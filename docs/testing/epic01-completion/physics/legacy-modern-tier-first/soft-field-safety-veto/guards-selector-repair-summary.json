@@ -1,0 +1,515 @@
+{
+  "status": "VETO: genuine unchanged absolute geometry bounds fail",
+  "original_rows_per_mode": 19,
+  "existing_hook_group_rows_per_mode": 2,
+  "rows_total": 42,
+  "paired18": "NOT RUN: stopped after hard safety failure",
+  "production_edits": false,
+  "candidate_fallback_total": 0,
+  "all_candidate_rows_heap_entered": true,
+  "new_stock_clear_failures": [
+    {
+      "case": "single_chassis",
+      "tier": "automatic",
+      "modern": {
+        "case": "single_chassis",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.011675871908664703,
+        "sampled_sweep_penetration_m": 0.011676003225147724,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      },
+      "candidate": {
+        "case": "single_chassis",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 3,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 3
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.029232829809188843,
+        "sampled_sweep_penetration_m": 0.029232829809188843,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      }
+    },
+    {
+      "case": "jointed_spin_corner",
+      "tier": "automatic",
+      "modern": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.017810307443141937,
+        "sampled_sweep_penetration_m": 0.017810307443141937,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      },
+      "candidate": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 22,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 22
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.033985186368227005,
+        "sampled_sweep_penetration_m": 0.03398498147726059,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      }
+    },
+    {
+      "case": "single_chassis",
+      "tier": "bullet",
+      "modern": {
+        "case": "single_chassis",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.011675871908664703,
+        "sampled_sweep_penetration_m": 0.011676003225147724,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      },
+      "candidate": {
+        "case": "single_chassis",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 3,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 3
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.029232829809188843,
+        "sampled_sweep_penetration_m": 0.029232829809188843,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      }
+    },
+    {
+      "case": "jointed_spin_corner",
+      "tier": "bullet",
+      "modern": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.017810307443141937,
+        "sampled_sweep_penetration_m": 0.017810307443141937,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      },
+      "candidate": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 22,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 22
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.033985186368227005,
+        "sampled_sweep_penetration_m": 0.03398498147726059,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      }
+    }
+  ],
+  "all_failed_geometry_rows": [
+    {
+      "case": "single_chassis",
+      "tier": "automatic",
+      "modern": {
+        "case": "single_chassis",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.011675871908664703,
+        "sampled_sweep_penetration_m": 0.011676003225147724,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      },
+      "candidate": {
+        "case": "single_chassis",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 3,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 3
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.029232829809188843,
+        "sampled_sweep_penetration_m": 0.029232829809188843,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      }
+    },
+    {
+      "case": "jointed_spin_corner",
+      "tier": "automatic",
+      "modern": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.017810307443141937,
+        "sampled_sweep_penetration_m": 0.017810307443141937,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      },
+      "candidate": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 22,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 22
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.033985186368227005,
+        "sampled_sweep_penetration_m": 0.03398498147726059,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      }
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "tier": "automatic",
+      "modern": {
+        "case": "jointed_dynamic_target",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.32305723428726196,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.006385236978530884,
+        "sampled_sweep_penetration_m": 0.006385236978530884,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      },
+      "candidate": {
+        "case": "jointed_dynamic_target",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 300,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 300
+        },
+        "dynamic_pair_penetration_m": 0.3220146596431732,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.03989529609680176,
+        "sampled_sweep_penetration_m": 0.03989529609680176,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "automatic"
+      }
+    },
+    {
+      "case": "single_chassis",
+      "tier": "bullet",
+      "modern": {
+        "case": "single_chassis",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.011675871908664703,
+        "sampled_sweep_penetration_m": 0.011676003225147724,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      },
+      "candidate": {
+        "case": "single_chassis",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 3,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 3
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.7200000286102295,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.029232829809188843,
+        "sampled_sweep_penetration_m": 0.029232829809188843,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      }
+    },
+    {
+      "case": "jointed_spin_corner",
+      "tier": "bullet",
+      "modern": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": true,
+        "peak_penetration_m": 0.017810307443141937,
+        "sampled_sweep_penetration_m": 0.017810307443141937,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      },
+      "candidate": {
+        "case": "jointed_spin_corner",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 22,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 22
+        },
+        "dynamic_pair_penetration_m": 0.0,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.033985186368227005,
+        "sampled_sweep_penetration_m": 0.03398498147726059,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      }
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "tier": "bullet",
+      "modern": {
+        "case": "jointed_dynamic_target",
+        "ccd_compatibility": "Modern",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 0,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 0
+        },
+        "dynamic_pair_penetration_m": 0.004100725054740906,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.04458919167518616,
+        "sampled_sweep_penetration_m": 0.04458919167518616,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      },
+      "candidate": {
+        "case": "jointed_dynamic_target",
+        "ccd_compatibility": "LegacyHeapModernTier",
+        "coverage": {
+          "accounted": true,
+          "heap_entered": 174,
+          "minimum_progress_fallback": 0,
+          "modern_fallback": 0,
+          "nonfinite_fallback": 0,
+          "reference_return_including_no_impact": 174
+        },
+        "dynamic_pair_penetration_m": 2.6866793632507324e-05,
+        "energy_ratio": 1.0,
+        "finite": true,
+        "initial_clearance_m": 0.10000002384185791,
+        "initial_penetration_m": 0.0,
+        "pass_energy": true,
+        "pass_geometry": false,
+        "peak_penetration_m": 0.07615654915571213,
+        "sampled_sweep_penetration_m": 0.07615998387336731,
+        "sentinel_digest": 8324422056339314045,
+        "tier": "bullet"
+      }
+    }
+  ],
+  "selector_api_cause": "RigidBodySet::iter_mut clears modified_bodies and lazily repopulates; find loses unvisited inserted-body tracking. Immutable iter/find handle then get_mut fixes fixture API misuse only."
+}

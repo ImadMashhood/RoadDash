@@ -1624,3 +1624,15 @@ and the final645 passing app controls verify them; native drive-through/health
 review remains pending. The only full-workspace failure is still#68. Its real
 foot CCD clamp and winning fixed-floor Hit are recorded; no private compatibility
 candidate is promoted. [Current evidence](testing/epic01-completion/REPORT.md).
+
+
+2026-12-03 native/world follow-up: all14 original controlled human/health cases
+have accepted native exits and reviewed captures on the frozen7ef source. Those
+resolve RFU-NPC-02/RFU-RACE-HEALTH-01; independent combined river evidence resolves
+RFU-RIVER-02. The broader world survey still fails city walkers160/304 and mounted5/7
+readiness/completion; only mounted6 meets its full fixed-row cycle guard. Observer
+serialization overhead and an elevated mislabelled underdeck camera are corrected
+in diagnostic source, with full required checks except#68 and unchanged18-row
+lab physics; the corrected native survey remains pending. The private legacy-heap
+candidate is rejected for real penetration regressions. Main#68 and FOOT-SPAWN-01
+remain open; no full Epic01 completion or performance/human acceptance is claimed.

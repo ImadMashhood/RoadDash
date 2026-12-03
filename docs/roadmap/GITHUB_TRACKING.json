@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 281,
-    "open_requirements": 371,
+    "verified_complete": 282,
+    "open_requirements": 370,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 21
+    "completed_in_epic01_pass": 22
   },
   "work_packages": [
     {
@@ -63,7 +63,6 @@
         "RFU-MOUNT-02",
         "RFU-MOUNT-03",
         "RFU-WILD-06",
-        "RFU-RIVER-02",
         "RFU-GROUND-01",
         "RFU-GROUND-02",
         "RFU-GROUND-03",
@@ -171,7 +170,8 @@
         "RIGHTS-008",
         "RIGHTS-009",
         "RFU-NPC-02",
-        "RFU-RACE-HEALTH-01"
+        "RFU-RACE-HEALTH-01",
+        "RFU-RIVER-02"
       ]
     },
     {
@@ -2237,11 +2237,6 @@
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "RFU-RIVER-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-SKY-01": {
       "issue_number": 203,
@@ -6459,6 +6454,13 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "RFU-RACE-HEALTH-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RIVER-02": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",
