@@ -4,5 +4,6 @@
   "source": "target/release/road-dash",
   "default_workspace_result": "620 passed; #68 high-speed anchor failed;4 ignored",
   "offline_workspace_result": "591 passed; same #68;4 ignored",
-  "native_status": "not yet executed"
+  "native_status": "Two landing fixtures and both ordinary engagement runs passed; recovery/route/survey/cache matrices pending.",
+  "source_commit": "83fbc4cbb32319d606d47959e923c7172a151963"
 }

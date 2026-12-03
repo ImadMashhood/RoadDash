@@ -83,8 +83,10 @@ anchor/angular bounds and sleep/body counts, as recorded in the
 [field comparison](final-baseline-comparison.json); this is not a full-state
 bit-identity claim. The three local-only profile tests pass, including36 actual
 trajectory cases. Profiles remain explicit opt-in drafts with source/rights,
-whole-body/angular/recovery and human acceptance gates open. Native execution is
-still pending; [frozen-release.json](frozen-release.json) identifies its binary.
+whole-body/angular/recovery and human acceptance gates open. Native default/baseline landing fixtures and ordinary Hills/Metropolis engagement
+pass on that binary. AI-ENGAGE-01 joins the eight verified definition rows in
+Part00:269 complete,383 open, with74 requirements still in Part01. The other
+native matrices remain pending. [Frozen binary](frozen-release.json).
 
 Historical checkpoint: the first combined default workspace run completed
 **593 passed, four failed,

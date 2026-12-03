@@ -1,6 +1,7 @@
 # Preserve verbatim test/compiler captures, including captured formatting errors.
 docs/testing/epic01-completion/**/*.log -whitespace
 docs/testing/epic01-completion/**/*.txt -whitespace
+docs/testing/epic01-completion/**/*.patch -whitespace
 
 # These two unmodified upstream files contain trailing spaces in documentation.
 # Retain their exact archive bytes; RoadDash's patched source remains checked.

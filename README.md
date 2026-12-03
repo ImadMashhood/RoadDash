@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**268 verified tasks complete; 384 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**269 verified tasks complete; 383 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -225,8 +225,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 268 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 75 open |
+| [00](#part-00) | Completed and verified foundations | 269 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 74 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -259,6 +259,9 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **AI-ENGAGE-01** Retain moving melee opponents and predict timed strike contact. Reason: fighters drop a target when overtaking and swing without allowing for windup; part: 01; dependencies: RFU-COMBAT-02, shared strike clock and traffic safety; acceptance: acquire reachable neighboring-lane opponents, finish lateral/speed alignment before a short moving exchange, safely hand off stale passing intent once, bounded catch-up using real drive, timed return to racing, downed/stopped-target rejection, authored contact-time admission and an actual20m physical catch-up ending in an AI-generated confirmed hit; verification: domain, physical pair/queue/contact tests and native sampled attack counters in [pace/combat report](docs/testing/rival-pace-combat/REPORT.md). The final-source physical fixtures include a real20m catch-up, confirmed authored contact and safe handoff; two-minute native Hills/Metropolis runs also record positive attack and confirmed-incident counters with no runtime errors or rescues. The earlier zero-contact runs remain historical evidence. Full-course fight balance and human review remain RFU-COMBAT-02/AI-11. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
+
 
 - [x] **ARCH-001** Isolate `client`, pure `sim`, `physics`, authoritative `server`, typed `content`, and developer `tools` responsibilities; clients never adjudicate hits/results from reported transforms. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md).
 
@@ -826,11 +829,11 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>75 remaining requirements — expand checklist</summary>
+<summary>74 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
-[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Eight definition requirements are verified in Part 00; 73 epic requirements and the two separate physics blockers remain in Part 01. Default/offline application suites pass every test except the enabled high-speed anchor bound; strict feature checks and core/content tests pass. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
+[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Eight definition requirements and AI-ENGAGE-01 are verified in Part 00; 72 epic requirements and the two separate physics blockers remain in Part 01. Default/offline application suites pass every test except the enabled high-speed anchor bound; strict feature checks and core/content tests pass. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
 
 - [ ] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the locked workspace test remains red; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68).
 
@@ -859,7 +862,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 
 
 - [ ] **PERF-START-01** Bound repeated AI static work and finish initial scene expansion before play. Reason: startup expands the world and subsequent CPU hitches coincide with repeated collision forecasts; part:01; dependencies: existing loading/readiness, AI forecasts and performance logs; acceptance: exact per-rider/per-tick static-query reuse, no stale safety results, complete scene instances/materials plus settled mesh frames before menu, matched cache-enabled/disabled work/timing and authoritative-state comparison, native recovery and checks; partial: early sampled states match with fewer casts; later native trajectories diverge, so sustained matched profiling stays open; verification: [source-matched profiler receipts](docs/testing/hills-weaving-startup/REPORT.md). Full nonblocking generation, GPU and broad hardware/loading gates remain RFU-PERF-01/02/04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **AI-ENGAGE-01** Retain moving melee opponents and predict timed strike contact. Reason: fighters drop a target when overtaking and swing without allowing for windup; part: 01; dependencies: RFU-COMBAT-02, shared strike clock and traffic safety; acceptance: acquire reachable neighboring-lane opponents, finish lateral/speed alignment before a short moving exchange, safely hand off stale passing intent once, bounded catch-up using real drive, timed return to racing, downed/stopped-target rejection, authored contact-time admission and an actual20m physical catch-up ending in an AI-generated confirmed hit; verification: domain, physical pair/queue/contact tests and native sampled attack counters in [pace/combat report](docs/testing/rival-pace-combat/REPORT.md). Physical fixtures pass, but native two-minute runs still record only two/one attempts and zero confirmed contacts; ordinary-map engagement remains unverified. Full-course fight balance and human review remain RFU-COMBAT-02/AI-11. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **RFU-ENGINE-01** Pin a compatible Bevy 0.20.1, bevy_rapier3d 0.37.0 and Rust 1.97.1 toolchain. Reason: user requests the 0.20 upgrade and current 0.17.3 APIs cannot use its rendering improvements; part: 01; dependencies: ADR149 and an isolated old-engine control; acceptance: exact dependency/lockfile/feature/CI pins, native audio backend accounted for, and Linux/Windows compilation gates; verification: locked feature matrix, strict workspace checks, native launch and CI. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **RFU-ENGINE-02** Port rendering, scenes, UI, shaders, assets and the fixed physics adapter to Bevy 0.20. Reason: 0.18–0.20 have breaking APIs and Rapier solver changes; part: 01; dependencies: RFU-ENGINE-01; acceptance: all existing maps, facade lifecycle, save/control/audio/recovery paths and the accepted velocity-muscle/default and eleven-body baseline rigs work without intentional physics retuning; verification: strict tests/build, all-map native/LOD/survey checks and paired recovery/NPC regressions. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
