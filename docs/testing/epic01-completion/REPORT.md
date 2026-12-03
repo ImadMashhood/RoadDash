@@ -713,3 +713,50 @@ claiming every physical row green. Current native reruns, new-source Windows CI,
 Metro1 and the remaining world/human/performance/reference gates remain open.
 Counts stay282 complete/370 open globally,61 Part01;21 of81 original Epic01
 requirements verified plus separate REG-STATIC-01. No next part is started.
+
+
+## Compound-query verifier correction and current native rejection
+
+The first published62 animal mount pilot exits101 before contact because Parry
+rejects nested compound shapes in the verifier's aggregate. Flatten original
+compound leaves recursively, composing their actual local poses and preserving
+all original shapes, backend identities and full-body clearance gates. Four
+focused controls pass, including transformed geometry, gaps and invalid shapes.
+The corrected build passes677 app/648 offline tests with0 failures/4 ignored,
+core211/1 ignored and content66; all required checks/builds/audit/Python pass.
+[Combined checks](flatten-integrated-checks/checks.json),
+[frozen binary/source](flatten-binary.json).
+
+The corrected native pilot exits1 cleanly with a rejected approach sweep at
+segment4 against collider955v0, before contact and without images. Both original
+failed attempts remain archived. This is neither a collision nor recovery pass;
+precise collider/query diagnosis is ongoing and no clearance gate is bypassed.
+[Original panic](animal-contact-pilot/integrated62-mount-default/execution.json),
+[preflight rejection](animal-contact-pilot/flatten-mount-default/summary.json).
+Published62 Linux CI now passes the original high-speed assertion and all675/646
+app tests; Windows remains in progress at this checkpoint. No new requirement
+is closed and no hardware, performance or human acceptance is inferred.
+
+
+## Tracked renderer shutdown integration checkpoint
+
+ADR256 integrates exact BevyRender0.20.1 with unchanged dependency versions and
+features. Track producers and asynchronous pipeline futures/unconsumed results
+through resource destruction, then use a bounded15s native wait after every
+graphical runner. Pure CLI paths stay independent, original AppExit failures
+are preserved and incomplete waits remain failures. This is not a universal GPU
+idle fence or a proven remedy for the retained native driver crash. Canonical
+source/licenses and narrow patch hashes are retained; no new media is imported.
+
+All required current-source checks pass:677 app/0 failures/4 ignored,648 offline/
+0/4,211 core/1 ignored,66 content; fmt, strict Clippy, locked debug/release builds,
+offline compilation, audit and22 Python controls. Seven lifetime ownership tests
+against the actual integrated module pass. All18 paired lab observations are
+finite and match gated/ungated; all18 measured non-timing rows, including all9
+baseline controls, exactly match the prior accepted combined runtime. Native
+clean exits, animal contacts and recovery acceptance remain pending on this
+frozen binary. No task is closed from software checks alone.
+[Required checks](shutdown-integrated-checks/checks.json),
+[release/source receipt](shutdown-binary.json),
+[ownership tests](shutdown/current-module-tests.json),
+[previous-runtime equality](physics/shutdown-observer-passivity/previous-runtime-comparison.json).

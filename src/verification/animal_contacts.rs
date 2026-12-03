@@ -294,6 +294,56 @@ fn drawable(world: &World, roots: &[Entity]) -> bool {
 /// Query-only aggregate of every actual non-sensor collider bound to a root.
 /// Child animation is also inspected live; forecast keeps initial relative limb
 /// transforms and is never described as full animated-hoof acceptance.
+fn flatten_query_shape(
+    shape: &bevy_rapier3d::parry::shape::SharedShape,
+    translation: Vec3,
+    rotation: Quat,
+    path: &mut Vec<usize>,
+    leaves: &mut Vec<(Vec3, Quat, Collider)>,
+    provenance: &mut Vec<Value>,
+) -> Result<(), String> {
+    if !translation.is_finite() || !rotation.is_finite() || !rotation.is_normalized() {
+        return Err(format!(
+            "invalid original compound pose at path {path:?}: {translation:?}/{rotation:?}"
+        ));
+    }
+    if path.len() > 64 {
+        return Err("original compound nesting exceeds bounded query traversal".into());
+    }
+    if let Some(compound) = shape.as_compound() {
+        if compound.shapes().is_empty() {
+            return Err(format!("empty original compound at path {path:?}"));
+        }
+        for (index, (child_pose, child)) in compound.shapes().iter().enumerate() {
+            // Exact root-relative parent pose times the original child pose.
+            // SharedShape clones retain each leaf; no hull/box approximation.
+            let child_translation = translation + rotation * child_pose.translation;
+            let child_rotation = rotation * child_pose.rotation;
+            path.push(index);
+            let result = flatten_query_shape(
+                child,
+                child_translation,
+                child_rotation,
+                path,
+                leaves,
+                provenance,
+            );
+            path.pop();
+            result?;
+        }
+    } else if shape.as_composite_shape().is_some() {
+        return Err(format!(
+            "unsupported noncompound composite {:?} at original path {path:?}",
+            shape.shape_type()
+        ));
+    } else {
+        leaves.push((translation, rotation, Collider::from(shape.clone())));
+        provenance.push(json!({"source_compound_child_path":path,"original_leaf_shape_type":format!("{:?}",shape.shape_type()),
+            "root_relative_translation":translation.to_array(),"root_relative_rotation":rotation.to_array()}));
+    }
+    Ok(())
+}
+
 fn aggregate(world: &mut World, root: Entity) -> Result<(Collider, Vec<Value>), String> {
     let origin = *world
         .get::<Transform>(root)
@@ -325,8 +375,20 @@ fn aggregate(world: &mut World, root: Entity) -> Result<(Collider, Vec<Value>), 
         }
         let p = origin.rotation.inverse() * (c.translation() - origin.translation);
         let q = origin.rotation.inverse() * c.rotation();
-        shapes.push((p, q, Collider::from(c.shared_shape().clone())));
-        rows.push(json!({"entity":e.to_bits(),"root":root.to_bits(),"shape_type":format!("{:?}",c.shape().shape_type()),
+        let mut provenance = Vec::new();
+        flatten_query_shape(
+            c.shared_shape(),
+            p,
+            q,
+            &mut Vec::new(),
+            &mut shapes,
+            &mut provenance,
+        )
+        .map_err(|error| format!("root {root:?}, backend collider {e:?}/{handle:?}: {error}"))?;
+        // One row per original backend collider, independent of leaf count.
+        // Cleanup/restore identity compares these same original entities.
+        rows.push(json!({"entity":e.to_bits(),"root":root.to_bits(),"backend_collider_handle":format!("{handle:?}"),
+            "shape_type":format!("{:?}",c.shape().shape_type()),"flattened_leaf_count":provenance.len(),"original_leaf_provenance":provenance,
             "local_translation":p.to_array(),"local_rotation":q.to_array(),"backend_translation":c.translation().to_array()}));
     }
     if shapes.is_empty() {
@@ -340,7 +402,7 @@ fn sweep(
     b: &Transform,
     shape: &Collider,
     filter: QueryFilter<'_>,
-) -> Option<Entity> {
+) -> Option<(Entity, bevy_rapier3d::geometry::ShapeCastHit)> {
     if a.rotation == b.rotation {
         ctx.cast_shape(
             a.translation,
@@ -354,7 +416,6 @@ fn sweep(
             },
             filter,
         )
-        .map(|(e, _)| e)
     } else {
         let mut rotation = b.rotation * a.rotation.inverse();
         if rotation.w < 0. {
@@ -368,8 +429,68 @@ fn sweep(
             angular_velocity: rotation.to_scaled_axis(),
         };
         ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter)
-            .map(|(e, _)| e)
     }
+}
+fn blocker_metadata(world: &World, ctx: &RapierContext<'_>, entity: Entity) -> Value {
+    let Some(handle) = ctx.colliders.entity2collider().get(&entity) else {
+        return json!({"entity":entity.to_bits(),"backend":"missing"});
+    };
+    let Some(collider) = ctx.colliders.colliders.get(*handle) else {
+        return json!({"entity":entity.to_bits(),"backend_handle":format!("{handle:?}"),"backend":"missing"});
+    };
+    let bounds = collider.compute_aabb();
+    json!({"entity":entity.to_bits(),"entity_debug":format!("{entity:?}"),"name":world.get::<Name>(entity).map(Name::as_str),
+        "backend_handle":format!("{handle:?}"),"rigid_body_entity":ctx.colliders.collider_parent(ctx.rigidbody_set,entity).map(Entity::to_bits),
+        "body_type":collider.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h)).map(|b|format!("{:?}",b.body_type())),
+        "bodyless":collider.parent().is_none(),"sensor":collider.is_sensor(),"shape_type":format!("{:?}",collider.shape().shape_type()),
+        "backend_pose":{"translation":collider.translation().to_array(),"rotation":collider.rotation().to_array()},
+        "ecs_local_pose":world.get::<Transform>(entity).map(pose_json),"aabb_min":bounds.mins.to_array(),"aabb_max":bounds.maxs.to_array(),
+        "tags":{"ground":world.get::<crate::world::Ground>(entity).is_some(),"road_chunk":world.get::<crate::environment::RoadChunk>(entity).is_some(),
+            "terrain":world.get::<crate::environment::Terrain>(entity).is_some(),"obstacle":world.get::<crate::world::Obstacle>(entity).is_some(),
+            "rideable_step":world.get::<crate::vehicle::RideableStep>(entity).is_some()}})
+}
+fn failed_sweep_diagnostic(
+    world: &World,
+    ctx: &RapierContext<'_>,
+    entity: Entity,
+    hit: &bevy_rapier3d::geometry::ShapeCastHit,
+    a: &Transform,
+    b: &Transform,
+    shape: &Collider,
+) -> Value {
+    let mut contacts = Vec::new();
+    if let Some(collider) = ctx
+        .colliders
+        .entity2collider()
+        .get(&entity)
+        .and_then(|h| ctx.colliders.colliders.get(*h))
+    {
+        for (label, t) in [("start", 0.), ("midpoint", 0.5), ("end", 1.)] {
+            let candidate = Transform::from_translation(a.translation.lerp(b.translation, t))
+                .with_rotation(a.rotation.slerp(b.rotation, t));
+            let contact = match bevy_rapier3d::parry::query::contact(
+                &pose(&candidate),
+                shape.raw.as_ref(),
+                collider.position(),
+                collider.shape(),
+                1.35,
+            ) {
+                Ok(Some(c)) => {
+                    json!({"signed_distance":c.dist,"cast_world_witness":c.point1.to_array(),"blocker_world_witness":c.point2.to_array(),
+                    "cast_normal":c.normal1.to_array(),"blocker_normal":c.normal2.to_array()})
+                }
+                Ok(None) => json!({"contact_within_diagnostic_prediction":false}),
+                Err(error) => json!({"unsupported_contact_query":format!("{error:?}")}),
+            };
+            contacts.push(json!({"label":label,"pose":pose_json(&candidate),"contact":contact}));
+        }
+    }
+    json!({"blocker":blocker_metadata(world,ctx,entity),"query_kind":if a.rotation==b.rotation {"linear"}else{"nonlinear"},
+        "query_status":format!("{:?}",hit.status),"time_of_impact":hit.time_of_impact,"blocker_subshape":hit.subshape1,"cast_subshape":hit.subshape2,
+        "query_details":hit.details.map(|d|json!({"blocker_world_witness":d.witness1.to_array(),"cast_local_witness":d.witness2.to_array(),
+            "blocker_world_normal":d.normal1.to_array(),"cast_local_normal":d.normal2.to_array()})),
+        "from":pose_json(a),"to":pose_json(b),"cast_shape_type":format!("{:?}",shape.raw.shape_type()),
+        "diagnostic_prediction_m":1.35,"diagnostic_signed_contacts":contacts,"diagnostic_only_acceptance_unchanged":true})
 }
 fn preflight(
     world: &mut World,
@@ -377,7 +498,8 @@ fn preflight(
     target: Entity,
     bike_path: &[Transform],
     animal_path: &[Transform],
-) -> Result<Vec<Value>, String> {
+    rows: &mut Vec<Value>,
+) -> Result<(), String> {
     let (bike, bike_rows) = aggregate(world, owner)?;
     let (animal, animal_rows) = aggregate(world, target)?;
     let mut parameters = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
@@ -395,11 +517,9 @@ fn preflight(
             .unwrap_or(e);
         r != owner && r != target
     };
-    let mut rows = vec![
-        json!({"bike_original_colliders":bike_rows,"animal_original_colliders":animal_rows,
+    rows.push(json!({"bike_original_colliders":bike_rows,"animal_original_colliders":animal_rows,
         "future_child_animation":"initial relative collider transforms only; actual bound shapes checked during live approach",
-        "foreign_admission":"all current live foreign collider volumes included; future foreign motion observed, not forecast as static"}),
-    ];
+        "foreign_admission":"all current live foreign collider volumes included; future foreign motion observed, not forecast as static"}));
     for (label, path, shape) in [("bike", bike_path, &bike), ("animal", animal_path, &animal)] {
         let bounds = shape
             .raw
@@ -417,12 +537,14 @@ fn preflight(
                 },
             );
             if !blockers.is_empty() {
+                rows.push(json!({"rejected_actor":label,"sample":i,"pose":pose_json(p),
+                    "overlap_blockers":blockers.iter().map(|bits|blocker_metadata(world,&ctx,Entity::from_bits(*bits))).collect::<Vec<_>>()}));
                 return Err(format!(
                     "{label} full original collider volume blocked at {i}: {blockers:?}"
                 ));
             }
             if let Some(next) = path.get(i + 1)
-                && let Some(e) = sweep(
+                && let Some((e, hit)) = sweep(
                     &ctx,
                     p,
                     next,
@@ -430,6 +552,11 @@ fn preflight(
                     QueryFilter::default().exclude_sensors().predicate(&foreign),
                 )
             {
+                let track = world.resource::<Track>();
+                rows.push(json!({"rejected_actor":label,"segment":i,"route":0,
+                    "from_route_projection":track.project_route(0,p.translation,if label=="bike" {6055.}else{6060.}),
+                    "to_route_projection":track.project_route(0,next.translation,if label=="bike" {6055.}else{6060.}),
+                    "failed_sweep":failed_sweep_diagnostic(world,&ctx,e,&hit,p,next,shape)}));
                 return Err(format!(
                     "{label} whole-path full-body sweep blocked segment{i}: {e:?}"
                 ));
@@ -459,7 +586,7 @@ fn preflight(
             }
         }
     }
-    Ok(rows)
+    Ok(())
 }
 fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     let owner = s.owner.ok_or("player missing")?;
@@ -502,7 +629,19 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
         bike_path.push(Transform::from_translation(p).with_rotation(q));
         animal_path.push(forecast(world, target, seconds)?);
     }
-    s.preflight = preflight(world, owner, target, &bike_path, &animal_path)?;
+    s.preflight.push(json!({"proposal_only":true,"setup_written":false,"route":0,"source_target_name":source_name(case.species),
+        "original_target_actual_pose":world.get::<Transform>(target).map(pose_json),"predicted_target_at_nominal_arrival":pose_json(&expected),
+        "nominal_arrival_seconds":5./case.speed,"projected_target_station":station,"projected_target_lane":lane,
+        "proposed_player_pose":pose_json(&initial),"proposed_player_station":station-5.,"road_half_width":world.resource::<Track>().half_width(station),
+        "bike_path":bike_path.iter().map(pose_json).collect::<Vec<_>>(),"original_target_root_forecast":animal_path.iter().map(pose_json).collect::<Vec<_>>()}));
+    preflight(
+        world,
+        owner,
+        target,
+        &bike_path,
+        &animal_path,
+        &mut s.preflight,
+    )?;
     let (target_shape, target_colliders) = aggregate(world, target)?;
     s.original_target_colliders = target_colliders.len();
     s.original_shapes = Some((aggregate(world, owner)?.0, target_shape));
@@ -1405,6 +1544,160 @@ fn finish(world: &mut World, s: &mut Trial) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn flattened_original_compounds_preserve_transformed_leaf_contacts_and_gaps() {
+        let child = Vec3::new(1., 0., 0.);
+        let child_rotation = Quat::from_rotation_y(std::f32::consts::FRAC_PI_2);
+        let sources = vec![
+            (
+                Vec3::new(-2., 1., 0.),
+                Quat::from_rotation_y(0.6),
+                Collider::compound(vec![
+                    (child, child_rotation, Collider::cuboid(1.2, 0.25, 0.2)),
+                    (Vec3::new(-1., 0., 3.), Quat::IDENTITY, Collider::ball(0.3)),
+                ]),
+            ),
+            (
+                Vec3::new(6., 1., 4.),
+                Quat::from_rotation_y(-0.4),
+                Collider::compound(vec![
+                    (
+                        Vec3::Y,
+                        Quat::from_rotation_z(0.3),
+                        Collider::capsule_y(0.4, 0.2),
+                    ),
+                    (
+                        Vec3::new(2., 0., 0.),
+                        Quat::from_rotation_x(0.2),
+                        Collider::cuboid(0.3, 0.4, 0.5),
+                    ),
+                ]),
+            ),
+        ];
+        let mut leaves = Vec::new();
+        let mut rows = Vec::new();
+        for (position, rotation, shape) in &sources {
+            flatten_query_shape(
+                &shape.raw,
+                *position,
+                *rotation,
+                &mut Vec::new(),
+                &mut leaves,
+                &mut rows,
+            )
+            .unwrap();
+        }
+        assert_eq!(leaves.len(), 4);
+        assert_eq!(rows.len(), 4);
+        assert!(
+            leaves
+                .iter()
+                .all(|(_, _, shape)| shape.raw.as_composite_shape().is_none())
+        );
+        let centre = sources[0].0 + sources[0].1 * child;
+        let axis = sources[0].1 * child_rotation;
+        let probes = [
+            (centre, true),
+            (centre + axis * Vec3::X * 0.9, true),
+            (sources[0].0 + sources[0].1 * Vec3::new(-1., 0., 3.), true),
+            (sources[1].0 + sources[1].1 * Vec3::Y, true),
+            (Vec3::new(0., 1., 0.), false), // Empty gap inside overall AABB.
+            (centre + axis * Vec3::Z * 0.9, false), // Detect wrong child rotation.
+            (Vec3::new(30., 1., 30.), false),
+        ];
+        let flattened = Collider::compound(leaves); // Must not panic on nested composites.
+        let probe = Collider::ball(0.03);
+        for (point, expected_hit) in probes {
+            let point_pose = pose(&Transform::from_translation(point));
+            let mut union_hit = false;
+            let mut union_distance = f32::INFINITY;
+            for (position, rotation, shape) in &sources {
+                let source_pose =
+                    pose(&Transform::from_translation(*position).with_rotation(*rotation));
+                union_hit |= bevy_rapier3d::parry::query::intersection_test(
+                    &source_pose,
+                    shape.raw.as_ref(),
+                    &point_pose,
+                    probe.raw.as_ref(),
+                )
+                .unwrap()
+                .intersecting;
+                union_distance = union_distance.min(
+                    bevy_rapier3d::parry::query::distance(
+                        &source_pose,
+                        shape.raw.as_ref(),
+                        &point_pose,
+                        probe.raw.as_ref(),
+                    )
+                    .unwrap()
+                    .distance,
+                );
+            }
+            let actual_hit = bevy_rapier3d::parry::query::intersection_test(
+                &bevy_rapier3d::rapier::math::Pose::IDENTITY,
+                flattened.raw.as_ref(),
+                &point_pose,
+                probe.raw.as_ref(),
+            )
+            .unwrap()
+            .intersecting;
+            let actual_distance = bevy_rapier3d::parry::query::distance(
+                &bevy_rapier3d::rapier::math::Pose::IDENTITY,
+                flattened.raw.as_ref(),
+                &point_pose,
+                probe.raw.as_ref(),
+            )
+            .unwrap()
+            .distance;
+            assert_eq!(union_hit, expected_hit, "control probe {point:?}");
+            assert_eq!(actual_hit, union_hit, "flattened probe {point:?}");
+            assert!(
+                (actual_distance - union_distance).abs() < 1e-5,
+                "query-equivalence distance at {point:?}: {actual_distance}/{union_distance}"
+            );
+        }
+    }
+
+    #[test]
+    fn query_flatten_rejects_unsupported_composites_and_invalid_original_poses() {
+        let mesh = Collider::trimesh(vec![Vec3::ZERO, Vec3::X, Vec3::Z], vec![[0, 1, 2]]).unwrap();
+        let mut leaves = Vec::new();
+        let mut rows = Vec::new();
+        let error = flatten_query_shape(
+            &mesh.raw,
+            Vec3::ZERO,
+            Quat::IDENTITY,
+            &mut Vec::new(),
+            &mut leaves,
+            &mut rows,
+        )
+        .unwrap_err();
+        assert!(error.contains("unsupported noncompound composite"));
+        assert!(leaves.is_empty() && rows.is_empty());
+        let ball = Collider::ball(0.2);
+        let error = flatten_query_shape(
+            &ball.raw,
+            Vec3::new(f32::NAN, 0., 0.),
+            Quat::IDENTITY,
+            &mut Vec::new(),
+            &mut leaves,
+            &mut rows,
+        )
+        .unwrap_err();
+        assert!(error.contains("invalid original compound pose"));
+        let error = flatten_query_shape(
+            &ball.raw,
+            Vec3::ZERO,
+            Quat::from_xyzw(0., 0., 0., 0.),
+            &mut Vec::new(),
+            &mut leaves,
+            &mut rows,
+        )
+        .unwrap_err();
+        assert!(error.contains("invalid original compound pose"));
+        assert!(leaves.is_empty() && rows.is_empty());
+    }
+
     #[test]
     fn independent_original_body_interval_detects_crossing_and_separated_path() {
         let a = Collider::cuboid(0.5, 0.5, 0.5);

@@ -2663,3 +2663,27 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
   rows exact. New-source Windows/native acceptance and existing gates stay open.
 - Recorded exact Parry source/license/metadata intake, source7b completed CI and
   independent-world failure/core evidence. No checklist closure or next-part work.
+
+
+## 2026-12-03 — Preserve animal preflight failures and flatten query compounds
+
+- Retained the first native pilot panic, then flattened original compound shapes
+  in diagnostic aggregation with composed poses and all original leaf geometry.
+  Added two focused geometry controls; four verifier tests now pass.
+- Current required checks pass677 app/648 offline with0 failures/4 ignored,
+  core211/1 ignored, content66, fmt/strict Clippy/builds/audit/Python.
+- Corrected native pilot exits1 before contact at a rejected approach sweep;
+  no clearance bypass, native acceptance or new checklist closure. Published62
+  Linux CI passes; Windows/native remaining gates stay open.
+
+
+## 2026-12-03 — Track pipeline lifetime through native shutdown
+
+- ADR256 exact-version BevyRender source intake adds bounded producer/future/
+  result cleanup tracking and a shared graphical-runner boundary, preserving
+  AppExit status and pure CLI behavior. Original driver crash remains open.
+- Full required current-source checks pass677 app/648 offline,0 failures; actual
+  helper7 ownership tests pass. Paired18 finite/equal and all18 non-timing rows
+  match previous runtime exactly, including all9 baseline controls.
+- Added frozen-receipt world/recovery runners; native execution on the new
+  release is pending. No new task IDs, checklist closures or next-part work.

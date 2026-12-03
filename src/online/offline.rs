@@ -70,8 +70,9 @@ pub mod verification {
         eprintln!("{}", super::UNAVAILABLE);
         std::process::exit(2);
     }
-    pub fn run_native(_host: bool, _endpoint: String, _output: String) {
-        run(false, String::new(), String::new());
+    pub fn run_native(_host: bool, _endpoint: String, _output: String) -> bevy::app::AppExit {
+        eprintln!("{}", super::UNAVAILABLE);
+        bevy::app::AppExit::from_code(2)
     }
 }
 

@@ -824,6 +824,11 @@ static BUFFER_COVERAGE: [std::sync::atomic::AtomicU64; 6] =
     not(target_feature = "fma"),
     not(feature = "enhanced-determinism")
 ))]
+/// Returns process-global diagnostic counts: selected hits, checked capabilities,
+/// certificates, unknown geometry, unsupported bindings, and positive discards.
+/// Certificates include zero-fraction hits already ignored by Modern; the final
+/// count includes only strictly positive discards. Isolate concurrent tests when
+/// comparing deltas. These observations never affect simulation decisions.
 pub fn private_buffer_certificate_coverage() -> [u64; 6] {
     BUFFER_COVERAGE
         .each_ref()

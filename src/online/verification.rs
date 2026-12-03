@@ -331,7 +331,7 @@ fn observe(
 }
 
 /// Actual rendered world/props fixture; remote peers can be native or headless nodes.
-pub fn run_native(host: bool, endpoint: String, output: String) {
+pub fn run_native(host: bool, endpoint: String, output: String) -> AppExit {
     let mut app = crate::build_app(false);
     app.insert_resource(crate::game::Persistence(false))
         .insert_resource(Fixture {
@@ -373,9 +373,7 @@ pub fn run_native(host: bool, endpoint: String, output: String) {
                 .push_back(OnlineAction::Join { code: endpoint });
         }
     }
-    if let AppExit::Error(code) = app.run() {
-        std::process::exit(i32::from(code.get()));
-    }
+    crate::run_app(app)
 }
 
 #[cfg(test)]

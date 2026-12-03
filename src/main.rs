@@ -1,4 +1,4 @@
-fn main() {
+fn main() -> bevy::app::AppExit {
     let args: Vec<_> = std::env::args().collect();
     if !road_dash::online::AVAILABLE
         && args
@@ -14,15 +14,14 @@ fn main() {
             args.get(i + 2).expect("endpoint").clone(),
             args.get(i + 3).expect("report path").clone(),
         );
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(i) = args.iter().position(|a| a == "--online-native-test") {
-        road_dash::online::verification::run_native(
+        return road_dash::online::verification::run_native(
             args.get(i + 1).is_some_and(|s| s == "host"),
             args.get(i + 2).expect("endpoint").clone(),
             args.get(i + 3).expect("report path").clone(),
         );
-        return;
     }
     let default_inspection = args.get(1).is_some_and(|a| a == "--inspect-world")
         && args.get(2).is_none_or(|a| a.starts_with("--"))
@@ -36,7 +35,7 @@ fn main() {
         } else {
             println!("{report}");
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if args.iter().any(|a| a == "--inspect-hills") {
         let track = road_dash::track::Track::hills().expect("validated Hills course");
@@ -47,7 +46,7 @@ fn main() {
         } else {
             println!("{report}");
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     road_dash::diagnostics::install_panic_report();
     if std::env::args().any(|a| a == "--verify-panic-report") {
@@ -65,7 +64,7 @@ fn main() {
         } else {
             println!("{json}");
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if args.iter().any(|a| a == "--original-crash-report") {
         println!(
@@ -73,7 +72,7 @@ fn main() {
             serde_json::to_string_pretty(&road_dash::original_crash::report())
                 .expect("crash report")
         );
-        return;
+        return bevy::app::AppExit::Success;
     }
 
     if let Err(error) = road_dash::biomechanics::Settings::selected() {
@@ -81,14 +80,14 @@ fn main() {
         std::process::exit(2);
     }
     if args.iter().any(|a| a == "--animation-lab-view") {
-        road_dash::animation::preview::build(args.iter().any(|a| a == "--animation-lab-smoke"))
-            .run();
-        return;
+        return road_dash::run_app(road_dash::animation::preview::build(
+            args.iter().any(|a| a == "--animation-lab-smoke"),
+        ));
     }
     if args.iter().any(|a| a == "--ragdoll-lab-view") {
-        road_dash::biomechanics::view::build(args.iter().any(|a| a == "--ragdoll-view-smoke"))
-            .run();
-        return;
+        return road_dash::run_app(road_dash::biomechanics::view::build(
+            args.iter().any(|a| a == "--ragdoll-view-smoke"),
+        ));
     }
     if args.iter().any(|a| a == "--ragdoll-lab") {
         let output = args
@@ -100,7 +99,7 @@ fn main() {
             eprintln!("Ragdoll lab: {error}");
             std::process::exit(2);
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(index) = args
         .iter()
@@ -143,7 +142,7 @@ fn main() {
             eprintln!("World validation failed: {error}");
             std::process::exit(2);
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(index) = args.iter().position(|a| a == "--validate-animation") {
         let result = args
@@ -163,7 +162,7 @@ fn main() {
                 std::process::exit(2);
             }
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(index) = args.iter().position(|a| a == "--validate-handling") {
         let result = args
@@ -178,7 +177,7 @@ fn main() {
                 std::process::exit(2);
             }
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(index) = args
         .iter()
@@ -199,7 +198,7 @@ fn main() {
                 std::process::exit(2);
             }
         }
-        return;
+        return bevy::app::AppExit::Success;
     }
     if let Some(index) = args.iter().position(|a| a == "--validate-content") {
         let result = args
@@ -215,7 +214,7 @@ fn main() {
                     catalog.bikes.len(),
                     catalog.riders.len()
                 );
-                return;
+                return bevy::app::AppExit::Success;
             }
             Err(error) => {
                 eprintln!("Content validation failed: {error}");
@@ -223,7 +222,7 @@ fn main() {
             }
         }
     }
-    let status = road_dash::build_app(std::env::args().any(|a| {
+    road_dash::run_app(road_dash::build_app(std::env::args().any(|a| {
         a == "--polish-survey"
             || a == "--police-smoke"
             || a == "--frontend-smoke"
@@ -246,11 +245,5 @@ fn main() {
             || a == "--world-survey"
             || a == "--lod-survey"
             || a == "--map-fx-survey"
-    }))
-    .run();
-    // Native test fixtures report failed acceptance via AppExit. Preserve that
-    // status for scripts rather than returning a misleading successful process.
-    if let bevy::app::AppExit::Error(code) = status {
-        std::process::exit(i32::from(code.get()));
-    }
+    })))
 }

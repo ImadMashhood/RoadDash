@@ -1,3 +1,5 @@
+mod shutdown;
+pub use shutdown::run_app;
 pub mod contact_telemetry;
 pub mod online;
 mod police;

@@ -1662,3 +1662,13 @@ offline619/1/4 retain only#68. All8 feature jobs pass. This resolves the recorde
 Windows software path defect; the user-waived hardware checks remain unverified.
 The current contact-qualified stand-up source passes35 focused controls but
 full combined/native acceptance remains pending; FOOT-SPAWN-01 stays unchecked.
+
+
+2026-12-03 current combined-source reconciliation: the original#68 high-speed
+assertion now passes all local checks and published62 Linux CI; native and
+Windows confirmation remain pending. Current local677 app/648 offline tests
+pass with0 failures/4 ignored. The animal verifier's nested-compound aggregation
+panic is corrected without omitting shape leaves. Its next native attempt exits1
+before contact for a full-path sweep rejection at segment4/collider955v0; actual
+collider identity/query witnesses are under investigation. Historical failures
+above remain preserved; no animal-contact/recovery or full Epic01 pass is claimed.

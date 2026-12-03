@@ -1338,3 +1338,18 @@ declared-license provenance, not an independent legal-clearance claim.
 ### Existing CI Rust-cache input verification — 2026-12-03
 
 Inspected [Swatinem/rust-cache v2 action inputs](https://github.com/Swatinem/rust-cache/blob/v2/action.yml), file blob1481945d779f128e201b6aa5498c53fe4ae9632c, to verify the supported cache-on-failure input (defaultfalse). Existing action/version retained; enable compiled-dependency cache retention for failed validation jobs while preserving all failed exit statuses. No upstream implementation or new package is imported and no runtime/performance claim is made. Existing action/source policy is unchanged.
+
+### R08 follow-up — Exact BevyRender0.20.1 shutdown lifetime intake (2026-12-03)
+
+ADR256 imports the complete canonical crates.io `bevy_render0.20.1` package,
+archive SHA256 `0c74591faf8ff1b84beb59e93f05b233a03c62d1cbc446874bd2231b72dde184`,
+with original authors, MIT OR Apache-2.0 declarations and both license texts.
+Classify as DEPENDENCY, same installed version/features/transitives. One upstream
+file changes and one original helper is added for bounded pipeline producer/job
+lifetime cleanup; no media or reference game code is imported. Exact source and
+license hashes, modified-file inventory and limits are recorded in
+[BevyRender intake](BEVY_RENDER_0_20_1_INTAKE.json) and
+`vendor/bevy_render-0.20.1/PATCHES.md`. Private ownership tests/API checking are
+technical evidence, not a native crash remedy, legal clearance or hardware pass.
+Main combined checks/CI/native shutdown remain required; the original crash is
+preserved. Unrelated GPU tasks/resources are not covered by this narrow fence.

@@ -54,3 +54,6 @@ rapier3d = { path = "vendor/rapier3d-0.36.1" }
 
 # ADR255: same-version generic previous-simplex retention repair.
 parry3d = { path = "vendor/parry3d-0.31.1" }
+
+# ADR256: bounded tracked PipelineCache producer/creation shutdown; exact version.
+bevy_render = { path = "vendor/bevy_render-0.20.1" }

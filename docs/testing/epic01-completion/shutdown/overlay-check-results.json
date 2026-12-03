@@ -1,0 +1,47 @@
+{
+  "status": "PRIVATE_WHOLE_BEVY_RENDER_LIBRARY_TYPECHECK_ONLY",
+  "command": "CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR=/tmp/epic01-bevy-render-shutdown-private/overlay-target cargo check --locked --manifest-path /tmp/epic01-bevy-render-shutdown-private/overlay/Cargo.toml -p bevy_render --lib --message-format=json",
+  "exit_code": 0,
+  "compiler_build_finished_success": true,
+  "render_library_fresh_compiler_artifact": true,
+  "actual_render_features": [
+    "morph",
+    "multi_threaded"
+  ],
+  "actual_profile": {
+    "opt_level": "3",
+    "debuginfo": 2,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "test": false
+  },
+  "compile_errors_or_warnings": [],
+  "compiler_json_sha256": "31c6fc178341949ebbaffec0e39888ae8bade7657a1864a69e6e9cebc00306c9",
+  "compiler_json": "/tmp/epic01-bevy-render-shutdown-private/overlay-check-compiler.jsonl",
+  "compiler_stderr": "/tmp/epic01-bevy-render-shutdown-private/overlay-check-compiler.stderr",
+  "reported_duration": "3m59s",
+  "module_sha256": "50324b76a1c21a6fe2ca425a4e026c16ad7c74ec4a88ad9b57df596acfc71c19",
+  "pipeline_cache_sha256": "d80f4d31a2ee7a5f9dd2908b808273bc5631cbb1ca3b60eaa8042c4f6edbab2b",
+  "overlay_manifest_sha256": "335968a55b4ed9adb0ef63cab106cf04e77237f95703cadb3e394d693a12be06",
+  "overlay_lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "root_lock_sha256_at_compare": "153da4dc441da9b4072494409de44381e2fdccf47b85dd462d55dcc7267383fe",
+  "overlay_metadata_sha256": "58adf4cb1bdd95516d6a89302518e840cf5f413f4a1734f8fe407bcc26dfb5ae",
+  "versions_added": [],
+  "source_changes": [
+    {
+      "name": "bevy_render",
+      "version": "0.20.1",
+      "main_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "overlay_source": null
+    }
+  ],
+  "unchanged_fork_paths": "ROOT vendor/bevy_rapier3d-0.37.0,cpal-0.17.3,rapier3d-0.36.1,parry3d-0.31.1 read-only absolute paths; no copies of their source or alternate fingerprints",
+  "ownership_tests": "Separate exactmodule standalone7tests pass recorded in harness-results.json; not rerun by this check",
+  "native_main_proposal": "Separate UNAPPLIED main-exit-proposal.patch with cfg(not(target_arch=\"wasm32\"))15s wait; no main source edit",
+  "limitations": [
+    "Whole BevyRender library API/typecheck only. No full BevyRender codegen, app build/link, feature matrix, renderer, native crash reproduction or crash-fix acceptance.",
+    "The build produced zero compiler-message warnings/errors; fresh bevy_render artifact confirms actual library checked.",
+    "Only reviewed observed PipelineCache producer/creation class is tracked; not universal GPU/device/resource idle.",
+    "Owned private target and overlay only; no root/registry writes. No jobs remain active."
+  ]
+}

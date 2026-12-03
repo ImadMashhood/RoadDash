@@ -1,0 +1,36 @@
+{
+  "status": "fixture query flatten correction verified by focused tests; no native rerun",
+  "source_sha256": "48faa1b416c7104a5e3280b34b20e7746bb5e7528e7a2cbff31f36f70558b9e7",
+  "files_changed": [
+    "src/verification/animal_contacts.rs"
+  ],
+  "original_native_panic_receipt": "integrated62-mount-default/native.txt",
+  "original_native_panic_sha256": "23bc973b2fbbd0ea26bb114358c3a5b6749b5f9854eda8322edc33edc0965ba3",
+  "checks": [
+    {
+      "command": "cargo check --locked --lib",
+      "log": "compound-flatten-lib-check-01.txt",
+      "exit_code": 0,
+      "note": "before cfg(test)-only ShapeIntersection field correction"
+    },
+    {
+      "command": "cargo test --locked --lib verification::animal_contacts::tests -- --nocapture",
+      "log": "compound-flatten-focused-tests-01.txt",
+      "exit_code": 101,
+      "reason": "new tests initially treated Parry ShapeIntersection as bool"
+    },
+    {
+      "command": "cargo test --locked --lib verification::animal_contacts::tests -- --nocapture",
+      "log": "compound-flatten-focused-tests-02.txt",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "source_sha256": "48faa1b416c7104a5e3280b34b20e7746bb5e7528e7a2cbff31f36f70558b9e7"
+    }
+  ],
+  "fmt_check": "passed",
+  "backend_collider_counter_semantics": "unchanged; one provenance row per backend collider, leaf count separate",
+  "native": "not run",
+  "fullsuite_release": "not run",
+  "vendor_edits": false
+}

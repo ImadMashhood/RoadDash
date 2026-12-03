@@ -1,0 +1,25 @@
+warning: missing documentation for a function
+   --> vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs:827:1
+    |
+827 | pub fn private_buffer_certificate_coverage() -> [u64; 6] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> vendor/rapier3d-0.36.1/src/lib.rs:15:9
+    |
+ 15 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: `rapier3d` (lib) generated 1 warning
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 58.46s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-9171d9bbf9bdefb2)
+
+running 4 tests
+test verification::animal_contacts::tests::exact_case_parser_does_not_promote_unimplemented_matrix_to_pilot ... ok
+test verification::animal_contacts::tests::query_flatten_rejects_unsupported_composites_and_invalid_original_poses ... ok
+test verification::animal_contacts::tests::flattened_original_compounds_preserve_transformed_leaf_contacts_and_gaps ... ok
+test verification::animal_contacts::tests::independent_original_body_interval_detects_crossing_and_separated_path ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s
+

@@ -1,0 +1,181 @@
+{
+  "source_commit": "62aa3d02b1fcb36355c8e307e2f8856dd5ba9436",
+  "run_id": 47144034666,
+  "url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47144034666",
+  "platform": "Linux",
+  "job_id": 144387006470,
+  "status": "completed",
+  "conclusion": "success",
+  "default": {
+    "passed": 675,
+    "failed": 0,
+    "ignored": 4,
+    "exact_summary": "2026-12-03T16:11:42.8888610Z test result: ok. 675 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 214.09s"
+  },
+  "offline": {
+    "passed": 646,
+    "failed": 0,
+    "ignored": 4,
+    "exact_summary": "2026-12-03T16:24:58.6437751Z test result: ok. 646 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 193.16s"
+  },
+  "failed_test_lines": [],
+  "original_strict_anchor_test_pass_lines": [
+    "2026-12-03T16:08:16.7443559Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+    "2026-12-03T16:21:51.2664153Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok"
+  ],
+  "paired_high_lab_rounded_output": [
+    "2026-12-03T16:12:32.5447570Z RAGDOLL_LAB ejection_high baseline finite=true anchor_max=0.0651 final_speed=0.001 asleep=0",
+    "2026-12-03T16:12:33.9251188Z RAGDOLL_LAB ejection_high biomechanical finite=true anchor_max=0.0012 final_speed=0.000 asleep=16"
+  ],
+  "audit": {
+    "dependency_declarations": 576,
+    "runtime_asset_records": 295,
+    "reference_observations": 30,
+    "limits": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+  },
+  "step_outcomes": [
+    {
+      "name": "Run cargo fmt --all --check",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo build --locked",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo test --workspace --locked",
+      "conclusion": "success"
+    },
+    {
+      "name": "Pure domain and authoring regressions",
+      "conclusion": "success"
+    },
+    {
+      "name": "Paired headless rig lab",
+      "conclusion": "success"
+    },
+    {
+      "name": "Dynamic vehicle numeric benchmark and simulated soak",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Offline-only strict adapter and workspace checks",
+      "conclusion": "success"
+    },
+    {
+      "name": "Offline-only regression suite",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/sync_progress.py --check",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/test_roadmap.py",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/test_world_inputs.py",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/test_audit.py",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run python tools/audit.py --output audit-report.json",
+      "conclusion": "success"
+    }
+  ],
+  "feature_jobs": [
+    {
+      "id": 144387006274,
+      "name": "Features / windows-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006462,
+      "name": "Features / ubuntu-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006500,
+      "name": "Features / windows-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006609,
+      "name": "Features / ubuntu-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006637,
+      "name": "Features / windows-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006689,
+      "name": "Features / ubuntu-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006815,
+      "name": "Features / windows-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144387006819,
+      "name": "Features / ubuntu-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "windows_separate_observation": {
+    "job_id": 144387005684,
+    "status": "in_progress",
+    "conclusion": null,
+    "active_steps": [
+      "Run cargo build --locked"
+    ],
+    "completed_failed_steps": [],
+    "logs_fetched": false,
+    "observation": "Windows still in cargo build; incomplete status is not pass or fail."
+  },
+  "limits": [
+    "Only completed published62aa Linux job logs curated; current integrated shutdown/animal/source1181-file tree is not this CI source.",
+    "All eight feature jobs pass; incomplete Windows main job prevents claiming the whole run green.",
+    "High-ejection lab anchor values are printed rounded measurements; original strict test actual pass is separately recorded, without inventing exact hidden per-test values.",
+    "No local build, test, native or GPU work and no runtime edit was performed for this CI evidence task."
+  ]
+}

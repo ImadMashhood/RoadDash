@@ -6054,3 +6054,32 @@ Unknown/unsupported keeps Modern, baseline11 stays Modern, all accepted physical
 constants/flags remain. Vendoring prunes only unused example/test/bench target
 metadata while preserving library/features/dependencies. Main full tests, Windows
 CI and paired native recovery/NPC/route acceptance remain gates; no closure yet.
+
+### ADR256 — Bounded native PipelineCache creation shutdown
+
+2026-12-03. A failed native observer produced its report/captures and then
+SIGSEGV. Its bounded core shows the main thread in process/C exit handlers while
+an asynchronous Bevy render-pipeline creation worker was inside NVIDIA Vulkan
+pipeline creation. This identifies concurrent execution, not driver blame or a
+proven root cause. The failed receipt remains failed.
+
+Integrate a narrow same-version BevyRender0.20.1 source patch, retaining its
+MIT OR Apache-2.0 licenses and canonical crate checksum. Track each PipelineCache
+producer through its final field drop and reserve each async render/compute/mesh
+creation job before spawn. A shared job lease overlaps the pinned future and
+unconsumed result carriers; captured resources/result payloads drop before their
+leases. A bounded mutex/condvar wait after the App runner returns requires both
+producer and job counts to reach zero. All graphical entry points share this
+native15s wait, preserving existing AppExit errors and reporting pending counts
+as a shutdown failure. Wasm must not execute this native blocking wait. Pure CLI
+validation paths, actor/physics state and module acceptance remain unchanged.
+
+Private exact-source ownership tests7/7 and actual whole BevyRender library
+API/typecheck passed before intake. Full main checks, platform CI and native
+clean-exit validation remain required. This is not a universal GPU/resource-idle
+fence: concurrent new cache creation after drain begins, unrelated wgpu work,
+external cloned resources and driver-internal activity are outside its contract.
+Timeout remains explicitly incomplete and cannot promise safe teardown of a
+hung foreign call. Returning AppExit/ExitCode alone is not claimed as a fix;
+Bevy already transfers and destroys the real App in its runner. No renderer,
+shader, physics setting, task-pool shutdown or sleep heuristic is introduced.
