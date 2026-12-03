@@ -6,6 +6,14 @@ use serde::{Deserialize, Serialize};
 pub const RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2: f32 = 14.0;
 pub const RACE_CURRENT_LATERAL_ACCEL_MPS2: f32 = 16.0;
 pub const HARD_RIVAL_TOP_MPS: f32 = 175.0 / 3.6;
+/// A live avoidance plan requesting a stop prohibits drive, including low-speed
+/// coasting on a grade. Hold the service brake until that plan opens; this is
+/// independent of the existing positive-speed overspeed/deceleration band.
+/// Reverse remains an explicit controller state, never an implication of hold.
+pub fn hold_for_traffic(plan: Option<crate::traffic_avoidance::Plan>) -> bool {
+    plan.is_some_and(|plan| plan.avoiding && plan.speed <= 0.0)
+}
+
 /// Offline pace presets. A saved Normal selection keeps the same pace under Medium.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

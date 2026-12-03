@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-03 current checkpoint: source9c corrects contradictory resting-support publication and byte-changing Windows checkout. Local workspace626 passed/1 enabled#68 failure/4 ignored; model/KCC guards and paired lab pass, with all9 baseline scenarios equal across23 non-timing fields. Actual corrected Windows CI remains pending; prior source83 also failed bracing and byte-hash checks. The corrected actual30m/s Valley smoke passes both remounts; its old deeply interlocked stationary capture is retained as a strict3s blocked negative. Queue diagnostics confirm actual pre-release trailer contact from unbraked near-zero AI creep; targeted intent correction remains in progress. No new requirement IDs; other phase gates remain open.
+
 2026-12-02 current user scope exception: actual Windows hardware launch/input/audio and human gamepad/controller playtests are explicitly waived for this Epic01 completion. Historical hardware limitations below remain factual unverified records, not current blockers or test passes. Other software/physics/native/performance and human gates remain unchanged.
 
 2026-12-02 continued Epic 01 implementation: authoritative contracts, active identity,

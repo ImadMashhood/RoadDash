@@ -5629,3 +5629,24 @@ with autocrlf=true must reproduce old failures and verify the correction.
 The existing Rust-cache action may retain compiled dependencies after a failed
 job; failures keep their exit status. No dependency/version change or Windows
 hardware acceptance follows from these software corrections.
+
+
+## ADR240 — Explicit stopped traffic plans request the existing brake (2026-12-03)
+
+Native contact identities establish rider7 reaching the real semitrailer rear
+before its480-tick release while a live avoiding plan requests speed0 and brake0.
+The throttle was already disabled; unbraked coasting inside the existing .25m/s
+braking band is not a stationary hold on the authored Hills grade.
+
+Classify an explicit stopped avoidance plan in pure rr_core::pursuit. OR that
+request into the adapter's existing traffic braking and keep throttle off for
+that hold. Preserve the .25 overspeed and .05 throttle comparisons for positive
+plans, player inputs, real vehicle forces, escape/reverse overrides, collision
+and all native fixture predicates. Do not zero velocity or reposition racers.
+
+Require the actual grade/two-semitrailer regression and native identity replay.
+The unchanged physical test changes279 contact observations to0 with0 overlaps,
+retains960 stopped-plan observations, then both real controllers resume after
+actual truck cruise release. AI/combat/queue/domain checks pass; full source
+and native verification remain pending. This does not close unrelated later
+obstacle, full-race difficulty or human acceptance gates. No new requirement ID.

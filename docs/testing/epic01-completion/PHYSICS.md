@@ -728,3 +728,5 @@ and [existing wall-only support negative](physics/wall-support-negative.txt).
 These are Linux executions reproducing the captured Windows state; an actual
 Windows rerun remains required. The coordinator owns the remaining full checks,
 paired lab and exact-source release build. REG-RAGDOLL-01/#68 remains enabled.
+
+Windows source83 high-ejection anchor is0.087137625m (fails.05m), not the Linux0.16175804m trajectory. Windows wall anchor0.008781085m and high angular excess0.01977323rad pass; all16 sleep/finite/energy bounds pass. Default/offline measurements agree within each platform, not across platforms. The retained test is failed on both and no cross-platform trajectory identity is asserted.

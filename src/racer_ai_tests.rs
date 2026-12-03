@@ -1840,3 +1840,193 @@ fn all_maps_reuse_plans_but_reject_a_new_resident_wall_between_search_ticks() {
         );
     }
 }
+
+#[test]
+fn live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes() {
+    use bevy::ecs::system::RunSystemOnce;
+    #[derive(Resource, Default)]
+    struct Proof {
+        contacts: usize,
+        overlaps: usize,
+        stop_plan_ticks: usize,
+    }
+    let mut app = straight_simulation();
+    let start = 4360.;
+    let track = Track::hills().unwrap();
+    assert!(
+        track.sample(start, -1.5).0.y - track.sample(start + 15., -1.5).0.y > 2.,
+        "regression must retain the authored downhill grade"
+    );
+    install_course_support(&mut app, track, start);
+    app.world_mut().resource_mut::<Race>().rival_difficulty =
+        rr_core::pursuit::RivalDifficulty::Medium;
+    let trucks = app
+        .world_mut()
+        .run_system_once(
+            move |mut commands: Commands, art: Res<Art>, track: Res<Track>| {
+                for station in (4330..=4490).step_by(5) {
+                    for lane in [-3.8, 3.8] {
+                        let (point, rotation) = track.sample_route(0, station as f32, lane);
+                        commands.spawn((
+                            world::Obstacle,
+                            RigidBody::Fixed,
+                            Collider::cuboid(0.2, 1.8, 2.7),
+                            Transform::from_translation(point + Vec3::Y * 1.5)
+                                .with_rotation(rotation),
+                        ));
+                    }
+                }
+                [-1.5, 1.5]
+                    .into_iter()
+                    .enumerate()
+                    .map(|(index, lane)| {
+                        let station = start + 15.;
+                        let (point, rotation) = track.sample_route(0, station, lane);
+                        let entity = commands
+                            .spawn((
+                                Traffic {
+                                    route: 0,
+                                    progress: station,
+                                    lane,
+                                    speed: 0.,
+                                },
+                                TrafficYield {
+                                    cruise: Some(0.),
+                                    lane_ratio: Some(lane / track.half_width(station)),
+                                    start_progress: Some(station),
+                                    ..default()
+                                },
+                                Transform::from_translation(point).with_rotation(rotation),
+                                Visibility::Visible,
+                                RigidBody::KinematicPositionBased,
+                            ))
+                            .id();
+                        crate::heavy_traffic::spawn(
+                            &mut commands,
+                            &art,
+                            entity,
+                            crate::heavy_traffic::Kind::Semi,
+                            27 + index,
+                        );
+                        entity
+                    })
+                    .collect::<Vec<_>>()
+            },
+        )
+        .unwrap();
+    let owners = [
+        straight_rider(&mut app, 7, start, -1.5),
+        straight_rider(&mut app, 14, start - 5., -1.5),
+    ];
+    for owner in owners {
+        let mut rider = app.world_mut().get_mut::<Rider>(owner).unwrap();
+        rider.attack = 1000.;
+        rider.combat_mind.defer_combat(1000.);
+    }
+    let observed_trucks = trucks.clone();
+    app.init_resource::<Proof>().add_systems(
+        FixedUpdate,
+        (move |context: ReadRapierContext,
+               bodies: Query<(&Transform, &Collider)>,
+               riders: Query<&Rider>,
+               mut proof: ResMut<Proof>| {
+            let context = context.single().unwrap();
+            let iso = |pose: &Transform| {
+                let q = pose.rotation;
+                bevy_rapier3d::rapier::math::Pose3::from_parts(
+                    pose.translation.to_array().into(),
+                    bevy_rapier3d::rapier::math::Rot3::from_xyzw(q.x, q.y, q.z, q.w),
+                )
+            };
+            for owner in owners {
+                let rider = riders.get(owner).unwrap();
+                proof.stop_plan_ticks += usize::from(
+                    rider
+                        .ai_plan
+                        .is_some_and(|plan| plan.avoiding && plan.speed == 0.),
+                );
+                for other in observed_trucks
+                    .iter()
+                    .copied()
+                    .chain(owners.into_iter().filter(|other| *other != owner))
+                {
+                    proof.contacts += usize::from(
+                        context
+                            .contact_pair(owner, other)
+                            .is_some_and(|pair| pair.has_any_active_contact()),
+                    );
+                    let (a, ac) = bodies.get(owner).unwrap();
+                    let (b, bc) = bodies.get(other).unwrap();
+                    proof.overlaps += usize::from(
+                        bevy_rapier3d::parry::query::intersection_test(
+                            &iso(a),
+                            ac.raw.as_ref(),
+                            &iso(b),
+                            bc.raw.as_ref(),
+                        )
+                        .unwrap()
+                        .intersecting,
+                    );
+                }
+            }
+        })
+        .after(PhysicsSet::Writeback),
+    );
+    for _ in 0..480 {
+        app.update();
+    }
+    let proof = app.world().resource::<Proof>();
+    println!(
+        "GRADE_STOP contacts={} overlaps={} stopped_plan_ticks={}",
+        proof.contacts, proof.overlaps, proof.stop_plan_ticks
+    );
+    assert!(
+        proof.stop_plan_ticks > 400,
+        "fixture did not request a real blocked stop"
+    );
+    assert_eq!(
+        proof.contacts, 0,
+        "a stopped AI must hold the real grade without reaching the trailer"
+    );
+    assert_eq!(
+        proof.overlaps, 0,
+        "stopped bikes cannot overlap actual truck/bike geometry"
+    );
+    for truck in &trucks {
+        app.world_mut()
+            .get_mut::<TrafficYield>(*truck)
+            .unwrap()
+            .cruise = Some(18.);
+    }
+    let mut progressed = false;
+    for _ in 0..1200 {
+        app.update();
+        for owner in owners {
+            let rider = app.world().get::<Rider>(owner).unwrap();
+            assert_eq!(rider.health, 100.);
+            assert_eq!(
+                app.world().get::<Recovery>(owner).unwrap().stage,
+                RecoveryStage::Riding
+            );
+        }
+        if owners.iter().all(|owner| {
+            let rider = app.world().get::<Rider>(*owner).unwrap();
+            rider.progress > 4440. && rider.speed > 5.
+        }) {
+            progressed = true;
+            break;
+        }
+    }
+    assert!(
+        progressed,
+        "both ordinary controllers must resume after real traffic clears"
+    );
+    assert!(
+        trucks
+            .iter()
+            .all(|truck| app.world().get::<Traffic>(*truck).unwrap().progress > 4405.)
+    );
+    let proof = app.world().resource::<Proof>();
+    assert_eq!(proof.contacts, 0);
+    assert_eq!(proof.overlaps, 0);
+}

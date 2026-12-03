@@ -945,11 +945,12 @@ pub fn drive(
                 in_race_frame(plan)
             });
             r.ai_plan = traffic_plan;
-            let traffic_braking =
-                traffic_plan.is_some_and(|p| p.avoiding && r.speed > p.speed + 0.25);
+            let traffic_holding = rr_core::pursuit::hold_for_traffic(traffic_plan);
+            let traffic_braking = traffic_holding
+                || traffic_plan.is_some_and(|p| p.avoiding && r.speed > p.speed + 0.25);
             if let Some(plan) = traffic_plan.filter(|p| p.avoiding) {
                 target = target.min(plan.speed);
-                throttle &= r.speed < target - 0.05;
+                throttle &= !traffic_holding && r.speed < target - 0.05;
                 brake |= traffic_braking;
             }
             let rear_clear = !is_player
