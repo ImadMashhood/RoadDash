@@ -90,6 +90,65 @@ fn collider(
         "world_aabb":{"min":aabb.mins.to_array(),"max":aabb.maxs.to_array()}, "shape":shape(collider.shape(),0)})
 }
 
+/// Observation coordinates supplied by the current recover invocation. An absent
+/// optional simulation clock is reported as unknown, never estimated from time.
+pub(super) struct Observation {
+    pub(super) race_elapsed: f32,
+    pub(super) fixed_elapsed: f64,
+    pub(super) fixed_tick: Option<u64>,
+    pub(super) torso: Vec3,
+}
+
+/// Fresh diagnostic recomputation of the ORIGINAL offset's support ray. This
+/// copies place's exact predicate/ray/arithmetic; it does not call place, change
+/// its admission, or claim to reproduce the earlier failed search snapshot.
+fn fresh_original_ray(
+    context: &RapierContext<'_>,
+    owner: Entity,
+    owned: &Query<&OwnedBody>,
+    torso: Vec3,
+    torso_entity: Option<Entity>,
+    fixed_tick: Option<u64>,
+) -> Value {
+    let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
+        entity != owner
+            && !owned
+                .get(entity)
+                .is_ok_and(|body| body.owner == owner && body.kind == BodyKind::Ragdoll)
+    };
+    let filter =
+        QueryFilter::from(QueryFilterFlags::EXCLUDE_DYNAMIC | QueryFilterFlags::EXCLUDE_SENSORS)
+            .predicate(&predicate);
+    let origin = torso + Vec3::Y * 0.2;
+    let hit = context.cast_ray_and_get_normal(origin, Vec3::NEG_Y, 4., true, filter);
+    let result = hit.map(|(entity, hit)| {
+        // Preserve the production expression order; point.y is the original
+        // candidate's torso Y, not the ray origin's Y or hit.point.y.
+        let floor = torso.y + 0.2 - hit.time_of_impact;
+        json!({"collider":collider(context,entity,owner,owned),
+            "time_of_impact":hit.time_of_impact, "point":hit.point.to_array(),
+            "normal":hit.normal.to_array(), "feature":format!("{:?}",hit.feature),
+            "subshape":hit.subshape, "computed_floor_y":floor,
+            "torso_to_computed_floor_m":torso.y-floor,
+            "production_normal_guard_passes":hit.normal.y >= std::f32::consts::FRAC_1_SQRT_2,
+            "production_height_guard_passes":torso.y-floor <= 1.6,
+            "finite":hit.time_of_impact.is_finite() && hit.point.is_finite()
+                && hit.normal.is_finite() && floor.is_finite()})
+    });
+    json!({"event":"fresh_terminal_original_support_ray", "owner":identity(owner),
+        "fixed_tick":fixed_tick,
+        "observation_phase":"recover/RecoveryBlocked check, latest completed backend physics snapshot",
+        "provenance":"fresh diagnostic recomputation at terminal; NOT the prior rejected placement decision",
+        "torso_input":"current ECS torso Transform translation supplied by recover",
+        "torso_collider":torso_entity.map(identity),
+        "backend_torso_pose":torso_entity.and_then(|entity|context.colliders.entity2collider().get(&entity))
+            .and_then(|handle|context.colliders.colliders.get(*handle)).map(|body|pose(body.position())),
+        "torso":torso.to_array(), "origin":origin.to_array(), "direction":[0.,-1.,0.],
+        "max_time_of_impact":4., "solid":true,
+        "filter":"EXCLUDE_DYNAMIC | EXCLUDE_SENSORS; exclude exact owner and direct OwnedBody(owner,Ragdoll) collider entities, identical to place",
+        "hit":result})
+}
+
 /// The caller gates this work and calls it only at RecoveryBlocked admission.
 /// The pre-existing STANDUP buffer is deliberately neither changed nor retimed.
 pub(super) fn emit(
@@ -97,14 +156,20 @@ pub(super) fn emit(
     owner: Entity,
     recovery: &Recovery,
     owned: &Query<&OwnedBody>,
-    race_elapsed: f32,
-    fixed_elapsed: f64,
+    observation: Observation,
 ) {
     // Recheck the explicit gate so a future direct caller cannot enable work by accident.
     if !enabled() {
         return;
     }
-    let header = json!({"event":"recovery_terminal_contacts", "schema":1, "owner":identity(owner),
+    let Observation {
+        race_elapsed,
+        fixed_elapsed,
+        fixed_tick,
+        torso,
+    } = observation;
+    let header = json!({"event":"recovery_terminal_contacts", "schema":2, "owner":identity(owner),
+        "fixed_tick":fixed_tick, "fixed_tick_source":"optional runtime::SimulationClock; null means unavailable, not estimated",
         "race_elapsed_s":race_elapsed, "fixed_elapsed_s":fixed_elapsed, "recovery_elapsed_s":recovery.elapsed,
         "decision_phase":"recover/RecoveryBlocked check, before setting wasted; backend is latest completed physics snapshot",
         "last_rejected_placement_trace":{"fixed_elapsed_s":null,"time_status":"existing last-rejected STANDUP buffer has no stored timestamp; it may predate this fresh terminal observation and is not retimed"},
@@ -118,6 +183,10 @@ pub(super) fn emit(
         );
         return;
     };
+    eprintln!(
+        "RECOVERY_CONTACT_SNAPSHOT {}",
+        fresh_original_ray(context, owner, owned, torso, recovery.torso, fixed_tick)
+    );
     let requested: BTreeSet<_> = recovery
         .parts
         .iter()

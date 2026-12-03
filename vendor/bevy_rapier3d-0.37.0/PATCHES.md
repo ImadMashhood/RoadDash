@@ -14,9 +14,10 @@ settings are modified. This prevents archetype-dependent contact side/order.
 
 Only runtime source, manifests, README and license/provenance are retained.
 Explicit example target entries are stripped from the normalized build manifest;
-examples and media are not included. Exactly four upstream runtime files change:
+examples and media are not included. Five upstream runtime files now change:
 `src/plugin/systems/collider.rs`, `src/plugin/plugin.rs`,
-`src/plugin/systems/rigid_body.rs` and `src/plugin/systems/joint.rs`.
+`src/plugin/systems/rigid_body.rs`, `src/plugin/systems/joint.rs` and
+`src/plugin/context/mod.rs` (passive diagnostic label only).
 
 ADR233 adds Bevy's public `mark_dirty_trees` system to the existing manual
 transform propagation chain in `src/plugin/plugin.rs`, after KCC writes local
@@ -37,3 +38,17 @@ per-joint chart explicitly preserves baseline Modern and selects the authored
 sine-half chart only for anatomical velocity joints. No physical numeric values
 or unused multibody initialization change. The constructor/request-queue
 cleanup remains, but no fake child entities or archetype placeholders are used.
+
+
+## Passive serial peak diagnostic label — 2026-12-03
+
+`src/plugin/context/mod.rs` labels each existing Fixed adapter substep for the
+Rapier diagnostic-only helper described in the Rapier PATCHES.md. Existing Time
+elapsed/delta label the selected integer tick; index/count distinguish outer
+adapter substeps from Rapier inner passes. A local guard restores the previous
+diagnostic label after the same unchanged step call. No physics parameter,
+kinematic target interpolation, schedule, body, shape, force or solver behavior
+changes. The gate is cached by Rapier; when disabled no formatting/snapshot/TLS
+state is created. Source author/license/registry provenance above is retained.
+This is original observer glue, not copied external implementation. Compilation,
+exact strict regression and matched gated/ungated controls remain pending root.

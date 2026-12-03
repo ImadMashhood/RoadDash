@@ -187,6 +187,10 @@ pub fn build_app(smoke: bool) -> App {
             && std::env::args().any(|arg| arg == "--smoke-test")
         {
             verification::landing::install(&mut app);
+        } else if std::env::var("ROADDASH_ENCOUNTER_SURVEY").as_deref() == Ok("1")
+            && std::env::args().any(|arg| arg == "--smoke-test")
+        {
+            verification::hills_encounters::install(&mut app);
         } else if std::env::args().any(|arg| arg == "--smoke-test")
             && std::env::var_os("ROADDASH_NATIVE_ACCEPTANCE").is_some()
         {

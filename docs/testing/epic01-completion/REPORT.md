@@ -1,6 +1,6 @@
 # Epic 01 implementation and acceptance
 
-The runtime policy checkpoint is
+The escape-policy checkpoint is
 `93a6f88abfd7371da6fa55c050ea498335c6af57`, published on
 `codex/epic-01-corrections` in
 [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **15 are
-verified**, plus the separate REG-STATIC-01 blocker:276 complete/376 open globally,
-with67 requirements retained in Part01. The15 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **18 are
+verified**, plus the separate REG-STATIC-01 blocker:279 complete/373 open globally,
+with64 requirements retained in Part01. The18 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010 and HILLS-ESCAPE-RETRY-01. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010, HILLS-ESCAPE-RETRY-01 and RIGHTS-006/008/009. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -394,3 +394,104 @@ The standalone terminal contact recorder is explicitly opt-in and does not
 change placement. The support-order candidate remains rejected; FOOT-SPAWN-01
 stays open. Counts remain276 complete/376 open globally,67 Part01;15 of81
 original Epic01 requirements verified plus REG-STATIC-01. No next part started.
+
+## Native preparation correction and exact diagnostic observations
+
+The first frozen e088 native14 case fails before experiment setup: its unchanged
+support ray queries a cold Garage broad phase. No approach, impact or screenshot
+occurred and the remaining thirteen cases were not run. The actual matching
+scene passes the identical short ray after an ordinary Countdown physics step.
+The new shared preparation waits for completed fixed physics and synchronized
+one-time actor retirement; live foreign obstacles remain blocking. Three focused
+controls pass, including zero-tick render polling and retired backend handles.
+The revised full native matrix still requires execution on the new binary.
+[Preserved failure and diagnosis](ai/outcome-e088-native14/).
+
+An opt-in exact-peak snapshot reproduces the unchanged #68 failure at fixed67:
+the right ankle separates0.1617580354m and ECS/backend anchors agree. Four active
+foot solver contacts have positive signed distances, so they do not establish
+penetration. Motion-active CCD flags do not prove an actual clamp or algorithm.
+No physics cause is established by this final snapshot alone and no rig,
+threshold or solver setting is changed. [Exact observations](physics/readiness-peak/).
+
+The actual current Rust city factory reports54 candidates and14 retained IDs.
+The inferred historical integer selector retains27, and the current IDs are not
+its subset or literal alternating half. Historical source equivalence is pinned;
+the old engine was not executed. This observation passes as inspection only;
+RFU-HILLS-05 remains open. [Identity audit](city-identity-audit/).
+
+## Full-body walking checks exposed additional work
+
+The first shared Hills floor correction clears the actual1210m walker body and
+preserves legacy walking; ordinary query preparation also passes. The complete
+four-case corridor check and imported-city full-patrol check are still red.
+These added strict guards are retained. The current working tree therefore has
+additional known walking failures until the integrated corrections are verified;
+the earlier637/1/4 receipt describes e088, not this working tree.
+[Focused raw outcomes](readiness-focused-checks/execution.json).
+
+In exact unchanged-rotation near-bike segments, nonlinear queries report near-
+zero terrain hits while identical continuous linear casts return clear and nine
+exact contact samples remain clear. This justifies using exact translation casts
+for unchanged rotations with the same full shape and filter; it does not establish
+a vendor root cause or justify ignoring Ground. Imported walkers additionally
+need support from the actual generated city pavement triangles. A scene-owned
+cache is being integrated, preserving source paths, IDs, skin offsets and the
+three special crossings. No new task closure or native pass is claimed.
+[Measured geometry](walking-geometry-diagnosis/execution.json).
+
+The extended physics trace correlates one actual proxy Hit against fixed floor
+collider0 with the foot's accepted fraction, final winner and changed-pose clamp.
+This is not a Failed-status fallback. The current baseline/rig/solver settings
+remain unchanged; a separate private compatibility experiment is unpromoted.
+[Winning cast evidence](physics/cast-phase/README.md).
+
+
+## Pavement and preflight regression correction
+
+The added red walking controls now pass together: old-terrain reproduction with
+corrected patrol, all four native authored corridors, all11 ordinary city full
+patrols, unchanged legacy walking, actual Ground/wall rejection, and ordinary
+query preparation. The three crossings keep their original initial placement.
+[Six focused passes and retained #68 failure](pavement-focused-checks/execution.json).
+The scene-owned index uses generated pavement triangles with the collision
+origin round trip; no offsets, paths, IDs, geometry or materials change.
+
+The first full check stops at strict Clippy's public-system/private-cache type
+visibility error. Make the cache type public without exposing its fields or
+changing behavior, then restart the full sequence in a fresh evidence folder.
+[Retained first exit](readiness-checks/checks.json),
+[final-source sequence](readiness-checks-retry/checks.json). Do not infer final
+workspace or native acceptance from these focused results. Native14 revision3
+adds33 passing synthetic controls across preparation and clearance validation;
+revision2 remains archived. Actual14-case execution still awaits the new release.
+
+
+## Technical foundation summaries verified
+
+RIGHTS-006/008/009 meet their literal technical feature criteria from actual
+native/CI receipts, the current645 passing app tests and the measured preset
+benchmark. Their closure does not close the separately worded full-CI, human
+keyboard/feel/readability, ten-ride, beginner or engine-performance exit gates.
+[Criteria-to-evidence mapping](TECHNICAL_SESSIONS.md). Counts are now279 complete/
+373 open globally,64 Part01;18 of81 original Epic01 requirements verified plus
+REG-STATIC-01. All652 stable IDs remain; no next major part is started.
+
+## Frozen pavement/readiness release and full checks
+
+[Final required sequence](readiness-checks-retry/checks.json) completes with645
+app passes, the sole unchanged enabled#68 failure, and4 ignored. Core211 (one
+ignored), content66, formatting, strict workspace/all-target Clippy, locked debug
+and release builds, offline all-target compilation, declaration/hash audit and
+all22 Python checks pass. The first Clippy visibility failure is retained.
+After the three technical-summary closures, all22 Python checks and roadmap
+synchronization pass again. [Metadata recheck](readiness-checks-retry/post-checklist-validation.json).
+
+The frozen main release SHA256 is6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b,
+with748 selected source/config/content records and manifest684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50.
+The separate main test executable is frozen too. [Artifact receipt](pavement-binary.json).
+Matched gated/ungated release labs each execute18 rows; every non-timing field
+matches and all states are finite. This verifies observer passivity, not the
+failing high-speed bound. [Comparison](physics/pavement-observer-passivity/comparison.json).
+All native14 revision3 cases remain pending at this checkpoint. The compatibility
+experiment runs only in a private checkout and cannot substitute for main proof.

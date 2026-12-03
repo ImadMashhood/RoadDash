@@ -1,0 +1,47 @@
+{
+  "artifact": {
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+    "sha256": "044d38c7a8f04432360f8f01dfddc4a5779517c4f7e15497aee53c7357743175",
+    "build_command": "cargo test --locked --lib --no-run --message-format=json",
+    "build_log": "/tmp/epic01-readiness-lib-build.jsonl",
+    "source_head_before": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+    "working_tree_observers_and_warmup": "uncommitted; main checkout, no private experiment binary"
+  },
+  "commands": [
+    {
+      "key": "anchor-peak",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "overrides": {
+        "ROADDASH_CAPTURE_LAB_ANCHOR_PEAK": "1"
+      },
+      "log": "anchor-peak.txt",
+      "log_sha256": "82c109c449a8b08f32c7424506bfacec3c7fa9859ed7bcd2192b86e55019065d",
+      "test_artifact_sha256": "044d38c7a8f04432360f8f01dfddc4a5779517c4f7e15497aee53c7357743175"
+    },
+    {
+      "key": "city-identities",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "world_gen::hills::city_slice::tests::city_selection_identity_inspection_reports_actual_factory_ids",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "overrides": {
+        "ROADDASH_CITY_IDENTITY_OUT": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/physics/readiness-peak/actual-city-identity.json"
+      },
+      "log": "city-identities.txt",
+      "log_sha256": "bf790c3b1e132340796e7df5bcd88e3d0a7b7b53c4fc346fb4bf5e9dfcdbfdfa",
+      "test_artifact_sha256": "044d38c7a8f04432360f8f01dfddc4a5779517c4f7e15497aee53c7357743175"
+    }
+  ],
+  "limits": "Passive diagnostics and source inspection only. The original #68 failure remains; no native/solver/performance cause or task completion inferred."
+}

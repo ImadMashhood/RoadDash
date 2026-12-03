@@ -773,11 +773,12 @@ pub fn recover(
     time: Res<Time<Fixed>>,
     mut race: ResMut<Race>,
     mut controls: ResMut<crate::controls::Controls>,
-    (tuning, adapter, police, network_inputs): (
+    (tuning, adapter, police, network_inputs, clock): (
         Res<RecoveryTuning>,
         Res<crate::vehicle::VehiclePhysicsAdapter>,
         Res<crate::police::Police>,
         Option<Res<crate::online::AuthorityInputs>>,
+        Option<Res<crate::runtime::SimulationClock>>,
     ),
     cameras: Query<&GlobalTransform, With<Camera3d>>,
     mut profile: ResMut<crate::game::Profile>,
@@ -883,8 +884,12 @@ pub fn recover(
                             owner,
                             &recovery,
                             &nav_owned,
-                            race.elapsed,
-                            time.elapsed_secs_f64(),
+                            terminal_snapshot::Observation {
+                                race_elapsed: race.elapsed,
+                                fixed_elapsed: time.elapsed_secs_f64(),
+                                fixed_tick: clock.as_ref().map(|clock| clock.ticks),
+                                torso: torso_pos,
+                            },
                         );
                     }
                     // An enclosed invalid placement cannot be repaired by a

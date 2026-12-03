@@ -1,0 +1,10 @@
+{
+  "kind": "Curated immutable-text parser/summary; original complete anchor-trace.txt retained unmodified",
+  "source_log": "anchor-trace.txt",
+  "files": {
+    "anchor-trace.txt": "f0fa62d2bdde3fd7f6ee8349acd5c1960a6e211cd427db8866651f2e30a0551b",
+    "parse_joint_phases.py": "7b0a0b8b99b41de930e0f336a56e9f40f8a02d66c121d95b516c28697dc411e2",
+    "phase-summary.json": "39d602a7e6787ddee95f4ae14601f0d4ab68fa13e1f04efdf0e1ef75d417b7fe"
+  },
+  "parser_validation": "Synthetic two-scenario/missing-delimiter/clamp/truncation assertions passed; actual log2markers208rows0parse-errors. No physical test/build executed by parser author."
+}

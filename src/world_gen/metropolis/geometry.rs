@@ -171,6 +171,24 @@ impl PavementHeights {
             .max_by(f32::total_cmp)
     }
 }
+/// Immutable support from this generated scene's actual road/sidewalk triangle
+/// batches. Clones share the same index; sampling has no allocation. Regeneration
+/// replaces the resource and releases the old Arc after its last owner drops.
+#[derive(Resource, Clone)]
+pub struct PavementSupport {
+    heights: std::sync::Arc<PavementHeights>,
+    hills: bool,
+}
+impl PavementSupport {
+    pub(crate) fn height(&self, point: Vec2) -> Option<f32> {
+        if self.hills {
+            self.heights.height(point)
+        } else {
+            None
+        }
+    }
+}
+
 /// Collision batches are keyed by gameplay semantics, independently of render
 /// materials. Keep every triangle and its winding; do not weld or simplify.
 #[derive(Default)]
@@ -289,6 +307,23 @@ pub fn spawn(
     m: &Metropolis,
     track: &Track,
 ) -> Census {
+    spawn_with_support(
+        commands, meshes, materials, images, facades, grass, m, track,
+    )
+    .0
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spawn_with_support(
+    commands: &mut Commands,
+    meshes: &mut Assets<Mesh>,
+    materials: &mut Assets<StandardMaterial>,
+    images: &mut Assets<Image>,
+    facades: &mut Assets<super::material::FacadeMaterial>,
+    grass: &mut Assets<grass_material::GrassMaterial>,
+    m: &Metropolis,
+    track: &Track,
+) -> (Census, PavementSupport) {
     let _load_span = crate::diagnostics::loading::Span::new("metro_geometry");
     let mut stage = crate::diagnostics::loading::Span::new("metro_materials");
     let (mut mats, facade) = textures(images, materials, facades);
@@ -651,6 +686,9 @@ pub fn spawn(
         source_layout_sha256: m.source_layout_sha256.clone(),
         ..default()
     };
+    // Read the final batches consumed below by both rendering and collision;
+    // do not reconstruct analytic height at a point between authored vertices.
+    let mut walking_heights = PavementHeights::default();
     let mut collision_batches: BTreeMap<(i32, i32, usize), CollisionBatch> = BTreeMap::new();
     for ((x, z, mat), mut batch) in batches {
         batch.surface_uvs(mat);
@@ -659,6 +697,15 @@ pub fn spawn(
             continue;
         }
         let origin = Vec3::new(x as f32 * 256., 0., z as f32 * 256.);
+        if track.is_hills() && (mat == 25 || mat == 26) {
+            for triangle in &batch.ix {
+                walking_heights.add(triangle.map(|i| {
+                    // Same local-origin subtraction and world transform as the
+                    // generated render mesh and resident collision triangles.
+                    (Vec3::from_array(batch.p[i as usize]) - origin) + origin
+                }));
+            }
+        }
         census.render_triangles += batch.ix.len();
         census.chunks += 1;
         let mut entity = commands.spawn((
@@ -687,6 +734,11 @@ pub fn spawn(
             census.collision_triangles += batch.ix.len();
         }
     }
+    let walking_support = PavementSupport {
+        heights: std::sync::Arc::new(walking_heights),
+        hills: track.is_hills(),
+    };
+    commands.insert_resource(walking_support.clone());
     census.static_collision_batches = collision_batches.len();
     drop(stage);
     stage = crate::diagnostics::loading::Span::new("metro_collision");
@@ -733,7 +785,7 @@ pub fn spawn(
         landscape::spawn(commands, meshes, grass, track, &mut census, &mats[27]);
     }
     drop(stage);
-    census
+    (census, walking_support)
 }
 
 #[cfg(test)]

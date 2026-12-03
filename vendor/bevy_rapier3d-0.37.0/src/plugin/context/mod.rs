@@ -1,3 +1,4 @@
+// RoadDash: opt-in passive serial joint-phase diagnostics; physics algorithm unchanged.
 //! These are components used and modified during a simulation frame.
 
 pub mod systemparams;
@@ -46,8 +47,8 @@ use std::ops::Range;
 
 #[cfg(doc)]
 use crate::prelude::{
-    systemparams::{RapierContext, ReadRapierContext},
     ImpulseJoint, KinematicMultibodyJoint, MultibodyJoint, RevoluteJoint, TypedJoint,
+    systemparams::{RapierContext, ReadRapierContext},
 };
 
 /// Difference between simulation and rendering time
@@ -2328,7 +2329,15 @@ impl RapierContextSimulation {
                     0
                 };
 
-                for _ in 0..num_substeps {
+                for diagnostic_substep in 0..num_substeps {
+                    // RoadDash passive trace: label only; no physics argument changes.
+                    let _diagnostic_guard =
+                        rapier::pipeline::diagnostic_trace::begin_adapter_substep(
+                            time.elapsed().as_nanos(),
+                            time.delta().as_nanos(),
+                            diagnostic_substep,
+                            num_substeps,
+                        );
                     self.step_once(
                         simulation_mode,
                         gravity,

@@ -1,3 +1,4 @@
+// RoadDash: opt-in passive serial joint-phase diagnostics; physics algorithm unchanged.
 //! Structure for combining the various physics components to perform an actual simulation.
 
 #[cfg(feature = "alloc")]
@@ -43,3 +44,8 @@ mod user_changes;
 
 #[cfg(all(feature = "debug-render", feature = "alloc"))]
 mod debug_render_pipeline;
+
+/// RoadDash opt-in passive serial phase observations (no physics writes).
+#[cfg(all(feature = "alloc", feature = "std"))]
+#[doc(hidden)]
+pub mod diagnostic_trace;

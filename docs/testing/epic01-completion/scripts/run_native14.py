@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 
+PREPARATION_REVISION = 3
 DEFAULT_ROOT = Path('/home/imad/Documents/ChatGPT/RoadRash')
 CASES = ['human-hit60', 'human-hit120', 'human-near60', 'human-near120',
          'health-bike', 'health-rider', 'health-river']
@@ -94,8 +95,113 @@ def acknowledge(report, expected, failures):
     return acks
 
 
+def check_preparation(report, human, failures):
+    """Independently validate exported warm-up evidence; never invent counts."""
+    warmup = report.get('preparation_query_warmup')
+    if not isinstance(warmup, dict):
+        failures.append('missing_preparation_query_warmup')
+        return
+    require = lambda condition, name: failures.append(name) if not condition else None
+    require(warmup.get('ready') is True and warmup.get('error') is None,
+            'query_warmup_not_ready_or_error')
+    require(type(warmup.get('countdown_start_requests')) is int
+            and warmup['countdown_start_requests'] == 1, 'countdown_not_started_exactly_once')
+    require(integer(warmup.get('render_polls')) and warmup['render_polls'] >= 2,
+            'missing_separate_preparation_wait_poll')
+    before, after = warmup.get('requested_fixed_elapsed'), warmup.get('completed_fixed_elapsed')
+    require(number(before) and before >= 0 and number(after) and after > before,
+            'completed_fixed_time_did_not_advance')
+    requested, completed = warmup.get('requested_sim_tick'), warmup.get('completed_sim_tick')
+    require(integer(requested) and integer(completed) and completed > requested,
+            'completed_native_sim_tick_did_not_advance')
+    require(number(warmup.get('initial_race_elapsed')) and warmup['initial_race_elapsed'] == 0
+            and number(warmup.get('completed_race_elapsed')) and warmup['completed_race_elapsed'] == 0,
+            'preparation_did_not_preserve_race_elapsed_zero')
+    initial, final = warmup.get('initial_countdown'), warmup.get('completed_countdown')
+    require(number(initial) and initial > 0 and number(final) and 0 < final <= initial,
+            'normal_countdown_not_preserved')
+    require(integer(warmup.get('active_physics_contexts')) and warmup['active_physics_contexts'] > 0,
+            'no_active_physics_context_after_preparation')
+    if human:
+        isolation = report.get('preparation_actor_isolation')
+        if not isinstance(isolation, dict):
+            failures.append('missing_actor_preparation_isolation')
+            return
+        tick = isolation.get('tick')
+        require(integer(tick) and integer(requested) and tick == requested,
+                'isolation_not_before_same_countdown_request')
+        roots, total = isolation.get('retired_roots'), isolation.get('retired_entities_including_descendants')
+        require(integer(roots) and roots > 0 and integer(total) and total >= roots,
+                'invalid_or_missing_retired_actor_counts')
+        ids = isolation.get('first32_retired_entity_ids')
+        require(isinstance(ids, list) and integer(total) and len(ids) == min(32, total)
+                and all(integer(entity) for entity in ids) and len(set(ids)) == len(ids),
+                'invalid_bounded_retired_entity_witness')
+        require(isolation.get('ordinary_backend_removals_synced') is True,
+                'retired_backend_handles_not_reported_removed')
+        samples = [row for row in report.get('samples', []) if integer(row.get('tick'))]
+        require(bool(samples) and integer(completed) and samples[0]['tick'] >= completed,
+                'human_measurement_precedes_completed_preparation')
+    else:
+        captures = report.get('captures')
+        initial_capture = next((row for row in captures if row.get('label') == 'initial'), None) if isinstance(captures, list) else None
+        require(isinstance(initial_capture, dict) and integer(initial_capture.get('tick'))
+                and integer(completed) and initial_capture['tick'] >= completed,
+                'health_initial_setup_precedes_completed_preparation')
+        require(integer(report.get('terminal_tick')) and integer(completed)
+                and report['terminal_tick'] > completed, 'health_terminal_precedes_armed_experiment')
+
+
+def check_body_preflight(report, failures):
+    """Validate exported endpoint witnesses; full-path enforcement stays in Rust."""
+    rows = report.get('preflight')
+    if not isinstance(rows, list) or not rows or not all(isinstance(row, dict) for row in rows):
+        failures.append('missing_or_malformed_body_preflight')
+        return
+    require = lambda condition, name: failures.append(name) if not condition else None
+    require(not any(any(key in row for key in ('failed_preflight', 'walking_volume_segment',
+                'static_intersections_max8', 'support_ray_origin')) for row in rows),
+            'preflight_contains_failure_diagnostics')
+    volumes = [row for row in rows if 'walking_volume_sample' in row]
+    require(len(volumes) == 2 and {row.get('walking_volume_sample') for row in volumes
+            if integer(row.get('walking_volume_sample'))} == {0, 60},
+            'missing_full_factory_body_endpoint_witnesses')
+    bounds = []
+    for row in volumes:
+        require(row.get('full_factory_body_static_clear') is True and row.get('supported') is True,
+                'full_factory_body_endpoint_not_clear_and_supported')
+        require(vector(row.get('position')), 'invalid_full_factory_body_endpoint_position')
+        value = row.get('actual_factory_local_bounds')
+        valid = (isinstance(value, list) and len(value) == 2 and all(vector(v) for v in value)
+                 and all(value[0][i] < value[1][i] for i in range(3)))
+        require(valid, 'invalid_actual_factory_bounds')
+        if valid:
+            bounds.append(value)
+    require(len(bounds) == 2 and bounds[0] == bounds[1], 'inconsistent_actual_factory_bounds')
+    normal_min = f32(1 / math.sqrt(2))
+    for kind, key, endpoints in [('bike', 'sample', None), ('walking', 'walking_sample', {0, 60})]:
+        witnesses = [row for row in rows if key in row]
+        indices = {row[key] for row in witnesses if integer(row[key])}
+        expected = endpoints if endpoints is not None else ({0, max(indices)} if indices else set())
+        require(len(witnesses) == 8 and len(indices) == 2 and indices == expected,
+                'missing_'+kind+'_endpoint_support_witnesses')
+        for index in expected:
+            group = [row for row in witnesses if row.get(key) == index]
+            require(len(group) == 4 and all(integer(row.get('support')) and vector(row.get('point'))
+                    and vector(row.get('normal')) and row['normal'][1] >= normal_min for row in group),
+                    'invalid_'+kind+'_support_witnesses')
+            if kind == 'bike':
+                corners = [row.get('corner') for row in group]
+                require(all(isinstance(corner, list) and len(corner) == 2 and all(number(v) for v in corner)
+                            for corner in corners)
+                        and len({tuple(corner) for corner in corners if isinstance(corner, list)
+                                 and len(corner) == 2 and all(number(v) for v in corner)}) == 4,
+                        'invalid_or_duplicate_bike_support_corners')
+
+
 def check_human(report, spec):
     failures = []
+    check_preparation(report, True, failures)
     expected_near = 'near' in spec['case']
     expected_speed = f32(f32(120 if spec['case'].endswith('120') else 60) / f32(3.6))
     require = lambda condition, name: failures.append(name) if not condition else None
@@ -105,7 +211,7 @@ def check_human(report, spec):
     require(report.get('passed') is True and report.get('error') is None, 'module_predicate_failed')
     require(report.get('finite') is True, 'nonfinite_module_state')
     require(report.get('foreign_count') == 0, 'foreign_contact_attribution')
-    require(isinstance(report.get('preflight'), list) and len(report['preflight']) > 0, 'missing_supported_preflight')
+    check_body_preflight(report, failures)
     require(number(report.get('walked_m')) and report['walked_m'] > 0, 'no_real_target_walking')
     require(integer(report.get('actual_supported_ticks')) and report['actual_supported_ticks'] > 0, 'no_supported_bike_ticks')
     require(report.get('clearance_query_error') is None, 'clearance_query_error')
@@ -140,6 +246,7 @@ def check_human(report, spec):
 
 def check_health(report, spec):
     failures = []
+    check_preparation(report, False, failures)
     require = lambda condition, name: failures.append(name) if not condition else None
     cause = spec['case'].split('-')[1].title()
     initial = report.get('initial') or {}
@@ -234,8 +341,13 @@ def main():
     root = args.root.resolve()
     if not re.fullmatch(r'[A-Za-z0-9_.-]+', args.tag):
         parser.error('simple unique tag required')
-    preparation = dict(preparation_only=True, release_status='not built/frozen by this runner', plan=PLAN,
+    preparation = dict(preparation_revision=PREPARATION_REVISION, runner_sha256=digest(Path(__file__)), all_native_cases_pending_for_revision=True, preparation_only=True, release_status='not built/frozen by this runner', plan=PLAN,
                        native_processes=14, per_case_timeout_seconds=120, fail_fast=True,
+                       preparation_contract=dict(warmup='ready; exactly one Countdown start; advancing fixed time/native sim tick; elapsed0 before/after; active context; completed before armed setup',
+                           human_isolation='same request tick; positive coherent retired counts; bounded unique ID witness; ordinary backend removals synced',
+                           human_body_preflight='Two clear/supported full factory endpoint volumes with finite consistent bounds, plus bike/walker endpoint support witnesses; reject failure diagnostics',
+                           body_preflight_limit='Frozen source enforces all61 walking poses and every full-shape segment; wrapper validates exported endpoints and cannot replay backend geometry.',
+                           source_enforced_limits='Exactly-once isolation is enforced by frozen producer Option guard. No isolation-call count or per-handle backend snapshot is exported; wrapper does not fabricate either.'),
                        inherited_roaddash_overrides='all removed',
                        explicit_settings=dict(track='hills', vehicle='dynamic', seed=25, quality='high', DHT=False, UPNP=False, terminal_only_failure_capture=True),
                        isolation='unique per-process raw working directory, save directory, settings file and performance log directory',
@@ -267,7 +379,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     script = Path(__file__).resolve()
     (out/'runner.py').write_bytes(script.read_bytes())
-    manifest = dict(source_commit=args.source_commit, observed_git_head=subprocess.check_output(
+    manifest = dict(preparation_revision=PREPARATION_REVISION, preparation_contract=preparation['preparation_contract'], source_commit=args.source_commit, observed_git_head=subprocess.check_output(
                         ['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
                     source_files=files, source_manifest_sha256=source_sha,
                     binary=str(binary), binary_sha256=args.sha256, runner_sha256=digest(script),
@@ -362,7 +474,9 @@ def main():
         after_source, after_binary = source_snapshot(root)[1], digest(binary)
         if after_source != source_sha or after_binary != args.sha256:
             failures.append('frozen_source_or_binary_changed_during_case')
-        receipt = dict(case=spec['case'], rig=spec['rig'], key=spec['key'], command=command,
+        preparation_failures = []
+        check_preparation(report, spec['case'].startswith('human-'), preparation_failures)
+        receipt = dict(preparation_contract_passed=not preparation_failures, preparation_validation_failures=preparation_failures, preparation_revision=PREPARATION_REVISION, preparation_query_warmup=report.get('preparation_query_warmup'), preparation_actor_isolation=report.get('preparation_actor_isolation'), case=spec['case'], rig=spec['rig'], key=spec['key'], command=command,
                        source_commit=args.source_commit, source_manifest_sha256_before=source_sha,
                        source_manifest_sha256_after=after_source, binary_sha256_before=args.sha256,
                        binary_sha256_after=after_binary, raw_folder=str(raw.relative_to(root)),

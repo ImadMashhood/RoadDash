@@ -1,3 +1,4 @@
+// RoadDash: opt-in cast-result observations only; existing queries/decisions unchanged.
 //! Sweep machinery of the continuous-collision pass: fast-collider descriptions,
 //! per-pair time-of-impact casts (proxy sweeps + nonlinear fallback),
 //! and the per-body continuous solve.
@@ -328,6 +329,8 @@ fn cast_collider_pair(
     is_pseudo: bool,
 ) -> Option<Real> {
     let target_pose = target_collider_pose(co2, rb2);
+    #[cfg(feature = "std")]
+    crate::pipeline::diagnostic_trace::cast_target_pose(&target_pose);
 
     let sub_shapes: &[FastSubShape] = match &fast.kind {
         FastShapeKind::Convex(sub) => core::slice::from_ref(sub),
@@ -436,6 +439,17 @@ fn cast_sub_shape(
         }
     };
 
+    #[cfg(feature = "std")]
+    crate::pipeline::diagnostic_trace::proxy_result(
+        &output,
+        max_fraction,
+        linear_slop,
+        is_pseudo,
+        match target {
+            TargetKind::Proxy(_) => "proxy",
+            TargetKind::Composite => "composite",
+        },
+    );
     if is_pseudo {
         // Any genuine impact counts (initial overlaps are filtered later by the endpoint
         // intersection re-check); `Separated` does not.
@@ -517,6 +531,8 @@ fn fallback_nonlinear_fraction(
         .ok()??;
 
     let fraction = hit.time_of_impact / dt;
+    #[cfg(feature = "std")]
+    crate::pipeline::diagnostic_trace::nonlinear_result(&hit, fraction, max_fraction, is_pseudo);
     if is_pseudo {
         (fraction <= max_fraction).then_some(fraction)
     } else {
@@ -554,6 +570,8 @@ pub(super) fn sweep_fast_body(
     let rb1 = &bodies[handle];
     let mut fraction: Real = 1.0;
     let mut pseudo_hits = Vec::new();
+    #[cfg(feature = "std")]
+    let mut diagnostic_winner = None;
 
     for ch1 in &rb1.colliders.0 {
         let co1 = &colliders[*ch1];
@@ -606,6 +624,21 @@ pub(super) fn sweep_fast_body(
             ) {
                 return;
             }
+            // Observe only this already selected query, without issuing another cast.
+            #[cfg(feature = "std")]
+            let diagnostic_cast = crate::pipeline::diagnostic_trace::begin_cast(
+                handle,
+                *ch1,
+                ch2,
+                fraction,
+                is_pseudo,
+                dt,
+                linear_slop,
+                &start,
+                &end,
+                co2,
+                rb2,
+            );
             if let Some(hit_fraction) = cast_collider_pair(
                 dispatcher,
                 &fast,
@@ -623,6 +656,14 @@ pub(super) fn sweep_fast_body(
                         fraction: hit_fraction,
                     });
                 } else {
+                    #[cfg(feature = "std")]
+                    {
+                        diagnostic_winner = crate::pipeline::diagnostic_trace::accepted_solid(
+                            &diagnostic_cast,
+                            fraction,
+                            hit_fraction,
+                        );
+                    }
                     fraction = hit_fraction;
                 }
             }
@@ -644,6 +685,8 @@ pub(super) fn sweep_fast_body(
         }
     }
 
+    #[cfg(feature = "std")]
+    crate::pipeline::diagnostic_trace::final_cast_winner(handle, fraction, diagnostic_winner);
     BodyContinuousResult {
         handle,
         fraction,

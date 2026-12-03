@@ -1,0 +1,17 @@
+
+running 1 test
+test world_gen::hills::city_slice::tests::every_retained_ordinary_city_walker_has_supported_clear_full_patrol ... CITY_WALKER_PATH_CLEAR Hills city metro-walker-051: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-071: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-105: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-125: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-160: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-179: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-214: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-250: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-286: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-340: 2 probes
+CITY_WALKER_PATH_CLEAR Hills city metro-walker-375: 2 probes
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 649 filtered out; finished in 8.45s
+

@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**276 verified tasks complete; 376 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**279 verified tasks complete; 373 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -227,8 +227,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 276 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 67 open |
+| [00](#part-00) | Completed and verified foundations | 279 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 64 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -261,6 +261,13 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](docs/testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
+- [x] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](docs/testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
+- [x] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](docs/testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
 
 
 
@@ -853,11 +860,11 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>67 remaining requirements — expand checklist</summary>
+<summary>64 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
-[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Eight definition requirements and AI-ENGAGE-01 are verified in Part 00; 72 epic requirements and the two separate physics blockers remain in Part 01. Default/offline application suites pass every test except the enabled high-speed anchor bound; strict feature checks and core/content tests pass. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
+[Continued Epic 01 implementation](docs/testing/epic01-completion/REPORT.md) adds typed authority events and current content IDs, real offline/netplay boundaries, quality presets, collision-clear stand-up admission, independent crash thresholds, renderer-free actor startup/lifecycle, separate race/traffic/perception systems and fixed-step transform invalidation. Eighteen of the original 81 Epic 01 requirements and the separate REG-STATIC-01 correction are verified in Part 00; 64 requirements remain in Part 01, including the reopened placement gate and the enabled ragdoll regression. Default/offline application suites pass every test except the enabled high-speed anchor bound; strict feature checks and core/content tests pass. Native and per-requirement exit gates remain open until their actual evidence passes. Rejected car/CCD experiments are not promoted.
 
 - [ ] **REG-RAGDOLL-01** Resolve the tracked wall-impact/high-speed ejection bounds regression. Reason: the locked workspace test remains red; part:01; dependencies: RFU-ENGINE-02 and accepted velocity muscles/baseline; acceptance: the existing `biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded` passes without weakening assertions or changing accepted rig behavior without user approval; verification: both-rig fixed-step/lab/native recovery and strict locked workspace checks. [Ticket #68](https://github.com/ImadMashhood/RoadDash/issues/68).
 
@@ -963,9 +970,6 @@ Part01 runtime review: measured vehicle contact observations and low-speed solid
 
 #### Carried-forward requirements — still unfinished
 
-- [ ] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-- [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-011** **Exit gate:** independent 60 Hz ticks are measured, both platform launches are verified, and the required CI matrix passes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P01-018** Obtain actual Windows and Fedora/NVIDIA native launch/input/audio receipts in addition to the CI build matrix; record the measured adapter and keep unmet hardware gates open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 - [ ] **P03-010** Run a ten-minute aggressive-turning soak without NaNs/tunneling/unexplained flips; record at least ten test rides and controller feedback. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).

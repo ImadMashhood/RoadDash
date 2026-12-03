@@ -1,3 +1,4 @@
+// RoadDash: opt-in passive serial joint-phase diagnostics; physics algorithm unchanged.
 //! The pipeline's inner step loop: CCD substepping and motion clamping, plus
 //! end-of-step advancement of bodies, colliders and broad-phase AABBs.
 
@@ -566,6 +567,17 @@ impl PhysicsPipeline {
             self.counters.custom.resume();
             self.interpolate_kinematic_velocities(&integration_parameters, islands, bodies);
             self.counters.custom.pause();
+            // RoadDash opt-in immutable SERIAL boundary observation.
+            #[cfg(feature = "std")]
+            crate::pipeline::diagnostic_trace::phase(
+                "pre_solver",
+                num_passes,
+                &integration_parameters,
+                bodies,
+                colliders,
+                impulse_joints,
+                narrow_phase,
+            );
             self.build_islands_and_solve_velocity_constraints(
                 gravity,
                 &integration_parameters,
@@ -579,6 +591,17 @@ impl PhysicsPipeline {
                 events,
             );
 
+            // RoadDash opt-in immutable SERIAL boundary observation.
+            #[cfg(feature = "std")]
+            crate::pipeline::diagnostic_trace::phase(
+                "post_solver_pre_ccd",
+                num_passes,
+                &integration_parameters,
+                bodies,
+                colliders,
+                impulse_joints,
+                narrow_phase,
+            );
             // If CCD is enabled, execute the CCD motion clamping.
             if ccd_is_enabled {
                 // The staged solver's body writeback already computed the post-solve CCD flags;
@@ -611,6 +634,17 @@ impl PhysicsPipeline {
                 }
             }
 
+            // RoadDash opt-in immutable SERIAL boundary observation.
+            #[cfg(feature = "std")]
+            crate::pipeline::diagnostic_trace::phase(
+                "post_ccd",
+                num_passes,
+                &integration_parameters,
+                bodies,
+                colliders,
+                impulse_joints,
+                narrow_phase,
+            );
             self.counters.stages.update_time.resume();
             // After the last pass, the AABBs predict the whole next step, not another pass.
             let prediction_parameters = if remaining_substeps > 0 {
@@ -619,6 +653,17 @@ impl PhysicsPipeline {
                 &step_parameters
             };
             self.advance_to_final_positions(prediction_parameters, islands, bodies, colliders);
+            // RoadDash opt-in immutable SERIAL boundary observation.
+            #[cfg(feature = "std")]
+            crate::pipeline::diagnostic_trace::phase(
+                "post_advance",
+                num_passes,
+                &integration_parameters,
+                bodies,
+                colliders,
+                impulse_joints,
+                narrow_phase,
+            );
             // Neutralize bodies whose integrated pose went non-finite before the remaining
             // CCD substeps can spread their velocities.
             self.quarantine.apply_end_step(bodies, colliders);

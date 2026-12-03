@@ -1,3 +1,4 @@
+// RoadDash: opt-in passive serial joint-phase diagnostics; physics algorithm unchanged.
 use crate::alloc_prelude::*;
 use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, SoftBodySet};
 use crate::geometry::{
@@ -338,12 +339,27 @@ impl CCDSolver {
         for result in results {
             if result.fraction < 1.0 {
                 let rb = bodies.index_mut_internal(result.handle);
+                // RoadDash passive trace; retains a pose only for the armed endpoints.
+                #[cfg(feature = "std")]
+                let diagnostic_before = crate::pipeline::diagnostic_trace::before_clamp(
+                    result.handle,
+                    &rb.pos.next_position,
+                );
                 let sweep = Sweep::from_poses(
                     &rb.pos.position,
                     &rb.pos.next_position,
                     rb.mprops.local_mprops.local_com,
                 );
                 rb.pos.next_position = sweep.transform_at(result.fraction);
+                #[cfg(feature = "std")]
+                if let Some(before) = diagnostic_before {
+                    crate::pipeline::diagnostic_trace::after_clamp(
+                        result.handle,
+                        result.fraction,
+                        &before,
+                        &rb.pos.next_position,
+                    );
+                }
             }
         }
     }

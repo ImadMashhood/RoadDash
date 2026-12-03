@@ -2,6 +2,7 @@
 use super::*;
 use bevy::ecs::system::RunSystemOnce;
 use serde::Serialize;
+mod peak_snapshot;
 #[derive(Clone, Copy)]
 pub enum Scenario {
     Drop,
@@ -279,6 +280,8 @@ fn measure_app(
     ticks: usize,
     mut observe: impl FnMut(usize, &mut App, &Measurement),
 ) -> Measurement {
+    let capture_anchor_peak = peak_snapshot::enabled();
+    let mut anchor_peak = None;
     let config = app.world().resource::<Settings>().config.clone();
     let fixed_executor = if std::env::var("ROADDASH_FIXED_EXECUTOR").as_deref() == Ok("multi") {
         "MultiThreaded"
@@ -396,6 +399,9 @@ fn measure_app(
                 let error = p
                     .transform_point(raw.local_anchor1())
                     .distance(t.transform_point(raw.local_anchor2()));
+                if capture_anchor_peak && error > result.max_anchor_error_m {
+                    anchor_peak = Some(peak_snapshot::capture(w, e, tick + 1, error));
+                }
                 result.max_anchor_error_m = result.max_anchor_error_m.max(error);
                 result.final_anchor_error_m = result.final_anchor_error_m.max(error);
                 let angles = coordinates(p.rotation.inverse() * t.rotation);
@@ -458,6 +464,9 @@ fn measure_app(
                 pilot.supported
             );
         }
+    }
+    if capture_anchor_peak {
+        peak_snapshot::emit(anchor_peak, &result);
     }
     result
 }

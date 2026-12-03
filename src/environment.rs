@@ -610,7 +610,15 @@ pub fn build(
                         .insert((Ground, crate::vehicle::RideableStep));
                 }
                 if i % 9 == 0 {
-                    spawn_pedestrian(commands, art, v + Vec3::Y * 0.2, r, d);
+                    spawn_grounded_pedestrian_patrol(
+                        commands,
+                        art,
+                        track,
+                        v + Vec3::Y * 0.2,
+                        r,
+                        d,
+                        12.,
+                    );
                 }
             }
         }
@@ -660,7 +668,9 @@ pub fn build(
                     true,
                 );
             }
-            PropKind::Pedestrian => spawn_pedestrian(commands, art, p, q, d),
+            PropKind::Pedestrian => {
+                spawn_grounded_pedestrian_patrol(commands, art, track, p, q, d, 12.);
+            }
             PropKind::Cow => {
                 spawn_cow(commands, art, p.with_y(track.terrain_height(p.x, p.z)), q);
             }
@@ -841,6 +851,74 @@ pub(crate) fn spawn_cow(commands: &mut Commands, art: &Art, p: Vec3, q: Quat) ->
     crate::runtime::attach_visuals(commands, root, &parts);
     root
 }
+/// Generic walking support uses the resident Hills road/shoulder/terrain
+/// surface. Other maps retain their existing patrol height and skin offset.
+pub(crate) fn pedestrian_floor(track: &Track, p: Vec3) -> f32 {
+    let floor = if track.is_hills() {
+        crate::world_gen::hills::crossing_support(track, p)
+    } else {
+        track.terrain_height(p.x, p.z)
+    };
+    floor
+        + if track.earthworks.is_some() {
+            0.04
+        } else {
+            0.2
+        }
+}
+pub(crate) fn pedestrian_floor_with_support(
+    track: &Track,
+    p: Vec3,
+    pavement: Option<&crate::world_gen::metropolis::geometry::PavementSupport>,
+) -> f32 {
+    let resident = pedestrian_floor(track, p);
+    if track.is_hills() {
+        pavement
+            .and_then(|support| support.height(p.xz()))
+            .map_or(resident, |height| {
+                resident.max(
+                    height
+                        + if track.earthworks.is_some() {
+                            0.04
+                        } else {
+                            0.2
+                        },
+                )
+            })
+    } else {
+        resident
+    }
+}
+/// Track-aware generic spawn only. Authored crossings/cowboys retain the raw
+/// factory contract and their dedicated support paths.
+pub(crate) fn spawn_grounded_pedestrian_patrol(
+    commands: &mut Commands,
+    art: &Art,
+    track: &Track,
+    p: Vec3,
+    q: Quat,
+    seed: f32,
+    extent: f32,
+) -> Entity {
+    spawn_grounded_pedestrian_patrol_with_support(commands, art, track, p, q, seed, extent, None)
+}
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spawn_grounded_pedestrian_patrol_with_support(
+    commands: &mut Commands,
+    art: &Art,
+    track: &Track,
+    mut p: Vec3,
+    q: Quat,
+    seed: f32,
+    extent: f32,
+    pavement: Option<&crate::world_gen::metropolis::geometry::PavementSupport>,
+) -> Entity {
+    if track.is_hills() {
+        p.y = pedestrian_floor_with_support(track, p, pavement);
+    }
+    spawn_pedestrian_patrol(commands, art, p, q, seed, extent)
+}
+
 pub(crate) fn spawn_pedestrian(commands: &mut Commands, art: &Art, p: Vec3, q: Quat, seed: f32) {
     spawn_pedestrian_patrol(commands, art, p, q, seed, 12.);
 }
@@ -920,6 +998,7 @@ pub(crate) fn spawn_pedestrian_patrol(
 pub fn patrol(
     race: Res<Race>,
     track: Res<Track>,
+    pavement: Option<Res<crate::world_gen::metropolis::geometry::PavementSupport>>,
     mut actors: Query<
         (
             &Patrol,
@@ -928,6 +1007,7 @@ pub fn patrol(
             Has<crate::world_gen::hills::HillsCowboy>,
             Has<crate::world_gen::hills::wildlife::CrossingCow>,
             Option<&crate::world_gen::hills::wildlife::CrossingGround>,
+            Has<Pedestrian>,
         ),
         (
             Without<ColliderDisabled>,
@@ -939,7 +1019,7 @@ pub fn patrol(
     if race.phase != Phase::Racing {
         return;
     }
-    for (path, mut t, car, cowboy, crossing_cow, crossing_ground) in &mut actors {
+    for (path, mut t, car, cowboy, crossing_cow, crossing_ground, pedestrian) in &mut actors {
         let phase = (race.elapsed * path.speed / path.extent + path.phase).rem_euclid(4.0);
         let f = if path.one_way {
             phase.rem_euclid(2.0) - 1.0
@@ -954,6 +1034,8 @@ pub fn patrol(
             t.translation.y = ground.at(f) + 0.015;
         } else if cowboy || crossing_cow {
             t.translation.y = crate::world_gen::hills::crossing_support(&track, p) + 0.015;
+        } else if pedestrian && track.is_hills() {
+            t.translation.y = pedestrian_floor_with_support(&track, p, pavement.as_deref());
         } else if car.is_none() {
             t.translation.y = track.terrain_height(p.x, p.z)
                 + if track.earthworks.is_some() {

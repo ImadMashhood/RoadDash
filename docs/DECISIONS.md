@@ -5887,3 +5887,69 @@ unchanged and explicitly label its missing timestamp. Counts and truncations
 are explicit; omitted mesh payloads are not invented provenance or absence proof.
 Do not infer grounding from an airborne ray or stale controller boolean. No
 grounding/admission correction is promoted from this diagnostic alone.
+
+## ADR250 — Warm native queries through the ordinary Countdown (2026-12-03)
+
+The first e088 human fixture rejects support before launching. A matching real
+scene reproduces1079 registered Ground colliders with a cold Garage broad phase;
+all rays miss. The identical path/filter/ray passes after the existing Countdown
+clock enables an ordinary physics step. Treat this as fixture readiness, not
+missing pavement. Shared native preparation starts Countdown once, waits for
+FixedPostUpdate completion, and cannot advance on zero-tick render frames.
+Human isolation happens once before that sync; retired backend handles must be
+gone, and genuinely live foreign obstacles remain in preflight. Health river
+clearance uses the same readiness. No manual backend stepping, query widening,
+repeated candidate search, production clock or gameplay-policy change.
+
+Supplementary opt-in observers may measure native world views and exact lab
+anchor peaks without certifying art/feel/performance or changing physics. The
+world camera can trigger existing crossing interest policy, so its evidence is
+camera-assisted, not ordinary traversal. The lab captures the existing maximum
+without changing public Measurement fields or thresholds. Raw CCD activity is
+not proof of a hard-CCD solve. A cfg(test)-only content trace reports actual
+source IDs; it does not relabel the unmet alternating-density gate as complete.
+
+## ADR251 — Measure the CCD boundary and ground generic Hills walkers (2026-12-03)
+
+The opt-in immutable serial trace identifies the #68 peak's creation at fixed67,
+adapter substep3: post-solver ankle error is0.0000269m; the actual foot-body CCD
+fraction0.39739984 changes its next pose and leaves0.16175804m error. Position
+commit and final ECS agree. The installed Rapier0.36 intentionally sweeps fast
+Dynamic bodies against Fixed targets even when the broader bullet flag is off;
+Rapier0.31 required that flag. Soft prediction is a separate contact mechanism.
+This is a measured migration difference, not permission to disable protection,
+change flags or relax any of the38 physical guards. Observe the winning cast
+and existing witness/status before attributing a geometric error. Preserve the
+old peak and full strict-test failure, and compare gated/ungated lab outcomes.
+
+A separate actual-factory overlap control shows the native walking target
+intersecting the resident road TriMesh both initially and after ordinary patrol.
+Footprint rays alone miss this invalid full-body placement. Generic Hills
+pedestrian floor selection will share the existing resident crossing support
+with its native authored setup, retain the existing walking skin offset, and
+validate the complete path volume including Ground. Preserve specially authored
+CrossingWalker/cowboy paths, legacy maps, shapes and physics. This corrects a
+real source floor mismatch; an initial-only fixture height override would not.
+Native impact/near-miss acceptance remains open until actual runs and review.
+
+
+## ADR252 — Share exact pavement support and preserve constant-rotation sweeps (2026-12-03)
+
+The initial resident-only floor correction passes the raised-road control but
+actual full-city tests expose eight4–8cm sidewalk penetrations. Generate one
+immutable Arc-backed support index from the same final road/sidewalk batch
+triangles, including the same local-origin round trip, and share it between
+initial ordinary walker placement and persistent Patrol. Rebuild/replace it with
+the scene; do not use global scene state, per-frame content reconstruction or
+new offsets. Legacy maps and the three special crossings retain their paths.
+The max of resident and covered pavement support keeps fallback outside coverage.
+No generated geometry, material, collider or facade proxy appearance changes.
+
+Exact unchanged-rotation corridors expose immediate nonlinear-query hits while
+the same full-shape/filter continuous translation casts are clear. Use exact
+translation queries for equal endpoint rotations; retain nonlinear queries when
+rotation changes, Ground, real obstacle positives and actual dynamic clearance.
+Do not treat sampled endpoint clearance as a continuous proof or claim a vendor
+root cause from the disagreement. Preserve the original red diagnostic and
+all strict full-body checks. Six focused cases now pass; final full/native
+acceptance remains a separate gate. No new roadmap requirement is introduced.

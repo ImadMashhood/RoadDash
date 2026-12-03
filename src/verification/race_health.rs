@@ -43,6 +43,7 @@ struct Trial {
     done: bool,
 }
 pub(crate) fn install(app: &mut App) {
+    super::query_warmup::install(app);
     let cause = match std::env::var("ROADDASH_NATIVE_ACCEPTANCE").as_deref() {
         Ok("health-bike") => WasteCause::Bike,
         Ok("health-rider") => WasteCause::Rider,
@@ -231,6 +232,19 @@ fn review(world: &mut World) {
         if s.renders < 30 {
             world.insert_resource(s);
             return;
+        }
+        match super::query_warmup::ready(world) {
+            Ok(true) => {}
+            Ok(false) => {
+                world.insert_resource(s);
+                return;
+            }
+            Err(error) => {
+                s.error = Some(error);
+                finish(world, &mut s);
+                world.insert_resource(s);
+                return;
+            }
         }
         let setup = initialize(world, &mut s);
         if let Err(error) = setup {
@@ -526,7 +540,8 @@ fn finish(world: &mut World, s: &mut Trial) {
         "real_keyboard_retry_render":s.retry_press,"retry_release":s.retry_release,
         "reset100_100_and_cleanup":s.reset_seen,"post_retry_clean_checks":s.post_retry_clean_checks,
         "final_retry_clean":s.final_retry_clean,"captures":s.captures,
-        "screenshot_acknowledgements":s.capture_acknowledgements,"capture_wait_render_frames":s.capture_wait_renders,"samples":s.samples});
+        "screenshot_acknowledgements":s.capture_acknowledgements,"capture_wait_render_frames":s.capture_wait_renders,"samples":s.samples,
+        "preparation_query_warmup":world.get_resource::<super::query_warmup::QueryWarmup>()});
     std::fs::write(
         "race-health-native.json",
         serde_json::to_vec_pretty(&report).unwrap(),

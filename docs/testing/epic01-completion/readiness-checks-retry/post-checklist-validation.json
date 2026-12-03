@@ -1,0 +1,17 @@
+{
+  "python_command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_audit",
+    "test_roadmap",
+    "test_world_inputs",
+    "test_racer_ai_checks"
+  ],
+  "python_exit": 0,
+  "python_log": "post-checklist-python.txt",
+  "python_log_sha256": "16d42a4f8a949e0d8d6d95b32f0f114566457513281744ec6582f10ec1b52957",
+  "sync_exit": 0,
+  "sync_output": "Canonical README / progress / TODO IDs and states match\n",
+  "scope": "README/placement/progress updated together for RIGHTS-006/008/009 after full code checks; no simulation source change"
+}

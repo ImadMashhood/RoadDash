@@ -778,6 +778,12 @@ pending terrain and crossing verification gates.
 
 <details><summary>Completed and verified tasks</summary>
 
+- [x] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
+- [x] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
+- [x] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). Technical feature summary verified; human/overall exit gates remain separate. [Exact evidence](testing/epic01-completion/TECHNICAL_SESSIONS.md).
+
 - [x] **HILLS-ESCAPE-RETRY-01** Return an unavailable escape to the ordinary race planner so a stalled rider can resume driving when traffic clears. This Part 01 task builds on HILLS-VERGE-ESCAPE-01 and traffic snapshots. Verify that a failed escape yields control and replay a queued racer in a native session. [Stopped semitrailer and rider log](testing/hills-slope-infill/REPORT.md). [Earlier evidence](testing/hills-contact-and-scenery/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). Verified: physical rear-truck red/green and same-binary complementary native matrix cover ordinary hold when all three routes are unavailable, later resumption and contact-free flow. The original open-rear receipt retains raw passed=false solely for missing negative coverage; the additive sealed case strictly passes all six coverage snapshots. [Matrix](testing/epic01-completion/ai/sealed3ff-targeted-native/matrix.json). Synthetic initial placement is not an exact missing historical snapshot.
 
 - [x] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). CI extension verified on actual source9c/a86 Windows and Linux builds: full linking, content/world/license audits and workspace-wide checks execute correctly. The enabled #68 failure and subsequent trap regression keep overall CI/Part01 acceptance open; P01-011 and migration acceptance remain separate. [CI receipt](testing/epic01-completion/ci-source9c-final.json).
@@ -1443,12 +1449,6 @@ pending terrain and crossing verification gates.
 - [ ] **V2-01-007** Compare the reference crash/control code and evaluate bounded physics changes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **V2-01-008** Exit gate: accept corrections before authoring motion. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **RIGHTS-006** Sessions 01-02: workspace, CI, debug metrics, clean Fedora scene. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **P01-011** **Exit gate:** independent 60 Hz ticks are measured, both platform launches are verified, and the required CI matrix passes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 

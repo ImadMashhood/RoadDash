@@ -1,0 +1,38 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+  "binary_sha256": "eeb5d9f1e473775dfbb22fb459d2bc384b94789afeb0223126f713691d00bc87",
+  "started_utc": "2026-12-03T11:35:54.267223+00:00",
+  "runs": [
+    {
+      "label": "near-bike",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "verification::actor_contacts::tests::near_bike_ground_sweep_records_exact_contact_and_linear_control",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "ran_exactly_one": true,
+      "log": "near-bike.txt",
+      "log_sha256": "7e5d78693baba6142a593b6239b5c7355db53b61d5c8ba282fa32391c5f8c2ac"
+    },
+    {
+      "label": "city-contacts",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "world_gen::hills::city_slice::tests::every_retained_ordinary_city_walker_has_supported_clear_full_patrol",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "expected_exit": 101,
+      "ran_exactly_one": true,
+      "log": "city-contacts.txt",
+      "log_sha256": "64bd4e68fd27c0d7f88a8f9ea22b8a0d3687ac66ee22515d3d51e47c3149c177"
+    }
+  ],
+  "limits": "Diagnostic-only build; original strict failures retained; not final frozen source acceptance."
+}

@@ -1605,3 +1605,22 @@ PERF-ALLMAP-01 (2026-11-17): exact route queries and conservative ready-scene ow
 
 
 2026-12-01 reconciliation: the menu-tour fixture failure is resolved by explicitly opting its test into flyover mode; polished art remains the default. The two current locked-workspace failures are tracked as REG-RAGDOLL-01 ([#68](https://github.com/ImadMashhood/RoadDash/issues/68)) and REG-STATIC-01 ([#83](https://github.com/ImadMashhood/RoadDash/issues/83)). Their assertions remain enabled.
+
+
+2026-12-03 Epic01 branch reconciliation: REG-STATIC-01 is verified on the focused
+branch; the strict workspace suite still fails the enabled #68 high-speed ankle
+bound. Final ECS/backend anchors agree at0.1617580354m; the responsible solver
+phase remains under investigation. FOOT-SPAWN-01 is reopened after a supported
+neighbor false rejection; the simple reorder is rejected because it also admits
+an airborne negative. The first e088 native contact fixture failed before setup
+on a cold Garage query pipeline; ordinary Countdown readiness is corrected in
+source and awaits the new native matrix. Windows hardware/controller checks
+were excluded by the user, not passed. [Current evidence](testing/epic01-completion/REPORT.md).
+
+2026-12-03 pavement/readiness follow-up: the newly exposed raised-road/sidewalk
+walking overlaps and constant-rotation preflight mismatch are corrected with
+shared exact pavement support and exact translation queries. Six focused cases
+and the final645 passing app controls verify them; native drive-through/health
+review remains pending. The only full-workspace failure is still#68. Its real
+foot CCD clamp and winning fixed-floor Hit are recorded; no private compatibility
+candidate is promoted. [Current evidence](testing/epic01-completion/REPORT.md).

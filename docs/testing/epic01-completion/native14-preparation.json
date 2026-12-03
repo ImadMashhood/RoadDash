@@ -1,4 +1,7 @@
 {
+  "preparation_revision": 2,
+  "runner_sha256": "e54aec3cb872619e992dbe47612c715c8ba24fb951b9b124e9bee43b0d9e4fbb",
+  "all_native_cases_pending_for_revision": true,
   "preparation_only": true,
   "release_status": "not built/frozen by this runner",
   "plan": [
@@ -167,6 +170,11 @@
   "native_processes": 14,
   "per_case_timeout_seconds": 120,
   "fail_fast": true,
+  "preparation_contract": {
+    "warmup": "ready; exactly one Countdown start; advancing fixed time/native sim tick; elapsed0 before/after; active context; completed before armed setup",
+    "human_isolation": "same request tick; positive coherent retired counts; bounded unique ID witness; ordinary backend removals synced",
+    "source_enforced_limits": "Exactly-once isolation is enforced by frozen producer Option guard. No isolation-call count or per-handle backend snapshot is exported; wrapper does not fabricate either."
+  },
   "inherited_roaddash_overrides": "all removed",
   "explicit_settings": {
     "track": "hills",

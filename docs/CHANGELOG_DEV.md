@@ -1,5 +1,14 @@
 # Development history
 
+## 2026-12-03 — Native fixture readiness, pavement support and CCD provenance (ADR250–252)
+
+- Warm native preflight through one ordinary Countdown physics step; retire isolated actors before backend sync and preserve genuinely live obstacles. Keep the original cold-Garage rejection receipt.
+- Reproduce generic Hills pedestrians intersecting raised road/sidewalk geometry. Share resident road support and an immutable scene-owned index of actual generated pavement triangles between initial placement and patrol; retain paths, IDs, crossings, shapes and walking offsets.
+- Use exact full-shape translation preflight for unchanged rotations, retain nonlinear checks for rotation and real Ground/wall controls. All six focused regression cases pass; full final-source checks/native matrix remain pending at this entry.
+- Trace #68 to a real foot CCD clamp after a nearly closed ankle solve; preserve its winning fixed-floor Hit, unchanged strict failure, and all physical guards. The private compatibility candidate remains unpromoted.
+- Reopen FOOT-SPAWN-01 after the supported-neighbor/airborne differential rejects simple support reordering. Add fresh terminal contacts/support-ray provenance without changing admission.
+- Retain all652 IDs and current15 original epic completions; no next major part, hardware pass or performance claim.
+
 ## 2026-12-03 — Resting-support publication and checkout portability (ADR239)
 
 - Use the same existing resting fixed-limb support criteria in muscles and velocity, including actual nonzero limb normals when core support is absent; preserve every physical threshold/rig value. Captured Windows-state pipeline, finite outputs, wall negatives and unchanged bracing/release guards pass locally.

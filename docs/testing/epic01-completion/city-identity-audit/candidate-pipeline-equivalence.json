@@ -1,0 +1,80 @@
+{
+  "status": "exact source/JSON comparison; no Rust factory execution",
+  "checks": [
+    {
+      "path": "src/world_gen/hills/city_slice.rs",
+      "function": "shift",
+      "identical": true,
+      "prior_sha256": "e145f8c44001cc9c11732f74231c43de5c711b31cc75b5c145ba0611a5e0581a",
+      "current_sha256": "e145f8c44001cc9c11732f74231c43de5c711b31cc75b5c145ba0611a5e0581a",
+      "current_extract": "fn shift(p: [f32; 2]) -> [f32; 2] {\n    let origin = Track::hills_city_source_origin();\n    [p[0] - origin.x, p[1] - origin.z]\n}"
+    },
+    {
+      "path": "src/track/metropolis.rs",
+      "function": "street_sample",
+      "identical": true,
+      "prior_sha256": "fcad753bd4882d59cdd0fdecb16857bfbc157b6a570d4dbd76da16e36412bdf8",
+      "current_sha256": "fcad753bd4882d59cdd0fdecb16857bfbc157b6a570d4dbd76da16e36412bdf8",
+      "current_extract": "    pub fn street_sample(&self, route: usize, d: f32, lane: f32) -> (Vec3, Quat) {\n        if self.is_hills() && (-300. ..=1000.).contains(&d) {\n            let (p, q) = Self::hills_city_source_track().street_sample(0, 10_500. + d, lane);\n            return (Self::hills_city_to_local(p), q);\n        }\n        let Some(m) = &self.metropolis else {\n            return self.sample_route(route, d, lane);\n        };\n        let p = &m.traffic_paths[route.min(1)];\n        let s = d.clamp(0., self.length);\n        let i = p\n            .progress\n            .partition_point(|x| *x <= s)\n            .saturating_sub(1)\n            .min(p.points.len() - 2);\n        let t = (s - p.progress[i]) / (p.progress[i + 1] - p.progress[i]);\n        let a = Vec3::from_array(p.points[i]);\n        let b = Vec3::from_array(p.points[i + 1]);\n        let f = (b - a).normalize();\n        let side = Vec3::Y.cross(f).normalize();\n        let q = Quat::from_mat3(&Mat3::from_cols(side, f.cross(side), f));\n        let mut point = a.lerp(b, t) - side * lane;\n        if d < 0. {\n            point += f * d;\n        } else if d > self.length {\n            point += f * (d - self.length);\n        }\n        point.y = self.terrain_height(point.x, point.z) + 0.025;\n        (point, q)\n    }"
+    },
+    {
+      "path": "src/track/hills.rs",
+      "function": "hills_city_source_track",
+      "identical": true,
+      "prior_sha256": "22a255a6474f82bf8adc772cb66835ec7c5c89a8d5bd8afe16e1e5167cf9414c",
+      "current_sha256": "22a255a6474f82bf8adc772cb66835ec7c5c89a8d5bd8afe16e1e5167cf9414c",
+      "current_extract": "    pub fn hills_city_source_track() -> &'static Self {\n        static SOURCE: OnceLock<Track> = OnceLock::new();\n        SOURCE.get_or_init(|| Self::metropolis().expect(\"validated city source\"))\n    }"
+    },
+    {
+      "path": "src/track/hills.rs",
+      "function": "hills_city_source_origin",
+      "identical": true,
+      "prior_sha256": "f5ea07fe59e68ea24b43ffa485b4c638e2eb343b3478a295d24c0c9fd47cbbf2",
+      "current_sha256": "f5ea07fe59e68ea24b43ffa485b4c638e2eb343b3478a295d24c0c9fd47cbbf2",
+      "current_extract": "    pub fn hills_city_source_origin() -> Vec3 {\n        static ORIGIN: OnceLock<Vec3> = OnceLock::new();\n        *ORIGIN.get_or_init(|| {\n            Self::hills_city_source_track()\n                .street_sample(0, 10_500., 0.)\n                .0\n        })\n    }"
+    },
+    {
+      "path": "src/track/hills.rs",
+      "function": "hills_city_to_local",
+      "identical": true,
+      "prior_sha256": "eaa9d3fca0b9c384e3fae80035de02bd9b89f06b1e8d781743c7f9a047363ebe",
+      "current_sha256": "eaa9d3fca0b9c384e3fae80035de02bd9b89f06b1e8d781743c7f9a047363ebe",
+      "current_extract": "    pub fn hills_city_to_local(source: Vec3) -> Vec3 {\n        source - Self::hills_city_source_origin() + Vec3::Y * 8.\n    }"
+    },
+    {
+      "path": "crates/rr_content/src/metropolis.rs",
+      "function": "from_json",
+      "identical": true,
+      "prior_sha256": "0e7f3beab27f316fcdf37fdc28477ca027642eb92bbdd83b785702cf7b3f3488",
+      "current_sha256": "0e7f3beab27f316fcdf37fdc28477ca027642eb92bbdd83b785702cf7b3f3488",
+      "current_extract": "    pub fn from_json(json: &str) -> Result<Self, String> {\n        let m: Self = serde_json::from_str(json).map_err(|e| e.to_string())?;\n        m.validate()?;\n        Ok(m)\n    }"
+    },
+    {
+      "path": "src/world_gen/hills/city_slice.rs",
+      "section": "content prefix through spine/bounds/near; loading-span instrumentation excluded",
+      "identical": true,
+      "prior_sha256": "7e0a3a12eb48437b870c078b9b809ec0ae689e603a71fcd9c29c64a34c190717",
+      "current_sha256": "7e0a3a12eb48437b870c078b9b809ec0ae689e603a71fcd9c29c64a34c190717",
+      "current_extract": "fn content() -> Metropolis {\n    let source = Track::metropolis().expect(\"approved Metropolis source\");\n    let mut m = (**source.metropolis.as_ref().unwrap()).clone();\n    let spine: Vec<_> = (10200..=11600)\n        .step_by(20)\n        .map(|s| Track::hills_city_to_local(source.street_sample(0, s as f32, 0.).0).xz())\n        .collect();\n    let lo = spine\n        .iter()\n        .copied()\n        .fold(Vec2::splat(f32::INFINITY), Vec2::min)\n        - Vec2::new(190., 0.);\n    let hi = spine\n        .iter()\n        .copied()\n        .fold(Vec2::splat(f32::NEG_INFINITY), Vec2::max)\n        + Vec2::new(190., 0.);\n    let near = |p: [f32; 2], radius: f32| {\n        let p = Vec2::from_array(shift(p));\n        p.cmpge(lo).all()\n            && p.cmple(hi).all()\n            && spine.windows(2).any(|edge| {\n                let d = edge[1] - edge[0];\n                let t = ((p - edge[0]).dot(d) / d.length_squared()).clamp(0., 1.);\n                p.distance(edge[0] + d * t) < radius\n            })\n    };"
+    },
+    {
+      "path": "src/world_gen/hills/city_slice.rs",
+      "section": "pedestrian corridor retain",
+      "identical": true,
+      "current_extract": "    m.pedestrians\n        .retain(|p| near(p.position, 125.) && (10500. ..=11750.).contains(&p.station));"
+    }
+  ],
+  "all_relevant_extracts_identical": true,
+  "ordered_source_walker_fields_identical": true,
+  "compared_walker_fields": [
+    "id",
+    "position",
+    "station",
+    "heading",
+    "extent",
+    "route"
+  ],
+  "traffic_paths_json_equal": true,
+  "remaining_track_metropolis_changes": "projection-cache initialization plus tests; street_sample body identical, length remains12000",
+  "limitation": "Exact historical candidate identity inference still requires genuine current Rust trace and validation of this source equivalence; translated Python output is not its oracle."
+}
