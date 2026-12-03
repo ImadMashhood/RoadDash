@@ -1333,3 +1333,8 @@ collider/body/impulse-joint ordering and KCC dirty-tree propagation. Full librar
 backend82/82 and both-rig actual factory parity pass; #68 anchor, final strict
 matrix and paired native/feel gates remain explicitly open. This is source/
 declared-license provenance, not an independent legal-clearance claim.
+
+
+### Existing CI Rust-cache input verification — 2026-12-03
+
+Inspected [Swatinem/rust-cache v2 action inputs](https://github.com/Swatinem/rust-cache/blob/v2/action.yml), file blob1481945d779f128e201b6aa5498c53fe4ae9632c, to verify the supported cache-on-failure input (defaultfalse). Existing action/version retained; enable compiled-dependency cache retention for failed validation jobs while preserving all failed exit statuses. No upstream implementation or new package is imported and no runtime/performance claim is made. Existing action/source policy is unchanged.

@@ -73,9 +73,13 @@ pub(super) fn update(
             continue;
         };
         // Reuse the controller's previous fixed-tick verified support proxy.
-        // It requires an actual fixed-body contact and a nearby core surface.
-        stats.supported |=
-            pilot.supported || (stats.resting_support && stats.speed < 0.05 && stats.angular < 0.1);
+        // It requires verified fixed-body contact: core proximity or a resting rig.
+        stats.supported |= pilot.supported
+            || super::support::resting_fixed_support(
+                stats.resting_support,
+                stats.speed,
+                stats.angular,
+            );
         brain.control.secondary_impact(stats.severity);
         brain.supported = stats.supported;
         brain.control.step(

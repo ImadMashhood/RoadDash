@@ -671,3 +671,60 @@ The private unit artifact SHA256 is
 An initial copied-target freshness attempt ran an old binary with zero matching
 tests; it is not counted. Only the subsequent package-clean/rebuild receipt
 containing the actual one-test failure is attributed to this source.
+
+### Windows source83 bracing publication defect — correction awaiting verification
+
+The actual source83 Windows CI failed the unchanged bracing test in both default
+and offline builds. [Archived diagnostics](ci-source83-windows-results.txt) show
+all16 segment linear/angular speeds exactly zero and actual upward fixed-floor
+solver contacts on parts3/4/14/15. The three core centers remain above their
+existing oriented-extent-plus8cm floor probes. This is a software observation
+failure; a hardware-coverage waiver does not cover it.
+
+`muscles::update` already accepted this state using verified upward fixed-limb
+contact and maximum segment speeds below0.05m/s and0.1rad/s. The immediately
+chained `velocity::update` overwrote Brain.supported with its narrower core
+contact/probe result, discarding that valid resting-support observation. The
+source correction shares the existing physical-rest observation predicate in
+`biomechanics/support.rs`, with one owner for those two unchanged limits, and
+makes velocity publication retain the same verified resting support. Actual
+fixed-body/nonsensor/active solver-contact classification, configured normal
+threshold0.65, core8cm probes and every rig/solver/controller setting remain
+unchanged. This helper deduplicates existing adapter observation; it adds no new
+domain policy or tuning.
+
+A new regression reconstructs all16 measured Windows transforms with real
+colliders, uses the existing CollisionOnly mode solely to freeze the test
+snapshot while generating actual backend contacts, verifies that direct core
+support and all core probes fail, and runs both actual production systems in
+publication order. The entire rig and floor are also rotated90 degrees to
+require wall contacts without ground support. Separate captured-core and
+threshold-boundary/no-contact/moving/wall negatives accompany it. The original
+900-tick physical bracing test and all its limits remain unchanged. Source is
+frozen for the coordinator's fresh build; these new tests have not yet been run
+at this report checkpoint. No native or Windows rerun is claimed.
+
+A source-write/compile handoff race occurred before the hold message arrived:
+the coordinator's preceding final release may have parsed some of this untested
+source. That binary is quarantined and will not be attributed to sourceCCA or
+used for native acceptance. The next fresh build must establish exact provenance.
+
+Before running the fresh artifact, coordinator review caught a defect in the
+initial correction: resting support can be true while the core normal sum is
+zero. Normalizing that core sum would produce NaNs. The source now uses the
+actual upward limb-contact normal sum for the resting-only branch, retains core
+normals when present and Y when unsupported. The captured production-system
+regression also asserts finite Brain activation/targets, Pilot.supine, all body
+translations/rotations and linear/angular velocities in both ground/wall cases.
+The first focused artifact was not run as acceptance; its completed compile was
+followed by this correction and another source freeze for a fresh build.
+
+Fresh finite-normal artifact focused execution is now green:
+[actual captured Windows pose/contact publication pipeline](physics/windows-support-pipeline.txt)
+(ground and rotated-wall, including finite-state checks),
+[shared observation rules](physics/shared-support-rules.txt) (2 tests),
+[unchanged physical bracing/release test](physics/bracing-support-unchanged.txt),
+and [existing wall-only support negative](physics/wall-support-negative.txt).
+These are Linux executions reproducing the captured Windows state; an actual
+Windows rerun remains required. The coordinator owns the remaining full checks,
+paired lab and exact-source release build. REG-RAGDOLL-01/#68 remains enabled.

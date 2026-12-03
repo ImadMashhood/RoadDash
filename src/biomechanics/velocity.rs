@@ -37,6 +37,8 @@ pub(super) struct Rig {
     parts: [Option<Body>; 16],
     mass: f32,
     momentum: Vec3,
+    max_linear_speed: f32,
+    max_angular_speed: f32,
     support: Vec3,
     any_support: Vec3,
     support_surfaces: Vec<Entity>,
@@ -143,6 +145,8 @@ pub(super) fn update(
         let rig = scratch.entry(owner.owner).or_default();
         rig.mass += mass.mass;
         rig.momentum += v.linear * mass.mass;
+        rig.max_linear_speed = rig.max_linear_speed.max(v.linear.length());
+        rig.max_angular_speed = rig.max_angular_speed.max(v.angular.length());
         rig.parts[segment.part] = Some(Body {
             entity,
             pose: *pose,
@@ -225,9 +229,21 @@ pub(super) fn update(
                 }
             }
         }
-        let supported = rig.support.length_squared() > 0.1;
-        let normal = if supported {
+        // Match the muscle controller: a fully resting rig is supported by
+        // verified upward fixed-limb contacts even when arms/boots prop its
+        // core above the unchanged nearby-core probe.
+        let supported = rig.support.length_squared() > 0.1
+            || super::support::resting_fixed_support(
+                rig.any_support.length_squared() > 0.1,
+                rig.max_linear_speed,
+                rig.max_angular_speed,
+            );
+        let normal = if rig.support.length_squared() > 0.1 {
             rig.support.normalize()
+        } else if supported {
+            // Resting support may come solely from arms/boots. Use their
+            // verified upward normals, never normalize the empty core sum.
+            rig.any_support.normalize()
         } else {
             Vec3::Y
         };

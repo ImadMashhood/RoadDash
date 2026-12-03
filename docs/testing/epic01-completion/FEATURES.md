@@ -93,3 +93,8 @@ measured performance improvement follows from compile-time feature selection.
 ## Executed Windows compilation — 2026-12-03
 
 Runtime source83fbc4cbb32319d606d47959e923c7172a151963 passes actual Linux and Windows `cargo build --locked`, formatting and strict workspace/all-target Clippy in [run47013816318](https://github.com/ImadMashhood/RoadDash/actions/runs/47013816318). All8 feature configurations pass. [Captured step statuses](ci-source83-checkpoint.json) retain the incomplete workflow state: Linux workspace tests still fail the enabled#68 bound, and Windows tests were running at capture. RFU-ENGINE-01 pin/compilation scope is verified; migration parity, overall CI, old/new performance and actual Windows hardware launch/input/audio remain separate open requirements.
+
+
+## Checkout portability correction — 2026-12-03
+
+Completed Windows source83 CI passes linking but fails byte-hash source/license checks after Git CRLF conversion. New checkout attributes preserve hashed content/code/assets/licenses/evidence verbatim. [Actual autocrlf checkout proof](autocrlf-checkout-check.json) verifies138 declared hashes unchanged; the old attributes reproduce world-spec9943bytes versus canonical9532 and MPL license17096 versus16723. Hash assertions and the scoped license decision remain unchanged. The existing Rust-cache action retains compiled dependencies after failure; failed tests still fail the job. Actual corrected Windows CI remains pending.

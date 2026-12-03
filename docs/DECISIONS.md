@@ -5608,3 +5608,24 @@ probes archived. Keep the existing b1 placement logic and the new strict capture
 interlock negative. Only consistent native moving-crash initialization and
 read-only queue contact diagnostics proceed to final verification; no broader
 geometry certificate, tangency waiver or new collision policy is promoted.
+
+
+## ADR239 — One physical resting-support observation and byte-stable CI (2026-12-03)
+
+Completed Windows CI captured a fully resting16-body rig supported by actual
+fixed limb contacts while its core was outside the existing8cm probe. Muscles
+already admitted that physical rest observation; velocity then overwrote it with
+its narrower core-only result. Share the existing .05m/s/.1rad/s rest criterion
+between both adapter publications; keep the actual upward fixed-contact/.65
+classification and core probe unchanged. Resting-only support uses actual limb
+normals, never a normalized zero core sum. Preserve every body/joint/motor/CCD
+value and the unchanged physical bracing test. Require the real captured-pose
+production-system regression, finite-state/wall negatives and paired rig checks.
+
+Preserve byte-hashed world sources, runtime code/assets, licenses and evidence
+verbatim through Git checkout attributes. Do not change declared hashes or weaken
+license-intake/source checks to accommodate CRLF conversion. Actual Git checkout
+with autocrlf=true must reproduce old failures and verify the correction.
+The existing Rust-cache action may retain compiled dependencies after a failed
+job; failures keep their exit status. No dependency/version change or Windows
+hardware acceptance follows from these software corrections.

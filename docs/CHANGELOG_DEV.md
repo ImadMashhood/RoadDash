@@ -1,5 +1,11 @@
 # Development history
 
+## 2026-12-03 — Resting-support publication and checkout portability (ADR239)
+
+- Use the same existing resting fixed-limb support criteria in muscles and velocity, including actual nonzero limb normals when core support is absent; preserve every physical threshold/rig value. Captured Windows-state pipeline, finite outputs, wall negatives and unchanged bracing/release guards pass locally.
+- Preserve byte-hashed source/assets/licenses/evidence through Windows-style checkout;138 actual checkout hashes match, old attributes reproduce the CI byte changes. Expected hashes and scoped license intake are unchanged.
+- Preserve compiled CI dependencies after failed checks with the existing action's supported input; failed checks retain their failure status. Actual Windows rerun/full validation remains pending.
+
 ## 2026-12-03 — Consistent moving-crash smoke and captured blocked state (ADR238)
 
 - Prove the stationary Valley capture has deeply interlocked parts on opposite wreck faces. Preserve it as a strict placement rejection and actual3s RecoveryBlocked negative, with no rescue or object motion;17 standup guards pass.

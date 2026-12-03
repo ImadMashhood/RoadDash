@@ -63,6 +63,16 @@ pass or a blanket waiver of other human, software, physics or performance gates.
 
 ## Verification record
 
+Completed source83 CI: Linux620/1/4 and591/1/4 offline retain#68.
+Windows619/2/4 and590/2/4 offline additionally fail resting bracing support;
+its byte-hash world/metadata audits also fail after CRLF checkout conversion.
+Both full builds/strict compilation and all8 feature jobs pass. These software
+failures are not covered by the hardware waiver. Exact results are in
+[ci-source83-final.json](ci-source83-final.json) and the timestamped Windows
+extract. Checkout byte-preservation now verifies138 hashes under actual
+`core.autocrlf=true`; old attributes reproduce9943 versus9532 world bytes.
+The support-publication correction and fresh full verification remain pending.
+
 ADR238 checkpoint: all17 stand-up guards pass, including the actual captured
 interlocked rig's strict blocked placement and existing3s RecoveryBlocked outcome
 without rescue or moved objects. Slope/apex proposals failed their new probes and

@@ -1,0 +1,23 @@
+{
+  "captured_utc": "2026-12-03T03:45:50.202308+00:00",
+  "command": "git -c core.autocrlf=true checkout-index --prefix=TEMP/ --stdin -z",
+  "checked_files": 138,
+  "hash_mismatches": [],
+  "verified_scope": "actual Git checkout conversion under Windows-style autocrlf; source/world/asset/license byte hashes unchanged",
+  "limits": "Executed on Linux; not Windows runtime/hardware verification. Original ledger hashes and assertions unchanged.",
+  "original_attributes_negative_control": [
+    {
+      "path": "docs/world/source/RoadDash_Base_World_Spec_v1.json",
+      "original_attribute_checkout_bytes": 9943,
+      "canonical_bytes": 9532,
+      "old_checkout_hash_changed": true
+    },
+    {
+      "path": "docs/third_party/licenses/attohttpc-0.30.1-MPL-2.0.txt",
+      "original_attribute_checkout_bytes": 17096,
+      "canonical_bytes": 16723,
+      "old_checkout_hash_changed": true
+    }
+  ],
+  "control_attributes_source": "GIT_ATTR_SOURCE=HEAD (cca01ef9 before the new byte-preservation rules)"
+}

@@ -852,3 +852,233 @@ fn queued_human_presentation_preserves_factory_handles_and_physical_motion() {
         }
     }
 }
+
+#[test]
+fn captured_windows_resting_support_survives_both_production_publications() {
+    use bevy::ecs::system::RunSystemOnce;
+    // Measured source83 Windows CI: freeze its actual16-body snapshot while
+    // CollisionOnly regenerates real backend contacts without integrating it.
+    let captured = [
+        (
+            Vec3::new(-1.4362859, 0.49961087, 0.17446078),
+            Quat::from_xyzw(0.23615584, 0.14885953, 0.56292313, 0.7779389),
+        ),
+        (
+            Vec3::new(-1.8185674, 0.48383358, 0.5128033),
+            Quat::from_xyzw(0.66313803, 0.013914394, 0.52126855, 0.5369669),
+        ),
+        (
+            Vec3::new(-1.0825716, 0.37730065, -0.07438982),
+            Quat::from_xyzw(0.106155604, 0.31782156, 0.568319, 0.75148785),
+        ),
+        (
+            Vec3::new(-1.535263, 0.116570435, 0.12588476),
+            Quat::from_xyzw(0.2930436, 0.20596947, 0.6816993, 0.63795626),
+        ),
+        (
+            Vec3::new(-1.1834539, 0.09422979, 0.031660497),
+            Quat::from_xyzw(-0.03843591, -0.13575064, 0.69905025, 0.70101583),
+        ),
+        (
+            Vec3::new(-1.2465138, 0.8102254, 0.29725066),
+            Quat::from_xyzw(0.14553826, -0.1483982, 0.36110187, 0.90906656),
+        ),
+        (
+            Vec3::new(-0.9502918, 0.53238916, 0.30918577),
+            Quat::from_xyzw(-0.0072079096, -0.20621997, 0.3314849, 0.9206189),
+        ),
+        (
+            Vec3::new(-0.7785539, 0.16238275, -0.019654434),
+            Quat::from_xyzw(-0.16913979, -0.03453792, 0.6675872, 0.7242418),
+        ),
+        (
+            Vec3::new(-0.31419867, 0.11803495, 0.014000715),
+            Quat::from_xyzw(-0.0017669919, 0.11659945, 0.6582562, 0.7437072),
+        ),
+        (
+            Vec3::new(-0.7740742, 0.39329997, -0.32736695),
+            Quat::from_xyzw(0.12944905, 0.2994364, 0.52754444, 0.78439635),
+        ),
+        (
+            Vec3::new(-0.4417513, 0.19336502, -0.60713553),
+            Quat::from_xyzw(0.19668949, 0.343864, 0.49972293, 0.7702908),
+        ),
+        (
+            Vec3::new(-1.238521, 0.436781, 0.035261896),
+            Quat::from_xyzw(0.20435801, 0.24412014, 0.5788878, 0.7506877),
+        ),
+        (
+            Vec3::new(-0.9347615, 0.06597041, 0.0942678),
+            Quat::from_xyzw(-0.03337449, -0.15238355, 0.6004335, 0.78431183),
+        ),
+        (
+            Vec3::new(-0.80229604, 0.32252413, 0.34615722),
+            Quat::from_xyzw(-0.007923311, -0.21153165, 0.26610404, 0.9404149),
+        ),
+        (
+            Vec3::new(-0.11672742, 0.09941425, 0.062041),
+            Quat::from_xyzw(0.07066833, 0.07402121, 0.7013095, 0.70547277),
+        ),
+        (
+            Vec3::new(-0.27443802, 0.11544305, -0.65386957),
+            Quat::from_xyzw(0.15618603, 0.24481526, 0.51660365, 0.80547637),
+        ),
+    ];
+    for floor_support in [true, false] {
+        let mut app = lab::fixture(true, lab::Scenario::Drop);
+        for _ in 0..5 {
+            app.update();
+        }
+        for mut configuration in app
+            .world_mut()
+            .query::<&mut RapierConfiguration>()
+            .iter_mut(app.world_mut())
+        {
+            configuration.simulation_mode = SimulationMode::CollisionOnly;
+        }
+        let rotation = if floor_support {
+            Quat::IDENTITY
+        } else {
+            Quat::from_rotation_z(std::f32::consts::FRAC_PI_2)
+        };
+        for (segment, mut pose, mut velocity) in app
+            .world_mut()
+            .query::<(&Segment, &mut Transform, &mut Velocity)>()
+            .iter_mut(app.world_mut())
+        {
+            let (position, orientation) = captured[segment.part];
+            *pose = Transform::from_translation(rotation * position)
+                .with_rotation(rotation * orientation);
+            *velocity = Velocity::zero();
+        }
+        for (body, mut pose) in app
+            .world_mut()
+            .query_filtered::<(&RigidBody, &mut Transform), Without<Segment>>()
+            .iter_mut(app.world_mut())
+        {
+            if *body == RigidBody::Fixed {
+                pose.translation = rotation * Vec3::new(0., -0.5, 0.);
+                pose.rotation = rotation;
+            }
+        }
+        app.update();
+        let bodies: Vec<_> = app
+            .world_mut()
+            .query::<(Entity, &Segment, &Transform)>()
+            .iter(app.world())
+            .map(|(e, s, t)| (e, s.part, *t))
+            .collect();
+        app.world_mut()
+            .run_system_once(move |context: ReadRapierContext| {
+                let context = context.single().unwrap();
+                let threshold = velocity::Tuning::default().0.support_normal_y;
+                let mut fixed_contacts = 0;
+                let mut upward_contacts = 0;
+                for &(entity, part, pose) in &bodies {
+                    for pair in context.contact_pairs_with(entity) {
+                        let first = pair.collider1() == Some(entity);
+                        let other = if first {
+                            pair.collider2()
+                        } else {
+                            pair.collider1()
+                        };
+                        if !pair.has_any_active_contact()
+                            || !other.is_some_and(|e| fixed_support(&context, e))
+                        {
+                            continue;
+                        }
+                        for manifold in pair.manifolds() {
+                            if manifold.num_solver_contacts() == 0 {
+                                continue;
+                            }
+                            fixed_contacts += 1;
+                            let normal = if first {
+                                -manifold.normal()
+                            } else {
+                                manifold.normal()
+                            };
+                            if normal.y >= threshold {
+                                upward_contacts += 1;
+                                assert!(
+                                    !matches!(part, 0 | 2 | 11),
+                                    "captured core must lack direct fixed support"
+                                );
+                            }
+                        }
+                    }
+                    if matches!(part, 0 | 2 | 11) {
+                        let half = specs()[part].size * 0.5;
+                        let extent = (pose.rotation * Vec3::X).y.abs() * half.x
+                            + (pose.rotation * Vec3::Y).y.abs() * half.y
+                            + (pose.rotation * Vec3::Z).y.abs() * half.z;
+                        let old_probe = context
+                            .cast_ray_and_get_normal(
+                                pose.translation,
+                                Vec3::NEG_Y,
+                                extent + 0.08,
+                                true,
+                                QueryFilter::only_fixed().exclude_sensors(),
+                            )
+                            .is_some_and(|(_, hit)| hit.normal.y >= threshold);
+                        assert!(
+                            !old_probe,
+                            "captured core{part} must miss the old support probe"
+                        );
+                    }
+                }
+                assert!(
+                    fixed_contacts > 0,
+                    "fixture requires actual fixed-surface solver contacts"
+                );
+                assert_eq!(upward_contacts > 0, floor_support);
+            })
+            .unwrap();
+        for mut velocity in app
+            .world_mut()
+            .query::<&mut Velocity>()
+            .iter_mut(app.world_mut())
+        {
+            *velocity = Velocity::zero();
+        }
+        for (mut brain, mut pilot) in app
+            .world_mut()
+            .query::<(&mut Brain, &mut velocity::Pilot)>()
+            .iter_mut(app.world_mut())
+        {
+            brain.supported = false;
+            pilot.supported = false;
+        }
+        app.world_mut().run_system_once(muscles::update).unwrap();
+        assert!(
+            app.world_mut()
+                .query::<&Brain>()
+                .iter(app.world())
+                .all(|brain| brain.supported == floor_support)
+        );
+        app.world_mut().run_system_once(velocity::update).unwrap();
+        for (brain, pilot) in app
+            .world_mut()
+            .query::<(&Brain, &velocity::Pilot)>()
+            .iter(app.world())
+        {
+            assert!(brain.control.activation.is_finite());
+            assert!(brain.targets.iter().all(|target| target.is_finite()));
+            assert!(pilot.supine.is_finite());
+        }
+        for (pose, velocity) in app
+            .world_mut()
+            .query::<(&Transform, &Velocity)>()
+            .iter(app.world())
+        {
+            assert!(pose.translation.is_finite() && pose.rotation.is_finite());
+            assert!(velocity.linear.is_finite() && velocity.angular.is_finite());
+        }
+        assert!(
+            app.world_mut()
+                .query::<(&Brain, &velocity::Pilot)>()
+                .iter(app.world())
+                .all(|(brain, pilot)| brain.supported == floor_support
+                    && pilot.supported == floor_support)
+        );
+    }
+}

@@ -1,3 +1,18 @@
+# Byte-hashed authored inputs, runtime sources/assets, licenses and evidence
+# must be checked out verbatim even when core.autocrlf=true on Windows.
+/src/** -text
+/crates/** -text
+/tools/** -text
+/assets/** -text
+/art/** -text
+/content/** -text
+/vendor/** -text
+/docs/world/source/** -text
+/docs/planning/** -text
+/docs/third_party/licenses/** -text
+/docs/testing/** -text
+/LICENSE -text
+
 # Preserve verbatim test/compiler captures, including captured formatting errors.
 docs/testing/epic01-completion/**/*.log -whitespace
 docs/testing/epic01-completion/**/*.txt -whitespace

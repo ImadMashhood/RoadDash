@@ -7,6 +7,7 @@ mod debug;
 pub mod lab;
 mod muscles;
 pub mod reactions;
+mod support;
 #[cfg(test)]
 mod tests;
 pub mod velocity;
