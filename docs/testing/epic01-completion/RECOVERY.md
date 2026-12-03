@@ -129,3 +129,16 @@ landing-admission checks. This supersedes the earlier blocked compile, which is
 retained above as history. [Combined recovery output](logs/recovery-final-all.txt).
 The final full workspace/native checkpoint remains separately recorded in
 [the integration report](REPORT.md).
+
+### Requirement acceptance review — 2026-12-03
+
+FOOT-SPAWN-01 is now verified for its exact objective clauses: the real closed
+source-envelope fixture reconstructs the old support-ray/triangle-overlap false
+negative and exercises production Falling, bounded blocked handling and retry.
+Valid roof/car origins remain bit-exact, and full capsule/prone-sweep geometry
+prevents wall crossing. Current17 stand-up guards include the captured16-part
+Valley interlock as a strict rejection plus actual three-second terminal outcome
+without rescue or wreck movement. Native moving remount controls are retained
+in [the current report](REPORT.md). No ordinary-crash incidence estimate, universal
+remount guarantee or explanation of the earlier intermittent City failure follows.
+The historical observations above remain unchanged.

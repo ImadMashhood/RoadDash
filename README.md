@@ -205,7 +205,7 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**276 verified tasks complete; 376 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**277 verified tasks complete; 375 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 blocking bug tickets
 
@@ -227,8 +227,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 276 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 67 open |
+| [00](#part-00) | Completed and verified foundations | 277 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 66 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -261,6 +261,9 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **FOOT-SPAWN-01** Validate collision-clear get-up origins without moving legitimate rooftop/car-supported riders. Reason: production GettingUp uses a centre support ray without building-interior/capsule-volume validation; an invalid native setup demonstrated a fully enclosed start, but ordinary-crash incidence is unverified; part: 01; dependencies: shared recovery, world navigation and FOOT-004; acceptance: reproduce actual invalid production placement, retain safe original origins, bound any nearby stand-up search, preserve roof/car support and solid walls, and explicitly handle deep invalid states without silent wreck teleport or indefinite recovery; verification: real-world closed-envelope/near-wall/roof/car and crash/run/remount tests. Deferred inspection finding from [road/walkability evidence](docs/testing/roads-walkability/README.md); no placement/rescue policy changed in this pass. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Verified current scope: exact closed-envelope production-adapter reproduction, bit-exact safe roof/car origins, bounded full-volume/swept local alternatives and captured deep-interlock terminal/reset guards pass. Native moving controls pass; this does not promise recovery from every crash or explain the earlier City intermittence. [Placement evidence](docs/testing/epic01-completion/RECOVERY.md).
+
 
 - [x] **HILLS-ESCAPE-RETRY-01** Return an unavailable escape to the ordinary race planner so a stalled rider can resume driving when traffic clears. This Part 01 task builds on HILLS-VERGE-ESCAPE-01 and traffic snapshots. Verify that a failed escape yields control and replay a queued racer in a native session. [Stopped semitrailer and rider log](docs/testing/hills-slope-infill/REPORT.md). [Earlier evidence](docs/testing/hills-contact-and-scenery/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](docs/testing/epic01-completion/REPORT.md). Verified: physical rear-truck red/green and same-binary complementary native matrix cover ordinary hold when all three routes are unavailable, later resumption and contact-free flow. The original open-rear receipt retains raw passed=false solely for missing negative coverage; the additive sealed case strictly passes all six coverage snapshots. [Matrix](docs/testing/epic01-completion/ai/sealed3ff-targeted-native/matrix.json). Synthetic initial placement is not an exact missing historical snapshot.
 
@@ -851,7 +854,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>67 remaining requirements — expand checklist</summary>
+<summary>66 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -935,7 +938,6 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 
 - [ ] **CAST-AI-01** Use the approved portrait cast for race names, description-based equipment and distinct driving/combat traits. Reason: dossiers and race opponents were disconnected; part: 01; dependencies: AI-12, WEAPON-MODELS-01; acceptance: stable save IDs, fourteen distinct active opponents with matching dossier names/loadouts, bounded lane decisions, safe reverse recovery and obstacle-aware mounted/on-foot escapes; verification: cast/core tests, real dynamic reverse fixtures and native races; human balance remains open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
-- [ ] **FOOT-SPAWN-01** Validate collision-clear get-up origins without moving legitimate rooftop/car-supported riders. Reason: production GettingUp uses a centre support ray without building-interior/capsule-volume validation; an invalid native setup demonstrated a fully enclosed start, but ordinary-crash incidence is unverified; part: 01; dependencies: shared recovery, world navigation and FOOT-004; acceptance: reproduce actual invalid production placement, retain safe original origins, bound any nearby stand-up search, preserve roof/car support and solid walls, and explicitly handle deep invalid states without silent wreck teleport or indefinite recovery; verification: real-world closed-envelope/near-wall/roof/car and crash/run/remount tests. Deferred inspection finding from [road/walkability evidence](docs/testing/roads-walkability/README.md); no placement/rescue policy changed in this pass. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 
 

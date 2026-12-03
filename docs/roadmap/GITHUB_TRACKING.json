@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 276,
-    "open_requirements": 376,
+    "verified_complete": 277,
+    "open_requirements": 375,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 16
+    "completed_in_epic01_pass": 17
   },
   "work_packages": [
     {
@@ -89,7 +89,6 @@
         "RFU-AI-08",
         "AI-QUEUE-02",
         "CAST-AI-01",
-        "FOOT-SPAWN-01",
         "AI-NORMAL-01",
         "AI-11",
         "CRASHREF-004",
@@ -171,7 +170,8 @@
         "P01-010",
         "RFU-RENDER-01",
         "P01-009",
-        "HILLS-ESCAPE-RETRY-01"
+        "HILLS-ESCAPE-RETRY-01",
+        "FOOT-SPAWN-01"
       ]
     },
     {
@@ -1227,11 +1227,6 @@
       "issue_number": 210,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/210",
       "package_key": "epic/13"
-    },
-    "FOOT-SPAWN-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "FX-SAND-PLUME-01": {
       "issue_number": 212,
@@ -6449,6 +6444,13 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "HILLS-ESCAPE-RETRY-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "FOOT-SPAWN-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",

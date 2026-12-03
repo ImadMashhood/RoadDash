@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **15 are
-verified**, plus the separate REG-STATIC-01 blocker:276 complete/376 open globally,
-with67 requirements retained in Part01. The15 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **16 are
+verified**, plus the separate REG-STATIC-01 blocker:277 complete/375 open globally,
+with66 requirements retained in Part01. The16 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010 and HILLS-ESCAPE-RETRY-01. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010, HILLS-ESCAPE-RETRY-01 and FOOT-SPAWN-01. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -299,3 +299,28 @@ remains open until the full matrix passes. The 24,000-tick cache pair is unrun.
 See [route0 receipts](ai/sealed3ff-hills0-quiet-sequence/) and
 [remaining matrix](ai/sealed3ff-remaining-quiet-sequence/). These are functional
 Linux results, not performance, human balance or broad recovery guarantees.
+
+Metropolis route0 subsequently passes strict timing: official322.43207s/place11,
+retained solid stopped run-out, zero rescues and no runtime ERROR. A real crash
+recovers and remounts naturally before completion. Its combined wrapper still
+records passed=false for ordinary_engagement_missing (one attack-serial maximum,
+zero confirmed-incident maximum). The fail-fast stop was honored; raw receipts
+are untouched. An explicit continuation runs only Metropolis1, Valley0 and City0,
+recording timing and combat separately while retaining the original combined
+predicate. A combat-only miss does not invalidate a verified timing result or
+become a combat pass. All three completed courses retain positive strict raw
+timing proof; the full timing row stays open pending the remaining three.
+
+## Verified stand-up placement scope — 2026-12-03
+
+FOOT-SPAWN-01 is verified by the exact closed-envelope production-adapter
+reproduction, bit-exact valid roof/car origins, bounded three-metre volume/sweep
+search, solid-wall/courtyard admission and the captured16-part deep Valley
+interlock. The latter requires rejection and actual bounded RecoveryBlocked,
+not an impossible remount; its wreck/body transforms remain unchanged and retry
+cleans the terminal state. All17 stand-up guards pass, alongside the current
+software checks and native moving remount controls. [Placement evidence](RECOVERY.md)
+and [deep-state receipts](native/valley-investigation/README.md) retain the initial
+failed hypotheses and reverted candidates. This row does not require an ordinary-
+crash incidence estimate or guarantee every crash can recover. Earlier City
+intermittence and broader recovery/migration gates remain separately open.
