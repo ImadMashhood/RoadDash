@@ -5,6 +5,37 @@ use super::*;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 
+fn backend_state(
+    context: &RapierContext<'_>,
+    entity: Entity,
+    road: Option<Vec3>,
+) -> serde_json::Value {
+    let handle = context
+        .rigidbody_set
+        .entity2body()
+        .get(&entity)
+        .copied()
+        .or_else(|| {
+            context
+                .colliders
+                .entity2collider()
+                .get(&entity)
+                .and_then(|h| context.colliders.colliders.get(*h))
+                .and_then(|c| c.parent())
+        });
+    let Some(body) = handle.and_then(|h| context.rigidbody_set.bodies.get(h)) else {
+        return serde_json::Value::Null;
+    };
+    let linear = body.linvel().to_array();
+    let rotation = body.rotation().to_array();
+    let forward = Quat::from_array(rotation) * Vec3::Z;
+    serde_json::json!({"position":body.translation().to_array(),"rotation_xyzw":rotation,
+        "linear_velocity":linear,"angular_velocity":body.angvel().to_array(),
+        "road_signed_speed":road.map(|f|Vec3::from_array(linear).dot(f)),
+        "body_forward_signed_speed":Vec3::from_array(linear).dot(forward),
+        "body_type":format!("{:?}",body.body_type())})
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Case {
     EscapeRetry,
@@ -261,6 +292,8 @@ fn observe_fixed(
         Option<&Transform>,
         Option<&GlobalTransform>,
         Option<&Rider>,
+        Option<&Velocity>,
+        Option<&crate::vehicle::BikeState>,
     )>,
 ) {
     if !fixture.initialized {
@@ -279,14 +312,30 @@ fn observe_fixed(
             let Some(entity) = current else {
                 break;
             };
-            let Ok((name, traffic, owned, ground, parent, shape, local, global, rider)) =
-                metadata.get(entity)
+            let Ok((
+                name,
+                traffic,
+                owned,
+                ground,
+                parent,
+                shape,
+                local,
+                global,
+                rider,
+                velocity,
+                _bike,
+            )) = metadata.get(entity)
             else {
                 break;
             };
             chain.push(serde_json::json!({
                 "entity":format!("{entity:?}"),"name":name.map(|name|name.as_str()),
                 "traffic_id":traffic.map(|traffic|traffic.0),"racer_id":rider.map(|rider|rider.id),
+                "traffic_state":cars.get(entity).ok().map(|c|serde_json::json!({"route":c.route,"progress":c.progress,"lane":c.lane,"reported_speed":c.speed})),
+                "ecs_rotation_xyzw":local.map(|p|p.rotation.to_array()),
+                "ecs_velocity":velocity.map(|v|serde_json::json!({"linear":v.linear.to_array(),"angular":v.angular.to_array()})),
+                "backend":backend_state(&ctx,entity,cars.get(entity).ok().map(|c|track.sample_route(c.route,c.progress,c.lane).1*Vec3::Z)),
+                "is_sensor":ctx.colliders.entity2collider().get(&entity).and_then(|h|ctx.colliders.colliders.get(*h)).map(|c|c.is_sensor()),
                 "owned_by":owned.map(|owned|format!("{:?}",owned.owner)),"world_ground":ground,
                 "local_translation":local.map(|pose|pose.translation.to_array()),
                 "global_translation":global.map(|pose|pose.translation().to_array()),
@@ -316,6 +365,79 @@ fn observe_fixed(
             .exclude_rigid_body(entity)
             .exclude_sensors()
             .predicate(&rapier_predicate);
+        let endpoint_diagnostics = || {
+            let position = pose.translation.xz();
+            let ahead = (rider.progress + 22.).min(track.length);
+            let b = ai_free_bounds(&track, rider.route, ahead);
+            let preferred = rival_escape_goal(
+                &track,
+                rider.route,
+                rider.progress,
+                rider.lane,
+                rider.ai_plan.map_or(0., |p| p.lane),
+            );
+            let goals = [
+                preferred,
+                track.sample_route(rider.route, ahead, b.0).0,
+                track.sample_route(rider.route, ahead, b.1).0,
+            ]
+            .map(|p| position + (p.xz() - position).clamp_length_max(65.));
+            let endpoint_filter = QueryFilter::default()
+                .exclude_rigid_body(entity)
+                .predicate(&rapier_predicate);
+            let height = |p: Vec2| Vec3::new(p.x, track.terrain_height(p.x, p.y) + 0.85, p.y);
+            goals.into_iter().enumerate().map(|(index,goal)|{
+                let mut blockers=Vec::new();ctx.intersect_shape(height(goal),Quat::IDENTITY,&Collider::ball(1.1),endpoint_filter,
+                    |e,_|{blockers.push(describe(e));blockers.len()<4});
+                let route=rr_core::escape::route(position.to_array(),goal.to_array(),|a,b|{
+                    let a=height(Vec2::from_array(a));let b=height(Vec2::from_array(b));let d=b-a;
+                    ctx.cast_shape(a,Quat::IDENTITY,d.normalize_or_zero(),Collider::ball(1.1).raw.as_ref(),
+                        ShapeCastOptions{max_time_of_impact:d.length(),stop_at_penetration:false,..default()},endpoint_filter).is_none()});
+                serde_json::json!({"candidate_index":index,"goal":goal.to_array(),"blockers_max4":blockers,
+                    "route_points":route.as_ref().map(Vec::len),"route_available":route.is_some(),
+                    "semantics":"postphysics passive re-evaluation; production default filter including sensors; not fed to planner"})
+            }).collect::<Vec<_>>()
+        };
+        let road_forward = track
+            .sample_route(rider.route, rider.progress, rider.lane)
+            .1
+            * Vec3::Z;
+        let rear_probe = ctx
+            .cast_shape(
+                pose.translation + Vec3::Y * 0.8,
+                pose.rotation,
+                -(pose.rotation * Vec3::Z),
+                Collider::cuboid(0.48, 0.45, 1.05).raw.as_ref(),
+                ShapeCastOptions {
+                    max_time_of_impact: 3.5,
+                    ..default()
+                },
+                QueryFilter::default()
+                    .exclude_rigid_body(entity)
+                    .predicate(&rapier_predicate),
+            )
+            .is_none();
+        let observation = serde_json::json!({"tick":fixture.ticks,"racer_id":rider.id,
+            "backend":backend_state(&ctx,entity,Some(road_forward)),"ecs_position":pose.translation.to_array(),
+            "ecs_rotation_xyzw":pose.rotation.to_array(),"reported_motion":rider.motion_velocity.to_array(),
+            "reported_road_signed_speed":rider.motion_velocity.dot(road_forward),
+            "ai_drive_reverse":rider.ai_drive.reversing(),"escape_reverse":rider.ai_escape.reverse,
+            "escape_heading":rider.ai_escape.heading,"escape_goal":rider.ai_escape.current_goal(),
+            "postphysics_rear_probe_clear":rear_probe,"normal_rear_probe_gate":rider.speed<1.||rider.ai_drive.reversing(),
+            "control":format!("{:?}",rider.drive_intent),"plan":rider.ai_plan.map(|p|serde_json::json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding})),
+            "bike":metadata.get(entity).ok().and_then(|m|m.10).map(|b|serde_json::json!({"grip_force":b.grip_force,"applied_tire_force":b.applied_tire_force.to_array(),"grounded":b.grounded,"yaw_rate":b.yaw_rate,"lean":b.lean})),
+            "semantics":"passive postphysics snapshot; rear probe is recomputed, not the predrive value"});
+        let first_contact_for_rider = !fixture.contact_details.iter().any(|v| {
+            v.get("racer_id").and_then(serde_json::Value::as_u64) == Some(rider.id as u64)
+        });
+        let recent_samples: Vec<_> = fixture
+            .samples
+            .iter()
+            .rev()
+            .filter(|v| v.get("id").and_then(serde_json::Value::as_u64) == Some(rider.id as u64))
+            .take(4)
+            .cloned()
+            .collect();
         let mut overlap = false;
         let mut first_overlap = None;
         ctx.intersect_shape(
@@ -336,7 +458,7 @@ fn observe_fixed(
         {
             let tick = fixture.ticks;
             fixture.detail_keys.push((0, entity, other));
-            fixture.contact_details.push(serde_json::json!({"kind":"overlap","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"other":describe(other)}));
+            fixture.contact_details.push(serde_json::json!({"kind":"overlap","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"other":describe(other),"motion":observation,"recent_30tick_samples":recent_samples,"endpoint_diagnostics":if first_contact_for_rider{Some(endpoint_diagnostics())}else{None}}));
         }
         for pair in ctx.contact_pairs_with(entity) {
             let other = if pair.collider1() == Some(entity) {
@@ -360,7 +482,7 @@ fn observe_fixed(
                         .and_then(|manifold| manifold.solver_contact(0))
                         .map(|contact| contact.dist());
                     fixture.detail_keys.push((1, entity, other));
-                    fixture.contact_details.push(serde_json::json!({"kind":"active-contact","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"normal":normal,"solver_distance":distance,"other":describe(other)}));
+                    fixture.contact_details.push(serde_json::json!({"kind":"active-contact","tick":tick,"racer_id":rider.id,"racer_pose":pose.translation.to_array(),"racer_progress":rider.progress,"normal":normal,"solver_distance":distance,"other":describe(other),"motion":observation,"recent_30tick_samples":recent_samples,"endpoint_diagnostics":if first_contact_for_rider{Some(endpoint_diagnostics())}else{None}}));
                 }
             }
         }
@@ -406,7 +528,7 @@ fn observe_fixed(
         if fixture.ticks.is_multiple_of(30) {
             let tick = fixture.ticks;
             let released = fixture.released;
-            fixture.samples.push(serde_json::json!({"tick":tick,"released":released,"id":rider.id,"progress":rider.progress,"lane":rider.lane,"speed":rider.speed,"health":rider.health,"recovery":format!("{:?}",recovery.stage),"escape":rider.ai_escape.active(),"reverse":rider.ai_escape.reverse,"plan":rider.ai_plan.map(|plan|serde_json::json!({"lane":plan.lane,"speed":plan.speed,"avoiding":plan.avoiding})),"throttle":rider.drive_intent.throttle_strength(),"brake":rider.drive_intent.brake_strength()}));
+            fixture.samples.push(serde_json::json!({"tick":tick,"released":released,"id":rider.id,"progress":rider.progress,"lane":rider.lane,"speed":rider.speed,"health":rider.health,"recovery":format!("{:?}",recovery.stage),"escape":rider.ai_escape.active(),"reverse":rider.ai_escape.reverse,"plan":rider.ai_plan.map(|plan|serde_json::json!({"lane":plan.lane,"speed":plan.speed,"avoiding":plan.avoiding})),"throttle":rider.drive_intent.throttle_strength(),"brake":rider.drive_intent.brake_strength(),"motion":observation,"endpoint_diagnostics":if tick.is_multiple_of(240){Some(endpoint_diagnostics())}else{None}}));
         }
     }
     if fixture.ticks.is_multiple_of(30) {

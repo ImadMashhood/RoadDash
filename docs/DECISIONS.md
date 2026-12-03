@@ -5740,3 +5740,23 @@ now passes, alongside the unchanged high-speed fence guard. All11 focused comman
 groups also pass, including25 physical AI scenarios, both queues, models and
 stand-up checks. Full workspace/build/native verification remains pending; no
 broader AI or recovery acceptance is inferred.
+
+## ADR244 — Capture contact-time motion without changing the replay (2026-12-03)
+
+The failed endpoint89 replay lacks contact-time velocity/yaw and ordinary-truck
+motion. Extend the existing opt-in native receipt, rather than switching planner
+tracing on (which would change cache/perception execution). Record actual backend
+pose, rotation and velocities alongside ECS/reported motion, controls, normal
+plans, reverse state, retained escape goal and available tire-force observations.
+Missing backend data stays null. Traffic's scalar is labeled reported_speed;
+actual signed speeds are calculated from backend velocity and the named frame.
+
+Each bounded first-pair contact retains the last four existing30tick samples.
+Rear probes and three-goal route/occupancy checks are passive postphysics
+re-evaluations, explicitly not the predrive query result or a planner input.
+Endpoint descriptions cap blocker chains and include sensor/body type metadata;
+extra endpoint route checks run at240tick samples and first contact only. A
+read-only current_goal accessor exposes existing memory without changing it.
+Keep every fixture, world actor, force, filter, assertion and success predicate
+unchanged. The diagnostic replay is functional evidence, not performance data.
+Full checks and a separately hashed diagnostic binary precede the next replay.

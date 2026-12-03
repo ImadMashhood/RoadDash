@@ -95,7 +95,8 @@ the high-speed fence still rejects unsafe paths. At most three endpoint queries
 run only on due replans, followed by one original-budget search; forces, timing,
 grid/expansion limits and65m clipping remain unchanged. A forecast-speed trial
 failed and was reverted. All11 focused groups now pass, including25 physical AI
-scenarios and both original queues. Full/native verification remains pending.
+scenarios and both original queues. Full verification is recorded below; final
+native acceptance remains failed.
 See ADR243, [first gate receipt](ai/clear-endpoint-first-checks.json) and
 [focused commands](ai/endpoint-focused-checks.json).
 
@@ -105,8 +106,9 @@ models13, KCC, debug build and offline all-target compilation pass. Audit catche
 the edited project-authored escape source's stale provenance hash. Its existing
 MIT/author/source record is updated to the actual file SHA with an ADR243 change
 note; no intake rule or expected third-party hash is relaxed. The failed audit
-receipt remains, with audit/release continuation and native evidence pending.
-[Full commands](final-endpoint-checks.json).
+receipt remains. Corrected audit and release now pass in a separate continuation.
+[Full commands](final-endpoint-checks.json),
+[audit/release continuation](final-endpoint-completion-checks.json).
 
 On sourcea86: formatting, strict workspace/all-target Clippy, locked debug/release
 builds, offline all-target compilation and declaration audit pass. The workspace
@@ -156,6 +158,16 @@ attributes reproduce9943vs9532 world bytes and17096vs16723 license bytes.
 | source9c/6a7f9c47… | Corrected actual30m/s Valley control passes. Queue identities confirm rider7 contacting stopped semitrailer90000 before its480-tick release. |
 | sourcea86/c03986f0… | Corrected moving-crash controls pass Valley and both rigs on Hills/Metro. City normal control fails its second Falling stage;3 failure-only capture repeats pass with no terminal snapshot. Original flaky failure remains unresolved. |
 | sourcea86/c03986f0… | New queue run removes the early stop contact and passes final progress/speed, but37 later contacts/36 overlaps with moving truck/fences keep its strict result failed. |
+| runtime609/metadata89f/d42ec250… | Strict queue2280ticks fails: active_contact_ticks89, physical_overlap_ticks16, invalid_rider=true, progress_ok=false. Contact748 rider7/ordinary semitrailer Traffic27; contact984 rider14/fence. Sequence stops before City/Hills. Exact artifact/source hashes and raw receipt retained. |
+
+[Endpoint89 sequence](ai/endpoint89-quiet-sequence/provenance.json) and
+[frozen binary](endpoint-binary.json) are functional failures, not acceptance.
+Samples show rider7 continuing reverse escape after positive normal plans reopen;
+rider14 later carries outward despite an inward goal and then braking. Exact
+contact-time velocity/yaw and ordinary-truck motion are missing. Passive bounded
+receipt fields are needed before attributing either failure or changing control.
+The old unavailable-escape witness checks only the preferred goal and does not
+describe all three current candidates; its false flag remains recorded.
 
 The original Valley failure capture has parts deeply overlapping opposite wreck
 faces. Its exact16-part snapshot now verifies strict placement rejection and the
@@ -174,23 +186,35 @@ City failure is not waived or explained away by successful repeats.
 Native evidence is functional scripted Linux evidence. It does not replace human
 keyboard race/feel/art approval, prove all historical queues, measure actual
 120–144Hz display jitter, establish old/new engine performance or certify rights.
-Full6 timing routes and24,000-fixed-tick cache comparisons remain pending. A
-representative sourcea86 timing control is being run before the next safety fix;
-it is not final-source evidence.
+Full6 timing routes and24,000-fixed-tick cache comparisons remain pending. The
+earlier sourcea86 ordinary Hills0 timing control failed RecoveryBlocked at8884.14m
+and251.099race seconds (native exit0, validator1). No terminal geometry was captured;
+its cause remains unresolved and it is not final-source evidence.
 
 ## Safety follow-up in progress
 
 Read-only late-queue analysis found static forecasting limited lateral movement
 to0.6m/s while the actual controller moved about3m/s; the shared core lane curve
-predicts the observed fence conflict. Moving-follow fallback also clamps a
+predicts the observed fence conflict. Moving-follow fallback previously clamped a
 negative headway error to zero, matching a close leader instead of opening space.
-Scoped shared-curve and signed-headway corrections/regressions are in progress;
-no new force, steering margin, obstacle omission or fixture relaxation is allowed.
-These candidates are not yet final native acceptance or additional completed IDs.
+Scoped shared-curve and signed-headway corrections now pass focused/full software
+checks, as does the bounded clear-endpoint trap repair. The endpoint89 native
+failure above is still under diagnosis. No new force, steering margin, obstacle
+omission or fixture relaxation is allowed. Headless passes do not complete the
+native acceptance or additional requirement IDs.
+
+ADR244 adds passive fields to the existing opt-in receipt: actual backend motion,
+reported/ECS state, controls, reverse memory and tire force; four prior30tick
+samples accompany first contacts. Rear and endpoint probes are labeled
+postphysics re-evaluations, not predrive decisions. Blocker descriptions retain
+sensor/body type metadata and bounded chains. No control, filter, fixture or pass
+predicate changes. The observer build, formatting and strict Clippy pass; its full
+checks and separately hashed diagnostic replay are pending. The opening-view
+capture tool is prepared and syntax-checked, but has not run.
 
 ## Files, research and decisions
 
-Principal files: `crates/rr_core/src/{events,pursuit,traffic_avoidance}.rs`,
+Principal files: `crates/rr_core/src/{events,pursuit,traffic_avoidance,escape}.rs`,
 `crates/rr_content/src/identity.rs`, `src/{authority,content,actors,runtime}.rs`,
 `src/runtime/gameplay.rs`, `src/game/{driving,racing,racer_perception,traffic_driving}.rs`,
 `src/recovery/{standup,thresholds}.rs`, `src/biomechanics/{muscles,velocity,support}.rs`,

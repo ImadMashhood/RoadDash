@@ -107,6 +107,10 @@ impl Memory {
     pub fn active(&self) -> bool {
         self.heading.is_some()
     }
+    /// Passive observation of the retained endpoint; never changes planning.
+    pub fn current_goal(&self) -> Option<[f32; 2]> {
+        self.path.last().copied()
+    }
     #[allow(clippy::too_many_arguments)]
     pub fn tick(
         &mut self,

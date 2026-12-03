@@ -1,0 +1,31 @@
+{
+  "runtime_source_commit": "609ee01726d5c22ef3594a71bd99459218b72906",
+  "metadata_only_hash_correction": true,
+  "original_failed_audit_preserved": "final-endpoint-checks.json",
+  "checks": [
+    {
+      "name": "audit",
+      "command": [
+        "python3",
+        "tools/audit.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7015710900304839,
+      "log": "docs/testing/epic01-completion/logs/final-endpoint-completion-audit.txt",
+      "utc": "2026-12-03T06:36:03.338217+00:00"
+    },
+    {
+      "name": "release",
+      "command": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "seconds": 89.46247683401452,
+      "log": "docs/testing/epic01-completion/logs/final-endpoint-completion-release.txt",
+      "utc": "2026-12-03T06:37:32.801184+00:00"
+    }
+  ]
+}

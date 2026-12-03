@@ -1,0 +1,4028 @@
+{
+  "active_contact_ticks": 89,
+  "bounded_contact_details": [
+    {
+      "kind": "overlap",
+      "other": [
+        {
+          "bounds_in_collider_frame": [
+            [
+              -1.9275507926940918,
+              0.042479097843170166,
+              -13.473002433776855
+            ],
+            [
+              1.4800000190734863,
+              3.6928486824035645,
+              3.5
+            ]
+          ],
+          "entity": "15389v0",
+          "global_translation": [
+            -429.311279296875,
+            155.70523071289062,
+            3361.77294921875
+          ],
+          "local_translation": [
+            -429.311279296875,
+            155.70523071289062,
+            3361.77294921875
+          ],
+          "name": null,
+          "owned_by": null,
+          "racer_id": null,
+          "shape": "Compound",
+          "traffic_id": 27,
+          "world_ground": false
+        }
+      ],
+      "racer_id": 7,
+      "racer_pose": [
+        -429.85687255859375,
+        154.8083038330078,
+        3366.304443359375
+      ],
+      "racer_progress": 4354.259765625,
+      "tick": 748
+    },
+    {
+      "kind": "active-contact",
+      "normal": [
+        0.4138202965259552,
+        0.20216181874275208,
+        -0.887627899646759
+      ],
+      "other": [
+        {
+          "bounds_in_collider_frame": [
+            [
+              -1.9275507926940918,
+              0.042479097843170166,
+              -13.473002433776855
+            ],
+            [
+              1.4800000190734863,
+              3.6928486824035645,
+              3.5
+            ]
+          ],
+          "entity": "15389v0",
+          "global_translation": [
+            -429.311279296875,
+            155.70523071289062,
+            3361.77294921875
+          ],
+          "local_translation": [
+            -429.311279296875,
+            155.70523071289062,
+            3361.77294921875
+          ],
+          "name": null,
+          "owned_by": null,
+          "racer_id": null,
+          "shape": "Compound",
+          "traffic_id": 27,
+          "world_ground": false
+        }
+      ],
+      "racer_id": 7,
+      "racer_pose": [
+        -429.85687255859375,
+        154.8083038330078,
+        3366.304443359375
+      ],
+      "racer_progress": 4354.259765625,
+      "solver_distance": -0.15655989944934845,
+      "tick": 748
+    },
+    {
+      "kind": "active-contact",
+      "normal": [
+        0.7454054355621338,
+        -1.862645149230957e-8,
+        0.6666117906570435
+      ],
+      "other": [
+        {
+          "bounds_in_collider_frame": [
+            [
+              -0.20000000298023224,
+              -1.7999999523162842,
+              -2.700000047683716
+            ],
+            [
+              0.20000000298023224,
+              1.7999999523162842,
+              2.700000047683716
+            ]
+          ],
+          "entity": "51722v0",
+          "global_translation": [
+            -443.0992126464844,
+            150.50167846679688,
+            3394.095703125
+          ],
+          "local_translation": [
+            -443.0992126464844,
+            150.50167846679688,
+            3394.095703125
+          ],
+          "name": "Native queue fixture fence",
+          "owned_by": null,
+          "racer_id": null,
+          "shape": "Cuboid",
+          "traffic_id": null,
+          "world_ground": false
+        }
+      ],
+      "racer_id": 14,
+      "racer_pose": [
+        -441.9609069824219,
+        149.3343048095703,
+        3391.8544921875
+      ],
+      "racer_progress": 4382.57666015625,
+      "solver_distance": 0.01712612435221672,
+      "tick": 984
+    },
+    {
+      "kind": "active-contact",
+      "normal": [
+        0.7311537861824036,
+        1.1175870895385742e-8,
+        0.682212769985199
+      ],
+      "other": [
+        {
+          "bounds_in_collider_frame": [
+            [
+              -0.20000000298023224,
+              -1.7999999523162842,
+              -2.700000047683716
+            ],
+            [
+              0.20000000298023224,
+              1.7999999523162842,
+              2.700000047683716
+            ]
+          ],
+          "entity": "51724v0",
+          "global_translation": [
+            -446.4698486328125,
+            149.61155700683594,
+            3397.78564453125
+          ],
+          "local_translation": [
+            -446.4698486328125,
+            149.61155700683594,
+            3397.78564453125
+          ],
+          "name": "Native queue fixture fence",
+          "owned_by": null,
+          "racer_id": null,
+          "shape": "Cuboid",
+          "traffic_id": null,
+          "world_ground": false
+        }
+      ],
+      "racer_id": 14,
+      "racer_pose": [
+        -444.31915283203125,
+        148.80523681640625,
+        3394.6015625
+      ],
+      "racer_progress": 4386.21044921875,
+      "solver_distance": 0.016015218570828438,
+      "tick": 1006
+    },
+    {
+      "kind": "overlap",
+      "other": [
+        {
+          "bounds_in_collider_frame": [
+            [
+              -0.20000000298023224,
+              -1.7999999523162842,
+              -2.700000047683716
+            ],
+            [
+              0.20000000298023224,
+              1.7999999523162842,
+              2.700000047683716
+            ]
+          ],
+          "entity": "51724v0",
+          "global_translation": [
+            -446.4698486328125,
+            149.61155700683594,
+            3397.78564453125
+          ],
+          "local_translation": [
+            -446.4698486328125,
+            149.61155700683594,
+            3397.78564453125
+          ],
+          "name": "Native queue fixture fence",
+          "owned_by": null,
+          "racer_id": null,
+          "shape": "Cuboid",
+          "traffic_id": null,
+          "world_ground": false
+        }
+      ],
+      "racer_id": 14,
+      "racer_pose": [
+        -447.55517578125,
+        147.9933624267578,
+        3397.78125
+      ],
+      "racer_progress": 4390.72900390625,
+      "tick": 1656
+    }
+  ],
+  "far_zero_fixed_tick_frames": 0,
+  "fixture": "escape-retry",
+  "hidden_near_frames": 0,
+  "historical_exact_replay": false,
+  "invalid_rider": true,
+  "limits": "Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance.",
+  "max_visible_mesh_entities": 13707,
+  "moving_followers": false,
+  "passed": false,
+  "physical_overlap_ticks": 16,
+  "progress_ok": false,
+  "released_by_cruise_request": true,
+  "render_frames": 2281,
+  "rider_motion": "production planner/controller/Rapier only after initial setup; locomotion control defers combat",
+  "samples": [
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.488845705986023,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4895200729370117,
+        "speed": 0.0
+      },
+      "progress": 4360.015625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.030888212844729424,
+      "throttle": 0.0,
+      "tick": 30
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4885761737823486,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4898916482925415,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.03177902102470398,
+      "throttle": 0.0,
+      "tick": 30
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 30,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 30,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4762163162231445,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4769686460494995,
+        "speed": 0.0
+      },
+      "progress": 4360.0234375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.03088751621544361,
+      "throttle": 0.0,
+      "tick": 60
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4886298179626465,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4886298179626465,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031596023589372635,
+      "throttle": 0.0,
+      "tick": 60
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 60,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 60,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4637171030044556,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4645706415176392,
+        "speed": 0.0
+      },
+      "progress": 4360.03125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031043721362948418,
+      "throttle": 0.0,
+      "tick": 90
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4884859323501587,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4884859323501587,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031592365354299545,
+      "throttle": 0.0,
+      "tick": 90
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 90,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 90,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4511919021606445,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4520454406738281,
+        "speed": 0.0
+      },
+      "progress": 4360.0390625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031031910330057144,
+      "throttle": 0.0,
+      "tick": 120
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4884859323501587,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4884859323501587,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031592998653650284,
+      "throttle": 0.0,
+      "tick": 120
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 120,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 120,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4389209747314453,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4396212100982666,
+        "speed": 0.0
+      },
+      "progress": 4360.046875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.030839482322335243,
+      "throttle": 0.0,
+      "tick": 150
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4884859323501587,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4884859323501587,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031593065708875656,
+      "throttle": 0.0,
+      "tick": 150
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 150,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 150,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4261643886566162,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4270960092544556,
+        "speed": 0.0
+      },
+      "progress": 4360.05419921875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.030858144164085388,
+      "throttle": 0.0,
+      "tick": 180
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.4884859323501587,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4884859323501587,
+        "speed": 0.0
+      },
+      "progress": 4355.0146484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 0.031592920422554016,
+      "throttle": 0.0,
+      "tick": 180
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 180,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 180,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4277963638305664,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4298940896987915,
+        "speed": 0.0
+      },
+      "progress": 4360.0693359375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.1928115040063858,
+      "throttle": 0.0,
+      "tick": 210
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.485543966293335,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4871270656585693,
+        "speed": 0.0
+      },
+      "progress": 4355.021484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.05313343182206154,
+      "throttle": 0.0,
+      "tick": 210
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 210,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 210,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.2843904495239258,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.2975637912750244,
+        "speed": 0.0
+      },
+      "progress": 4360.0693359375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.37748801708221436,
+      "throttle": 0.0,
+      "tick": 240
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.460221290588379,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.4641305208206177,
+        "speed": 0.0
+      },
+      "progress": 4355.03662109375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.08420950174331665,
+      "throttle": 0.0,
+      "tick": 240
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 240,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 240,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.0835084915161133,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.097043514251709,
+        "speed": 0.0
+      },
+      "progress": 4360.05224609375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.45225679874420166,
+      "throttle": 0.0,
+      "tick": 270
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.428020715713501,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.430470585823059,
+        "speed": 0.0
+      },
+      "progress": 4355.0546875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.09535706788301468,
+      "throttle": 0.0,
+      "tick": 270
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 270,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 270,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.8492401838302612,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8669676780700684,
+        "speed": 0.0
+      },
+      "progress": 4359.98193359375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.5063259601593018,
+      "throttle": 0.0,
+      "tick": 300
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.401928186416626,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.402805209159851,
+        "speed": 0.0
+      },
+      "progress": 4355.06884765625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.10650565475225449,
+      "throttle": 0.0,
+      "tick": 300
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 300,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 300,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.6031959652900696,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.6185911893844604,
+        "speed": 0.0
+      },
+      "progress": 4359.85400390625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.6020568609237671,
+      "throttle": 0.0,
+      "tick": 330
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.3762574195861816,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3771344423294067,
+        "speed": 0.0
+      },
+      "progress": 4355.08349609375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.11998143047094345,
+      "throttle": 0.0,
+      "tick": 330
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 330,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 330,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.3394562005996704,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.34846335649490356,
+        "speed": 0.0
+      },
+      "progress": 4359.63134765625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.7243779301643372,
+      "throttle": 0.0,
+      "tick": 360
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.3217129707336426,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.324531078338623,
+        "speed": 0.0
+      },
+      "progress": 4355.0439453125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.13013263046741486,
+      "throttle": 0.0,
+      "tick": 360
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 360,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 360,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.07830223441123962,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.08854933083057404,
+        "speed": 0.0
+      },
+      "progress": 4359.34912109375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.8502697944641113,
+      "throttle": 0.0,
+      "tick": 390
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.2441083192825317,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.2464878559112549,
+        "speed": 0.0
+      },
+      "progress": 4354.951171875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.14561060070991516,
+      "throttle": 0.0,
+      "tick": 390
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 390,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 390,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.21316620707511902,
+      "plan": {
+        "avoiding": true,
+        "lane": 0.20368692278862,
+        "speed": 0.0
+      },
+      "progress": 4358.96435546875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.8919233679771423,
+      "throttle": 0.0,
+      "tick": 420
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.1752599477767944,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.1775238513946533,
+        "speed": 0.0
+      },
+      "progress": 4354.86962890625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.16289833188056946,
+      "throttle": 0.0,
+      "tick": 420
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 420,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 420,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.49404993653297424,
+      "plan": {
+        "avoiding": true,
+        "lane": 0.4850439131259918,
+        "speed": 0.0
+      },
+      "progress": 4358.57080078125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.9065333604812622,
+      "throttle": 0.0,
+      "tick": 450
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.1136308908462524,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.1156318187713623,
+        "speed": 0.0
+      },
+      "progress": 4354.76806640625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.22578400373458862,
+      "throttle": 0.0,
+      "tick": 450
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 450,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 450,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.739169180393219,
+      "plan": {
+        "avoiding": true,
+        "lane": 0.7318575382232666,
+        "speed": 0.0
+      },
+      "progress": 4358.16357421875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.9822452664375305,
+      "throttle": 0.0,
+      "tick": 480
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.066676139831543,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.0709342956542969,
+        "speed": 0.0
+      },
+      "progress": 4354.658203125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": true,
+      "speed": 0.2936374843120575,
+      "throttle": 0.0,
+      "tick": 480
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 480,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.0,
+      "speed": 0.0,
+      "tick": 480,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.9488230347633362,
+      "plan": {
+        "avoiding": true,
+        "lane": 0.13004803657531738,
+        "speed": 1.0
+      },
+      "progress": 4357.72900390625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9950281381607056,
+      "throttle": 0.0,
+      "tick": 510
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.0276248455047607,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 1.0
+      },
+      "progress": 4354.533203125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.3609296381473541,
+      "throttle": 0.0,
+      "tick": 510
+    },
+    {
+      "lane": -1.5,
+      "progress": 4375.25830078125,
+      "speed": 1.0000003576278687,
+      "tick": 510,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4375.25830078125,
+      "speed": 1.0000003576278687,
+      "tick": 510,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.141855001449585,
+      "plan": {
+        "avoiding": true,
+        "lane": 0.20479130744934082,
+        "speed": 2.0
+      },
+      "progress": 4357.27587890625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9693394899368286,
+      "throttle": 0.0,
+      "tick": 540
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.9466451406478882,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 2.0
+      },
+      "progress": 4354.3046875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.40131518244743347,
+      "throttle": 0.0,
+      "tick": 540
+    },
+    {
+      "lane": -1.5,
+      "progress": 4376.0166015625,
+      "speed": 1.9999994039535522,
+      "tick": 540,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4376.0166015625,
+      "speed": 1.9999994039535522,
+      "tick": 540,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.3016180992126465,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.111785888671875,
+        "speed": 2.0
+      },
+      "progress": 4356.818359375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.0052967071533203,
+      "throttle": 0.0,
+      "tick": 570
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.8625525832176208,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.392312049865723
+      },
+      "progress": 4354.0771484375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.39143574237823486,
+      "throttle": 0.0,
+      "tick": 570
+    },
+    {
+      "lane": -1.5,
+      "progress": 4377.27490234375,
+      "speed": 2.9999985694885254,
+      "tick": 570,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4377.27490234375,
+      "speed": 2.9999985694885254,
+      "tick": 570,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.4293434619903564,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.4254734516143799,
+        "speed": 0.0
+      },
+      "progress": 4356.3359375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9664454460144043,
+      "throttle": 0.0,
+      "tick": 600
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.8003238439559937,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.341951847076416
+      },
+      "progress": 4353.8916015625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.337510883808136,
+      "throttle": 0.0,
+      "tick": 600
+    },
+    {
+      "lane": -1.5,
+      "progress": 4379.03369140625,
+      "speed": 3.999997615814209,
+      "tick": 600,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4379.03369140625,
+      "speed": 3.999997615814209,
+      "tick": 600,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.5360989570617676,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.5332374572753906,
+        "speed": 10.912524223327637
+      },
+      "progress": 4355.8310546875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9380474090576172,
+      "throttle": 0.0,
+      "tick": 630
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.7589074373245239,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.312861442565918
+      },
+      "progress": 4353.77978515625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.31347525119781494,
+      "throttle": 0.0,
+      "tick": 630
+    },
+    {
+      "lane": -1.5,
+      "progress": 4381.2919921875,
+      "speed": 4.999996662139893,
+      "tick": 630,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4381.2919921875,
+      "speed": 4.999996662139893,
+      "tick": 630,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.5993554592132568,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.5979700088500977,
+        "speed": 13.005402565002441
+      },
+      "progress": 4355.31640625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9338516592979431,
+      "throttle": 0.0,
+      "tick": 660
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.7288912534713745,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.320676326751709
+      },
+      "progress": 4353.66162109375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.3214235007762909,
+      "throttle": 0.0,
+      "tick": 660
+    },
+    {
+      "lane": -1.5,
+      "progress": 4384.05029296875,
+      "speed": 5.999995708465576,
+      "tick": 660,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4384.05029296875,
+      "speed": 5.999995708465576,
+      "tick": 660,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.5969891548156738,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.5975348949432373,
+        "speed": 15.065811157226562
+      },
+      "progress": 4354.8603515625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.8707255721092224,
+      "throttle": 0.0,
+      "tick": 690
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.701246976852417,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.329738140106201
+      },
+      "progress": 4353.5517578125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.33647456765174866,
+      "throttle": 0.0,
+      "tick": 690
+    },
+    {
+      "lane": -1.5,
+      "progress": 4387.30859375,
+      "speed": 6.99999475479126,
+      "tick": 690,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4387.30859375,
+      "speed": 6.99999475479126,
+      "tick": 690,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.576459527015686,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.5774431228637695,
+        "speed": 17.07984733581543
+      },
+      "progress": 4354.44677734375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.8876565098762512,
+      "throttle": 0.0,
+      "tick": 720
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.6453408002853394,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.385613441467285
+      },
+      "progress": 4353.361328125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.39680400490760803,
+      "throttle": 0.0,
+      "tick": 720
+    },
+    {
+      "lane": -1.5,
+      "progress": 4391.06689453125,
+      "speed": 7.999993801116943,
+      "tick": 720,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4391.06689453125,
+      "speed": 7.999993801116943,
+      "tick": 720,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.5488705039024353,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.5205607414245605
+      },
+      "progress": 4353.14599609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.5278147459030151,
+      "throttle": 0.0,
+      "tick": 750
+    },
+    {
+      "lane": -1.5,
+      "progress": 4395.3251953125,
+      "speed": 9.000006675720215,
+      "tick": 750,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4395.3251953125,
+      "speed": 9.000006675720215,
+      "tick": 750,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.423058420419693,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 4.564891815185547
+      },
+      "progress": 4352.94091796875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.5655325651168823,
+      "throttle": 0.0,
+      "tick": 780
+    },
+    {
+      "lane": -1.5,
+      "progress": 4400.08349609375,
+      "speed": 10.000020027160645,
+      "tick": 780,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4400.08349609375,
+      "speed": 10.000020027160645,
+      "tick": 780,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.3337116837501526,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 5.471278190612793
+      },
+      "progress": 4353.06005859375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 1.8959397077560425,
+      "throttle": 1.0,
+      "tick": 810
+    },
+    {
+      "lane": -1.5,
+      "progress": 4405.341796875,
+      "speed": 11.000033378601074,
+      "tick": 810,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4405.341796875,
+      "speed": 11.000033378601074,
+      "tick": 810,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.6798233985900879,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 9.610274314880371
+      },
+      "progress": 4355.04931640625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 6.0047173500061035,
+      "throttle": 1.0,
+      "tick": 840
+    },
+    {
+      "lane": -1.5,
+      "progress": 4411.10009765625,
+      "speed": 12.000046730041504,
+      "tick": 840,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4411.10009765625,
+      "speed": 12.000046730041504,
+      "tick": 840,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.0526517629623413,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 13.661855697631836
+      },
+      "progress": 4359.0888671875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 10.072150230407715,
+      "throttle": 1.0,
+      "tick": 870
+    },
+    {
+      "lane": -1.5,
+      "progress": 4417.3583984375,
+      "speed": 13.000060081481934,
+      "tick": 870,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4417.3583984375,
+      "speed": 13.000060081481934,
+      "tick": 870,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.3175373077392578,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6382580995559692,
+        "speed": 16.86090087890625
+      },
+      "progress": 4365.1015625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 12.840226173400879,
+      "throttle": 1.0,
+      "tick": 900
+    },
+    {
+      "lane": -1.5,
+      "progress": 4424.11669921875,
+      "speed": 14.000073432922363,
+      "tick": 900,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4424.11669921875,
+      "speed": 14.000073432922363,
+      "tick": 900,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.8215208053588867,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.6414872407913208,
+        "speed": 16.653606414794922
+      },
+      "progress": 4371.49658203125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 12.632820129394531,
+      "throttle": 1.0,
+      "tick": 930
+    },
+    {
+      "lane": -1.5,
+      "progress": 4431.375,
+      "speed": 15.000086784362793,
+      "tick": 930,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4431.375,
+      "speed": 15.000086784362793,
+      "tick": 930,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.6048195362091064,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.5733776092529297,
+        "speed": 0.0
+      },
+      "progress": 4377.732421875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 12.424637794494629,
+      "throttle": 0.0,
+      "tick": 960
+    },
+    {
+      "lane": -1.5,
+      "progress": 4439.13330078125,
+      "speed": 16.000099182128906,
+      "tick": 960,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4439.13330078125,
+      "speed": 16.000099182128906,
+      "tick": 960,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.2160227298736572,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.2154479026794434,
+        "speed": 0.0
+      },
+      "progress": 4383.67041015625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 10.56592845916748,
+      "throttle": 0.0,
+      "tick": 990
+    },
+    {
+      "lane": -1.5,
+      "progress": 4447.38525390625,
+      "speed": 16.733417510986328,
+      "tick": 990,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4447.38525390625,
+      "speed": 16.733417510986328,
+      "tick": 990,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.2260890007019043,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.227079153060913,
+        "speed": 0.0
+      },
+      "progress": 4387.951171875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 6.543343544006348,
+      "throttle": 0.0,
+      "tick": 1020
+    },
+    {
+      "lane": -1.5,
+      "progress": 4455.24365234375,
+      "speed": 15.733418464660645,
+      "tick": 1020,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4455.24365234375,
+      "speed": 15.733418464660645,
+      "tick": 1020,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.5236985087394714,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.111785888671875,
+        "speed": 7.024136543273926
+      },
+      "progress": 4365.40380859375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 3.270214319229126,
+      "throttle": 1.0,
+      "tick": 1050
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.2062594890594482,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.2062721252441406,
+        "speed": 0.0
+      },
+      "progress": 4390.1767578125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 2.403515338897705,
+      "throttle": 0.0,
+      "tick": 1050
+    },
+    {
+      "lane": -1.5,
+      "progress": 4463.36865234375,
+      "speed": 16.733409881591797,
+      "tick": 1050,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4463.36865234375,
+      "speed": 16.733409881591797,
+      "tick": 1050,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.5009646415710449,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 10.645174980163574
+      },
+      "progress": 4367.97314453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 6.888772487640381,
+      "throttle": 1.0,
+      "tick": 1080
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.19842267036438,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.198957681655884,
+        "speed": 0.0
+      },
+      "progress": 4390.5380859375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.0283417496830225,
+      "throttle": 0.0,
+      "tick": 1080
+    },
+    {
+      "lane": -1.5,
+      "progress": 4471.99365234375,
+      "speed": 17.733394622802734,
+      "tick": 1080,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4471.99365234375,
+      "speed": 17.733394622802734,
+      "tick": 1080,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7678584456443787,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 14.363686561584473
+      },
+      "progress": 4372.3984375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 10.623458862304688,
+      "throttle": 1.0,
+      "tick": 1110
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.187903881072998,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1882710456848145,
+        "speed": 0.0
+      },
+      "progress": 4390.54833984375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.028300141915678978,
+      "throttle": 0.0,
+      "tick": 1110
+    },
+    {
+      "lane": -1.5,
+      "progress": 4480.6572265625,
+      "speed": 16.10796356201172,
+      "tick": 1110,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4480.6572265625,
+      "speed": 16.10796356201172,
+      "tick": 1110,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.9841330051422119,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 18.20709228515625
+      },
+      "progress": 4378.740234375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 14.475101470947266,
+      "throttle": 1.0,
+      "tick": 1140
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.177093982696533,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1776065826416016,
+        "speed": 0.0
+      },
+      "progress": 4390.55859375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.028290577232837677,
+      "throttle": 0.0,
+      "tick": 1140
+    },
+    {
+      "lane": -1.5,
+      "progress": 4487.93603515625,
+      "speed": 13.107952117919922,
+      "tick": 1140,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4487.93603515625,
+      "speed": 13.107952117919922,
+      "tick": 1140,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.1164159774780273,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 22.140743255615234
+      },
+      "progress": 4387.05126953125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 18.40574836730957,
+      "throttle": 1.0,
+      "tick": 1170
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.1664514541625977,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1667966842651367,
+        "speed": 0.0
+      },
+      "progress": 4390.56884765625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.028454139828681946,
+      "throttle": 0.0,
+      "tick": 1170
+    },
+    {
+      "lane": -1.5,
+      "progress": 4494.02978515625,
+      "speed": 12.251992225646973,
+      "tick": 1170,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4494.02978515625,
+      "speed": 12.251992225646973,
+      "tick": 1170,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.1908771991729736,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 26.09737777709961
+      },
+      "progress": 4397.35400390625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 22.360246658325195,
+      "throttle": 1.0,
+      "tick": 1200
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.155787229537964,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1563000679016113,
+        "speed": 0.0
+      },
+      "progress": 4390.5791015625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02845051884651184,
+      "throttle": 0.0,
+      "tick": 1200
+    },
+    {
+      "lane": -1.5,
+      "progress": 4500.4140625,
+      "speed": 13.252005577087402,
+      "tick": 1200,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4500.4140625,
+      "speed": 13.252005577087402,
+      "tick": 1200,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.222639799118042,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 29.883089065551758
+      },
+      "progress": 4409.5546875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 26.13489532470703,
+      "throttle": 1.0,
+      "tick": 1230
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.1453793048858643,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1457467079162598,
+        "speed": 0.0
+      },
+      "progress": 4390.58935546875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.028363458812236786,
+      "throttle": 0.0,
+      "tick": 1230
+    },
+    {
+      "lane": -1.5,
+      "progress": 4507.29833984375,
+      "speed": 14.252018928527832,
+      "tick": 1230,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4507.29833984375,
+      "speed": 14.252018928527832,
+      "tick": 1230,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.2375390529632568,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.3001277446746826,
+        "speed": 29.33168601989746
+      },
+      "progress": 4423.626953125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 29.27638053894043,
+      "throttle": 0.0,
+      "tick": 1260
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.1347148418426514,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.135227680206299,
+        "speed": 0.0
+      },
+      "progress": 4390.599609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.028278639540076256,
+      "throttle": 0.0,
+      "tick": 1260
+    },
+    {
+      "lane": -1.5,
+      "progress": 4514.66357421875,
+      "speed": 14.985363960266113,
+      "tick": 1260,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4514.66357421875,
+      "speed": 14.985363960266113,
+      "tick": 1260,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.2254669666290283,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.300161600112915,
+        "speed": 29.271928787231445
+      },
+      "progress": 4438.41064453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 29.216657638549805,
+      "throttle": 0.0,
+      "tick": 1290
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.124072551727295,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.124417781829834,
+        "speed": 0.0
+      },
+      "progress": 4390.60986328125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02846342697739601,
+      "throttle": 0.0,
+      "tick": 1290
+    },
+    {
+      "lane": -1.5,
+      "progress": 4521.96923828125,
+      "speed": 13.939675331115723,
+      "tick": 1290,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4521.96923828125,
+      "speed": 13.939675331115723,
+      "tick": 1290,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.193476915359497,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.1922105550765991,
+        "speed": 26.720735549926758
+      },
+      "progress": 4452.58837890625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 26.873985290527344,
+      "throttle": 0.0,
+      "tick": 1320
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.113408088684082,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.113797664642334,
+        "speed": 0.0
+      },
+      "progress": 4390.62060546875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027255795896053314,
+      "throttle": 0.0,
+      "tick": 1320
+    },
+    {
+      "lane": -1.5,
+      "progress": 4528.6259765625,
+      "speed": 12.793169021606445,
+      "tick": 1320,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4528.6259765625,
+      "speed": 12.793169021606445,
+      "tick": 1320,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.2186753749847412,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.2190405130386353,
+        "speed": 24.572792053222656
+      },
+      "progress": 4465.4404296875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 24.721431732177734,
+      "throttle": 0.0,
+      "tick": 1350
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.1027660369873047,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.1029434204101562,
+        "speed": 0.0
+      },
+      "progress": 4390.630859375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02719617448747158,
+      "throttle": 0.0,
+      "tick": 1350
+    },
+    {
+      "lane": -1.5,
+      "progress": 4534.53662109375,
+      "speed": 11.214617729187012,
+      "tick": 1350,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4534.53662109375,
+      "speed": 11.214617729187012,
+      "tick": 1350,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.1706693172454834,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 30.621305465698242
+      },
+      "progress": 4477.87158203125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 26.035751342773438,
+      "throttle": 1.0,
+      "tick": 1380
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.092101573944092,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.092301368713379,
+        "speed": 0.0
+      },
+      "progress": 4390.64111328125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02726559154689312,
+      "throttle": 0.0,
+      "tick": 1380
+    },
+    {
+      "lane": -1.5,
+      "progress": 4539.86181640625,
+      "speed": 10.182126998901367,
+      "tick": 1380,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4539.86181640625,
+      "speed": 10.182126998901367,
+      "tick": 1380,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.6758925318717957,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 27.600934982299805
+      },
+      "progress": 4491.6552734375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 27.516109466552734,
+      "throttle": 0.0,
+      "tick": 1410
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.081437110900879,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.0818045139312744,
+        "speed": 0.0
+      },
+      "progress": 4390.6513671875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027240542694926262,
+      "throttle": 0.0,
+      "tick": 1410
+    },
+    {
+      "lane": -1.5,
+      "progress": 4544.8203125,
+      "speed": 9.80199909210205,
+      "tick": 1410,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4544.8203125,
+      "speed": 9.80199909210205,
+      "tick": 1410,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.3601340353488922,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 26.30987548828125
+      },
+      "progress": 4505.34814453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 26.231481552124023,
+      "throttle": 0.0,
+      "tick": 1440
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.070817232131958,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.0713300704956055,
+        "speed": 0.0
+      },
+      "progress": 4390.66162109375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027095206081867218,
+      "throttle": 0.0,
+      "tick": 1440
+    },
+    {
+      "lane": -1.5,
+      "progress": 4549.7138671875,
+      "speed": 9.967853546142578,
+      "tick": 1440,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4549.7138671875,
+      "speed": 9.967853546142578,
+      "tick": 1440,
+      "truck": true
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.3446167707443237,
+      "plan": {
+        "avoiding": true,
+        "lane": 1.3128269910812378,
+        "speed": 14.526785850524902
+      },
+      "progress": 4518.03076171875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 24.42396354675293,
+      "throttle": 0.0,
+      "tick": 1470
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.060152769088745,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.060497760772705,
+        "speed": 0.0
+      },
+      "progress": 4390.671875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027136167511343956,
+      "throttle": 0.0,
+      "tick": 1470
+    },
+    {
+      "lane": -1.5,
+      "progress": 4554.92236328125,
+      "speed": 10.880267143249512,
+      "tick": 1470,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4554.92236328125,
+      "speed": 10.880267143249512,
+      "tick": 1470,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 2.342722177505493,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 23.465883255004883
+      },
+      "progress": 4529.86474609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 23.380651473999023,
+      "throttle": 0.0,
+      "tick": 1500
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.0494885444641113,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.0498557090759277,
+        "speed": 0.0
+      },
+      "progress": 4390.68212890625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02723625674843788,
+      "throttle": 0.0,
+      "tick": 1500
+    },
+    {
+      "lane": -1.5,
+      "progress": 4560.62109375,
+      "speed": 11.880280494689941,
+      "tick": 1500,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4560.62109375,
+      "speed": 11.880280494689941,
+      "tick": 1500,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 3.5524606704711914,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 23.56435775756836
+      },
+      "progress": 4541.23828125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 23.60369110107422,
+      "throttle": 1.0,
+      "tick": 1530
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.038846254348755,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.0392136573791504,
+        "speed": 0.0
+      },
+      "progress": 4390.6923828125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027114413678646088,
+      "throttle": 0.0,
+      "tick": 1530
+    },
+    {
+      "lane": -1.5,
+      "progress": 4566.81982421875,
+      "speed": 12.880293846130371,
+      "tick": 1530,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4566.81982421875,
+      "speed": 12.880293846130371,
+      "tick": 1530,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 4.854678153991699,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 25.53900718688965
+      },
+      "progress": 4552.2216796875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 24.21054458618164,
+      "throttle": 1.0,
+      "tick": 1560
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.0282039642333984,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.028716802597046,
+        "speed": 0.0
+      },
+      "progress": 4390.70263671875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027093825861811638,
+      "throttle": 0.0,
+      "tick": 1560
+    },
+    {
+      "lane": -1.5,
+      "progress": 4573.5185546875,
+      "speed": 13.8803071975708,
+      "tick": 1560,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4573.5185546875,
+      "speed": 13.8803071975708,
+      "tick": 1560,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 5.798323154449463,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 30.714567184448242
+      },
+      "progress": 4563.6103515625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 26.18244743347168,
+      "throttle": 1.0,
+      "tick": 1590
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.017561674118042,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.0180745124816895,
+        "speed": 0.0
+      },
+      "progress": 4390.712890625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.027201471850275993,
+      "throttle": 0.0,
+      "tick": 1590
+    },
+    {
+      "lane": -1.5,
+      "progress": 4580.71728515625,
+      "speed": 14.88032054901123,
+      "tick": 1590,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4580.71728515625,
+      "speed": 14.88032054901123,
+      "tick": 1590,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 6.370944976806641,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 39.86247634887695
+      },
+      "progress": 4576.634765625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 29.0179443359375,
+      "throttle": 1.0,
+      "tick": 1620
+    },
+    {
+      "brake": 1.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.006897211074829,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.007432460784912,
+        "speed": 0.0
+      },
+      "progress": 4390.72314453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 0.02724948711693287,
+      "throttle": 0.0,
+      "tick": 1620
+    },
+    {
+      "lane": -1.5,
+      "progress": 4588.41552734375,
+      "speed": 15.88033390045166,
+      "tick": 1620,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4588.41552734375,
+      "speed": 15.88033390045166,
+      "tick": 1620,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 6.746114253997803,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 32.0
+      },
+      "progress": 4591.421875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 31.849512100219727,
+      "throttle": 1.0,
+      "tick": 1650
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -3.003892421722412,
+      "plan": {
+        "avoiding": true,
+        "lane": -3.003201961517334,
+        "speed": 0.0
+      },
+      "progress": 4390.72900390625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.04238744452595711,
+      "throttle": 0.0,
+      "tick": 1650
+    },
+    {
+      "lane": -1.5,
+      "progress": 4596.61376953125,
+      "speed": 16.880321502685547,
+      "tick": 1650,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4596.61376953125,
+      "speed": 16.880321502685547,
+      "tick": 1650,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 6.761229991912842,
+      "plan": {
+        "avoiding": true,
+        "lane": 7.34999942779541,
+        "speed": 32.0
+      },
+      "progress": 4606.939453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 32.0067138671875,
+      "throttle": 1.0,
+      "tick": 1680
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.9510483741760254,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.956447124481201,
+        "speed": 0.0
+      },
+      "progress": 4390.66796875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.24207884073257446,
+      "throttle": 0.0,
+      "tick": 1680
+    },
+    {
+      "lane": -1.5,
+      "progress": 4604.494140625,
+      "speed": 15.460771560668945,
+      "tick": 1680,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4604.494140625,
+      "speed": 15.460771560668945,
+      "tick": 1680,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 6.611414432525635,
+      "plan": {
+        "avoiding": true,
+        "lane": 6.715351104736328,
+        "speed": 32.0
+      },
+      "progress": 4622.265625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 32.01235580444336,
+      "throttle": 1.0,
+      "tick": 1710
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.8480777740478516,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 39.504390716552734
+      },
+      "progress": 4390.54052734375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.4040018320083618,
+      "throttle": 0.0,
+      "tick": 1710
+    },
+    {
+      "lane": -1.5,
+      "progress": 4612.48291015625,
+      "speed": 16.460771560668945,
+      "tick": 1710,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4612.48291015625,
+      "speed": 16.460771560668945,
+      "tick": 1710,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 6.434083461761475,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300321102142334,
+        "speed": 54.09023666381836
+      },
+      "progress": 4638.13623046875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 32.13935089111328,
+      "throttle": 1.0,
+      "tick": 1740
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.714839220046997,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 39.504390716552734
+      },
+      "progress": 4390.33935546875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.5354379415512085,
+      "throttle": 0.0,
+      "tick": 1740
+    },
+    {
+      "lane": -1.5,
+      "progress": 4620.9716796875,
+      "speed": 17.460756301879883,
+      "tick": 1740,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4620.9716796875,
+      "speed": 17.460756301879883,
+      "tick": 1740,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 5.822320938110352,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300347328186035,
+        "speed": 54.09023666381836
+      },
+      "progress": 4655.06640625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 34.67695999145508,
+      "throttle": 1.0,
+      "tick": 1770
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.5692453384399414,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 42.44512939453125
+      },
+      "progress": 4390.08544921875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.6531707644462585,
+      "throttle": 0.0,
+      "tick": 1770
+    },
+    {
+      "lane": -1.5,
+      "progress": 4629.90087890625,
+      "speed": 18.0,
+      "tick": 1770,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4629.90087890625,
+      "speed": 18.0,
+      "tick": 1770,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 4.756266117095947,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8299674987792969,
+        "speed": 54.09023666381836
+      },
+      "progress": 4672.94677734375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 36.93115234375,
+      "throttle": 1.0,
+      "tick": 1800
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.4024503231048584,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 42.44512939453125
+      },
+      "progress": 4389.7724609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.8088328838348389,
+      "throttle": 0.0,
+      "tick": 1800
+    },
+    {
+      "lane": -1.5,
+      "progress": 4638.89501953125,
+      "speed": 18.0,
+      "tick": 1800,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4638.89501953125,
+      "speed": 18.0,
+      "tick": 1800,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 3.3692140579223633,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300824165344238,
+        "speed": 54.09023666381836
+      },
+      "progress": 4691.857421875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 38.80177307128906,
+      "throttle": 1.0,
+      "tick": 1830
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.2147886753082275,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 40.59743881225586
+      },
+      "progress": 4389.35400390625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 0.9677152037620544,
+      "throttle": 0.0,
+      "tick": 1830
+    },
+    {
+      "lane": -1.5,
+      "progress": 4647.88916015625,
+      "speed": 18.0,
+      "tick": 1830,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4647.88916015625,
+      "speed": 18.0,
+      "tick": 1830,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 1.8617385625839233,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.9002313613891602,
+        "speed": 54.09023666381836
+      },
+      "progress": 4711.59326171875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 40.12155532836914,
+      "throttle": 1.0,
+      "tick": 1860
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -2.0237209796905518,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 44.02463912963867
+      },
+      "progress": 4388.8818359375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.084811806678772,
+      "throttle": 0.0,
+      "tick": 1860
+    },
+    {
+      "lane": -1.5,
+      "progress": 4656.88330078125,
+      "speed": 18.0,
+      "tick": 1860,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4656.88330078125,
+      "speed": 18.0,
+      "tick": 1860,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.7319018840789795,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.830066442489624,
+        "speed": 54.09023666381836
+      },
+      "progress": 4731.81103515625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 40.78719711303711,
+      "throttle": 1.0,
+      "tick": 1890
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.802994966506958,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 40.5579948425293
+      },
+      "progress": 4388.34619140625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.2257920503616333,
+      "throttle": 0.0,
+      "tick": 1890
+    },
+    {
+      "lane": -1.5,
+      "progress": 4665.87744140625,
+      "speed": 18.0,
+      "tick": 1890,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4665.87744140625,
+      "speed": 18.0,
+      "tick": 1890,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": 0.05607349053025246,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300395011901855,
+        "speed": 54.09023666381836
+      },
+      "progress": 4752.35498046875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 41.35513687133789,
+      "throttle": 1.0,
+      "tick": 1920
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.5848569869995117,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 41.89118194580078
+      },
+      "progress": 4387.73828125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.3506505489349365,
+      "throttle": 0.0,
+      "tick": 1920
+    },
+    {
+      "lane": -1.5,
+      "progress": 4674.87158203125,
+      "speed": 18.0,
+      "tick": 1920,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4674.87158203125,
+      "speed": 18.0,
+      "tick": 1920,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.33064666390419006,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300142288208008,
+        "speed": 54.09023666381836
+      },
+      "progress": 4773.1689453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 41.80988693237305,
+      "throttle": 1.0,
+      "tick": 1950
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.342219591140747,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 39.89030075073242
+      },
+      "progress": 4387.0703125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.476794958114624,
+      "throttle": 0.0,
+      "tick": 1950
+    },
+    {
+      "lane": -1.5,
+      "progress": 4683.86572265625,
+      "speed": 18.0,
+      "tick": 1950,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4683.86572265625,
+      "speed": 18.0,
+      "tick": 1950,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.549129843711853,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8301782608032227,
+        "speed": 54.09023666381836
+      },
+      "progress": 4794.1875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 42.18866729736328,
+      "throttle": 1.0,
+      "tick": 1980
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -1.096544623374939,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 42.7286491394043
+      },
+      "progress": 4386.330078125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.598853588104248,
+      "throttle": 0.0,
+      "tick": 1980
+    },
+    {
+      "lane": -1.5,
+      "progress": 4692.85986328125,
+      "speed": 18.0,
+      "tick": 1980,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4692.85986328125,
+      "speed": 18.0,
+      "tick": 1980,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.6736262440681458,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300533294677734,
+        "speed": 54.09023666381836
+      },
+      "progress": 4815.3720703125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 42.50545883178711,
+      "throttle": 1.0,
+      "tick": 2010
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.8427930474281311,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 39.231101989746094
+      },
+      "progress": 4385.54248046875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.7097687721252441,
+      "throttle": 0.0,
+      "tick": 2010
+    },
+    {
+      "lane": -1.5,
+      "progress": 4701.85400390625,
+      "speed": 18.0,
+      "tick": 2010,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4701.85400390625,
+      "speed": 18.0,
+      "tick": 2010,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7353397607803345,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300588130950928,
+        "speed": 50.807952880859375
+      },
+      "progress": 4836.7041015625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 42.77493667602539,
+      "throttle": 1.0,
+      "tick": 2040
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.5662270188331604,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 39.504390716552734
+      },
+      "progress": 4384.6796875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.8178374767303467,
+      "throttle": 0.0,
+      "tick": 2040
+    },
+    {
+      "lane": -1.5000001192092896,
+      "progress": 4710.84814453125,
+      "speed": 18.0,
+      "tick": 2040,
+      "truck": true
+    },
+    {
+      "lane": 1.5000001192092896,
+      "progress": 4710.84814453125,
+      "speed": 18.0,
+      "tick": 2040,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7394019365310669,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300435543060303,
+        "speed": 51.877986907958984
+      },
+      "progress": 4858.17822265625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.02336883544922,
+      "throttle": 1.0,
+      "tick": 2070
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.3167136311531067,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 42.44512939453125
+      },
+      "progress": 4383.79052734375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 1.905877947807312,
+      "throttle": 0.0,
+      "tick": 2070
+    },
+    {
+      "lane": -1.5,
+      "progress": 4719.84228515625,
+      "speed": 18.0,
+      "tick": 2070,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4719.84228515625,
+      "speed": 18.0,
+      "tick": 2070,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7452462911605835,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300027847290039,
+        "speed": 51.877986907958984
+      },
+      "progress": 4879.7509765625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.2462158203125,
+      "throttle": 1.0,
+      "tick": 2100
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": -0.035369131714105606,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 44.02463912963867
+      },
+      "progress": 4382.8232421875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.01033353805542,
+      "throttle": 0.0,
+      "tick": 2100
+    },
+    {
+      "lane": -1.5,
+      "progress": 4728.83642578125,
+      "speed": 18.0,
+      "tick": 2100,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4728.83642578125,
+      "speed": 18.0,
+      "tick": 2100,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7287091016769409,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 47.50578308105469
+      },
+      "progress": 4901.50244140625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.45044708251953,
+      "throttle": 1.0,
+      "tick": 2130
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 0.24449703097343445,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 41.89118194580078
+      },
+      "progress": 4381.8095703125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.1066205501556396,
+      "throttle": 0.0,
+      "tick": 2130
+    },
+    {
+      "lane": -1.5,
+      "progress": 4737.83056640625,
+      "speed": 18.0,
+      "tick": 2130,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4737.83056640625,
+      "speed": 18.0,
+      "tick": 2130,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.8394995331764221,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 43.867401123046875
+      },
+      "progress": 4923.37548828125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.68564987182617,
+      "throttle": 1.0,
+      "tick": 2160
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 0.49982911348342896,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 43.45706558227539
+      },
+      "progress": 4380.77490234375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.186298131942749,
+      "throttle": 0.0,
+      "tick": 2160
+    },
+    {
+      "lane": -1.5,
+      "progress": 4746.82470703125,
+      "speed": 18.0,
+      "tick": 2160,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4746.82470703125,
+      "speed": 18.0,
+      "tick": 2160,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.0360857248306274,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 43.867401123046875
+      },
+      "progress": 4945.25634765625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.73288345336914,
+      "throttle": 1.0,
+      "tick": 2190
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 0.7789165377616882,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 45.426780700683594
+      },
+      "progress": 4379.66064453125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.2504584789276123,
+      "throttle": 0.0,
+      "tick": 2190
+    },
+    {
+      "lane": -1.5,
+      "progress": 4755.81884765625,
+      "speed": 18.0,
+      "tick": 2190,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4755.81884765625,
+      "speed": 18.0,
+      "tick": 2190,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.159930944442749,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 43.867401123046875
+      },
+      "progress": 4967.1220703125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.65960693359375,
+      "throttle": 1.0,
+      "tick": 2220
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 1.0586543083190918,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 45.396034240722656
+      },
+      "progress": 4378.494140625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.3193209171295166,
+      "throttle": 0.0,
+      "tick": 2220
+    },
+    {
+      "lane": -1.5,
+      "progress": 4764.81298828125,
+      "speed": 18.0,
+      "tick": 2220,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4764.81298828125,
+      "speed": 18.0,
+      "tick": 2220,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.2559692859649658,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 46.99270248413086
+      },
+      "progress": 4988.82421875,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.62672805786133,
+      "throttle": 1.0,
+      "tick": 2250
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 1.317258596420288,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 44.90788650512695
+      },
+      "progress": 4377.3125,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.3774211406707764,
+      "throttle": 0.0,
+      "tick": 2250
+    },
+    {
+      "lane": -1.5,
+      "progress": 4773.80712890625,
+      "speed": 18.0,
+      "tick": 2250,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4773.80712890625,
+      "speed": 18.0,
+      "tick": 2250,
+      "truck": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4352712631225586,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 46.99270248413086
+      },
+      "progress": 5010.5224609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.66343688964844,
+      "throttle": 1.0,
+      "tick": 2280
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 1.5496206283569336,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 44.372764587402344
+      },
+      "progress": 4376.11181640625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.430452585220337,
+      "throttle": 0.0,
+      "tick": 2280
+    },
+    {
+      "lane": -1.5,
+      "progress": 4782.80126953125,
+      "speed": 18.0,
+      "tick": 2280,
+      "truck": true
+    },
+    {
+      "lane": 1.5,
+      "progress": 4782.80126953125,
+      "speed": 18.0,
+      "tick": 2280,
+      "truck": true
+    }
+  ],
+  "sealed_safe": true,
+  "synthetic_initial_state": true,
+  "ticks": 2280,
+  "trucks_moved_under_actual_traffic_drive": true,
+  "unavailable_escape_seen": false,
+  "visibility_failures": 0,
+  "visible_far_frames": 0
+}

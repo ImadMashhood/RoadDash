@@ -1,0 +1,16 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: manual implementation of `.is_multiple_of()`
+   --> src/native_acceptance.rs:531:550
+    |
+531 | ...ervation,"endpoint_diagnostics":if tick%240==0{Some(endpoint_diagnostics())}else{None}}));
+    |                                       ^^^^^^^^^^^ help: replace with: `tick.is_multiple_of(240)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#manual_is_multiple_of
+    = note: `-D clippy::manual-is-multiple-of` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::manual_is_multiple_of)]`
+
+error: could not compile `road-dash` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 1 previous error

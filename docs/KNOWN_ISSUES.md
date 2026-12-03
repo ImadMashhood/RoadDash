@@ -1,6 +1,22 @@
 # Known issues and remaining acceptance
 
-2026-12-03 current checkpoint: source9c corrects contradictory resting-support publication and byte-changing Windows checkout. Local workspace626 passed/1 enabled#68 failure/4 ignored; model/KCC guards and paired lab pass, with all9 baseline scenarios equal across23 non-timing fields. Actual corrected Windows CI remains pending; prior source83 also failed bracing and byte-hash checks. The corrected actual30m/s Valley smoke passes both remounts; its old deeply interlocked stationary capture is retained as a strict3s blocked negative. Queue diagnostics confirm actual pre-release trailer contact from unbraked near-zero AI creep; targeted intent correction remains in progress. No new requirement IDs; other phase gates remain open.
+2026-12-03 current checkpoint: clean runtime609/metadata89f passes formatting,
+strict Clippy, debug/release builds, offline compilation, model/KCC and audit
+checks; full app630 passed/one enabled#68 failure/four ignored. Corrected9c/a86
+Windows CI verifies bracing and byte-hash repairs; overall CI remains red only#68
+at those checkpoints. The first frozen endpoint89 native queue still fails:
+active_contact_ticks=89, physical_overlap_ticks=16, invalid_rider=true and
+progress_ok=false. First observed contact748 is rider7 against ordinary world
+semitrailer Traffic27; a later rider14 contact984 involves the fixture fence.
+Current samples lack exact contact-time body/traffic velocities and yaw. Continued
+reverse escape after forward plans reopen and outward carry despite an inward
+goal are observations, not established causes. The preferred-goal-only unavailable
+escape witness also predates the new bounded endpoint policy and needs truthful
+availability diagnostics. No assertion or geometry is relaxed. The sequence stops
+before City/Hills, so final-source recovery/timing/cache proof remains open.
+See [current report](testing/epic01-completion/REPORT.md). No new requirement IDs.
+
+2026-12-03 historical source9c checkpoint: contradictory resting-support publication and byte-changing Windows checkout are corrected. Local workspace626 passed/1 enabled#68 failure/4 ignored; model/KCC guards and paired lab pass, with all9 baseline scenarios equal across23 non-timing fields. Corrected Windows CI was pending at that checkpoint and has since verified the fixes; prior source83 also failed bracing and byte-hash checks. The corrected actual30m/s Valley smoke passes both remounts; its old deeply interlocked stationary capture is retained as a strict3s blocked negative. Queue diagnostics confirmed pre-release trailer contact from unbraked near-zero AI creep; the later intent fix does not resolve all queue contacts. Other phase gates remain open.
 
 2026-12-02 current user scope exception: actual Windows hardware launch/input/audio and human gamepad/controller playtests are explicitly waived for this Epic01 completion. Historical hardware limitations below remain factual unverified records, not current blockers or test passes. Other software/physics/native/performance and human gates remain unchanged.
 
