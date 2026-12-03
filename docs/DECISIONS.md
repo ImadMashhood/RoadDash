@@ -5760,3 +5760,38 @@ read-only current_goal accessor exposes existing memory without changing it.
 Keep every fixture, world actor, force, filter, assertion and success predicate
 unchanged. The diagnostic replay is functional evidence, not performance data.
 Full checks and a separately hashed diagnostic binary precede the next replay.
+
+## ADR245 — Evaluate a grounded reverse-to-forward escape handoff (2026-12-03)
+
+Passive source855 captures rider7 backing at about0.9m/s while fresh normal plans
+request10.9/13/15/17m/s at630–720ticks. The rear probe is clear at those samples;
+the preferred forward endpoint has a clear route at720. The existing escape
+retains its old reverse detour despite that reopened route and meets ordinary
+semitrailer27 at748. Its postphysics velocity is not preimpact closing speed.
+Rider14's later unsupported interval may follow the earlier crash/accepted hop;
+do not change its force law or the hop from this hypothesis.
+
+Evaluate a narrowly gated handoff: retained backward escape, grounded vehicle,
+existing heading alignment above0.65, a fresh verified forward plan above the
+existing4m/s threshold, and actual ordinary throttle/nonbraking intent. The
+special truck-queue wants flag alone cannot authorize release. Clear the old
+path/heading/reverse and re-anchor progress/stall memory, preserving retry,
+cooldowns, search budget and physical forces. First reproduce the actual rear
+semitrailer interaction with strict health/contact/overlap/progress checks in a
+physical regression. No production correction or acceptance is claimed before
+that red control, the original regressions and a new native replay.
+
+The physical red control now reproduces the failure with ordinary rear Semi27
+at12m/s: after the front release, rider7 crashes at4355.984 with one contact,
+two overlaps and298 stale reverse ticks. The gated handoff changes that same
+fixture to healthy forward progress with zero contacts/overlaps and zero stale
+reverse ticks. Both retain real initial reverse, the sealed480tick phase with
+zero contacts/overlaps and960 stop-plan observations, and actual rear-truck
+motion. Original regressions, full checks and native replay remain pending.
+
+The original trap and all focused groups now pass, including26 physical AI
+scenarios and211 core tests (one existing ignored), combat, both queues, models
+and stand-up controls. A newly added test initially misread held digital throttle
+with analog zero as no input; correct only that test to existing semantics and
+retain an explicit digital-zero positive control. No input/policy law changes
+were made for that fixture mistake. Full checks and native replay are next.

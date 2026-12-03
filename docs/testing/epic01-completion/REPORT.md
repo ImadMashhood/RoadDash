@@ -160,6 +160,7 @@ attributes reproduce9943vs9532 world bytes and17096vs16723 license bytes.
 | sourcea86/c03986f0… | Corrected moving-crash controls pass Valley and both rigs on Hills/Metro. City normal control fails its second Falling stage;3 failure-only capture repeats pass with no terminal snapshot. Original flaky failure remains unresolved. |
 | sourcea86/c03986f0… | New queue run removes the early stop contact and passes final progress/speed, but37 later contacts/36 overlaps with moving truck/fences keep its strict result failed. |
 | runtime609/metadata89f/d42ec250… | Strict queue2280ticks fails: active_contact_ticks89, physical_overlap_ticks16, invalid_rider=true, progress_ok=false. Contact748 rider7/ordinary semitrailer Traffic27; contact984 rider14/fence. Sequence stops before City/Hills. Exact artifact/source hashes and raw receipt retained. |
+| source855/1714c88a… | Passive diagnostic replay fails191contacts/21overlaps; first7contact748 retained,14firstcontact1006. Controls/fixtures unchanged; this is a functional reproduction with later trajectory variation, not bitwise equivalence. |
 
 [Endpoint89 sequence](ai/endpoint89-quiet-sequence/provenance.json) and
 [frozen binary](endpoint-binary.json) are functional failures, not acceptance.
@@ -212,10 +213,23 @@ sensor/body type metadata and bounded chains. No control, filter, fixture or pas
 predicate changes. The first observer checkpoint passes all required checks except
 the unchanged#68 workspace failure (630/1/4), including release. Its ac5a2764…
 binary is valid but unrun: it was superseded before native execution to add the
-existing filtered lane/steering/side-velocity and tire-slip fields. Those last
-passive additions have fresh checks/release pending. No current diagnostic replay
-has run. The opening-view
+existing filtered lane/steering/side-velocity and tire-slip fields. Source855's
+last passive additions pass the required checks/release except#68 (630/1/4),
+then reproduce the failure above. Rider14 is unsupported with zero grip/tire
+force at900–960 despite inward control; saturation/outward filtered intent is
+not supported. Its flight may follow rider7's crash/accepted hop; takeoff cause
+is unproved. Last-substep kinematic velocity cannot stand in for prescribed
+whole-tick motion. [Checks](passive-motion-final-checks.json),
+[replay](ai/motion855-targeted-native/escape-retry-receipt.json).
+The opening-view
 capture tool is prepared and syntax-checked, but has not run.
+
+ADR245 now has a physical red/green reproduction of rider7's retained reverse
+after a forward route reopens. The narrowly gated grounded/aligned handoff keeps
+forces/timers/search unchanged and removes the crash in that same fixture.
+All focused groups pass, including26 AI scenarios, the original trap and both
+queues, models13, standup17 and core211 (one ignored). Full handoff checks and
+native replay remain pending. [Focused commands](ai/handoff-focused-checks.json).
 
 ## Files, research and decisions
 

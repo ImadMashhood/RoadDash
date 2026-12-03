@@ -62,7 +62,7 @@ pub fn drive(
     police: Res<crate::police::Police>,
     mut audio: MessageWriter<AudioCue>,
     context: ReadRapierContext,
-    (ground, owned, poses, shapes, crossing_cars, names, soft_targets, fixed_poses): (
+    (ground, owned, poses, shapes, crossing_cars, names, soft_targets, fixed_poses, bike_states): (
         Query<(), With<world::Ground>>,
         Query<&recovery::OwnedBody>,
         Query<&GlobalTransform>,
@@ -88,6 +88,7 @@ pub fn drive(
         Query<&Name>,
         recovery::RideOverTargets,
         Query<&crate::animation::Animator>,
+        Query<&crate::vehicle::BikeState>,
     ),
     (mut swept, mut attacks): (
         MessageWriter<recovery::SweptContact>,
@@ -1184,6 +1185,22 @@ pub fn drive(
                 && !backing
                 && let Ok(ctx) = context.single()
             {
+                let (_, road) = track.sample_route(r.route, r.progress, r.lane);
+                let road_heading = (road * Vec3::Z).xz().normalize_or_zero();
+                let body_heading = (transform.rotation * Vec3::Z).xz().normalize_or_zero();
+                let grounded = bike_states
+                    .get(entity)
+                    .is_ok_and(|state| state.grounded.iter().any(|supported| *supported));
+                let progress = r.progress;
+                let ordinary_intent = r.drive_intent;
+                r.ai_escape.release_reverse_to_race(
+                    progress,
+                    traffic_plan,
+                    ordinary_intent,
+                    grounded,
+                    body_heading.dot(road_heading),
+                    truck_queue,
+                );
                 let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
                     !ground.contains(e) && owned.get(e).map_or(true, |o| o.owner != entity)
                 };

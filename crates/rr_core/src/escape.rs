@@ -1,5 +1,6 @@
 //! Bounded obstacle-aware rejoin planning; callers supply real swept-body clearance.
 use std::{cmp::Reverse, collections::BinaryHeap};
+const DRIVE_ALIGNMENT: f32 = 0.65;
 pub fn route(
     start: [f32; 2],
     goal: [f32; 2],
@@ -106,6 +107,37 @@ pub struct Memory {
 impl Memory {
     pub fn active(&self) -> bool {
         self.heading.is_some()
+    }
+    /// A reverse detour yields only to an available ordinary forward intent.
+    /// Keep existing retry timing while resetting the progress anchor after backing.
+    pub fn release_reverse_to_race(
+        &mut self,
+        progress: f32,
+        plan: Option<crate::traffic_avoidance::Plan>,
+        intent: crate::VehicleIntent,
+        grounded: bool,
+        road_heading_dot: f32,
+        special_truck_queue: bool,
+    ) -> bool {
+        if !self.active()
+            || !self.backward
+            || !grounded
+            || special_truck_queue
+            || road_heading_dot <= DRIVE_ALIGNMENT
+            || !road_heading_dot.is_finite()
+            || !plan.is_some_and(|plan| plan.speed > 4.)
+            || !intent.throttle
+            || intent.throttle_strength() <= 0.
+            || intent.brake
+        {
+            return false;
+        }
+        self.path.clear();
+        self.heading = None;
+        self.reverse = false;
+        self.best_progress = Some(progress);
+        self.stalled = 0.;
+        true
     }
     /// Passive observation of the retained endpoint; never changes planning.
     pub fn current_goal(&self) -> Option<[f32; 2]> {
@@ -226,7 +258,7 @@ impl Memory {
             self.stalled = 11.;
             return Some((false, false));
         }
-        Some((safe && dot * sign > 0.65, self.backward))
+        Some((safe && dot * sign > DRIVE_ALIGNMENT, self.backward))
     }
 }
 #[derive(Clone, Debug, Default)]
@@ -271,6 +303,130 @@ mod tests {
             !((x.abs() < 8. && (8. ..11.).contains(&z))
                 || ((5. ..8.).contains(&x.abs()) && (-10. ..11.).contains(&z)))
         })
+    }
+    #[test]
+    fn grounded_reverse_detour_yields_to_reopened_forward_route_without_retry_reset() {
+        let mut memory = Memory {
+            stalled: 11.,
+            ..Default::default()
+        };
+        let mut budget = 1;
+        assert!(
+            memory
+                .tick(
+                    1. / 60.,
+                    [0., 0.],
+                    100.,
+                    [0., 1.],
+                    [0., 22.],
+                    false,
+                    &mut budget,
+                    u_clear
+                )
+                .is_some()
+        );
+        assert!(memory.active() && memory.backward);
+        let saved = memory.clone();
+        let retry = memory.retry;
+        let requested = crate::traffic_avoidance::Plan {
+            lane: 0.,
+            speed: 13.,
+            avoiding: true,
+        };
+        let plan = Some(requested);
+        let intent = crate::VehicleIntent {
+            throttle: true,
+            throttle_amount: 1.,
+            ..Default::default()
+        };
+        for (available, controls, grounded, alignment, special) in [
+            (None, intent, true, 1., false),
+            (
+                Some(crate::traffic_avoidance::Plan {
+                    speed: 4.,
+                    ..requested
+                }),
+                intent,
+                true,
+                1.,
+                false,
+            ),
+            (plan, crate::VehicleIntent::default(), true, 1., false),
+            (
+                plan,
+                crate::VehicleIntent {
+                    brake: true,
+                    ..intent
+                },
+                true,
+                1.,
+                false,
+            ),
+            (
+                plan,
+                crate::VehicleIntent {
+                    throttle_amount: -1.,
+                    ..intent
+                },
+                true,
+                1.,
+                false,
+            ),
+            (plan, intent, false, 1., false),
+            (plan, intent, true, 0.65, false),
+            (plan, intent, true, 1., true),
+        ] {
+            let mut denied = saved.clone();
+            assert!(
+                !denied.release_reverse_to_race(
+                    94., available, controls, grounded, alignment, special
+                )
+            );
+            assert_eq!(denied.current_goal(), saved.current_goal());
+            assert_eq!(denied.retry, retry);
+        }
+        let mut digital = saved.clone();
+        assert!(
+            digital.release_reverse_to_race(
+                94.,
+                plan,
+                crate::VehicleIntent {
+                    throttle_amount: 0.,
+                    ..intent
+                },
+                true,
+                1.,
+                false
+            ),
+            "legacy held digital input is full throttle"
+        );
+        assert!(memory.release_reverse_to_race(94., plan, intent, true, 1., false));
+        assert!(!memory.active());
+        assert_eq!(memory.current_goal(), None);
+        assert!(!memory.reverse);
+        assert_eq!(memory.retry, retry);
+        assert_eq!(memory.best_progress, Some(94.));
+        let mut next_budget = 1;
+        assert_eq!(
+            memory.tick(
+                1. / 60.,
+                [0., 0.],
+                94.,
+                [0., 1.],
+                [0., 22.],
+                true,
+                &mut next_budget,
+                u_clear
+            ),
+            None
+        );
+        assert_eq!(
+            next_budget, 1,
+            "handoff must not immediately recreate the old detour"
+        );
+        let mut forward = saved;
+        forward.backward = false;
+        assert!(!forward.release_reverse_to_race(94., plan, intent, true, 1., false));
     }
     #[test]
     fn occupied_endpoint_uses_one_free_alternative_only_when_replan_is_due() {

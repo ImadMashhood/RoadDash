@@ -1,5 +1,13 @@
 # Epic 01 physical compatibility completion — 2026-12-02
 
+Read-only upstream follow-up on2026-12-03: the fetched official
+[master changelog](https://github.com/dimforge/rapier/blob/master/CHANGELOG.md)
+starts with0.36.1 dated4October2026. The reviewed notes describe automatic
+fixed-scene CCD and cache/substep corrections, but identify no joint-clamping
+remedy for this regression. This is a bounded release-note search, not proof
+that no fix exists on another branch. No dependency, solver setting or new
+candidate was changed or tested from this review.
+
 Completed source9c CI verifies the resting-support correction on actual Windows:
 the unchanged bracing guard passes in default and offline builds, along with
 byte-hash/license audits. Both Linux and Windows retain one enabled failure,
@@ -936,3 +944,71 @@ physics candidate work. No optout, new algorithm, source/probe/build/GPU work or
 new task ID follows this audit. REG-RAGDOLL-01/#68 remains enabled and open;
 this records a bounded compatibility limitation, not an engine-impossibility
 claim. Main native verification retains priority.
+
+### Read-only position-kinematic fixed-substep timing audit
+
+A separate native observation reported a prescribed traffic speed near12m/s but
+near-zero backend velocity after physics. This audit concerns position-kinematic
+timing, not the stopped ragdoll CCD experiments or a proven native incident
+cause. No adapter edit, test, build, GPU work or new task ID is authorized here.
+
+Current BevyRapier0.37 fixed mode (`plugin/context/mod.rs:2319–2344`) divides
+1/60s into three full Rapier steps of1/180s and reuses the same next-position
+target for all three. Normal ECS transform synchronization writes that target
+once (`plugin/systems/rigid_body.rs:286–295`). Rapier0.36 derives position-based
+kinematic velocity from `(next-current)/substep_dt`
+(`pipeline/physics_pipeline/substep.rs:284–307`,
+`dynamics/rigid_body_components.rs:155–166`), preserves the user-supplied next
+pose in solver writeback, then commits current=next after each pipeline pass
+(`substep.rs:129–135`; the parallel branch performs the same assignment).
+No per-substep target interpolation was found elsewhere. TransformInterpolation
+provides rendering snapshots, and apply_kinematic_targets is a separate
+collision-only-mode teleport; neither distributes Full-mode targets.
+
+For a constant-heading, zero-offset-COM fixture prescribed0.2m in1/60s, the
+source-derived sequence is as follows; these are predictions, not measurements:
+
+| Substep | Current pose at contact callback | Next target | Derived velocity | Pose after advance |
+| --- | --- | --- | --- | --- |
+| 1 | 0m | 0.2m | 36m/s | 0.2m |
+| 2 | 0.2m | 0.2m | 0m/s | 0.2m |
+| 3 | 0.2m | 0.2m | 0m/s | 0.2m |
+
+The final backend sample is therefore the solver velocity **after the last
+substep**, while whole-tick displacement divided by1/60s is12m/s. These are
+different observables and must retain those labels. A final0.2m displacement
+alone cannot demonstrate a12m/s contact trajectory throughout the tick.
+Rapier's position-target docs describe computing velocity to reach the target
+smoothly; the adapter Fixed docs describe substeps spanning the total Bevy tick.
+The observed control flow is a timing behavior/possible integration limitation,
+not evidence of intentional interpolation or, by itself, proof of a defect's
+native consequences.
+
+Historical installed BevyRapier0.32 `plugin/context/mod.rs:809+` performs the
+same fixed substep loop with one target. Rapier0.31
+`pipeline/physics_pipeline.rs:399–428` derives velocity each pass and
+`:383–397` commits next pose each pass; its transform sync also writes one
+position-based target. Thus the structure predates the0.36 migration. It must
+not be described as a newly introduced migration bug.
+
+A meaningful isolated test, if later authorized, should use the actual adapter
+Fixed1/60/3 path. After warmup, set one position-based plate target0→0.2m once
+through ordinary Transform sync. A wide frictionless plate under a dynamic
+resting probe with normal gravity, sleeping disabled and contact-force events
+provides persistent real solver contacts. A raw EventHandler records the
+plate's current/next pose, linear/angular velocity and force for that exact pair
+at each callback; current force emission occurs in solve.rs before final pose
+advancement. Require actual positive-force callbacks and the expected pass
+count so missing callbacks cannot count as evidence. Verify the default backend
+CCD subdivision setting, rather than silently overriding it or assuming extra
+CCD passes cannot occur. Record final position/velocity separately from those
+contact-time samples and from whole-tick displacement-average speed.
+
+Controls should retain the same1/60 prescribed displacement with one adapter
+substep, a velocity-based body driven at12m/s across three substeps, and a
+stationary target. Those distinguish position-target consumption from general
+integration, sampler labeling or missing contacts. No production actor, rig,
+force, solver number, prescribed target, tolerance or input timer changes are
+part of this read-only design. Native Traffic27/collision/fence/airborne
+causality remains unproven and under the main investigation; the coordinator's
+native work retains priority. Physics investigation is idle after this note.

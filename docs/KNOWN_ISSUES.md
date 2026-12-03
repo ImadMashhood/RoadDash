@@ -1,5 +1,19 @@
 # Known issues and remaining acceptance
 
+2026-12-03 passive source855 replay: full software checks/release retain630/1/4,
+but native strict queue still fails (active_contact_ticks191/overlap_ticks21).
+First rider7 contact remains748; rider14 first contact is1006. Added data shows
+rider14 unsupported with zero tire force at900–960, despite inward steering;
+grip saturation and an outward filtered goal are not supported explanations.
+Rider7's earlier crash may precede an accepted downed ride-over hop; launch cause
+is not proved. Prioritize its reverse escape continuing after normal forward
+plans reopen before changing rider14 physics. Backend kinematic velocity is the
+last substep's snapshot, not the whole-tick prescribed speed: installed and old
+adapters both commit position-based targets during their first internal substep.
+Do not infer a stationary Traffic27 or exact closing speed from its near-zero
+final velocity alone. This is a functional rerun, not a bitwise reproduction;
+all native predicates remain enabled and City/Hills remain unrun.
+
 2026-12-03 current checkpoint: clean runtime609/metadata89f passes formatting,
 strict Clippy, debug/release builds, offline compilation, model/KCC and audit
 checks; full app630 passed/one enabled#68 failure/four ignored. Corrected9c/a86
