@@ -1,0 +1,573 @@
+{
+  "source_commit": "7ef29fc3951c3993183d27d54c0273140091bf6d",
+  "source_manifest_sha256": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "binary_sha256": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b",
+  "canonical_runner_sha256": "24083422f0b876a6b4e75dd0d8e69cb670afa6286232ee580d3472dfc669362b",
+  "preparation_revision": 3,
+  "case_count": 14,
+  "all_original_fourteen_have_accepted_run": true,
+  "decoded_screenshots": 48,
+  "cases": [
+    {
+      "key": "human-hit60-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-default-human-contact-native.json",
+      "receipt_sha256": "11e1aab97c1158562baccd9a296718d23f3680b3a8458c44b71257585407de07",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1120939,
+          "sha256": "860728ba825c85d2e7254dcbd5354054cb3e1fd7b90a34c9380d9fed078a9ec4"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1271099,
+          "sha256": "f13a4834185ea115081a0c382564079658a773b9674d816aea8d1c7328d26840"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1455393,
+          "sha256": "2717f6e7883e29b0a5f7e8baab93c35aea836f181fee241af61dacb98e63d231"
+        }
+      ]
+    },
+    {
+      "key": "human-hit60-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-baseline-human-contact-native.json",
+      "receipt_sha256": "1efcb72900eaa52771cb899fe015db51ac5b88fc0332c56f368688bf342f049b",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-baseline/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1252791,
+          "sha256": "bf868d5a0c39d938a8b8a4989daf17121814a530b8bb161681686cb8fa9e7966"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-baseline/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1270434,
+          "sha256": "fc958cb465482bc671591eb0af8548fb89b7f9ab5fc7c0865f9f26a2c10e8f71"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-baseline/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1439008,
+          "sha256": "a8ba0f0522205e51aef906c42022f2f0ea4fd636d3bb80cbe2273ee5459d6ada"
+        }
+      ]
+    },
+    {
+      "key": "human-hit120-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit120-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit120-default-human-contact-native.json",
+      "receipt_sha256": "ce74cc1450335e336f429dadd8f92e85276e669a5d681d5d71d007f2d9c0b2fa",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit120-default/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1269706,
+          "sha256": "6e73ae1944117c36a01b2dc0f44276eed3b750fef6d44d074bb7e4767946c111"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit120-default/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1283604,
+          "sha256": "5670be08c17618571ba90eff3118673ea352f400be7b46854d30e43550252b3b"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit120-default/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1392755,
+          "sha256": "5ed049e990f60fc47233cf948d67786c49cb75f573b76d4e65f1e4b2b25e58d0"
+        }
+      ]
+    },
+    {
+      "key": "human-hit120-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-hit120baseline-native14/human-hit120-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-hit120baseline-native14/human-hit120-baseline-human-contact-native.json",
+      "receipt_sha256": "d62a16c0b344dd082bb063e0d6d87becc66f4d0d682845c697fe2d5ba642ca3f",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-hit120baseline-human-hit120-baseline/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1269803,
+          "sha256": "f5e59439e0233470720234c726258d6d23d1723a40aca822219de2a364c16e39"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-hit120baseline-human-hit120-baseline/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1282700,
+          "sha256": "d8145fd521845d6e530b453e22cfc473ee69521a86e49931a6f3157ef14ddb72"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-hit120baseline-human-hit120-baseline/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1385399,
+          "sha256": "84e22c21a816834ce5dd6af8f238942f65ba239fc87f4a43f8e2dee41abe3e8b"
+        }
+      ]
+    },
+    {
+      "key": "human-near60-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60default-native14/human-near60-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60default-native14/human-near60-default-human-contact-native.json",
+      "receipt_sha256": "484ec864ab7c83b4dae7fbdb01a11baab3bd0b2bab6dab3e57549f4e1b217fd7",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1235150,
+          "sha256": "2fcca9148d5bbf7e73e890bbeefc1bc02109ae543932a62779a1a7440f7dfc26"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1227688,
+          "sha256": "5a40b512491f856845cefb0cc27a7c858cecffd6679af2e1ef6c9c5f72bf318e"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1223817,
+          "sha256": "40e75aaa926928bc3fc8067ea19078983a8401f0018314383a965900a81f4029"
+        }
+      ]
+    },
+    {
+      "key": "human-near60-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60baseline-native14/human-near60-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60baseline-native14/human-near60-baseline-human-contact-native.json",
+      "receipt_sha256": "e6305b7762df12355f8abfe5a88197104b450fbbb91d9dda16ad3235b64c931e",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60baseline-human-near60-baseline/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1235443,
+          "sha256": "4c09147f31aae8be774c3a63413d64bf87077e3cb4e4dbb3b6f3459fe46b3acd"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60baseline-human-near60-baseline/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1227608,
+          "sha256": "dc8d77197f3d95e6636901eea7dc55f0749e470670915a6e90794d36a9e9aa8e"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60baseline-human-near60-baseline/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1223678,
+          "sha256": "bfa6c811cf23eb94235f8901d1eb1b4ceb088b8b44049a99b9afd68daf60adb5"
+        }
+      ]
+    },
+    {
+      "key": "human-near120-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120default-native14/human-near120-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120default-native14/human-near120-default-human-contact-native.json",
+      "receipt_sha256": "485343f2825da3bbd87cffc3a805ce8466acc6647125d032b8f1a8d1af977e68",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120default-human-near120-default/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1250137,
+          "sha256": "e89ae1803ea89064883bbcd957867d9ea7b55031202243d42fc4886b3250a930"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120default-human-near120-default/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1238680,
+          "sha256": "15e7e8a49eff03623845748ac03d9727c008af84bdb819e1d136bf07911e16b5"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120default-human-near120-default/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1230814,
+          "sha256": "f03dff14fe50614eba38caeb6a5f10eda1b6758195597121fce3ebcc1013239f"
+        }
+      ]
+    },
+    {
+      "key": "human-near120-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120baseline-native14/human-near120-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120baseline-native14/human-near120-baseline-human-contact-native.json",
+      "receipt_sha256": "2bd3a187910433d2a38a3a7da209cbd06ea3d65c2531c40bcd7137b4384792f2",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 3,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120baseline-human-near120-baseline/human-contact-1.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1249020,
+          "sha256": "54c2ae92ed88ad081c468347e32f72ece26d70c37012c8861dac9d8a43587973"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120baseline-human-near120-baseline/human-contact-2.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1239391,
+          "sha256": "c62da7255cabc6dbcfaeb1ee4ed0e08286bb7fddd6b486aa62918bb530d40b94"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120baseline-human-near120-baseline/human-contact-3.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1230678,
+          "sha256": "92a173a461357db939f6b0abbf16ffe48ec706cdf91f1506e3c4156d5e67016e"
+        }
+      ]
+    },
+    {
+      "key": "health-bike-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikedefault-native14/health-bike-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikedefault-native14/health-bike-default-race-health-native.json",
+      "receipt_sha256": "921599364bf5cf283975d728212616ad2d74bf654cbd38b9e1f3234a1e2175d3",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1701905,
+          "sha256": "04417b06adeb35b49739d0409e77d5189a4d1741522df6f9ca771872156d8c28"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1719466,
+          "sha256": "eacc85c4d6be924f2652f3b27efbbe68ae1257f15c1e990c4096db407845e45c"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1391657,
+          "sha256": "ab941c015f56e78822dbea6463ed98eade48498323eca61bf92f412edecc135f"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1682336,
+          "sha256": "328bbe74269d0b012e25a1248b8b61636be126b79653b1d65f41588c95601f3f"
+        }
+      ]
+    },
+    {
+      "key": "health-bike-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikebaseline-native14/health-bike-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikebaseline-native14/health-bike-baseline-race-health-native.json",
+      "receipt_sha256": "a9390b5cb83bb14566126e69e36640d13e2654e86e6068cf9a60600d79a62d35",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1754796,
+          "sha256": "8b79e540edfde66e711682d5a8ad7148a0b8d17410057807be148fd4216dd25e"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1793898,
+          "sha256": "482ce52a7f0ee37fdd014b11c44a178e45d9eb493a2d67a0d98be64c086dddb3"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1391716,
+          "sha256": "aacdf5a953e924866b1aaaa18dac03d41459e8c5091025712186796d72c82ea1"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1681323,
+          "sha256": "9c72fbb657e4c907c8733daf1e77dd8b78bc9dc9a00301e8f5b2f2c3034a3ee2"
+        }
+      ]
+    },
+    {
+      "key": "health-rider-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderdefault-native14/health-rider-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderdefault-native14/health-rider-default-race-health-native.json",
+      "receipt_sha256": "0e0fbe2245a7c04f4009cb10ba1ca82b0e831de0ac36e079421cfe9486c4998b",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1730225,
+          "sha256": "fac707dbd25b36ac40a652eab7f1ef064820f4432e27fe3e7d017d43a0154564"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1750247,
+          "sha256": "fc03cb2e40bae58157050cd259db8c821fe9d2109274db1baec7a99d7341b93f"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1391182,
+          "sha256": "d344ceaac2ac4895d84d81d6c42b21aaf67cc4655042a78874c3ad4f51c3d62e"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1682336,
+          "sha256": "328bbe74269d0b012e25a1248b8b61636be126b79653b1d65f41588c95601f3f"
+        }
+      ]
+    },
+    {
+      "key": "health-rider-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderbaseline-native14/health-rider-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderbaseline-native14/health-rider-baseline-race-health-native.json",
+      "receipt_sha256": "2dd07c5eaa194b8538c65c1eae1f5d35cb287d2a9aa943517d3373d91b1158f7",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1750236,
+          "sha256": "1744f7c3f6f730f557d1f219f20882885bd82d4b2d88ed1cc60c68c9a726317a"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1790150,
+          "sha256": "8d64d83b65edf6baf9c4f37dd1a9fe7aa94fa1b4cec59d58f280bb6bba19d177"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1391246,
+          "sha256": "96cdd4fb0c419b82bad8d300155ba0f9a210ce15badc943d2a860596b4a77bf1"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1681323,
+          "sha256": "58ab8924824608da840321e47e95336a6ad4e451931aec96ccbb32c3e7a94a3d"
+        }
+      ]
+    },
+    {
+      "key": "health-river-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverdefault-native14/health-river-default-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverdefault-native14/health-river-default-race-health-native.json",
+      "receipt_sha256": "d219fe1857d5a232f327fb9a86b23aad9b443e432d77b22fa5f299b8a20c4416",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1159771,
+          "sha256": "8f357af98cfa5ab755c286f30b5108d02a1a2078e4eb711076255a2e17107a3f"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1265281,
+          "sha256": "f8cb6b1258e42daa3478cb8bd1bf8f030c9e6252463016b4d33c60eaa98b32a7"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1392633,
+          "sha256": "ddba060079594d62950ca815d9952a7cf0b679692bf89563669a0fc72e92c302"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1499836,
+          "sha256": "3633729d36a94419afbed0069565469414a1dd858a521516623a969bb691ae8c"
+        }
+      ]
+    },
+    {
+      "key": "health-river-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverbaseline-native14/health-river-baseline-receipt.json",
+      "report": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverbaseline-native14/health-river-baseline-race-health-native.json",
+      "receipt_sha256": "213a21c5b3a29c1037c570d282685d96edc8c5dff0fe302b865fe65a494c7d35",
+      "native_exit_code": 0,
+      "strict_passed": true,
+      "images_decoded": 4,
+      "images": [
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-initial.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1151857,
+          "sha256": "c5148c957cce75a96e14f8ccd4abc2afb825f143e26514dcf212e327a19850bb"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-wasted.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1269778,
+          "sha256": "92338cf3a174dd95d577e62a77e7411d2fa041884bc0b5cd627c68d66943891b"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-results.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1392599,
+          "sha256": "f7f102d888963872fc64ebcb1aa2b5257a1aba7858421a9980fc10bd78081419"
+        },
+        {
+          "file": "output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-retry.png",
+          "decoded": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 1499793,
+          "sha256": "667acf6aacef494ae2ee3a3058ef23e9e9ac5c4445ad181408768ae28467cd1a"
+        }
+      ]
+    }
+  ],
+  "preserved_interrupted_attempts": [
+    {
+      "key": "human-hit120-baseline",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit120-baseline-receipt.json",
+      "native_exit": -9,
+      "signal": 15,
+      "interrupted": true,
+      "passed": false
+    },
+    {
+      "key": "health-river-default",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriverdefault-native14/health-river-default-receipt.json",
+      "native_exit": -9,
+      "signal": 15,
+      "interrupted": true,
+      "passed": false
+    }
+  ],
+  "execution_kind": "initial fail-fast sequence followed by isolated independent original-case continuations; original failures/statuses not rewritten",
+  "performance_claim": false,
+  "human_playtest_claim": false,
+  "native_image_review": "separate explicit human/health review files list actual images seen; no all-frame claim",
+  "captured_utc": "2026-12-03T12:24:16.457342+00:00"
+}

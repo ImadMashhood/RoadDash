@@ -9,11 +9,11 @@ and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **18 are
-verified**, plus the separate REG-STATIC-01 blocker:279 complete/373 open globally,
-with64 requirements retained in Part01. The18 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **20 are
+verified**, plus the separate REG-STATIC-01 blocker:281 complete/371 open globally,
+with62 requirements retained in Part01. The20 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01 and RIGHTS-006/008/009. REG-RAGDOLL-01/#68 remains an enabled failure.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02 and RFU-RACE-HEALTH-01. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -495,3 +495,29 @@ matches and all states are finite. This verifies observer passivity, not the
 failing high-speed bound. [Comparison](physics/pavement-observer-passivity/comparison.json).
 All native14 revision3 cases remain pending at this checkpoint. The compatibility
 experiment runs only in a private checkout and cannot substitute for main proof.
+
+
+## Fourteen native contact/outcome cases verified
+
+All14 original controlled cases now have strict accepted exit0 runs on the
+frozen7ef release, both rigs, matching source/binary hashes, no runtime ERROR
+and48 decoded/acknowledged screenshots. Two external startup interruptions remain
+nonpasses in their raw receipts; independent original-case continuations complete
+the coverage without rewriting failures or weakening validators.
+[Matrix](ai/native14-7ef-matrix.json), [review and limits](NATIVE_CONTACT_HEALTH.md).
+
+RFU-NPC-02 and RFU-RACE-HEALTH-01 are now verified. Actual production collisions
+create exactlyone selected-rig batch, true near passes remain clear, independent
+condition boundaries produce the correct terminal cause, and natural river
+fall emits one positioned recorded splash. Real keyboard retry restores100/100,
+removes old owned generations and stays clean over30 further observations.
+Initial images can show the preceding render frame; exact initial conditions
+come from runtime records, stable outcomes from the reviewed later captures.
+Current counts:281 complete/371 open globally,62 Part01;20 of81 original Epic01
+requirements verified plus REG-STATIC-01. No next major part is started.
+
+A private CCD reference first passes the unchanged Wall/High bound, but broader
+checks stop20/21 on queued/immediate factory parity BEFORE any heap execution.
+That candidate remains unpromoted. The same-algorithm initialization plumbing
+is being investigated privately, preserving the original failure and all guards;
+main#68 remains enabled and failing. [Private evidence](physics/legacy-modern-tier-first/).

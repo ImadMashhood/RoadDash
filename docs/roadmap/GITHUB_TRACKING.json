@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 279,
-    "open_requirements": 373,
+    "verified_complete": 281,
+    "open_requirements": 371,
     "work_packages": 17,
     "phase_epics": 16,
     "blocking_bug_tickets": 1,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 19
+    "completed_in_epic01_pass": 21
   },
   "work_packages": [
     {
@@ -48,7 +48,6 @@
         "RACE-TIMING-LINES-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
-        "RFU-RACE-HEALTH-01",
         "FEEL-DOWNED-01",
         "AI-METRO-01",
         "PERF-START-01",
@@ -57,7 +56,6 @@
         "RFU-RACE-03",
         "RFU-RACE-04",
         "RFU-COMBAT-02",
-        "RFU-NPC-02",
         "RFU-SKY-05",
         "RFU-HILLS-02",
         "RFU-HILLS-03",
@@ -171,7 +169,9 @@
         "HILLS-ESCAPE-RETRY-01",
         "RIGHTS-006",
         "RIGHTS-008",
-        "RIGHTS-009"
+        "RIGHTS-009",
+        "RFU-NPC-02",
+        "RFU-RACE-HEALTH-01"
       ]
     },
     {
@@ -2163,11 +2163,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
       "package_key": "epic/03"
     },
-    "RFU-NPC-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-PERF-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
@@ -2209,11 +2204,6 @@
       "package_key": "epic/01"
     },
     "RFU-RACE-04": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-RACE-HEALTH-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6455,6 +6445,20 @@
       "evidence": "docs/testing/epic01-completion/REPORT.md"
     },
     "RIGHTS-009": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-NPC-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RACE-HEALTH-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01",
