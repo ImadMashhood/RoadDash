@@ -2030,3 +2030,73 @@ fn live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes
     assert_eq!(proof.contacts, 0);
     assert_eq!(proof.overlaps, 0);
 }
+
+#[test]
+fn captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = straight_simulation();
+    app.insert_resource(Track::hills().unwrap());
+    app.world_mut()
+        .run_system_once(|mut commands: Commands, track: Res<Track>| {
+            for station in (4330..=4490).step_by(5) {
+                for lane in [-3.8, 3.8] {
+                    let (point, rotation) = track.sample_route(0, station as f32, lane);
+                    commands.spawn((
+                        world::Obstacle,
+                        RigidBody::Fixed,
+                        Collider::cuboid(0.2, 1.8, 2.7),
+                        Transform::from_translation(point + Vec3::Y * 1.5).with_rotation(rotation),
+                    ));
+                }
+            }
+        })
+        .unwrap();
+    for _ in 0..4 {
+        app.update();
+    }
+    app.world_mut().run_system_once(|context:ReadRapierContext,track:Res<Track>,ground:Query<(),With<world::Ground>>,work:Local<crate::ai_work::Work>| {
+        let context=context.single().unwrap();
+        let relevant=|entity,_:&bevy_rapier3d::rapier::geometry::Collider|!ground.contains(entity);
+        let filter=QueryFilter{flags:QueryFilterFlags::EXCLUDE_DYNAMIC|QueryFilterFlags::EXCLUDE_KINEMATIC,..default()}.exclude_sensors().predicate(&relevant);
+        let progress=4450.679;
+        let bounds=bevy::shape::Aabb3d::new(track.sample(progress+100.,0.).0,Vec3::splat(500.));
+        let clear=|lane:f32,goal:f32,speed:f32,lateral_speed:f32,pace:f32,shared:bool,nominal_only:bool| {
+            work.begin_tick();work.begin_rider();
+            if shared {work.prepare_shared(||Some(bounds),|bounds,scene|context.with_query_pipeline(filter,|pipeline|scene.refresh(bounds,pipeline.intersect_aabb_conservative(bounds))));}
+            let origin=track.sample_route(0,progress,lane).0+Vec3::Y*0.85;
+            let shape=bevy_rapier3d::parry::shape::Ball::new(0.65);
+            context.with_query_pipeline(filter,|pipeline| {
+                let mut previous=[origin;2];
+                for step in 1..=24 {
+                    let t=step as f32*0.5;
+                    let station=progress+pace.min(speed.max(4.))*t;
+                    let paths=if nominal_only {let lane=rr_core::traffic_avoidance::lane_at(lane,goal,speed,t);[lane,lane]} else {super::driving::static_lanes(lane,goal,speed,lateral_speed,t)};
+                    let same=paths[0]==paths[1]&&previous[0]==previous[1];
+                    for(path,lane)in paths.into_iter().enumerate() {
+                        let next=track.sample_route(0,station,lane).0+Vec3::Y*0.85;
+                        if path==1&&same {previous[path]=next;continue;}
+                        if !shared||!work.shared_clear(previous[path],next) {
+                            let delta=next-previous[path];
+                            if pipeline.cast_shape(previous[path],Quat::IDENTITY,delta.normalize_or_zero(),&shape,ShapeCastOptions{max_time_of_impact:delta.length(),..default()}).is_some(){return false;}
+                        }
+                        previous[path]=next;
+                    }
+                }
+                true
+            })
+        };
+        // Actual native1080 capture: old0.6m/s path crosses the side fence only
+        // after its4490m end, although the real controller hits it near4464m.
+        for (name,lane,goal,speed,side,pace,expected) in [
+            ("captured outside goal",-1.055,-7.35,19.715,0.,19.740,false),
+            ("already drifting during brake",-2.56,-2.51,17.81,-3.,0.,false),
+            ("clear road-center alternative",-1.055,0.,19.715,0.,19.740,true),
+        ] {
+            if name=="already drifting during brake" {assert!(clear(lane,goal,speed,side,pace,false,true),"nominal-only delay incorrectly appears to account for current drift");}
+            let full=clear(lane,goal,speed,side,pace,false,false);let shared=clear(lane,goal,speed,side,pace,true,false);
+            println!("STATIC_FENCE {name} full={full} shared={shared}");
+            assert_eq!(full,shared,"shared discovery cannot erase the real fence");
+            assert_eq!(full,expected,"actual static admission disagrees with the captured controller trajectory: {name}");
+        }
+    }).unwrap();
+}

@@ -58,10 +58,28 @@ pub fn local_flow_horizon(speed: f32) -> f32 {
 }
 
 // Conservative lane-change envelope: allow steering to unwind before lateral travel.
+const LANE_UNWIND_SECONDS: f32 = 0.4;
 pub fn lane_at(from: f32, to: f32, speed: f32, t: f32) -> f32 {
     let rate = 0.65 * (speed / 4.).clamp(0.05, 1.);
-    from + (to - from) * (1.0 - (-rate * (t - 0.4).max(0.0)).exp())
+    from + (to - from) * (1.0 - (-rate * (t - LANE_UNWIND_SECONDS).max(0.0)).exp())
 }
+
+/// Observe existing lateral momentum through the same unwind interval before
+/// converging to the same requested line. Adapters check this path alongside
+/// lane_at: a fresh goal cannot pretend current sideways motion is already zero.
+pub fn lane_at_with_velocity(from: f32, to: f32, speed: f32, lateral_speed: f32, t: f32) -> f32 {
+    let drifting_origin = from + lateral_speed * t.clamp(0., LANE_UNWIND_SECONDS);
+    lane_at(drifting_origin, to, speed, t)
+}
+/// Static admission checks both the shared planned curve and the current-motion
+/// unwind path. Neither path changes the controller or its requested goal.
+pub fn static_lanes(from: f32, to: f32, speed: f32, lateral_speed: f32, t: f32) -> [f32; 2] {
+    [
+        lane_at(from, to, speed, t),
+        lane_at_with_velocity(from, to, speed, lateral_speed, t),
+    ]
+}
+
 fn clear(from: f32, to: f32, speed: f32, car: Car, horizon: f32) -> bool {
     clear_with_padding(from, to, speed, car, horizon, 1.3)
 }
@@ -230,6 +248,16 @@ pub fn rider_forward_speed(speed: f32) -> f32 {
 /// before another forward pass can be planned. The adapter must independently
 /// sweep the rear before using its bounded reverse controller.
 pub fn queue_launch_deficit(lane: f32, rider: Car) -> f32 {
+    if (0. ..0.65).contains(&rider.speed) {
+        queue_reposition_deficit(lane, rider)
+    } else {
+        0.
+    }
+}
+/// An already admitted reposition keeps its physical spacing goal while its
+/// leader also backs. That moving leader cannot admit a new reverse pulse,
+/// but must not prematurely end an existing pulse and block the whole queue.
+pub fn queue_reposition_deficit(lane: f32, rider: Car) -> f32 {
     if rider.gap > 0. && rider.speed < 0.65 && (rider.lane - lane).abs() < rider.half_width + 1.3 {
         (rider.half_length + 3.55 + 7. - rider.gap).max(0.)
     } else {
@@ -761,9 +789,17 @@ impl Memory {
             // convergence at walking pace when a slow queue temporarily seals
             // every passing candidate; otherwise that queue can never reopen.
             let maneuver_room = if car.speed.abs() < 4. { 7. } else { 0. };
-            let gap = (car.gap - car.half_length - 3.55 - speed * 0.5 - maneuver_room).max(0.);
+            // Preserve a deficient headway as negative error: matching a moving
+            // leader cannot restore separation that has already been consumed.
+            let deficit = car.gap - car.half_length - 3.55 - speed * 0.5 - maneuver_room;
+            let padding = if encounter == Some(index) { 0.65 } else { 1.3 };
+            // Current following headway applies to an occupied forward line.
+            // A future crossing or rear conflict still retains the existing
+            // matching limit and every predictive clearance check above.
+            let following = car.gap >= 0. && (car.lane - lane).abs() < car.half_width + padding;
+            let gap = if following { deficit } else { deficit.max(0.) };
             let leader = car.speed.max(0.);
-            limit = limit.min((leader * leader + 12. * gap).sqrt());
+            limit = limit.min((leader * leader + 12. * gap).max(0.).sqrt());
             if car.speed < 0. {
                 limit = 0.;
             }
@@ -795,6 +831,109 @@ mod tests {
             half_length: 1.95,
         }
     }
+    #[test]
+    fn future_crossing_and_rear_conflicts_do_not_invent_current_following_headway() {
+        let input = Request {
+            lane: 0.,
+            speed: 40.,
+            desired: 0.,
+            cruise: 40.,
+            bounds: (0., 0.),
+        };
+        let bike = Car {
+            gap: 0.7944336,
+            lane: 4.7462645,
+            speed: 39.242836,
+            lateral_speed: -3.,
+            lateral_goal: Some(0.),
+            half_width: 0.36,
+            half_length: 1.05,
+        };
+        for conflict in [
+            bike,
+            Car {
+                gap: -1.,
+                lane: 0.,
+                lateral_speed: 0.,
+                ..bike
+            },
+        ] {
+            let plan = Memory::default().plan_local(input, &[conflict], Some(4.), |_, _| true);
+            assert!(
+                plan.avoiding,
+                "the real future/rear conflict must remain observed"
+            );
+            assert_eq!(plan.lane, input.lane);
+            assert_eq!(
+                plan.speed, conflict.speed,
+                "a crossing or rear conflict has no current forward following deficit"
+            );
+        }
+    }
+    #[test]
+    fn deficient_moving_semitrailer_headway_opens_separation_instead_of_matching_speed() {
+        // Native Hills queue tick1080: root gap14.470703m, rider17.771713m/s,
+        // semi17.733395m/s. Compound bounds measured at first overlap tick1099
+        // were z[-13.429672,3.5], not a short passenger-car proxy. These are
+        // observations at named ticks, not an exact historical-state replay.
+        let rear = -13.429672;
+        let front = 3.5;
+        let leader = Car {
+            gap: 14.470703 + (rear + front) * 0.5,
+            lane: -1.5,
+            speed: 17.733395,
+            lateral_speed: 0.,
+            lateral_goal: None,
+            half_width: 1.48,
+            half_length: (front - rear) * 0.5,
+        };
+        let input = Request {
+            lane: -1.2830199,
+            speed: 17.771713,
+            desired: -1.2830199,
+            cruise: 30.,
+            bounds: (-1.2830199, -1.2830199),
+        };
+        let plan = Memory::default().plan_local(
+            input,
+            &[leader],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert!(plan.avoiding);
+        assert_eq!(plan.lane, input.lane);
+        assert!(
+            plan.speed < leader.speed,
+            "a deficient gap needs relative separation, not matched speed"
+        );
+        assert!(
+            plan.speed > 12. && plan.speed < 14.,
+            "preserve the existing stopping coefficient, not an arbitrary full stop"
+        );
+        let stopped = Car {
+            speed: 0.,
+            ..leader
+        };
+        let stopped_plan = Memory::default().plan_local(
+            input,
+            &[stopped],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert_eq!(stopped_plan.speed, 0.);
+        let clear = Car {
+            gap: 100.,
+            ..leader
+        };
+        let clear_plan = Memory::default().plan_local(
+            input,
+            &[clear],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert_eq!(clear_plan.speed, input.cruise);
+    }
+
     #[test]
     fn retained_plan_reacts_to_a_new_crossing_between_full_searches() {
         let input = Request {
@@ -1222,11 +1361,51 @@ mod tests {
             Car { gap: 11.6, ..rider },
             Car { speed: 2., ..rider },
             Car {
+                speed: -2.5,
+                ..rider
+            },
+            Car {
+                speed: -0.59813726,
+                ..rider
+            },
+            Car {
                 lane: -2.35,
                 ..rider
             },
         ] {
             assert!(queue_launch_deficit(1., other) <= 0.5, "{other:?}");
+        }
+    }
+    #[test]
+    fn active_queue_reposition_keeps_its_goal_when_the_leader_backs() {
+        // Actual14.033s transition: a6.623m gap still needs space, although
+        // the leader's-1.094m/s motion cannot admit a NEW reverse pulse.
+        let leader = Car {
+            gap: 6.6226807,
+            lane: 1.0016325,
+            speed: -1.0936843,
+            half_width: 0.36,
+            half_length: 1.05,
+            ..car(0., 0., 0.)
+        };
+        assert_eq!(queue_launch_deficit(1., leader), 0.);
+        assert!(queue_reposition_deficit(1., leader) > 4.9);
+        for cleared in [
+            Car {
+                gap: 11.6,
+                ..leader
+            },
+            Car { gap: -1., ..leader },
+            Car {
+                speed: 2.,
+                ..leader
+            },
+            Car {
+                lane: -2.35,
+                ..leader
+            },
+        ] {
+            assert!(queue_reposition_deficit(1., cleared) <= 0.5);
         }
     }
     #[test]

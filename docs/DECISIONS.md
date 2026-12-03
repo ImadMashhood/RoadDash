@@ -5650,3 +5650,63 @@ retains960 stopped-plan observations, then both real controllers resume after
 actual truck cruise release. AI/combat/queue/domain checks pass; full source
 and native verification remain pending. This does not close unrelated later
 obstacle, full-race difficulty or human acceptance gates. No new requirement ID.
+
+
+## ADR241 — Match static motion forecasts and restore moving headway (2026-12-03)
+
+The strict a86 native corridor replay removes the earlier stopped-truck contact
+but records later moving-trailer/fence contacts. At station4450.679, lane-1.055,
+the admitted goal-7.35 crosses real fences still present through4490. Static
+queries assumed only0.6m/s lateral travel, while actual control moved about3m/s.
+Use the existing core lane_at curve at current control speed, and separately
+check measured lateral carry during its existing.4s unwind. Both paths converge
+to the same goal and retain the .65m probe, world geometry, full/shared queries
+and cache identity. Pure forecasts belong in rr_core; the adapter observes motion
+and queries actual Rapier geometry.
+
+A moving follower with a headway deficit previously received the leader speed
+because the gap was clamped before the braking equation. Retain signed headway
+error and clamp only the existing leader²+12*gap radicand before sqrt. Preserve
+3.55m/.5s margins, maneuver room, stopped/oncoming behavior and clear-gap results.
+No speed/position assignment, force or steering tuning is introduced.
+
+The real fence regression reproduces old full/shared unsafe admission and now
+blocks both outside and already-drifting brake paths while retaining a clear
+inside alternative. Captured moving-headway pure-module regressions pass46tests.
+Combined AI/combat/model/recovery and native checks remain pending. Preserve all
+strict native predicates and failed sourcea86 receipts; this is not yet complete
+Hills/full-race acceptance. Foreign-blocker diagnostics add only bounded pose,
+shape kind, world bounds and body type, without mesh vertices or policy changes.
+
+ADR241 scope correction: unscoped signed headway passed pure traffic tests but
+failed2 of24 unchanged physical AI scenarios. Exact old-headway controls retain
+the static correction and restore those authored hits. The measured difference
+was a laterally distant future crossing being treated as a current in-line leader.
+Apply signed error only to a forward vehicle currently occupying the existing
+policy corridor (the same existing half-width/padding); future-crossing/rear
+conflicts keep the prior matching fallback and all predictive clearance checks.
+No identity exemption is added. All24 physical AI scenarios and47 pure traffic
+module tests now pass in the scoped artifact. Failed unscoped logs/controls remain
+archived; coherent final/full/native checks are still required.
+
+## ADR242 — Separate reverse admission from an active spacing goal (2026-12-03)
+
+The existing signed stopped-leader predicate also classified reversing leaders
+as stopped. Restricting it with abs(speed)<0.65 prevented fast-backing admission
+but prematurely cancelled an active follower when its leader began reversing.
+Actual transition logs capture leader-1.094m/s with6.623m still inside the existing
+11.6m spacing goal. The cancelled follower then rear-blocked the upstream chain.
+
+Keep the original signed deficit for an already admitted reverse maneuver.
+For a new maneuver require the existing nonnegative stopped interval[0,0.65),
+after the existing0.1m/s resting-jitter filter. A captured-0.598m/s leader proves
+why abs(speed)<0.65 still admitted a late reverse wave. No new cutoff, gap floor,
+cooldown, stall delay, pulse duration, speed, force or rear sweep is introduced.
+
+Both original sealed predictive and compressed stationary-human queue guards
+pass unchanged with this split; compressed longest stops281/223/165ticks remain
+below the original300tick bound. All48 pure traffic-module tests pass, including
+the captured negative-start and active-continuation controls. Combined focused,
+full workspace and final native safety checks remain required. Earlier failed
+classifier/split/stopping-envelope receipts are retained; the rejected stopping
+envelope is absent from production. No requirement is closed by these guards alone.

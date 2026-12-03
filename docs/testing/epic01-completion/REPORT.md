@@ -1,225 +1,195 @@
-# Epic 01 implementation and acceptance — 2026-12-02
+# Epic 01 implementation and acceptance
 
-This continues the five-agent correction pass on `codex/epic-01-corrections` and
-[PR #215](https://github.com/ImadMashhood/RoadDash/pull/215). README is the single
-live checklist; the phase epic remains open until every owned acceptance passes.
-The prior [81-requirement inspection](../epic01-2026-12-02/VERIFICATION.md) remains
-historical evidence, not the current implementation inventory.
+The published implementation is on `codex/epic-01-corrections`, currently source
+`a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5`, in
+[draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
+**Epic01 is not complete.** README is the only live checklist. All652 stable IDs
+and their ownership/history remain; no future major part has started.
 
-## Explicit scope exception
+## Scope and checklist
 
-On2026-12-02 the user replied “thats fine ignore that” to the question about a
-real Windows launch/input/audio check and human gamepad playtests. These hardware
-and gamepad portions are excluded from the current completion scope, while their
-original IDs/clauses remain recorded as unverified. This is not a hardware test
-pass or a blanket waiver of other human, software, physics or performance gates.
+The five original workstreams partition all81 epic requirements. **13 are
+verified**, plus the separate REG-STATIC-01 blocker:274 complete/378 open globally,
+with69 requirements retained in Part01. The13 are ARCH-001/002/003/007,
+P01-003/004/006/007, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
+P01-010. REG-RAGDOLL-01/#68 remains an enabled failure.
 
-## Integrated changes
+The user explicitly waived actual Windows hardware launch/input/audio and human
+gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
+recorded as unverified. P01-010 is checked only for its accepted Fedora/NVIDIA
+launch and100-cycle scope; Windows launch is explicitly waived. P04-014 remains
+an unchecked controller-only historical requirement excluded from current scope.
+Other software, physics, performance, reference/rights and human keyboard/feel
+acceptance requirements remain in scope. See README and GITHUB_TRACKING scope
+exceptions; a waiver is not a hardware test pass.
 
-- [Authoritative contracts](CONTRACTS.md): engine-independent bounded tick/epoch/
-  ID events and actual host-only combat, crash, recovery, finish and bust adapters;
-  exactly one accepted result, including zero-fixed-tick retry reset.
-- [Active identity](IDENTITY.md): validate and bind real rider/bike/track/handling/
-  weapon/rig/adapter metadata, independent cosmetics, preserved aliases/save
-  schema/wire protocol, same-tick telemetry refresh.
-- [Feature boundaries](FEATURES.md) and [quality budgets](QUALITY.md): actual
-  offline compilation excludes network/discovery/NAT/live-voice workers; default
-  multiplayer remains enabled. Explicit low/medium/high presentation controls
-  preserve collision, populations and simulation.
-- [Stand-up placement](RECOVERY.md): complete capsule/support and authored enclosed
-  volume admission, unchanged valid roof/car origins, swept bounded local search,
-  explicit terminal blocked recovery instead of teleporting through walls.
-- [Crash thresholds](THRESHOLDS.md): independent condition contract, preserved
-  three-hit balance rule, validated police admission and authenticated extreme
-  support impacts using real pre-impact/ballistic motion; one crash episode.
-- [Moving AI combat](AI.md): reachable encounters retain actual obstacle forecasts,
-  bounded pursuit/live alignment and correct once-only strike completion.
-- [Physical compatibility](PHYSICS.md): deterministic collider creation removes
-  archetype-dependent contact-side divergence. Scale-independent quaternion
-  comparison retains the existing tolerance and adds finite/unit sanity checks.
-  Identical physical components with different presentation history also exposed
-  backend body/joint ordering dependence. Canonical initialization and an explicit
-  per-joint coordinate compatibility option restore the anatomical constraints'
-  original sine-half interpretation. The eleven-body baseline retains Modern;
-  masses, shapes, limits, motors, damping, CCD and solver settings are unchanged.
-  All82 upstream backend unit tests pass, including mixed SIMD lanes and the
-  existing Modern near-antipode guard. High-speed ejection remains an enabled
-  failing bound, not a successful migration exit.
-- [Vehicle profile comparison](VEHICLE_PROFILES.md): original fitted closed-part
-  collider prototype with measured full-body contact/vault trajectories. Stock
-  boxes remain default; source-intake, tall-car/angular/recovery/user gates stay
-  open. Restricted derived hull points remain local and are not embedded.
-- `runtime::gameplay` composes nine actual subsystem plugins. Race clock/results,
-  racer perception/controls and civilian traffic have separate systems; a shared
-  pre-controller observation and explicit deferred-command boundary preserve the
-  former drive ordering. The real production actor factory starts a full field,
-  traffic and pickups without render assets. Client attachment and interpolation
-  live in the presentation plugin. See [actor boundaries](ACTOR_BOUNDARIES.md).
-- Opt-in [AI verification](AI.md) records every fixed tick over an exact bounded
-  comparison window, with a field manifest, continuity/finite/identity checks and
-  separate query-work counters. It covers named state fields, excludes solver,
-  hidden planner and NPC state, and makes no full-state determinism claim. Native
-  cache comparisons and performance conclusions remain pending execution.
+## Integrated implementation
 
-## Verification record
+- Typed bounded tick/epoch/identity events publish actual host-only attack,
+  crash, recovery, finish and police outcomes with single-result semantics.
+  Live validated content IDs distinguish cosmetics from physics and preserve
+  current save/protocol formats. [Contracts](CONTRACTS.md), [identity](IDENTITY.md).
+- Real renderer-free roster/traffic/inventory/crash/run/remount factories and
+  nine subsystem plugins separate physics authority from client attachment and
+  interpolation. Fixed control remains60Hz; perception is10Hz with current
+  hazards/positions revalidated each fixed tick. [Actor boundary](ACTOR_BOUNDARIES.md).
+- Offline compilation actually excludes transport/discovery/NAT/live-voice
+  workers and rejects online actions. Low/medium/high quality presets change
+  presentation budgets while preserving collision/populations. [Features](FEATURES.md),
+  [quality](QUALITY.md).
+- Stand-up admission validates the complete capsule, support and authored closed
+  building volumes, retains safe roof/car origins, bounds nearby swept searches,
+  and terminates deep blocked states without moving the wreck. Actual-shape
+  egress retains foreign solids and strict own-wreck separation. [Recovery](RECOVERY.md).
+- Independent condition/police/bad-landing thresholds and actual once-only crash
+  events are integrated. Real default/baseline landing contacts at0/11/20m/s
+  validate the new extreme-impact gate. [Thresholds](THRESHOLDS.md).
+- Moving melee retains reachable opponents, aligns using real drive/contact-time
+  geometry, and returns to racing without stale cancellation. Ordinary Hills and
+  Metro native windows have confirmed incidents. Explicit stopped avoidance plans
+  now request the existing brake, preventing the observed downhill trailer creep.
+  Vehicle/player force laws and positive-plan speed bands are unchanged. [AI](AI.md).
+- Deterministic backend construction, dirty-tree propagation and explicit
+  per-joint coordinate compatibility restore static/hinge/bracing/model guards.
+  Baseline11 stays Modern; anatomy16 retains its authored sine-half coordinates.
+  One shared existing resting-support observation prevents contradictory muscle
+  and velocity publications; resting-only normals come from actual limb contacts.
+  All rig/motor/damping/CCD/solver numeric values remain unchanged. [Physics](PHYSICS.md).
+- Rider occlusion uses displayed poses after final camera movement on every
+  render frame, restoring visibility on zero-fixed-tick frames and retaining
+  recovery hiding. The actual-system red/green and native144Hz-clock proof are
+  retained. Byte-hashed files now survive Windows-style checkout unchanged.
+- Opt-in fixed-tick authority observations have explicit field coverage, finite/
+  continuity checks and separate work counts. Their manifest excludes hidden
+  solver/planner/NPC state; this is not complete-state determinism. Draft fitted
+  vehicle colliders remain explicit local-only opt-ins. Stock boxes stay default.
+  [Vehicle limits](VEHICLE_PROFILES.md), [reference calibration](REFERENCE_CALIBRATION.md).
 
-Completed source83 CI: Linux620/1/4 and591/1/4 offline retain#68.
-Windows619/2/4 and590/2/4 offline additionally fail resting bracing support;
-its byte-hash world/metadata audits also fail after CRLF checkout conversion.
-Both full builds/strict compilation and all8 feature jobs pass. These software
-failures are not covered by the hardware waiver. Exact results are in
-[ci-source83-final.json](ci-source83-final.json) and the timestamped Windows
-extract. Checkout byte-preservation now verifies138 hashes under actual
-`core.autocrlf=true`; old attributes reproduce9943 versus9532 world bytes.
-The support-publication correction and fresh full verification remain pending.
+## Current executed checks
 
-ADR238 checkpoint: all17 stand-up guards pass, including the actual captured
-interlocked rig's strict blocked placement and existing3s RecoveryBlocked outcome
-without rescue or moved objects. Slope/apex proposals failed their new probes and
-are fully reverted; production placement remains identical to b1. The captured
-positive expectation was corrected using the exact opposed-face contact proof.
-The second moving-crash smoke now initializes actual velocity consistently with
-its requested30m/s; original two-remount/contact/time assertions remain intact.
-All six corrected native recovery controls and final CPU checks are pending.
+The subsequent safety correction now passes all11 focused command groups:
+physical AI24, combat/contact, both original queue guards, models13, stand-up17,
+static-work checks, survey2, authority-trace3 and core208 (one existing ignored).
+Static admission checks the same current-speed planned curve plus observed lateral
+carry against real geometry. Signed moving headway is restricted to currently
+occupied forward lanes; future crossing/rear conflicts keep their prior fallback.
+New reverse admission excludes a backing leader, while active reposition retains
+its original signed spacing goal. All reverse timings/speeds and original test
+limits are preserved. Temporary diagnostic prints are removed. Full checks and
+final-source native queue/recovery/timing/cache evidence remain pending.
+[Focused commands](ai/static-headway-focused-checks.json), ADR241–242.
 
-ADR237 checkpoint: the render-frame visibility fix and bounded recovery diagnostics
-pass the actual-system camera regression and updated workspace checks:622 passed,
-one enabled#68 failure, four ignored. Locked debug build, offline all-target check
-and declaration audit pass. Final formatting, strict Clippy, locked debug/release builds, offline all-target
-compilation and declaration audit pass;22 Python checks and roadmap sync pass.
-The new binary’s native moving-camera control passes900frames/374ticks:450
-far-visible,450 overlap-hidden,265 far zero-tick frames,0 visibility failures,
-0 body overlaps/active contacts, both racers moving. This verifies RFU-RENDER-01.
-The clean Fedora/NVIDIA launch plus the current100-cycle regression verifies
-P01-010 under the explicit Windows-launch waiver; no Windows hardware pass is
-claimed. Counts:274 complete,378 open;69 remain inPart01. Other native checks
-remain pending; the detailed source83 record below remains the previous frozen checkpoint.
+On sourcea86: formatting, strict workspace/all-target Clippy, locked debug/release
+builds, offline all-target compilation and declaration audit pass. The workspace
+command returns101: **627 passed, one failed, four ignored**. The failure is the
+unchanged `wall_impact_and_high_speed_ejection_remain_bounded` anchor bound.
+Models13, including exact both-rig180-tick presentation/physics parity, and KCC1
+pass. AI23, combat8/contact2, crawl/predictive queues and core205 tests pass
+(one existing core benchmark ignored). These focused numbers overlap the app
+suite and must not be added to627. [Final commands](hold-final-checks.json).
 
-The current integrated source passes formatting, strict workspace/all-target
-Clippy in default and offline modes, and all four feature configurations. The
-locked default workspace command returns101: its application library has
-**620 passed, one failed, four ignored**. The sole failure is the enabled #68
-high-speed anchor separation, **0.16175804 m versus the unchanged0.05 m bound**.
-Its angular excess0.031487882 rad, finite state, energy bound and all16 sleepers
-pass. The preceding wall case passes0.009747991 m/0.052673936 rad. No failing
-result is converted to a successful workspace result.
+The source9c physics checkpoint additionally runs21 biomechanical guards
+(20pass/one known#68 failure), all18 paired lab observations finite, and verifies
+all9 baseline scenarios exactly against both references across23 non-timing
+measurement/configuration fields. Only anatomy fifteen_crashes final anchor
+changes0.00011043466→0.000095283816 against the previous anatomy record; every
+other recorded non-timing field matches. This is measured-field equality, not
+full-state/cross-platform determinism. Physics files remain identical in sourcea86.
+[Comparison](physics/support-lab-field-comparison.json).
 
-The separate locked domain/authoring run passes **205 core and66 content** tests,
-with one existing core benchmark ignored; both doc-test targets pass. All96
-focused actor/model/recovery/authority guards pass, including the unchanged
-both-rig1800-tick noArt lifecycle. These are subsets of the application tests,
-not extra tests to add to620. The patched backend's separate upstream library
-run passes82/82. The full offline application run has591 passed, the same single
-high-speed anchor failure, and four ignored. The simulated600-second aggressive
-turning soak and locked debug/release builds pass. The declaration/hash audit
-passes576 dependency declarations,295 runtime asset records and30 reference
-observations;22 Python audit/runner/roadmap checks pass. These are not legal,
-Windows-hardware or performance clearances. Exact commands/statuses are in
-[final-checks.json](final-checks.json).
+Separate earlier domain/content verification passes205/66; the patched backend
+library passes82/82. The simulated600-second turning soak passes, not ten human
+rides.22 Python checks and roadmap sync pass. Audit checks576 dependency
+declarations,295 runtime asset records and30 observations; it does not grant
+legal clearance or certify hardware/performance.
 
-The frozen release completes [all18 paired lab cases](final-paired-ragdoll.json)
-with finite state. All nine baseline scenarios have exactly the previous measured
-anchor/angular bounds and sleep/body counts, as recorded in the
-[field comparison](final-baseline-comparison.json); this is not a full-state
-bit-identity claim. The three local-only profile tests pass, including36 actual
-trajectory cases. Profiles remain explicit opt-in drafts with source/rights,
-whole-body/angular/recovery and human acceptance gates open. Native default/baseline landing fixtures and ordinary Hills/Metropolis engagement
-pass on that binary. AI-ENGAGE-01 joins the eight verified definition rows in
-Part00. P06-006 also passes the independent condition/police/event fixtures
-and both native16/11-body landing controls: real0/11m/s contacts stay Riding
-without CrashStarted;20m/s starts exactly one crash with finite bodies. The
-separate REG-STATIC-01 blocker also passes its unchanged240-case
-contact/support guard, default/baseline native Metropolis recovery and geometry
-survey. RFU-ENGINE-01 also passes its dependency/toolchain, actual Linux/Windows
-locked full-build and strict compilation gates:272 complete,380 open, with71
-requirements still in Part01. The exact CI checkpoint is recorded in
-[ci-source83-checkpoint.json](ci-source83-checkpoint.json); this is not a green
-overall workflow or Windows native hardware receipt. Five of six
-recovery controls pass; Valley Low enters RecoveryBlocked after its first
-successful remount, during the second crash. That failure remains open and under
-diagnosis. Both actor checks and all three geometry/LOD surveys pass; timing and
-cache comparisons are pending. [Frozen binary](frozen-release.json).
+Completed source83 CI passes actual Linux/Windows full linking and strict
+compilation, plus all8 feature jobs. Linux default/offline apps are620/1/4 and
+591/1/4. Windows is619/2/4 and590/2/4: resting bracing also fails, followed by
+CRLF-altered world/license hashes. Those software findings are corrected in9c;
+the completed source9c CI verifies those corrections on Windows. Linux and Windows
+each report626 passed/one failed/four ignored in the default app and597/one/four
+offline. The sole failure is the original high-speed anchor bound. Both platforms
+pass formatting, strict Clippy, full linking, domain/content checks, paired labs,
+world source validation and declaration/license audits; all8 feature jobs pass.
+This verifies Windows software behavior, not a hardware launch/input/audio test.
+[Original CI](ci-source83-final.json), [corrected CI](ci-source9c-final.json).
+The actual autocrlf checkout correction verifies138 unchanged hashes; old
+attributes reproduce9943vs9532 world bytes and17096vs16723 license bytes.
+[Checkout proof](autocrlf-checkout-check.json). No hash assertion was weakened.
 
-Remote Linux CI on runtime83 also completes with the same enabled#68 failure:
-620 default/591 offline passed, one failed each. Domain/content, paired lab,
-strict compilation, simulated soak and subsequent roadmap/content/declaration
-audits pass. [Timestamped result extract](ci-source83-linux-results.txt) retains
-the failed commands rather than presenting the overall workflow as green.
+## Native evidence and limits
 
-Historical checkpoint: the first combined default workspace run completed
-**593 passed, four failed,
-four ignored**. It preserved #68 and exposed three additional regressions:
-cosmetic officer identity incorrectly depended on police behavior; assisted road-
-height projection was mistaken for physical descent; a moving encounter passed
-another rider too closely in the queue regression. These are actual failures,
-not waived tests. The final record must include their corrected-source reruns.
-The separate domain run passed **195 core and 64 content** tests, with one
-existing core benchmark ignored; both doc-test targets passed. The three new
-local-only vehicle-profile tests are explicitly ignored without restricted
-local hull data; their opt-in matrix is separately documented.
-
-Strict workspace Clippy and formatting passed at the initial integrated
-checkpoint. Declaration/hash audit passed: **576 dependencies, 295 runtime asset
-records, 30 reference observations**. This does not establish legal clearance,
-security auditing, Windows runtime or a measured performance gain.
-
-## Decisions, provenance and remaining gates
-
-ADR224–236 record placement, presentation budgets, adapter ordering, subsystem
-phases, encounter envelopes, isolated car profiles, threshold admission, the
-actor boundary and KCC transform invalidation. ADR234/235 are explicitly measured
-construction-order candidates; their rejected bounds are not successful fixes.
-ADR236 records the separate typed coordinate compatibility decision and the
-retained high-speed bound. Actual renderer-free recovery and final native checks
-remain acceptance conditions, including safe escape from existing own-wreck
-overlap without moving the wreck or crossing unrelated solids.
-[Repository research](../../third_party/REPOSITORIES.md),
-[asset/source ledger](../../third_party/ASSETS.csv) and archived Apache adapter
-license retain provenance. Existing unverified car visual-design registrations
-remain shipped=false; no proprietary reference source/media is imported.
-No new requirement IDs are introduced and future major parts remain deferred.
-
-Final checklist counts, exact executed tests/native receipts, remaining blockers
-and git/PR state are updated after the combined verification checkpoint.
-
-## Files and responsibility boundaries
-
-| Area | Principal implementation |
+| Frozen runtime | Executed evidence |
 | --- | --- |
-| Pure events and authoring | `crates/rr_core/src/events.rs`, `crates/rr_content/src/identity.rs`, crash-threshold/reference/profile validators |
-| Native authority and identity | `src/authority.rs`, `src/content.rs`, `src/runtime.rs` |
-| Actors and fixed subsystems | `src/actors.rs`, `src/runtime/gameplay.rs`, `src/game/{driving,racing,racer_perception,traffic_driving}.rs` |
-| Recovery admission | `src/recovery/standup.rs`, `src/recovery/thresholds.rs`, `content/crash_thresholds.json` |
-| Feature/presentation controls | `Cargo.toml`, `src/online/{offline,transport,presentation,voice_preferences}.rs`, `src/quality.rs`, `.github/workflows/ci.yml` |
-| Physics compatibility | `vendor/bevy_rapier3d-0.37.0/PATCHES.md`, `vendor/rapier3d-0.36.1/PATCHES.md`, `src/biomechanics/mod.rs` |
-| Verification | `src/verification/landing.rs`, `src/racer_ai_survey/authority_digest.rs`, `tools/run_racer_ai_checks.py`, `tools/test_roadmap.py` |
-| Local comparisons | `src/vehicle_profiles.rs`, `tools/bake_vehicle_profiles.py`, `tools/verify_reference_calibration.py` |
+| source83/e5cd910e… | Both landing rigs, ordinary Hills/Metro engagement, five recovery controls, both actor controls and all3 world/LOD surveys pass. Valley second stationary fall fails; all receipts retained. |
+| sourceb1/392224e6… | Native moving-camera900frames/374ticks:450 far-visible,450 overlap-hidden,265 far zero-tick frames,0 visibility failures/contacts/overlaps, both racers moving. Visible-mesh maximum11,159 is a count, not GPU/FPS performance. |
+| source9c/6a7f9c47… | Corrected actual30m/s Valley control passes. Queue identities confirm rider7 contacting stopped semitrailer90000 before its480-tick release. |
+| sourcea86/c03986f0… | Corrected moving-crash controls pass Valley and both rigs on Hills/Metro. City normal control fails its second Falling stage;3 failure-only capture repeats pass with no terminal snapshot. Original flaky failure remains unresolved. |
+| sourcea86/c03986f0… | New queue run removes the early stop contact and passes final progress/speed, but37 later contacts/36 overlaps with moving truck/fences keep its strict result failed. |
 
-No new requirement IDs are introduced. README, generated progress/TODO,
-TASK_PLACEMENT and GITHUB_TRACKING preserve all652 IDs and completed ownership.
-Published runtime source83fbc4cb and subsequent native/build evidence commits
-remain historical checkpoints. ADR237 source is committed after its completed
-CPU checks and receives a new frozen binary/provenance before native execution.
-The integration PR remains draft and unmerged.
+The original Valley failure capture has parts deeply overlapping opposite wreck
+faces. Its exact16-part snapshot now verifies strict placement rejection and the
+actual3s RecoveryBlocked/no-rescue/no-object-motion outcome. All17 stand-up guards
+pass. Our initial expected-success interpretation was disproven by exact contact
+halfspaces; failed slope/apex/helper probes are archived and all proposed
+production placement changes were reverted. Current placement is identical to b1.
+[Investigation](native/valley-investigation/README.md).
 
-ADR237 adds `src/native_acceptance.rs` (opt-in queue/visibility controls),
-render-frame occlusion in `src/game.rs`/`src/runtime.rs`, and bounded failure-only
-capture in `src/recovery.rs`/`src/recovery/standup.rs`. The actual-system camera
-and capture-bound regressions are retained beside their source; no rig definition,
-collision shape, force or solver parameter changes.
+The positive moving-crash smoke previously assigned scalar30m/s after parking
+actual velocity near zero. It now consistently initializes both motion/backend
+velocity, records those vectors, and preserves every remount/contact/rescue/time
+assertion. Initialization is not claimed as solver-observed impact speed. The
+City failure is not waived or explained away by successful repeats.
 
-## Remaining work and next steps
+Native evidence is functional scripted Linux evidence. It does not replace human
+keyboard race/feel/art approval, prove all historical queues, measure actual
+120–144Hz display jitter, establish old/new engine performance or certify rights.
+Full6 timing routes and24,000-fixed-tick cache comparisons remain pending. A
+representative sourcea86 timing control is being run before the next safety fix;
+it is not final-source evidence.
 
-REG-RAGDOLL-01/#68 remains open. Private common-minimum CCD experiments passed
-the original bounds but failed independent collision-safety guards; the guarded
-variant also missed the original anchor bound. Neither is promoted. Rejected
-controls and clear-start Independent dynamic limitations remain research
-evidence rather than successful verification; see PHYSICS.md.
+## Safety follow-up in progress
 
-Complete the pending frozen-binary recovery, actor, map/LOD, full timing-route and
-scoped cache comparisons, then update only the requirements whose entire stated
-acceptance passes. Windows compilation CI is independent from actual Windows/
-controller input/audio evidence; the latter is now explicitly waived from this
-completion scope, as recorded above. Human race/feel/art acceptance, full reference
-calibration/source rights and measured performance gates remain open. Do not
-start the next major development part or close the epic around these gates.
+Read-only late-queue analysis found static forecasting limited lateral movement
+to0.6m/s while the actual controller moved about3m/s; the shared core lane curve
+predicts the observed fence conflict. Moving-follow fallback also clamps a
+negative headway error to zero, matching a close leader instead of opening space.
+Scoped shared-curve and signed-headway corrections/regressions are in progress;
+no new force, steering margin, obstacle omission or fixture relaxation is allowed.
+These candidates are not yet final native acceptance or additional completed IDs.
+
+## Files, research and decisions
+
+Principal files: `crates/rr_core/src/{events,pursuit,traffic_avoidance}.rs`,
+`crates/rr_content/src/identity.rs`, `src/{authority,content,actors,runtime}.rs`,
+`src/runtime/gameplay.rs`, `src/game/{driving,racing,racer_perception,traffic_driving}.rs`,
+`src/recovery/{standup,thresholds}.rs`, `src/biomechanics/{muscles,velocity,support}.rs`,
+`src/native_acceptance.rs`, `src/verification.rs`, `src/quality.rs`, optional
+`src/online` adapters, both licensed vendor PATCHES records, CI and audit tools.
+README, generated progress/TODO and roadmap ownership/placement stay synchronized.
+
+ADR224–240 record the architectural/compatibility/verification decisions.
+[Repositories](../../third_party/REPOSITORIES.md), the asset ledger and vendor
+licenses retain source provenance. Original reference calibration compares840
+integer channels locally; complete stepping/gears/nitro/surface/caller trajectories
+and source/redistribution rights remain unresolved. Restricted hull points and
+retail data are not published. No new requirement IDs are introduced.
+
+## Remaining gates and delivery
+
+#68 remains open: Linux high anchor0.16175804m and Windows0.087137625m exceed
+unchanged0.05m. Private common-minimum, safeguarded and rotational query candidates
+failed retained safety/positive controls and are absent from production. Old/new
+CCD review establishes that neither receives joints or guarantees joint closure;
+no small safe repair is claimed. Preserve the accepted rigs and all original tests.
+
+Resolve or explain with captured geometry the intermittent City outcome and
+late queue safety, complete final-source native timing/cache verification and
+rerun CI for the final safety changes, then check only fully verified rows. Broader reference,
+vehicle/vault, performance and human keyboard/feel requirements remain open.
+Do not start the next major part or merge around the retained failure.
+
+Sourcea86 is committed/pushed; subsequent safety work and evidence are in progress.
+PR215 remains draft and unmerged. This report and its historical receipts are
+implementation evidence, not a declaration that Epic01 is finished.

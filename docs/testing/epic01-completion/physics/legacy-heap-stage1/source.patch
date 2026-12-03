@@ -1,0 +1,141 @@
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
+@@ -720,3 +720,138 @@
+ ) -> Vec<T> {
+     handles.iter().map(|h| f(*h, hooks)).collect()
+ }
++
++#[cfg(all(test, feature = "dim3"))]
++mod legacy_heap_compatibility_probe {
++    use super::*;
++    use crate::dynamics::{IntegrationParameters, RigidBodyBuilder};
++    use crate::geometry::ColliderBuilder;
++    use crate::math::Rotation;
++    use crate::parry::query::{DefaultQueryDispatcher, contact};
++
++    #[test]
++    fn rotating_box_midstep_floor_hit_survives_legacy_nonlinear_pair_and_clamp() {
++        let params = IntegrationParameters {
++            dt: 1.0 / 240.0,
++            ..Default::default()
++        };
++        let start = Pose::from_parts(
++            Vector::new(0., 0.98, 0.),
++            Rotation::from_axis_angle(Vector::Z, Real::to_radians(70.0)),
++        );
++        let end = Pose::from_parts(
++            start.translation,
++            Rotation::from_axis_angle(Vector::Z, Real::to_radians(110.0)),
++        );
++        let mut bodies = RigidBodySet::new();
++        let mut colliders = ColliderSet::new();
++        let handle = bodies.insert(RigidBodyBuilder::dynamic().pose(start));
++        let moving = colliders.insert_with_parent(
++            ColliderBuilder::cuboid(1., 0.05, 0.05).mass(1.).build(),
++            handle,
++            &mut bodies,
++        );
++        let floor = colliders.insert(
++            ColliderBuilder::cuboid(20., 0.5, 20.)
++                .translation(Vector::new(0., -0.5, 0.))
++                .build(),
++        );
++        {
++            let rb = bodies.index_mut_internal(handle);
++            rb.recompute_mass_properties_from_colliders(&colliders);
++            rb.pos.next_position = end;
++            rb.ccd_vels = rb
++                .pos
++                .interpolate_velocity(params.inv_dt(), rb.local_center_of_mass());
++            assert!(rb.ccd.is_moving_fast_with_next_position(
++                params.dt,
++                &rb.ccd_vels,
++                &rb.pos,
++                rb.local_center_of_mass(),
++                rb.mprops.max_extent()
++            ));
++        }
++        let shape = colliders[moving].shape();
++        let floor_shape = &colliders[floor];
++        let floor_aabb = floor_shape
++            .compute_aabb()
++            .loosened(params.prediction_distance());
++        let old_query = shape.compute_aabb(&start).merged(&shape.compute_aabb(&end));
++        assert!(
++            !old_query.intersects(&floor_aabb),
++            "old broadphase must demonstrate the actual miss"
++        );
++        let middle = Sweep::from_poses(&start, &end, Vector::ZERO).transform_at(0.5);
++        assert!(
++            contact(
++                &middle,
++                shape,
++                floor_shape.position(),
++                floor_shape.shape(),
++                0.
++            )
++            .unwrap()
++            .is_some_and(|hit| hit.dist < 0.),
++            "the intermediate original sweep truly intersects the floor"
++        );
++        // All candidates are explicitly enumerated in this reference gate.
++        // Do not inherit the endpoint-union broadphase miss identified above.
++        let rb = &bodies[handle];
++        let extent = shape.compute_bounding_sphere(&Pose::IDENTITY);
++        let old_max_dist = extent.center.length() + extent.radius;
++        let max_point_velocity =
++            rb.ccd_vels.linvel.length() + rb.ccd_vels.angvel.length() * old_max_dist;
++        let thickness = shape.ccd_thickness() + floor_shape.shape().ccd_thickness();
++        assert!(
++            params.dt * max_point_velocity >= thickness,
++            "untouched fixture must pass the historical pair-travel admission"
++        );
++        let motion = NonlinearRigidMotion::new(
++            start,
++            rb.local_center_of_mass(),
++            rb.ccd_vels.linvel,
++            rb.ccd_vels.angvel,
++        );
++        let fixed = NonlinearRigidMotion::constant_position(*floor_shape.position());
++        let hit = DefaultQueryDispatcher
++            .cast_shapes_nonlinear(
++                &motion,
++                shape,
++                &fixed,
++                floor_shape.shape(),
++                0.,
++                params.dt,
++                false,
++            )
++            .expect("installed nonlinear dispatcher must support these original shapes")
++            .expect("untouched rotating box must hit the floor in installed nonlinear CCD");
++        assert!(
++            hit.time_of_impact > 0. && hit.time_of_impact < params.dt,
++            "historical pair query must find an interior TOI, got {:?}",
++            hit
++        );
++        // Exact old Rapier0.31 minimum-progress rule and exponential motion clamp.
++        // This is historical algorithm semantics, not a new tunable parameter.
++        let min_toi =
++            (rb.ccd.ccd_thickness * 0.15 * crate::utils::inv(max_point_velocity)).min(params.dt);
++        let clamped = rb.ccd_vels.integrate(
++            hit.time_of_impact.max(min_toi),
++            &rb.pos.position,
++            &rb.local_center_of_mass(),
++        );
++        assert!(clamped.is_finite());
++        let at_clamp = contact(
++            &clamped,
++            shape,
++            floor_shape.position(),
++            floor_shape.shape(),
++            params.allowed_linear_error(),
++        )
++        .unwrap();
++        assert!(
++            at_clamp.is_none_or(|contact| contact.dist >= -params.allowed_linear_error()),
++            "old minimum progress must not penetrate beyond the existing integration allowance: {:?}",
++            at_clamp
++        );
++    }
++}

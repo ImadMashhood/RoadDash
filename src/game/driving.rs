@@ -3,6 +3,9 @@
 //! physics observations and produces the existing vehicle/combat intentions.
 use super::*;
 
+// The real-query regression and adapter consume the same pure prediction rule.
+pub(super) use rr_core::traffic_avoidance::static_lanes;
+
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn drive(
     time: Res<Time<Fixed>>,
@@ -573,6 +576,7 @@ pub fn drive(
                 );
             }
             let mut queue_launch_deficit = 0.0_f32;
+            let mut queue_active_deficit = 0.0_f32;
             let mut quick_player_queue = false;
             let mut truck_escape_lane = None;
             let traffic_plan = (!is_player).then(|| {
@@ -740,6 +744,9 @@ pub fn drive(
                 queue_launch_deficit = riders.iter().map(|other| {
                     rr_core::traffic_avoidance::queue_launch_deficit(lane, *other)
                 }).fold(truck_launch_deficit, f32::max);
+                queue_active_deficit = riders.iter().map(|other| {
+                    rr_core::traffic_avoidance::queue_reposition_deficit(lane, *other)
+                }).fold(truck_launch_deficit, f32::max);
                 let desired = desired - offset;
                 let bounds = (bounds.0 - offset, bounds.1 - offset);
                 let in_race_frame = |mut plan: rr_core::traffic_avoidance::Plan| {
@@ -784,6 +791,7 @@ pub fn drive(
                 let progress = r.progress;
                 let route = r.route;
                 let speed = r.speed;
+                let observed_lateral_speed = r.motion_velocity.dot(lateral);
                 let committed = r.ai_pass.committed_lane();
                 work.begin_rider();
                 let drivable = |goal: f32, pace: f32| {
@@ -833,28 +841,27 @@ pub fn drive(
                         // Static geometry is checked along the actual curved road,
                         // not a straight chord through a sidewalk/building at a bend.
                         ctx.with_query_pipeline(filter, |pipeline| {
-                            let mut previous = origin;
+                            let mut previous = [origin; 2];
                             for step in 1..=steps {
                                 let t = step as f32 * 0.5;
                                 let station = (progress + forecast_speed * t).min(track.length);
                                 // Keep the static sweep inside the bike's reachable lateral
                                 // envelope while its existing steering and lean unwind.
-                                let lateral = lane
-                                    + (goal - lane).clamp(
-                                        -0.6 * (t - 0.4).max(0.),
-                                        0.6 * (t - 0.4).max(0.),
-                                    )
-                                    + track.street_offset(route, station);
+                                let paths = static_lanes(lane, goal, speed, observed_lateral_speed, t);
+                                let same = paths[0] == paths[1] && previous[0] == previous[1];
+                                for (path, predicted_lane) in paths.into_iter().enumerate() {
+                                let lateral = predicted_lane + track.street_offset(route, station);
                                 let (position, _) = track.sample_route(route, station, lateral);
                                 let next = position + Vec3::Y * 0.85;
-                                if !work.segment_clear(previous, next, trace_ai, || {
-                                    if !trace_ai && work.shared_clear(previous, next) {
+                                if path == 1 && same { previous[path] = next; continue; }
+                                if !work.segment_clear(previous[path], next, trace_ai, || {
+                                    if !trace_ai && work.shared_clear(previous[path], next) {
                                         return true;
                                     }
-                                    let delta = next - previous;
+                                    let delta = next - previous[path];
                                     cast_count.set(cast_count.get() + 1);
                                     if let Some((hit_entity, hit)) = pipeline.cast_shape(
-                                        previous,
+                                        previous[path],
                                         Quat::IDENTITY,
                                         delta.normalize_or_zero(),
                                         &probe,
@@ -872,7 +879,8 @@ pub fn drive(
                                 }) {
                                     return false;
                                 }
-                                previous = next;
+                                previous[path] = next;
+                                }
                             }
                             true
                         })
@@ -989,6 +997,9 @@ pub fn drive(
                 r.ai_escape = default();
             }
             let escape_committed = r.ai_escape.active();
+            let queue_needs_space = queue_active_deficit > 0.
+                && (!quick_player_queue
+                    || traffic_plan.is_none_or(|p| !p.avoiding || p.speed < 1.));
             let backing = !is_player
                 && r.ai_drive.step_with_queue(
                     dt,
@@ -997,9 +1008,7 @@ pub fn drive(
                     rear_clear,
                     (race.elapsed > 5. && reposition_queue && !truck_queue && !escape_committed)
                         .then_some(if quick_player_queue { 0.45 } else { 2.5 }),
-                    queue_launch_deficit > 0.
-                        && (!quick_player_queue
-                            || traffic_plan.is_none_or(|p| !p.avoiding || p.speed < 1.)),
+                    queue_needs_space,
                 );
             if backing {
                 r.ai_escape = default();

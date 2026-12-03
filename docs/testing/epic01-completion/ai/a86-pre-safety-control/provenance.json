@@ -1,0 +1,28 @@
+{
+  "source_commit": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "binary_sha256": "c03986f06abec35c0b5662dc6f660f0d8763eb2310aefd32842930d6cc9c8fa3",
+  "command": [
+    "python3",
+    "tools/run_racer_ai_checks.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/hold-road-dash",
+    "--case",
+    "race",
+    "--track",
+    "hills",
+    "--route",
+    "0",
+    "--frames",
+    "36000",
+    "--timing-lines",
+    "--require-complete",
+    "--label",
+    "epic01-a86-pre-safety-hills0"
+  ],
+  "pre_safety_fix_control": true,
+  "final_source_acceptance": false,
+  "working_tree_matches_binary": false,
+  "limits": "Explicit immutable a86 control while later safety source is being prepared. No Cargo/rustc or other native job overlaps. Not final-source timing acceptance or a performance claim.",
+  "returncode": 1,
+  "wall_seconds": 471.3322063939995
+}

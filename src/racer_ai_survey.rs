@@ -205,7 +205,24 @@ fn run(
         }
         next.set(crate::runtime::AppScreen::Race);
     }
-    if state.frame.is_multiple_of(180) {
+    let timing_required = std::env::var("ROADDASH_AI_SURVEY_TIMING").as_deref() == Ok("1");
+    // A terminal authoritative WASTED cause cannot produce a later finish.
+    // Capture waits for the actual phase stop; Falling alone stays recoverable.
+    let terminal_cause = riders
+        .iter()
+        .find_map(|(_, rider, _)| (rider.id == 0).then_some(rider.wasted).flatten());
+    let terminal_failure = terminal_cause.filter(|_| {
+        timing_required
+            || (!race.phase.simulating()
+                && capture.as_ref().is_some_and(|capture| !capture.complete))
+    });
+    if terminal_failure.is_some()
+        && let Some(capture) = capture.as_mut()
+        && !capture.complete
+    {
+        capture.simulation_stopped = true;
+    }
+    if state.frame.is_multiple_of(180) || terminal_failure.is_some() {
         let rows: Vec<_> = riders.iter().map(|(_, r, recovery)| serde_json::json!({
             "frame":state.frame, "elapsed":race.elapsed, "id":r.id, "route":r.route,
             "progress":r.progress, "lane":r.lane, "speed":r.speed, "finished":r.finished,
@@ -215,6 +232,7 @@ fn run(
             "confirmed_incidents":r.combat_mind.incident_count(),
             "plan":r.ai_plan.map(|p| serde_json::json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding})),
             "passing":r.ai_pass.active(), "recovery":format!("{:?}", recovery.stage),
+            "wasted":r.wasted.map(|cause| format!("{cause:?}")),
             "throttle":r.drive_intent.throttle_amount, "brake":r.drive_intent.brake_amount,
             "throttle_held":r.drive_intent.throttle, "brake_held":r.drive_intent.brake,
             "effective_throttle":r.drive_intent.throttle_strength(),
@@ -242,7 +260,6 @@ fn run(
             .iter()
             .any(|(_, r, _)| r.id == 0 && r.progress >= track.race_interval().finish);
     let completed = slot_zero_finished(riders.iter().map(|(_, r, _)| r));
-    let timing_required = std::env::var("ROADDASH_AI_SURVEY_TIMING").as_deref() == Ok("1");
     let official_finish = (completed && state.timing.official_finish.is_none())
         .then(|| {
             authority.journal.events().find_map(|event| match event {
@@ -275,14 +292,15 @@ fn run(
         }
     }
     let timing_complete = completed && state.timing.runout_complete;
-    let exit_ready = capture.as_ref().map_or_else(
-        || {
-            (completed && (!timing_required || timing_complete))
-                || segment_passed
-                || state.frame >= limit
-        },
-        |capture| capture.complete || capture.simulation_stopped || state.frame >= 216000,
-    );
+    let exit_ready = terminal_failure.is_some()
+        || capture.as_ref().map_or_else(
+            || {
+                (completed && (!timing_required || timing_complete))
+                    || segment_passed
+                    || state.frame >= limit
+            },
+            |capture| capture.complete || capture.simulation_stopped || state.frame >= 216000,
+        );
     if exit_ready {
         let finished: Vec<_> = riders
             .iter()
@@ -290,12 +308,13 @@ fn run(
             .map(|(_, r, _)| r.id)
             .collect();
         let report = serde_json::json!({"frames":state.frame, "elapsed":race.elapsed,"finished_ids":finished,
-            "completed":completed,"samples":state.rows,
+            "completed":completed,"samples":state.rows,"phase":format!("{:?}", race.phase),
             "authority_digest":capture.as_deref(),
             "timing_required":timing_required, "timing_complete":timing_complete,"timing_proof":state.timing,
             "hold_w_player":std::env::var("ROADDASH_AI_SURVEY_HOLD_W").as_deref()==Ok("1"),
             "synthetic_segment":segment,"segment_passed":segment_passed,
             "limits":"Scripted native race; no human balance or broad hardware certification."});
+        let (report, outcome) = finalize_receipt(report, terminal_failure);
         std::fs::write(
             "screenshots/racer-ai.json",
             serde_json::to_vec_pretty(&report).unwrap(),
@@ -305,8 +324,27 @@ fn run(
             "Racer AI native race receipt: frames={} completed={}",
             state.frame, completed
         );
-        exit.write(AppExit::Success);
+        exit.write(outcome);
     }
+}
+
+/// Keep the partial numeric receipt even when the required proof is impossible.
+/// Ordinary bounded surveys retain their existing successful process exit.
+fn finalize_receipt(
+    mut report: serde_json::Value,
+    terminal: Option<rr_core::race::WasteCause>,
+) -> (serde_json::Value, AppExit) {
+    report["exit_reason"] = terminal.map_or_else(
+        || serde_json::json!("normal_survey_boundary"),
+        |cause| serde_json::json!(format!("slot_zero_wasted:{cause:?}")),
+    );
+    report["required_proof_incomplete"] = serde_json::json!(terminal.is_some());
+    let outcome = if terminal.is_some() {
+        AppExit::error()
+    } else {
+        AppExit::Success
+    };
+    (report, outcome)
 }
 
 fn slot_zero_finished<'a>(mut riders: impl Iterator<Item = &'a Rider>) -> bool {
@@ -325,5 +363,33 @@ mod tests {
         assert!(slot_zero_finished(std::iter::once(&rider)));
         rider.id = 1;
         assert!(!slot_zero_finished(std::iter::once(&rider)));
+    }
+    #[test]
+    fn terminal_failure_serializes_partial_samples_and_capture_with_failure_exit() {
+        let mut capture = authority_digest::Capture::new(24000);
+        capture.simulation_stopped = true;
+        let report = serde_json::json!({
+            "frames":14940, "elapsed":251.099, "completed":false,
+            "samples":[{"id":0,"progress":8884.14,"recovery":"Falling"}],
+            "authority_digest":capture,
+            "timing_required":true, "timing_complete":false,
+        });
+        let (receipt, exit) =
+            finalize_receipt(report, Some(rr_core::race::WasteCause::RecoveryBlocked));
+        let bytes = serde_json::to_vec_pretty(&receipt).unwrap();
+        let decoded: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(
+            decoded["samples"][0]["progress"],
+            serde_json::json!(8884.14)
+        );
+        assert_eq!(decoded["authority_digest"]["requested_ticks"], 24000);
+        assert_eq!(decoded["authority_digest"]["complete"], false);
+        assert_eq!(decoded["authority_digest"]["simulation_stopped"], true);
+        assert_eq!(decoded["exit_reason"], "slot_zero_wasted:RecoveryBlocked");
+        assert_eq!(decoded["required_proof_incomplete"], true);
+        assert!(matches!(exit, AppExit::Error(_)));
+        let (ordinary, ordinary_exit) = finalize_receipt(decoded, None);
+        assert_eq!(ordinary["exit_reason"], "normal_survey_boundary");
+        assert!(matches!(ordinary_exit, AppExit::Success));
     }
 }

@@ -1,5 +1,14 @@
 # Epic 01 physical compatibility completion — 2026-12-02
 
+Completed source9c CI verifies the resting-support correction on actual Windows:
+the unchanged bracing guard passes in default and offline builds, along with
+byte-hash/license audits. Both Linux and Windows retain one enabled failure,
+the original high-speed anchor bound; each default app reports626/1/4 and each
+offline app597/1/4. All8 feature jobs, strict compilation, full linking and paired
+labs pass. [CI receipt](ci-source9c-final.json),
+[Windows measurements](ci-source9c-windows-results.txt),
+[Linux measurements](ci-source9c-linux-results.txt). Hardware launch is untested.
+
 ## REG-STATIC-01: source of divergence and correction
 
 The static-world fixture initially reported 1.611353 m translation and 2.058868
@@ -730,3 +739,48 @@ Windows rerun remains required. The coordinator owns the remaining full checks,
 paired lab and exact-source release build. REG-RAGDOLL-01/#68 remains enabled.
 
 Windows source83 high-ejection anchor is0.087137625m (fails.05m), not the Linux0.16175804m trajectory. Windows wall anchor0.008781085m and high angular excess0.01977323rad pass; all16 sleep/finite/energy bounds pass. Default/offline measurements agree within each platform, not across platforms. The retained test is failed on both and no cross-platform trajectory identity is asserted.
+
+### Legacy nonlinear CCD API feasibility gate — stage1 pass only
+
+A read-only comparison confirmed that installed Parry0.31.1 retains public
+NonlinearRigidMotion and nonlinear shape-cast APIs used by historical Rapier
+CCD. These route through a separate nonlinear query implementation rather than
+the optimized SweepTOI path. A full old TOI-heap/resweep compatibility path has
+not been empirically tested and was not ruled out merely by the rejected group
+clamps or query-bounds-only probe.
+
+The coordinator authorized one private mandatory gate first: the exact same
+rotating-box/floor fixture, actual installed nonlinear pair cast with historical
+pair-travel admission, then the historical0.15*thickness minimum-progress and
+exponential-motion clamp. Candidates are conservatively enumerated, so the
+endpoint-union query-box limitation does not hide this pair. This changes no
+fixture geometry, motion or tolerance. **The gate passes**, including a genuine
+interior TOI and endpoint contact within the existing IntegrationParameters
+allowed_linear_error. Fresh compile8.39s;1 pass/0 fail/82 filtered out. A private
+package clean ensured this was the actual new matching test, not a copied stale
+artifact. CPU/Cargo was immediately released directly to the verification
+coordinator; no GPU work occurred.
+
+This proves the installed API can handle this specific positive. It does not
+prove #68, joint closure, the whole heap/resweep algorithm, all CCD corner cases,
+performance or baseline parity. The full typed-mode compatibility path,20/18/38
+suites and native tests were not implemented/run at this stage. Production is
+unchanged, with isolated eleven-body Modern behavior untouched.
+
+Historical algorithm differences must remain explicit before a future port:
+old activation uses thickness/10 rather than Modern thickness*0.5; the old point
+velocity bound is relative to the body origin rather than the modern COM; old
+clamping includes the0.15*thickness minimum-progress rule; old dynamic impact
+handling uses a global ordered TOI heap and frozen-time resweeps. These are
+historical derived algorithm semantics, not new rig/solver tuning. Old Rapier
+0.31 declared Parry0.25.1; a port using installed Parry0.31.1 cannot claim exact
+old narrowphase arithmetic. Full installed Apache license and old source archive
+hashes were verified; no reference/proprietary source was imported.
+
+Evidence: [private stage1 patch](physics/legacy-heap-stage1/source.patch),
+[provenance/source/artifact manifest](physics/legacy-heap-stage1/source-manifest.json),
+and [fresh matching test receipt](physics/legacy-heap-stage1/test.txt).
+Source SHA256`f693b97e0a138ebac6aed4f4e143efaaf54000e40437d0e3d7d8c67dcf80f3af`;
+artifact SHA256`fb744a18d2a71c5a04ca4dbbcd9ac1e8c8d30010e9e30afafed492f24c94c099`.
+REG-RAGDOLL-01/#68 remains open; any continuation requires separate coordinated
+source/build authorization and all unchanged safety/control gates.

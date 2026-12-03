@@ -81,6 +81,31 @@ pub(super) fn trace_at(height: f32) -> bool {
             .is_none_or(|minimum| height >= minimum)
 }
 
+/// Metadata only: never format a mesh/heightfield's complete vertex payload.
+fn trace_blocker(context: &RapierContext<'_>, entity: Entity) {
+    let Some(collider) = context
+        .colliders
+        .entity2collider()
+        .get(&entity)
+        .and_then(|handle| context.colliders.colliders.get(*handle))
+    else {
+        trace_line(format_args!(
+            "STANDUP blocker entity={entity:?} missing_backend_collider"
+        ));
+        return;
+    };
+    let body_type = collider
+        .parent()
+        .and_then(|handle| context.rigidbody_set.bodies.get(handle))
+        .map(|body| body.body_type());
+    trace_line(format_args!(
+        "STANDUP blocker entity={entity:?} world_pose={:?} shape_type={:?} world_aabb={:?} parent_body_type={body_type:?}",
+        collider.position(),
+        collider.shape().shape_type(),
+        collider.compute_aabb()
+    ));
+}
+
 fn enclosed(
     track: &Track,
     center: Vec3,
@@ -286,6 +311,7 @@ fn actual_contacts_clear(
         );
         let Ok(Some(contact)) = contact_result else {
             if trace_at(body.position().translation.y) {
+                trace_blocker(context, entity);
                 trace_line(format_args!(
                     "ACTUAL_ROUTE no_contact entity={entity:?} body={:?} offset={offset:?} movement={movement:?} result={contact_result:?}",
                     body.position()
@@ -308,6 +334,7 @@ fn actual_contacts_clear(
             && movement.is_some_and(|delta| contact.normal2.dot(delta) > f32::EPSILON);
         if !floor && !separating && !initial_own_wreck_exit {
             if trace_at(body.position().translation.y) {
+                trace_blocker(context, entity);
                 trace_line(format_args!(
                     "ACTUAL_ROUTE contact_block entity={entity:?} body={:?} offset={offset:?} movement={movement:?} support={support:?} contact={contact:?}",
                     body.position()
@@ -375,6 +402,7 @@ fn actual_sweep_clear(
     if trace_at(pose.translation.y)
         && let Some((entity, hit)) = &hit
     {
+        trace_blocker(context, *entity);
         trace_line(format_args!(
             "ACTUAL_ROUTE cast_block entity={entity:?} body={pose:?} offset={offset:?} movement={movement:?} hit={hit:?}"
         ));
@@ -550,6 +578,7 @@ pub(super) fn place(
             filter,
             |entity, _| {
                 if trace {
+                    trace_blocker(context, entity);
                     trace_line(format_args!("STANDUP standing_hit entity={entity:?}"));
                 }
                 blocked = true;

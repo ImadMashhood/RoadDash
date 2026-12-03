@@ -1,0 +1,22 @@
+
+running 17 tests
+test recovery::standup::tests::failure_capture_is_bounded_and_success_removes_the_rejected_snapshot ... ok
+test recovery::standup::tests::actual_prone_group_cannot_cross_shared_floor_walls_or_low_ceiling ... ok
+test recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach ... ok
+test recovery::standup::tests::far_coordinate_precision_cannot_certify_a_shared_above_plane_wall ... ok
+test recovery::standup::tests::measured_rotated_foot_tangent_to_large_floor_has_a_valid_group_route ... ok
+test recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin ... ok
+test recovery::standup::tests::actual_prone_group_cannot_escape_deep_initial_wall_penetration ... ok
+test recovery::standup::tests::actual_prone_shape_exits_below_wreck_before_rising_without_moving_it ... ok
+test recovery::standup::tests::low_torso_sweep_keeps_shared_support_and_wall_geometry_solid ... ok
+test recovery::standup::tests::own_wreck_egress_still_tests_later_features_of_the_same_collider ... ok
+test recovery::standup::tests::verified_current_own_wreck_allows_only_separating_initial_overlap_exit ... ok
+test recovery::standup::tests::settled_low_torso_can_reach_a_clear_nearby_standing_volume ... ok
+test recovery::standup::tests::deep_overlap_exception_rejects_foreign_wrong_kind_and_stale_wreck_identity ... ok
+test recovery::standup::tests::imported_hills_envelope_uses_local_terrain_roof_and_only_resident_ids ... ok
+test recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged ... ok
+test recovery::standup::tests::captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue ... ok
+test recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.46s
+

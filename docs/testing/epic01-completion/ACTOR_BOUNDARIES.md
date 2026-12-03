@@ -370,3 +370,23 @@ recovery/engine gates; no new requirement ID or closure is claimed. The full
 interlocked16-part snapshot remains a live strict negative with actual terminal
 policy assertions. Refreshed native controls use the separately corrected measured
 30m/s initial state, while preserving the failed near-zero-velocity history.
+
+## Moving queue headway — pure policy correction, native refresh pending
+
+Read-only late-queue analysis found a separate moving-leader defect: the fallback
+clamped negative headway error to zero before its existing stopping-speed equation.
+A follower already too close therefore merely matched the leader, preserving the
+unsafe gap. A captured red probe against the existing compiled core reproduces
+exactly17.733395m/s at the deficient native headway. The correction retains signed
+error and clamps only the square-root radicand; coefficients12,.5,3.55 and existing
+maneuver room are unchanged. Positive headway and stopped-leader behavior remain
+unchanged; no body, force, steering or tolerance changes.
+
+The new regression uses named native1080 state plus articulated semi bounds
+measured at1099, with explicit mixed-time provenance rather than an exact replay
+claim. It requires below-leader speed to restore separation, preserves a stopped
+leader's zero target and clear-road cruise. All46 existing/new module tests pass
+via standalone `rustc --test`; combined workspace/native gates remain pending.
+Evidence: `native/valley-investigation/moving-headway-{red.txt,core-tests.txt,metadata.json}`.
+The scenario is Hills despite this investigation folder's historical Valley name.
+Static lane-forecast/fence validation is separately owned by verification.
