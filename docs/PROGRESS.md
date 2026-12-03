@@ -1,5 +1,9 @@
 # Development progress
 
+2026-12-03 ADR243: full sourcea2 catches the original physical three-sided trap (628 pass/2 fail/4 ignored including#68). Coupled-speed candidate fails and is reverted. Actual active-physics/full-query evidence identifies an occupied escape endpoint; lazy≤3 endpoint-volume preflights now select a clear same-station corridor alternative before one existing-budget A* search. Original trap and high-speed fence guards pass; combined/full/native verification pending. Search geometry/budgets, timings and vehicle forces unchanged.
+
+2026-12-03 Verified P01-009 CI-extension scope on completed actual source9c/a86 Windows/Linux CI: full linking and content/world/license audits pass; workspace-wide checks execute and expose retained failures. Overall CI remains red (#68, plus later sourcea2 trap), with green-matrix/migration gates separate. Counts:275 complete/377 open globally,68 retained Part01;14 of81 original Epic01 requirements verified plus REG-STATIC-01. All652 IDs preserved.
+
 2026-12-03 ADR241–242 focused safety verification passes all11 command groups: physicalAI24, both original queues, combat/contact, models13, standup17, static work, survey2/authoritytrace3 and core208 (one old ignored). New reverse admission excludes backing leaders while an active reverse retains its existing signed spacing goal; all existing timings/speeds/sweeps/assertions remain. Temporary trace prints removed. Full strict/build/workspace and final native evidence remain pending; counts/checklist unchanged.
 
 2026-12-03 Completed source9c Linux/Windows CI: both default apps626 passed/one failed/four ignored; both offline apps597/one/four. The original bracing guard now passes on actual Windows CI, and world/license byte-hash audits pass. All8 feature jobs, strict compilation, full builds, domain/content and paired labs pass. Only the unchanged high-speed ragdoll anchor bound remains failed; no Windows hardware launch or human controller acceptance is claimed. Evidence: docs/testing/epic01-completion/ci-source9c-final.json. Checklist unchanged.
@@ -742,6 +746,8 @@ pending terrain and crossing verification gates.
 
 <details><summary>Completed and verified tasks</summary>
 
+- [x] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md). CI extension verified on actual source9c/a86 Windows and Linux builds: full linking, content/world/license audits and workspace-wide checks execute correctly. The enabled #68 failure and subsequent trap regression keep overall CI/Part01 acceptance open; P01-011 and migration acceptance remain separate. [CI receipt](testing/epic01-completion/ci-source9c-final.json).
+
 - [x] **RFU-RENDER-01** Keep following rivals visible near the chase camera. Reason: close trailing riders sometimes disappear behind the player; part:01; dependencies: RIDE-01 and camera presentation; acceptance: riders more than 1.4 m from the camera remain rendered while direct camera overlap can still be hidden, with collision/combat unchanged; verification: camera-distance regression, native rear-grid and moving-follower review, measured render budget. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
 
 - [x] **P01-010** Validate a native Fedora/NVIDIA launch, Windows launch, and 100 pause/reset cycles without state corruption. Current accepted scope: Fedora/NVIDIA launch and100-cycle state safety verified; Windows hardware launch explicitly waived by the user on2026-12-02 and remains unverified. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: [current integration evidence](testing/epic01-completion/REPORT.md).
@@ -1411,8 +1417,6 @@ pending terrain and crossing verification gates.
 - [ ] **RIGHTS-008** Sessions 05-08: acceleration/brakes, two wheel rays, stable camera/turns. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **RIGHTS-009** Sessions 09-10: lean, surface grip, three distinct presets. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
-
-- [ ] **P01-009** Extend CI to a validated Windows build plus content/license audits and workspace-wide checks; verify the dependency migration separately. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **P01-011** **Exit gate:** independent 60 Hz ticks are measured, both platform launches are verified, and the required CI matrix passes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 

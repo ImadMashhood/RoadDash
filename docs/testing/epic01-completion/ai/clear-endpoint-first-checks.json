@@ -1,0 +1,35 @@
+[
+  {
+    "name": "query",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "captured_trap_requires_a_clear_endpoint_before_the_existing_swept_search",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.02916115801781416,
+    "log": "docs/testing/epic01-completion/ai/clear-endpoint-query.txt"
+  },
+  {
+    "name": "trap",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "ai_routes_out_of_a_three_sided_trap_with_physical_motion",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.4657830609939992,
+    "log": "docs/testing/epic01-completion/ai/clear-endpoint-trap.txt"
+  },
+  {
+    "name": "fence",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.13954724598443136,
+    "log": "docs/testing/epic01-completion/ai/clear-endpoint-fence.txt"
+  }
+]

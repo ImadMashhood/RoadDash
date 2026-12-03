@@ -1,0 +1,82 @@
+[
+  {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+    "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/rapier3d-0.36.1/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rapier3d",
+      "src_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/rapier3d-0.36.1/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [
+      "alloc",
+      "default",
+      "dim3",
+      "f32",
+      "parallel",
+      "std"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-ca45c75f886dc4ec.rlib",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-ca45c75f886dc4ec.rmeta"
+    ],
+    "executable": null,
+    "fresh": false
+  },
+  {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/bevy_rapier3d-0.37.0#bevy_rapier3d@0.37.0",
+    "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/bevy_rapier3d-0.37.0/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "bevy_rapier3d",
+      "src_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/bevy_rapier3d-0.37.0/src/lib.rs",
+      "edition": "2021",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [
+      "dim3",
+      "parallel"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libbevy_rapier3d-b468ad70f2705453.rlib",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libbevy_rapier3d-b468ad70f2705453.rmeta"
+    ],
+    "executable": null,
+    "fresh": false
+  },
+  {
+    "reason": "build-finished",
+    "success": false
+  }
+]

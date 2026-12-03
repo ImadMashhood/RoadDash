@@ -1,17 +1,17 @@
 # Epic 01 implementation and acceptance
 
 The published implementation is on `codex/epic-01-corrections`, currently source
-`a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5`, in
+`a2e4a71c27f27f2a9b9ecb5363b7e65a012184cf`, in
 [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **13 are
-verified**, plus the separate REG-STATIC-01 blocker:274 complete/378 open globally,
-with69 requirements retained in Part01. The13 are ARCH-001/002/003/007,
-P01-003/004/006/007, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
+The five original workstreams partition all81 epic requirements. **14 are
+verified**, plus the separate REG-STATIC-01 blocker:275 complete/377 open globally,
+with68 requirements retained in Part01. The14 are ARCH-001/002/003/007,
+P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
 P01-010. REG-RAGDOLL-01/#68 remains an enabled failure.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
@@ -78,6 +78,26 @@ its original signed spacing goal. All reverse timings/speeds and original test
 limits are preserved. Temporary diagnostic prints are removed. Full checks and
 final-source native queue/recovery/timing/cache evidence remain pending.
 [Focused commands](ai/static-headway-focused-checks.json), ADR241–242.
+
+The complete sourcea2 run then exposes an additional regression outside those
+focused groups:628 app tests pass,2 fail and4 remain ignored. The original
+three-sided-trap escape test routes and backs but never escapes
+(furthest1.3792342m); the other failure is unchanged#68. Formatting and strict
+Clippy pass. The driver stops before build/release/native verification for this
+unexpected failure. Preserve the trap assertions and diagnose before proceeding.
+[Full command receipt](final-static-checks.json).
+
+The subsequent clear-endpoint correction passes its first actual query and
+physical gates: the preferred escape endpoint is occupied, a corridor-bound
+alternative at the same ahead station is free, and the existing1.1m swept A*
+planner finds a two-point route. The original trap now escapes within2400ticks;
+the high-speed fence still rejects unsafe paths. At most three endpoint queries
+run only on due replans, followed by one original-budget search; forces, timing,
+grid/expansion limits and65m clipping remain unchanged. A forecast-speed trial
+failed and was reverted. All11 focused groups now pass, including25 physical AI
+scenarios and both original queues. Full/native verification remains pending.
+See ADR243, [first gate receipt](ai/clear-endpoint-first-checks.json) and
+[focused commands](ai/endpoint-focused-checks.json).
 
 On sourcea86: formatting, strict workspace/all-target Clippy, locked debug/release
 builds, offline all-target compilation and declaration audit pass. The workspace
@@ -190,6 +210,6 @@ rerun CI for the final safety changes, then check only fully verified rows. Broa
 vehicle/vault, performance and human keyboard/feel requirements remain open.
 Do not start the next major part or merge around the retained failure.
 
-Sourcea86 is committed/pushed; subsequent safety work and evidence are in progress.
+Sourcea2 is committed/pushed; the full-suite trap regression and evidence are in progress.
 PR215 remains draft and unmerged. This report and its historical receipts are
 implementation evidence, not a declaration that Epic01 is finished.

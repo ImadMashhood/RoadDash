@@ -784,3 +784,98 @@ Source SHA256`f693b97e0a138ebac6aed4f4e143efaaf54000e40437d0e3d7d8c67dcf80f3af`;
 artifact SHA256`fb744a18d2a71c5a04ca4dbbcd9ac1e8c8d30010e9e30afafed492f24c94c099`.
 REG-RAGDOLL-01/#68 remains open; any continuation requires separate coordinated
 source/build authorization and all unchanged safety/control gates.
+
+The subsequently authorized full private reference source uses an explicitly
+named `LegacyScene` body selection: any opted enabled body selects the historical
+CCD algorithm for the entire scene step, including Modern-body interactions.
+This global scope is intentional; an origin-only partial heap would miss earlier
+impacts that change a target's trajectory. No-opt-in scenes retain the current
+Modern path. The anatomy16 private factory authors the selection; baseline11
+remains Modern. All historical constants are retained; there is no group-min,
+SE(3), PGS or constraint-projection algorithm. Candidate queries conservatively
+enumerate enabled colliders with full historical-motion COM/sphere bounds,
+without modifying the live broadphase. Current pair hooks/groups are preserved.
+Prospective poses are checked finite before any sensor event or pose commit.
+
+A bounded subsequent CPU window compiled this full backend source and reran only
+the unchanged single nonlinear pair/clamp positive: **1 pass/0 fail/82 filtered**,
+9.94-second final compile. The first compile exposed missing Vec/vec and
+BoundingVolume imports and a mutable-local declaration; these API glue issues
+were corrected within the window. Nine nonfatal warnings remain. This proves
+backend compilation and the same narrow API/clamp gate; **it does not execute
+or validate the global heap/resweep's behavior**. The application adapter/factory
+and main library are not compiled at this checkpoint. Original20, paired18/9
+baseline,38 safety guards, extra hooks/groups checks and native tests remain
+unrun. Existing automatic-tier flags were not upgraded to historical full CCD;
+those capability differences must remain visible in the guard results.
+
+CPU/Cargo was immediately released directly to verification; production is
+unchanged. No further work runs without an explicit coordinated window.
+[Exact compiled source and provenance](physics/legacy-heap-full-first/source-manifest.json),
+[full private patch](physics/legacy-heap-full-first/source.patch),
+[first compile errors](physics/legacy-heap-full-first/first-compile-errors.txt), and
+[fresh successful compile/test](physics/legacy-heap-full-first/fixed-compile-and-test.txt).
+Artifact SHA256`8409b4f61f00728766cf889947dbe55f3a0b830603b44fd411bd6bf50fc70f7b`;
+modified-source manifest SHA256`877016b6bc4f08f38a58a25fd7890844bf2bb5057f3951e03d92013ad524cc29`.
+
+The first authorized private application build finished with exit101 before any
+application test: three existing `include_str!` art inputs were absent from the
+copied harness path graph. Fresh compiler JSON confirms the private Rapier and
+BevyRapier adapter libraries compiled, but no new application test executable
+was produced; factory selection and actual heap runtime remain unproven. The
+CPU slot was released directly to verification/root, with no retry or GPU work.
+Only afterward, source-only harness repair linked the private `art` directory to
+the unchanged existing repository inputs. Their exact JSON hashes are recorded;
+no art bytes, physical settings, assertions or application source were changed.
+The next compile/run still requires an explicit CPU handoff.
+[Failed application build](physics/legacy-heap-app-first/build.stderr),
+[fresh compiler artifact/error receipt](physics/legacy-heap-app-first/compiler-result.json),
+and [post-fix source/input manifest](physics/legacy-heap-app-first/source-manifest.json).
+
+### LegacyScene application retry — stopped; accepted CCD assumption corrected
+
+The exact-resource retry compiled the private application successfully in3m48s.
+Fresh compiler JSON supplied the actual new test executable; its SHA256 is
+`7d1348117eaebab123a9a5bee5389eea247b0d65dcf56f94410891afb8dd9218`.
+The new selector matched1 test and failed (635filtered): it expected16Ccd
+components but found0. The unchanged original Wall/High test also matched1 and
+failed on High: Wall anchor0.009747991m/excess0.052673936rad passes; High
+anchor0.16175804m/excess0.031487882rad fails the original0.05m bound. Both
+scenarios remain finite with16asleep and bounded energy. These metrics are
+exactly the Modern control and **do not prove execution of the historical heap**.
+CPU/Cargo was immediately released directly to the main verification coordinator;
+no full21/18/38 suites, native work or GPU work followed.
+
+Source audit established the cause, independently confirmed by the coordinator:
+the accepted source83/current anatomy constructor inserts Ccd::enabled(), then
+**deliberately removes Ccd after adding SoftCcd{prediction:0.35}** in that same
+constructor. Thus the accepted sixteen-body anatomy is hard-CCD-off, with
+SoftCCD and Modern automatic fixed-geometry sweeps. The eleven-body baseline
+retains hard CCD. I overlooked that existing removal and incorrectly assumed
+all sixteen hard flags were enabled; the new selector's expectation was wrong.
+No original assertion or accepted physics fixture failed because of the selector.
+The private compatibility field was attached to the component subsequently
+removed, so the backend never observed the requested mode. This is an
+integration nonexecution, not a success or veto of historical heap behavior.
+
+A separate typed body/scene marker could survive component removal without
+changing the accepted flags. However, **exact historical0.31activation still
+requires ccd_enabled=true**, so all sixteen authored hard-CCD-off limbs would
+remain inactive. Such a global historical scene would suppress their Modern
+automatic sweeps rather than exercise their motion through nonlinear heap CCD.
+Enabling hard CCD or adding automatic legacy activation would change accepted
+flags or create a hybrid algorithm, both outside this experiment's constraints.
+The compatibility experiment therefore stops here. No separate marker, flag
+change, new hybrid, tuning, group clamp or further compile/probe was added.
+This does not establish that the engine is generally unfixable; it establishes
+the concrete mismatch between exact historical eligibility and this accepted rig.
+The prior direct nonlinear API/clamp positive remains valid only for its narrow
+explicit pair query. REG-RAGDOLL-01/#68 stays open and enabled.
+
+Evidence: [fresh compile/artifact receipt](physics/legacy-heap-app-retry-stopped/compiler-result.json),
+[new selector's invalid expectation](physics/legacy-heap-app-retry-stopped/selector-invalid-expectation.txt),
+[original Wall/High on Modern path](physics/legacy-heap-app-retry-stopped/original-wall-high-modern-path.txt),
+[exact source/provenance and stopped status](physics/legacy-heap-app-retry-stopped/source-manifest.json),
+and [private source patch](physics/legacy-heap-app-retry-stopped/source.patch).
+All prior stage1/full-first/failed-resource records remain separate; none is
+retroactively attributed to this application artifact or to proven heap runtime.

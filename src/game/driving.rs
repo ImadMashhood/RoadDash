@@ -1212,10 +1212,43 @@ pub fn drive(
                     .unwrap_or_else(|| traffic_plan.map_or(0., |plan| plan.lane));
                 let goal = rival_escape_goal(&track, r.route, r.progress, r.lane, escape_lane);
                 let position = transform.translation.xz();
-                let goal = position + (goal.xz() - position).clamp_length_max(65.);
-                let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
+                let route = r.route;
                 let progress = r.progress;
-                if let Some((go, reverse)) = r.ai_escape.tick(
+                let goals = || {
+                    let ahead = (progress + 22.).min(track.length);
+                    let end_bounds = ai_free_bounds(&track, route, ahead);
+                    [
+                        goal,
+                        track.sample_route(route, ahead, end_bounds.0).0,
+                        track.sample_route(route, ahead, end_bounds.1).0,
+                    ]
+                    .map(|goal| {
+                        (position + (goal.xz() - position).clamp_length_max(65.)).to_array()
+                    })
+                };
+                let endpoint_clear = |point: [f32; 2]| {
+                    let point = Vec3::new(
+                        point[0],
+                        track.terrain_height(point[0], point[1]) + 0.85,
+                        point[1],
+                    );
+                    let mut free = true;
+                    ctx.intersect_shape(
+                        point,
+                        Quat::IDENTITY,
+                        &Collider::ball(1.1),
+                        QueryFilter::default()
+                            .exclude_rigid_body(entity)
+                            .predicate(&predicate),
+                        |_, _| {
+                            free = false;
+                            false
+                        },
+                    );
+                    free
+                };
+                let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
+                if let Some((go, reverse)) = r.ai_escape.tick_with_goals(
                     dt,
                     position.to_array(),
                     progress,
@@ -1223,9 +1256,10 @@ pub fn drive(
                         .xz()
                         .normalize_or_zero()
                         .to_array(),
-                    goal.to_array(),
+                    goals,
                     wants,
                     &mut escape_budget,
+                    endpoint_clear,
                     |a, b| clear(Vec2::from_array(a), Vec2::from_array(b)),
                 ) {
                     r.ai_drive.cancel_reverse();

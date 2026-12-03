@@ -5710,3 +5710,33 @@ the captured negative-start and active-continuation controls. Combined focused,
 full workspace and final native safety checks remain required. Earlier failed
 classifier/split/stopping-envelope receipts are retained; the rejected stopping
 envelope is absent from production. No requirement is closed by these guards alone.
+
+## ADR243 — Preflight occupied escape endpoints within the existing search budget (2026-12-03)
+
+Full sourcea2 tests expose the original three-sided trap: the bike reverses
+outside the rear corner, then remains stopped. A coupled longitudinal/lateral
+forecast-speed candidate does not repair the real simulation and is reverted.
+Its first isolated query fixture lacked an active physics scene; the corrected
+fixture includes a real wall-hit witness and rejects both curves. Retain those
+failed diagnostics with their limits.
+
+Actual uncached planner traces reject the same wall. The next escape endpoint,
+22m ahead in the current lane, lies inside the wall's existing1.1m clearance
+envelope. Preserve that preferred endpoint whenever free. Only on a due replan,
+preflight at most three actual body volumes: the preferred endpoint and the two
+existing corridor bounds at the same ahead station. Select the nearest free
+alternative deterministically, then perform at most one search from the original
+attempt budget. Keep65m clipping,49x49 grid,3m spacing,1024 expansions, retry/stall
+timings, swept path checks and actual vehicle forces unchanged. An all-occupied
+set spends one attempt without running a search. No endpoint work occurs for
+held paths or riders whose replans are not due.
+
+Pure selection and memory rules live in rr_core; the adapter samples track
+coordinates and intersects the existing real1.1m body volume, rather than assuming
+a zero-length cast reports penetration. First actual query gates prove the
+preferred endpoint occupied, a same-station alternative free and a two-point
+route clear through the existing planner. The original2400tick physical trap
+now passes, alongside the unchanged high-speed fence guard. All11 focused command
+groups also pass, including25 physical AI scenarios, both queues, models and
+stand-up checks. Full workspace/build/native verification remains pending; no
+broader AI or recovery acceptance is inferred.

@@ -2100,3 +2100,67 @@ fn captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_que
         }
     }).unwrap();
 }
+
+#[test]
+fn captured_trap_requires_a_clear_endpoint_before_the_existing_swept_search() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = simulation();
+    app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+    let (origin, rotation) = app.world().resource::<Track>().sample(-8., -2.);
+    for (offset, size) in [
+        (Vec3::new(0., 1.5, 9.), Vec3::new(16., 3., 2.)),
+        (Vec3::new(-7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+        (Vec3::new(7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+    ] {
+        app.world_mut().spawn((
+            world::Obstacle,
+            RigidBody::Fixed,
+            Collider::cuboid(size.x / 2., size.y / 2., size.z / 2.),
+            Transform::from_translation(origin + rotation * offset).with_rotation(rotation),
+        ));
+    }
+    for _ in 0..4 {
+        app.update();
+    }
+    app.world_mut().run_system_once(move|context:ReadRapierContext,track:Res<Track>,ground:Query<(),With<world::Ground>>,work:Local<crate::ai_work::Work>|{
+        let context=context.single().unwrap();
+        let captured=origin+rotation*Vec3::new(-8.464977,-0.10000216,-13.704858);
+        let(progress,lane,_)=track.project_route(0,captured,-21.981934);
+        let bounds=ai_free_bounds(&track,0,progress+22.);
+        let preferred=rival_escape_goal(&track,0,progress,lane,lane);
+        let alternative=rival_escape_goal(&track,0,progress,lane,bounds.1);
+        let relevant=|e,_:&bevy_rapier3d::rapier::geometry::Collider|!ground.contains(e);
+        let filter=QueryFilter{flags:QueryFilterFlags::EXCLUDE_DYNAMIC|QueryFilterFlags::EXCLUDE_KINEMATIC,..default()}.exclude_sensors().predicate(&relevant);
+        let at_height=|p:Vec2|Vec3::new(p.x,track.terrain_height(p.x,p.y)+0.85,p.y);
+        let occupied=|p:Vec2|{let mut blocked=false;context.intersect_shape(at_height(p),Quat::IDENTITY,&Collider::ball(1.1),filter,|_,_|{blocked=true;false});blocked};
+        context.with_query_pipeline(filter,|pipeline|{
+            assert!(pipeline.cast_shape(origin+rotation*Vec3::new(0.,1.,4.),Quat::IDENTITY,rotation*Vec3::Z,
+                &bevy_rapier3d::parry::shape::Ball::new(0.65),ShapeCastOptions{max_time_of_impact:8.,..default()}).is_some(),"actual front-wall witness missing");
+        });
+        let sweep=|a:[f32;2],b:[f32;2]|{let a=at_height(Vec2::from_array(a));let b=at_height(Vec2::from_array(b));let d=b-a;
+            context.cast_shape(a,Quat::IDENTITY,d.normalize_or_zero(),&Collider::ball(1.1),ShapeCastOptions{max_time_of_impact:d.length(),stop_at_penetration:false,..default()},filter).is_none()};
+        let blocked=occupied(preferred.xz());let free=!occupied(alternative.xz());
+        let route=rr_core::escape::route(captured.xz().to_array(),alternative.xz().to_array(),sweep);
+        println!("TRAP_ENDPOINT progress={progress} lane={lane} preferred={preferred:?} occupied={blocked} alternative={alternative:?} free={free} route_points={:?}",route.as_ref().map(Vec::len));
+        assert!(blocked,"preferred endpoint must reproduce the actual inflated-wall obstruction");
+        assert!(free&&route.is_some(),"existing corridor alternative must retain a fully swept route");
+        // Compare the actual pre-a2 linear forecast, not a second exponential.
+        let aabb=bevy::shape::Aabb3d::new(captured,Vec3::splat(100.));
+        for shared in[false,true]{
+            work.begin_tick();work.begin_rider();
+            if shared{work.prepare_shared(||Some(aabb),|b,scene|context.with_query_pipeline(filter,|p|scene.refresh(b,p.intersect_aabb_conservative(b))));}
+            let clear=|linear:bool|context.with_query_pipeline(filter,|pipeline|{
+                let mut previous=captured+Vec3::Y*0.85;let shape=bevy_rapier3d::parry::shape::Ball::new(0.65);
+                for step in 1..=24{let t=step as f32*0.5;let predicted=if linear{lane+(bounds.1-lane).clamp(-0.6*(t-0.4).max(0.),0.6*(t-0.4).max(0.))}
+                    else{rr_core::traffic_avoidance::static_lanes(lane,bounds.1,0.,0.,t)[0]};
+                    let next=track.sample_route(0,progress+t,predicted).0+Vec3::Y*0.85;
+                    if !shared||!work.shared_clear(previous,next){let d=next-previous;if pipeline.cast_shape(previous,Quat::IDENTITY,d.normalize_or_zero(),&shape,ShapeCastOptions{max_time_of_impact:d.length(),..default()}).is_some(){return false;}}
+                    previous=next;
+                }true
+            });
+            let legacy=clear(true);let current=clear(false);
+            println!("TRAP_CURVE_CONTROL shared={shared} legacy_linear={legacy} current={current}");
+            assert!(legacy&&!current,"record the actual legacy-vs-current corner admission difference");
+        }
+    }).unwrap();
+}

@@ -119,6 +119,34 @@ impl Memory {
         budget: &mut usize,
         clear: impl Fn([f32; 2], [f32; 2]) -> bool,
     ) -> Option<(bool, bool)> {
+        self.tick_with_goals(
+            dt,
+            position,
+            progress,
+            heading,
+            || [goal; 3],
+            wants_progress,
+            budget,
+            |_| true,
+            clear,
+        )
+    }
+    /// Preflight a bounded set of observed endpoints only when a replan is due.
+    /// Keep the preferred endpoint when free, otherwise choose the nearest free
+    /// alternative and perform at most ONE search from the existing attempt budget.
+    #[allow(clippy::too_many_arguments)]
+    pub fn tick_with_goals(
+        &mut self,
+        dt: f32,
+        position: [f32; 2],
+        progress: f32,
+        heading: [f32; 2],
+        goal_candidates: impl FnOnce() -> [[f32; 2]; 3],
+        wants_progress: bool,
+        budget: &mut usize,
+        endpoint_clear: impl Fn([f32; 2]) -> bool,
+        clear: impl Fn([f32; 2], [f32; 2]) -> bool,
+    ) -> Option<(bool, bool)> {
         self.retry = (self.retry - dt).max(0.);
         let best = *self.best_progress.get_or_insert(progress);
         if progress > best + 4. {
@@ -131,7 +159,28 @@ impl Memory {
         if self.path.is_empty() && self.stalled > threshold && self.retry == 0. && *budget > 0 {
             *budget -= 1;
             self.retry = 2.;
-            self.path = route(position, goal, &clear).unwrap_or_default();
+            let goals = goal_candidates();
+            let preferred = goals.first().copied();
+            let selected = preferred.filter(|goal| endpoint_clear(*goal)).or_else(|| {
+                let preferred = preferred?;
+                let cost = |goal: [f32; 2]| {
+                    (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
+                };
+                goals
+                    .iter()
+                    .copied()
+                    .skip(1)
+                    .filter(|goal| endpoint_clear(*goal))
+                    .min_by(|a, b| {
+                        cost(*a)
+                            .total_cmp(&cost(*b))
+                            .then(a[0].total_cmp(&b[0]))
+                            .then(a[1].total_cmp(&b[1]))
+                    })
+            });
+            self.path = selected
+                .and_then(|goal| route(position, goal, &clear))
+                .unwrap_or_default();
         }
         let distance =
             |a: [f32; 2], b: [f32; 2]| ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt();
@@ -218,6 +267,97 @@ mod tests {
             !((x.abs() < 8. && (8. ..11.).contains(&z))
                 || ((5. ..8.).contains(&x.abs()) && (-10. ..11.).contains(&z)))
         })
+    }
+    #[test]
+    fn occupied_endpoint_uses_one_free_alternative_only_when_replan_is_due() {
+        use std::cell::Cell;
+        let endpoints = Cell::new(0);
+        let mut memory = Memory::default();
+        let mut budget = 1;
+        let goals = [[0., 9.], [10., 9.], [-10., 9.]];
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(endpoints.get(), 0);
+        assert_eq!(budget, 1);
+        memory.stalled = 4.;
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(endpoints.get(), 3);
+        assert_eq!(budget, 0);
+        assert!(!memory.path.is_empty());
+        assert!(goals[1..].contains(memory.path.last().unwrap()));
+        let checks = endpoints.get();
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(
+            endpoints.get(),
+            checks,
+            "a held path must not add endpoint work each tick"
+        );
+    }
+    #[test]
+    fn all_occupied_endpoints_spend_one_attempt_without_running_a_full_search() {
+        use std::cell::Cell;
+        let segments = Cell::new(0);
+        let mut budget = 1;
+        let mut memory = Memory {
+            stalled: 4.,
+            ..Default::default()
+        };
+        let result = memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || [[0., 9.], [0., 10.], [0., 9.]],
+            true,
+            &mut budget,
+            |p| u_clear(p, p),
+            |_, _| {
+                segments.set(segments.get() + 1);
+                true
+            },
+        );
+        assert_eq!(result, None);
+        assert_eq!(segments.get(), 0);
+        assert_eq!(budget, 0);
+        assert!(!memory.active());
     }
     #[test]
     fn exceptional_seek_waits_for_full_stagnation_and_never_overrides_manual_or_progress() {
