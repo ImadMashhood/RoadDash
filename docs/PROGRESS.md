@@ -1,5 +1,7 @@
 # Development progress
 
+2026-12-03 First passive observer checkpoint sourcefe: required fmt/strict Clippy/build/offline/model/KCC/audit/release pass; workspace630/1/4 retains only#68. Frozen ac5a2764… artifact is valid but UNRUN, superseded before native execution by last existing-state JSON additions (filtered lane, steering/side velocity, slip/mu/curvature). Fresh passive-motion checks/release are pending; no gameplay/control change and no native claim.
+
 2026-12-03 ADR244 passive native receipt fields added after endpoint89 failure: backend pose/velocity/yaw, signed motion, reverse/plan/control/tire observations, last four prior30tick samples and explicitly postphysics rear/endpoint re-evaluations. No planner trace switch, controls, geometry, filters or acceptance predicates changed. Build passes; full checks and a separate frozen diagnostic replay are pending. Original escape MIT hash updated for its read-only current_goal accessor; checklist unchanged.
 
 2026-12-03 Frozen endpoint89 native strict queue fails at2280ticks: active_contact_ticks89/physical_overlap_ticks16, invalid_ridertrue/progressfalse; first contact748 ordinaryTraffic27, later rider14fence984. Sequence correctly stops before City/Hills. Exact contact-time velocity/yaw/traffic motion missing; bounded passive receipt instrumentation is next, with no control/fixture/assertion changes. Full-source630/1/4 and release/audit passes are retained separately from failed native acceptance. Counts unchanged.

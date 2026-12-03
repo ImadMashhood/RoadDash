@@ -1,7 +1,8 @@
 # Epic 01 implementation and acceptance
 
-The published implementation is on `codex/epic-01-corrections`, currently source
-`609ee01726d5c22ef3594a71bd99459218b72906`, in
+The runtime policy checkpoint is
+`609ee01726d5c22ef3594a71bd99459218b72906`, published on
+`codex/epic-01-corrections` in
 [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
@@ -208,8 +209,12 @@ reported/ECS state, controls, reverse memory and tire force; four prior30tick
 samples accompany first contacts. Rear and endpoint probes are labeled
 postphysics re-evaluations, not predrive decisions. Blocker descriptions retain
 sensor/body type metadata and bounded chains. No control, filter, fixture or pass
-predicate changes. The observer build, formatting and strict Clippy pass; its full
-checks and separately hashed diagnostic replay are pending. The opening-view
+predicate changes. The first observer checkpoint passes all required checks except
+the unchanged#68 workspace failure (630/1/4), including release. Its ac5a2764…
+binary is valid but unrun: it was superseded before native execution to add the
+existing filtered lane/steering/side-velocity and tire-slip fields. Those last
+passive additions have fresh checks/release pending. No current diagnostic replay
+has run. The opening-view
 capture tool is prepared and syntax-checked, but has not run.
 
 ## Files, research and decisions

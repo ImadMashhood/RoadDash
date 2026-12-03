@@ -422,10 +422,12 @@ fn observe_fixed(
             "ecs_rotation_xyzw":pose.rotation.to_array(),"reported_motion":rider.motion_velocity.to_array(),
             "reported_road_signed_speed":rider.motion_velocity.dot(road_forward),
             "ai_drive_reverse":rider.ai_drive.reversing(),"escape_reverse":rider.ai_escape.reverse,
+            "filtered_lane":rider.ai_drive.lane,"steering_force":rider.steering.force,"side_velocity":rider.side_velocity,
+            "road_curvature":track.curvature_route(rider.route,rider.progress),
             "escape_heading":rider.ai_escape.heading,"escape_goal":rider.ai_escape.current_goal(),
             "postphysics_rear_probe_clear":rear_probe,"normal_rear_probe_gate":rider.speed<1.||rider.ai_drive.reversing(),
             "control":format!("{:?}",rider.drive_intent),"plan":rider.ai_plan.map(|p|serde_json::json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding})),
-            "bike":metadata.get(entity).ok().and_then(|m|m.10).map(|b|serde_json::json!({"grip_force":b.grip_force,"applied_tire_force":b.applied_tire_force.to_array(),"grounded":b.grounded,"yaw_rate":b.yaw_rate,"lean":b.lean})),
+            "bike":metadata.get(entity).ok().and_then(|m|m.10).map(|b|serde_json::json!({"grip_force":b.grip_force,"applied_tire_force":b.applied_tire_force.to_array(),"grounded":b.grounded,"yaw_rate":b.yaw_rate,"lean":b.lean,"slip":b.slip,"slip_angle":b.slip_angle,"surface_mu":b.surface_mu})),
             "semantics":"passive postphysics snapshot; rear probe is recomputed, not the predrive value"});
         let first_contact_for_rider = !fixture.contact_details.iter().any(|v| {
             v.get("racer_id").and_then(serde_json::Value::as_u64) == Some(rider.id as u64)
