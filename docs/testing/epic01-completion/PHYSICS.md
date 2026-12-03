@@ -879,3 +879,60 @@ Evidence: [fresh compile/artifact receipt](physics/legacy-heap-app-retry-stopped
 and [private source patch](physics/legacy-heap-app-retry-stopped/source.patch).
 All prior stage1/full-first/failed-resource records remain separate; none is
 retroactively attributed to this application artifact or to proven heap runtime.
+
+### Final read-only eligibility audit — compatibility provenance, no optout authorized
+
+Installed upstream semantics are explicit and intentional. Unmodified registry
+BevyRapier0.37.0 `src/dynamics/rigid_body.rs:535–560` documents that fast dynamic
+bodies sweep fixed colliders even without Ccd; Ccd enables the wider bullet
+tier. Unmodified Rapier0.36.1 `src/dynamics/ccd/ccd_solver.rs:64–99` states that
+ccd_enabled no longer gates activation and implements that rule for ordinary
+fast dynamics. `src/dynamics/ccd/sweeps.rs:23–49` separates automatic fixed/soft
+mesh targets from the full-CCD tier. SoftCcd's prediction setting is independent
+of this activation: it provides speculative constraints and does not opt a body
+out of automatic motion clamping. The actual anatomy's SoftCcd0.35 therefore
+coexists with Modern automatic fixed-scene CCD despite hardCcd=false.
+
+Historical provenance is equally concrete. Repository commit `c3749559c5fb3b3dbddc29f62efb8cd231242a1f`
+(`feat(physics): add optional biomechanical ragdoll comparison`) introduced the
+same SoftCcd0.35 plus explicit removeCcd authoring. That commit's Cargo.lock pins
+BevyRapier0.32.0 and Rapier0.31.0, with Rapier archive checksum
+`68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f`.
+Upstream0.31 `src/dynamics/ccd/ccd_solver.rs:80–107` gates activation on
+ccd_enabled; its narrow phase separately consumes soft_ccd_prediction. Thus the
+original authoring really did select speculative soft CCD without hard motion
+clamping under that installed engine. This is evidence of a migration semantic
+difference, not an invented numerical rationale.
+
+A hypothetical explicitly typed per-body restoration of that old eligibility
+would have historical compatibility provenance without changing numeric speed,
+spin, prediction, joint or solver values. It would nevertheless remove an
+intentional Modern collision-protection behavior from opted bodies. It is a
+physics eligibility policy change, not proof of repaired joint CCD or complete
+old-engine compatibility, and historical provenance is not permission to make
+that change. No such optout implementation or probe is authorized or added.
+
+Keeping other bodies on Modern could preserve their own activation/tier rules,
+without globally disabling ordinary fast unflagged neighbors. It cannot promise
+unchanged interacting trajectories. With max_ccd_substeps>1, suppressing an
+origin's earliest impact can also change the global timestep partition and
+therefore affect otherwise unrelated integration. No-opt-in/isolated11-body
+scenes can retain the existing path, but any identity claim would require actual
+paired measurements. The fused worker activation, pre-split activation and final
+CCD pass would all need a consistent policy; changing only one is insufficient.
+
+All38 prior safety guards remain binding. Opted automatic-tier bodies would lose
+fixed-sweep protection; full hard-CCD and baseline controls must retain their
+existing behavior. Corner, moving-target, mixed-tier/policy, energy and sentinel
+contracts cannot be inferred safe from historical intent. The automatic-tier
+sensor-crossing contract is a concrete incompatibility: if a body is removed
+from continuous queries, the existing sensor fixture is clear at both endpoints
+and its paired CCD crossing events disappear by construction. Keeping sensor
+queries separately would introduce another hybrid policy rather than exact old
+soft-only semantics. No existing guard or acceptance limit is waived or changed.
+
+The coordinator accepted this source-only conclusion and explicitly stopped
+physics candidate work. No optout, new algorithm, source/probe/build/GPU work or
+new task ID follows this audit. REG-RAGDOLL-01/#68 remains enabled and open;
+this records a bounded compatibility limitation, not an engine-impossibility
+claim. Main native verification retains priority.

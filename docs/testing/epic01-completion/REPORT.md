@@ -1,7 +1,7 @@
 # Epic 01 implementation and acceptance
 
 The published implementation is on `codex/epic-01-corrections`, currently source
-`a2e4a71c27f27f2a9b9ecb5363b7e65a012184cf`, in
+`609ee01726d5c22ef3594a71bd99459218b72906`, in
 [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
@@ -98,6 +98,15 @@ failed and was reverted. All11 focused groups now pass, including25 physical AI
 scenarios and both original queues. Full/native verification remains pending.
 See ADR243, [first gate receipt](ai/clear-endpoint-first-checks.json) and
 [focused commands](ai/endpoint-focused-checks.json).
+
+The clean source609 full run reports **630 passed, one failed, four ignored**:
+the original trap now passes; only unchanged#68 fails. Formatting, strict Clippy,
+models13, KCC, debug build and offline all-target compilation pass. Audit catches
+the edited project-authored escape source's stale provenance hash. Its existing
+MIT/author/source record is updated to the actual file SHA with an ADR243 change
+note; no intake rule or expected third-party hash is relaxed. The failed audit
+receipt remains, with audit/release continuation and native evidence pending.
+[Full commands](final-endpoint-checks.json).
 
 On sourcea86: formatting, strict workspace/all-target Clippy, locked debug/release
 builds, offline all-target compilation and declaration audit pass. The workspace
@@ -210,6 +219,6 @@ rerun CI for the final safety changes, then check only fully verified rows. Broa
 vehicle/vault, performance and human keyboard/feel requirements remain open.
 Do not start the next major part or merge around the retained failure.
 
-Sourcea2 is committed/pushed; the full-suite trap regression and evidence are in progress.
+Source609 is committed/pushed; final audit/release/native evidence remains in progress.
 PR215 remains draft and unmerged. This report and its historical receipts are
 implementation evidence, not a declaration that Epic01 is finished.

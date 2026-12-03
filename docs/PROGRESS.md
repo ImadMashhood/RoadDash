@@ -1,5 +1,7 @@
 # Development progress
 
+2026-12-03 Clean source609 full workspace:630 passed/one unchanged#68 failure/four ignored; original three-sided trap restored. Formatting, strict Clippy, models13/KCC, debug build and offline all-target compilation pass. Audit correctly catches the edited original escape source's stale hash; updated only its authored MIT provenance row to actual SHA3945d31fe72803b30e14333a9db2cd10d834cb58a2b26092770e91f15cb7ba7a with ADR243 note. Failed audit retained; continuation audit/release/native pending. Checklist remains275/377,68 Part01.
+
 2026-12-03 ADR243: full sourcea2 catches the original physical three-sided trap (628 pass/2 fail/4 ignored including#68). Coupled-speed candidate fails and is reverted. Actual active-physics/full-query evidence identifies an occupied escape endpoint; lazy≤3 endpoint-volume preflights now select a clear same-station corridor alternative before one existing-budget A* search. Original trap and high-speed fence guards pass; combined/full/native verification pending. Search geometry/budgets, timings and vehicle forces unchanged.
 
 2026-12-03 Verified P01-009 CI-extension scope on completed actual source9c/a86 Windows/Linux CI: full linking and content/world/license audits pass; workspace-wide checks execute and expose retained failures. Overall CI remains red (#68, plus later sourcea2 trap), with green-matrix/migration gates separate. Counts:275 complete/377 open globally,68 retained Part01;14 of81 original Epic01 requirements verified plus REG-STATIC-01. All652 IDs preserved.
