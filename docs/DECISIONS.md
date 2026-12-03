@@ -5973,3 +5973,13 @@ The private legacy-heap compatibility approach is rejected after genuine unchang
 penetration-guard failures, despite its repaired factory parity. A continuous
 separation certificate remains an unpromoted experiment pending all safety gates.
 No CCD flag, shape, mass, motor, solver count or original threshold is relaxed.
+
+
+ADR253 follow-up: preserve the observer-v2 overall failure. Add bounded typed
+request-to-ack readiness changes with first-loss mask/current scene, target and
+window snapshots; never change actor state or the existing readiness gate. An
+exact-label single-stage diagnostic may exercise an original case independently,
+retaining all original factories, actors, shots,1500-row cycle and watchdogs. Its
+report must explicitly deny full-plan completion and distinguish scope completion;
+unknown/empty/non-UTF8 labels fail before synthetic Race setup. A passing selected
+case cannot rewrite or repair the historical full-plan failure.

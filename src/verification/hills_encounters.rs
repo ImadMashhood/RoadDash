@@ -68,6 +68,7 @@ struct Pending {
     request: Value,
     acknowledgement: Option<Value>,
     ready_through_ack: bool,
+    readiness_trace: ReadinessTrace,
     wall: Instant,
 }
 #[derive(Default)]
@@ -87,6 +88,8 @@ struct Survey {
     out: PathBuf,
     started: bool,
     initial: Value,
+    selection: Result<Option<String>, String>,
+    full_plan_stage_labels: Vec<String>,
     city: Vec<Entity>,
     mounts: Vec<Entity>,
     views: Vec<View>,
@@ -135,6 +138,14 @@ pub(crate) fn install(app: &mut App) {
         out,
         started: false,
         initial: Value::Null,
+        selection: match std::env::var("ROADDASH_ENCOUNTER_STAGE") {
+            Ok(label) => Ok(Some(label)),
+            Err(std::env::VarError::NotPresent) => Ok(None),
+            Err(std::env::VarError::NotUnicode(_)) => {
+                Err("ROADDASH_ENCOUNTER_STAGE is not UTF-8".into())
+            }
+        },
+        full_plan_stage_labels: vec![],
         city: vec![],
         mounts: vec![],
         views: vec![],
@@ -279,6 +290,10 @@ fn start(world: &mut World) {
             "expected one real CanyonWater, got {}",
             waters.len()
         ));
+    }
+    s.full_plan_stage_labels = s.views.iter().map(|view| view.label.clone()).collect();
+    if let Err(error) = select_stage(&mut s.views, &s.selection) {
+        s.errors.push(error);
     }
     if !s.errors.is_empty() {
         finish(world, &mut s);
@@ -468,7 +483,7 @@ fn observe_fixed(world: &mut World) {
     world.insert_resource(s);
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
 struct SceneStatus {
     ready: bool,
     world_asset_roots: usize,
@@ -678,6 +693,152 @@ fn write_raw<T: serde::Serialize>(out: &std::path::Path, name: &str, value: &T) 
         "digest":evidence_digest(&bytes),"archival_sha256_required":true})
 }
 
+const LOSS_SCENE: u8 = 1;
+const LOSS_TARGET: u8 = 2;
+const LOSS_WINDOW: u8 = 4;
+const LOSS_ACK_DIMENSIONS: u8 = 8;
+const MAX_READINESS_CHANGES: usize = 16;
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize)]
+struct WindowStatus {
+    primary_window_count: usize,
+    chase_camera_count: usize,
+    window_entity: Option<u64>,
+    camera_entity: Option<u64>,
+    active: bool,
+    width: u32,
+    height: u32,
+    target_matches: bool,
+}
+fn window_status(world: &mut World) -> WindowStatus {
+    let mut status = WindowStatus::default();
+    let mut windows = world.query_filtered::<(Entity, &Window), With<PrimaryWindow>>();
+    let mut primary = None;
+    for (entity, window) in windows.iter(world) {
+        status.primary_window_count += 1;
+        primary = Some(entity);
+        status.window_entity = Some(entity.to_bits());
+        status.width = window.physical_width();
+        status.height = window.physical_height();
+    }
+    let mut cameras = world.query_filtered::<(Entity, &Camera), With<ChaseCamera>>();
+    for (entity, camera) in cameras.iter(world) {
+        status.chase_camera_count += 1;
+        status.camera_entity = Some(entity.to_bits());
+        status.active = camera.is_active;
+        let target = world
+            .get::<RenderTarget>(entity)
+            .cloned()
+            .unwrap_or_default();
+        status.target_matches = primary.is_some_and(|window| {
+            target.normalize(Some(window))
+                == RenderTarget::Window(bevy::window::WindowRef::Entity(window))
+                    .normalize(Some(window))
+        });
+    }
+    status
+}
+#[derive(Clone, Debug, serde::Serialize)]
+struct ReadinessSnapshot {
+    tick: u64,
+    scene: SceneStatus,
+    target: GeometryStatus,
+    window: WindowStatus,
+}
+impl ReadinessSnapshot {
+    fn loss_mask(&self, expected: &WindowStatus) -> u8 {
+        (u8::from(!self.scene.ready) * LOSS_SCENE)
+            | (u8::from(!self.target.ready()) * LOSS_TARGET)
+            | (u8::from(self.window != *expected) * LOSS_WINDOW)
+    }
+    fn same_state(&self, other: &Self) -> bool {
+        self.scene == other.scene && self.target == other.target && self.window == other.window
+    }
+}
+#[derive(Clone, Debug, serde::Serialize)]
+struct FirstLoss {
+    observed_tick: u64,
+    loss_mask: u8,
+    last_observed_snapshot: ReadinessSnapshot,
+    acknowledgement_dimensions: Option<(u32, u32)>,
+}
+#[derive(Debug, serde::Serialize)]
+struct ReadinessTrace {
+    request: ReadinessSnapshot,
+    last: ReadinessSnapshot,
+    changes: Vec<ReadinessSnapshot>,
+    omitted_changes: usize,
+    first_loss: Option<FirstLoss>,
+    observed_loss_mask: u8,
+}
+impl ReadinessTrace {
+    fn new(request: ReadinessSnapshot) -> Self {
+        Self {
+            last: request.clone(),
+            request,
+            changes: Vec::new(),
+            omitted_changes: 0,
+            first_loss: None,
+            observed_loss_mask: 0,
+        }
+    }
+    fn observe(&mut self, snapshot: ReadinessSnapshot) {
+        let loss_mask = snapshot.loss_mask(&self.request.window);
+        self.observed_loss_mask |= loss_mask;
+        if loss_mask != 0 && self.first_loss.is_none() {
+            self.first_loss = Some(FirstLoss {
+                observed_tick: snapshot.tick,
+                loss_mask,
+                last_observed_snapshot: snapshot.clone(),
+                acknowledgement_dimensions: None,
+            });
+        }
+        if !snapshot.same_state(&self.last) {
+            if self.changes.len() < MAX_READINESS_CHANGES {
+                self.changes.push(snapshot.clone());
+            } else {
+                self.omitted_changes += 1;
+            }
+        }
+        self.last = snapshot;
+    }
+    fn observe_ack_dimensions(&mut self, tick: u64, actual: (u32, u32), expected: (u32, u32)) {
+        if actual != expected || actual.0 == 0 || actual.1 == 0 {
+            self.observed_loss_mask |= LOSS_ACK_DIMENSIONS;
+            if self.first_loss.is_none() {
+                self.first_loss = Some(FirstLoss {
+                    observed_tick: tick,
+                    loss_mask: LOSS_ACK_DIMENSIONS,
+                    last_observed_snapshot: self.last.clone(),
+                    acknowledgement_dimensions: Some(actual),
+                });
+            }
+        }
+    }
+}
+
+fn select_stage(
+    views: &mut Vec<View>,
+    selection: &Result<Option<String>, String>,
+) -> Result<(), String> {
+    let Some(label) = selection.as_ref().map_err(Clone::clone)? else {
+        return Ok(());
+    };
+    if label.is_empty() {
+        return Err("ROADDASH_ENCOUNTER_STAGE must be an exact nonempty stage label".into());
+    }
+    let selected = views
+        .iter()
+        .find(|view| view.label == *label)
+        .cloned()
+        .ok_or_else(|| format!("unknown exact ROADDASH_ENCOUNTER_STAGE label: {label}"))?;
+    *views = vec![selected];
+    Ok(())
+}
+fn is_full_plan(selection: &Result<Option<String>, String>, completed: bool) -> bool {
+    matches!(selection, Ok(None)) && completed
+}
+
 fn captured(
     event: On<ScreenshotCaptured>,
     mut s: ResMut<Survey>,
@@ -691,6 +852,8 @@ fn captured(
         return;
     }
     let size = event.image.texture_descriptor.size;
+    p.readiness_trace
+        .observe_ack_dimensions(clock.ticks, (size.width, size.height), p.expected);
     if (size.width, size.height) != p.expected || size.width == 0 || size.height == 0 {
         p.ready_through_ack = false;
     }
@@ -789,6 +952,14 @@ fn review(world: &mut World) {
     }
     let age = tick.saturating_sub(s.begin_tick.unwrap());
     if let Some(p) = s.pending.as_mut() {
+        // Window changes are diagnostic only: preserve the previous gate,
+        // which samples scene/target readiness and acknowledgement dimensions.
+        p.readiness_trace.observe(ReadinessSnapshot {
+            tick,
+            scene: scene.clone(),
+            target: geometry.clone(),
+            window: window_status(world),
+        });
         p.ready_through_ack &= ready;
         if p.wall.elapsed().as_secs_f32() > 15. {
             s.errors.push(format!(
@@ -809,7 +980,7 @@ fn review(world: &mut World) {
             }
             s.captures.push(
                 json!({"request":p.request,"acknowledgement":p.acknowledgement,
-                "file":p.path,"ready_through_ack":p.ready_through_ack,"art_complete":false}),
+                "file":p.path,"ready_through_ack":p.ready_through_ack,"readiness_trace":p.readiness_trace,"art_complete":false}),
             );
             s.next_shot += 1;
         }
@@ -903,6 +1074,12 @@ fn review(world: &mut World) {
             request,
             acknowledgement: None,
             ready_through_ack: true,
+            readiness_trace: ReadinessTrace::new(ReadinessSnapshot {
+                tick,
+                scene: scene.clone(),
+                target: geometry.clone(),
+                window: window_status(world),
+            }),
             wall: Instant::now(),
         });
     }
@@ -972,7 +1149,15 @@ fn finish(world: &mut World, s: &mut Survey) {
     let finished = s.started && s.index == s.views.len() && s.errors.is_empty();
     let census_raw = write_raw(&s.out, "census-observations.json", &s.rows);
     let fixed_raw = write_raw(&s.out, "fixed-crossing-observations.json", &s.fixed_rows);
-    let report = json!({"verifier":"hills-encounter-observer/v2","observer_plan_completed":finished,
+    let full_plan_completed = is_full_plan(&s.selection, finished);
+    let report = json!({"verifier":"hills-encounter-observer/v3","observer_plan_completed":full_plan_completed,
+        "full_plan_completed":full_plan_completed,"observer_scope_completed":finished,
+        "independent_stage_completed":matches!(&s.selection,Ok(Some(_))) && finished,
+        "selected_scope":if matches!(&s.selection,Ok(None)) {"full_plan"} else {"independent_single_stage"},
+        "stage_selection":s.selection,"full_plan_stage_labels":s.full_plan_stage_labels,
+        "loss_mask_bits":{"scene_not_ready":LOSS_SCENE,"target_not_ready":LOSS_TARGET,"window_changed_observation_only":LOSS_WINDOW,"acknowledgement_dimensions_mismatch":LOSS_ACK_DIMENSIONS},
+        "pending_capture":s.pending.as_ref().map(|p|json!({"request":p.request,"file":p.path,"acknowledgement":p.acknowledgement,
+            "ready_through_ack":p.ready_through_ack,"readiness_trace":p.readiness_trace})),
         "initial_setup":s.initial,"outcomes":s.outcomes,"capture_acknowledgements":s.captures,
         "census_observations_raw":census_raw,"census_observation_rows":s.rows.len(),
         "fixed_crossing_observations_raw":fixed_raw,"fixed_crossing_observation_rows":s.fixed_rows.len(),"errors":s.errors,
@@ -985,7 +1170,9 @@ fn finish(world: &mut World, s: &mut Survey) {
             "human feel/art, matched performance and source-ID half-retention remain independent",
             "runner must retain source/binary hashes, argv, isolated saves, environment and GPU identity",
             "raw files have labelled noncryptographic FNV1a64 digests; archival runner must record SHA256",
-            "observer CPU overhead and wall watchdogs are not game-performance measurements"]});
+            "observer CPU overhead and wall watchdogs are not game-performance measurements",
+            "independent single-stage completion never changes the retained failed full-plan result",
+            "window status changes are diagnostic only; original scene/target/ack-dimension gates stay unchanged"]});
     std::fs::write(
         s.out.join("observer-report.json"),
         serde_json::to_vec_pretty(&report).expect("serialize observer facts"),
@@ -1160,6 +1347,148 @@ mod tests {
         println!(
             "UNDER_BRIDGE_AUTHORED_EYE position={:?} water_y={} min_deck_y={} actual_floor={:?}",
             pose.translation, water.y, minimum_deck, floor.1.point
+        );
+    }
+
+    #[test]
+    fn exact_single_stage_selection_keeps_original_case_and_cannot_pass_full_plan() {
+        let original = View {
+            label: "mount-5-route0-6060".into(),
+            focus: Focus::Mounted {
+                entity: Entity::PLACEHOLDER,
+                index: 5,
+                route: 0,
+                station: 6060.,
+                cycle: true,
+            },
+            ticks: CYCLE_TICKS,
+            shots: vec![0, 375, 750, 1125, 1500],
+        };
+        let all = vec![
+            View {
+                label: "city-prefix-250".into(),
+                focus: Focus::CityPrefix {
+                    station: 250.,
+                    wide: false,
+                },
+                ticks: 120,
+                shots: vec![120],
+            },
+            original.clone(),
+        ];
+        let selected = Ok(Some(original.label.clone()));
+        let mut views = all.clone();
+        select_stage(&mut views, &selected).unwrap();
+        assert_eq!(views.len(), 1);
+        assert_eq!(views[0].label, original.label);
+        assert_eq!(views[0].entity(), original.entity());
+        assert_eq!(views[0].ticks, CYCLE_TICKS);
+        assert_eq!(views[0].shots, original.shots);
+        assert!(matches!(
+            views[0].focus,
+            Focus::Mounted {
+                index: 5,
+                route: 0,
+                station,
+                cycle: true,
+                ..
+            } if station.to_bits()==6060.0f32.to_bits()
+        ));
+        assert!(!is_full_plan(&selected, true));
+        assert!(!is_full_plan(&selected, false));
+        assert!(is_full_plan(&Ok(None), true));
+        for bad in [
+            Ok(Some(String::new())),
+            Ok(Some("mount-5".into())),
+            Err("non-UTF8".into()),
+        ] {
+            let mut views = all.clone();
+            assert!(select_stage(&mut views, &bad).is_err());
+            assert_eq!(
+                views.len(),
+                all.len(),
+                "unknown/empty labels never fall back to a successful whole plan"
+            );
+            assert!(!is_full_plan(&bad, true));
+        }
+    }
+
+    #[test]
+    fn readiness_loss_trace_preserves_first_reason_and_bounds_change_rows() {
+        let window = WindowStatus {
+            primary_window_count: 1,
+            chase_camera_count: 1,
+            window_entity: Some(1),
+            camera_entity: Some(2),
+            active: true,
+            width: 1440,
+            height: 900,
+            target_matches: true,
+        };
+        let initial = ReadinessSnapshot {
+            tick: 100,
+            scene: SceneStatus {
+                ready: true,
+                ..default()
+            },
+            target: GeometryStatus {
+                mesh_instances: 1,
+                loaded_mesh_instances: 1,
+                eligible_visible_mesh_instances: 1,
+                hierarchy_bound_exceeded: false,
+            },
+            window,
+        };
+        let mut trace = ReadinessTrace::new(initial.clone());
+        trace.observe(ReadinessSnapshot {
+            tick: 101,
+            ..initial.clone()
+        });
+        assert!(
+            trace.changes.is_empty(),
+            "identical counts/window need no per-frame detail"
+        );
+        let mut loss = initial.clone();
+        loss.tick = 102;
+        loss.scene.ready = false;
+        trace.observe(loss.clone());
+        assert_eq!(trace.first_loss.as_ref().unwrap().observed_tick, 102);
+        assert_eq!(trace.first_loss.as_ref().unwrap().loss_mask, LOSS_SCENE);
+        loss.target.loaded_mesh_instances = 0;
+        loss.window.width = 1200;
+        loss.tick = 103;
+        assert_eq!(
+            loss.loss_mask(&initial.window),
+            LOSS_SCENE | LOSS_TARGET | LOSS_WINDOW
+        );
+        trace.observe(loss);
+        trace.observe_ack_dimensions(104, (1200, 900), (1440, 900));
+        assert_eq!(
+            trace.observed_loss_mask,
+            LOSS_SCENE | LOSS_TARGET | LOSS_WINDOW | LOSS_ACK_DIMENSIONS
+        );
+        for tick in 105..145 {
+            let mut sample = initial.clone();
+            sample.tick = tick;
+            sample.window.width += tick as u32;
+            trace.observe(sample);
+        }
+        assert_eq!(trace.changes.len(), MAX_READINESS_CHANGES);
+        assert!(trace.omitted_changes > 0);
+        assert_eq!(trace.first_loss.as_ref().unwrap().observed_tick, 102);
+        let mut ack_only = ReadinessTrace::new(initial);
+        ack_only.observe_ack_dimensions(201, (0, 0), (1440, 900));
+        assert_eq!(
+            ack_only.first_loss.as_ref().unwrap().loss_mask,
+            LOSS_ACK_DIMENSIONS
+        );
+        assert_eq!(
+            ack_only
+                .first_loss
+                .as_ref()
+                .unwrap()
+                .acknowledgement_dimensions,
+            Some((0, 0))
         );
     }
 

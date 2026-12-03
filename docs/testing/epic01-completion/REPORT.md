@@ -617,3 +617,21 @@ Windows software CI still needs to verify the fix on its actual runner.
 All three repaired cases additionally pass individually with TMPDIR/TMP/TEMP
 pointed to a new non-default directory; all three JSON files are verified there.
 [Exact custom-directory receipt](portable-diagnostic-checks/custom-temp-directory.json).
+
+
+Observer v3 source adds bounded typed readiness-loss diagnostics and exact-label
+independent stage selection. It preserves actors, initial setup, every original
+case and guard; filtered runs cannot claim full-plan completion. Formatting and
+strict all-target Clippy pass; all5 focused observer tests pass. The final full source has650 app passes/1
+original#68 failure/4 ignored, core211 pass/1 ignored and content66 pass; fmt,
+strict Clippy, debug/release/offline checks, audit and22 Python controls pass.
+[Final checks](observer-v3-final-checks/checks.json), [frozen binary](observer-v3-binary.json).
+Independent native acceptance remains pending. This source closes no requirement.
+
+The private Modern buffer certificate is also vetoed: unchanged original21
+and paired18 pass, including exact all9 baseline non-timing fields, but an
+additive parented-Fixed version of the unchanged spinning-corner guard reports
+0.3225801m sampled penetration versus its0.02m bound (Modern0.0178103m).
+Original unparented fixtures are unsupported/unchanged Modern, explicitly not
+certificate coverage. No candidate is integrated; the surprising sampled contact
+witness needs investigation and cannot excuse the enabled guard failure.

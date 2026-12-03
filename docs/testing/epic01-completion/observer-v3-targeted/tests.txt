@@ -1,0 +1,13 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 22s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-16177445c288376c)
+
+running 5 tests
+test verification::hills_encounters::tests::authored_under_bridge_eye_is_above_real_water_below_span_and_static_clear ... ok
+test verification::hills_encounters::tests::exact_single_stage_selection_keeps_original_case_and_cannot_pass_full_plan ... ok
+test verification::hills_encounters::tests::fast_and_detailed_geometry_preserve_missing_and_hidden_mesh_gates ... ok
+test verification::hills_encounters::tests::raw_evidence_digest_matches_labelled_fnv1a64_vectors ... ok
+test verification::hills_encounters::tests::readiness_loss_trace_preserves_first_reason_and_bounds_change_rows ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 650 filtered out; finished in 8.41s
+

@@ -2636,3 +2636,15 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
   all assertions and write failures. Full required checks pass except#68 with
  648 app passes; Windows runner confirmation remains pending.
 - No production physics change, new requirement IDs or asset imports.
+
+
+## 2026-12-03 — Bound encounter loss diagnostics; reject CCD certificate candidate
+
+- Added first-loss scene/target/window observations and exact-stage diagnostic
+  selection; filtered runs cannot claim full-plan completion. All5 focused
+  controls and full650 app passes verify the observer source; only#68 remains
+  failing. All other required checks/builds pass. Native selected cases pending.
+- Private whole-motion certificate passes21 biomechanics and18 paired lab cases
+  with all9 baseline rows exact, but is vetoed by additive unchanged-geometry
+  spinning-corner safety evidence. No physics candidate promoted, no altered
+  thresholds, task closures, asset imports or next-part work.
