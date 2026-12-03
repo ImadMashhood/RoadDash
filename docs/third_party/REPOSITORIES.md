@@ -1353,3 +1353,24 @@ license hashes, modified-file inventory and limits are recorded in
 technical evidence, not a native crash remedy, legal clearance or hardware pass.
 Main combined checks/CI/native shutdown remain required; the original crash is
 preserved. Unrelated GPU tasks/resources are not covered by this narrow fence.
+
+### Pinned Parry0.31.1 closest-query follow-up (2026-12-03)
+
+ADR257 retains the existing DEPENDENCY intake of the published Apache-2.0 crate
+(archive SHA256 `7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e`;
+VCS3383f51cbbe9af70565427e7a66c605e1557c1fc, packaged dirty=true). Local primary
+source shows the default Triangle/Cuboid specialization projects one supporting
+vertex, while reverse-order dispatch uses generic support-map GJK. The original
+Hills road/accepted bike reconstruction reproduces a false nonlinear Converged
+hit; one dispatcher call now uses that existing generic implementation. No new
+upstream code, media, dependency version or license assumption is imported. The
+standard Apache license copy SHA256 remains
+`ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c`.
+
+Original RoadDash procedural road vertices and accepted bike collider values
+form the saved regression; source/provenance and exact query limits are recorded
+in `src/verification/animal_contacts/query_fixture.json`. Private seven geometry
+controls/original21/paired18/all9 equality and84 unchanged safety rows support
+integration, not native TriMesh-world equivalence, hardware/performance or legal
+clearance. See `vendor/parry3d-0.31.1/VENDORING.md` and
+`docs/testing/epic01-completion/physics/triangle-cuboid-query-integration`.

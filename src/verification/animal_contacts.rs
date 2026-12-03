@@ -1739,3 +1739,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod query_tests;

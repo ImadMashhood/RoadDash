@@ -1842,40 +1842,41 @@ mod tests {
             let filter = QueryFilter::default()
                 .exclude_sensors()
                 .predicate(&excluded);
+            let expected_segments = path.len().checked_sub(1).unwrap();
+            assert!(
+                expected_segments > 0,
+                "authored path must query real segments"
+            );
+            let ground_colliders = ctx
+                .colliders
+                .entity2collider()
+                .keys()
+                .filter(|e| **e != owner && app.world().get::<crate::world::Ground>(**e).is_some())
+                .count();
+            assert!(
+                ground_colliders > 0,
+                "unchanged full Ground must be present"
+            );
+            let mut nonlinear_queries = 0;
+            let mut linear_queries = 0;
+            let mut nonlinear_hits = 0;
+            let mut linear_hits = 0;
             let mut failures = vec![];
+            let mut linear_failures = vec![];
             for (index, pair) in path.windows(2).enumerate() {
                 let a = &pair[0];
                 let b = &pair[1];
-                // Historical roundoff-bearing construction is retained solely
-                // to reproduce the archived nonlinear disagreement.
+                // Preserve the exact old roundoff-bearing query input. Before
+                // ADR257 this reproduced a false hit (source b35f1f0153 and the
+                // retained query-integrated-checks receipt); corrected queries
+                // must now clear EVERY segment without removing Ground.
                 let mut historical_motion = motion(a, b);
                 let mut delta = b.rotation * a.rotation.inverse();
                 if delta.w < 0. {
                     delta = -delta;
                 }
                 historical_motion.angular_velocity = delta.to_scaled_axis();
-                if let Some((entity, hit)) = ctx.cast_shape_nonlinear(
-                    &historical_motion,
-                    collider.raw.as_ref(),
-                    0.,
-                    1.,
-                    true,
-                    filter,
-                ) {
-                    let handle = ctx.colliders.entity2collider()[&entity];
-                    let other = &ctx.colliders.colliders[handle];
-                    let samples:Vec<_>=(0..=8).map(|i| {
-                        let f=i as f32/8.; let pose=interpolate(a,b,f);
-                        let contact=bevy_rapier3d::parry::query::contact(&pose_of(&pose),collider.raw.as_ref(),other.position(),other.shape(),0.1);
-                        let value=match contact {
-                            Ok(Some(c))=>serde_json::json!({"signed_distance":c.dist,"point1":c.point1.to_array(),"point2":c.point2.to_array(),"normal1":c.normal1.to_array()}),
-                            Ok(None)=>serde_json::json!({"contact_within_0_1":false}),
-                            Err(e)=>serde_json::json!({"unsupported":format!("{e:?}")}),
-                        };
-                        let intersection=bevy_rapier3d::parry::query::intersection_test(&pose_of(&pose),collider.raw.as_ref(),other.position(),other.shape());
-                        serde_json::json!({"fraction":f,"translation":pose.translation.to_array(),"rotation":pose.rotation.to_array(),"exact_contact":value,"intersection":format!("{intersection:?}")})
-                    }).collect();
-                    let linear = ctx.cast_shape(
+                let linear = ctx.cast_shape(
                         a.translation,
                         a.rotation,
                         b.translation - a.translation,
@@ -1886,24 +1887,84 @@ mod tests {
                             ..default()
                         },
                         filter,
-                    );
-                    failures.push(serde_json::json!({"segment":index,"from":a.translation.to_array(),"to":b.translation.to_array(),"nonlinear_hit":format!("{hit:?}"),"collider":collider_metadata(&ctx,entity),"linear_same_shape_filter":linear.map(|(e,h)|serde_json::json!({"collider":collider_metadata(&ctx,e),"hit":format!("{h:?}")})),"exact_same_collider_samples":samples}));
-                    if failures.len() == 3 {
-                        break;
+                    ).map(|(e,h)| serde_json::json!({"collider":collider_metadata(&ctx,e),"hit":format!("{h:?}")}));
+                linear_queries += 1;
+                if let Some(hit) = &linear {
+                    linear_hits += 1;
+                    if linear_failures.len() < 3 {
+                        linear_failures.push(serde_json::json!({"segment":index,"hit":hit}));
                     }
                 }
+                nonlinear_queries += 1;
+                if let Some((entity, hit)) = ctx.cast_shape_nonlinear(
+                    &historical_motion,
+                    collider.raw.as_ref(),
+                    0.,
+                    1.,
+                    true,
+                    filter,
+                ) {
+                    nonlinear_hits += 1;
+                    if failures.len() >= 3 {
+                        continue;
+                    }
+                    let handle = ctx.colliders.entity2collider()[&entity];
+                    let other = &ctx.colliders.colliders[handle];
+                    let samples:Vec<_>=(0..=8).map(|i| {
+                            let f=i as f32/8.; let pose=interpolate(a,b,f);
+                            let contact=bevy_rapier3d::parry::query::contact(&pose_of(&pose),collider.raw.as_ref(),other.position(),other.shape(),0.1);
+                            let value=match contact {
+                                Ok(Some(c))=>serde_json::json!({"signed_distance":c.dist,"point1":c.point1.to_array(),"point2":c.point2.to_array(),"normal1":c.normal1.to_array()}),
+                                Ok(None)=>serde_json::json!({"contact_within_0_1":false}),
+                                Err(e)=>serde_json::json!({"unsupported":format!("{e:?}")}),
+                            };
+                            let intersection=bevy_rapier3d::parry::query::intersection_test(&pose_of(&pose),collider.raw.as_ref(),other.position(),other.shape());
+                            serde_json::json!({"fraction":f,"translation":pose.translation.to_array(),"rotation":pose.rotation.to_array(),"exact_contact":value,"intersection":format!("{intersection:?}")})
+                        }).collect();
+                    failures.push(serde_json::json!({"segment":index,"from":a.translation.to_array(),"to":b.translation.to_array(),"nonlinear_hit":format!("{hit:?}"),"collider":collider_metadata(&ctx,entity),"linear_same_shape_filter":linear,"exact_same_collider_samples":samples}));
+                }
             }
-            reports.push(serde_json::json!({"speed":speed,"failures_max3":failures}));
+            // Safety negative: the same full body and unchanged filter must
+            // still detect a real downward crossing of the resident Ground.
+            let start = &path[0];
+            let (ground_entity, ground_hit) = ctx
+                .cast_shape(
+                    start.translation,
+                    start.rotation,
+                    -Vec3::Y,
+                    collider.raw.as_ref(),
+                    ShapeCastOptions {
+                        max_time_of_impact: 1.,
+                        stop_at_penetration: true,
+                        ..default()
+                    },
+                    filter,
+                )
+                .expect("same linear query/filter must retain a real Ground crossing");
+            assert!(
+                app.world()
+                    .get::<crate::world::Ground>(ground_entity)
+                    .is_some()
+            );
+            assert!(ground_hit.time_of_impact > 0. && ground_hit.time_of_impact < 1.);
+            reports.push(serde_json::json!({"speed":speed,"expected_segments":expected_segments,
+                    "nonlinear_queries":nonlinear_queries,"linear_queries":linear_queries,
+                    "ground_colliders_retained":ground_colliders,"nonlinear_hits":nonlinear_hits,
+                    "linear_hits":linear_hits,"failures_max3":failures,"linear_failures_max3":linear_failures,
+                    "real_ground_linear_control":{"collider":collider_metadata(&ctx,ground_entity),"hit":format!("{ground_hit:?}")}}));
+            assert_eq!(nonlinear_queries, expected_segments);
+            assert_eq!(linear_queries, expected_segments);
         }
         std::fs::write(
             std::env::temp_dir().join("epic01-near-bike-ground-sweep-diagnosis.json"),
             serde_json::to_vec_pretty(&reports).unwrap(),
         )
         .unwrap();
-        assert!(
-            !reports[0]["failures_max3"].as_array().unwrap().is_empty(),
-            "must reproduce the actual near60 rejection before interpreting controls"
-        );
+        assert_eq!(reports.len(), 2, "both60/120km/h paths must execute");
+        for report in &reports {
+            assert_eq!(report["nonlinear_hits"], 0, "{report}");
+            assert_eq!(report["linear_hits"], 0, "{report}");
+        }
     }
     #[test]
     fn unchanged_rotation_preflight_keeps_real_ground_and_wall_blockers() {

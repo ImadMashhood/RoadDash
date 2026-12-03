@@ -26,6 +26,70 @@ struct TimingProof {
     route: Option<usize>,
 }
 
+/// Observer/setup provenance, deliberately excluded from gameplay digests.
+#[derive(Resource, Default, serde::Serialize)]
+struct AuthorityStart {
+    requested: Option<String>,
+    requested_tick: Option<u64>,
+    actual_setup_tick: Option<u64>,
+    last_checked_tick: Option<u64>,
+    failure: Option<String>,
+    #[serde(skip)]
+    failure_reported: bool,
+}
+#[derive(Debug, PartialEq, Eq)]
+enum StartStatus {
+    Uncontrolled,
+    Waiting,
+    Ready,
+    Started,
+    Invalid,
+    Missed,
+}
+impl AuthorityStart {
+    fn parse(raw: Option<&str>, authority: bool, timing: bool, segment: bool) -> Self {
+        let Some(raw) = raw else {
+            return Self::default();
+        };
+        let mut out = Self {
+            requested: Some(raw.to_owned()),
+            ..default()
+        };
+        if !authority || timing || segment {
+            out.failure =
+                Some("START_TICK requires authority capture without timing or segment mode".into());
+            return out;
+        }
+        // Decimal only, with a bounded preparation interval separate from capture.
+        out.requested_tick = (!raw.is_empty() && raw.bytes().all(|b| b.is_ascii_digit()))
+            .then(|| raw.parse::<u64>().ok())
+            .flatten()
+            .filter(|tick| *tick <= 6000);
+        if out.requested_tick.is_none() {
+            out.failure = Some("START_TICK must be a decimal tick in 0..=6000".into());
+        }
+        out
+    }
+    fn status(&self, tick: u64, scene_ready: bool) -> StartStatus {
+        if self.failure.is_some() {
+            return StartStatus::Invalid;
+        }
+        if self.actual_setup_tick.is_some() {
+            return StartStatus::Started;
+        }
+        let Some(target) = self.requested_tick else {
+            return StartStatus::Uncontrolled;
+        };
+        if tick > target {
+            StartStatus::Missed
+        } else if tick == target && scene_ready {
+            StartStatus::Ready
+        } else {
+            StartStatus::Waiting
+        }
+    }
+}
+
 impl TimingProof {
     fn observe(
         &mut self,
@@ -81,14 +145,22 @@ pub(crate) fn install(app: &mut App) {
             && std::env::var("ROADDASH_AI_SURVEY_SEGMENT").as_deref() == Ok("1")),
         "timing acceptance requires an unteleported full race"
     );
+    let authority_ticks = std::env::var("ROADDASH_AI_AUTHORITY_TICKS")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .filter(|ticks| (180..=36000).contains(ticks));
+    let start_raw = std::env::var_os("ROADDASH_AI_SURVEY_START_TICK");
+    let start_text = start_raw.as_ref().map(|value| value.to_string_lossy());
+    app.insert_resource(AuthorityStart::parse(
+        start_text.as_deref(),
+        authority_ticks.is_some(),
+        std::env::var("ROADDASH_AI_SURVEY_TIMING").as_deref() == Ok("1"),
+        std::env::var("ROADDASH_AI_SURVEY_SEGMENT").as_deref() == Ok("1"),
+    ));
     app.insert_resource(bevy::winit::WinitSettings::continuous())
         .init_resource::<Survey>()
         .add_systems(PostUpdate, run.after(super::camera));
-    if let Some(ticks) = std::env::var("ROADDASH_AI_AUTHORITY_TICKS")
-        .ok()
-        .and_then(|value| value.parse::<usize>().ok())
-        .filter(|ticks| (180..=36000).contains(ticks))
-    {
+    if let Some(ticks) = authority_ticks {
         app.insert_resource(authority_digest::Capture::new(ticks))
             .add_systems(FixedPreUpdate, authority_digest::baseline)
             .add_systems(FixedPostUpdate, authority_digest::observe);
@@ -115,6 +187,8 @@ fn hold_w(mut controls: ResMut<crate::controls::Controls>, race: Res<Race>) {
 fn run(
     mut commands: Commands,
     mut state: ResMut<Survey>,
+    mut start: ResMut<AuthorityStart>,
+    clock: Res<crate::runtime::SimulationClock>,
     mut capture: Option<ResMut<authority_digest::Capture>>,
     stop_observations: Option<Res<stop_observer::Capture>>,
     screen: Res<State<crate::runtime::AppScreen>>,
@@ -134,11 +208,55 @@ fn run(
     colliders: Query<(Has<Collider>, Has<ColliderDisabled>), With<Rider>>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if matches!(
+    let scene_ready = !matches!(
         screen.get(),
         crate::runtime::AppScreen::Boot | crate::runtime::AppScreen::Loading
-    ) {
+    );
+    // Evaluate even during loading so overshoot/invalid configuration produces
+    // a retained failure receipt. No arm/setup/frame advance happens while waiting.
+    if start.actual_setup_tick.is_none() {
+        start.last_checked_tick = Some(clock.ticks);
+        match start.status(clock.ticks, scene_ready) {
+            StartStatus::Waiting => return,
+            StartStatus::Invalid | StartStatus::Missed => {
+                if start.failure.is_none() {
+                    start.failure = Some(format!(
+                        "missed requested setup tick {:?}; observed {} (scene_ready={scene_ready})",
+                        start.requested_tick, clock.ticks
+                    ));
+                }
+                if !start.failure_reported {
+                    let report = serde_json::json!({
+                        "frames":state.frame, "elapsed":race.elapsed, "samples":state.rows,
+                        "completed":false,"required_proof_incomplete":true,
+                        "exit_reason":"authority_start_gate_failed",
+                        "authority_start":&*start,"authority_digest":capture.as_deref(),
+                        "first_racing_tick":capture.as_ref().and_then(|capture|capture.first_tick),
+                        "limits":"Predeclared setup boundary failed; no reset/retry or proof of matched gameplay."
+                    });
+                    match serde_json::to_vec_pretty(&report) {
+                        Ok(bytes) => {
+                            if let Err(error) = std::fs::write("screenshots/racer-ai.json", bytes) {
+                                eprintln!("Failed to retain authority start rejection: {error}");
+                            }
+                        }
+                        Err(error) => {
+                            eprintln!("Failed to serialize authority start rejection: {error}");
+                        }
+                    }
+                    start.failure_reported = true;
+                    exit.write(AppExit::error());
+                }
+                return;
+            }
+            StartStatus::Ready | StartStatus::Uncontrolled | StartStatus::Started => {}
+        }
+    }
+    if !scene_ready {
         return;
+    }
+    if state.frame == 0 {
+        start.actual_setup_tick = Some(clock.ticks);
     }
     state.frame += 1;
     if let Some(capture) = capture.as_mut() {
@@ -316,6 +434,8 @@ fn run(
         let report = serde_json::json!({"frames":state.frame, "elapsed":race.elapsed,"finished_ids":finished,
             "completed":completed,"samples":state.rows,"phase":format!("{:?}", race.phase),
             "authority_digest":capture.as_deref(),
+            "authority_start":&*start,
+            "first_racing_tick":capture.as_ref().and_then(|capture|capture.first_tick),
             "passive_stop_observations":stop_observations.as_deref().map(stop_observer::Capture::report),
             "timing_required":timing_required, "timing_complete":timing_complete,"timing_proof":state.timing,
             "hold_w_player":std::env::var("ROADDASH_AI_SURVEY_HOLD_W").as_deref()==Ok("1"),
@@ -360,6 +480,61 @@ fn slot_zero_finished<'a>(mut riders: impl Iterator<Item = &'a Rider>) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn predeclared_authority_start_gate_is_exact_and_fail_closed() {
+        let gate = AuthorityStart::parse(Some("1800"), true, false, false);
+        assert_eq!(gate.status(1799, true), StartStatus::Waiting);
+        assert_eq!(gate.status(1800, false), StartStatus::Waiting);
+        assert_eq!(gate.status(1800, true), StartStatus::Ready);
+        assert_eq!(gate.status(1801, true), StartStatus::Missed);
+        assert_eq!(gate.status(1801, false), StartStatus::Missed);
+        assert_eq!(
+            AuthorityStart::parse(Some("0"), true, false, false).status(0, true),
+            StartStatus::Ready
+        );
+        assert_eq!(
+            AuthorityStart::parse(Some("0"), true, false, false).status(1, true),
+            StartStatus::Missed
+        );
+        for value in [
+            "",
+            "-1",
+            "+1",
+            " 1",
+            "1.0",
+            "6001",
+            "18446744073709551616",
+            "bad",
+        ] {
+            assert_eq!(
+                AuthorityStart::parse(Some(value), true, false, false).status(0, true),
+                StartStatus::Invalid,
+                "{value}"
+            );
+        }
+        for (authority, timing, segment) in [
+            (false, false, false),
+            (true, true, false),
+            (true, false, true),
+        ] {
+            assert_eq!(
+                AuthorityStart::parse(Some("1800"), authority, timing, segment).status(1800, true),
+                StartStatus::Invalid
+            );
+            assert_eq!(
+                AuthorityStart::parse(None, authority, timing, segment).status(1800, true),
+                StartStatus::Uncontrolled
+            );
+        }
+        let mut begun = gate;
+        begun.actual_setup_tick = Some(1800);
+        assert_eq!(begun.status(1801, true), StartStatus::Started);
+        let receipt = serde_json::to_value(&begun).unwrap();
+        assert_eq!(receipt["requested_tick"], 1800);
+        assert_eq!(receipt["actual_setup_tick"], 1800);
+        assert!(receipt.get("failure_reported").is_none());
+    }
+
     #[test]
     fn ai_slot_finish_is_detected_without_offline_results_phase() {
         let mut rider = Rider::new(0);

@@ -6083,3 +6083,80 @@ Timeout remains explicitly incomplete and cannot promise safe teardown of a
 hung foreign call. Returning AppExit/ExitCode alone is not claimed as a fix;
 Bevy already transfers and destroys the real App in its runner. No renderer,
 shader, physics setting, task-pool shutdown or sleep heuristic is introduced.
+
+
+## ADR257 — Verify triangle/cuboid separating witnesses before nonlinear casts
+
+2026-12-03. The original animal pilot rejects a bodyless authored road TriMesh
+while the unchanged shape is above its flat surface. Reconstructing production
+road vertices/rebasing and the exact captured compound/poses reproduces the same
+Converged hit at2^-20. Sampled positive distances alone do not prove clearance.
+The pinned default dispatcher selects an approximate triangle/cuboid closest
+pair whose tilted witness direction is not a separating axis in this case; the
+nonlinear consumer bisects that direction and marks no progress as Converged.
+
+Evaluate privately a one-line default-dispatch redirect to the existing generic
+support-map closest-point routine, already used for the reverse order, retaining
+all original geometry, filters, Ground, tolerances and accepted rig constants.
+Do not suppress hits or return None from sampled clearance. The identical micro
+controls retain old failures and test true descending/rotating hits, overlap,
+margins, order and actual whole-mesh/compound clearance. Original biomechanics,
+paired baseline controls and additive safety comparisons remain required before
+any promotion. This records investigation before a possible same-version query
+patch; main runtime remains unchanged at this checkpoint. No task is closed.
+
+
+## ADR258 — Separate optional AI search control from memoization measurement
+
+2026-12-03. The historical STATIC_CACHE toggle controls both exact-query reuse
+and ordered-first-safe search versus exhaustive search. Its observed trajectory
+difference cannot isolate memoization. Preserve that existing unset behavior,
+including CACHE=0 selecting the historical reference policy. Add an explicit
+optional ORDERED_SEARCH=1/0 override so a native comparison can keep the same
+search policy while varying only cache reuse. Invalid/absent override retains
+the existing coupling. No production default, cadence, cache key, safety filter,
+planner thresholds or actor/physics setting changes.
+
+Record launch configuration alongside authority observations, outside gameplay
+digests; it is diagnostic metadata rather than a claim to hash hidden state.
+Verify default/legacy mappings without global environment mutation and compare
+real core-planner results with the same immutable admitted/blocked oracle under
+both cache settings and each identical search policy. Native24k evidence remains
+unrun; matching first Racing tick phase, complete receipts and explicit digest
+exclusions still matter. Do not reset clocks, cherry-pick startup phases or claim
+full-state/old-engine/performance equivalence from these controls. Existing
+PERF-START-01 and AI-SHARED-SCAN-01 scope applies; no new task ID is introduced.
+
+ADR257 integration decision (2026-12-03): promote the one-line same-version
+default Triangle/Cuboid closest-point dispatch to existing support-map GJK.
+Private evidence reproduces the exact authored Hills road/compound false hit;
+identical original five controls fail3 before and pass5 after, and expanded seven
+controls pass including both windings, thin triangles, zero/small yaw, rebasing,
+true descending/rotating hits, touching and initial overlap. The actual application
+backend passes the captured-query witness, all seven controls and original21.
+Paired18 is finite with all9 baseline rows exactly equal in every non-timing JSON
+field. All84 original/additive safety rows are unchanged against a fresh main
+query control;8 existing capability-negative geometry rows remain failed. Those
+Cuboid obstacle rows do not establish TriMesh-world native equality.
+
+Preserve existing rig values/flags, CCD algorithm, query filters, geometry and
+tolerances. No consumer ignores Ground or dismisses a hit from sampled clearance.
+Keep the approximate specialized routine available as upstream source; only the
+default dispatcher chooses the existing exact support-map routine. Retain the
+old native failure and private harness failures (missing include fixtures and an
+mtime-induced stale old-policy artifact). Main combined checks, Windows and both
+rigs' actual-world native acceptance remain required; this does not close them.
+See physics/triangle-cuboid-query-integration for source, geometry and results.
+
+
+ADR258 controlled-start follow-up: an optional authority-only survey may request
+a predeclared absolute setup tick (the comparison protocol uses1800 for both
+processes). Wait before the existing single Countdown setup, without resetting
+clocks, changing cadence, moving actors or altering production gameplay. Require
+exact tick equality and normal scene readiness; missed/invalid requests fail and
+retain their outcome. Keep timing/segment mutual exclusion and all original
+acceptance checks. The preparation bound is6000 fixed ticks; unset follows the
+existing start path. Export requested/actual setup and first Racing ticks as
+metadata outside gameplay digests. This controls a known startup-phase confound
+in advance rather than rerunning until a favorable outcome appears. Native
+matching and covered-state equality remain unverified until actual execution.

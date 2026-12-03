@@ -1672,3 +1672,13 @@ panic is corrected without omitting shape leaves. Its next native attempt exits1
 before contact for a full-path sweep rejection at segment4/collider955v0; actual
 collider identity/query witnesses are under investigation. Historical failures
 above remain preserved; no animal-contact/recovery or full Epic01 pass is claimed.
+
+
+2026-12-03 b35 native follow-up:7/8 paired map recovery controls pass; Citydefault
+second recovery enters Falling/RecoveryBlocked and the unchanged smoke times
+out, while its first remount and Citybaseline pass. Actual terminal ground-ray
+height is valid; contact-qualified over-height caching is not active. Preserve
+this failure pending exact own-wreck route replay. The animal preflight blocker
+is the authored road TriMesh; exact private reproduction shows an approximate
+closest-witness/nonlinear-cast mismatch. ADR257 candidate remains private. No
+full native, engine or Epic01 completion is claimed.

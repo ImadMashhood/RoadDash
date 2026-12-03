@@ -28,6 +28,7 @@ pub(super) struct Tick {
 #[derive(Resource, Serialize)]
 pub(super) struct Capture {
     pub version: u32,
+    pub ai_launch_configuration: crate::ai_work::Configuration,
     pub algorithm: &'static str,
     pub field_coverage: &'static [&'static str],
     pub exclusions: &'static str,
@@ -53,6 +54,7 @@ impl Capture {
     pub(super) fn new(requested_ticks: usize) -> Self {
         Self {
             version: 1,
+            ai_launch_configuration: crate::ai_work::Configuration::default(),
             algorithm: "FNV-1a64; canonical little-endian u64 words; raw IEEE754 f32 bits; relative index; no security guarantee",
             field_coverage: MANIFEST,
             exclusions: "Not full state: excludes solver/manifolds/warm-start, RNG, hidden AI/perception/pass/escape memories, NPC/police/animal bodies, heavy-traffic trailers, inventory/strike internals, recovery watch/landing/deferred internals, event payloads, rendering/GPU. Absolute clock/authority epoch and sequence are metadata only. Same frozen binary only; no cross-platform determinism claim.",

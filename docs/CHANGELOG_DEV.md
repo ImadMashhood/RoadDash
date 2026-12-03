@@ -2687,3 +2687,20 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
   match previous runtime exactly, including all9 baseline controls.
 - Added frozen-receipt world/recovery runners; native execution on the new
   release is pending. No new task IDs, checklist closures or next-part work.
+
+
+## 2026-12-03 — Repair exact triangle witnesses and preserve real recovery blocks
+
+- ADR257 redirects one pinned Parry Triangle/Cuboid closest-point dispatch to
+  existing generic GJK. Captured authored-road false-hit reproduction and7
+  permanent controls pass; private21/18/84 comparisons retain all prior gates.
+- Converted the obsolete diagnostic false-hit expectation into full-path linear/
+  nonlinear zero-false-hit checks with real Ground positives. Original failed
+  full-run receipt and earlier diagnostic evidence retained.
+- ADR258 adds optional search/memoization separation and predeclared authority
+  setup timing for meaningful controlled comparison, preserving defaults.
+- Full combined required checks pass687 app/658 offline,0 failures; core211/1
+  ignored, content66, builds/strict checks/audit/Python all pass. Native pending.
+- Retained b35 native7/8 recovery results and City exact-geometry diagnosis: real
+  own-wreck collisions, no safe sampled rigid egress, no justified policy or rig
+  relaxation. No task closure, hardware/feel approval or next-part work.

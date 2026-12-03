@@ -1,0 +1,259 @@
+{
+  "runtime_receipt": "shutdown-binary.json",
+  "all_eight_passed": false,
+  "passed": 7,
+  "failed": 1,
+  "rows": [
+    {
+      "case": "city-recovery-baseline",
+      "baseline": true,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-city-baseline-city-recovery-baseline/execution.json",
+      "receipt_sha256": "b7ba21864f09dea11f363c738c00df8eb4114aca875c8033146a831fc2aabe68",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "city-recovery-default",
+      "baseline": false,
+      "route": 0,
+      "status": "failed_evidence_retained",
+      "launcher_exit_code": 101,
+      "failures": [
+        "native_or_original_runner_nonzero_exit",
+        "runtime_error_or_panic",
+        "original_smoke_pass_marker_missing",
+        "missing_or_invalid_original_smoke_metrics"
+      ],
+      "fixed_recovery_stages": null,
+      "exceptional_recovery": null,
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-city-default-city-recovery-default/execution.json",
+      "receipt_sha256": "75a8f4f9be4454bd6061ba3006383392f32176caf49523f137326587a08bcbd7",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "hills-recovery-baseline",
+      "baseline": true,
+      "route": 1,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-hills-baseline-hills-recovery-baseline/execution.json",
+      "receipt_sha256": "341b4ac2a653db0fc654bc11c6dfbd15dea2871c84703ef5e82ffb279ec43b1a",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "hills-recovery-default",
+      "baseline": false,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-hills-default-hills-recovery-default/execution.json",
+      "receipt_sha256": "ef6ad1675aab9c15865e0f8c7fa14160d3da26e668d4a58df79e2e8edd7e6307",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "metro-recovery-baseline",
+      "baseline": true,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-metro-baseline-metro-recovery-baseline/execution.json",
+      "receipt_sha256": "76cde1a881da3cfb65e4623f2239f72a020f8e4d6f7250637152ece111acbf34",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "metro-recovery-default",
+      "baseline": false,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-metro-default-metro-recovery-default/execution.json",
+      "receipt_sha256": "c81959cd5cb2f088f1bb9e209923895d309b3250652ba98811a936d90ae5d79a",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "valley-recovery-baseline",
+      "baseline": true,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-valley-baseline-valley-recovery-baseline/execution.json",
+      "receipt_sha256": "fe012e7d1eee6114dbf6aa3ae353fb47ccc967ded8d76e22f6189e57600a9a17",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    },
+    {
+      "case": "valley-recovery-default",
+      "baseline": false,
+      "route": 0,
+      "status": "passed",
+      "launcher_exit_code": 0,
+      "failures": [],
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-valley-default-valley-recovery-default/execution.json",
+      "receipt_sha256": "eabf6a3539dbbef7dd56e82a6b2d022a1ce36da6b18ac0bd5eedd37d8f1c57e7",
+      "source_unchanged": true,
+      "binary_unchanged": true
+    }
+  ],
+  "limits": "Single current-source Linux smoke permap/rig, no repeat erases priorfailure. Citydefault secondrecovery fails. No hardware/performance/human acceptance."
+}

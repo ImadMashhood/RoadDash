@@ -387,7 +387,7 @@ impl QueryDispatcher for DefaultQueryDispatcher {
         //         pos12, c1, t2, max_dist,
         //     ))
         } else if let (Some(t1), Some(c2)) = (shape1.as_triangle(), shape2.as_cuboid()) {
-            Ok(query::details::closest_points_triangle_cuboid(
+            Ok(query::details::closest_points_support_map_support_map(
                 pos12, t1, c2, max_dist,
             ))
         } else if let (Some(p1), Some(s2)) =

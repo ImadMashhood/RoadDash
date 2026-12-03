@@ -1,0 +1,72 @@
+{
+  "diagnostic_only": true,
+  "angular_step_degrees": 1,
+  "radii_m": [
+    0.6,
+    1.2,
+    2,
+    3
+  ],
+  "origin_included": true,
+  "not_continuous_radius_or_global_infeasibility_proof": true,
+  "phases": [
+    {
+      "phase": "last-rejected-untimestamped-geometry.json",
+      "candidates": 1441,
+      "standing_clear": 1031,
+      "actual_body_routes_clear": 0,
+      "standing_and_route_clear": 0,
+      "failed_check_other_counts": {
+        "148173v0": 18076
+      },
+      "deep_initial_contacts": {
+        "148177v0": {
+          "distance": -0.1286492943763733,
+          "normal2": [
+            0.15728630125522614,
+            -0.8804391026496887,
+            0.4473118185997009
+          ]
+        },
+        "148176v0": {
+          "distance": -0.22631892561912537,
+          "normal2": [
+            -0.15728545188903809,
+            0.8804375529289246,
+            -0.4473150670528412
+          ]
+        }
+      },
+      "contact_cone_note": "Near-opposed normals explain sampled strict initial-contact vetoes; floating-point normals are not exactly opposite, so no analytic empty-cone/global-infeasibility assertion."
+    },
+    {
+      "phase": "terminal-tick1159-geometry.json",
+      "candidates": 1441,
+      "standing_clear": 1031,
+      "actual_body_routes_clear": 0,
+      "standing_and_route_clear": 0,
+      "failed_check_other_counts": {
+        "148173v0": 18111
+      },
+      "deep_initial_contacts": {
+        "148177v0": {
+          "distance": -0.1287296712398529,
+          "normal2": [
+            0.15841275453567505,
+            -0.8793202638626099,
+            0.4491119384765625
+          ]
+        },
+        "148176v0": {
+          "distance": -0.2265145182609558,
+          "normal2": [
+            -0.158411905169487,
+            0.8793187141418457,
+            -0.4491150975227356
+          ]
+        }
+      },
+      "contact_cone_note": "Near-opposed normals explain sampled strict initial-contact vetoes; floating-point normals are not exactly opposite, so no analytic empty-cone/global-infeasibility assertion."
+    }
+  ]
+}

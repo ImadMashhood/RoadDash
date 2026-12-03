@@ -1,0 +1,84 @@
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:412:31
+    |
+412 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:421:31
+    |
+421 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:433:19
+    |
+433 | ...   if trace {eprintln!("GJK_ITER i={niter} dim={} max={max_bound} oldmax={old_max_bound} bestmin={best_min_bound} dir={dir:?} pr...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:449:31
+    |
+449 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:461:31
+    |
+461 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:468:31
+    |
+468 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+
+error: cannot find macro `eprintln` in this scope
+   --> /tmp/epic01-animal-road-nlm/parry/src/query/gjk/gjk.rs:486:31
+    |
+486 | ...   if trace {eprintln!("GJK_RETURN line={} i={niter} dim={} bestmin={best_min_bound} max={max_bound} p1={p1:?} p2={p2:?}",line!(...
+    |                 ^^^^^^^^
+    |
+help: consider importing this macro
+    |
+ 53 + use std::eprintln;
+    |
+
+

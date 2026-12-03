@@ -760,3 +760,55 @@ frozen binary. No task is closed from software checks alone.
 [release/source receipt](shutdown-binary.json),
 [ownership tests](shutdown/current-module-tests.json),
 [previous-runtime equality](physics/shutdown-observer-passivity/previous-runtime-comparison.json).
+
+
+## Current native all-map checkpoint
+
+Frozen b35 runtime executes all8 map/rig recovery smokes:7 pass, Citydefault
+fails during the second episode after the first zero-error remount. Hills,
+Metropolis and Valley pass both rigs; Citybaseline passes. Original native
+markers, metrics, errors and complete contact/failure snapshots are retained.
+The failure is not replaced by a repeat. The terminal City support ray passes
+its existing height guard; the over-height cache exception is not involved.
+Older rejected own-wreck route candidates and fresh terminal geometry require
+separate replay before declaring a query bug or an impossible escape.
+[Eight-case summary](recovery-native/shutdown-eight-map-rig-summary.json).
+
+The animal diagnostic exits1 without contact/captures. Its blocker is an actual
+bodyless Ground/RoadChunk TriMesh. Nonlinear cast reports Converged at2^-20 while
+separate sampled contacts are positive by about.445m. Exact authored-road
+private reproduction identifies an approximate closest-witness/separating-axis
+invariant mismatch; a generic dispatcher candidate is under private testing in
+ADR257. No Ground bypass, static-clearance waiver or main query patch is implied.
+[Rejected actual native receipt](animal-contact-pilot/shutdown-mount-diagnostic/execution.json).
+
+
+## Integrated exact-query and controlled-comparison software checkpoint
+
+Current combined source passes687 app/0 failures/4 ignored and658 offline/0/4,
+core211/1 ignored and content66. All required fmt, strict workspace/all-target
+Clippy, locked debug/release builds, offline compilation, audit and22 Python
+controls pass. The initial full run retains685/1/4: its sole failure is the old
+diagnostic explicitly requiring the now-repaired false Ground hit. The retained
+reproducer becomes a stronger regression: every60/120 path segment is checked
+by both full-shape sweep methods with exact nonzero counts and zero false hits;
+each speed retains an actual descending Ground hit, and adjacent Ground/wall
+controls are unchanged. No production actor-contact or rig assertion is relaxed.
+[Initial failure](query-integrated-checks/checks.json),
+[required retry checks](query-integrated-checks-retry/checks.json),
+[frozen current release](query-binary.json).
+
+Seven permanent original-road/margin/order/true-hit regressions verify ADR257.
+Private actual-backend21/18 and current-control84 rows pass their stated gates;
+the84 cube-obstacle comparisons are unchanged and retain8 stock-negative rows,
+not proof of TriMesh-world native parity. Fresh native animal, NPC, recovery and
+route acceptance remain separate. Accepted physical settings are unchanged.
+[Compact private archive](physics/triangle-cuboid-query-integration/README.md).
+
+ADR258 separates an explicit optional search-policy override from cache reuse,
+retaining the existing default/reference coupling. Authority launch settings and
+predeclared exact setup tick metadata stay outside gameplay digests. The planned
+24k pair uses setup tick1800 in both processes, without resetting clocks or
+changing cadence; missed/invalid setup fails. Both policy/cache oracle controls
+and fail-closed preparation tests pass. Native equality/work measurements remain
+unrun, and hidden-state/full-engine/performance claims remain excluded.

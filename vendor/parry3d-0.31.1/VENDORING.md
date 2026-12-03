@@ -9,9 +9,17 @@ checkout of the recorded commit.
 
 Three tetrahedron-face assignments in query/gjk/voronoi_simplex3.rs use the
 existing preserving swap operation so previous-simplex witnesses remain valid.
-All other library source is unchanged. Unused example/test/bench target tables
+ADR257 additionally redirects the default Triangle/Cuboid closest-point query
+to the existing support-map GJK routine, already used in the reverse order. The
+specialized one-vertex projection can return a nonclosest witness pair whose
+direction is not a separating axis; the nonlinear consumer may report a spurious
+Converged hit. The specialized upstream implementation is retained unchanged.
+Exactly two library source files differ from the published crate: this
+dispatcher and the three-face previous-simplex repair. No query tolerances,
+geometry, solver values, CCD flags or dependency versions change.
+Unused example/test/bench target tables
 are pruned from the normalized manifest; library, features and dependency tables
 are unchanged. Examples, external test payloads and benches are not distributed.
 
-See ADR255 and docs/testing/epic01-completion/physics for the original query,
+See ADR255/ADR257 and docs/testing/epic01-completion/physics for the original query,
 three-face regressions, same-version source comparison and acceptance receipts.
