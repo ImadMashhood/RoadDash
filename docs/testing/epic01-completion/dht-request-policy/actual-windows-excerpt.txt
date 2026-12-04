@@ -1,0 +1,11 @@
+2026-12-04T11:29:12.1627784Z ---- online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace stdout ----
+2026-12-04T11:29:12.1628134Z 
+2026-12-04T11:29:12.1628487Z thread 'online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace' (9108) panicked at src\online\discovery.rs:310:9:
+2026-12-04T11:29:12.1629002Z game endpoint missing from isolated discovery network
+2026-12-04T11:29:12.1629333Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-04T11:29:12.1629707Z 
+2026-12-04T11:29:12.1630079Z     online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace
+2026-12-04T11:29:12.1630341Z 
+2026-12-04T11:29:12.1630554Z test result: FAILED. 796 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 242.68s
+2026-12-04T11:29:12.1630830Z 
+2026-12-04T11:29:12.1866978Z [1m[91merror[0m: test failed, to rerun pass `-p road-dash --lib`

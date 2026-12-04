@@ -1,0 +1,13 @@
+--- a/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/joint.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/joint.rs
+@@ -256,7 +256,9 @@
+     >,
+     child_of_query: Query<&ChildOf>,
+ ) {
+-    for (entity, entity_context_link, joint, disabled) in impulse_joints.iter() {
++    let mut pending: Vec<_> = impulse_joints.iter().collect();
++    pending.sort_unstable_by_key(|entry| entry.0.index_u32());
++    for (entity, entity_context_link, joint, disabled) in pending {
+         // Use the RapierContextEntityLink, or insert the context of an ancestor or the default one.
+         let context_entity = context_links.resolve(entity, entity_context_link, &mut commands);
+         let Some(context_entity) = context_entity else {

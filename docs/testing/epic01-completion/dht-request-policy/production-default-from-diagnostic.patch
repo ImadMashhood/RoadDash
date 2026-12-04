@@ -1,0 +1,11 @@
+--- a/src/online/discovery.rs
++++ b/src/online/discovery.rs
+@@ -281,7 +281,7 @@
+             mainline::Dht::builder()
+                 .bootstrap(&network.bootstrap)
+                 .bind_address(Ipv4Addr::LOCALHOST)
+-                .request_timeout(Duration::from_millis(250))
++                .request_timeout(mainline::DEFAULT_REQUEST_TIMEOUT)
+                 .build()
+                 .unwrap()
+         };

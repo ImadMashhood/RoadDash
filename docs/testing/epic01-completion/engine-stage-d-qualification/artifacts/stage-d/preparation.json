@@ -1,0 +1,9 @@
+{
+  "status": "prepared",
+  "source_manifest_sha256": "75a33aa780cae444cc9a1714451f111446e7b460255cb9302283ce5548937890",
+  "changed": [
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs"
+  ],
+  "same_lock_toml_assets_all_other_files": true,
+  "base_unchanged": true
+}

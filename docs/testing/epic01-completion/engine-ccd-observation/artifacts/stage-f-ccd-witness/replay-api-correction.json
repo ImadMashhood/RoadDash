@@ -1,0 +1,9 @@
+{
+  "retained_failed_attempt": "026-new9a-stage-f-four-accepted-replay",
+  "error": "E0277 ShapeDistance is not Serialize; installed API returns a wrapper, not scalar",
+  "correction": "Serialize actual distance/subshape fields explicitly; same query and inputs, external source only",
+  "before_probe_sha256": "9d71cf3d55266d757ca690633346fbcbe781fa89442321a8d3d570a1258d5709",
+  "after_probe_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb",
+  "SDK_source_unchanged": true,
+  "final_after_rustfmt_probe_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb"
+}

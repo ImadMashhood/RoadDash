@@ -1,0 +1,324 @@
+{
+  "scope": "Separate actual G guard run, not retroactive F guard execution",
+  "positive_log_limit": 16,
+  "actual_positive_trace_lines": 5,
+  "matches_existing_positive_counter": true,
+  "observed_modes": [
+    {
+      "mode": "baseline",
+      "actual_coverage_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_sync_only": {
+        "owned_bodies": 11,
+        "effective_policies": {
+          "Modern": 11
+        },
+        "hard_ccd_enabled": {
+          "True": 11
+        },
+        "all_single_collider": true,
+        "all_local_COM_zero": true,
+        "exact_identity_collider_parent_pose_count": 11
+      },
+      "scope": "Snapshot facts are first Sync only. Successful positive branch is direct runtime guard evidence; transient guard values are not individually dumped."
+    },
+    {
+      "mode": "biomechanical",
+      "actual_coverage_delta": [
+        120,
+        120,
+        39,
+        81,
+        0,
+        5
+      ],
+      "first_sync_only": {
+        "owned_bodies": 16,
+        "effective_policies": {
+          "CertifiedBufferSeparation": 16
+        },
+        "hard_ccd_enabled": {
+          "False": 16
+        },
+        "all_single_collider": true,
+        "all_local_COM_zero": true,
+        "exact_identity_collider_parent_pose_count": 16
+      },
+      "scope": "Snapshot facts are first Sync only. Successful positive branch is direct runtime guard evidence; transient guard values are not individually dumped."
+    }
+  ],
+  "positive_identity_inputs": [
+    {
+      "log_line": 1,
+      "raw_line_sha256": "640a5b0c1455454786b99fb1a04af4f2b46df04300f7ad24a0836a91002481f3",
+      "body_user_data": 4294967229,
+      "moving_collider_user_data": 4294967229,
+      "target_collider_user_data": 4294967268,
+      "hit_fraction_f32bits": 1056964608,
+      "actual_cert_input_bits": {
+        "c1": [
+          3190679423,
+          1036051489,
+          1112418570
+        ],
+        "c2": [
+          3190674836,
+          1033462984,
+          1112493251
+        ],
+        "q1": [
+          1035226301,
+          979301087,
+          943327289,
+          1065288068
+        ],
+        "q2": [
+          1024974891,
+          980823954,
+          978731954,
+          1065341666
+        ],
+        "moving_half": [
+          1036831949,
+          1031127695,
+          1042536202
+        ],
+        "fixed_center": [
+          0,
+          3204448256,
+          0
+        ],
+        "fixed_half": [
+          1140457472,
+          1056964608,
+          1140457472
+        ],
+        "incoming_fraction": 1065353216
+      },
+      "matched_prior_F_geometric_inputs": [
+        {
+          "F_pair_id": 2769,
+          "F_measurement_update": 45,
+          "certificate_input_and_identity_bits_exact": true,
+          "G_tick_not_exported_not_inferred": true
+        }
+      ],
+      "guard_evidence": "Existing positive-discard branch logs only after all binding/capability guards and unchanged certificate return success. F did not execute these guards."
+    },
+    {
+      "log_line": 2,
+      "raw_line_sha256": "e8148df5745d0cace13a24c723ec8ce97a035ce49b418fff06aa798d09cdd652",
+      "body_user_data": 4294967228,
+      "moving_collider_user_data": 4294967228,
+      "target_collider_user_data": 4294967268,
+      "hit_fraction_f32bits": 1056964608,
+      "actual_cert_input_bits": {
+        "c1": [
+          1043210495,
+          1036158917,
+          1112419123
+        ],
+        "c2": [
+          1043214082,
+          1033368224,
+          1112493842
+        ],
+        "q1": [
+          1034259499,
+          979708151,
+          935327170,
+          1065298309
+        ],
+        "q2": [
+          1025317224,
+          979959253,
+          976801319,
+          1065340860
+        ],
+        "moving_half": [
+          1036831949,
+          1031127695,
+          1042536202
+        ],
+        "fixed_center": [
+          0,
+          3204448256,
+          0
+        ],
+        "fixed_half": [
+          1140457472,
+          1056964608,
+          1140457472
+        ],
+        "incoming_fraction": 1065353216
+      },
+      "matched_prior_F_geometric_inputs": [
+        {
+          "F_pair_id": 2771,
+          "F_measurement_update": 45,
+          "certificate_input_and_identity_bits_exact": true,
+          "G_tick_not_exported_not_inferred": true
+        }
+      ],
+      "guard_evidence": "Existing positive-discard branch logs only after all binding/capability guards and unchanged certificate return success. F did not execute these guards."
+    },
+    {
+      "log_line": 3,
+      "raw_line_sha256": "9058629d4d3f72a1842aaea2d7f2c49c4982e47f3af002c2ef60d4249124d793",
+      "body_user_data": 4294967259,
+      "moving_collider_user_data": 4294967259,
+      "target_collider_user_data": 4294967268,
+      "hit_fraction_f32bits": 1056964608,
+      "actual_cert_input_bits": {
+        "c1": [
+          3153741791,
+          1045920112,
+          1115437421
+        ],
+        "c2": [
+          3152464362,
+          1044811434,
+          1115507706
+        ],
+        "q1": [
+          1057554174,
+          1004464247,
+          1006742249,
+          1062747687
+        ],
+        "q2": [
+          1057910720,
+          1000179057,
+          985634852,
+          1062516261
+        ],
+        "moving_half": [
+          1046562734,
+          1041194025,
+          1041865114
+        ],
+        "fixed_center": [
+          0,
+          3204448256,
+          0
+        ],
+        "fixed_half": [
+          1140457472,
+          1056964608,
+          1140457472
+        ],
+        "incoming_fraction": 1065353216
+      },
+      "matched_prior_F_geometric_inputs": [],
+      "guard_evidence": "Existing positive-discard branch logs only after all binding/capability guards and unchanged certificate return success. F did not execute these guards."
+    },
+    {
+      "log_line": 4,
+      "raw_line_sha256": "8ffb20a6808cf3ef53b8afd744d981b2b54bc5be9640ab5738c58bc7096d4c24",
+      "body_user_data": 4294967228,
+      "moving_collider_user_data": 4294967228,
+      "target_collider_user_data": 4294967268,
+      "hit_fraction_f32bits": 1056964608,
+      "actual_cert_input_bits": {
+        "c1": [
+          1043252007,
+          1043945694,
+          1118212039
+        ],
+        "c2": [
+          1043245237,
+          1043487046,
+          1118243266
+        ],
+        "q1": [
+          1061813270,
+          1009122637,
+          1017883823,
+          1058876346
+        ],
+        "q2": [
+          1061721225,
+          1008774196,
+          1017486941,
+          1058994059
+        ],
+        "moving_half": [
+          1036831949,
+          1031127695,
+          1042536202
+        ],
+        "fixed_center": [
+          0,
+          3204448256,
+          0
+        ],
+        "fixed_half": [
+          1140457472,
+          1056964608,
+          1140457472
+        ],
+        "incoming_fraction": 1065353216
+      },
+      "matched_prior_F_geometric_inputs": [],
+      "guard_evidence": "Existing positive-discard branch logs only after all binding/capability guards and unchanged certificate return success. F did not execute these guards."
+    },
+    {
+      "log_line": 5,
+      "raw_line_sha256": "27a0d668fecd764b3b66942ec4bce1b5fd714b50b4ac66a97bfdbed233f2db45",
+      "body_user_data": 4294967229,
+      "moving_collider_user_data": 4294967229,
+      "target_collider_user_data": 4294967268,
+      "hit_fraction_f32bits": 1056964608,
+      "actual_cert_input_bits": {
+        "c1": [
+          3190146393,
+          1043997667,
+          1118833352
+        ],
+        "c2": [
+          3190160072,
+          1043465203,
+          1118864051
+        ],
+        "q1": [
+          1062459534,
+          3141054022,
+          1019995687,
+          1057985883
+        ],
+        "q2": [
+          1062363253,
+          3141138859,
+          1019641781,
+          1058126872
+        ],
+        "moving_half": [
+          1036831949,
+          1031127695,
+          1042536202
+        ],
+        "fixed_center": [
+          0,
+          3204448256,
+          0
+        ],
+        "fixed_half": [
+          1140457472,
+          1056964608,
+          1140457472
+        ],
+        "incoming_fraction": 1065353216
+      },
+      "matched_prior_F_geometric_inputs": [],
+      "guard_evidence": "Existing positive-discard branch logs only after all binding/capability guards and unchanged certificate return success. F did not execute these guards."
+    }
+  ],
+  "original_peaks_exact": true,
+  "causal_bad_cast_or_performance_claim": false
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "unchanged existing main pure function with actual captured inputs; no SDK derivative or runtime policy applied",
+  "certificate_source_sha256": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6",
+  "probe_source_sha256": "06957a16f624a4dee32b984a0f22840e757b47bd0b63aac599d7fa0fd08efaaf",
+  "actual_E_F_accepted_input_report_sha256": "437aed4c89e7b99e66eafd3d2938ea5a94528ef622f631a0bb78b4a5532cf81c",
+  "final_after_rustfmt_probe_sha256": "97d081b981dd2c35aa14ab858f564b3e2c8fa053ea3cb7ed0e35f3977b8eb9ea"
+}

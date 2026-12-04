@@ -409,6 +409,100 @@ fn body(index: usize) -> Model {
     }
     m
 }
+/// Startup transaction on the EXISTING visible standing geometry. No dummy
+/// draw, new mesh handle/entity, pose change or capture/readiness wait.
+fn queue_standing_identity_skin(commands: &mut Commands, roots: Vec<Entity>) {
+    commands.queue(move |world: &mut World| {
+        apply_standing_identity_skin(world, &roots);
+    });
+}
+fn apply_standing_identity_skin(world: &mut World, roots: &[Entity]) -> bool {
+    use bevy::mesh::{
+        VertexAttributeValues,
+        skinning::{SkinnedMesh, SkinnedMeshInverseBindposes},
+    };
+    if roots.is_empty()
+        || roots.len() > COUNT
+        || roots
+            .iter()
+            .copied()
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            != roots.len()
+        || !world.contains_resource::<Assets<Mesh>>()
+        || !world.contains_resource::<Assets<SkinnedMeshInverseBindposes>>()
+    {
+        return false;
+    }
+    let Some(entries): Option<Vec<_>> = roots
+        .iter()
+        .map(|root| {
+            if world.get::<SkinnedMesh>(*root).is_some() {
+                return None;
+            }
+            world
+                .get::<Mesh3d>(*root)
+                .map(|mesh| (*root, mesh.0.clone()))
+        })
+        .collect()
+    else {
+        return false;
+    };
+    // Validate every current generation/handle before any mutation, so missing
+    // headless assets leave the original plain factory path wholly unchanged.
+    let meshes = world.resource::<Assets<Mesh>>();
+    for (_, handle) in &entries {
+        let Some(mesh) = meshes.get(handle) else {
+            return false;
+        };
+        if mesh.count_vertices() == 0
+            || mesh.contains_attribute(Mesh::ATTRIBUTE_JOINT_INDEX)
+            || mesh.contains_attribute(Mesh::ATTRIBUTE_JOINT_WEIGHT)
+        {
+            return false;
+        }
+        let count = mesh.count_vertices();
+        if !matches!(mesh.attribute(Mesh::ATTRIBUTE_POSITION),Some(VertexAttributeValues::Float32x3(v)) if v.len()==count)
+            || !matches!(mesh.attribute(Mesh::ATTRIBUTE_NORMAL),Some(VertexAttributeValues::Float32x3(v)) if v.len()==count)
+            || !matches!(mesh.attribute(Mesh::ATTRIBUTE_COLOR),Some(VertexAttributeValues::Float32x4(v)) if v.len()==count)
+            || !matches!(mesh.attribute(Mesh::ATTRIBUTE_UV_0),Some(VertexAttributeValues::Float32x2(v)) if v.len()==count)
+        {
+            return false;
+        }
+    }
+    let inverse = world
+        .resource_mut::<Assets<SkinnedMeshInverseBindposes>>()
+        .add(SkinnedMeshInverseBindposes::from(vec![Mat4::IDENTITY]));
+    let mut seen = Vec::new();
+    for (_, handle) in &entries {
+        if seen.contains(&handle.id()) {
+            continue;
+        }
+        seen.push(handle.id());
+        let mut meshes = world.resource_mut::<Assets<Mesh>>();
+        let mut mesh = meshes
+            .get_mut(handle)
+            .expect("startup preflighted existing mesh; exclusive world transaction");
+        let count = mesh.count_vertices();
+        mesh.insert_attribute(
+            Mesh::ATTRIBUTE_JOINT_INDEX,
+            VertexAttributeValues::Uint16x4(vec![[0; 4]; count]),
+        );
+        mesh.insert_attribute(Mesh::ATTRIBUTE_JOINT_WEIGHT, vec![[1., 0., 0., 0.]; count]);
+    }
+    for (root, _) in entries {
+        // SkinnedMesh.joints is a reference, not a ChildOf parent link. Installed
+        // shader uses this root global * identity INSTEAD of mesh model global.
+        world.entity_mut(root).insert(SkinnedMesh {
+            inverse_bindposes: inverse.clone(),
+            joints: vec![root],
+        });
+    }
+    true
+}
+#[cfg(test)]
+mod standing_identity_tests;
+
 /// Called during world startup, before the first Rapier synchronization.
 pub fn spawn(
     commands: &mut Commands,
@@ -446,6 +540,7 @@ pub fn spawn(
             meshes.add(shin.mesh()),
         )
     });
+    let mut standing_roots = Vec::with_capacity(COUNT);
     for index in 0..COUNT {
         let root = commands
             .spawn((
@@ -492,6 +587,7 @@ pub fn spawn(
                 ActiveCollisionTypes::all(),
             ))
             .id();
+        standing_roots.push(root);
         for (side, hip, knee, thigh, shin) in &rider_legs {
             let thigh = commands
                 .spawn((
@@ -563,6 +659,7 @@ pub fn spawn(
             commands.entity(root).add_child(joint);
         }
     }
+    queue_standing_identity_skin(commands, standing_roots);
 }
 /// Schedule in FixedUpdate after Gameplay and before PhysicsSet::SyncBackend.
 /// This also runs for guests, whose race elapsed is supplied by host snapshots.
