@@ -1,0 +1,65 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": false,
+  "passed": false,
+  "legal_yield_study": true,
+  "cow_motion_study": {
+    "requested": false,
+    "report_present": false,
+    "schema_valid": false,
+    "two_ready_periods_observed": false,
+    "rows_count": null,
+    "errors": null,
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol",
+  "extra_input_outcome": true,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_contact_outcome",
+    "runtime errors or foreign interference"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-yield60-default/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b991128a99c9cd4f28b6cbd6a803d0f9b44736b2b90074ab8b594d793d0c7c43"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-yield60-default/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "56dfdccdb76cf3ee4acc154da2651eb10ea0f218f216d14da9ea6b1d2be37efb"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-yield60-default/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "87f1983079bd5e7458630a0beb372777beb79503b62f1729c1d4237e32123233"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-yield60-default/captures/03-natural-animal-restoration.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b68c6160b7668da546eb32e16e5944eeb73678464218ee00032573234453aa3a"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": true,
+  "recovery_outcome": true
+}

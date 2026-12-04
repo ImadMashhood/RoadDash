@@ -1,0 +1,31 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 06s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 8 tests
+test environment::crossing_motion::tests::actual_patrol_holds_its_clock_then_resumes_one_step_after_physical_obstacle_removal ... ok
+test environment::crossing_motion::tests::actual_prediction_band_stops_cow_before_sweeping_into_current_owned_corpse ... ok
+test environment::crossing_motion::tests::current_full_rotation_sees_an_intermediate_corner_missed_by_both_endpoints ... ok
+test environment::crossing_motion::tests::held_patrol_phase_resumes_from_the_same_authored_step_without_backlog ... ok
+test environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable ... FAILED
+test environment::crossing_motion::tests::real_peer_kinematic_future_is_checked_even_when_its_current_velocity_is_zero ... ok
+test environment::crossing_motion::tests::unexpected_shape_or_current_backend_absence_fail_closed_and_unknown_owner_cannot_be_admitted ... ok
+test environment::crossing_motion::tests::unobstructed_real_crossing_factory_keeps_all_forty_roots_and_old_support_pose_bits ... ok
+
+failures:
+
+---- environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable stdout ----
+
+thread 'environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable' (3076852) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_ecs-0.20.1/src/bundle/info.rs:118:13:
+Bundle (road_dash::game::Rider, bevy_rapier3d::dynamics::rigid_body::RigidBody, (bevy_rapier3d::dynamics::rigid_body::RigidBody, bevy_rapier3d::geometry::collider::Collider, bevy_rapier3d::geometry::collider::ActiveEvents, bevy_rapier3d::geometry::collider::ActiveCollisionTypes, bevy_rapier3d::geometry::collider::Friction), bevy_transform::components::transform::Transform, bevy_rapier3d::dynamics::rigid_body::Velocity) has duplicate components: ["<Enable the debug feature to see the name>"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 768 filtered out; finished in 0.36s
+
+error: test failed, to rerun pass `-p road-dash --lib`

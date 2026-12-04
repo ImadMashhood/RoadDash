@@ -205,9 +205,9 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**292 verified tasks complete; 360 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**293 verified tasks complete; 359 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
-**Current Epic01 checkpoint (2026-12-04 UTC):**30/81 original requirements verified plus two separate regression corrections;51 original requirements remain. Exact frozen0e41463a software checks pass760 application/727 offline,234 core/74 content/22 Python plus required formatting, strict Clippy, debug/release builds and audit. Integrated fixes cover bounded physical NPC retirement, protocol5 authored identity, query-witnessed temporary recovery wait and direction-aware rival escape feedback. The captured-stall physical regression passes; the original native stall replay and fresh all-map controls are pending. Published9d Windows CI failed a quaternion snapshot premise; the local test-only portability correction passes workspace/offline tests and awaits committed CI. Human, animal-contact, matched-performance and other unmet gates remain open. [Exact evidence](docs/testing/epic01-completion/REPORT.md).
+**Current Epic01 checkpoint (2026-12-04 UTC):**31/81 original requirements verified plus two separate regression corrections;50 original requirements remain. Published56add853 has all ten Linux/Windows CI jobs successful. Newer local e07d178a software checks pass786 application/753 offline tests (four ignored each),235 core (one ignored),74 content/22 Python and all required formatting, strict Clippy, debug/release builds, offline compilation and audit. Its source/binary are separately fenced. HILLS-VERGE-ESCAPE-01 now passes its strict current-world native reconstruction. Cow near60 passes; both distinct Cow impact cases remain failed. This closure follows actual native evidence, not software passes. Human, animal-contact, matched-performance and other unmet gates remain open. [Current evidence, exact receipts and historical limits](docs/testing/epic01-completion/REPORT.md).
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 verified correction tickets
 
@@ -229,8 +229,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 292 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 51 open |
+| [00](#part-00) | Completed and verified foundations | 293 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 50 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -263,6 +263,8 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **HILLS-VERGE-ESCAPE-01** Recover Hills rivals stalled outside the opening city carriageway. Reason: Diamond stopped near 831 m with a zero-speed sidewalk plan; part: 01; dependencies: AI-HILLS-CADENCE-01 and swept escape; acceptance: reachable paved escape goal under a blocked sidewalk target and a native replay of the reported stop; verification: authored-track fixture and native replay. [Evidence](docs/testing/hills-herd-verge-tuning/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: authored-track blocked-old-goal/reachable-paved controls and an actual2400-tick native reconstruction pass with933.946411m progress,1415 sustained paved ticks, reentry1113 and zero foreign overlaps/non-support contacts/gaps. Current world/roster retained; actual escape observed. This is one healthy current-world reconstruction, not an exact replay of unrecorded historical crash/contact state. Paved/final images show loaded pavement; approach image does not establish loaded-scene readiness. [Literal acceptance, exact receipts and visual limits](docs/testing/epic01-completion/HILLS-VERGE-ACCEPTANCE.md). Earlier strict failures remain unchanged.
 
 - [x] **RFU-HILLS-03** Add mounted pedestrians who visibly cross western-town streets. Reason: five off-road mounts miss the requested street activity; part:01; dependencies: mounted kinematic contact, town frontage reservations and route timing; acceptance: several grounded deterministic crossings with solid contact and clear storefronts; verification: full-path geometry/collision checks, native crossing views and both-rig recovery. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: all three original mounted crossings have scoped1500-row active/visible current-hoof-clear native cycles (5 independently,6/7 in the failed full-world run), five actual street images reviewed, source path/support/reservation controls and two fresh both-rig solid impact/recovery passes. [Exact mixed-history acceptance and limitations](docs/testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md). The full25-stage mount5 failure remains failed; cow gait, broader cleanup/art/human/performance gates remain open.
 
@@ -890,7 +892,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>51 remaining requirements — expand checklist</summary>
+<summary>50 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -904,7 +906,6 @@ Latest exact frozen0e41463a integrated checks pass760 application/727 offline,23
 - [ ] **CROSS-IMPACT-01** Make live crossing actors and herd cattle crashable with ragdoll response. Reason: crossing cattle were excluded and other actors yielded to mounted bikes; part:01; dependencies: NPC knockdowns, herd contacts and accepted crash recovery; acceptance: solid live actors, both cow and rider fall at speed, mounted cowboy separation, bounded cleanup and signed vehicle carry including 120 versus 60; verification: domain and both-adapter contact tests plus native recovery smoke and full-course review. [Evidence](docs/testing/crossing-impacts-combat/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 
-- [ ] **HILLS-VERGE-ESCAPE-01** Recover Hills rivals stalled outside the opening city carriageway. Reason: Diamond stopped near 831 m with a zero-speed sidewalk plan; part: 01; dependencies: AI-HILLS-CADENCE-01 and swept escape; acceptance: reachable paved escape goal under a blocked sidewalk target and a native replay of the reported stop; verification: authored-track fixture and native replay. [Evidence](docs/testing/hills-herd-verge-tuning/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 - [ ] **AI-SHARED-SCAN-01** Share static obstacle discovery across the race field. Reason: the busy Hills forecast makes hundreds of obstacle sweeps per fixed tick; part: 01; dependencies: RFU-AI-01 and PERF-08; acceptance: one shared discovery scan per active tick with conservative clearance and fewer exact casts; verification: geometry, physical queue and native matched reports. [Evidence](docs/testing/shared-rival-obstacles/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 

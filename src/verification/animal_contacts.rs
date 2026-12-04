@@ -21,6 +21,7 @@ use bevy_rapier3d::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+mod cow_motion;
 mod legal_yield;
 mod phase_bindings;
 mod yield_probe;
@@ -145,6 +146,7 @@ struct Trial {
 }
 pub(crate) fn install(app: &mut App) {
     super::query_warmup::install(app);
+    cow_motion::install(app);
     let name = std::env::var("ROADDASH_NATIVE_ACCEPTANCE").expect("explicit animal case");
     let case = parse_case(&name);
     let out = std::env::var_os("ROADDASH_ANIMAL_OUT")
@@ -257,7 +259,7 @@ pub(crate) fn install(app: &mut App) {
                 .before(crate::world_gen::hills::wildlife::animate)
                 .before(bevy::transform::TransformSystems::Propagate),
         )
-        .add_systems(Last, capture_review);
+        .add_systems(Last, (cow_motion::observe, capture_review).chain());
 }
 fn pose(t: &Transform) -> bevy_rapier3d::rapier::math::Pose {
     bevy_rapier3d::rapier::math::Pose::from_parts(t.translation, t.rotation)
@@ -2572,6 +2574,9 @@ fn finish(world: &mut World, s: &mut Trial) {
         .as_object_mut()
         .expect("report is an object")
         .extend(extra);
+    if let Some(motion) = cow_motion::report(world) {
+        report["actual_cow_motion"] = motion;
+    }
     if let Some(study) = legal_yield::report(world) {
         report["verifier"] = json!("extra-real-input-cow-yield-diagnostic/v1");
         report["original_e_only_16_case_protocol"] = json!(false);

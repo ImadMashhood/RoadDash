@@ -1,0 +1,69 @@
+{
+  "old_source": "8f12e67c",
+  "old_binary": "cffa011198cb56c0aa7b52f0f633b79ecc8893178f31da433460b666634ce34f",
+  "new_source": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "new_binary": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "comparisons": [
+    {
+      "current": "ungated",
+      "old8f": "ungated",
+      "current_sha256": "c7d5a2508a3e352bd209538621fe3e5fce9e0045939bf66bc0d172a7fcfc7bad",
+      "old_sha256": "fc77a53198b31e0b5440bd9fa06b3d023ac9498cf7217eb31bb1efbe82f4baad",
+      "row_counts": [
+        18,
+        18
+      ],
+      "same_ordered_scenario_mode_ids": true,
+      "all_non_timing_fields_equal": true,
+      "both_all_finite": true,
+      "differences": []
+    },
+    {
+      "current": "gated",
+      "old8f": "gated",
+      "current_sha256": "22991a0879cab40b2f98cd0a755cf625e74c420547c647da6b6ad220f26e0709",
+      "old_sha256": "9c903d44d6c0af2810d3a3b94358b18436771670b0779a1f8b504dabeb3617bd",
+      "row_counts": [
+        18,
+        18
+      ],
+      "same_ordered_scenario_mode_ids": true,
+      "all_non_timing_fields_equal": true,
+      "both_all_finite": true,
+      "differences": []
+    },
+    {
+      "current": "ungated",
+      "old8f": "gated",
+      "current_sha256": "c7d5a2508a3e352bd209538621fe3e5fce9e0045939bf66bc0d172a7fcfc7bad",
+      "old_sha256": "9c903d44d6c0af2810d3a3b94358b18436771670b0779a1f8b504dabeb3617bd",
+      "row_counts": [
+        18,
+        18
+      ],
+      "same_ordered_scenario_mode_ids": true,
+      "all_non_timing_fields_equal": true,
+      "both_all_finite": true,
+      "differences": []
+    },
+    {
+      "current": "gated",
+      "old8f": "ungated",
+      "current_sha256": "22991a0879cab40b2f98cd0a755cf625e74c420547c647da6b6ad220f26e0709",
+      "old_sha256": "fc77a53198b31e0b5440bd9fa06b3d023ac9498cf7217eb31bb1efbe82f4baad",
+      "row_counts": [
+        18,
+        18
+      ],
+      "same_ordered_scenario_mode_ids": true,
+      "all_non_timing_fields_equal": true,
+      "both_all_finite": true,
+      "differences": []
+    }
+  ],
+  "performance_claim": false,
+  "scope": "18 ordered JSON lab rows; not every native world/recovery producer or full-state equality"
+}

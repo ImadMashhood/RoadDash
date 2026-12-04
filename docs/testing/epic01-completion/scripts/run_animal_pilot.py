@@ -51,7 +51,11 @@ def main():
     parser.add_argument('--tag', required=True)
     parser.add_argument('--legal-yield-study', action='store_true',
                         help='Explicit extra S2.5m/W/OFF Cow-hit diagnostic; not original E-only matrix coverage')
+    parser.add_argument('--cow-motion-study', action='store_true',
+                        help='Read-only actual Cow gait census in an original Cow near case; original verdict unchanged')
     args = parser.parse_args()
+    if args.cow_motion_study and (args.species != 'cow' or args.mode != 'near'):
+        parser.error('--cow-motion-study is valid only with --species cow --mode near')
     if args.legal_yield_study and (args.species != 'cow' or args.mode != 'hit'):
         parser.error('--legal-yield-study is valid only with --species cow --mode hit')
     if not args.tag or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.' for c in args.tag):
@@ -80,6 +84,8 @@ def main():
     }
     if args.legal_yield_study:
         overrides['ROADDASH_ANIMAL_YIELD_STUDY'] = '1'
+    if args.cow_motion_study:
+        overrides['ROADDASH_ANIMAL_COW_MOTION'] = '1'
     env = {k: v for k, v in os.environ.items() if not k.startswith('ROADDASH_')}
     env.update(overrides)
     command = [str(binary), '--hills', '--smoke-test']
@@ -95,6 +101,8 @@ def main():
         'coverage': ('one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol'
                      if args.legal_yield_study else 'one original actor case from the16-case matrix; not aggregate completion'),
         'legal_yield_study': args.legal_yield_study,
+        'cow_motion_study_requested': args.cow_motion_study,
+        'cow_motion_original_verdict_preserved': True,
         'mode': args.mode, 'speed_kmh': args.speed,
         'human_or_performance_claim': False, 'raw_folder': str(raw),
     }
@@ -222,8 +230,21 @@ def main():
             failures.append('PNG invalid: ' + str(error))
     if record['source_manifest_sha256_before'] != record['source_manifest_sha256_after'] or record['binary_sha256_before'] != record['binary_sha256_after']:
         failures.append('source/binary changed during native run')
+    # The optional census has its own explicit status. It neither promotes nor
+    # fails the original40s near-case contact/clearance/readiness verdict.
+    motion = report.get('actual_cow_motion') or {}
+    motion_schema = motion.get('schema') == 'actual-standing-cow-driver-motion/v1'
+    motion_outcome = bool(args.cow_motion_study and motion_schema
+                          and motion.get('two_periods_observed_ready') is True
+                          and not motion.get('errors'))
     summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
                'legal_yield_study': args.legal_yield_study,
+               'cow_motion_study': {
+                   'requested': args.cow_motion_study, 'report_present': bool(motion),
+                   'schema_valid': motion_schema, 'two_ready_periods_observed': motion_outcome,
+                   'rows_count': motion.get('rows_count'), 'errors': motion.get('errors'),
+                   'original_verdict_preserved': True,
+                   'human_or_performance_approval': False},
                'coverage': record['coverage'],
                'extra_input_outcome': (report.get('extra_real_input_variant') or {}).get('completed'),
                'failures': failures, 'decoded_images': decoded, 'full_matrix_claim': False,

@@ -1,5 +1,9 @@
 //! Explicit arcade collision policy. Units are metres/second, not displayed km/h.
 //! This speed-loss rule is a design choice, not a two-body Newtonian solution.
+/// Existing minimum total world-space source speed for an NPC collision knockdown.
+/// This is NOT relative/normal closing speed or displayed km/h.
+pub const NPC_KNOCKDOWN_SPEED: f32 = 5.;
+
 pub fn retained_speed(rider_speed: f32, object_speed: f32) -> f32 {
     if !rider_speed.is_finite() || !object_speed.is_finite() {
         return 0.0;

@@ -816,6 +816,7 @@ pub fn input(
     }
 }
 
+mod crossing_walkers;
 mod driving;
 mod oriented_escape;
 mod racer_perception;

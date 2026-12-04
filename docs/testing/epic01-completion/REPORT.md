@@ -1,16 +1,39 @@
 # Epic 01 implementation and acceptance
 
-The latest published software checkpoint is `3354d6e3ff06e6e341f77f4b354504ff1379c622`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
+The latest published software checkpoint is `56add853a746eaad26facf2e1f9d8a1316d09c8f`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215). Its [ten-job Linux/Windows CI](published-56-ci/receipt.json) completed successfully; [source equivalence](published-56-source-equivalence.json) binds that published commit to its own frozen0e41463a source and30c537f6 binary.
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
+The newer local e07d178a source is a separate unpublished working-tree checkpoint
+based on56add853. All ten required commands pass across
+[phase1](completion-corrections-attempt06-phase1/checks.json) and
+[phase2](completion-corrections-attempt06-phase2/checks.json):786 application and
+753 offline tests (four ignored in each),235 core (one ignored),74 content and
+22 Python tests, formatting, strict workspace Clippy, debug/release builds,
+offline compilation and audit. The [frozen receipt](completion-corrections-crossing-actors-frozen-binary.json)
+binds1204 files to source manifest
+`e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710`
+and binary SHA256
+`7296af0cd630eb6fae4a8f7b78539342ade8df8b088c3927c87ac96ad349844c`.
+Its HILLS-VERGE-ESCAPE-01 native reconstruction and original Cow near60 pass.
+Both distinct Cow impact protocols remain failed; [four-case evidence](crossing-actors-native-e07/README.md) preserves their independent outcomes. [Verge acceptance](HILLS-VERGE-ACCEPTANCE.md) preserves the exact
+synthetic-state and visual limitations. Published56 CI/local software checks
+alone imply no native acceptance.
+
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **28 are
-verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:290 complete/362 open globally,
-with53 original requirements retained in Part01. The28 are ARCH-001/002/003/007,
-P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011, P01-018, FOOT-SPAWN-01, RFU-RAIL-01/02, RFU-SURF-02 and RACE-TIMING-LINES-01. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
+The five original workstreams partition all81 epic requirements. **31 are
+verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:
+293 complete/359 open globally, with50 original requirements retained in Part01.
+The31 are ARCH-001/002/003/007, P01-003/004/006/007/009/010/011/018,
+AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01,
+HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02,
+RFU-RACE-HEALTH-01, RFU-RIVER-02, FOOT-SPAWN-01, RFU-RAIL-01/02,
+RFU-SURF-02, RACE-TIMING-LINES-01, RFU-HILLS-02/03 and HILLS-VERGE-ESCAPE-01.
+REG-RAGDOLL-01/#68 is a separate verified correction and does not itself
+increase original Epic01 completions. Current counts and ownership agree in
+README, generated PROGRESS/TODO, TASK_PLACEMENT and GITHUB_TRACKING. Historical
+checkpoints below retain their original counts, outcomes and limitations.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -1364,3 +1387,42 @@ before2400 observations/final capture; no gate is relaxed or failed run promoted
 Root reviewed the actual paved-reentry PNG (one image), showing the rival on
 the carriageway. Literal requirement/prefix versus later-contact attribution is
 under independent audit; checklist remains open at this checkpoint.
+
+## Published56 CI and unpublished crossing corrections
+
+Published56add853 completes all ten Linux/Windows jobs successfully in
+[run47273936841](https://github.com/ImadMashhood/RoadDash/actions/runs/47273936841);
+[compact job/step receipt](published-56-ci/receipt.json). This confirms the
+Windows quaternion-test portability repair on published1199-source0e. It does
+not verify later unpublished1204-source changes or hardware/controller approval.
+
+Unpublished1c993ffe focused checks pass235 core,8 Cow query/controller,1 real
+factory gait,3 motion census,11 NPC lifecycle,3 wildlife,8 mounted and13 model
+controls, plus6 walker forecast and all26 original racer controls across
+[attempt04](cattle-walker-focused-attempt04/checks.json) and
+[test-only-census continuation05](cattle-walker-focused-attempt05/checks.json).
+The complete Hills+imported-city factory has12 crossings (9 roadside +3 imported),
+not the draft fixture's9. Original failed attempts remain. The separately
+[observed factory receipt](walker-factory-observed-motion/receipt.json) records
+11520 backend observations,479 measured movement samples:142 reported zero
+kinematic Velocity despite movement,337 reported moving, and1 unknown active
+sample. These are controlled backend observations, not a native avoidance pass.
+
+The [complete attempt05](completion-corrections-attempt05-phase1/checks.json)
+stops at workspace777 passed/1 failed/4 ignored: the unchanged minimal legacy
+walking test lacks the new mandatory clock resource. Subsequent software
+commands/release/native are unrun. SDK review also finds v2 mismatches in raw
+quaternion representation, first-substep timing and non-solving solid contact
+filtering. Reviewed v3 source now follows actual SyncBackend target conversion,
+SDK quaternion/COM interpolation and first-substep/held-target timing, removes
+the solver-group exemption, and preserves clock-free nonCow callers. Sixteen
+controls and full verification are pending; no native promotion or closure.
+
+Private camera instrumentation separately passes typecheck, strict Clippy and
+three actual camera/input controls on instrumented1c base. It has no native/GPU
+or human result and must rebase known Cow blockers before native use. A shared
+Cargo-target stale-cache failure with archive mtimes is retained; the
+[main handoff](shared-target-camera-to-main-handoff.json) refreshes only source
+mtimes with all source bytes unchanged before actual recompilation. No new IDs,
+accepted rig tuning or next major part. Original counts remain30/81 plus two
+corrections,51 remaining.

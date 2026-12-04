@@ -207,6 +207,16 @@ pub(crate) fn attach_pending(
         commands.entity(root).remove::<PendingCow>();
     }
 }
+/// Keep the production collision source's original priority and total-speed
+/// semantics shared with crossing motion: measured BikeState first, Rider next.
+pub(crate) fn rider_impact_velocity(
+    rider: Option<&Rider>,
+    bike: Option<&crate::vehicle::BikeState>,
+) -> Option<Vec3> {
+    bike.map(|b| b.impact_velocity)
+        .or_else(|| rider.map(|r| r.motion_velocity))
+}
+
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn knockdowns(
     mut commands: Commands,
@@ -277,10 +287,8 @@ pub fn knockdowns(
                 })
                 .unwrap_or(source);
             if let Ok((rider, car, v, patrol, bike, t)) = sources.get(source) {
-                let velocity = if let Some(b) = bike {
-                    b.impact_velocity
-                } else if let Some(r) = rider {
-                    r.motion_velocity
+                let velocity = if let Some(v) = rider_impact_velocity(rider, bike) {
+                    v
                 } else if let Some(car) = car {
                     t.rotation * Vec3::Z * car.speed.abs()
                 } else if let Some(path) = patrol {
@@ -290,7 +298,7 @@ pub fn knockdowns(
                 } else {
                     v.map_or(Vec3::ZERO, |velocity| velocity.linear)
                 };
-                if velocity.length() >= 5.0 {
+                if velocity.length() >= rr_core::crash::NPC_KNOCKDOWN_SPEED {
                     let target_mass = npcs.get(target).map_or(56.5, |(_, npc, _, _)| {
                         if npc.kind == NpcKind::Cow {
                             363.0

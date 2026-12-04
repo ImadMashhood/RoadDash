@@ -1,0 +1,86 @@
+{
+  "requirement": "HILLS-VERGE-ESCAPE-01",
+  "fixture": "verge-escape",
+  "baseline": false,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/road-dash",
+  "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+  "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "source_file_count": 1199,
+  "per_case_outer_seconds": 400,
+  "native_maximum_fixed_ticks": 2400,
+  "retry_policy": "none",
+  "source_matches_receipt": true,
+  "binary_matches_receipt": true,
+  "preparation_only": false,
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/road-dash",
+    "--smoke-test"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default",
+  "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default",
+  "runner": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/docs/testing/epic01-completion/scripts/run_verge_acceptance.py",
+    "bytes": 15702,
+    "sha256": "e39e499f8def446cec8bae0a37a126a098f1fa94315b4f85e686a993269f542a"
+  },
+  "frozen_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/docs/testing/epic01-completion/completion-corrections-direction-feedback-local-binary.json",
+    "bytes": 1921,
+    "sha256": "5142033be0e8a6ea4524bf10349950dcf93e9bd4067e51c3e13239d1924cac29"
+  },
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "verge-escape",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/performance"
+  },
+  "started_utc": "2026-12-04T05:23:07.838459+00:00",
+  "passed": false,
+  "failures": [
+    "nonzero_or_missing_native_exit",
+    "completion_marker_missing",
+    "false_or_missing_passed",
+    "false_or_missing_capture_requirements_met",
+    "nonzero_or_missing_nonsupport_contact_ticks",
+    "native_errors",
+    "incomplete_fixed_body_observations",
+    "capture_missing_or_duplicate_bounded-final-progress"
+  ],
+  "native_run": true,
+  "limits": "Synthetic initial-state reconstruction. No historical exact replay, full-course human balance or performance claim. Raw failures remain failed.",
+  "owned_session_pgid": 3059601,
+  "native_exit": 1,
+  "wall_seconds_functional_only": 58.524673865991645,
+  "after_source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "after_binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+  "runtime_errors": [],
+  "captures": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/screenshots/verge-verge-approach.png",
+      "bytes": 60651,
+      "sha256": "b3440e27de689be5974232de8686ff5d81aea5e05eb32b7a45d817842554bce0"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/screenshots/verge-paved-reentry.png",
+      "bytes": 1823282,
+      "sha256": "5620b76d5e101445eaffddf198c2403d6251c43e6e54f848e3a44c1bd887ea10"
+    }
+  ],
+  "original_report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/screenshots/verge-escape.json",
+    "bytes": 231096,
+    "sha256": "0004ddc4a2750d7d7769eeea823a1d508032af74fc109b3918db896462ae7fc2"
+  },
+  "original_native_log": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default/native.txt",
+    "bytes": 936,
+    "sha256": "befdde88bd23f20cbf69ca703f4315a64dd858fa3c4ceda7956f7fb51e6c21f8"
+  },
+  "finished_utc": "2026-12-04T05:24:06.631193+00:00"
+}

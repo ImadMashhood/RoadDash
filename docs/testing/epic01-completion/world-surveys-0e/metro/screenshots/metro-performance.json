@@ -1,0 +1,42 @@
+{
+  "census": {
+    "buildings": 19108,
+    "chunks": 3074,
+    "civic_sites": 14,
+    "collision_triangles": 2697403,
+    "crop_batches": 635,
+    "crop_stems": 147552,
+    "crop_triangles": 885312,
+    "crossing_cars": 58,
+    "farm_cows": 16,
+    "farm_props": 16,
+    "grass_batches": 479,
+    "grass_triangles": 1420398,
+    "grass_tufts": 78911,
+    "parked_cars": 122,
+    "physical_routes": 2,
+    "render_triangles": 5350345,
+    "shoulder_triangles": 19818,
+    "source_collision_batches": 2930,
+    "source_layout_sha256": "36ad931648350ba814849f266f67e6a1d6c4025dcb75e6ee1afe246ed23683f2",
+    "static_collision_batches": 2535,
+    "street_props": 1552,
+    "walking_pedestrians": 480
+  },
+  "limits": "Bounded native wall-frame sample; fifteen racers simulated in farm section, render camera at urban finish; not GPU timing or full-course/hardware certification.",
+  "metrics": {
+    "active_fixed_ticks": 985,
+    "colliders": 4958,
+    "entities": 74079,
+    "fixed_ticks": 1581,
+    "last_gameplay_ms": 3.1699280738830566,
+    "last_physics_ms": 7.841713905334473,
+    "measurement": "bounded wall-clock sample, not GPU timing or a hardware certification",
+    "render_frames": 1582,
+    "target_hz": 60.0,
+    "wall_frame_average_ms": 23.31216812133789,
+    "wall_frame_p95_ms": 28.49335289001465
+  },
+  "p95_target_met": false,
+  "p95_target_ms": 16.7
+}

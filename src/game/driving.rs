@@ -44,6 +44,7 @@ pub fn drive(
         motion_library,
         work,
         mut hills_corridors,
+        mut walker_history,
         clock,
         mut metrics,
     ): (
@@ -56,13 +57,25 @@ pub fn drive(
         Res<crate::animation::Library>,
         Local<crate::ai_work::Work>,
         Local<Option<crate::ai_work::HillsCorridors>>,
+        Local<super::crossing_walkers::History>,
         Res<crate::runtime::SimulationClock>,
         Option<ResMut<crate::diagnostics::Metrics>>,
     ),
     police: Res<crate::police::Police>,
     mut audio: MessageWriter<AudioCue>,
     context: ReadRapierContext,
-    (ground, owned, poses, shapes, crossing_cars, names, soft_targets, fixed_poses, bike_states): (
+    (
+        ground,
+        owned,
+        poses,
+        shapes,
+        crossing_cars,
+        crossing_walkers,
+        names,
+        soft_targets,
+        fixed_poses,
+        bike_states,
+    ): (
         Query<(), With<world::Ground>>,
         Query<&recovery::OwnedBody>,
         Query<&GlobalTransform>,
@@ -83,6 +96,23 @@ pub fn drive(
                 )>,
                 Without<Traffic>,
                 Without<Rider>,
+                Without<crate::world_gen::metropolis::pedestrians::CrossingWalker>,
+            ),
+        >,
+        Query<
+            (
+                Entity,
+                &Transform,
+                &Collider,
+                Option<&Velocity>,
+                &crate::world_gen::metropolis::pedestrians::CrossingWalker,
+            ),
+            (
+                Without<Traffic>,
+                Without<Rider>,
+                Without<ColliderDisabled>,
+                Without<RigidBodyDisabled>,
+                Without<Sensor>,
             ),
         >,
         Query<&Name>,
@@ -276,6 +306,14 @@ pub fn drive(
     } else {
         Vec::new()
     };
+
+    let walker_snapshot = walker_history.snapshot(
+        clock.ticks,
+        dt,
+        race.elapsed,
+        active,
+        crossing_walkers.iter(),
+    );
 
     let mut escape_budget = 1usize;
     let mut escape_parameters = super::oriented_escape::ContactParameters::default();
@@ -685,6 +723,17 @@ pub fn drive(
                         half_width: x.dot(lateral).abs() * half.x + z.dot(lateral).abs() * half.y,
                         half_length: x.dot(forward).abs() * half.x + z.dot(forward).abs() * half.y,
                     });
+                }
+                for walker in &walker_snapshot {
+                    if let Some(proxy) = walker.forecast(
+                        entity,
+                        transform.translation,
+                        r.lane - offset,
+                        forward,
+                        lateral,
+                    ) {
+                        cars.push(proxy);
+                    }
                 }
                 let crossing_proxy_count = cars.len() - main_proxy_count;
                 // Rider-only queues must enter the same predictive planner as

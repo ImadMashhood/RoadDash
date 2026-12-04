@@ -1,0 +1,85 @@
+{
+  "curated_utc": "2026-12-04T05:31:33.214343+00:00",
+  "source_raw": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/output/testing/epic01-completion/verge-direction-feedback-default",
+  "source_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/docs/testing/epic01-completion/verge-native/direction-feedback-default",
+  "no_raw_status_rewrite": true,
+  "original_passed": false,
+  "files": {
+    "README.md": {
+      "bytes": 3975,
+      "sha256": "227076ff48b15ae996e814d7bc9adae2ee361943f9e873763a9ca9f81ee0a1fe"
+    },
+    "diagnosis.json": {
+      "bytes": 9561,
+      "sha256": "4e280e7cbf7e90167d954565f99475da83488a6b09eedef3288d185ecdd052a7"
+    },
+    "frozen-build.json": {
+      "bytes": 1921,
+      "sha256": "5142033be0e8a6ea4524bf10349950dcf93e9bd4067e51c3e13239d1924cac29"
+    },
+    "original-row.txt": {
+      "bytes": 459,
+      "sha256": "aef26c50b6f6003baeb6a5d12dee3d6c894de80a4f588a88a94d48896a8400f8"
+    },
+    "raw/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "6389b9d5aac27a56e028cbec0762ae7bdcaf04f88f764852057f46261f08bbf3"
+    },
+    "raw/native.txt": {
+      "bytes": 936,
+      "sha256": "befdde88bd23f20cbf69ca703f4315a64dd858fa3c4ceda7956f7fb51e6c21f8"
+    },
+    "raw/performance/performance-3059601.jsonl": {
+      "bytes": 389138,
+      "sha256": "82364182ab81d8f6ef6e7f60652a9f92af1836994cbeb2e03af3168435ac18aa"
+    },
+    "raw/screenshots/verge-escape.json": {
+      "bytes": 231096,
+      "sha256": "0004ddc4a2750d7d7769eeea823a1d508032af74fc109b3918db896462ae7fc2"
+    },
+    "raw/screenshots/verge-paved-reentry.png": {
+      "bytes": 1823282,
+      "sha256": "5620b76d5e101445eaffddf198c2403d6251c43e6e54f848e3a44c1bd887ea10"
+    },
+    "raw/screenshots/verge-verge-approach.png": {
+      "bytes": 60651,
+      "sha256": "b3440e27de689be5974232de8686ff5d81aea5e05eb32b7a45d817842554bce0"
+    },
+    "receipt/native.txt": {
+      "bytes": 936,
+      "sha256": "befdde88bd23f20cbf69ca703f4315a64dd858fa3c4ceda7956f7fb51e6c21f8"
+    },
+    "receipt/receipt.json": {
+      "bytes": 4760,
+      "sha256": "4b47e937ae4eda72d5ffd4f3d63c526ac6032365bf9c42a8d178f21d3bfbb5f9"
+    },
+    "receipt/source-files.json": {
+      "bytes": 149188,
+      "sha256": "c6e08ea0c4f96c5d234d10be03ae0b3deefc290dd06b55ad75cf0c4ef33e3b2b"
+    },
+    "receipt/verge-escape.json": {
+      "bytes": 231096,
+      "sha256": "0004ddc4a2750d7d7769eeea823a1d508032af74fc109b3918db896462ae7fc2"
+    },
+    "runner.py": {
+      "bytes": 15702,
+      "sha256": "e39e499f8def446cec8bae0a37a126a098f1fa94315b4f85e686a993269f542a"
+    },
+    "source-boundaries/pins.json": {
+      "bytes": 301,
+      "sha256": "6979c82e25e9744420d222e4a08eaa8c841b736649d653d0c55f14046d781288"
+    },
+    "source-boundaries/src__environment.rs": {
+      "bytes": 51477,
+      "sha256": "2dcce366d5fe56e05196a2f7c5ca3aa3661047c550b59da90f00d8746109b38c"
+    },
+    "source-boundaries/src__game__driving.rs": {
+      "bytes": 84926,
+      "sha256": "d5fb4fc2d182258b387dc26d3232cdc7b8b1b5d5c83a6beb61512748a6165ae5"
+    },
+    "source-boundaries/src__world_gen__metropolis__pedestrians.rs": {
+      "bytes": 15008,
+      "sha256": "9d4d4ce286860627705d8978cdecfaefd5fc5c68378691591b980da6b3f7fa34"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "source": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "binary": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+  "completed_cases": [
+    {
+      "case": "inspect-city",
+      "flags": [
+        "--inspect-world"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 0,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city"
+    },
+    {
+      "case": "inspect-metro",
+      "flags": [
+        "--inspect-world"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 0,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro"
+    },
+    {
+      "case": "inspect-valley",
+      "flags": [
+        "--inspect-world",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/content/world/valley_world_v1.json",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/content/world/building_archetypes_v1.json",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/content/tracks/valley.json"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 0,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-valley"
+    },
+    {
+      "case": "lod-city",
+      "flags": [
+        "--lod-survey"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 11,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-city"
+    },
+    {
+      "case": "lod-valley",
+      "flags": [
+        "--lod-survey"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 11,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-valley"
+    },
+    {
+      "case": "metro",
+      "flags": [
+        "--metro-survey"
+      ],
+      "passed": true,
+      "exit": 0,
+      "before": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "after": {
+        "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+        "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+      },
+      "source_binary_fence_matches": true,
+      "validated_png_count": 14,
+      "images_reviewed": 0,
+      "raw_original_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro"
+    }
+  ],
+  "strict_valley_survey": {
+    "passed": false,
+    "exit": 1,
+    "error": "AssertionError('original process failed')",
+    "before": {
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+    },
+    "after": {
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+    },
+    "source_binary_fence_matches": true,
+    "p95_target_met": false,
+    "wall_frame_p95_ms": 17.611242294311523,
+    "target_ms": 16.7,
+    "resolution": [
+      800,
+      600
+    ],
+    "sections_captured": 15,
+    "images_reviewed": 0,
+    "original_raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley",
+    "png_files_present_in_original_manifest": 29,
+    "png_decoded_by_this_curation": false
+  },
+  "all_six_completed_functional_cases_pass": true,
+  "validated_png_count": 36,
+  "images_reviewed": 4,
+  "performance_or_human_claim": false,
+  "requirement_closures": [],
+  "full_group_passed": false,
+  "images_reviewed_by": "root agent"
+}

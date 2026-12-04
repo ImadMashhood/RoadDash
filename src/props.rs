@@ -247,7 +247,7 @@ pub(crate) fn leased_cow_skin_root(world: &World, member: Entity) -> Option<Enti
     Some(root)
 }
 
-fn cow_scene_ready(world: &World, root: Entity) -> bool {
+pub(crate) fn cow_scene_ready(world: &World, root: Entity) -> bool {
     let Some(scene) = world.get::<WorldAssetRoot>(root) else {
         return false;
     };

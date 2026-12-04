@@ -6754,3 +6754,85 @@ and factory pre-decomposition rotation; compare the actual physical quaternion
 with the exact same-platform GlobalTransform conversion instead of Linux bits.
 No epsilon or placement/shape/support/access relaxation, runtime edit, external
 code intake or Windows hardware claim. Exact regression/CI retest is required.
+
+## ADR274 — Check active cattle motion against physical actor obstructions
+
+2026-12-04 UTC. Actual a556 foreign CollisionEvent starts identify crossing
+herd members reaching selected downed Cow parts and a slow player chassis long
+after the selected initial hit. These are real contacts, not evidence that the
+fixture was invalid. Preserve all failed original verdicts.
+
+Gate only active CrossingCow authored motion using its actual complete backend
+shape, full translation/rotation, canonical prediction/contact skins and current
+enabled/groups/body/ownership identities. Query registered downed parts, slow
+Dynamic rider chassis and both current/authored-next healthy crossing peers.
+Reuse the original exact BikeState-first/Rider-next TOTAL world source velocity
+and5m/s knockdown boundary. Faster sources retain physical collision/knockdown;
+this is not a collider exemption. Unknown geometry fails closed. Legacy Assisted
+kinematics retain their prior control, without an unsupported twist forecast.
+When held, subtract only the skipped authored interval from that actor's existing
+Patrol.phase; no catch-up leap, global-clock/lifetime/force/rig/save/wire change.
+No context/candidate scan is performed for an empty active-Cow cohort.
+
+The private v2 source is reviewed and applied; all nine new controls are still
+unrun. Existing all-rig/source/path/native regressions and unchanged40s cases
+remain required. Held active Cow legs retain original global-time gait and may
+walk in place; no new standing-art or measured performance claim. Root integration
+keeps the prior patrol lint annotation on the function after module insertion.
+
+A separate optional read-only Cow motion census records actual driver roles,
+ready skin binding/joint identities and local/final transforms through the
+existing near-case stream. It changes neither the original trial verdict nor
+physics/camera/input. Bounded rows and unknown/malformed data yield incomplete
+census, not a fabricated gait pass or panic. Full software/native tests remain
+pending. No new requirement ID.
+
+The fresh0e City default smoke remains FAILED. Both distinct captured17-body
+fixtures reject under old placement, current Option wrapper and observed
+adapter on the real query backend. Actual terminal manifolds support a genuine
+own-wreck interlock; support height/normal pass. No safe clear route wrongly
+rejected is established, so do not widen thresholds, add forces or weaken the
+original timeout. This controlled negative does not promote the natural run.
+
+## ADR275 — Observe actual crossing walkers in ordinary rider forecasts
+
+2026-12-04. The failed0e verge reconstruction reaches the paved goal and later
+contacts an actual Roadside crossing pedestrian. Its real CrossingWalker root
+is absent from the existing CrossTraffic/CrossingCow query, while static casts
+exclude kinematics. Do not relabel the original failed2400-tick run or classify
+walkers as vehicles in networking/audio.
+
+Add a separate enabled solid CrossingWalker discovery and one immutable snapshot
+before the rider loop. Use actual compound-collider projected extents and the
+existing350m/4m bounds, planner horizons and lane/support policy. Observe motion
+from adjacent completed fixed-step poses, with full owner generation, matching
+clock/path/trip counters and displacement bounded by existing WALK_SPEED plus
+stored-coordinate rounding. Reported kinematic Velocity may be zero after
+writeback; the unrelated Patrol oscillator is not crossing motion. Nonfinite
+derived velocity is unavailable observation, never a certificate.
+
+For an active crossing with first/stale/zero/teleported/unavailable motion,
+conservatively occupy its authored path union current footprint, expanded by
+actual shape reach. Inactive crossings use their current footprint. Sort full
+identities, prune removed/disabled actors and reuse the same snapshot for every
+rider; no per-rider consumption, source mutation, physics/filter/rig/camera or
+verifier change. Existing vehicle/cow handling stays separate.
+
+The reviewed four-file source is applied; six proposed focused tests, all26
+racer regressions and exact native acceptance remain unrun. No collision-free
+future guarantee, performance claim, requirement closure or new ID. The Cow
+focused attempt02 preserves7 query passes/one test setup failure from duplicate
+RigidBody components; root repairs only test construction by applying Dynamic
+after the existing collision bundle, not changing an expected boundary.
+
+ADR274 pre-native SDK review follow-up: v2 passed its focused controls but does
+not match installed raw-q input and first-substep timing, and solver-group
+mismatch does not suppress solid contact events. Full1c checks also preserve
+the original minimal walking fixture failure from mandatory Time<Fixed>.
+Apply reviewed v3 query-only correction: exact unparented SyncBackend target
+conversion, SDK RigidBodyPosition interpolation, actual fixed substep motion
+then exact held target, collision-event filtering, unsupported soft/parented
+policies fail closed, optional clock dependencies for legacy nonCow callers.
+No actual physics target/parameter is altered. Sixteen tests and native outcomes
+remain pending at application. Dynamic current twist is an observation-based
+forecast, not a guarantee about future forces.

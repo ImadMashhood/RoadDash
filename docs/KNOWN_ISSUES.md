@@ -1741,3 +1741,25 @@ cleanup/recovery/restoration. Predicted shape contact/active finite gap alone
 does not replace its failed criterion; the new method correction is unverified.
 [Acceptance audit](testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md) and
 [failed pilot](testing/epic01-completion/animal-contact-pilot/registered-mount-default/REVIEW.json).
+
+
+2026-12-04 current retained failures on published0e41463a/56add853: the
+original verge case fails at frame1686/progress430.44m, with first contact1794;
+the all-map recovery matrix is7/8, with Citydefault genuinely trapped by its own
+wreck and no proven safe rejected route. These remain failed, without a rescue
+or blanket placement claim. Strict Valley structural p95 is17.611ms at actual
+800×600, above the16.7ms gate; software checks do not close performance.
+New e07d178a Cowguard/Walker native acceptance remains pending at this
+checkpoint, with no retroactive pass for older failures. ADR274/275 retain the
+current implementation decisions; published56 CI and local e07 required checks
+are separate from native acceptance.
+
+2026-12-04 HILLS-VERGE-ESCAPE-01 now passes the fresh strict e07 native
+current-world healthy reconstruction. The earlier0e failure remains failed;
+the missing historical contact/recovery state is not reconstructed exactly.
+Root-reviewed paved/final images show loaded pavement; the blue approach image
+is not loaded-scene readiness proof. Cow native cases remain pending.
+[Exact acceptance and limits](testing/epic01-completion/HILLS-VERGE-ACCEPTANCE.md).
+
+
+2026-12-04 e07 follow-up: strict Hills verge now passes on the new source; earlier failed verdicts remain unchanged. Cow near60 passes, but its separate gait census loses original global readiness after246 rows before two complete periods. Original Cow hit60 has zero recorded foreign contacts and retires physical parts, yet standing restoration remains blocked at40s. Separate real reverse/brake/OFF input permits restoration but records one foreign contact, so both impact verdicts remain failed. No timeout, collision exclusion or recovery admission is relaxed. [Exact native evidence](testing/epic01-completion/crossing-actors-native-e07/README.md).
