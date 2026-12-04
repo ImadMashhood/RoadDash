@@ -1,0 +1,12 @@
+{
+  "status": "REVISION02_SOURCE_FROZEN_BEFORE_COMPILER",
+  "vehicle_tests_sha256": "81703096f5126e058f7ebdaed7224a282aef3397334cde99f8160f978c0b4bb2",
+  "preserved_revision01_vehicle_tests_sha256": "e944590595dd5d09f9f62939908a1f0726377be8f8f8eaddb6c842e68dd1a62c",
+  "dynamic_change": "final signed speed projects actual backend Velocity onto actual horizontal body forward, preserving displacement/fullshape/support/healthy gates",
+  "assisted_change": "new independent diagnostic-only shape query; original Assisted behavior test never rerun",
+  "filters": [
+    "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+    "vehicle::tests::surf03_assisted_same_site_signed_footprint_diagnosis"
+  ],
+  "root_vendor_crates_unchanged_count": 915
+}

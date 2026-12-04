@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 298,
-    "open_requirements": 354,
+    "verified_complete": 299,
+    "open_requirements": 353,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 38
+    "completed_in_epic01_pass": 39
   },
   "work_packages": [
     {
@@ -30,7 +30,6 @@
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
         "FEEL-DOWNED-01",
-        "AI-METRO-01",
         "PERF-START-01",
         "RFU-ENGINE-02",
         "RFU-ENGINE-03",
@@ -154,7 +153,8 @@
         "V2-01-007",
         "RFU-MOUNT-03",
         "RFU-MOUNT-01",
-        "RFU-MOUNT-02"
+        "RFU-MOUNT-02",
+        "AI-METRO-01"
       ]
     },
     {
@@ -877,11 +877,6 @@
       "package_key": "epic/01"
     },
     "AI-HARD-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "AI-METRO-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6481,6 +6476,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-04",
       "evidence": "docs/testing/epic01-completion/standing-identity-main-c801/ROOT_ACCEPTANCE.md"
+    },
+    "AI-METRO-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/metro-flow-c801/ROOT_ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [

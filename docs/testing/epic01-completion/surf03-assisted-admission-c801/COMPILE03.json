@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ],
+  "exit_code": 0,
+  "seconds": 84.43339323997498,
+  "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/compile-attempt03.jsonl",
+  "sha256": "989e96634ae8296a929d4e658588d7d06c851d70cf809efe80c07cf94c5c5015"
+}

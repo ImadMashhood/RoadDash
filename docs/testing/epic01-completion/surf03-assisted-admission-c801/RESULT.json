@@ -1,0 +1,227 @@
+{
+  "status": "STAGE_A_QUALIFICATION_FAILED_NO_PROMOTION",
+  "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_git_head_observed_docs_only": "bad3f61634717abea87cfaf767fa83812ddfba87",
+  "root_canonical_input_count": 1209,
+  "root_canonical_mismatches": [],
+  "root_vendor_crates_count": 915,
+  "root_vendor_crates_mismatches": [],
+  "shared_asset_art_files": 4487,
+  "shared_asset_art_mismatches": [],
+  "overlay_test_source_sha256": "e944590595dd5d09f9f62939908a1f0726377be8f8f8eaddb6c842e68dd1a62c",
+  "overlay_cargo_lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "compiler_attempts": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/source",
+      "environment_override": {
+        "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target"
+      },
+      "started": 1796396076.429997,
+      "status": "COMPILE_FAILED",
+      "preparation_sha256": "86f1f256b9d3ddef6a6309c5a02c0a7b93446b00ada6769df7117d7626a67c67",
+      "pid": 3380806,
+      "exit_code": 101,
+      "seconds": 24.832467475091107,
+      "log_sha256": "5c9f1beae5b855f13f21f92ab576ac895c053b10cf1af5d82b1e07edc9597336"
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 0,
+      "seconds": 135.38711142539978,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/compile-attempt02.jsonl",
+      "sha256": "4f670116f0031098890875396283f40981e3e1ed01cba829b014efdfffc19f78"
+    }
+  ],
+  "test_results": [
+    {
+      "label": "dynamic",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-tests",
+        "--exact",
+        "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "seconds": 23.466443061828613,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/dynamic-actual-once.txt",
+      "log_sha256": "67f90286f63e2e9b334ecb292e28084463f74a95f9bbc366266a7481ac025333",
+      "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/actual-once/dynamic.json",
+      "receipt_sha256": "014efe5f35663c6880f66ebd3c17fef1179e52efad230c903adb53abfc8131c3",
+      "binary_sha256_before_after": true
+    },
+    {
+      "label": "assisted",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-tests",
+        "--exact",
+        "vehicle::tests::surf03_stage_a_assisted_same_10740",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "seconds": 14.094611406326294,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/assisted-actual-once.txt",
+      "log_sha256": "f431cf756519275014e58c1d315caa444b7cf95ed8f42dbacc3ffe2f03df6805",
+      "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/actual-once/assisted.json",
+      "receipt_sha256": "364ce9a5622c2fc1e10c79c6ad58da51f794154498922bc033faa60b4acd6def",
+      "binary_sha256_before_after": true
+    }
+  ],
+  "dynamic": {
+    "raw_test_verdict": "FAIL_0passed_1failed_813filtered",
+    "actual_ticks": 360,
+    "all_actual_ecs_backend_geometry_and_healthy_rows_valid": true,
+    "ecs_signed_displacement_m": -11.912473678588867,
+    "backend_signed_displacement_m": -11.912473678588867,
+    "body_length_m": 2.0999999046325684,
+    "final_controller_speed_unsigned": 2.54498553276062,
+    "final_actual_motion_dot_original_horizontal_heading_mps": -2.49741951122684,
+    "new_fixture_invalid_assumption": "Rider.speed<0 conflicts with production vehicle.rs512 horizontal magnitude; preserved failed assertion and no rerun",
+    "scope": "Observed same-site downhill back-out; raw test FAIL, not SURF closure/uphill/native/human evidence"
+  },
+  "assisted": {
+    "raw_test_verdict": "FAIL_0passed_1failed_813filtered",
+    "status": "initial_geometry_rejected",
+    "reverse_ticks": 0,
+    "admission": {
+      "actual_short_rays": [
+        {
+          "entity": 4294966940,
+          "existing_suspension_compression": 4.172325134277344e-07,
+          "normal": [
+            0.0829928070306778,
+            0.9846897721290588,
+            -0.15329137444496155
+          ],
+          "normal_alignment": 0.9899205565452576,
+          "origin": [
+            -379.2681579589844,
+            104.99488830566406,
+            9412.7841796875
+          ],
+          "toi": 0.8999995589256287,
+          "z": -0.7799999713897705
+        },
+        {
+          "entity": 4294966940,
+          "existing_suspension_compression": -0.0009710192680358887,
+          "normal": [
+            0.08255361020565033,
+            0.9849175810813904,
+            -0.15206009149551392
+          ],
+          "normal_alignment": 0.9900550842285156,
+          "origin": [
+            -378.59027099609375,
+            105.15189361572266,
+            9414.1796875
+          ],
+          "toi": 0.900970995426178,
+          "z": 0.7799999713897705
+        }
+      ],
+      "actual_two_wheel_support": [
+        {
+          "normal": [
+            0.0829928070306778,
+            0.9846897721290588,
+            -0.15329137444496155
+          ],
+          "normal_alignment": 0.9899205565452576,
+          "overhead_origin": [
+            -379.2681579589844,
+            134.32821655273438,
+            9412.7841796875
+          ],
+          "required_neutral_root_y": 104.17796325683594,
+          "support": [
+            -379.2681579589844,
+            104.09488677978516,
+            9412.7841796875
+          ],
+          "support_entity": 4294966940,
+          "z": -0.7799999713897705
+        },
+        {
+          "normal": [
+            0.08255361020565033,
+            0.9849175810813904,
+            -0.15206009149551392
+          ],
+          "normal_alignment": 0.9900550842285156,
+          "overhead_origin": [
+            -378.59027099609375,
+            134.4852294921875,
+            9414.1796875
+          ],
+          "required_neutral_root_y": 104.17699432373047,
+          "support": [
+            -378.59027099609375,
+            104.25092315673828,
+            9414.1796875
+          ],
+          "support_entity": 4294966940,
+          "z": 0.7799999713897705
+        }
+      ],
+      "full_actual_factory_overlap_entities_max8": [
+        4294966940
+      ],
+      "proposed_pose": {
+        "position": [
+          -378.8896484375,
+          104.17796325683594,
+          9413.5634765625
+        ],
+        "rotation": [
+          -0.04910442978143692,
+          0.22379492223262787,
+          0.01129040215164423,
+          0.9733330607414246
+        ]
+      },
+      "rest_toi": 0.8999999761581421,
+      "sampled_pose": {
+        "position": [
+          -378.8896484375,
+          103.51129913330078,
+          9413.5634765625
+        ],
+        "rotation": [
+          -0.04910442978143692,
+          0.22379492223262787,
+          0.01129040215164423,
+          0.9733330607414246
+        ]
+      },
+      "scope": "Geometry-only initial setup proposal; no reverse, force, continued Y override, changed shape/filter/margin or runtime policy",
+      "status": "initial_geometry_rejected",
+      "unchanged_short_ray_max_toi": 1.35
+    },
+    "interpretation": "Actual factory collider intersects current Ground at wheel-rest-derived root; no first-tick reburial or reverse behavior observed; no correction/fallback attempted"
+  },
+  "no_negative_site_execution": true,
+  "no_main_source_mutation": true,
+  "no_native_or_gpu": true,
+  "no_production_change": true,
+  "no_task_closure": true,
+  "no_retry": true,
+  "target_owner_release": "All own Cargo/test processes exited; main owner must refresh own source mtimes before reuse",
+  "completed_unix": 1796396567.2765987
+}

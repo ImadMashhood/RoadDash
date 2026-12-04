@@ -1,0 +1,32 @@
+[
+  {
+    "label": "dynamic",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-revision02-tests",
+      "--exact",
+      "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "seconds": 23.9767062664032,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/dynamic-revision02-once.txt",
+    "log_sha256": "3a71b4d8991ad96ce1b0e7602a315023f8247f7cb1932f0307bf77c9a169c000",
+    "binary_sha256_before_after": true
+  },
+  {
+    "label": "assisted-geometry",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-revision02-tests",
+      "--exact",
+      "vehicle::tests::surf03_assisted_same_site_signed_footprint_diagnosis",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "seconds": 16.102733373641968,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/assisted-geometry-revision02-once.txt",
+    "log_sha256": "e997d512c8a67e438f0e16c23c5c6ade1c6ec0c6eb49523c7d974c9538d2560c",
+    "binary_sha256_before_after": true
+  }
+]
