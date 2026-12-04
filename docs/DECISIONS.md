@@ -6591,3 +6591,34 @@ fresh native outcomes remain pending. A newly added factory JSON assertion's
 premise was corrected to the retained exact f32 values rather than changing
 physical geometry; original failed receipts remain. No checklist closure,
 performance result, universal route safety or native success is claimed.
+
+## ADR270 — Reuse a ready Cow skin through physical knockdown
+
+2026-12-03. The frozen b48 world observer loses scene readiness at the
+city650 capture: a new CowA2 skin root appears Loading between request417 and
+ack419. Source inspection and census361→421 support a fresh Cow14 ragdoll
+attachment, not a proven LOD swap (skin_lod1 is this model's initialLOD0).
+All eight current Cow GLBs share exact ten-joint frames/inverse binds.
+
+Integrate a narrowly validated cosmetic lease of the already ready scene,
+retaining its root, WorldAssetRoot, WorldInstance and currentLOD. Retarget only
+the visual interpolation drivers; detach the cosmetic root from retiring body
+hierarchies and restore its original parent/binding before standing render.
+Generation/scene/body-map validation fails closed, with orphan cleanup and a
+non-authoritative owner→root lookup preserving original NPC/torso geometry
+attribution. Existing visibility, loaded-mesh and global readiness gates remain
+unchanged. No accepted physical specs, body parts, forces, save/protocol or NPC
+standing admission changes. Legacy/no-ready callers retain the original fresh
+presentation path; that is not claimed to repair their readiness.
+
+The separate standing actor LOD replacement issue remains open. Four real
+WorldAsset/WorldInstance App regressions pass, including bothLOD identities,
+exact-instance restoration, physical snapshots, invalid joints/foreign drivers
+and owner generation cleanup. Full software checks pass735 app/706 offline,
+221 core/74 content/22 Python. Frozen8f12/cffa native execution observes22
+actual GLB leases and19 matching original-instance restore-queued events, with
+zero legacy fresh fallbacks. All40 screenshot acknowledgements retain readiness.
+The original25-stage plan remains FAILED solely on mount5 inactive/cycle gates;
+no full-world, universal cleanup, performance or human approval follows.
+[Native receipt](testing/epic01-completion/world/cow-lease-full-plan/lease-lifecycle-summary.json).
+No new task ID follows from this presentation correction.

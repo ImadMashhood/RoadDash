@@ -1,0 +1,1 @@
+Initial wrapper preparation failed before spawning a child because the fresh overlay lacked output/testing. The parent directory was created and the complete unchanged plan was launched once under a fresh tag. The real native run exits1 with mount5 failures, preserved here.

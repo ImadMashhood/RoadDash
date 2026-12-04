@@ -321,6 +321,9 @@ fn drawable(world: &World, roots: &[Entity]) -> bool {
         if seen.len() > 4096 {
             return false;
         }
+        if let Some(leased) = crate::props::leased_cow_skin_root(world, e) {
+            stack.push(leased);
+        }
         if let Some(c) = world.get::<Children>(e) {
             stack.extend(c.iter());
         }

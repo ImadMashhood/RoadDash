@@ -2748,3 +2748,29 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
   RFU-SURF-02 against original technical criteria; counts289/363,27/81+two
   corrections/54remaining. Separate human/performance gates remain open.
   Fresh integrated native matrix is pending; no new task IDs.
+
+
+## 2026-12-03 — Epic01 ready Cow scene reuse and city acceptance
+
+ADR270 leases a validated ready original Cow scene to the existing physical
+visual drivers and restores the original binding before standing render,
+preserving root/scene instance/currentLOD and accepted physics/standing
+admission. Four actual engine scene-spawner controls and full frozen8f12
+checks pass735 app/706 offline,221 core/74 content/22 Python plus required
+builds/lint/audit. Original fixture reflection/API negatives are retained.
+Fresh original25-stage native execution reaches all25 and40 ready acknowledged
+captures,22 actual Cow leases/19 same-instance restoration queues/zero fresh
+fallbacks, but still FAILS mount5 inactive/full-visible-cycle criteria. Six
+actual city PNGs were technically reviewed; no all40/human/performance claim.
+
+RFU-HILLS-02 meets its original technical city furnishing/walking/crossing
+criteria using actual unchanged producer/placement evidence, active ordinary
+walkers, a genuinely completed imported crossing and current city captures.
+Its separate HILLS05 density/full-course balance and all mounted/cow/hoof/AI
+performance/human gates remain open. All652 IDs are retained:291 verified/361
+open globally,29 original Epic01 plus two corrections,52 original remain.
+No new task IDs, imported media/dependencies, physics tuning or next-part work.
+The valid private controller study preserves direct/R8 contact negatives and
+R16/R32 constant-heading positives without claiming production handoff.
+Actual Cow post-remount diagnostic remains read-only, not a yield approval.
+[Exact receipts and limitations](testing/epic01-completion/REPORT.md#frozen8f12-ready-cow-skin-and-complete-world-observations).

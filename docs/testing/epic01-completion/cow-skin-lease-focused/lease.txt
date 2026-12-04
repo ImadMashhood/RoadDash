@@ -1,0 +1,34 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 43s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 4 tests
+
+thread 'props::cow_lease_tests::owner_destruction_retires_detached_skin_without_index_reuse_rebind' (2967754) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_world_serialization-0.20.1/src/world_asset_spawner.rs:635:35:
+world contains the unregistered type `<Enable the debug feature to see the name>`. consider reflecting it with `#[derive(Reflect)]` and registering the type using `app.register_type::<T>()`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'props::cow_lease_tests::foreign_downed_driver_and_actual_unprepared_normal_mesh_decline_lease' (2967752) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_world_serialization-0.20.1/src/world_asset_spawner.rs:635:35:
+world contains the unregistered type `<Enable the debug feature to see the name>`. consider reflecting it with `#[derive(Reflect)]` and registering the type using `app.register_type::<T>()`
+
+thread 'props::cow_lease_tests::real_ready_instances_both_lods_retarget_restore_without_scene_or_physical_mutation' (2967755) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_world_serialization-0.20.1/src/world_asset_spawner.rs:635:35:
+world contains the unregistered type `<Enable the debug feature to see the name>`. consider reflecting it with `#[derive(Reflect)]` and registering the type using `app.register_type::<T>()`
+
+thread 'props::cow_lease_tests::instance_not_spawned_and_actual_corrupt_joint_are_rejected_without_detach' (2967753) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_world_serialization-0.20.1/src/world_asset_spawner.rs:635:35:
+world contains the unregistered type `<Enable the debug feature to see the name>`. consider reflecting it with `#[derive(Reflect)]` and registering the type using `app.register_type::<T>()`
+test props::cow_lease_tests::foreign_downed_driver_and_actual_unprepared_normal_mesh_decline_lease ... FAILED
+test props::cow_lease_tests::owner_destruction_retires_detached_skin_without_index_reuse_rebind ... FAILED
+test props::cow_lease_tests::real_ready_instances_both_lods_retarget_restore_without_scene_or_physical_mutation ... FAILED
+test props::cow_lease_tests::instance_not_spawned_and_actual_corrupt_joint_are_rejected_without_detach ... FAILED
+
+failures:
+
+failures:
+    props::cow_lease_tests::foreign_downed_driver_and_actual_unprepared_normal_mesh_decline_lease
+    props::cow_lease_tests::instance_not_spawned_and_actual_corrupt_joint_are_rejected_without_detach
+    props::cow_lease_tests::owner_destruction_retires_detached_skin_without_index_reuse_rebind
+    props::cow_lease_tests::real_ready_instances_both_lods_retarget_restore_without_scene_or_physical_mutation
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 735 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`

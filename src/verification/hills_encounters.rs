@@ -715,6 +715,9 @@ fn group_geometry(world: &World, root: Entity, detailed: bool) -> (GeometryStatu
             status.hierarchy_bound_exceeded = true;
             break;
         }
+        if let Some(leased) = crate::props::leased_cow_skin_root(world, e) {
+            stack.push(leased);
+        }
         if let Some(children) = world.get::<Children>(e) {
             stack.extend(children.iter());
         }

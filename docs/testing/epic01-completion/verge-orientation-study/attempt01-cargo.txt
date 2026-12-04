@@ -1,0 +1,12 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0583]: file not found for module `controller_study_private`
+    --> src/verge_acceptance.rs:1157:1
+     |
+1157 | mod controller_study_private;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: to create the module `controller_study_private`, create file "src/controller_study_private.rs" or "src/controller_study_private/mod.rs"
+     = note: if there is a `mod controller_study_private` elsewhere in the crate already, import it with `use crate::...` instead
+
+For more information about this error, try `rustc --explain E0583`.
+error: could not compile `road-dash` (lib test) due to 1 previous error

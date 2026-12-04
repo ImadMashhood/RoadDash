@@ -1193,3 +1193,68 @@ No checklist closures/new IDs:290 complete/362 open,28 original Epic01 plus two
 separate corrections,53 original requirements remain. Epic01 is not complete.
 
 Large newly added raw-copy JSON reports are preserved byte-for-byte in adjacent deterministic `.json.gz` archives; explicit `.json` indexes retain original verdict fields and hashes. [Archive inventory](LOSSLESS_EVIDENCE_ARCHIVES.json). Frozen originals, failures and images remain unchanged.
+
+
+## Frozen8f12 ready Cow skin and complete world observations
+
+The published7b1afd7b checkpoint contains the bcf7 integrated furnishing/brake
+changes and all eight near-pass cases. Its original frozen3354 sixteen-case
+matrix remains4PASS/12FAIL; eight later near passes do not turn hit failures into
+a passing refreshed matrix.
+
+The new uncommitted1194-source manifest
+`8f12e67c05d670e6ecabc62bb6486225e4a809c0203f8e7728624a5568cd884b`
+and release binary
+`cffa011198cb56c0aa7b52f0f633b79ecc8893178f31da433460b666634ce34f`
+pass all required commands:735 application/706 offline tests (four ignored
+each),221 core (one ignored),74 content and22 Python; formatting, strict
+Clippy, debug/offline/release builds and audit. [Phase1](cow-lease-integrated-checks-phase1/checks.json),
+[phase2](cow-lease-integrated-checks-phase2/checks.json), [frozen source/binary](cow-lease-frozen-binary.json).
+Only presentation attachment changes: a strictly validated ready original Cow
+scene is leased to existing physical visual drivers, then restored before
+standing rendering. Physical specs, ownership, forces and actual restoration
+clearance remain unchanged. Four actual WorldAsset/WorldInstance App tests
+assert bothLOD root/instance identity, displayed joints, retired-body ordering,
+physical snapshots and fail-closed ownership/readiness negatives. Initial
+fixture-only reflection/audit failures are retained in their separate receipts.
+
+The unchanged original25-stage observer now reaches every stage and captures40
+acknowledged PNGs, all ready through acknowledgement, with no runtime ERROR.
+It **still exits1/FAIL** because mount5 becomes inactive and misses its full
+active visible cycle (1081 gap frames). Mount6/7 each have1500 uninterrupted
+active rows and both crossing directions; their positives do not erase the
+mount5 failure or establish full hoof/art acceptance. All prior failures remain.
+Actual production GLB debug evidence records22 leases and19 restoration queues
+with matching full owner/root/scene/WorldInstance/LOD, zero fresh fallback
+branches; three leases remain active at observer exit. Queued restore is not a
+separate post-render observation. No LOD-swap claim is made: the old city650
+failure involved fresh knockdown attachment. [Whole run and preserved verdict](world/cow-lease-full-plan/summary.json),
+[exact lifecycle witnesses](world/cow-lease-full-plan/lease-lifecycle-summary.json).
+
+All40 PNGs decode. Root actually inspected six: city250/650/1300 and walkers
+016/017/375. Street views show retained building facades, lamps, bins/planting
+and walkers on/across the street; this is technical visual inspection, not
+human art/feel approval or review of every image. Raw native geometry, census,
+4500 mounted crossing rows and hoof identities are preserved with SHA256 and
+lossless archives. Initial wrapper preparation lacked the fresh overlay's
+output/testing parent and failed before any child launch; the parent was
+created and the unchanged complete plan ran once under a fresh tag.
+
+The separate actual-controller study now has a valid warm-up: direct steering
+and R8 collide, while constant-heading R16/R32 travel22m healthy and supported.
+These private diagnostic positives do not certify point-goal handoff or a
+production escape policy. Earlier invalid setup attempts stay invalid; no
+controller helper remains in main. [Study and exact source fences](verge-orientation-study/).
+The real-input Cow yield driver and integrated oriented-escape candidate remain
+private/unverified; neither is a passing gameplay correction. No new task IDs.
+
+
+RFU-HILLS-02 is now **verified within its original technical city scope**.
+Actual206 furnishing identities/coverage/static/access, unchanged source
+buildings and paths, eleven active solid walkers, a completed imported crossing,
+all17 city capture acknowledgements and six actual street-image reviews support
+this closure. The later density/full-course review belongs to RFU-HILLS-05.
+[Scoped acceptance and precise limitations](hills-furnishing-correction/ACCEPTANCE.md).
+All652 IDs retained:291 verified/361 open globally;29 original Epic01 plus two
+separate corrections,52 original requirements remain. Full-world failure, all
+other hit/hoof/AI/human/performance gates and original failed evidence remain.

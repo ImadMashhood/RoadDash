@@ -182,8 +182,7 @@ fn attach_cow(commands: &mut Commands, art: &Art, bodies: &[Entity], appearance:
         }
     }
     if let (Some(props), Some(name)) = (&art.props, appearance) {
-        let skin = props.skin(commands, props.named(name), &drivers);
-        commands.entity(bodies[0]).add_child(skin);
+        crate::props::cow_skin_or_lease(commands, props, name, bodies, drivers);
     }
 }
 pub(crate) fn attach_pending(
