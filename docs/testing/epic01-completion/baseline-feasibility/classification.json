@@ -1,0 +1,2045 @@
+{
+  "inspection_date": "2026-12-03",
+  "scope": "Read-only Git/source/asset-format inspection. No build, runtime, GPU or performance claim. HEAD snapshot only; later working-tree changes are excluded.",
+  "current_snapshot": "b35f1f0153622458f0b072701f8c209758253ff4",
+  "comparisons": [
+    {
+      "base": "3732f179c6885e848960d3a5424e08a34ad27650",
+      "entries": [
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/far_facades/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "eba29b8e687619fc9be01eb155bea3d90cc0f88a",
+          "current_git_blob": "eb76e826bb2acf9dbfa1a6907f8af179c3f94583"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip0.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip0.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "eb68e89cd4169fb4b432be1a63c021cf91ac714a",
+          "current_git_blob": "e39fbce3e09f8c457cb6596a694227e523198377"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip1.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip1.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "ece01802ebf27c9335798acda099df0152223334",
+          "current_git_blob": "6ed824aefae9385da8ba11473ff2cea0e5f80843"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip2.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip2.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "9047b205054fb30701c3f17ac12823e8b297c549",
+          "current_git_blob": "f3aa23a3fae053d6787703ef876659bca51152c2"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip3.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip3.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "1a1b225adc45dce43a24031cbb3ce8e82f8f31ed",
+          "current_git_blob": "b4bfdddf4e0f9e052cf24582e58cbb8c46da018b"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip4.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip4.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "4732949068e923bca1252e71a11860f72bf93087",
+          "current_git_blob": "2619e496d99b5dcdad3c08df88aaebb1356e0bc3"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip0.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip0.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "5d70b9f9f667f7a6f69de3f03219f9e3b530449a",
+          "current_git_blob": "0f208d9e8235d563475494f72d905a13d72e3cad"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip1.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip1.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "322444fc5a98dac4586e412988f5b0370fee435c",
+          "current_git_blob": "fdce9c569f4ece032cef61f30566efb93159ee6b"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip2.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip2.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "3284726ea7c983a34fb8b63780ed58a70f3b0638",
+          "current_git_blob": "92cfbd344f533338157df093d899652f73635f2e"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip3.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip3.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "f5bf6a33fb07ddd5cd27eddeacacfee1a3243be7",
+          "current_git_blob": "53994da5e3d14f7a056c7bac15c28c86ebd8a0ac"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip4.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip4.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "91f59e85612218df2067b7db237ce9f57cd0ef28",
+          "current_git_blob": "10e83a3d40a84c3d7cfed5e63cb3f6af1cd8d2a7"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod0.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod0.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "735318cd5aa66715917ffe6be932a08d68bef5d4",
+          "current_git_blob": "6b4a8885ce4189e96a8875ca2455cb67026f80c8"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod1.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod1.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "6eabfa707043446b7c3eba01de003810de48e321",
+          "current_git_blob": "494083d08398c76798e188046b1016780c9f6fb6"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod2.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod2.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "09787779ed73fceb2eb2cfd006ca7cae9d1ef3a2",
+          "current_git_blob": "03ba9b98751de150dc84f608770b626c0b12194d"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/front_modules/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "f0093b6a276584b9aac3d7ba8d63a969dccd1386",
+          "current_git_blob": "16d7032ef2e08945669d072a86e0872f9cbf9521"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod0.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod0.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "bf3bdd0eeac5c369efdfe2d473943f1c9ab5a08d",
+          "current_git_blob": "bfc64964dd2d29f179076e48cf70059a75405796"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod1.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod1.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "6dbe165dbcb68b845c0771268a20d665471ea9ff",
+          "current_git_blob": "22b1ac607d573299f2238a9864b2d5bb8c95acf9"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod2.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod2.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "8183fbcc680cfeb08ccecf808b4f32ff912aed3a",
+          "current_git_blob": "13b9f875ed8488a0284a26c1c18f6f6797032ec5"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "5e78df44b5a824ef8e5489399e4c661179d0029d",
+          "current_git_blob": "1c3b539cae2591f9a10bb8c27817dacc35ad2fd5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "art/experiments/hills-asphalt.ptex",
+          "category": "offline_authoring_experiment",
+          "old_git_blob": null,
+          "current_git_blob": "69449681f65c7c0ffadf273ae2b790276bc30b26"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/air_brake.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c7cbe584cabfb2073911b54ac57c328136a37946"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/fabric.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d7953037e41f99fe273b071173760095ddf65c62"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/gravel.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "14e7cc4beb7a0b1ed05f2f251d82f333b718c87d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/idle.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "e480815d125e48f07f083331ad9f607a3bb09297"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/punch.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d29e563a0b5c1f67e885e8a2b1b0366349afe1b4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/rev.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "277954c05142aab463acc5ab69383f5ff1280d48"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/skid.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "cf698499aa0ec6fed59908165eea5904ad4dca28"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "52c72e50e4b36388fba98eaf8824634d75881a20"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-high.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4bf5db2982e91b349203131c3787d5aa11d449d6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-low.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "bc23b94b19a39fee7562014e8d08b73bec7fa3ca"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/crash.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "5f4b75ee1d6312f6d79199041dfa40c11ca8477a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/footstep.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "a7493d45d3c97054e3a46e3b163970a23a059f76"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/kick.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "63d20fb047d5278d9a0bc1a5178d8d01274e7aa7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/land.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "87f26c665b29a0b82ab0248935e22ba39979b2d1"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/punch.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "67d27d4fe80a07fc557e350ca82e62c517c9c0db"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/river-splash.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "8b02c8fe5d3fce59d9703fb3c014f48ccde1c82a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/runover.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "0efd89f51bd37d4cd72bf304b13ce81bb4d7d4b9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/runover_bike.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "89849b3ca4446c1819d1c149de014f26ab49b430"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/town-shot.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "bfecf8219f71801202714f94be33c5b9b0a2aa2b"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/weapon.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "50f4d66e2da5b51ef7195c25afbe00e706992776"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/whiff.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "190a2ee63afcd76a3554ef2559fcda99d8588e12"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/city.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "798c74dc72e491e61157e8a934b7014a89d0b096"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/countdown.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "0226aed7ee5470750710c75d1540a639db31b753"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/desert.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "3fd89ad84fcade886e550ab8b95926984c22c455"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/farm.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "3a4a37daff48e8eb53d7658e2bda1f33783d8774"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/finish.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "aa4662a3321fa8ff1f3eeae1f7640a970c030571"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/horn.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4f1f0bbf5ed6b2fde429529e60c0837f30921ee6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/siren.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "16e32f8713d723f110840e6c3f2d2b6cf269c334"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/steam.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "226cb45a7fd0bab50bc6aaf14876a8817bffe936"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/wind.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c788c8a9d4d733bd155c4beec1fa6cfe0f8a8d87"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "e2b4daba3940db18e03085a0a80e79948fc4027f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c161382d6591b71e61654b0b3ebba1503b10f7d6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "40caa6e8122580eb469f12ed8d955729c1955831"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "faafb20165b94162c8815b1ea4a5f6ef47d828d5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "ed4cef1854f98d038492d979d578713d9149dec0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "2d530dcc2c387e48135d424d3cf991ca97d15cc4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "10c74394190595a7265409ba54383e525afe256f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "b02240b46f232a8dc8da7d7608222ae9943b7d0d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "26025f8659f8327d85703055e73231285a593d3c"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "ec892e9a70f2a3bf989016afc58f26a98c75b450"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "83ae7beea3e9d839d03cf29e2aaf444f5a093966"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4116c2dc52bb9a4365b7fcbcf1a7668221af8bdc"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "533c277aa96831148483ec16e28c83b8f4698685"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4111483ec08ab7e56279ecf79b9c9e080201c7de"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "76fed9eb0a9e490dcd660b2bcc99f8603c1783e6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "309e6785344a6e93be3b3bdb7772310b4c1a43ae"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "f88c8c049546f96bcc09b9f91720e3b9d03be8e7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "50fbb92d161e320358e46f1b74abccd8363afcc9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4b951b8f575b8f16a85c87bf778a5b49afe72fbd"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "55a09d83e97aeb973e46010225c762e3500ecda8"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "be15518f7b36726fe11801d3012571672b17dd26"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "b8478a7ea3924b6dbad511b238059ec0f9d656f0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "655070fa225c31e6ab45441ac547e81e92b9c2ef"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "f6e5c08a48a50421ad873637ec9051c6d767e94e"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "5018b903aeedff57050ec75130a2e7d182896405"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "a5f5b50511db9bc3582d8a88644b6a30ebb25fc5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/3000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "992ca1a2710ca57fd3bd45114d8f52db843315fe"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/3000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "7ede2fb2f8f37fc76ee3527f325040d27f5b6891"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/4500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d0513920752e569fa7ccf7ffececd30f17808a5f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/4500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "fb008b1605353f933d488a6355cd85ec6de0182a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/6000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "99ec1c040de31c2e4bafbc63745b185a0d188f6f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/6000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "244c44e4c52e5bef705ece4fbdcce40c908508cf"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/7500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c9175e88ab5a850ed4663a859c9281025073cf01"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/7500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "404620ef2803f86b370df63ce28320d75b3f69e0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/9000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "dbc5e79df1f178c841d83226b9cbb67963cedc25"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/PROVENANCE.json",
+          "path": "assets/metropolis/PROVENANCE.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "af91e2fbd8863132ea3fe57f10047715aa2d7d24",
+          "current_git_blob": "2801408329f00b0ed53d8574e820b830ff3dc5c7"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/facades-packed.rgba",
+          "path": "assets/metropolis/facades-packed.rgba",
+          "category": "facade_pixel_media",
+          "old_git_blob": "a5cfa36edd2ecf7c49ab93d070b00fdb51f14232",
+          "current_git_blob": "e5b0713b63f0270a31467182577bc3b416220f33"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/facades.rgba",
+          "path": "assets/metropolis/facades.rgba",
+          "category": "facade_pixel_media",
+          "old_git_blob": "b42eb22f6b55d8400858d10007498776aaf9885c",
+          "current_git_blob": "722b9583c9f8e0da2f97e2b59304b6713d7d77b3"
+        },
+        {
+          "status": "R055",
+          "old_path": "assets/shaders/crops.wgsl",
+          "path": "assets/shaders/crops.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "75b758adc45ae8e9f54536d9528242bef2ba7823",
+          "current_git_blob": "240324da6d7a46323cf74dafd794d59114c49309"
+        },
+        {
+          "status": "R053",
+          "old_path": "assets/shaders/grass_wind.wgsl",
+          "path": "assets/shaders/grass_wind.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "f3eca94ba0c84e726741d534f23030e3b7774eb4",
+          "current_git_blob": "8abc18131db0c372daee4a6a5338a9edbfc4e969"
+        },
+        {
+          "status": "R085",
+          "old_path": "assets/shaders/hills_clouds.wgsl",
+          "path": "assets/shaders/hills_clouds.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "4fa31c5cebda66859a1317be9e102a780a5d264b",
+          "current_git_blob": "15135e72f1a15bf32a7efaed9a9ff6bc28bbb1b5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/shaders/menu_art.wesl",
+          "category": "new_shader_effect",
+          "old_git_blob": null,
+          "current_git_blob": "faffd5b8e091dd88dc8dceda730564b2520e2272"
+        },
+        {
+          "status": "R070",
+          "old_path": "assets/shaders/metropolis_facade.wgsl",
+          "path": "assets/shaders/metropolis_facade.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "7691e5a8636f8ea1753d8ed89ed67639067b6bcb",
+          "current_git_blob": "a3c04c7a94eda945e91f73b07938b29e2338b25d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/shaders/road_polish.wesl",
+          "category": "new_shader_effect",
+          "old_git_blob": null,
+          "current_git_blob": "1bba82837a59e0e231eb2b26f9d2ac5cedabb6f4"
+        },
+        {
+          "status": "R078",
+          "old_path": "assets/shaders/solar_disc.wgsl",
+          "path": "assets/shaders/solar_disc.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "fcef486cbd40a74d8310ca7142402be8b83621e4",
+          "current_git_blob": "5e12b2b65a942110066d435ab6b4c04224f60212"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/polish/asphalt004.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "a8e76b6b9ee05fed8dfa84c8703dd38c3264cca4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/polish/asphalt_track.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "e43d3a8a332a4b94f433c1e37de8f4323041ea84"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/rider-leather.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "84c76b127f69d91cb1cf3a908a35bf33ba26341b"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/ui/course-hills.png",
+          "path": "assets/ui/course-hills.png",
+          "category": "ui_media",
+          "old_git_blob": "4c042d808d086d1d6fd4797b4b3f5c5a15dfdb22",
+          "current_git_blob": "9588fb6bdb151de7e4f31e4b67f9855434d0e9e6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/busted.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "1cab94c3becb3b935141f89342b7389b9442592a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/courses.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "1ea23fd5879883cc254834b674ceaa972fc84062"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/garage.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "45d8e3f48f200ca723d47da858d048dca6dcb561"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hangout.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "afd16d62b36fdf9d7031c3375a335aca2ad2871c"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hills.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "cefd77e069b03a1accb1f64ce2961973252c1779"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hub.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "2f005a591d27986ea275749978ac349f97b245a9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/loading.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "48637cb3d796953e3595a0639ee7ee4495a646fa"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/lost.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "71500274551dc5e130c23dd3a8090e0808c744a5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/main.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "438beda5175f73698880f65c03a0989ba9de69d1"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/results.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "173cececf4f7ae446d19295f51b273f6109c1165"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/riders.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "371f4d561f5881c61a92792da49de9643938e57f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/splash.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "658aa0d0dfb3415654577ecf035cebb39470df4f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/won.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "e3743a07306a3edc47068a1591da6ca65487e983"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/wrecked.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "8bffe554ef830bb33ea4745b8704fa3f96ebb3e6"
+        },
+        {
+          "status": "M",
+          "old_path": "content/catalog.json",
+          "path": "content/catalog.json",
+          "category": "runtime_display_label_data",
+          "old_git_blob": "f9c943bd0c39a4abada68cb5120f9cfa867c3e58",
+          "current_git_blob": "3fc66ec0d3a093cc434b3ac8869bb375ca693cf7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/crash_thresholds.json",
+          "category": "runtime_outcome_rule_data",
+          "old_git_blob": null,
+          "current_git_blob": "600e1da72f57539dd7d2efdd7007a5b973669193"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/hills_tree_lods.json",
+          "category": "runtime_tree_geometry_data",
+          "old_git_blob": null,
+          "current_git_blob": "810a0507a73b1d14119d9fd26dac4ee0503e1159"
+        },
+        {
+          "status": "M",
+          "old_path": "content/tracks/hills-east.json",
+          "path": "content/tracks/hills-east.json",
+          "category": "route_geometry_data",
+          "old_git_blob": "a45117bdda6c52f682b22ccc03b0297ac37cd536",
+          "current_git_blob": "164c93922c684f9108d0a16fb504028d563ac09a"
+        },
+        {
+          "status": "M",
+          "old_path": "content/tracks/hills.json",
+          "path": "content/tracks/hills.json",
+          "category": "route_geometry_data",
+          "old_git_blob": "21b72657f4071031b9a4d74e295836cb16c62339",
+          "current_git_blob": "5a5a9f7affe0b69b0dba0a9fcd3e6ec75405cacc"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/vehicle_profile_sources.json",
+          "category": "comparison_authoring_metadata",
+          "old_git_blob": null,
+          "current_git_blob": "5696403b290c0fcdb7ca7a711c4ceb92f3712b1a"
+        },
+        {
+          "status": "M",
+          "old_path": "content/weapons.json",
+          "path": "content/weapons.json",
+          "category": "runtime_damage_rule_data",
+          "old_git_blob": "c72a93a24aecb468b37a6da8b5c3de39be8deabf",
+          "current_git_blob": "1102b980fc0af6b930dcf54bb8edba91ce9cc2ae"
+        },
+        {
+          "status": "M",
+          "old_path": "content/world/living_city.json",
+          "path": "content/world/living_city.json",
+          "category": "offline_world_planning_config",
+          "old_git_blob": "db894bc06eb30220e78ff2538408fbe7ac716ca6",
+          "current_git_blob": "fa8b0e6c3f15658abb82d9ab61790c0e62b4eacf"
+        },
+        {
+          "status": "M",
+          "old_path": "content/world/metropolis.json",
+          "path": "content/world/metropolis.json",
+          "category": "runtime_actor_path_data",
+          "old_git_blob": "02158fc43f3ef4820319ad82b3004c97149af583",
+          "current_git_blob": "de7a9f5411614d77c9d312d98906d2eaf0a278e4"
+        }
+      ],
+      "count": 122,
+      "counts": {
+        "provenance_hash_metadata": 4,
+        "facade_pixel_media": 12,
+        "material_only_glb_same_mesh_buffers": 6,
+        "offline_authoring_experiment": 1,
+        "audio_media": 65,
+        "shader_syntax_and_vertex_api": 5,
+        "new_shader_effect": 2,
+        "texture_media": 3,
+        "ui_media": 15,
+        "runtime_display_label_data": 1,
+        "runtime_outcome_rule_data": 1,
+        "runtime_tree_geometry_data": 1,
+        "route_geometry_data": 2,
+        "comparison_authoring_metadata": 1,
+        "runtime_damage_rule_data": 1,
+        "offline_world_planning_config": 1,
+        "runtime_actor_path_data": 1
+      }
+    },
+    {
+      "base": "e2a3191876d57f266b1e36c967a48c9e8e5667ae",
+      "entries": [
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/far_facades/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "eba29b8e687619fc9be01eb155bea3d90cc0f88a",
+          "current_git_blob": "eb76e826bb2acf9dbfa1a6907f8af179c3f94583"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip0.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip0.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "eb68e89cd4169fb4b432be1a63c021cf91ac714a",
+          "current_git_blob": "e39fbce3e09f8c457cb6596a694227e523198377"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip1.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip1.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "ece01802ebf27c9335798acda099df0152223334",
+          "current_git_blob": "6ed824aefae9385da8ba11473ff2cea0e5f80843"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip2.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip2.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "9047b205054fb30701c3f17ac12823e8b297c549",
+          "current_git_blob": "f3aa23a3fae053d6787703ef876659bca51152c2"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip3.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip3.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "1a1b225adc45dce43a24031cbb3ce8e82f8f31ed",
+          "current_git_blob": "b4bfdddf4e0f9e052cf24582e58cbb8c46da018b"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/albedo-mip4.png",
+          "path": "art/buildings/mesh_assets/far_facades/albedo-mip4.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "4732949068e923bca1252e71a11860f72bf93087",
+          "current_git_blob": "2619e496d99b5dcdad3c08df88aaebb1356e0bc3"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip0.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip0.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "5d70b9f9f667f7a6f69de3f03219f9e3b530449a",
+          "current_git_blob": "0f208d9e8235d563475494f72d905a13d72e3cad"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip1.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip1.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "322444fc5a98dac4586e412988f5b0370fee435c",
+          "current_git_blob": "fdce9c569f4ece032cef61f30566efb93159ee6b"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip2.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip2.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "3284726ea7c983a34fb8b63780ed58a70f3b0638",
+          "current_git_blob": "92cfbd344f533338157df093d899652f73635f2e"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip3.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip3.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "f5bf6a33fb07ddd5cd27eddeacacfee1a3243be7",
+          "current_git_blob": "53994da5e3d14f7a056c7bac15c28c86ebd8a0ac"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/far_facades/packed-mip4.png",
+          "path": "art/buildings/mesh_assets/far_facades/packed-mip4.png",
+          "category": "facade_pixel_media",
+          "old_git_blob": "91f59e85612218df2067b7db237ce9f57cd0ef28",
+          "current_git_blob": "10e83a3d40a84c3d7cfed5e63cb3f6af1cd8d2a7"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod0.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod0.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "735318cd5aa66715917ffe6be932a08d68bef5d4",
+          "current_git_blob": "6b4a8885ce4189e96a8875ca2455cb67026f80c8"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod1.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod1.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "6eabfa707043446b7c3eba01de003810de48e321",
+          "current_git_blob": "494083d08398c76798e188046b1016780c9f6fb6"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/BUSS4_lod2.glb",
+          "path": "art/buildings/mesh_assets/front_modules/BUSS4_lod2.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "09787779ed73fceb2eb2cfd006ca7cae9d1ef3a2",
+          "current_git_blob": "03ba9b98751de150dc84f608770b626c0b12194d"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/front_modules/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/front_modules/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "f0093b6a276584b9aac3d7ba8d63a969dccd1386",
+          "current_git_blob": "16d7032ef2e08945669d072a86e0872f9cbf9521"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod0.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod0.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "bf3bdd0eeac5c369efdfe2d473943f1c9ab5a08d",
+          "current_git_blob": "bfc64964dd2d29f179076e48cf70059a75405796"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod1.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod1.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "6dbe165dbcb68b845c0771268a20d665471ea9ff",
+          "current_git_blob": "22b1ac607d573299f2238a9864b2d5bb8c95acf9"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod2.glb",
+          "path": "art/buildings/mesh_assets/storey_kit/BUSS4_lod2.glb",
+          "category": "material_only_glb_same_mesh_buffers",
+          "old_git_blob": "8183fbcc680cfeb08ccecf808b4f32ff912aed3a",
+          "current_git_blob": "13b9f875ed8488a0284a26c1c18f6f6797032ec5"
+        },
+        {
+          "status": "M",
+          "old_path": "art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+          "path": "art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "5e78df44b5a824ef8e5489399e4c661179d0029d",
+          "current_git_blob": "1c3b539cae2591f9a10bb8c27817dacc35ad2fd5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "art/experiments/hills-asphalt.ptex",
+          "category": "offline_authoring_experiment",
+          "old_git_blob": null,
+          "current_git_blob": "69449681f65c7c0ffadf273ae2b790276bc30b26"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/air_brake.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c7cbe584cabfb2073911b54ac57c328136a37946"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/fabric.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d7953037e41f99fe273b071173760095ddf65c62"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/gravel.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "14e7cc4beb7a0b1ed05f2f251d82f333b718c87d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/idle.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "e480815d125e48f07f083331ad9f607a3bb09297"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/punch.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d29e563a0b5c1f67e885e8a2b1b0366349afe1b4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/rev.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "277954c05142aab463acc5ab69383f5ff1280d48"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/skid.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "cf698499aa0ec6fed59908165eea5904ad4dca28"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "52c72e50e4b36388fba98eaf8824634d75881a20"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-high.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4bf5db2982e91b349203131c3787d5aa11d449d6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/demo/street-low.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "bc23b94b19a39fee7562014e8d08b73bec7fa3ca"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/crash.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "5f4b75ee1d6312f6d79199041dfa40c11ca8477a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/footstep.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "a7493d45d3c97054e3a46e3b163970a23a059f76"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/kick.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "63d20fb047d5278d9a0bc1a5178d8d01274e7aa7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/land.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "87f26c665b29a0b82ab0248935e22ba39979b2d1"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/punch.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "67d27d4fe80a07fc557e350ca82e62c517c9c0db"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/river-splash.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "8b02c8fe5d3fce59d9703fb3c014f48ccde1c82a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/runover.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "0efd89f51bd37d4cd72bf304b13ce81bb4d7d4b9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/runover_bike.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "89849b3ca4446c1819d1c149de014f26ab49b430"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/town-shot.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "bfecf8219f71801202714f94be33c5b9b0a2aa2b"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/weapon.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "50f4d66e2da5b51ef7195c25afbe00e706992776"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/impacts/whiff.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "190a2ee63afcd76a3554ef2559fcda99d8588e12"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/city.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "798c74dc72e491e61157e8a934b7014a89d0b096"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/countdown.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "0226aed7ee5470750710c75d1540a639db31b753"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/desert.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "3fd89ad84fcade886e550ab8b95926984c22c455"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/farm.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "3a4a37daff48e8eb53d7658e2bda1f33783d8774"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/finish.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "aa4662a3321fa8ff1f3eeae1f7640a970c030571"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/horn.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4f1f0bbf5ed6b2fde429529e60c0837f30921ee6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/siren.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "16e32f8713d723f110840e6c3f2d2b6cf269c334"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/steam.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "226cb45a7fd0bab50bc6aaf14876a8817bffe936"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/recorded/wind.wav",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c788c8a9d4d733bd155c4beec1fa6cfe0f8a8d87"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "e2b4daba3940db18e03085a0a80e79948fc4027f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c161382d6591b71e61654b0b3ebba1503b10f7d6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "40caa6e8122580eb469f12ed8d955729c1955831"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "faafb20165b94162c8815b1ea4a5f6ef47d828d5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "ed4cef1854f98d038492d979d578713d9149dec0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/car-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "2d530dcc2c387e48135d424d3cf991ca97d15cc4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "10c74394190595a7265409ba54383e525afe256f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "b02240b46f232a8dc8da7d7608222ae9943b7d0d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "26025f8659f8327d85703055e73231285a593d3c"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "ec892e9a70f2a3bf989016afc58f26a98c75b450"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "83ae7beea3e9d839d03cf29e2aaf444f5a093966"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/semi-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4116c2dc52bb9a4365b7fcbcf1a7668221af8bdc"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "533c277aa96831148483ec16e28c83b8f4698685"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4111483ec08ab7e56279ecf79b9c9e080201c7de"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "76fed9eb0a9e490dcd660b2bcc99f8603c1783e6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "309e6785344a6e93be3b3bdb7772310b4c1a43ae"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "f88c8c049546f96bcc09b9f91720e3b9d03be8e7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/tractor-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "50fbb92d161e320358e46f1b74abccd8363afcc9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "4b951b8f575b8f16a85c87bf778a5b49afe72fbd"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "55a09d83e97aeb973e46010225c762e3500ecda8"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "be15518f7b36726fe11801d3012571672b17dd26"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "b8478a7ea3924b6dbad511b238059ec0f9d656f0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-2000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "655070fa225c31e6ab45441ac547e81e92b9c2ef"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/traffic/truck-2000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "f6e5c08a48a50421ad873637ec9051c6d767e94e"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/1500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "5018b903aeedff57050ec75130a2e7d182896405"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/1500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "a5f5b50511db9bc3582d8a88644b6a30ebb25fc5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/3000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "992ca1a2710ca57fd3bd45114d8f52db843315fe"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/3000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "7ede2fb2f8f37fc76ee3527f325040d27f5b6891"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/4500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "d0513920752e569fa7ccf7ffececd30f17808a5f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/4500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "fb008b1605353f933d488a6355cd85ec6de0182a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/6000-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "99ec1c040de31c2e4bafbc63745b185a0d188f6f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/6000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "244c44e4c52e5bef705ece4fbdcce40c908508cf"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/7500-coast.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "c9175e88ab5a850ed4663a859c9281025073cf01"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/7500-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "404620ef2803f86b370df63ce28320d75b3f69e0"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/audio/twin/9000-pull.pcm",
+          "category": "audio_media",
+          "old_git_blob": null,
+          "current_git_blob": "dbc5e79df1f178c841d83226b9cbb67963cedc25"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/PROVENANCE.json",
+          "path": "assets/metropolis/PROVENANCE.json",
+          "category": "provenance_hash_metadata",
+          "old_git_blob": "af91e2fbd8863132ea3fe57f10047715aa2d7d24",
+          "current_git_blob": "2801408329f00b0ed53d8574e820b830ff3dc5c7"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/facades-packed.rgba",
+          "path": "assets/metropolis/facades-packed.rgba",
+          "category": "facade_pixel_media",
+          "old_git_blob": "a5cfa36edd2ecf7c49ab93d070b00fdb51f14232",
+          "current_git_blob": "e5b0713b63f0270a31467182577bc3b416220f33"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/metropolis/facades.rgba",
+          "path": "assets/metropolis/facades.rgba",
+          "category": "facade_pixel_media",
+          "old_git_blob": "b42eb22f6b55d8400858d10007498776aaf9885c",
+          "current_git_blob": "722b9583c9f8e0da2f97e2b59304b6713d7d77b3"
+        },
+        {
+          "status": "R055",
+          "old_path": "assets/shaders/crops.wgsl",
+          "path": "assets/shaders/crops.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "75b758adc45ae8e9f54536d9528242bef2ba7823",
+          "current_git_blob": "240324da6d7a46323cf74dafd794d59114c49309"
+        },
+        {
+          "status": "R053",
+          "old_path": "assets/shaders/grass_wind.wgsl",
+          "path": "assets/shaders/grass_wind.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "f3eca94ba0c84e726741d534f23030e3b7774eb4",
+          "current_git_blob": "8abc18131db0c372daee4a6a5338a9edbfc4e969"
+        },
+        {
+          "status": "R084",
+          "old_path": "assets/shaders/hills_clouds.wgsl",
+          "path": "assets/shaders/hills_clouds.wesl",
+          "category": "shader_api_plus_cloud_step_budget_guard",
+          "old_git_blob": "7ba9757cd277eba9c615e6bd4404c3782d53c01f",
+          "current_git_blob": "15135e72f1a15bf32a7efaed9a9ff6bc28bbb1b5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/shaders/menu_art.wesl",
+          "category": "new_shader_effect",
+          "old_git_blob": null,
+          "current_git_blob": "faffd5b8e091dd88dc8dceda730564b2520e2272"
+        },
+        {
+          "status": "R070",
+          "old_path": "assets/shaders/metropolis_facade.wgsl",
+          "path": "assets/shaders/metropolis_facade.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "7691e5a8636f8ea1753d8ed89ed67639067b6bcb",
+          "current_git_blob": "a3c04c7a94eda945e91f73b07938b29e2338b25d"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/shaders/road_polish.wesl",
+          "category": "new_shader_effect",
+          "old_git_blob": null,
+          "current_git_blob": "1bba82837a59e0e231eb2b26f9d2ac5cedabb6f4"
+        },
+        {
+          "status": "R078",
+          "old_path": "assets/shaders/solar_disc.wgsl",
+          "path": "assets/shaders/solar_disc.wesl",
+          "category": "shader_syntax_and_vertex_api",
+          "old_git_blob": "fcef486cbd40a74d8310ca7142402be8b83621e4",
+          "current_git_blob": "5e12b2b65a942110066d435ab6b4c04224f60212"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/polish/asphalt004.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "a8e76b6b9ee05fed8dfa84c8703dd38c3264cca4"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/polish/asphalt_track.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "e43d3a8a332a4b94f433c1e37de8f4323041ea84"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/textures/rider-leather.png",
+          "category": "texture_media",
+          "old_git_blob": null,
+          "current_git_blob": "84c76b127f69d91cb1cf3a908a35bf33ba26341b"
+        },
+        {
+          "status": "M",
+          "old_path": "assets/ui/course-hills.png",
+          "path": "assets/ui/course-hills.png",
+          "category": "ui_media",
+          "old_git_blob": "4c042d808d086d1d6fd4797b4b3f5c5a15dfdb22",
+          "current_git_blob": "9588fb6bdb151de7e4f31e4b67f9855434d0e9e6"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/busted.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "1cab94c3becb3b935141f89342b7389b9442592a"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/courses.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "1ea23fd5879883cc254834b674ceaa972fc84062"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/garage.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "45d8e3f48f200ca723d47da858d048dca6dcb561"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hangout.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "afd16d62b36fdf9d7031c3375a335aca2ad2871c"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hills.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "cefd77e069b03a1accb1f64ce2961973252c1779"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/hub.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "2f005a591d27986ea275749978ac349f97b245a9"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/loading.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "48637cb3d796953e3595a0639ee7ee4495a646fa"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/lost.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "71500274551dc5e130c23dd3a8090e0808c744a5"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/main.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "438beda5175f73698880f65c03a0989ba9de69d1"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/results.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "173cececf4f7ae446d19295f51b273f6109c1165"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/riders.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "371f4d561f5881c61a92792da49de9643938e57f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/splash.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "658aa0d0dfb3415654577ecf035cebb39470df4f"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/won.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "e3743a07306a3edc47068a1591da6ca65487e983"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "assets/ui/polished/wrecked.png",
+          "category": "ui_media",
+          "old_git_blob": null,
+          "current_git_blob": "8bffe554ef830bb33ea4745b8704fa3f96ebb3e6"
+        },
+        {
+          "status": "M",
+          "old_path": "content/catalog.json",
+          "path": "content/catalog.json",
+          "category": "runtime_display_label_data",
+          "old_git_blob": "f9c943bd0c39a4abada68cb5120f9cfa867c3e58",
+          "current_git_blob": "3fc66ec0d3a093cc434b3ac8869bb375ca693cf7"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/crash_thresholds.json",
+          "category": "runtime_outcome_rule_data",
+          "old_git_blob": null,
+          "current_git_blob": "600e1da72f57539dd7d2efdd7007a5b973669193"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/hills_tree_lods.json",
+          "category": "runtime_tree_geometry_data",
+          "old_git_blob": null,
+          "current_git_blob": "810a0507a73b1d14119d9fd26dac4ee0503e1159"
+        },
+        {
+          "status": "M",
+          "old_path": "content/tracks/hills-east.json",
+          "path": "content/tracks/hills-east.json",
+          "category": "route_geometry_data",
+          "old_git_blob": "a45117bdda6c52f682b22ccc03b0297ac37cd536",
+          "current_git_blob": "164c93922c684f9108d0a16fb504028d563ac09a"
+        },
+        {
+          "status": "M",
+          "old_path": "content/tracks/hills.json",
+          "path": "content/tracks/hills.json",
+          "category": "route_geometry_data",
+          "old_git_blob": "21b72657f4071031b9a4d74e295836cb16c62339",
+          "current_git_blob": "5a5a9f7affe0b69b0dba0a9fcd3e6ec75405cacc"
+        },
+        {
+          "status": "A",
+          "old_path": null,
+          "path": "content/vehicle_profile_sources.json",
+          "category": "comparison_authoring_metadata",
+          "old_git_blob": null,
+          "current_git_blob": "5696403b290c0fcdb7ca7a711c4ceb92f3712b1a"
+        },
+        {
+          "status": "M",
+          "old_path": "content/weapons.json",
+          "path": "content/weapons.json",
+          "category": "runtime_damage_rule_data",
+          "old_git_blob": "c72a93a24aecb468b37a6da8b5c3de39be8deabf",
+          "current_git_blob": "1102b980fc0af6b930dcf54bb8edba91ce9cc2ae"
+        },
+        {
+          "status": "M",
+          "old_path": "content/world/living_city.json",
+          "path": "content/world/living_city.json",
+          "category": "offline_world_planning_config",
+          "old_git_blob": "9c76bbab270c1be7354213d52bf07571ca9ec856",
+          "current_git_blob": "fa8b0e6c3f15658abb82d9ab61790c0e62b4eacf"
+        },
+        {
+          "status": "M",
+          "old_path": "content/world/metropolis.json",
+          "path": "content/world/metropolis.json",
+          "category": "runtime_actor_path_data",
+          "old_git_blob": "a5deeae9522a7ca0a91f32b69d883c0cb4b857b2",
+          "current_git_blob": "de7a9f5411614d77c9d312d98906d2eaf0a278e4"
+        }
+      ],
+      "count": 122,
+      "counts": {
+        "provenance_hash_metadata": 4,
+        "facade_pixel_media": 12,
+        "material_only_glb_same_mesh_buffers": 6,
+        "offline_authoring_experiment": 1,
+        "audio_media": 65,
+        "shader_syntax_and_vertex_api": 4,
+        "shader_api_plus_cloud_step_budget_guard": 1,
+        "new_shader_effect": 2,
+        "texture_media": 3,
+        "ui_media": 15,
+        "runtime_display_label_data": 1,
+        "runtime_outcome_rule_data": 1,
+        "runtime_tree_geometry_data": 1,
+        "route_geometry_data": 2,
+        "comparison_authoring_metadata": 1,
+        "runtime_damage_rule_data": 1,
+        "offline_world_planning_config": 1,
+        "runtime_actor_path_data": 1
+      }
+    }
+  ],
+  "findings": {
+    "eol_only_modified_records": 0,
+    "license_files_in_122_path_set": 0,
+    "test_fixtures_in_122_path_set": 0,
+    "glb_binary_buffers_identical": 6,
+    "glb_json_changes_per_file": 10,
+    "changed_far_mip_pixel_images": 10,
+    "raw_atlas_bytes_each": 3535488,
+    "raw_atlas_changed_bytes": {
+      "facades.rgba": 37105,
+      "facades-packed.rgba": 3840
+    },
+    "hills_changed_x_coordinates_each_route": 20,
+    "catalog_changed_display_names": 12,
+    "baked_metropolis": {
+      "e2a31918": {
+        "pedestrians": 384,
+        "crossings": 10
+      },
+      "3732f179": {
+        "pedestrians": 480,
+        "crossings": 13
+      },
+      "current": {
+        "pedestrians": 480,
+        "crossings": 16
+      }
+    },
+    "planning_crossing_setting": {
+      "e2a31918": 24,
+      "3732f179": 24,
+      "current": 40
+    },
+    "note": "The old <=24 baked-crossing validator does not reject current16 crossings; do not invent that loader blocker. Weapons condition_damage is a real old deny_unknown_fields blocker."
+  }
+}

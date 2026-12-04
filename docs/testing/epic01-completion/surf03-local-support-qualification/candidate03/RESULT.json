@@ -1,0 +1,150 @@
+{
+  "status": "VETOED_STRICT_BACKOUT_PROGRESS_FAILED",
+  "cases": {
+    "results": [
+      {
+        "label": "one-tick",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/candidate03-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 13.843787908554077,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/one-tick-once.txt",
+        "log_sha256": "7995f339159b5b7e3117e92c97fc123328e06131a69ae844503047b030e825be",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/staged-once/assisted-full-shape-one-tick.json",
+        "receipt_sha256": "8c0e95eb86a601933b360827a5ddb78671b94abd3631ac14b15e65f6c784ceab",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "assisted360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/candidate03-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_assisted_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 101,
+        "seconds": 24.305662393569946,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/assisted360-once.txt",
+        "log_sha256": "b8e8082cd063966b3dfd698bdd546e3344a162ace42cf9cda71c7a99404c38d9",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/staged-once/assisted.json",
+        "receipt_sha256": "9fd81d9c1856590c9278ff82861b3e1ab6dabdb8f60bc509f8693f53a7bfa1e6",
+        "binary_sha256_before_after": true
+      }
+    ],
+    "unrun": [
+      "dynamic360"
+    ],
+    "fail_fast": true
+  },
+  "count": "oneTick1pass/816filtered;Assisted3600pass1fail/816filtered",
+  "all360_observed_geometry_support_health_valid": true,
+  "actual_displacement": -0.25521644949913025,
+  "required_actual_body_length": 2.240000009536743,
+  "moving_transitions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "last_moving_index": 41,
+  "last_position": [
+    -379.0013122558594,
+    104.17271423339844,
+    9413.333984375
+  ],
+  "last_controller": {
+    "bike": null,
+    "conditions": {
+      "balance": 100.0,
+      "bike_durability": 100.0,
+      "fight_stamina": 2500.0,
+      "rider_condition": 100.0
+    },
+    "crashed": 0.0,
+    "finite": true,
+    "healthy_riding": true,
+    "hop_height": 0.0,
+    "hop_velocity": 0.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": 9.9996337890625,
+    "motion_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "progress": 10739.7431640625,
+    "recovery": "Riding",
+    "speed": -2.480875015258789,
+    "wasted": "None"
+  },
+  "hold_reason_not_serialized": true,
+  "new_pure3_and_stationary_status": "COMPILED_NO_RUN; failfast didnotexecute",
+  "original_and_new_negatives_status": "UNRUN; cannotpromote",
+  "source_hashes": {
+    "src/game/driving.rs": "e405c339ed735adb6728d949fd24fe0fe90a3a974937d3c4ca9fd7ab67bc2c2d",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "bca9856e9a9718653ad998386768c52bd37aea678091783c04dff9bb0845f30c",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_canonical_count": 1209,
+  "root_canonical_mismatches": [],
+  "root_vendor_crates_count": 915,
+  "root_vendor_crates_mismatches": [],
+  "asset_art_count": 4487,
+  "asset_art_mismatches": [],
+  "no_main_native_or_task_promotion": true,
+  "target_returned": "Own Cargo/tests/hashjobs ended; rootmayrefresh src/core mtimes beforetargetreuse",
+  "completed_unix": 1796402665.9537911
+}

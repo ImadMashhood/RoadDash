@@ -1,0 +1,15 @@
+{
+  "old": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/physics/direction-feedback-default-passivity/ungated.json",
+  "new": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/physics/mounted-presentation-default-passivity/ungated.json",
+  "old_sha256": "c7d5a2508a3e352bd209538621fe3e5fce9e0045939bf66bc0d172a7fcfc7bad",
+  "new_sha256": "160daa8db8923f5528148156ae32f3bce3f683a554b4783dea958f981a8aa6ec",
+  "rows": [
+    18,
+    18
+  ],
+  "all_non_timing_fields_equal": true,
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "scope": "Reported18 headless outcomes only, includingall9baseline; notwholeworld/horseGPU/frametrajectory/performance identity."
+}

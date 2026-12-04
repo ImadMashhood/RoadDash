@@ -1,0 +1,18 @@
+{
+  "base_commit": "ed53bc28f2d547bb08b2ba12f85b04a8f83d81e8",
+  "branch": "codex/epic-01-corrections",
+  "implementation_sha256": {
+    "Cargo.toml": "e9ec21cae4fe3456ebd64765c8dc25569ddd141493b47627e547cdfb7cf637d2",
+    "Cargo.lock": "c867a916c7422aa9597b3b3fcc0ed36be4916e751fa6739cd7838068c4727f9a",
+    "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+    "crates/rr_core/src/rival_ai.rs": "9b9af0d9eac1ea4f76f0d2480fc6270d8db20e9f58e468ba7863fc461f151aaa",
+    "src/biomechanics/mod.rs": "d78a7f031428e8e278452cdcb3b505bcb7fb41f9e46ac9c2791aac613199ae4f",
+    "src/biomechanics/muscles.rs": "5c51e676857c20d6a43a85fc5288546f6e563872a1a847e29fa1c32746cf9498",
+    "src/biomechanics/velocity.rs": "1bf4a0bbcc0bedf860a07e8e7da2578aede32d70ba9b49c486e9b1ccc7fc9b0a",
+    "src/biomechanics/tests.rs": "f1d1be2dad6176b04083d133ade6e9f09aebee7aaf65f2c98e26bbc14ff82c91",
+    "src/controls.rs": "f37b8cdfb27c188eb87a997b77b35ccf90d0c95a7ba6fa9a518239ece33e22e2",
+    "src/npc.rs": "7da192d52a66b813038a5ca62880d759df8c802e5eaca92e6a7abee3573fdaef",
+    "src/world_gen/hills/mounted.rs": "2e691b266745a1c926111c17955bc8dc180470ef0429d84cdeafc61cfc5dfada"
+  },
+  "note": "All four implementation streams completed before integrated checks; no subsequent source edits. Native release receipts record executable hash separately."
+}

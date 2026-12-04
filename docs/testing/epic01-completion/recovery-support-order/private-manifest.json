@@ -1,0 +1,39 @@
+{
+  "status": "REJECTED: controlled positive old RED/new GREEN; airborne safety old GREEN/new RED. No production application. All jobs idle.",
+  "source_commit": "0d08957b66ab04c46fb6a7ba55a77bd09b9782a2",
+  "candidate": "ONLY move original_support cache before unchanged 1.6m per-candidate height guard. All offsets/origin arithmetic/filter/sweep/volume rules unchanged.",
+  "fixtures": "16 captured original collider shapes/poses plus exact own-wreck compound. CONTROLLED horizontal floor, sole support pads and raised sidewalk. Fixed owned shapes freeze snapshot. Not exact full-native Metro reconstruction. Foreign10922 missing complete shape; omitted.",
+  "safety": "Hard airborne-with-eligible-neighbor rejection may veto this simple change. Never weaken negative or alter production policy to manufacture green.",
+  "files": {
+    "/tmp/epic01-support-order-candidate.patch": "3bba51fb8d4aaca1f9d61380aeec168bd87c80ad94f8c0ee5eba7831be7a152c",
+    "/tmp/epic01-support-order-tests.patch": "72e4f77e89e976097edc8dd86bd569be0224f22d4e057164d979eb917dabca17",
+    "/tmp/epic01-support-order-worktree/src/recovery/standup.rs": "b1061178c0146225518eeaf44d9c9943c0c40d1d961858e99e043e07de9c6a6a",
+    "/tmp/epic01-support-order-worktree/src/recovery/standup/tests.rs": "ac7a0d2f5c8fe63cf9f0d2421db789d3e4d2d25bead24f44aca5e997f50f4a33",
+    "/tmp/epic01-support-order-worktree/src/recovery/standup/support_order_tests.rs": "50c3dabfda3f0b3b801a7259603b8804084d85602bf554e7daab18782397bf8b",
+    "/tmp/epic01-support-order-worktree/src/recovery/standup/metro_upright_snapshot.json": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0"
+  },
+  "execution": {
+    "old": {
+      "executable": "/tmp/epic01-support-order-artifacts/old-road-dash-tests",
+      "sha256": "f89a89e185447f971ce97e1c03dc680ab66abd7e31d437edfe6019e42540f520",
+      "command": [
+        "/tmp/epic01-support-order-artifacts/old-road-dash-tests",
+        "recovery::standup::tests::support_order_tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101
+    },
+    "candidate": {
+      "executable": "/tmp/epic01-support-order-artifacts/candidate-road-dash-tests",
+      "sha256": "16e1c3e3c2ddfbe56ec1395be6bc03291bacabeef43ebf81ce0ea2adfedfaa84",
+      "command": [
+        "/tmp/epic01-support-order-artifacts/candidate-road-dash-tests",
+        "recovery::standup::tests::support_order_tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101
+    }
+  }
+}

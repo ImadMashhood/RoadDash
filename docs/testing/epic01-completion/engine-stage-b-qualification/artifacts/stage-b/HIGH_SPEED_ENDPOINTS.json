@@ -1,0 +1,101 @@
+{
+  "scope": "actual original/candidate endpoints; all negatives retained; not performance",
+  "rows": {
+    "old": [
+      {
+        "scenario": "ejection_high",
+        "mode": "baseline",
+        "max_anchor_error_m": 0.046063438,
+        "max_limit_excess_rad": 0.21973735,
+        "peak_angular_radps": 157.66464,
+        "final_max_speed_mps": 0.0024040672,
+        "final_max_angular_radps": 0.010663497,
+        "sleeping_bodies": 0,
+        "resting_ragdolls": 0
+      },
+      {
+        "scenario": "ejection_high",
+        "mode": "biomechanical",
+        "max_anchor_error_m": 0.0039207176,
+        "max_limit_excess_rad": 0.009397507,
+        "peak_angular_radps": 119.07739,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      }
+    ],
+    "original_new": [
+      {
+        "scenario": "ejection_high",
+        "mode": "baseline",
+        "max_anchor_error_m": 0.065090716,
+        "max_limit_excess_rad": 0.3123844,
+        "peak_angular_radps": 122.071815,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 11,
+        "resting_ragdolls": 0
+      },
+      {
+        "scenario": "ejection_high",
+        "mode": "biomechanical",
+        "max_anchor_error_m": 0.1662408,
+        "max_limit_excess_rad": 0.19046322,
+        "peak_angular_radps": 158.09372,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      }
+    ],
+    "stage_a": [
+      {
+        "scenario": "ejection_high",
+        "mode": "baseline",
+        "max_anchor_error_m": 0.065090716,
+        "max_limit_excess_rad": 0.3123844,
+        "peak_angular_radps": 122.071815,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 11,
+        "resting_ragdolls": 0
+      },
+      {
+        "scenario": "ejection_high",
+        "mode": "biomechanical",
+        "max_anchor_error_m": 0.1662408,
+        "max_limit_excess_rad": 0.19046322,
+        "peak_angular_radps": 158.09372,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      }
+    ],
+    "stage_b": [
+      {
+        "scenario": "ejection_high",
+        "mode": "baseline",
+        "max_anchor_error_m": 0.065090716,
+        "max_limit_excess_rad": 0.3123844,
+        "peak_angular_radps": 122.071815,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 11,
+        "resting_ragdolls": 0
+      },
+      {
+        "scenario": "ejection_high",
+        "mode": "biomechanical",
+        "max_anchor_error_m": 0.1086325,
+        "max_limit_excess_rad": 0.026190996,
+        "peak_angular_radps": 310.02225,
+        "final_max_speed_mps": 0.038044207,
+        "final_max_angular_radps": 0.7902786,
+        "sleeping_bodies": 0,
+        "resting_ragdolls": 0
+      }
+    ]
+  }
+}

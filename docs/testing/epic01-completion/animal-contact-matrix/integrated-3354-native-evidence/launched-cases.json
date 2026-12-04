@@ -1,0 +1,98 @@
+[
+  {
+    "case": "animal-mount-hit60",
+    "baseline": false,
+    "key": "mount-hit60-default",
+    "started_utc": "2026-12-03T23:07:41.728765+00:00"
+  },
+  {
+    "case": "animal-mount-hit60",
+    "baseline": true,
+    "key": "mount-hit60-baseline",
+    "started_utc": "2026-12-03T23:08:54.594244+00:00"
+  },
+  {
+    "case": "animal-cow-hit60",
+    "baseline": false,
+    "key": "cow-hit60-default",
+    "started_utc": "2026-12-03T23:10:03.718918+00:00"
+  },
+  {
+    "case": "animal-cow-hit60",
+    "baseline": true,
+    "key": "cow-hit60-baseline",
+    "started_utc": "2026-12-03T23:10:41.823173+00:00"
+  },
+  {
+    "case": "animal-mount-near60",
+    "baseline": false,
+    "key": "mount-near60-default",
+    "started_utc": "2026-12-03T23:11:50.962487+00:00"
+  },
+  {
+    "case": "animal-mount-near60",
+    "baseline": true,
+    "key": "mount-near60-baseline",
+    "started_utc": "2026-12-03T23:13:10.340797+00:00"
+  },
+  {
+    "case": "animal-cow-near60",
+    "baseline": false,
+    "key": "cow-near60-default",
+    "started_utc": "2026-12-03T23:14:25.979976+00:00"
+  },
+  {
+    "case": "animal-cow-near60",
+    "baseline": true,
+    "key": "cow-near60-baseline",
+    "started_utc": "2026-12-03T23:15:42.325304+00:00"
+  },
+  {
+    "case": "animal-mount-hit120",
+    "baseline": false,
+    "key": "mount-hit120-default",
+    "started_utc": "2026-12-03T23:16:54.207907+00:00"
+  },
+  {
+    "case": "animal-mount-hit120",
+    "baseline": true,
+    "key": "mount-hit120-baseline",
+    "started_utc": "2026-12-03T23:18:07.575284+00:00"
+  },
+  {
+    "case": "animal-cow-hit120",
+    "baseline": false,
+    "key": "cow-hit120-default",
+    "started_utc": "2026-12-03T23:19:17.236042+00:00"
+  },
+  {
+    "case": "animal-cow-hit120",
+    "baseline": true,
+    "key": "cow-hit120-baseline",
+    "started_utc": "2026-12-03T23:20:30.366070+00:00"
+  },
+  {
+    "case": "animal-mount-near120",
+    "baseline": false,
+    "key": "mount-near120-default",
+    "started_utc": "2026-12-03T23:21:41.980041+00:00"
+  },
+  {
+    "case": "animal-mount-near120",
+    "baseline": true,
+    "key": "mount-near120-baseline",
+    "started_utc": "2026-12-03T23:23:00.603510+00:00"
+  },
+  {
+    "case": "animal-cow-near120",
+    "baseline": false,
+    "key": "cow-near120-default",
+    "started_utc": "2026-12-03T23:24:15.475983+00:00"
+  },
+  {
+    "case": "animal-cow-near120",
+    "baseline": true,
+    "key": "cow-near120-baseline",
+    "started_utc": "2026-12-03T23:25:40.599449+00:00"
+  }
+]

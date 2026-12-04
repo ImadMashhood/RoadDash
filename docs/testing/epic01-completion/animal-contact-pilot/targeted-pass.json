@@ -1,0 +1,9 @@
+{
+  "command": "cargo test --locked -p road-dash --lib verification::animal_contacts::tests:: -- --nocapture --test-threads=1",
+  "exit_code": 0,
+  "result_lines": [
+    "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s"
+  ],
+  "native_run": false,
+  "new_requirement_closures": []
+}

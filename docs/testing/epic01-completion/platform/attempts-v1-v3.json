@@ -1,0 +1,653 @@
+{
+  "overall_platform_acceptance": "NOT_COMPLETE",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "FAILED_OR_INCOMPLETE",
+      "source_manifest_sha256_before": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "source_manifest_sha256_after": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "binary_sha256_before": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "binary_sha256_after": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "runner_sha256": "5bb961a07870db1073cca6175ac6f65555afd0bc5ff78023d2e1503e58565a60",
+      "receipt": {
+        "path": "output/testing/epic01-platform-query-v1/receipt.json",
+        "sha256": "599bea7412d84fd9a36e46236d00c3b8209b2c43d8a4de6edabb9e132ce2681a",
+        "bytes": 27908
+      },
+      "native_log": {
+        "path": "output/testing/epic01-platform-query-v1/native.log",
+        "sha256": "9c7fc839467b3b923bf897181ae483694e7e3d8bd63decc77f3f5262f44e6779",
+        "bytes": 817
+      },
+      "exact_script_backup": {
+        "path": "output/testing/epic01-platform-query-v1/runner-exact-v1.py",
+        "sha256": "5bb961a07870db1073cca6175ac6f65555afd0bc5ff78023d2e1503e58565a60"
+      },
+      "original_error": "KeyboardInterrupt()",
+      "native_exit_code": -15,
+      "received_signals": null,
+      "input_passed": false,
+      "audio_passed": false,
+      "raw_images_only": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v1/observe-0.png",
+          "sha256": "c60e95daf500ceb9f6f7433b5ce0439040053374890f40a4a211cce22fd6cad6",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537442.471642993
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v1/observe-1.png",
+          "sha256": "51c2bef881d2d2fcd32567ab642a2a62298729fb9b44d0be2eb2bb22e0245521",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537466.436508413
+        }
+      ],
+      "no_images_or_PCM_committed": true,
+      "interpretation": "Interrupted before any key events; original runner lacked received-signal instrumentation, so interruption cause/signal is unknown. Cleanup exit-15 is not a native semantic pass."
+    },
+    {
+      "attempt": 2,
+      "status": "FAILED_OR_INCOMPLETE",
+      "source_manifest_sha256_before": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "source_manifest_sha256_after": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "binary_sha256_before": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "binary_sha256_after": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "runner_sha256": "ccabede0255c959851a9ac50b1cc8efaaff25cce76e90f9bcfc616c53ffe2f9c",
+      "receipt": {
+        "path": "output/testing/epic01-platform-query-v2/receipt.json",
+        "sha256": "4db3cd36e103479e034b414ad692ecf417191d6e96f32fb849626bbdf272f71e",
+        "bytes": 138329
+      },
+      "native_log": {
+        "path": "output/testing/epic01-platform-query-v2/native.log",
+        "sha256": "e08e3111a3e9b97d5ad008bf3126f24aede996efa8f49fac3eccbc31b8705804",
+        "bytes": 817
+      },
+      "exact_script_backup": {
+        "path": "output/testing/epic01-platform-query-v2/runner-exact-v2.py",
+        "sha256": "ccabede0255c959851a9ac50b1cc8efaaff25cce76e90f9bcfc616c53ffe2f9c"
+      },
+      "original_error": null,
+      "native_exit_code": 0,
+      "received_signals": [],
+      "input_passed": false,
+      "audio_passed": false,
+      "raw_images_only": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v2/observe-0.png",
+          "sha256": "c60e95daf500ceb9f6f7433b5ce0439040053374890f40a4a211cce22fd6cad6",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537705.053382693
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v2/observe-1.png",
+          "sha256": "397d07d06dfbe2089b83df76ed64575a033d2230dd0591cc916fea9e49552516",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537725.263269638
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v2/observe-3.png",
+          "sha256": "16378717003c4836018729f674ceebe6e52babcff08e8eb7c3b401dc115d7f7b",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537741.438231027
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v2/observe-4.png",
+          "sha256": "f297fa5a752574d26c2c0ad85cd6458d3631d00852e97d9de80a4dd09a3a06e7",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 537830.585095261
+        }
+      ],
+      "no_images_or_PCM_committed": true,
+      "interpretation": "Return request recorded by grab/XTest harness, but Splash unchanged; grabbing client was the runner. Input not verified. Normal WM_DELETE_WINDOW exit0 is separate clean-close evidence, not full platform pass."
+    },
+    {
+      "attempt": 3,
+      "status": "FAILED_OR_INCOMPLETE",
+      "source_manifest_sha256_before": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "source_manifest_sha256_after": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "binary_sha256_before": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "binary_sha256_after": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "runner_sha256": "bc536b04ddcb49992db8ed391798fc6dd437fdc3d3abf3a59651074481855f44",
+      "receipt": {
+        "path": "output/testing/epic01-platform-query-v3/receipt.json",
+        "sha256": "7263f16b408fcff0400c9ec212f834050bf299441d3c294a07379c777ca554e4",
+        "bytes": 424200
+      },
+      "native_log": {
+        "path": "output/testing/epic01-platform-query-v3/native.log",
+        "sha256": "7548b5c0b82ad54ad761784757b1bbe09c94f659b43a71117c2e5a5545501236",
+        "bytes": 817
+      },
+      "exact_script_backup": {
+        "path": "output/testing/epic01-platform-query-v3/runner-exact-v3.py",
+        "sha256": "bc536b04ddcb49992db8ed391798fc6dd437fdc3d3abf3a59651074481855f44"
+      },
+      "original_error": "RuntimeError('require exactly one PID-owned playback stream; never first/name-only fallback')",
+      "native_exit_code": -15,
+      "received_signals": [],
+      "input_passed": true,
+      "audio_passed": false,
+      "raw_images_only": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-0.png",
+          "sha256": "c60e95daf500ceb9f6f7433b5ce0439040053374890f40a4a211cce22fd6cad6",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538490.928719733
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-1.png",
+          "sha256": "c60e95daf500ceb9f6f7433b5ce0439040053374890f40a4a211cce22fd6cad6",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538504.683792665
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-2.png",
+          "sha256": "26ff779d383b4f31275e512dc159cb82344181dc952d7725414d316f1b68f54e",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538522.146258812
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-4.png",
+          "sha256": "32f2f6bb51faba67e3fb7ba55115f14dc7a67b71f84c215335169949b6c6f4d8",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538539.387735548
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-6.png",
+          "sha256": "5cac0881b6171b473b5268f1fcbd1b6a4aeda4b0bbf0ae38de2d6aa1c605877f",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538556.49661957
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-8.png",
+          "sha256": "b301f7a5d22b36b10f668ff5958cf6636db6600bf2a19d7cafbc4468afff49b6",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538587.986711717
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-10.png",
+          "sha256": "689fcc34e77cfa9deab60461279972636836d40e2a38fc9ea0249f4015d11377",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538605.256415214
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v3/observe-12.png",
+          "sha256": "c4f1b504aab2daff1e73a6a479fa81be9a5acb13ed8cf4a0a0f7b31dccf76444",
+          "size": [
+            1440,
+            900
+          ],
+          "monotonic": 538623.53088079
+        }
+      ],
+      "no_images_or_PCM_committed": true,
+      "interpretation": "Corrected explicit synthetic X11 client-window event path produced actual sustained W held/released ordinary-rider response. Audio preflight failed before recording; original direct-stream ownership count was not retained, so0versusmultiple is unknown. Harness then terminated native during cleanup; no clean combined pass.",
+      "successful_synthetic_control_subset": {
+        "transport": "synthetic X11 client-window\u2192Winit\u2192Bevy, not physical device input",
+        "passed": true,
+        "events": [
+          {
+            "transport": "XSendEvent core synthetic client-window event",
+            "window": 41943042,
+            "root": 906,
+            "subwindow": 0,
+            "event_type": 2,
+            "keycode": 25,
+            "pressed": true,
+            "state": 0,
+            "time": 0,
+            "coords": [
+              1,
+              1,
+              1321,
+              844
+            ],
+            "same_screen": true,
+            "propagate": false,
+            "event_mask": 0,
+            "monotonic": 538636.488782007,
+            "XSendEvent_return": 1,
+            "global_device_state_changed": false,
+            "keysym": "w"
+          },
+          {
+            "transport": "XSendEvent core synthetic client-window event",
+            "window": 41943042,
+            "root": 906,
+            "subwindow": 0,
+            "event_type": 3,
+            "keycode": 25,
+            "pressed": false,
+            "state": 0,
+            "time": 0,
+            "coords": [
+              1,
+              1,
+              1321,
+              844
+            ],
+            "same_screen": true,
+            "propagate": false,
+            "event_mask": 0,
+            "monotonic": 538639.73706167,
+            "XSendEvent_return": 1,
+            "global_device_state_changed": false,
+            "keysym": "w"
+          }
+        ],
+        "progress_delta_m": 31.626022338867188,
+        "cleanup": {
+          "released_codes": [],
+          "focus_restored": true,
+          "errors": [],
+          "release_scope": "only runner-owned synthetic game keys; no global device events"
+        },
+        "baseline_observations": 2,
+        "held_observations": 4,
+        "released_observations": 2,
+        "baseline_rider0": [
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9852830171585083,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -175.9995574951172,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 0.00205025402829051,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          },
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9834232330322266,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -175.99949645996094,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 0.00205025146715343,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        ],
+        "held_rider0": [
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9815797805786133,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -175.9768829345703,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 0.5346553325653076,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          },
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9795360565185547,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -172.14590454101562,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 6.968898773193359,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          },
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9775458574295044,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -161.89064025878906,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 13.637491226196289,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          },
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9754990339279175,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -144.37347412109375,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 20.849090576171875,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          }
+        ],
+        "released_rider0": [
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.973508596420288,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -123.4315185546875,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 19.341337203979492,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          },
+          {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -3.5163426399230957,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -105.29918670654297,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 16.842344284057617,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        ],
+        "timing_metadata": {
+          "samples": [
+            {
+              "_platform_log_row_index": 129,
+              "schema_version": 1,
+              "frames": 39,
+              "fixed_steps": 60,
+              "elapsed_s": 129.13333333333333,
+              "race_elapsed_s": 8.366710662841797,
+              "racing": true,
+              "window_wall_ms_per_frame": 25.65937335897436,
+              "wall_average_ms": 23.01118278503418,
+              "wall_p95_ms": 32.8608283996582,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 130,
+              "schema_version": 1,
+              "frames": 40,
+              "fixed_steps": 61,
+              "elapsed_s": 130.15,
+              "race_elapsed_s": 9.38336181640625,
+              "racing": true,
+              "window_wall_ms_per_frame": 25.21661315,
+              "wall_average_ms": 24.009000778198242,
+              "wall_p95_ms": 33.21117401123047,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 131,
+              "schema_version": 1,
+              "frames": 42,
+              "fixed_steps": 60,
+              "elapsed_s": 131.15,
+              "race_elapsed_s": 10.383346557617188,
+              "racing": true,
+              "window_wall_ms_per_frame": 24.23766188095238,
+              "wall_average_ms": 24.690807342529297,
+              "wall_p95_ms": 33.21117401123047,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 132,
+              "schema_version": 1,
+              "frames": 39,
+              "fixed_steps": 61,
+              "elapsed_s": 132.16666666666666,
+              "race_elapsed_s": 11.39999771118164,
+              "racing": true,
+              "window_wall_ms_per_frame": 25.69948453846154,
+              "wall_average_ms": 25.31829071044922,
+              "wall_p95_ms": 33.53830337524414,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 133,
+              "schema_version": 1,
+              "frames": 40,
+              "fixed_steps": 60,
+              "elapsed_s": 133.16666666666666,
+              "race_elapsed_s": 12.399982452392578,
+              "racing": true,
+              "window_wall_ms_per_frame": 25.193846325000003,
+              "wall_average_ms": 24.795047760009766,
+              "wall_p95_ms": 32.26210021972656,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 134,
+              "schema_version": 1,
+              "frames": 38,
+              "fixed_steps": 61,
+              "elapsed_s": 134.18333333333334,
+              "race_elapsed_s": 13.416633605957031,
+              "racing": true,
+              "window_wall_ms_per_frame": 26.63522978947368,
+              "wall_average_ms": 25.3226375579834,
+              "wall_p95_ms": 32.92787170410156,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 135,
+              "schema_version": 1,
+              "frames": 41,
+              "fixed_steps": 61,
+              "elapsed_s": 135.2,
+              "race_elapsed_s": 14.433284759521484,
+              "racing": true,
+              "window_wall_ms_per_frame": 24.655866048780485,
+              "wall_average_ms": 25.35931968688965,
+              "wall_p95_ms": 32.42325973510742,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            },
+            {
+              "_platform_log_row_index": 136,
+              "schema_version": 1,
+              "frames": 40,
+              "fixed_steps": 61,
+              "elapsed_s": 136.21666666666667,
+              "race_elapsed_s": 15.449935913085938,
+              "racing": true,
+              "window_wall_ms_per_frame": 25.525823125000002,
+              "wall_average_ms": 25.283466339111328,
+              "wall_p95_ms": 32.43275833129883,
+              "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+            }
+          ],
+          "window_metadata": [
+            {
+              "log_row_index": 129,
+              "render_frames_in_window": 39,
+              "fixed_steps_in_window": 60,
+              "reconstructed_window_wall_ms": 1000.7155610000001,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 130,
+              "render_frames_in_window": 40,
+              "fixed_steps_in_window": 61,
+              "reconstructed_window_wall_ms": 1008.664526,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 131,
+              "render_frames_in_window": 42,
+              "fixed_steps_in_window": 60,
+              "reconstructed_window_wall_ms": 1017.981799,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 132,
+              "render_frames_in_window": 39,
+              "fixed_steps_in_window": 61,
+              "reconstructed_window_wall_ms": 1002.2798970000001,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 133,
+              "render_frames_in_window": 40,
+              "fixed_steps_in_window": 60,
+              "reconstructed_window_wall_ms": 1007.7538530000002,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 134,
+              "render_frames_in_window": 38,
+              "fixed_steps_in_window": 61,
+              "reconstructed_window_wall_ms": 1012.1387319999999,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 135,
+              "render_frames_in_window": 41,
+              "fixed_steps_in_window": 61,
+              "reconstructed_window_wall_ms": 1010.8905079999998,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            },
+            {
+              "log_row_index": 136,
+              "render_frames_in_window": 40,
+              "fixed_steps_in_window": 61,
+              "reconstructed_window_wall_ms": 1021.0329250000001,
+              "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+            }
+          ],
+          "claim": "ordinary logger window counters/wall average only; independent60Hz correctness still rests on explicit source/domain tests, not inferred display timing"
+        }
+      }
+    }
+  ],
+  "audio_diagnosis": {
+    "actual_v3_count": "unrecorded; not inferred",
+    "read_only_current_server_schema": "A sink input omits application.process.id while its client index joins a Pulse client carrying application.process.id and matching pipewire.sec.pid. This demonstrates an attribution API gap, not the exact past v3cardinality.",
+    "corrected_rule": "Resolve exact stream.client\u2192client.index, require all available stream/client/server PID evidence consistent with owned process, reject ambiguity/conflict/malformed IDs; retain exactly-one requirement.",
+    "no_name_or_first_stream_selection": true,
+    "no_native_or_audio_rerun_for_diagnosis": true
+  },
+  "limits": [
+    "All attempts remain failed/incomplete; v3 synthetic input subset does not imply audio success or clean combined native exit.",
+    "Sink gain, server stream metadata and synthetic X11 transport are not physical audibility/keyboard/human feel acceptance.",
+    "Raw perflogs, PNGs and any PCM remain ignored output paths; only bounded metadata is curated.",
+    "The current ownership fix is unrun; source metadata counts will be retained even if its first preflight fails."
+  ]
+}

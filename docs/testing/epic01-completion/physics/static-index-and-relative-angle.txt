@@ -1,0 +1,12 @@
+
+running 3 tests
+
+thread 'static_parity_angle_does_not_hide_invalid_norms' (1760025) panicked at /tmp/rr-bevy-static-probe.rs:11:13:
+parity rotations must remain unit length
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test static_parity_angle_rejects_real_rotation_but_not_unit_roundoff ... ok
+test static_parity_angle_does_not_hide_invalid_norms - should panic ... ok
+STATIC_PARITY bit-identical rotations=240/240
+test standalone_static_chunks_keep_contact_ccd_and_support_trajectories ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s

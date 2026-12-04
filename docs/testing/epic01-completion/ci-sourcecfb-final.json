@@ -1,0 +1,352 @@
+{
+  "source_commit": "cfb8a573ad1527ca9fcdb301b882582cca861722",
+  "event": "push",
+  "run_id": 47107422396,
+  "run_url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47107422396",
+  "fetch_method": "GitHub connector fetch_workflow_job_logs and fetch_workflow_run_jobs; completed job logs",
+  "overall_passed": false,
+  "platforms": [
+    {
+      "platform": "Linux",
+      "job_id": 144256811236,
+      "job_url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47107422396/job/144256811236",
+      "conclusion": "failure",
+      "suites": [
+        {
+          "suite": "default",
+          "passed": 645,
+          "failed": 1,
+          "ignored": 4,
+          "failed_names": [
+            "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded"
+          ],
+          "exact_summary": "2026-12-03T12:52:17.3109843Z test result: FAILED. 645 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 136.64s",
+          "panic_excerpts": [
+            "2026-12-03T12:52:17.3107769Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (4086) panicked at src/biomechanics/tests.rs:149:9:",
+            "2026-12-03T12:52:17.3108326Z assertion failed: r.max_anchor_error_m < 0.05",
+            "2026-12-03T12:52:17.3108681Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+          ]
+        },
+        {
+          "suite": "offline",
+          "passed": 616,
+          "failed": 1,
+          "ignored": 4,
+          "failed_names": [
+            "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded"
+          ],
+          "exact_summary": "2026-12-03T13:03:08.3219762Z test result: FAILED. 616 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 137.77s",
+          "panic_excerpts": [
+            "2026-12-03T13:03:08.3217708Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (5876) panicked at src/biomechanics/tests.rs:149:9:",
+            "2026-12-03T13:03:08.3218245Z assertion failed: r.max_anchor_error_m < 0.05",
+            "2026-12-03T13:03:08.3218614Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+          ]
+        }
+      ],
+      "exact_impact_measurements": [
+        "2026-12-03T12:52:17.3103224Z BIOMECH_IMPACT Measurement { scenario: \"static_wall\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.009747991, final_anchor_error_m: 3.6428464e-6, max_limit_excess_rad: 0.052673936, max_speed_mps: 22.637201, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 101.501656, max_elbow_flex_rad: 2.1970193, max_knee_flex_rad: 1.7582808, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 877.056728 }",
+        "2026-12-03T12:52:17.3105864Z BIOMECH_IMPACT Measurement { scenario: \"ejection_high\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.16175804, final_anchor_error_m: 4.304579e-6, max_limit_excess_rad: 0.031487882, max_speed_mps: 75.94922, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 178.40416, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.4362738, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 1105.72176 }",
+        "2026-12-03T13:03:08.3211002Z BIOMECH_IMPACT Measurement { scenario: \"static_wall\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.009747991, final_anchor_error_m: 3.6428464e-6, max_limit_excess_rad: 0.052673936, max_speed_mps: 22.637201, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 101.501656, max_elbow_flex_rad: 2.1970193, max_knee_flex_rad: 1.7582808, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 658.659616 }",
+        "2026-12-03T13:03:08.3215180Z BIOMECH_IMPACT Measurement { scenario: \"ejection_high\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.16175804, final_anchor_error_m: 4.304579e-6, max_limit_excess_rad: 0.031487882, max_speed_mps: 75.94922, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 178.40416, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.4362738, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 938.415878 }"
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 295,
+        "reference_observations": 30,
+        "limitations": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+      },
+      "step_outcomes": [
+        {
+          "name": "Run cargo fmt --all --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo build --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Paired headless rig lab",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only regression suite",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "platform": "Windows",
+      "job_id": 144256811687,
+      "job_url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47107422396/job/144256811687",
+      "conclusion": "failure",
+      "suites": [
+        {
+          "suite": "default",
+          "passed": 642,
+          "failed": 4,
+          "ignored": 4,
+          "failed_names": [
+            "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+            "verification::actor_contacts::tests::actual_hills_hit_and_near_walking_paths_clear_full_factory_body_after_shared_floor",
+            "verification::actor_contacts::tests::near_bike_ground_sweep_records_exact_contact_and_linear_control",
+            "verification::actor_contacts::tests::old_terrain_walker_overlaps_road_then_shared_production_floor_clears_volume"
+          ],
+          "exact_summary": "2026-12-03T13:10:41.3425102Z test result: FAILED. 642 passed; 4 failed; 4 ignored; 0 measured; 0 filtered out; finished in 242.44s",
+          "panic_excerpts": [
+            "2026-12-03T13:10:41.3390296Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (1220) panicked at src\\biomechanics\\tests.rs:149:9:",
+            "2026-12-03T13:10:41.3393826Z assertion failed: r.max_anchor_error_m < 0.05",
+            "2026-12-03T13:10:41.3394673Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+            "2026-12-03T13:10:41.3399295Z thread 'verification::actor_contacts::tests::actual_hills_hit_and_near_walking_paths_clear_full_factory_body_after_shared_floor' (9436) panicked at src\\verification\\actor_contacts.rs:1788:10:",
+            "2026-12-03T13:10:41.3400399Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:10:41.3400883Z ",
+            "2026-12-03T13:10:41.3404801Z thread 'verification::actor_contacts::tests::near_bike_ground_sweep_records_exact_contact_and_linear_control' (8572) panicked at src\\verification\\actor_contacts.rs:1902:10:",
+            "2026-12-03T13:10:41.3405831Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:10:41.3408886Z ",
+            "2026-12-03T13:10:41.3410699Z thread 'verification::actor_contacts::tests::old_terrain_walker_overlaps_road_then_shared_production_floor_clears_volume' (9832) panicked at src\\verification\\actor_contacts.rs:1676:10:",
+            "2026-12-03T13:10:41.3414173Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:10:41.3414737Z "
+          ]
+        },
+        {
+          "suite": "offline",
+          "passed": 613,
+          "failed": 4,
+          "ignored": 4,
+          "failed_names": [
+            "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+            "verification::actor_contacts::tests::actual_hills_hit_and_near_walking_paths_clear_full_factory_body_after_shared_floor",
+            "verification::actor_contacts::tests::old_terrain_walker_overlaps_road_then_shared_production_floor_clears_volume",
+            "verification::actor_contacts::tests::near_bike_ground_sweep_records_exact_contact_and_linear_control"
+          ],
+          "exact_summary": "2026-12-03T13:30:14.0187168Z test result: FAILED. 613 passed; 4 failed; 4 ignored; 0 measured; 0 filtered out; finished in 236.88s",
+          "panic_excerpts": [
+            "2026-12-03T13:30:14.0172895Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (8568) panicked at src\\biomechanics\\tests.rs:149:9:",
+            "2026-12-03T13:30:14.0173527Z assertion failed: r.max_anchor_error_m < 0.05",
+            "2026-12-03T13:30:14.0173950Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+            "2026-12-03T13:30:14.0175775Z thread 'verification::actor_contacts::tests::actual_hills_hit_and_near_walking_paths_clear_full_factory_body_after_shared_floor' (7468) panicked at src\\verification\\actor_contacts.rs:1788:10:",
+            "2026-12-03T13:30:14.0177021Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:30:14.0177589Z ",
+            "2026-12-03T13:30:14.0179738Z thread 'verification::actor_contacts::tests::old_terrain_walker_overlaps_road_then_shared_production_floor_clears_volume' (8804) panicked at src\\verification\\actor_contacts.rs:1676:10:",
+            "2026-12-03T13:30:14.0180784Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:30:14.0181227Z ",
+            "2026-12-03T13:30:14.0182535Z thread 'verification::actor_contacts::tests::near_bike_ground_sweep_records_exact_contact_and_linear_control' (9688) panicked at src\\verification\\actor_contacts.rs:1902:10:",
+            "2026-12-03T13:30:14.0183489Z called `Result::unwrap()` on an `Err` value: Os { code: 3, kind: NotFound, message: \"The system cannot find the path specified.\" }",
+            "2026-12-03T13:30:14.0183932Z "
+          ]
+        }
+      ],
+      "exact_impact_measurements": [
+        "2026-12-03T13:10:41.3378337Z BIOMECH_IMPACT Measurement { scenario: \"static_wall\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.008781085, final_anchor_error_m: 1.8541745e-5, max_limit_excess_rad: 0.052823544, max_speed_mps: 22.972593, peak_speed_part: 14, peak_angular_part: 13, peak_angular_radps: 110.43921, max_elbow_flex_rad: 2.240026, max_knee_flex_rad: 0.915057, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 1266.9268 }",
+        "2026-12-03T13:10:41.3385902Z BIOMECH_IMPACT Measurement { scenario: \"ejection_high\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.087137625, final_anchor_error_m: 1.6918431e-5, max_limit_excess_rad: 0.01977323, max_speed_mps: 75.95603, peak_speed_part: 1, peak_angular_part: 15, peak_angular_radps: 156.05922, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.439703, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 2581.6376999999998 }",
+        "2026-12-03T13:30:14.0159574Z BIOMECH_IMPACT Measurement { scenario: \"static_wall\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.008781085, final_anchor_error_m: 1.8541745e-5, max_limit_excess_rad: 0.052823544, max_speed_mps: 22.972593, peak_speed_part: 14, peak_angular_part: 13, peak_angular_radps: 110.43921, max_elbow_flex_rad: 2.240026, max_knee_flex_rad: 0.915057, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 884.9788 }",
+        "2026-12-03T13:30:14.0169260Z BIOMECH_IMPACT Measurement { scenario: \"ejection_high\", mode: \"biomechanical\", fixed_executor: \"SingleThreaded\", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.087137625, final_anchor_error_m: 1.6918431e-5, max_limit_excess_rad: 0.01977323, max_speed_mps: 75.95603, peak_speed_part: 1, peak_angular_part: 15, peak_angular_radps: 156.05922, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.439703, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 1745.2051 }"
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 295,
+        "reference_observations": 30,
+        "limitations": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+      },
+      "step_outcomes": [
+        {
+          "name": "Run cargo fmt --all --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo build --locked",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "conclusion": "success"
+        },
+        {
+          "name": "Paired headless rig lab",
+          "conclusion": "success"
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Offline-only regression suite",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "feature_jobs": [
+    {
+      "id": 144256811652,
+      "name": "Features / windows-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811654,
+      "name": "Features / ubuntu-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811702,
+      "name": "Features / windows-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811726,
+      "name": "Features / windows-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811750,
+      "name": "Features / ubuntu-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811816,
+      "name": "Features / ubuntu-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811844,
+      "name": "Features / ubuntu-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144256811866,
+      "name": "Features / windows-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "findings": [
+    "Linux default/offline each fail only the enabled original #68 anchor guard.",
+    "Windows default/offline additionally fail three actor_contacts tests at diagnostic output writes: Os code3 NotFound. The logged failures are filesystem portability failures, not reported geometry assertion failures.",
+    "The same three tests reach receipt-writing unwraps before failing; this does not waive their Windows test failure.",
+    "Both platforms pass formatting, strict Clippy, build, pure domain/authoring, paired lab, content validation, offline strict checks, roadmap and declaration/hash audits.",
+    "All eight independent feature jobs complete successfully. Linux numeric benchmark/soak succeeds; Windows benchmark/soak step is skipped."
+  ],
+  "limits": [
+    "This receipt describes sourcecfb only; it does not attribute private physics candidates or later changes to this run.",
+    "Full workflow remains failed; no green matrix, Windows hardware/native launch, performance or legal clearance claim.",
+    "No local builds, tests, native execution or runtime edits were performed for this read-only curation."
+  ]
+}

@@ -1,0 +1,81 @@
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/game.rs:823:
+ pub use driving::drive;
+ pub use racer_perception::RacerPerceptionPlugin;
+ pub use racing::{DriveFrame, DriveSet};
+-pub(crate) use racing::{
+-    adjudicate as adjudicate_race, begin_step as begin_drive_step,
+-};
++pub(crate) use racing::{adjudicate as adjudicate_race, begin_step as begin_drive_step};
+ pub(crate) use traffic_driving::drive as drive_traffic;
+ 
+ pub(crate) use racing::finish_rider;
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/polish.rs:432:
+     let flags = std::env::var("ROADDASH_POLISH");
+     let options = Options::from_flags(flags.as_deref().unwrap_or(STANDARD_FLAGS));
+     if options.rev {
+-        app.init_resource::<GridEngine>()
+-            .add_systems(FixedUpdate, grid_engine.after(crate::game::DriveSet::Complete));
++        app.init_resource::<GridEngine>().add_systems(
++            FixedUpdate,
++            grid_engine.after(crate::game::DriveSet::Complete),
++        );
+     }
+     if options.exhaust {
+         app.add_systems(
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/racer_ai_survey.rs:73:
+     if std::env::var("ROADDASH_AI_SURVEY_HOLD_W").as_deref() == Ok("1") {
+         app.add_systems(
+             FixedUpdate,
+-            hold_w.before(super::DriveSet::Clock).after(crate::recovery::recover),
++            hold_w
++                .before(super::DriveSet::Clock)
++                .after(crate::recovery::recover),
+         );
+     }
+ }
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/racer_ai_tests.rs:1311:
+         let attacker = app.world().get::<Rider>(owner).unwrap();
+         let target = app.world().get::<Rider>(victim).unwrap();
+         if tick < 600 && tick % 30 == 0 {
+-            println!("AI-INCOMING-TRACE tick={tick} gap={} lanes={}/{} speeds={}/{} selected={:?}/{:?} plans={:?}/{:?}",
+-                target.progress - attacker.progress, attacker.lane, target.lane,
+-                attacker.speed, target.speed, attacker.combat_mind.target_id(),
+-                target.combat_mind.target_id(), attacker.ai_plan, target.ai_plan);
++            println!(
++                "AI-INCOMING-TRACE tick={tick} gap={} lanes={}/{} speeds={}/{} selected={:?}/{:?} plans={:?}/{:?}",
++                target.progress - attacker.progress,
++                attacker.lane,
++                target.lane,
++                attacker.speed,
++                target.speed,
++                attacker.combat_mind.target_id(),
++                target.combat_mind.target_id(),
++                attacker.ai_plan,
++                target.ai_plan
++            );
+         }
+         if (target.progress - attacker.progress).abs() < 2. {
+             minimum_lateral = minimum_lateral.min((target.lane - attacker.lane).abs());
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/racer_ai_tests.rs:1375:
+             let attacker = app.world().get::<Rider>(owner).unwrap();
+             let target = app.world().get::<Rider>(victim).unwrap();
+             if tick < 600 && tick % 30 == 0 {
+-                println!("AI-INCOMING-PAIR tick={tick} gap={} lanes={}/{} speeds={}/{} selected={:?}/{:?} plans={:?}/{:?}",
+-                    target.progress - attacker.progress, attacker.lane, target.lane,
+-                    attacker.speed, target.speed, attacker.combat_mind.target_id(),
+-                    target.combat_mind.target_id(), attacker.ai_plan, target.ai_plan);
++                println!(
++                    "AI-INCOMING-PAIR tick={tick} gap={} lanes={}/{} speeds={}/{} selected={:?}/{:?} plans={:?}/{:?}",
++                    target.progress - attacker.progress,
++                    attacker.lane,
++                    target.lane,
++                    attacker.speed,
++                    target.speed,
++                    attacker.combat_mind.target_id(),
++                    target.combat_mind.target_id(),
++                    attacker.ai_plan,
++                    target.ai_plan
++                );
+             }
+             if (target.progress - attacker.progress).abs() < 2. {
+                 minimum_lateral = minimum_lateral.min((target.lane - attacker.lane).abs());

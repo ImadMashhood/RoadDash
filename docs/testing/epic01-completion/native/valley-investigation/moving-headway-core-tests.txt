@@ -1,0 +1,51 @@
+
+running 46 tests
+test encounter_tests::held_encounter_rechecks_live_motion_and_restores_ordinary_margins ... ok
+test encounter_tests::clear_road_handoff_checks_an_alongside_rider_after_combat ... ok
+test encounter_tests::encounter_never_grants_footprint_spacing_to_stopped_oncoming_or_fast_closing_bodies ... ok
+test encounter_tests::encounter_checks_selected_bike_crossing_motion_static_walls_and_other_traffic ... ok
+test encounter_tests::incoming_pair_preserves_existing_race_intent_without_forcing_a_fight_or_pace ... ok
+test encounter_tests::ordinary_rider_endpoint_prevents_an_infinite_cross_road_prediction ... ok
+test inbound_tests::actual_crossing_conflict_keeps_junction_priority ... ok
+test encounter_tests::intentional_moving_encounter_keeps_actual_chassis_clearance ... ok
+test inbound_tests::clear_oncoming_corridor_can_pass_a_blocked_outbound_lane ... ok
+test inbound_tests::clear_racing_line_can_use_any_paved_lane_without_a_queue ... ok
+test inbound_tests::crossing_priority_checks_current_arrival_not_only_optimistic_cruise ... ok
+test inbound_tests::opposite_lane_pass_requires_a_complete_clear_return ... ok
+test inbound_tests::denied_inbound_line_uses_outbound_refuge_before_oncoming_arrival ... ok
+test inbound_tests::outbound_refuge_never_overrides_an_occupied_merge_or_oncoming_brake ... ok
+test inbound_tests::queued_stop_preserves_room_to_launch_a_later_opposite_pass ... ok
+test inbound_tests::unrelated_crossing_motion_does_not_veto_a_clear_pass ... ok
+test tests::alongside_cross_motion_cannot_be_steered_through ... ok
+test tests::cannot_swerve_through_a_car_alongside ... ok
+test tests::committed_lane_endpoint_remains_occupied_after_transition ... ok
+test tests::committed_lane_forecast_does_not_teleport_when_held_or_reversing ... ok
+test tests::committed_pass_rechecks_new_obstacles_and_a_dropping_lane ... ok
+test tests::compressed_queue_reposition_is_only_for_close_stopped_leaders ... ok
+test tests::crawling_rider_can_advance_when_distant_rivals_block_full_cruise ... ok
+test tests::deficient_moving_semitrailer_headway_opens_separation_instead_of_matching_speed ... ok
+test tests::free_sidewalk_line_is_allowed_but_a_solid_outer_line_is_rejected ... ok
+test tests::local_flow_accelerates_incrementally_instead_of_latching_current_speed ... ok
+test tests::matched_speed_follower_plans_before_accelerating_into_queue ... ok
+test tests::local_flow_ignores_distant_future_occupancy_but_retains_real_hazards ... ok
+test tests::moving_cross_car_yields_before_lane_entry_and_resumes_after_clearance ... ok
+test tests::moving_leader_enters_planner_before_the_close_pass_window ... ok
+test tests::narrowed_road_and_solid_pass_corridor_wait_instead_of_using_sidewalk ... ok
+test tests::occupied_pass_brakes_and_never_chooses_oncoming_side ... ok
+test tests::occupied_rider_pass_lane_keeps_traffic_queue_clear ... ok
+test tests::ordered_lane_search_matches_exhaustive_choice_with_fewer_static_queries ... ok
+test tests::predicts_fast_approach_beyond_old_35m_trigger ... ok
+test tests::paired_oncoming_cars_admit_a_real_middle_or_sidewalk_gap_but_not_a_closed_one ... ok
+test tests::results_do_not_depend_on_traffic_iteration_order ... ok
+test tests::retained_plan_reacts_to_a_new_crossing_between_full_searches ... ok
+test tests::retained_yield_reacts_to_a_vehicle_approaching_the_stopped_bike ... ok
+test tests::rider_speed_deadband_does_not_turn_resting_jitter_into_oncoming_traffic ... ok
+test tests::stationary_blockage_stops_and_cleared_traffic_resumes ... ok
+test tests::slow_rider_queue_is_a_hazard_without_car_traffic ... ok
+test tests::stopped_front_bike_can_separate_from_a_close_follower_without_contact_exemptions ... ok
+test tests::stopped_queue_selects_walking_speed_pass_and_holds_it ... ok
+test tests::unobstructed_combat_and_racing_intents_are_unchanged ... ok
+test tests::stopped_queue_waits_for_occupied_rear_and_oncoming_gaps ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -432,8 +432,10 @@ pub(crate) fn install(app: &mut App) {
     let flags = std::env::var("ROADDASH_POLISH");
     let options = Options::from_flags(flags.as_deref().unwrap_or(STANDARD_FLAGS));
     if options.rev {
-        app.init_resource::<GridEngine>()
-            .add_systems(FixedUpdate, grid_engine.after(crate::game::drive));
+        app.init_resource::<GridEngine>().add_systems(
+            FixedUpdate,
+            grid_engine.after(crate::game::DriveSet::Complete),
+        );
     }
     if options.exhaust {
         app.add_systems(

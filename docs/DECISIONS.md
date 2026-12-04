@@ -5204,3 +5204,1710 @@ replacement links and original issue bodies/comments. Archive old project cards
 and add the epics with the existing Phase/Execution fields. Keep 260 completed
 and 392 open requirements. README remains canonical; TODO/progress and the
 issue/project mapping follow it. [Evidence](testing/ticket-consolidation-2026-12-02/REPORT.md).
+
+
+## ADR223 — Preserve contact authority while correcting Epic 01 adapters (2026-12-02)
+
+Divide the 81 Epic 01 requirements across five explicitly assigned subagents,
+with three running alongside the coordinator at a time. Keep canonical issue
+ownership and all stable IDs; assignment is not a completion claim or a new
+set of fragmented work-package tickets. The two physical regression tickets
+remain independently visible.
+
+Retain a selected nearby moving combat opponent through the existing bounded
+encounter, while actual contact geometry and the strike clock still award hits.
+Recognize fixed support from the synchronized Rapier collider and owning body,
+including standalone Metropolis chunks and fixed-body children; retain actual
+upward-contact and energy/attempt gates. Preserve all accepted physical rig,
+solver and muscle settings.
+
+Resolve NPC child contacts to their body owner. Disable the entire knocked-down
+NPC body, restore it only after the existing occupancy check, and synchronize
+its kinematic pose at that approved spawn. Pause offline mount path/gait time
+while down; retain the shared absolute clock online until a replicated paused
+phase is designed and verified. Clear a queued remount interaction at the same
+modal input boundary as attacks and pickup/drop, preserving ordinary zero-tick
+input buffering.
+
+Do not weaken either physical regression, promote unmeasured performance, or
+substitute scripted recovery/results fixtures for full-course, human or Windows
+acceptance. No dependency, content schema, protocol or media migration is made.
+[Implementation, evidence and open gates](testing/epic01-2026-12-02/REPORT.md).
+
+## ADR224 — Validate standing recovery before replacing the ragdoll (2026-12-02)
+
+FOOT-SPAWN-01 requires the complete standing capsule, actual support and authored
+closed envelopes to be checked before get-up. Preserve an already valid origin,
+including roof and vehicle support. Search only a small bounded neighborhood
+reachable through solid-clear space. A deeply enclosed rider cannot be moved
+through a wall to manufacture recovery: after bounded unsuccessful validation,
+report an explicit blocked-recovery race outcome and allow retry, retaining the
+wreck rather than silently teleporting it. Existing valid recovery, passive
+physics, accepted rigs and ordinary controls remain the control fixtures.
+
+## ADR225 — Reproducible presentation quality with preserved default (2026-12-02)
+
+Provide low/medium/high startup quality presets for P01-007. High retains the
+existing four-sample MSAA, 2048 shadow maps, full cloud steps and current course
+shadow distance. Lower presets select bounded MSAA/shadow/cloud budgets without
+removing world collision, changing simulation cadence, altering physical actors
+or introducing a second art/content set. Existing explicit diagnostic cloud and
+shadow-distance overrides retain precedence and effective budgets are logged.
+Quality presets are configuration, not a claim that any hardware meets a frame
+budget. Netplay compile boundaries and their default compatibility are verified
+separately. No save schema or source/media dependency migration is introduced.
+
+## ADR226 — Stable collider initialization across fixed-body representations (2026-12-02)
+
+REG-STATIC-01 investigation isolates the divergence to backend collider handle
+order: Bevy ECS archetype iteration assigns rider/barrier/ground handles in a
+different order when immutable geometry has an explicit fixed body. An original
+minimal Rapier fixture with identical initialization order has exact trajectory
+parity; reproducing the adapter's reversed order reproduces the mismatch.
+
+Vendor the exact installed bevy_rapier3d 0.37.0 source and sort pending collider
+initialization by the public live ECS entity index before allocating backend handles.
+Retain the existing collider shapes, body representation, CCD, constraints,
+forces, mass, damping, substeps and solver settings. Preserve both unchanged
+parity and rig-bound assertions. This is a narrow initialization correction,
+not authority to retune the rig or alter the physical backend algorithms.
+
+The installed crate declares Apache-2.0. Retain its source headers and archive
+the upstream license from dimforge/rapier commit
+475caa3ff4646fd9a796b67d14116256f4962bc7, as identified by the published crate's
+.cargo_vcs_info.json (which reports a dirty release tree). Record the exact
+registry version/checksum and changed source in the vendor patch notes; the
+registry package remains the authoritative source snapshot. Import only build
+source/manifests/readme and required notices, with no example media. Add a
+same-version Cargo patch and regenerate the lockfile deliberately. Validate
+unchanged #83/#68 tests, physical/recovery controls and native checks before
+promoting the correction. Broader source-rights and release gates remain open.
+
+
+## ADR227 — Explicit subsystem phases preserve fixed-step order (2026-12-02)
+
+Extract the shared drive adapter into game/driving.rs while retaining the
+public game::drive entry point. Compose actual recovery, inventory, driving,
+combat, knockdown, police, environment, cleanup and vehicle phases through six
+subsystem plugins. Preserve the exact old twenty-system order, all pre-physics
+and post-writeback dependencies, 60 Hz cadence, input capture and visual-only
+interpolation. The new pure authoritative contracts carry ID/tick/epoch state
+without giving renderer or guests adjudication authority. No empty server crate
+or altered network wire is introduced to manufacture architecture completion.
+
+## ADR228 — Moving melee uses measured bike envelopes (2026-12-02)
+
+The full Hills control completes the race but records zero attacks: the safety
+planner's ordinary extra 1.3 m traffic padding makes the requested 1.05 m
+unarmed encounter line unreachable. It also recreates a held passing endpoint
+immediately after the one-time combat handoff. Keep the target in every physical
+and predictive collision test. For only the selected upright moving same-way
+bike (at least 12 m/s, relative speed at most 6 m/s), use its actual 0.36 m
+half-width plus the attacker's 0.38 m half-width and a 0.27 m clearance margin
+(1.01 m total). All other traffic, downed/oncoming/fast-relative actors retain
+the ordinary safety envelope. Replan an active encounter against the live line
+without persisting an obsolete passing endpoint; normal queue passing keeps
+its persistent commitment. Preserve actual strike geometry, contact-time
+admission, physical collision and damage adjudication. Require an actual
+production-adapter lateral catch-up/contact regression and ordinary native
+contact evidence; no inflated hit volumes or removed target obstacles.
+
+ADR226 measurement clarification: a parity angle computed as 2 acos(dot(q,q))
+can report a nonzero angle for identical slightly non-unit floating quaternions.
+Use the scale-independent relative-quaternion atan2 angle and verify finite,
+near-unit inputs plus known nonzero rotations. Retain the exact existing
+0.001 rad trajectory threshold and every collision/CCD/support assertion.
+
+## ADR229 — Authored vehicle-contact profiles remain an explicit comparison (2026-12-02)
+
+Prototype V2-01-005 car contact profiles from the original registered traffic
+GLB LOD0 semantic geometry and the exact existing fitted vehicle transforms.
+Bake closed convex chassis/body/cabin/roof/tire parts with source hashes and
+pure authoring validation. Preserve solid owner collision independently of
+scene LOD/readiness. No proprietary reference geometry or arbitrary launch ramp
+is imported or invented.
+
+Keep the current box collision as the default and control. An explicit
+ROADDASH_VEHICLE_PROFILES=authored comparison may select the derived profiles
+for ordinary traffic/crossing cars; heavy traffic stays unchanged. Authoring
+must keep profiles inside the existing conservative traffic/reservation envelope
+or provide actual fitted conservative bounds to the same safety forecasts.
+Do not remove targets or relax clearance. Preserve both rider rigs and all
+physical tuning/forces. Measure world/closing velocities, contact-driven pitch,
+whole-body roof clearance, energy, angular bounds and recovery for stopped,
+same-direction and oncoming low/tall cars. No peak-height-only vault claim and
+no default promotion before the physical/user acceptance gates are satisfied.
+
+## ADR230 — Independent crash thresholds preserve ordinary riding (2026-12-02)
+
+Complete P06-006 with a pure policy and schema-validated authored thresholds.
+Keep the accepted three-direct-hit balance ceiling, chain timing and duplicate
+suppression. A separately authored police-hit limit defaults to the same three
+and cannot bypass duplicate checks or make ordinary mixed hits weaker. Expose
+existing fight stamina, temporary balance and permanent bike/rider condition
+separately without changing their values, costs, save schema or wire format.
+
+An extreme hard landing now uses the existing 50 km/h solid-contact normal
+closing severity, measured from pre-solver velocity relative to the real
+support, with an actual upward contact normal at least cos(45 degrees).
+Ordinary support, sidewalls/glances and the existing <=11 m/s jump/ride-over
+range remain below this gate. This is a targeted crash-entry policy requested
+by P06-006, not a change to either rig, body, joint, motor, damping, solver or
+injected launch impulse. Apply the same authored contact policy to both rigs;
+their accepted passive physical specifications remain unchanged. The newly
+classified extreme Riding-to-ground impact is an intentional outcome change,
+not a claim of bit-identical behavior for that newly covered case. Preserve
+pre-impact world momentum, bounded recovery and one authoritative CrashStarted
+per episode. Require low/high/moving-support, both-rig and duplicate tests plus
+native recovery; full-course human feel remains an acceptance gate.
+
+ADR229 source-intake clarification: the existing registered car GLBs remain
+`UNVERIFIED-reference-derived-visual-design`, local-development-only, shipped
+false. Their presence in the repository does not clear production redistribution.
+Track only source IDs/hashes and independent validator fixtures. Derived convex
+points stay in ignored local output, are never embedded in the default binary,
+and require `ROADDASH_VEHICLE_PROFILE_DATA` as well as the explicit authored
+comparison switch. Source-release and user approval remain open.
+
+ADR230 landing admission additionally requires downward relative vertical speed
+at the same 50 km/h threshold. A fast horizontal rider on an upward slope with
+a tiny gravity descent must not be classified as an extreme landing merely
+because its support-normal closing is large. Both gates use pre-solver motion
+relative to support, preserving the accepted ordinary jump/ride-over range.
+
+## ADR231 — Physical lifecycle is independent of client presentation (2026-12-02)
+
+Epic 01 requires actual authority without render, input-device or asset resources.
+Split physical rider, runner, wreck, NPC, officer, pickup and traffic creation from
+client mesh attachment. Production physical APIs queue typed presentation
+requests; a client Update plugin consumes them before transform propagation.
+Legacy Art-taking lab APIs remain explicit compatibility wrappers and do not
+force Art into production authority. Preserve body specifications, collider
+selection, masses, joints, motors, momentum, cleanup and recovery state.
+
+Use a real shared AuthoritativeActorsPlugin for native and headless roster/
+traffic/officer startup. Move camera/weather/render interpolation/live keyboard
+physics tuning to client plugins. Fixed animation poses used by collision remain
+in a simulation-owned authority plugin, installed once independently of visual
+animation. Source model IDs used for physical traffic selection come from the
+same pure catalog/seed policy as the client, without GPU resources or fallback
+geometry divergence. Require startup and complete crash/run/remount with no Art,
+Assets, AssetServer, Mesh3d, UI, input-device or camera resources, plus unchanged
+skin/rig differential and native regressions. This does not certify a production
+WAN server or invent a renderer-derived authority policy.
+
+## ADR232 — Split race and traffic with the same observation tick (2026-12-02)
+
+Separate real fixed-step race clock/adjudication and civilian control from the
+shared player/racer controller. Preserve the prior intra-drive order: clock,
+racer controls, sorted fractional finishes, civilian movement, deferred commands.
+Retain pre-racer traffic targets/routes, prior finished count and player progress
+in DriveFrame; do not rebuild these after racers move. A finish on this tick
+must not skip the civilian update that the former function still executed.
+
+Expose ordered DriveSet phases and move whole-pipeline observation/injection
+anchors accordingly. Weak phase ordering plus an explicit final ApplyDeferred
+preserves the old command-application boundary before combat. Finish awards and
+retry persistence retain the same single-result function, moved verbatim.
+AI work timing now covers its actual controller span separately from race
+adjudication; it is not directly comparable with the former inclusive span.
+Require existing timing/run-out, queue, authority/epoch, police, NPC and both-rig
+recovery checks. Nonempty race and traffic plugins replace shared ownership;
+no empty server/network crates or changed physical settings are introduced.
+
+## ADR233 — Mark fixed-step transform trees before Rapier propagation (2026-12-02)
+
+The unchanged model recovery differential exposed an engine-adapter defect:
+identical character-controller output moved an authored runner immediately but
+its primitive counterpart one tick later. Rapier's manual SyncBackend propagation
+runs sync_simple_transforms and propagate_parent_transforms but omits Bevy 0.20's
+required mark_dirty_trees. Roots with visual children bypass the simple pass;
+recently animated descendants happen to mark their tree dirty in PostUpdate.
+Thus presentation activity accidentally controls authoritative KCC writeback.
+
+Add the existing Bevy mark_dirty_trees system to the same-version Apache-licensed
+adapter propagation chain after character control and before parent propagation.
+This updates invalidation for actual changed physical transforms; it changes no
+body, joint, motor, force, controller threshold or numerical acceptance limit.
+Require an idle-child versus animated-child KCC regression, unchanged full model
+recovery equality, genuine renderer-free startup/recovery, static parity and
+both-rig/native controls. Record both adapter patches and their provenance.
+
+ADR228 measured follow-up: the complete rear/alongside safety check exposed a
+mismatched encounter horizon. At 15.85 m behind, an already selected eligible
+fighter was planned with its actual close-melee footprint, while the recipient's
+8 m incoming gate still applied ordinary comfort padding and requested an evasive
+cross-road line. Mirror the attacker's existing target station window (-8 m
+behind to 40 m ahead, expressed reciprocally for the recipient), rather than
+inventing a longer acquisition range. Require the actual selected identity,
+same corridor, upright >=12 m/s motion, <=6 m/s relative speed and non-flee policy.
+Preserve every actual collider/static forecast and the recipient's ordinary
+requested intent; do not assign it a new combat target or force a hit.
+
+Observed AI lateral velocities must also stop forecasting at their actual
+committed ai_plan endpoint, with existing unwind semantics; a human or actor
+without a plan retains measured extrapolation. Revalidate translated live
+encounter goals every tick. Anticipatory steering correction is bounded between
+current and approved goal and applies only to measured reciprocal pursuit.
+Ordinary return-to-racing fast paths must validate rear/alongside upright riders
+as well as forward queues. Existing physical hit/queue assertions remain gates.
+
+ADR228 authored contact admission: the close-pair trace has zero measured angular
+velocity and a legitimate hairline miss despite a promising constant-velocity
+lateral intercept. Require potential contact from the existing authored clip,
+clock and limb/body sweeps both under measured motion and with current relative
+lateral alignment retained (forward/vertical motion still measured). This enforces
+alignment before windup instead of assuming continued convergence. It changes no
+hit volume, reach, physical force, damage, actual contact resolver or human attack
+input; an admitted attack can still miss when actual motion changes. Preserve
+unarmed, 20 m catch-up, both 7/5 pairs, queue and strike-rate regressions.
+
+Final admission scope: the retained-relative-lateral check applies to Kick.
+Punch uses its existing authored hand Sweep under measured motion and the live
+fixed target pose; the old bespoke lateral heuristic is removed. Both retain
+the existing physical contact resolver. Earlier broader admission wording above
+describes the candidate investigated, not the final Punch policy.
+
+## ADR234 — Preserve physical actor attachment-container construction (2026-12-02)
+
+The first renderer-free refactor removed the body's existing Children container
+until client attachment. That changed rigid-body archetype registration and
+backend handle allocation: the same authored hinge stress moved distal bodies
+from handles 0–4 to 10–14 and failed its unchanged bound. The matched pre-refactor
+artifact passes; body values and collider handle order are unchanged.
+
+Retain the existing local attachment container on each eleven-body physical
+segment before inserting its joint, while leaving it empty until the client
+adds actual visual children. An empty ECS hierarchy component is the preserved
+actor structure, not a fake mesh, asset handle or presentation resource. Server
+startup still creates no meshes/Art/AssetServer and controls its real physical
+actors. This first narrow preservation candidate must reproduce accepted handle
+order and unchanged rig/support/model regressions before integration acceptance.
+Do not tune the rig, relax bounds or silently promote a broad global body/joint
+ordering change. If this fails, investigate a separately documented deterministic
+backend-order correction with paired controls.
+
+ADR234 candidate veto: preserving the empty container passes the existing hinge,
+bracing and model checks, but does not restore the recorded old handle arrays
+and regresses the existing wall angular bound (0.2917 rad versus 0.10). Do not
+accept that candidate or relabel it bit-identical. The newly added raw-handle
+array assertion was an exploratory hypothesis, not an original acceptance gate;
+retain its failed receipt and replace it with a meaningful cross-layout physical
+invariance regression, without changing existing physical thresholds.
+
+## ADR235 — Deterministic physics initialization ignores ECS archetype layout (2026-12-02)
+
+Matched artifacts show identical collider part order and unchanged body values,
+but different rigid-body handle order solely from component/hierarchy creation.
+Physics must not depend on whether client presentation metadata has been attached.
+Test a general same-version adapter correction: initialize pending rigid bodies
+and impulse joints in ascending public live Entity index (authored allocation
+order), extending the existing collider-order correction. All referenced bodies
+are initialized before joints. Leave unused multibody topology behavior untouched.
+
+Revert the vetoed empty-container workaround for this control so it cannot mask
+the effect. Compare identical authored articulated bodies under different unrelated
+ECS/presentation component layouts and actual trajectories. Run all unchanged
+wall/ejection/hinge/bracing/model/contact guards and paired lab controls before
+accepting. No masses, shapes, constraints, limits, motors, damping, CCD settings,
+force or numeric test thresholds change; rejected CCD/legacy-limit experiments
+remain excluded. If this deterministic correction exposes another strict physical
+failure, retain that failure and investigate rather than weakening acceptance.
+
+
+## ADR236 — Explicit angular coordinate compatibility for anatomical joints (2026-12-02)
+
+The actual immediate/client and noArt authoritative humanoid factories have
+identical physical component sets, but distinct archetype/table creation
+chronology. Body and joint backend IDs differ while all collider IDs agree;
+240-step physical parity fails. Stop mimicking unrelated renderer archetypes.
+Restore ADR235's generic pending Entity-index body/impulse-joint ordering.
+
+The unchanged anatomy/controller authoring uses2*asin(quaternion imaginary
+component), while installed Rapier0.36.1 angular limit rows use centered atan2,
+a different Jacobian and bias policy. Isolated exact Apache Rapier0.31 semantics
+correct the exposed hinge/wall failures, but a global switch worsens baseline.
+Authorize same-version Rapier0.36.1 vendoring with a typed per-joint
+AngularCoordinateChart: default Modern, explicit LegacySineHalf only on the
+velocity anatomical joint constructor. Preserve baseline Modern and every
+numeric joint/body/limit/motor/solver/CCD setting. Forward the mode through scalar,
+SIMD lane masks and generic constraint rows; no game IDs, user-data heuristic,
+global environment flag, CCD coherence or PGS mapping is allowed.
+
+Retain original source/author notices and full Apache license; preserve the exact
+crates.io archive checksum/source snapshot, modified file list and old0.31 source
+provenance in vendor PATCHES.md. No other package version changes. Require
+unchanged strict19, paired18, actual factory handle/trajectory parity, model/
+recovery/noArt/contact/AI guards and normal strict workspace checks. Known #68
+high-ejection anchor remains enabled and open if it still fails; compatibility
+is not permission to weaken it or claim Epic completion.
+
+
+ADR236 resolution checkpoint (2026-12-02): the unchanged real noArt
+startup/crash→run→remount loop now passes both rigs within its1800-tick budget,
+with15 stand-up guards green. The reviewed actual-shape group egress and bounded
+support-plane certificate remove floor-query numerical false positives; only a
+verified current-own-wreck initial strictly separating exit can exceed the new
+navigation overlap limit, while raw casts and complete endpoint clearance retain
+the wreck and every foreign solid. No physical rig value, force, ReleaseGrace or
+solver setting changes. Backend82 library tests, factory parity and the exposed
+hinge/wall/bracing/static/KCC gates pass. Original #68 high-ejection anchor stays
+enabled/failing; final strict matrix, paired18/native and human feel remain
+coordinator-owned pending checks. See PHYSICS.md for all rejected controls and
+exact receipts; do not infer complete Epic acceptance from this checkpoint.
+
+
+## ADR237 — Render-frame rider occlusion and failure-only recovery evidence (2026-12-03)
+
+Camera overlap is a presentation decision. The fixed controller may hide a
+recovering model, but a rival leaving camera overlap must not wait for another
+60Hz tick to reappear. Evaluate nonlocal rider visibility every render frame
+after the final chase-camera position and before visibility propagation, using
+the same interpolated/network-displayed pose as its visuals. Recovery roots stay
+hidden. Do not write authoritative poses, collision or combat state. A real-system
+regression captures the previous zero-fixed-tick Hidden latch; native144Hz
+visibility verification must exercise the registered production system.
+
+The intermittent Valley recovery failure remains an independent veto. Add only
+opt-in bounded evidence buffering, emitted at the existing RecoveryBlocked
+terminal; successful admissions discard it. Do not weaken placement checks, the
+3s watch or the6000-frame native assertion, and do not infer a fix from passing
+repeats. Tests and native outcomes belong in the current Epic01 report.
+
+
+## ADR238 — Consistent crash fixtures and support-following recovery (2026-12-03)
+
+The Valley failure capture establishes a deeply interlocked stationary rig with
+parts on opposite wreck faces. A rigid-group success expectation was incorrect:
+retain that exact snapshot as a strict blocked-placement/3s RecoveryBlocked
+negative, with no rescue or moved wreck. Rejected slope-only/full-rig and apex
+positive attempts remain evidence; do not bypass the wreck or accept a relaxed
+collision margin to make them pass. Rotated/articulated escapes are unverified.
+
+The existing second moving-crash smoke parked the real body, then changed only
+scalar speed to30m/s. Initialize actual motion and backend velocity consistently
+once at crash setup, as the first Hills fixture already does; record both
+vectors and preserve every two-remount, contact, rescue and timeout assertion.
+Refresh all six native recovery controls. This is fixture initialization, not a
+solver-observed impact-speed claim or a change to ordinary riding physics.
+
+A feasible get-up path must follow the verified support-height change rather than
+move grounded feet horizontally into a slope. Keep the original path volume,
+raw casts, complete endpoints, strict initial own-wreck separation and all
+foreign-solid/deep-overlap bounds. Retain this narrow correction only if a
+captured-foot/production-road positive and all existing negative guards pass.
+No apex, local-mesh exception, new slop, body force or rig parameter is authorized
+by this decision. Final source/native evidence belongs in the Epic01 report.
+
+ADR238 resolution: the off-origin captured-foot comparison still returned a
+conservative time-zero road hit. It invoked an internal helper without a wreck;
+the actual placement path can retain a valid original standing origin before
+that helper is needed. This does not establish a production placement failure.
+All support-following/apex candidates were reverted and their exact failed
+probes archived. Keep the existing b1 placement logic and the new strict captured
+interlock negative. Only consistent native moving-crash initialization and
+read-only queue contact diagnostics proceed to final verification; no broader
+geometry certificate, tangency waiver or new collision policy is promoted.
+
+
+## ADR239 — One physical resting-support observation and byte-stable CI (2026-12-03)
+
+Completed Windows CI captured a fully resting16-body rig supported by actual
+fixed limb contacts while its core was outside the existing8cm probe. Muscles
+already admitted that physical rest observation; velocity then overwrote it with
+its narrower core-only result. Share the existing .05m/s/.1rad/s rest criterion
+between both adapter publications; keep the actual upward fixed-contact/.65
+classification and core probe unchanged. Resting-only support uses actual limb
+normals, never a normalized zero core sum. Preserve every body/joint/motor/CCD
+value and the unchanged physical bracing test. Require the real captured-pose
+production-system regression, finite-state/wall negatives and paired rig checks.
+
+Preserve byte-hashed world sources, runtime code/assets, licenses and evidence
+verbatim through Git checkout attributes. Do not change declared hashes or weaken
+license-intake/source checks to accommodate CRLF conversion. Actual Git checkout
+with autocrlf=true must reproduce old failures and verify the correction.
+The existing Rust-cache action may retain compiled dependencies after a failed
+job; failures keep their exit status. No dependency/version change or Windows
+hardware acceptance follows from these software corrections.
+
+
+## ADR240 — Explicit stopped traffic plans request the existing brake (2026-12-03)
+
+Native contact identities establish rider7 reaching the real semitrailer rear
+before its480-tick release while a live avoiding plan requests speed0 and brake0.
+The throttle was already disabled; unbraked coasting inside the existing .25m/s
+braking band is not a stationary hold on the authored Hills grade.
+
+Classify an explicit stopped avoidance plan in pure rr_core::pursuit. OR that
+request into the adapter's existing traffic braking and keep throttle off for
+that hold. Preserve the .25 overspeed and .05 throttle comparisons for positive
+plans, player inputs, real vehicle forces, escape/reverse overrides, collision
+and all native fixture predicates. Do not zero velocity or reposition racers.
+
+Require the actual grade/two-semitrailer regression and native identity replay.
+The unchanged physical test changes279 contact observations to0 with0 overlaps,
+retains960 stopped-plan observations, then both real controllers resume after
+actual truck cruise release. AI/combat/queue/domain checks pass; full source
+and native verification remain pending. This does not close unrelated later
+obstacle, full-race difficulty or human acceptance gates. No new requirement ID.
+
+
+## ADR241 — Match static motion forecasts and restore moving headway (2026-12-03)
+
+The strict a86 native corridor replay removes the earlier stopped-truck contact
+but records later moving-trailer/fence contacts. At station4450.679, lane-1.055,
+the admitted goal-7.35 crosses real fences still present through4490. Static
+queries assumed only0.6m/s lateral travel, while actual control moved about3m/s.
+Use the existing core lane_at curve at current control speed, and separately
+check measured lateral carry during its existing.4s unwind. Both paths converge
+to the same goal and retain the .65m probe, world geometry, full/shared queries
+and cache identity. Pure forecasts belong in rr_core; the adapter observes motion
+and queries actual Rapier geometry.
+
+A moving follower with a headway deficit previously received the leader speed
+because the gap was clamped before the braking equation. Retain signed headway
+error and clamp only the existing leader²+12*gap radicand before sqrt. Preserve
+3.55m/.5s margins, maneuver room, stopped/oncoming behavior and clear-gap results.
+No speed/position assignment, force or steering tuning is introduced.
+
+The real fence regression reproduces old full/shared unsafe admission and now
+blocks both outside and already-drifting brake paths while retaining a clear
+inside alternative. Captured moving-headway pure-module regressions pass46tests.
+Combined AI/combat/model/recovery and native checks remain pending. Preserve all
+strict native predicates and failed sourcea86 receipts; this is not yet complete
+Hills/full-race acceptance. Foreign-blocker diagnostics add only bounded pose,
+shape kind, world bounds and body type, without mesh vertices or policy changes.
+
+ADR241 scope correction: unscoped signed headway passed pure traffic tests but
+failed2 of24 unchanged physical AI scenarios. Exact old-headway controls retain
+the static correction and restore those authored hits. The measured difference
+was a laterally distant future crossing being treated as a current in-line leader.
+Apply signed error only to a forward vehicle currently occupying the existing
+policy corridor (the same existing half-width/padding); future-crossing/rear
+conflicts keep the prior matching fallback and all predictive clearance checks.
+No identity exemption is added. All24 physical AI scenarios and47 pure traffic
+module tests now pass in the scoped artifact. Failed unscoped logs/controls remain
+archived; coherent final/full/native checks are still required.
+
+## ADR242 — Separate reverse admission from an active spacing goal (2026-12-03)
+
+The existing signed stopped-leader predicate also classified reversing leaders
+as stopped. Restricting it with abs(speed)<0.65 prevented fast-backing admission
+but prematurely cancelled an active follower when its leader began reversing.
+Actual transition logs capture leader-1.094m/s with6.623m still inside the existing
+11.6m spacing goal. The cancelled follower then rear-blocked the upstream chain.
+
+Keep the original signed deficit for an already admitted reverse maneuver.
+For a new maneuver require the existing nonnegative stopped interval[0,0.65),
+after the existing0.1m/s resting-jitter filter. A captured-0.598m/s leader proves
+why abs(speed)<0.65 still admitted a late reverse wave. No new cutoff, gap floor,
+cooldown, stall delay, pulse duration, speed, force or rear sweep is introduced.
+
+Both original sealed predictive and compressed stationary-human queue guards
+pass unchanged with this split; compressed longest stops281/223/165ticks remain
+below the original300tick bound. All48 pure traffic-module tests pass, including
+the captured negative-start and active-continuation controls. Combined focused,
+full workspace and final native safety checks remain required. Earlier failed
+classifier/split/stopping-envelope receipts are retained; the rejected stopping
+envelope is absent from production. No requirement is closed by these guards alone.
+
+## ADR243 — Preflight occupied escape endpoints within the existing search budget (2026-12-03)
+
+Full sourcea2 tests expose the original three-sided trap: the bike reverses
+outside the rear corner, then remains stopped. A coupled longitudinal/lateral
+forecast-speed candidate does not repair the real simulation and is reverted.
+Its first isolated query fixture lacked an active physics scene; the corrected
+fixture includes a real wall-hit witness and rejects both curves. Retain those
+failed diagnostics with their limits.
+
+Actual uncached planner traces reject the same wall. The next escape endpoint,
+22m ahead in the current lane, lies inside the wall's existing1.1m clearance
+envelope. Preserve that preferred endpoint whenever free. Only on a due replan,
+preflight at most three actual body volumes: the preferred endpoint and the two
+existing corridor bounds at the same ahead station. Select the nearest free
+alternative deterministically, then perform at most one search from the original
+attempt budget. Keep65m clipping,49x49 grid,3m spacing,1024 expansions, retry/stall
+timings, swept path checks and actual vehicle forces unchanged. An all-occupied
+set spends one attempt without running a search. No endpoint work occurs for
+held paths or riders whose replans are not due.
+
+Pure selection and memory rules live in rr_core; the adapter samples track
+coordinates and intersects the existing real1.1m body volume, rather than assuming
+a zero-length cast reports penetration. First actual query gates prove the
+preferred endpoint occupied, a same-station alternative free and a two-point
+route clear through the existing planner. The original2400tick physical trap
+now passes, alongside the unchanged high-speed fence guard. All11 focused command
+groups also pass, including25 physical AI scenarios, both queues, models and
+stand-up checks. Full workspace/build/native verification remains pending; no
+broader AI or recovery acceptance is inferred.
+
+## ADR244 — Capture contact-time motion without changing the replay (2026-12-03)
+
+The failed endpoint89 replay lacks contact-time velocity/yaw and ordinary-truck
+motion. Extend the existing opt-in native receipt, rather than switching planner
+tracing on (which would change cache/perception execution). Record actual backend
+pose, rotation and velocities alongside ECS/reported motion, controls, normal
+plans, reverse state, retained escape goal and available tire-force observations.
+Missing backend data stays null. Traffic's scalar is labeled reported_speed;
+actual signed speeds are calculated from backend velocity and the named frame.
+
+Each bounded first-pair contact retains the last four existing30tick samples.
+Rear probes and three-goal route/occupancy checks are passive postphysics
+re-evaluations, explicitly not the predrive query result or a planner input.
+Endpoint descriptions cap blocker chains and include sensor/body type metadata;
+extra endpoint route checks run at240tick samples and first contact only. A
+read-only current_goal accessor exposes existing memory without changing it.
+Keep every fixture, world actor, force, filter, assertion and success predicate
+unchanged. The diagnostic replay is functional evidence, not performance data.
+Full checks and a separately hashed diagnostic binary precede the next replay.
+
+## ADR245 — Evaluate a grounded reverse-to-forward escape handoff (2026-12-03)
+
+Passive source855 captures rider7 backing at about0.9m/s while fresh normal plans
+request10.9/13/15/17m/s at630–720ticks. The rear probe is clear at those samples;
+the preferred forward endpoint has a clear route at720. The existing escape
+retains its old reverse detour despite that reopened route and meets ordinary
+semitrailer27 at748. Its postphysics velocity is not preimpact closing speed.
+Rider14's later unsupported interval may follow the earlier crash/accepted hop;
+do not change its force law or the hop from this hypothesis.
+
+Evaluate a narrowly gated handoff: retained backward escape, grounded vehicle,
+existing heading alignment above0.65, a fresh verified forward plan above the
+existing4m/s threshold, and actual ordinary throttle/nonbraking intent. The
+special truck-queue wants flag alone cannot authorize release. Clear the old
+path/heading/reverse and re-anchor progress/stall memory, preserving retry,
+cooldowns, search budget and physical forces. First reproduce the actual rear
+semitrailer interaction with strict health/contact/overlap/progress checks in a
+physical regression. No production correction or acceptance is claimed before
+that red control, the original regressions and a new native replay.
+
+The physical red control now reproduces the failure with ordinary rear Semi27
+at12m/s: after the front release, rider7 crashes at4355.984 with one contact,
+two overlaps and298 stale reverse ticks. The gated handoff changes that same
+fixture to healthy forward progress with zero contacts/overlaps and zero stale
+reverse ticks. Both retain real initial reverse, the sealed480tick phase with
+zero contacts/overlaps and960 stop-plan observations, and actual rear-truck
+motion. Original regressions, full checks and native replay remain pending.
+
+The original trap and all focused groups now pass, including26 physical AI
+scenarios and211 core tests (one existing ignored), combat, both queues, models
+and stand-up controls. A newly added test initially misread held digital throttle
+with analog zero as no input; correct only that test to existing semantics and
+retain an explicit digital-zero positive control. No input/policy law changes
+were made for that fixture mistake. Full checks and native replay are next.
+
+## ADR246 — Separate route-available flow from sealed negative coverage (2026-12-03)
+
+The original source93 native scene now has zero contacts/overlaps, no invalid
+rider and healthy forward progress after release. Its raw passed flag remains
+false because preferred-only unavailable_escape_seen is false. Passive240/480
+snapshots show a real alternative candidate route. The current planner is expected
+to keep that valid alternative; the preferred-only witness does not cover it.
+
+Keep the original scene, conjunction, raw exit1 and false coverage result intact.
+Add a separate sealed-escape-retry verification case: the same world actors,
+riders, front trucks,480tick release and2280tick duration, with one fixed rear
+closure at station4330/lane0 (cuboid half-extents4.0/1.8/0.2). Require at least
+four closed-phase snapshots covering both riders and all three real candidate
+routes unavailable. Ordinary hold requires inactive escape, neither reverse
+state, zero throttle strength and positive brake strength. Retain every existing
+contact/overlap/health/sealed/progress/truck-motion guard; the new case adds this
+negative coverage rather than relaxing the original case.
+
+Run the sealed case first, then the original on the identical frozen binary.
+The matrix must retain raw outcomes separately: original exit1 is attributable
+only to its missing negative coverage when every physical guard passes; the new
+sealed case must strictly pass. No original raw result is renamed. This changes
+only opt-in verification, not controller policy, production geometry or physics.
+The source93 City Medium control meanwhile passes its two actual remounts and
+30m/s initialization with no runtime errors; earlier intermittent failure remains
+recorded. Full/new-case native results remain pending.
+
+## ADR247 — Place the existing opening cars for rider arrival (2026-12-03)
+
+Exact-window Hills views near 425 m and 573 m show no clearly identifiable nearby
+ordinary-car cohort. Source inspection finds six existing cars whose original
+500–850 m starts disperse before the observed 26–30 second arrival. This is a
+placement hypothesis, not evidence of a culling defect or zero traffic.
+
+Test initial stations [880, 80, 920, 960, 150, 1000] m for existing IDs 38–43,
+respectively. Preserve their routes, signed cruise speeds, models, counts,
+colliders, reset/save/network identity and ordinary traffic controller. No new
+actors, player-relative activation, replenishment or rubber band is introduced.
+All six starts use the inclusive imported-city sampler; the 1000 m seam must be
+verified. Constant-cruise arrival projections are design calculations only.
+
+Replace the old synthetic station+70 spacing check with actual full-fleet and
+grid collider distances, generated pavement footprint support and real reset
+checks. Existing conflicts must remain visible failures. Verify native arrival
+views and moving traffic before completing RFU-HILLS-06; source descriptors are
+not visual readiness or performance evidence. No physics parameters change.
+
+## ADR248 — Verify native contacts and outcomes without injecting results (2026-12-03)
+
+The older actor smoke injects NpcHit and cannot prove drive-through contact. Add
+opt-in per-process walking-human hit/near-miss fixtures using the real factory,
+Dynamic bike and ordinary production movement after one labeled initial setup.
+Require actual pair provenance, one stable selected-rig knockdown batch, a real
+CrashStarted, continued walking/pass for misses, and bounded foreign-obstruction
+attribution. A notification alone cannot pass. Preflight the one supported
+approach; fail rather than repeatedly relocating actors. Preserve all production
+contacts, forces, body specifications, controls and existing smoke selectors.
+
+Add independent bike/rider exhaustion boundary setups and real-river gravity
+entry to verify production WASTED, positioned splash, rendered Results and real
+keyboard retry. These initial-boundary cases do not replace causal weapon/crash
+damage tests or claim exact impact speed. Both accepted rig modes, decoded native
+captures and immutable source/binary receipts are required before closure.
+
+The Metro sampled stops also need an opt-in bounded postphysics observer. It may
+read existing backend/control/escape state and re-evaluate candidate geometry,
+with separate query counters, but never feed queries to plans, enable trace_ai,
+disable cache/staggering or mutate controller state. Its results are diagnostics,
+not predrive receipts, exact historical replay or performance measurements.
+
+All new verification remains disabled in ordinary play. No task is complete
+because an unrun fixture or observer has been authored.
+
+## ADR249 — Reject unsupported support-order recovery and capture real contacts (2026-12-03)
+
+The Metro terminal capture has an original torso-to-ray-floor gap above1.6m,
+which prevents storing the original support for nearby route tests. A controlled
+supported-neighbor fixture is red on the old policy. Simply moving that storage
+before the unchanged guard makes it green but also admits an unsupported
+airborne-with-neighbor fixture. Reject the reorder; retain every original
+height, volume, sweep, body-group and deep-interlock guard. FOOT-SPAWN-01 is
+reopened rather than hiding the new gap. No physical setting is changed.
+
+Add a separate once-at-RecoveryBlocked observer gated by
+ROADDASH_CAPTURE_RECOVERY_CONTACTS=1. Capture fresh backend body state and bounded
+actual contact pairs, oriented normals, solver points/depths and available
+primitive geometry/ownership. Preserve the earlier last-rejected placement trace
+unchanged and explicitly label its missing timestamp. Counts and truncations
+are explicit; omitted mesh payloads are not invented provenance or absence proof.
+Do not infer grounding from an airborne ray or stale controller boolean. No
+grounding/admission correction is promoted from this diagnostic alone.
+
+## ADR250 — Warm native queries through the ordinary Countdown (2026-12-03)
+
+The first e088 human fixture rejects support before launching. A matching real
+scene reproduces1079 registered Ground colliders with a cold Garage broad phase;
+all rays miss. The identical path/filter/ray passes after the existing Countdown
+clock enables an ordinary physics step. Treat this as fixture readiness, not
+missing pavement. Shared native preparation starts Countdown once, waits for
+FixedPostUpdate completion, and cannot advance on zero-tick render frames.
+Human isolation happens once before that sync; retired backend handles must be
+gone, and genuinely live foreign obstacles remain in preflight. Health river
+clearance uses the same readiness. No manual backend stepping, query widening,
+repeated candidate search, production clock or gameplay-policy change.
+
+Supplementary opt-in observers may measure native world views and exact lab
+anchor peaks without certifying art/feel/performance or changing physics. The
+world camera can trigger existing crossing interest policy, so its evidence is
+camera-assisted, not ordinary traversal. The lab captures the existing maximum
+without changing public Measurement fields or thresholds. Raw CCD activity is
+not proof of a hard-CCD solve. A cfg(test)-only content trace reports actual
+source IDs; it does not relabel the unmet alternating-density gate as complete.
+
+## ADR251 — Measure the CCD boundary and ground generic Hills walkers (2026-12-03)
+
+The opt-in immutable serial trace identifies the #68 peak's creation at fixed67,
+adapter substep3: post-solver ankle error is0.0000269m; the actual foot-body CCD
+fraction0.39739984 changes its next pose and leaves0.16175804m error. Position
+commit and final ECS agree. The installed Rapier0.36 intentionally sweeps fast
+Dynamic bodies against Fixed targets even when the broader bullet flag is off;
+Rapier0.31 required that flag. Soft prediction is a separate contact mechanism.
+This is a measured migration difference, not permission to disable protection,
+change flags or relax any of the38 physical guards. Observe the winning cast
+and existing witness/status before attributing a geometric error. Preserve the
+old peak and full strict-test failure, and compare gated/ungated lab outcomes.
+
+A separate actual-factory overlap control shows the native walking target
+intersecting the resident road TriMesh both initially and after ordinary patrol.
+Footprint rays alone miss this invalid full-body placement. Generic Hills
+pedestrian floor selection will share the existing resident crossing support
+with its native authored setup, retain the existing walking skin offset, and
+validate the complete path volume including Ground. Preserve specially authored
+CrossingWalker/cowboy paths, legacy maps, shapes and physics. This corrects a
+real source floor mismatch; an initial-only fixture height override would not.
+Native impact/near-miss acceptance remains open until actual runs and review.
+
+
+## ADR252 — Share exact pavement support and preserve constant-rotation sweeps (2026-12-03)
+
+The initial resident-only floor correction passes the raised-road control but
+actual full-city tests expose eight4–8cm sidewalk penetrations. Generate one
+immutable Arc-backed support index from the same final road/sidewalk batch
+triangles, including the same local-origin round trip, and share it between
+initial ordinary walker placement and persistent Patrol. Rebuild/replace it with
+the scene; do not use global scene state, per-frame content reconstruction or
+new offsets. Legacy maps and the three special crossings retain their paths.
+The max of resident and covered pavement support keeps fallback outside coverage.
+No generated geometry, material, collider or facade proxy appearance changes.
+
+Exact unchanged-rotation corridors expose immediate nonlinear-query hits while
+the same full-shape/filter continuous translation casts are clear. Use exact
+translation queries for equal endpoint rotations; retain nonlinear queries when
+rotation changes, Ground, real obstacle positives and actual dynamic clearance.
+Do not treat sampled endpoint clearance as a continuous proof or claim a vendor
+root cause from the disagreement. Preserve the original red diagnostic and
+all strict full-body checks. Six focused cases now pass; final full/native
+acceptance remains a separate gate. No new roadmap requirement is introduced.
+
+
+## ADR253 — Stream diagnostic detail and preserve world acceptance failures (2026-12-03)
+
+The first full camera-assisted Hills encounter survey retains four production
+actor-readiness failures. Preserve those receipts; do not reset actors, extend
+watchdogs or bypass visibility. Readiness uses the same typed fast/detail checks,
+while large per-frame geometry serialization is replaced with capture-time detail
+and streamed raw census/fixed observations. FNV1a64 identifies diagnostic detail;
+archival receipts independently use SHA256. Camera-only underdeck setup must use
+the actual river footprint and a static-clear above-water/below-span eye rather
+than an elevated bank clamp. Observer gates and production actor policy are unchanged.
+The paired lab and prior-release equality checks support passivity, not performance.
+RFU-RIVER-02 closes from independent reviewed bank/deck geometry, no extra support
+plane and genuine native river-health underdeck images, not the old mislabelled view.
+
+The private legacy-heap compatibility approach is rejected after genuine unchanged
+penetration-guard failures, despite its repaired factory parity. A continuous
+separation certificate remains an unpromoted experiment pending all safety gates.
+No CCD flag, shape, mass, motor, solver count or original threshold is relaxed.
+
+
+ADR253 follow-up: preserve the observer-v2 overall failure. Add bounded typed
+request-to-ack readiness changes with first-loss mask/current scene, target and
+window snapshots; never change actor state or the existing readiness gate. An
+exact-label single-stage diagnostic may exercise an original case independently,
+retaining all original factories, actors, shots,1500-row cycle and watchdogs. Its
+report must explicitly deny full-plan completion and distinguish scope completion;
+unknown/empty/non-UTF8 labels fail before synthetic Race setup. A passing selected
+case cannot rewrite or repair the historical full-plan failure.
+
+## ADR254 — Test bilateral physical-foot support before caching rejected origin support (2026-12-03)
+
+FOOT-SPAWN-01 remains open. The old policy rejects a controlled supported upright
+snapshot with a clear neighboring standing volume; unconditional original-ray
+caching also admits its unsupported airborne counterpart and is rejected. Test a
+narrow contact-qualified cache exception: both accepted rig foot boxes must have
+finite shallow actual-shape contact with enabled external Fixed/bodyless geometry,
+with existing upward-normal/depth and whole-rig resting limits. Positive geometric
+gaps cannot qualify as physical support. Preserve the original1.6m rejection,
+neighbor guards,33 offsets, full capsule/prone routes, solids/closed envelopes,
+roof/car origins, own-wreck exclusions and deep-interlock terminal behavior.
+
+Only generation-checked current recovery part identities may qualify or be
+excluded as owned geometry. The witness permits exact frozen snapshot geometry;
+it is not a claim of solver-force support or full articulated natural rest.
+Existing17 controls and archived five-way differential remain unchanged; additive
+sensor/foreign/disabled/stale/deep/gap and Dynamic-foot controls must be evaluated.
+The original ray and actual contact planes can differ, so route validity remains
+independent. Current native Metro1 contacts and any positive solver-gap support
+are unverified; do not widen distances or claim an automatic native rescue.
+This is a candidate under verification, not a checklist closure or physics tune.
+
+## ADR255 — Preserve previous-simplex witnesses before considering CCD compatibility (2026-12-03)
+
+The private clearance-band certificate remains vetoed by the unchanged spinning
+corner guard. A same-pose microprobe reproduces contact distance−0.322580099m
+while distance is positive and intersection is false. Passive tracing of pinned
+Parry0.31.1 identifies an existing tetrahedron-face reduction overwriting a vertex
+still referenced by the saved previous-simplex weights; the next previous-result
+reconstruction uses the overwritten vertex. Preserve this exact failing query,
+all original guard thresholds and the earlier candidate veto.
+
+Evaluate a generic previous-vertex-preserving repair privately, independently of
+any CCD certificate. Current simplex coordinates/geometry must remain identical;
+only documented previous-simplex retention is repaired. Test all face reductions,
+separated/touching/overlap queries and the actual captured pose. Compare Modern
+with and without that repair before any coupled certificate candidate. Existing
+biomechanics, paired rigs/baseline equality and original plus additive safety
+rows remain binding. No invalid query may simply be suppressed or declared safe.
+
+Parry is currently a locked registry dependency. A possible later source patch
+must retain exact0.31.1 and existing features/transitive versions, its declared
+Apache2 license/provenance and auditable narrow diff. This records investigation
+and a potential vendoring decision before migration; no main dependency/source
+patch, legal clearance, accepted physics change or checklist closure is implied.
+
+ADR254 measured follow-up: the Dynamic-foot probe reaches zero velocity/sleep
+with both feet having active external Fixed solver support and positive normal
+impulses. One deepest geometric query chooses a side normal below the existing
+upward limit, while its current manifold supplies upward load-bearing contacts.
+Thus a deepest-query-only witness is insufficient; this is not established as a
+positive-gap-only failure. Preserve the red study and strict geometric branch.
+Evaluate a separate per-foot solver witness: current active pair, corresponding
+active solver contact ID and positive finite geometric-point impulse, current
+external Fixed/bodyless ownership filters, recomputed current subshape/world
+witnesses within the existing3cm budget and current external upward normal.
+Whole-rig rest, current identities and all placement/route bounds remain required.
+Never treat a cached impulse alone, unrelated solver point or positive geometric
+prediction gap as grounding. Add stale-pose, unforced-gap and own/foreign-support
+negatives before promotion; no new physical tolerance or solver setting is added.
+
+ADR255 integration decision: the private coupled candidate passes original21,
+paired18/all9 baseline equality,84 differential safety rows,8 actual-backend
+certificate checks and92 backend units. The old certificate-only veto remains
+archived. Integrate the exact-version Parry source repair and the separately
+checked solid-buffer certificate for combined main verification. Certificate
+Unknown/unsupported keeps Modern, baseline11 stays Modern, all accepted physical
+constants/flags remain. Vendoring prunes only unused example/test/bench target
+metadata while preserving library/features/dependencies. Main full tests, Windows
+CI and paired native recovery/NPC/route acceptance remain gates; no closure yet.
+
+### ADR256 — Bounded native PipelineCache creation shutdown
+
+2026-12-03. A failed native observer produced its report/captures and then
+SIGSEGV. Its bounded core shows the main thread in process/C exit handlers while
+an asynchronous Bevy render-pipeline creation worker was inside NVIDIA Vulkan
+pipeline creation. This identifies concurrent execution, not driver blame or a
+proven root cause. The failed receipt remains failed.
+
+Integrate a narrow same-version BevyRender0.20.1 source patch, retaining its
+MIT OR Apache-2.0 licenses and canonical crate checksum. Track each PipelineCache
+producer through its final field drop and reserve each async render/compute/mesh
+creation job before spawn. A shared job lease overlaps the pinned future and
+unconsumed result carriers; captured resources/result payloads drop before their
+leases. A bounded mutex/condvar wait after the App runner returns requires both
+producer and job counts to reach zero. All graphical entry points share this
+native15s wait, preserving existing AppExit errors and reporting pending counts
+as a shutdown failure. Wasm must not execute this native blocking wait. Pure CLI
+validation paths, actor/physics state and module acceptance remain unchanged.
+
+Private exact-source ownership tests7/7 and actual whole BevyRender library
+API/typecheck passed before intake. Full main checks, platform CI and native
+clean-exit validation remain required. This is not a universal GPU/resource-idle
+fence: concurrent new cache creation after drain begins, unrelated wgpu work,
+external cloned resources and driver-internal activity are outside its contract.
+Timeout remains explicitly incomplete and cannot promise safe teardown of a
+hung foreign call. Returning AppExit/ExitCode alone is not claimed as a fix;
+Bevy already transfers and destroys the real App in its runner. No renderer,
+shader, physics setting, task-pool shutdown or sleep heuristic is introduced.
+
+
+## ADR257 — Verify triangle/cuboid separating witnesses before nonlinear casts
+
+2026-12-03. The original animal pilot rejects a bodyless authored road TriMesh
+while the unchanged shape is above its flat surface. Reconstructing production
+road vertices/rebasing and the exact captured compound/poses reproduces the same
+Converged hit at2^-20. Sampled positive distances alone do not prove clearance.
+The pinned default dispatcher selects an approximate triangle/cuboid closest
+pair whose tilted witness direction is not a separating axis in this case; the
+nonlinear consumer bisects that direction and marks no progress as Converged.
+
+Evaluate privately a one-line default-dispatch redirect to the existing generic
+support-map closest-point routine, already used for the reverse order, retaining
+all original geometry, filters, Ground, tolerances and accepted rig constants.
+Do not suppress hits or return None from sampled clearance. The identical micro
+controls retain old failures and test true descending/rotating hits, overlap,
+margins, order and actual whole-mesh/compound clearance. Original biomechanics,
+paired baseline controls and additive safety comparisons remain required before
+any promotion. This records investigation before a possible same-version query
+patch; main runtime remains unchanged at this checkpoint. No task is closed.
+
+
+## ADR258 — Separate optional AI search control from memoization measurement
+
+2026-12-03. The historical STATIC_CACHE toggle controls both exact-query reuse
+and ordered-first-safe search versus exhaustive search. Its observed trajectory
+difference cannot isolate memoization. Preserve that existing unset behavior,
+including CACHE=0 selecting the historical reference policy. Add an explicit
+optional ORDERED_SEARCH=1/0 override so a native comparison can keep the same
+search policy while varying only cache reuse. Invalid/absent override retains
+the existing coupling. No production default, cadence, cache key, safety filter,
+planner thresholds or actor/physics setting changes.
+
+Record launch configuration alongside authority observations, outside gameplay
+digests; it is diagnostic metadata rather than a claim to hash hidden state.
+Verify default/legacy mappings without global environment mutation and compare
+real core-planner results with the same immutable admitted/blocked oracle under
+both cache settings and each identical search policy. Native24k evidence remains
+unrun; matching first Racing tick phase, complete receipts and explicit digest
+exclusions still matter. Do not reset clocks, cherry-pick startup phases or claim
+full-state/old-engine/performance equivalence from these controls. Existing
+PERF-START-01 and AI-SHARED-SCAN-01 scope applies; no new task ID is introduced.
+
+ADR257 integration decision (2026-12-03): promote the one-line same-version
+default Triangle/Cuboid closest-point dispatch to existing support-map GJK.
+Private evidence reproduces the exact authored Hills road/compound false hit;
+identical original five controls fail3 before and pass5 after, and expanded seven
+controls pass including both windings, thin triangles, zero/small yaw, rebasing,
+true descending/rotating hits, touching and initial overlap. The actual application
+backend passes the captured-query witness, all seven controls and original21.
+Paired18 is finite with all9 baseline rows exactly equal in every non-timing JSON
+field. All84 original/additive safety rows are unchanged against a fresh main
+query control;8 existing capability-negative geometry rows remain failed. Those
+Cuboid obstacle rows do not establish TriMesh-world native equality.
+
+Preserve existing rig values/flags, CCD algorithm, query filters, geometry and
+tolerances. No consumer ignores Ground or dismisses a hit from sampled clearance.
+Keep the approximate specialized routine available as upstream source; only the
+default dispatcher chooses the existing exact support-map routine. Retain the
+old native failure and private harness failures (missing include fixtures and an
+mtime-induced stale old-policy artifact). Main combined checks, Windows and both
+rigs' actual-world native acceptance remain required; this does not close them.
+See physics/triangle-cuboid-query-integration for source, geometry and results.
+
+
+ADR258 controlled-start follow-up: an optional authority-only survey may request
+a predeclared absolute setup tick (the comparison protocol uses1800 for both
+processes). Wait before the existing single Countdown setup, without resetting
+clocks, changing cadence, moving actors or altering production gameplay. Require
+exact tick equality and normal scene readiness; missed/invalid requests fail and
+retain their outcome. Keep timing/segment mutual exclusion and all original
+acceptance checks. The preparation bound is6000 fixed ticks; unset follows the
+existing start path. Export requested/actual setup and first Racing ticks as
+metadata outside gameplay digests. This controls a known startup-phase confound
+in advance rather than rerunning until a favorable outcome appears. Native
+matching and covered-state equality remain unverified until actual execution.
+
+
+## ADR259 — Match mounted-foot support to the animated rendered footprint
+
+2026-12-03. The repaired bike sweep exposes a different animal preflight issue.
+At phase0 the four hoof hitboxes overlap asphalt by2–8mm while rendered feet
+remain5–32mm above it. They are box envelopes of rotated ellipsoids. This does
+not prove initial visible sinking or an intentional historical Ground exemption.
+Later actual-source patrol replay proves about96mm of rendered sinking where
+nominal support points leave raised asphalt while the animated footprint still
+overlaps it. Sampling only box corners also misses interior raised surfaces.
+
+Select exact rendered-triangle versus support-triangle footprint evaluation for
+a private placement candidate. Preserve all mesh/shapes, bind offsets, gait
+angles, XY/yaw, physical rigs and collision policies; change only support-derived
+root height when needed. Use the same final world triangles and local-origin
+float round trip, complete indexed coverage, finite/error handling and bounded
+directed representable-height re-evaluation. No arbitrary clipping tolerance or
+new per-frame mesh allocation. Conservative full-box support remains a control:
+it produces substantial visible floating in the scoped comparison and cannot
+be promoted merely to satisfy the diagnostic.
+
+A future verifier correction must retain strict nonfoot and foreign-solid
+volumes/sweeps, actual per-phase bindings, original leaf identity and native
+backend collision-policy evidence. It may describe a known hoof hitbox/support
+overlap separately only with exact rendered-foot/support geometry and current
+policy qualifications; never label the intersecting box empty, waive all Ground,
+exempt a whole shin/hoof compound or infer intent from defaults. Discrete poses
+and rigid connecting casts do not establish exact continuous sinusoidal-gait
+clearance. Missing coverage or unsupported proof remains explicitly incomplete.
+
+The pure fixed-storage clipping kernel and scoped all11-mount comparisons are
+private evidence, not a formal float certificate, performance, native acceptance
+or art approval. Complete world coverage, production integration, live cadence/
+contact/cleanup/recovery and existing paired rig checks remain required before
+any closure. This corrects existing RFU-MOUNT-01 scope; no new requirement ID or
+next major development part is introduced.
+
+## ADR260 — Observe blocked recovery and pending scene identity before changing behavior
+
+2026-12-03. The City terminal capture is too late to recover the controller's
+remaining work budget. Record the first failed standing attempt with authentic
+controller history, part/joint mapping and current backend contacts when the
+existing recovery diagnostic is enabled. Bound ownership by full entity
+generations and retain exhausted or missing-state outcomes. Observation creates
+no recovery energy, phase, admission exception or physical movement. Private
+solver caches remain unavailable; reconstructed runs must identify that limit.
+
+The mounted survey's final capture has one unready world root but no recorded
+identity. Add bounded identity, asset/instance, visibility and lifecycle details
+for the first eight pending roots. Preserve the original all-roots readiness
+gate. Hidden preparation and direct LOD replacement are hypotheses until an
+actual failed trace identifies the root. These observers address existing
+placement and runtime verification requirements, with no new task IDs or next
+development part. Compilation, observer passivity and native evidence remain
+required before acceptance.
+
+## ADR261 — Register anatomical bodies with their actual lifecycle and corroborate solid contact
+
+2026-12-03. The first integrated mounted pilot has26 physical bodies in separate
+10/16 joint components, but15/11 lifecycle membership. Before anatomical
+conversion, identify the exact ordered eleven candidate bodies and their
+existing lifecycle registry. Append extra cowboy bodies to the mounted cowboy
+list, never the horse list. Preserve registered rider/pedestrian behavior and
+standalone lab owners. Correct two fixture registrations without changing their
+original physical arguments or assertions. Retire the matching mounted rig
+metadata with its actual body generation. No shape, mass, joint, solver or
+controller tuning follows from this bookkeeping correction.
+
+A solid response may prevent an exact post-solver geometric intersection. Keep
+that original zero-hit observation. An additional independent check extrapolates
+the previous actual backend colliders, full shapes and velocities over one fixed
+step; it qualifies only with a consecutive original entity pair and an actual
+matching solver-point positive finite impulse. Add no geometric margin. Record
+the counterfactual scope and current contact skin/prediction settings; do not
+call this the actual travelled trajectory or a continuous gait certificate.
+Real collision and full-volume near-pass controls and fresh native execution
+must validate the method. Apply the same qualified per-leaf Ground policy to
+live mounted checks as to preflight; player, shin and foreign checks remain
+strict. Historical failures remain failed. These changes address existing
+mounted/contact requirements without new task IDs.
+
+2026-12-03 contact-method follow-up: the registered native pilot has a genuine
+full-shape one-step prediction and the exact active solid backend pair, but
+all matched point impulses are zero while their positive gaps lie inside the
+actual backend prediction distance. A positive impulse is therefore retained
+as a separate stronger observation, rather than required for every qualified
+solid predictive contact. Verifier v2 additionally requires enabled nonsensor
+original bodies, matching actual collision/solver groups and active-type masks,
+and a geometrically matched solver point inside the actual prediction-plus-skin
+band. It adds no distance margin and makes no impulse, CCD-cause or executed
+trajectory claim. The zero-distance and positive-impulse counters stay intact.
+A native-shaped physical zero-impulse fixture and the fresh default mounted
+hit60 pilot pass; full integrated checks and the remaining matrix are pending.
+Historical failed pilot receipts remain failed.
+
+
+## ADR262 — Reconstruct the reported Hills verge stop without driving the outcome
+
+2026-12-03. Add an explicit `verge-escape` native verification case for existing
+HILLS-VERGE-ESCAPE-01. Select actual Diamond slot4 and its stable content identity;
+retain all original racers, traffic, content and physical settings. Reconstruct
+the recorded831.19m/lane8.62m mounted zero-speed proposal once. The historical
+contact object, recovery and surrounding state were not recorded, so never call
+this an exact historical replay.
+
+Before writing setup, require the original solid Dynamic chassis, CCD and both
+original wheel-ray supports. Query its full actual volume against resident
+static/dynamic geometry, including Ground, and the proposed old-goal obstruction.
+Explicit unsupported narrow queries fail closed. Use a physical0.9m ball at the
+old sidewalk goal plus the unchanged1.1m escape sweep to reproduce the authored
+2m exclusion. Validate blocked old-goal/reachable paved-goal controls against the
+actual world union the exact proposed sphere before setup, then repeat against
+the actual synchronized native backend. Invalid or blocked positive controls
+remain failed; do not relocate goals, retire hazards or invent a successful path.
+
+After the initial state, observe only: production AI, collision and physics own
+every authoritative pose, velocity, input, target, health and recovery decision.
+Record contiguous bounded physical movement, finite body state, support, actual
+foreign overlap/contact identities, healthy Riding and original actor retention.
+Classify support by actual upward solver manifolds, never a blanket Ground
+exemption. Cap evidence buffers and disclose whether escape was actually visited
+or ordinary planning resumed directly. A presentation camera follows Diamond;
+real game-window captures require loaded/visible target readiness, phase checks
+and screenshot acknowledgements through the requested native frame.
+
+The exact-case runner defaults to preparation and binds explicit frozen binary,
+source and runner hashes, clean unique state directories, the original strict
+native predicates and whole-process-group cleanup. No retry, timeout extension,
+adaptive phase choice or requirement closure is authorized by this verifier.
+Formatting/static checks precede coordinated compilation/native execution;
+human balance and all-course acceptance stay separate. [Scope and test plan](testing/epic01-completion/VERGE.md).
+
+## ADR263 — Observe current native procedural hoof geometry at bounded phases
+
+Extend the opt-in Hills encounter observer with actual current lower-foot mesh
+measurements. FixedPostUpdate follows production mounted motion and physics
+writeback, while render GlobalTransform propagation is later: compose the current
+root/upper/lower local Transform graph parent-first, without substituting a fresh
+leg_bind forecast or decomposing its affine scale. Require unchanged unskinned
+procedural Mesh3d triangle identity, source roles, original unit local scale,
+current mesh availability and the actual Ground coverage audit. Validate CPU
+vertices/indices once per identity; observe asset modification/removal in both
+fixed and render frames so zero-fixed-tick frames cannot hide mutation.
+
+Use the same immutable support index and rr_core triangle kernel through a
+read-only witness API. Preserve exact scalar f64::max behavior; witness selection
+must match the selected value's bits, including either signed zero. Export signed
+rendered deficit, actual graph, source triangle identities and bounded counts in
+separate raw files. Retain original scene/target readiness, screenshot/window
+acknowledgement, nonfoot/foreign/contact gates, actors, clocks and watchdogs.
+
+The animated_hoof_acceptance result is qualified: successful original selected
+observer scope plus complete consecutive actual mesh samples,1500 per crossing
+or480 per scenic view. Current views select indices5..10: three crossings and
+three scenic mounts,5940 expected rows;8340 is only a safe storage ceiling. The
+eleven-mount population census does not establish native hoof coverage for all11. Its adjacent scope explicitly excludes continuous gait,
+full oval recurrence, contact, pixel/art, human feel and performance approval.
+Twenty-five seconds spans a crossing movement cycle, not the78.54-second scenic
+oval. A selected independent stage cannot certify the retained full plan. Prior
+1f80 mount5 PNG/cycle/readiness success remains useful prior evidence but does
+not retroactively contain the new mesh measurement.
+
+This is source integration awaiting coordinated Cargo/native verification, not
+a requirement closure. No skinning port, cow four-beat certification, mesh,
+physical rig, collision policy or production control change is introduced.
+
+## ADR264 — Complete original animal acceptance case coverage without steering physics
+
+2026-12-03. Implement all16 predeclared combinations of mounted/cow target,
+default/eleven-body rig, hit/near and60/120km/h. Preserve original hit60
+initial distance,40-second window, actual contact/separate bodies, cleanup,
+remount and four acknowledged capture contracts.120 records actual backend
+approach and mass/momentum carry; it does not certify the separate moving-car
+carry gate or conservation through external ground/contact forces.
+
+Near setup uses at most two recorded candidate lanes, full actual bike and
+phase-bound animal geometry, unchanged resident obstacles and one initial
+state. Measure identity-stable actual full backend collider intervals until
+the bike is wholly ahead after being wholly behind. The interpolation/query
+scope is recorded; no analytic continuous articulated-gait claim follows.
+Require positive conservative interval clearance, no selected contact,
+knockdown or rider fall, unchanged target, no rescue and40seconds finite.
+
+A real KeyboardInput S press after the full-volume pass lasts exactly one
+physics-advancing input frame; zero-tick frames preserve the edge. Guard the
+pulse with actual signed backend speed, the existing reverse policy and
+service-braking bound. Release before ordinary coasting and require an actual
+near-zero total backend-speed witness with braking off; reverse eligibility
+while braking fails. Holding S until40seconds would engage accepted parking
+reverse, so reject that test-driving policy before execution. No authoritative
+pose, velocity, force, health or lifecycle write is added after initial setup.
+Four near-specific captures retain real request/ack/readiness checks.
+
+This extends verification of existing requirements, creates no task IDs and
+changes no production tuning. Formatting/Python parsing pass; integrated Rust
+checks and native cases are pending. No single case or parser support alone
+closes the matrix, full-course, art/feel or performance gates.
+
+## ADR265 — Keep articulated stand-up admission relative to actual support
+
+2026-12-03. The unchanged3354/c7 cow-hit60-default case failed RecoveryBlocked.
+A separately declared synchronous trace identifies all33 actual first-search
+rejections at tick262:14 standing capsules overlap original cow parts and19
+actual foot-box sweeps hit the original road. The first road ray passes both
+normal and height guards. Its anatomical torso is1.2735m above support, whereas
+the separately validated standing capsule centre is floor+.98m. Translating
+all captured parts down to that capsule centre drives already low feet into
+road; horizontal-only egress also omits the incline's elevation change.
+These are collisions on the requested rigid route, not proof of faulty GJK.
+
+The pure finite-checked rr_core route now first translates X/Z with Y equal to
+destination floor minus original floor, preserving captured support-relative
+height. A second leg only raises the captured pose if the standing centre is
+higher; it never lowers every original limb to that centre. Production retains
+all original-shape start/contact/sweep/end checks and independently validates
+the final standing capsule before this fallback. The chord is not assumed clear:
+intervening road, cow, wreck, wall and ceiling remain ordinary collision queries.
+Own-wreck and generic shallow-separating policies, search radius/margins,
+controller budgets/watch deadlines, accepted16/11body specs, joints, muscles,
+forces and authoritative body transforms remain unchanged. Route admission
+precedes replacement by the existing runner; this does not execute a new rigid
+body motion path or supply a fresh recovery attempt.
+
+Two pure tests cover tall torso up/down/flat support-relative clearance, low
+pose raising and nonfinite/overflow rejection. Two physical test groups use
+real inclined solid colliders with tall torso/ground-adjacent foot boxes,
+unchanged body poses, obstructing walls and independently blocked final standing
+volumes. Existing physical/model assertions are retained. Targeted rustfmt and
+diff whitespace checks pass; Cargo/Clippy/full tests/build and fresh whole-world
+cow recovery are pending the coordinator's shared execution window. No acceptance
+closure follows from this source correction or from a private incomplete captured
+query fixture (one cow part and exact road mesh/group data were not captured).
+
+
+Execution follow-up,2026-12-03 (source857/2914): all ten required commands pass
+with723 app/694 offline tests,220 core (one ignored),66 content and22Python checks.
+The source is an unpublished1191-file candidate based on3354, not a new published
+checkpoint. Its exact local archive `output/testing/epic01-completion/support-relative-source857.tar.gz`
+has SHA256 `37cf24bf6903e6ec802a28c318a0b8e10d8bed5b77f3fef33b4983312014cf3e`.
+[Completed checks](testing/epic01-completion/support-relative-integrated-checks/checks.json)
+and [binary/source receipt](testing/epic01-completion/support-relative-candidate-binary.json)
+retain the full manifests. Native cow default still terminates RecoveryBlocked;
+this route correction is not a universal recovery success or a reason to loosen
+shape queries. Mounted near60 separately passes after the visibility repair;
+verge stops before target setup on a legitimate Countdown Kinematic chassis.
+The next clearance-query/verge-preparation candidate has only partial current
+checks at this note and still requires completed full checks and fresh native.
+
+The frozen3354 animal matrix remains4PASS12FAIL with24/60 decoded images reviewed.
+It is not superseded into a pass by the narrow2914 outcomes. No rig/body/force,
+watch deadline, search count, margin, acceptance closure or new task ID follows.
+[Current matrix and native scope](testing/epic01-completion/REPORT.md#frozen3354-matrix-and-unpublished-source8572914-follow-up).
+
+## ADR266 — Observe the original NPC standing blocker before changing cleanup
+
+2026-12-03. The retained cow-hit60 baseline native receipt has ten bodies and
+no restoration at40seconds, but does not record the original standing query's
+blocker. The current ordinary-cow proxy exceeds the actual standing collider;
+that source difference alone does not establish a false positive. Earlier
+foreign contacts likewise do not identify the later occupancy blocker.
+
+Add an opt-in selected-owner diagnostic resource, absent from normal worlds.
+Capture the first entity returned by the SAME original first-hit occupancy
+query, then record actual backend identities/shapes/types/groups, signed proxy
+and actual-root contacts, and explicitly limited Ground support witnesses.
+At most32 real attempts are retained; unsupported/nonfinite observations stay
+unknown. Additional diagnostic queries never determine admission. Preserve the
+18-second threshold,17.5-second occupied retry, proxy/filter/query order,
+physical rigs, input and network lifecycle. No new lifecycle/retirement policy
+is authorized by this observer.
+
+The existing standing-respawn test asserts inactive while blocked and active
+after blocker removal; it does not independently require physical bodies to
+remain throughout that wait. Future retirement changes would need separate
+review of physical ownership, mounted pairing and replicated state. This
+observer creates no task IDs or acceptance closures. Focused controls are added
+for the absent resource, exact original blocker,32-row limit, transformed
+proxy-only versus actual overlap, and nonfinite unknown results. Formatting
+passes; Cargo checks and measured native diagnostic evidence await root's run.
+
+
+Execution follow-up,2026-12-03 (ADR266): the source857 full check above includes
+this observer. Native2914 baseline retains32 original failed occupancy attempts;
+EVERY first blocker is original Rider0 root4294951946. Independent supported
+intersection/contact queries show the actual standing cow root overlaps its parked
+chassis0.822246m and the original admission proxy0.922246m. The proxy difference
+therefore does not establish a false rejection. The original occupied gate is
+correct; do not relax its volume/filter/18s retry lifecycle or retire bodies to
+make the verifier pass. Rider default RecoveryBlocked remains a separate failure.
+[Exact diagnostic](testing/epic01-completion/animal-contact-pilot/support-cow-baseline-probe/animal-native-pilot.json).
+
+A private real-input yield-space proposal is not implemented or executed. It
+would need actual remount, full current/static/downed-body/cohort/traffic path
+checks, safe stopping and genuine input edges; it cannot erase earlier
+selected-ragdoll/other-cow interference from the failed3354 receipts. Historical
+failures remain unchanged, current query/native work remains pending, and no
+production NPC policy or requirement closure is authorized by these observations.
+
+## ADR267 — Query a support-clearance route before permitting recovery changes
+
+2026-12-03. The real default cow hit still fails recovery after ADR265. Its first
+failed search includes both cow obstructions and submillimetre foot/road contact;
+neither authorizes ignoring solids or granting another controller budget.
+An explicit `ROADDASH_PRONE_CLEARANCE=query|compare` experiment first executes
+the complete ordinary33-candidate search. After failure, at most32 independently
+standing-volume-clear candidates may query an initial upward leg derived exactly
+from that standing capsule's existing world-floor clearance, followed by the
+support-relative travel and remaining nonnegative raise. Every actual owned
+shape retains all original start/contact/sweep/end queries against the complete
+live world, including cow, wreck, road, walls and ceiling. No pose, force, work
+budget, margin, Ground exclusion or accepted rig specification changes.
+
+Absent/unrecognized flag follows the original zero-clearance path and own-wreck
+first-leg semantics. `query` never admits; `compare` can admit only a fully
+qualified alternate after ordinary failure. Extra work runs once per full
+owner/wreck Entity generation, bounded by64 keys without eviction. Explicit
+begin/result markers and Unix wall timestamps distinguish extra queries from
+ordinary fixed-time search. Physical plane/wall/low-ceiling and unchanged-pose
+controls plus finite/overflow rules pass;724 app/695 offline,221 core (one
+ignored) and66 content pass. The original combined runner was externally
+terminated during offline tests; the separate complete offline rerun passes.
+Release build and native query are pending. Keep the default unchanged until
+actual same-binary query evidence and paired controls justify any proposal;
+static route qualification alone proves neither active physical recovery nor
+whole-world acceptance. No task ID or checklist closure follows.
+
+ADR267 executed follow-up: exact archived sourceb48d127e / binaryaf87e18d passes
+all required commands across the original and explicit continuation receipts:
+724 app/695 offline,221 core (one ignored),66 content and22 Python tests.
+Native `query` evaluates22 alternates with16 owned shapes available; all fail
+at actual cow casts during travel after the derived~.051643m upward leg.
+Early failure stops subsequent body checks for that candidate. No compare run
+or default promotion follows. The original native case fails with recovery and
+restoration incomplete. All eight ordinary map/rig recovery smokes pass. Both
+18-scenario headless lab runs match each other and the previous3354 numeric
+fields excluding wall time; this does not establish observer passivity during
+actual cow recovery. [Native negative](testing/epic01-completion/clearance-query-native/README.md).
+
+## ADR268 — Relocate only five measured invalid imported Hills curb additions
+
+2026-12-03. The actual206-prop factory/backend export reproduces196 untouched
+source sites and10 Hills additions. Complete actual bases exceed the final
+sidewalk union at added IDs20/80/110/130/170 by approximately0.02583/0.08483/
+0.15101/0.08821/0.28885m². The original curb170 actual full shape also intersects
+`Metro solid -1 0 / role0`; this is a real resident-building conflict. Source GLB
+lowest-base bounds at all three LODs independently extend outside the sidewalk
+at those sites, including the curb170 building footprint. This is not a
+population-count or center-point inference. Original raw negatives remain in
+`output/testing/rfu-hills02-furnishing/actual-city-furnishing.json`.
+
+Use five explicit measured authoring coordinates, preserving all206 IDs, model
+selection/order, sizes/headings/physical shapes,196 source placements, buildings
+and Valley. Curb20 moves to[11.810353,-126.2512],80 to[-179.12466,407.94113],
+110 to[-284.68134,605.748],130 to[-385.69342,769.21045], and170 to
+[-31.828247,17.563086]. Four move0.25–0.50m;170 moves3.20m. The offline
+candidate study checks full physical bases plus the original0.12m sidewalk
+margin, source buffered-prop separation, all14 existing pedestrian capsule
+paths and a free1.5m landward walking strip aligned to each source anchor's
+road axis. This does not introduce a new rejection gate for unchanged source
+sites. Existing analytic height placement remains unchanged: original baseline
+signed floor/base differences span millimetres (maximum~7.94mm), so no global
+zero-deficit condition or arbitrary height lift is added.
+
+Pure authoring coverage/overlap validation and original measured negative→
+proposed positive controls live in rr_content, reusing the existing rr_core
+triangle support primitive for numerical measurements. The Hills factory
+regression compares all206 identities/model choices/shape specifications and
+unchanged201 poses against the retained original export, then checks all10
+added complete base projections against final resident sidewalk triangles and
+actual full-shape nonGround static intersections. It must pass after the repair;
+no raw failed receipt is rewritten. Second actual-factory output, focused/full
+software verification and new native observations remain pending. No checklist
+closure, performance, native-render/art approval or new requirement ID follows.
+
+
+## ADR269 — Correct near-pass braking inputs and measure post-remount yield space
+
+2026-12-03. The frozen3354 animal matrix remains4PASS12FAIL. Its Cow near
+cases completed the selected full-volume pass but later struck other herd
+members while the verifier's one-frame S pulse allowed a long coast. Correct
+this opt-in test driver through actual keyboard input, preserving the original
+40s/foreign-contact/no-fall/no-rescue/whole-geometry and four-capture gates.
+This is not permission to change player braking, reverse, tire, rig or solver
+parameters, retire actors, add lanes or waive genuine failures.
+
+Hold real S only across a verified upcoming0-or1 fixed-step input-frame budget,
+derived from the actual ManualDuration, Virtual pause/rate/clamp and Fixed
+step/overstep resources. Release before the next existing reverse-policy force
+can be requested, conservatively checking BOTH actual backend and authoritative
+ECS Velocity/Transform flattened forward frames; missing/invalid state or an
+unsupported clock fails closed and releases the key. A read-only observer after
+final Cleanup::stagger and before vehicle::forces records actual ordinary Riding
+intent and pre-force reverse eligibility. Post-solver low speed is separately
+labeled next-step eligibility, not evidence reverse force was applied. Stop
+requires actual total backend near-zero speed under the existing reverse entry
+policy with real brake intent OFF. No authoritative speed/pose writes occur.
+The old pulse-control test remains as historical control; new clock/frame/input
+handoff tests require execution before this method is accepted.
+
+For Cow near only, prefer the SAME existing positive initial lane, preserving
+the other original candidate as fallback only if its unchanged full-geometry
+preflight fails. A private sampled all40 healthy-patrol/full-horizontal-box
+screen predicts later Cow13/14 interference on the retained negative side and
+no sampled overlap on the existing opposite side. Its SHA is
+`be0172926269c3765e19234c04719844bda1b57b20e811b4ad7b8364d280c697`.
+This is a declared fixture lane-choice rationale, not exact3D/support/future
+safety proof or a new universal certification requirement. Actual40s native
+gates remain decisive; all old negative-lane failures stay retained.
+
+The existing CAPTURE_RECOVERY_CONTACTS opt-in flag also arms a one-shot Cow hit
+measurement ONLY after a real fall and ordinary remount. Full owner/target
+Entity generations, actual chassis/backend/ECS poses, complete current backend
+collider census and fullshape3m hypothetical reverse casts are recorded. All
+enabled external solids remain, including Ground and actual downed parts;
+conservative swept-AABB disjoint rejection does not skip potentially intersecting
+geometry. Bounded blocker/unsupported rows retain total counts, actual shape/
+identity/policy metadata and start/TOI/end contact witnesses.35 support rays
+and separate original standing root/admission-proxy endpoint tests are evidence,
+not a full supported-world or stopping certificate. The probe sends NO inputs,
+never decides NPC/recovery admission and never approves a yield. Resource is
+absent normally. Actual parked-player0.822m overlap remains a legitimate NPC
+restoration veto; moving the player would not erase earlier Cow-to-Cow contacts.
+
+The current1194-source candidate includes ADR268 planter repair, held-brake
+method and this probe. At this entry it is applied for focused typed verification
+but not yet compiled/tested successfully as a whole; full required software and
+fresh native outcomes remain pending. A newly added factory JSON assertion's
+premise was corrected to the retained exact f32 values rather than changing
+physical geometry; original failed receipts remain. No checklist closure,
+performance result, universal route safety or native success is claimed.
+
+## ADR270 — Reuse a ready Cow skin through physical knockdown
+
+2026-12-03. The frozen b48 world observer loses scene readiness at the
+city650 capture: a new CowA2 skin root appears Loading between request417 and
+ack419. Source inspection and census361→421 support a fresh Cow14 ragdoll
+attachment, not a proven LOD swap (skin_lod1 is this model's initialLOD0).
+All eight current Cow GLBs share exact ten-joint frames/inverse binds.
+
+Integrate a narrowly validated cosmetic lease of the already ready scene,
+retaining its root, WorldAssetRoot, WorldInstance and currentLOD. Retarget only
+the visual interpolation drivers; detach the cosmetic root from retiring body
+hierarchies and restore its original parent/binding before standing render.
+Generation/scene/body-map validation fails closed, with orphan cleanup and a
+non-authoritative owner→root lookup preserving original NPC/torso geometry
+attribution. Existing visibility, loaded-mesh and global readiness gates remain
+unchanged. No accepted physical specs, body parts, forces, save/protocol or NPC
+standing admission changes. Legacy/no-ready callers retain the original fresh
+presentation path; that is not claimed to repair their readiness.
+
+The separate standing actor LOD replacement issue remains open. Four real
+WorldAsset/WorldInstance App regressions pass, including bothLOD identities,
+exact-instance restoration, physical snapshots, invalid joints/foreign drivers
+and owner generation cleanup. Full software checks pass735 app/706 offline,
+221 core/74 content/22 Python. Frozen8f12/cffa native execution observes22
+actual GLB leases and19 matching original-instance restore-queued events, with
+zero legacy fresh fallbacks. All40 screenshot acknowledgements retain readiness.
+The original25-stage plan remains FAILED solely on mount5 inactive/cycle gates;
+no full-world, universal cleanup, performance or human approval follows.
+[Native receipt](testing/epic01-completion/world/cow-lease-full-plan/lease-lifecycle-summary.json).
+No new task ID follows from this presentation correction.
+
+## ADR271 — Separate physical NPC expiry from safe standing restoration
+
+2026-12-03. Original CROSS-IMPACT-01/RFU-MOUNT-02 bounded cleanup remains
+unmet when an actual solid occupies the original spawn. The current18s retry
+correctly refuses standing, but retains both animal and cowboy physical parts
+indefinitely. Preserve that unchanged occupancy shape/filter and reject fake
+Entity tombstones, forced restoration or collision exclusions.
+
+The selected implementation, currently PRIVATE/pending verification, gives
+NPCs an explicit retired-awaiting-clear state. At the original physical deadline
+retire genuine owned bodies/joints once; keep the actor hidden, inactive and
+collision-disabled while the ordinary half-second standing retry continues.
+Mounted cowboys must retire with their animal without recreating a physical
+batch during this state. Clear/reset/leave and a genuine later second impact
+must preserve the original lifecycle and body specs. Return the cosmetic Cow
+lease to its original hidden owner binding during ordinary retirement rather
+than reporting its deliberately removed physical drivers as corruption.
+
+Empty replicated parts cannot represent both standing and retired under the
+old protocol4 interpretation. Choose explicit protocol5 state and deliberate
+legacy-peer rejection through the existing equality handshake; an additive
+JSON default alone cannot make old readers semantically safe. Preserve save
+schema1 and existing stable identities. This is an ephemeral-match protocol
+change, not permission to migrate saves or physical settings. Tests must cover
+current host/guest retirement/restoration, legacy rejection, interest reentry,
+reset/leave and both accepted rigs before integration. No implementation,
+cleanup closure, network compatibility or native pass is claimed by this
+recorded decision; required checks and actual blocker/removal witnesses remain.
+
+Private implementation review additionally finds that old Actor keys derive
+from npc.spawn, which knockdown overwrites with the current impact pose. A
+moving host NPC can therefore stop matching its guest factory actor. Within
+protocol5, keep one immutable authored origin initialized by Npc::new and use
+it only for existing actor-key derivation. Mutable safe-restoration spawn,
+current movement/poses and collision admission retain their meanings. Add
+actual moving-impact host/guest, interest/reentry/reset tests; a static fixture
+cannot verify this correction. No save-schema or physical-state migration.
+
+## ADR272 — Advance before turning when the actual escape turn is blocked
+
+2026-12-03. The Hills verge reconstruction reproduces a real building contact
+from an in-place desired turn even when forward translation is clear. Private
+actual-controller studies preserve the direct/R8 contact negatives. Retained
+R16/R32 arcs can travel22m, but their broad admission policy regresses the
+existing stopped-semitrailer queue and is rejected.
+
+Select the smaller tested behavior: only a positively observed full-chassis
+turn obstruction can start a bounded straight departure along the current
+actual heading. Retain existing drive/steering/physics and original path/goal;
+require both wheel supports, all-solid raw and actual prediction/contact-skin
+queries, original distance/progress limits, and fresh complete turn plus
+translation checks before returning to the live waypoint. Unsupported/truncated
+queries cannot admit a new departure; query loss during an active departure
+brakes and holds heading. Existing clear-turn actions remain unchanged.
+Owner/goal/reverse/reset lifecycle lives in pure rr_core. No fixture coordinate,
+new route, pose/velocity/force write, collider exclusion, radius tuning or
+engine/rig change. Global contact-skin parameter discovery cost remains a
+known bounded-work/performance review item, not a measured improvement.
+
+Private narrow motion reaches22m healthy, supported, finite, no contact/overlap
+or rescue, and all26 original racer controls plus actual positive-gap guard
+pass. Packaging removes the rejected arc/test-only driver machinery; its added
+query-loss negatives are still unrun. Main integration, full required software
+and fresh unchanged native verge replay remain required before any closure.
+
+ADR272 bounded-work follow-up: share only immutable prediction/max-contact-skin
+parameters lazily inside one drive-system call; own-skin checks and arithmetic
+order remain per owner. This is not a cross-tick cache or measured speedup.
+Private tests for once-per-call reads, invalid data and next-call refresh are
+unrun. The first exact native1e8 replay stays FAILED: healthy/no overlaps or
+contacts, but only2.999m displacement and no paved reentry. Its generic capture
+error comes from an unmet phase predicate at request, not proven scene loss.
+Trace identifies a goal-directed proxy rejection stopping a different actual
+heading departure; correcting action/route feedback remains pending.
+
+## ADR273 — Wait only for query-witnessed bounded NPC debris
+
+2026-12-03. Default Cowhit60 currently becomes RecoveryBlocked/WASTED around
+race5s after the original3s stand-up watch, before the NPC's18s physical expiry.
+Retirement alone cannot revive an already terminal rider. Permit a one-shot
+bounded wait only when an actual rejected standing/contact/full-shape sweep
+identifies a current full-generation OwnedBody Ragdoll in a downed NPC's real
+part registry with a finite remaining physical lifetime. A per-call bounded
+collector invalidates on unsupported results/overflow; nearby presence, names,
+logs and unknown owners are not evidence.
+
+Latch the longest remaining lifetime among already witnessed blockers in the
+FIRST report plus the existing.25s retry interval. Later actors/reports cannot
+refresh the deadline. Paused recovery time does not age it. Every retry and
+one final query at expiry use unchanged complete placement geometry; a wall
+still blocks and terminates. Pure building/wreck/unknown3s controls remain.
+No health/force/pose/collider/search/tolerance change or revival of Wasted riders.
+Share the existing exact18s NPC constant without changing strict greater-than.
+The private geometry/lifetime tests explicitly use CollisionOnly and do not
+claim force-supported rest, native recovery or a passing original animal case.
+Integration/full regressions and actual Cow hit remain required. No new task ID.
+
+ADR272 action-feedback follow-up: the retained trace proves the first false
+stop is the planner's goal-directed proxy sweep (resident triangle210), while
+the already owned departure travels along a different, still checked heading.
+Use a transient, single-consumption command carrying original go/reverse and
+full owner/current-waypoint identity. Only an existing checked forward departure
+may reach fresh actual-shape admission when the original proxy rejects; new
+starts keep original go plus positive full-turn obstruction. Feed the actual
+admission back into the unchanged1.5s abandonment/.5s retry/11s stalled policy;
+missing/rejected certification cannot be cleared by an unrelated clear proxy.
+Do not change shape/support/filter/band/bounds, physical control or goal.
+Exact integrated1199-source1353c8ad focused formatting, strict workspace Clippy,
+234 core,7 adapter and26 original racer tests pass. Captured-brake physical
+qualification and the original2400-tick native replay remain pending; earlier
+1e8 and trace-only failures remain failed. No checklist closure.
+
+ADR273 verification follow-up: e1f exact focused checks pass2 pure grace,
+6 backend grace, all44 stand-up and13 model differential tests, plus strict
+Clippy. a556 adds only read-only native sample fields and passes release build.
+Original default Cowhit60 now recovers the rider in that run, but remains an
+overall failed original40s case with44 foreign contacts and no standing NPC
+restoration. Its wait ends before the original3s watch would have expired, so
+it does not independently establish a long-wait causal effect. The separate
+real-input baseline S/W/OFF study completes natural restoration and cleanup
+but remains an overall failure with29 foreign contacts; it is not an E-only
+matrix pass. Full final integrated regressions remain required.
+
+Platform verification correction: published9d Actions run47259694012 is FAILED
+only on the frozen furnishing test in both Windows configurations; Linux and
+all eight feature jobs pass. The backend quaternion differs by1–2 f32 ULP after
+affine decomposition. Preserve frozen Linux measurements, exact source headings
+and factory pre-decomposition rotation; compare the actual physical quaternion
+with the exact same-platform GlobalTransform conversion instead of Linux bits.
+No epsilon or placement/shape/support/access relaxation, runtime edit, external
+code intake or Windows hardware claim. Exact regression/CI retest is required.
+
+## ADR274 — Check active cattle motion against physical actor obstructions
+
+2026-12-04 UTC. Actual a556 foreign CollisionEvent starts identify crossing
+herd members reaching selected downed Cow parts and a slow player chassis long
+after the selected initial hit. These are real contacts, not evidence that the
+fixture was invalid. Preserve all failed original verdicts.
+
+Gate only active CrossingCow authored motion using its actual complete backend
+shape, full translation/rotation, canonical prediction/contact skins and current
+enabled/groups/body/ownership identities. Query registered downed parts, slow
+Dynamic rider chassis and both current/authored-next healthy crossing peers.
+Reuse the original exact BikeState-first/Rider-next TOTAL world source velocity
+and5m/s knockdown boundary. Faster sources retain physical collision/knockdown;
+this is not a collider exemption. Unknown geometry fails closed. Legacy Assisted
+kinematics retain their prior control, without an unsupported twist forecast.
+When held, subtract only the skipped authored interval from that actor's existing
+Patrol.phase; no catch-up leap, global-clock/lifetime/force/rig/save/wire change.
+No context/candidate scan is performed for an empty active-Cow cohort.
+
+The private v2 source is reviewed and applied; all nine new controls are still
+unrun. Existing all-rig/source/path/native regressions and unchanged40s cases
+remain required. Held active Cow legs retain original global-time gait and may
+walk in place; no new standing-art or measured performance claim. Root integration
+keeps the prior patrol lint annotation on the function after module insertion.
+
+A separate optional read-only Cow motion census records actual driver roles,
+ready skin binding/joint identities and local/final transforms through the
+existing near-case stream. It changes neither the original trial verdict nor
+physics/camera/input. Bounded rows and unknown/malformed data yield incomplete
+census, not a fabricated gait pass or panic. Full software/native tests remain
+pending. No new requirement ID.
+
+The fresh0e City default smoke remains FAILED. Both distinct captured17-body
+fixtures reject under old placement, current Option wrapper and observed
+adapter on the real query backend. Actual terminal manifolds support a genuine
+own-wreck interlock; support height/normal pass. No safe clear route wrongly
+rejected is established, so do not widen thresholds, add forces or weaken the
+original timeout. This controlled negative does not promote the natural run.
+
+## ADR275 — Observe actual crossing walkers in ordinary rider forecasts
+
+2026-12-04. The failed0e verge reconstruction reaches the paved goal and later
+contacts an actual Roadside crossing pedestrian. Its real CrossingWalker root
+is absent from the existing CrossTraffic/CrossingCow query, while static casts
+exclude kinematics. Do not relabel the original failed2400-tick run or classify
+walkers as vehicles in networking/audio.
+
+Add a separate enabled solid CrossingWalker discovery and one immutable snapshot
+before the rider loop. Use actual compound-collider projected extents and the
+existing350m/4m bounds, planner horizons and lane/support policy. Observe motion
+from adjacent completed fixed-step poses, with full owner generation, matching
+clock/path/trip counters and displacement bounded by existing WALK_SPEED plus
+stored-coordinate rounding. Reported kinematic Velocity may be zero after
+writeback; the unrelated Patrol oscillator is not crossing motion. Nonfinite
+derived velocity is unavailable observation, never a certificate.
+
+For an active crossing with first/stale/zero/teleported/unavailable motion,
+conservatively occupy its authored path union current footprint, expanded by
+actual shape reach. Inactive crossings use their current footprint. Sort full
+identities, prune removed/disabled actors and reuse the same snapshot for every
+rider; no per-rider consumption, source mutation, physics/filter/rig/camera or
+verifier change. Existing vehicle/cow handling stays separate.
+
+The reviewed four-file source is applied; six proposed focused tests, all26
+racer regressions and exact native acceptance remain unrun. No collision-free
+future guarantee, performance claim, requirement closure or new ID. The Cow
+focused attempt02 preserves7 query passes/one test setup failure from duplicate
+RigidBody components; root repairs only test construction by applying Dynamic
+after the existing collision bundle, not changing an expected boundary.
+
+ADR274 pre-native SDK review follow-up: v2 passed its focused controls but does
+not match installed raw-q input and first-substep timing, and solver-group
+mismatch does not suppress solid contact events. Full1c checks also preserve
+the original minimal walking fixture failure from mandatory Time<Fixed>.
+Apply reviewed v3 query-only correction: exact unparented SyncBackend target
+conversion, SDK RigidBodyPosition interpolation, actual fixed substep motion
+then exact held target, collision-event filtering, unsupported soft/parented
+policies fail closed, optional clock dependencies for legacy nonCow callers.
+No actual physics target/parameter is altered. Sixteen tests and native outcomes
+remain pending at application. Dynamic current twist is an observation-based
+forecast, not a guarantee about future forces.
+
+
+## ADR276 — Observe native actor identity, traffic arrival and selected Cow gait separately
+
+Date:2026-12-04 UTC. Scope: existing CROSS-IMPACT-01, RFU-HILLS-06 and RFU-MOUNT-01 verification; no new requirement IDs. The e07 impact reports retain an unnamed foreign event and a standing restoration refusal without typed blocker data; old arrival images lack exact per-car identity; the Cow gait v1 census stops on global readiness before selected binding is sampled. These gaps do not establish actor identity, a safe rejected recovery route, absent traffic or selected-Cow readiness loss.
+
+Add bounded read-only event-side metadata and an explicit opt-in traffic-arrival observer. Record actual full Entity generations, typed IDs, actual backend and adjacent fixed-step movement; invalid dt or unsupported geometry is unknown. Pair screenshots with their request-frame camera/cohort data and retain ACK metadata separately. Do not replace actual geometry with empty aggregate corners or infer IDs from allocation arithmetic, names or pixels.
+
+A separately opted-in Cow-near supplement records global readiness reasons independently from selected live skin/driver/binding epochs. Original v1 census and original trial verdict stay unchanged. Only after all four original capture ACKs, an empty original queue and no pending capture may a unique active unparented nonphysical primary-window camera receive the supplementary presentation view. Eight stable selected-binding render frames and current global readiness precede the sole32-attempt/two-measured-period schedule. Record missed, late and lost-identity phases without restarting it. Camera movement cannot write actor/body transforms, clocks, inputs or meshes. This is supplementary capture, not a refreshed original16-case matrix.
+
+Physical specs, contact predicates, lifetime/standing admission, original40s/180s limits, existing world/controls/saves and roadmap acceptance remain unchanged. The existing capture-contact option must be explicitly added after environment sanitization to observe the selected standing blocker. Software and native checks remain unrun for these new observers at integration. Raw reports, PNG decoding and actual close-motion review are required before any closure; no new human, legal or performance approval is inferred.
+
+ADR276 ordering clarification before first native supplement: the close-view override also precedes the original atmosphere reset and wildlife animation consumers, as the original fixture camera does. Wildlife reads the camera Transform for visible/near herd selection; merely running before transform propagation and occlusion is insufficient to guarantee it observes the final view. This adds schedule edges only, with no actor writes. Exact3c phase1 passes are retained; final full checks run on the corrected source.
+
+
+## ADR277 — Separate fixed opening-traffic views from failed player arrival
+
+Date:2026-12-04 UTC. Existing requirement RFU-HILLS-06; no new task ID. The first5d held-throttle observer completes600 numeric rows with six real moving cars and stable source/assets/binary, but produces no400/550m screenshots. Actual player progress stops near4.383m; sampled lane−8.67m confirms the no-steering fixture left the road. This is failed arrival framing, not proof of absent traffic or a reason to add production auto-steering or relocate cars. Preserve that failed receipt and original mode/validator.
+
+Add a separately explicit fixed-opening-v2 observer mode. The existing nonphysical unparented active primary-window chase camera views the real opening near500m; actual road-centre samples place it at468m plus12m up and aim toward560m. Source does not prove unobstructed pixels, so native review remains required. Two new-schema capture triggers use actual racing20s/30s, retaining actual player position/state. These are fixed-camera traffic observations, never relabeled400/550m player arrivals. Traffic starts, identities, controllers, collision, player inputs/body, race clocks and old mode remain unchanged. Camera-dependent rendering may differ; identical full-world trajectories are not claimed.
+
+Keep4200 survey frames,3600 observed racing ticks,6-tick numeric cadence,600s external watchdog, exact source/binary/assets/helper fences, single in-flight capture and actual request-frame camera/cohort metadata. Validate active/primary/parent/body camera guards before any presentation transform write. Both independent validators reject the other schema. Native byte decoding, readable several/bidirectional car models, support/spacing and the existing civilian regressions precede any checklist closure; no new human, race-risk or matched-cost gate is invented.
+
+
+## ADR278 — Ground requested and actual adapter-projected mounted feet
+
+Date:2026-12-04 UTC. Existing RFU-MOUNT-01/03; no new requirement. The scoped5d mount9 observer retains one actual0.0002913291100412607m rendered-hoof penetration among480 samples. A source-consistent explicit-f32 replay reproduces it: the installed adapter derives its kinematic target by GlobalTransform::compute_transform; affine decomposition changes the yaw quaternion by one ULP, changing far-coordinate foot support. Captured pre-sync rotation was not separately recorded, so the actual authored-route regression supplies the missing direct check.
+
+The same exact captured-phase test fails on the old predictor only at adapter-projected four-foot clearance and passes after the bounded correction; all16 mounted/support controls pass privately. Preserve both harness-preparation failures and a caught stale-artifact attempt separately; none is the valid RED/GREEN. [Exact private qualification](testing/epic01-completion/mounted-projection-private-qualification/RESULT.md).
+
+Extend the existing eight-pass directed root-Y support calculation to check both the requested pose and its installed-adapter quaternion projection. Keep exact nonpositive support, requested yaw/XZ, gait, colliders, masses, joints, motors and all rider physics. This is an authoritative kinematic placement correction within the existing grounding scope, not a renderer-only change or relaxed epsilon. Unknown support still fails explicitly.
+
+The reviewed private patch is promoted for main verification; new strict/full checks and native captures remain pending. The explanatory elapsed literal is mechanically shortened to the identical f32 spelling0.316_666_72 (bits0x3ea22224); no assertion or tolerance changes. Original8PASS/9FAIL/10UNRUN native receipts remain unchanged. No closure, performance/hardware/human claim, new IDs or next major part follows from private tests.
+
+
+## ADR279 — Bind original horse-only fall visuals to unchanged Cow10 bodies
+
+Date:2026-12-04 UTC. Existing RFU-MOUNT-02/CROSS-IMPACT-01; no new requirement. Close native review shows the deliberate generic white/dark cuboid fallback for fallen mounts. Mounted roots have no ActorAppearance; PendingCow appearanceNone selects that fallback. The relevant factory/attachment and procedural body/spawn blocks match reviewed8f exactly. Original standing geometry contains both horse and seated cowboy, so reusing that whole mesh would duplicate the separately physical cowboy. Cow10 faces+X while the authored horse faces+Z; rotating physics or the whole mesh would hide a bind mismatch.
+
+Prebuild two original palettes of nine horse-only weighted mesh pieces in the existing startup factory. Keep the seated cowboy solely in the unchanged standing mesh; use existing separate physical cowboy11/16 after impact. Read the eight actual authored MountedLimb locals through exact owner/parent/role checks, and use immutable npc.spawn plus the unchanged shared Cow specs for physical creation rest. Inverse-rest corrections map authored geometry through actual interpolated physical joint drivers, preserving axes without body/control/clock writes. Neck/leg cap weighting keeps shared visual endpoints. Apply bounded NoFrustumCulling only to the nine skins because their world-skinned vertices are not bounded by the static local mesh AABB. This does not certify arbitrary extreme visual poses.
+
+Keep all Cow10 shapes/body transforms/masses/joints/motors/damping/momentum/CCD/ownership/timers, both accepted rider rigs, existing Cow GLB leases and nonmounted fallback. Existing spec construction is factored, with constructor loop byte identity retained; before/after actual physical snapshots test both modes. Meshes are startup-only; Update creates presentation entities/inverse-bind assets, never late PostUpdate meshes. Retired body descendants remove skins/drivers; standing restoration retains its real clearance policy.
+
+The private candidate passes locked all-target checking, strict Clippy, formatting and38 focused controls (six new neutral-geometry/current-stride/cap/identity/cleanup/physics checks,11NPC/eightmounted/13models). Root promotes the reviewed patch for integrated full checks and fresh both-rig native close views. CPU mesh positions/AABB remain authoring/rest geometry, not actual deformed world evidence; original contact gates use real Collider shapes. No native appearance, human, performance or requirement completion is inferred yet. No imported media, new task IDs or next major part.
+
+2026-12-04 D0 verification addendum to ADR278/279: all ten required commands pass on canonical source d0f37ada and release0b949b49 (804app/771offline,235core/74content/22Python). Actual matched-phase mount9 geometry changes the old positive0.0002913291100412607m deficit to negative0.000006217276677489281m with identical requested XZ/yaw/leg graphs; current scenic8/9/10 and full active crossings5/7 pass. Crossing6 becomes physically inactive after439 valid clear rows: retain its failed active-cycle verdict and original six-case failure. The independent7 continuation is not a retroactive whole-six pass. Paired18 headless outcomes are finite and exact off/on and versus retained prior runtime, excluding only wall time; no whole-native equality claim.
+
+Four selected current60km/h mounted hit/near cases pass both-rig original contact/lifecycle/recovery checks. The original interrupted default attempt remains separately partial. Actual first separated-body images in BOTH completed hit runs show no horse, despite subsequent visible horse and numeric success. RFU-MOUNT-02 remains open. Investigate exact skin/pipeline/extraction/capture state through bounded opt-in read-only diagnostics before selecting a rendering fix; no arbitrary capture delay, physics retune, prewarm assumption or hidden readiness waiver. [Actual evidence](testing/epic01-completion/mounted-fall-native-d0/REVIEW.md).
+
+
+## ADR280 — Match isolated DHT fixture request expiry to production
+
+Date:2026-12-04 UTC. Existing Epic01 software verification; no new ID, dependency or production discovery-policy change. Completed published8512 Windows CI retains one exact isolated-DHT endpoint failure (796passed/1failed/4ignored), while Linux/fullfeatures/offline pass. Its original log contains no phase/packet timings, so the failure cause is not proven and Windows hardware waiver does not waive this software failure.
+
+The test alone overrides mainline8.0.1 request expiry to250ms; both the installed default and current production worker use2s. Installed inflight_requests discards a response past its individual deadline even while the outer test deadline remains. A private standalone exact-source/actual-dependency Linux qualification runs three tests once: unmodified250ms topology plus bounded diagnostics passes, production-default2s topology passes, and real owned-loopback delayed-response control rejects a500ms response at250ms but accepts the exact endpoint at2s. All input/rlib/fingerprint/lock/toolchain hashes remain unchanged; no ROOT target write or Cargo execution. This demonstrates the expiry mechanism, not reproduction of the old Windows incident. [Exact qualification](testing/epic01-completion/dht-request-policy/RESULT.md).
+
+Promote only the test's production-matching `mainline::DEFAULT_REQUEST_TIMEOUT` and bounded post-query diagnostics for announcement elapsed, guest budget, batches and stream exhaustion versus outer deadline. Preserve the absolute8s shared bound, original exact loopback+47654 endpoint assertion, three-node private topology, single announcement and single lookup. Do not add retries, expand the outer timeout or weaken discovery semantics. The deliberately induced500ms latency control stays in private qualification evidence; it is not an ordinary main-suite test. Production worker/runtime code is unchanged.
+
+Main integrated strict/full/default/offline and actual new Windows CI verification remain pending after promotion. Earlier8512 failure and private unperturbed250ms pass remain distinct. No legal/hardware, public-network reachability, performance, task closure or whole-Epic completion claim follows. Source has no registered ASSETS.csv authored row, so no unrelated ledger hashes are changed.
+
+## ADR281 — Prepare the visible standing horse's existing fall-shader variant
+
+Date:2026-12-04 UTC. Existing RFU-MOUNT-02; no new ID. A bounded private D0 overlay passes all33 selected controls, locked checking/strict Clippy/fmt/release. Its actual baseline-hit diagnostic exits0 with the original four captures and contact/lifecycle criteria. The first launch's missing output-parent error occurs before any native spawn and remains a harness failure. No source/binary changes accompany the directory preparation and separately named second launch.
+
+The actual second launch reproduces the blank early horse image. At original separated-body request tick175/mainFrame176, all nine exact horse skins have prepared mesh/material, public skin allocation, complete finite CPU joint/inverse-bind LBS bounds and the actual primary chase-camera view. That view's pipeline82 remains Creating with no available pipeline object after Render at175/176; it becomes Ok at177. The screenshot is acknowledged177, which is not a claim that its pixels were rendered at177. The public witness does not instrument draw submission or GPU completion. This is direct evidence of unavailable fall pipeline during the original capture request, not proof that CPU drawability guarantees pixels.
+
+Select the smallest presentation-only candidate that uses the already visible standing horse to prepare the same SKINNED plus vertex-colour pipeline before contact. Review an identity skin on the existing standing mesh/root, preserving every original vertex/normal/colour/index/material and root/limb transform; do not add hidden fake geometry, arbitrary capture delay/readiness exemption, body force, physics/spec/order/timing/input changes or general shader warm-up. Exact SDK skin/culling semantics, neutral geometry and real early native pixels must be verified before promotion. This is a proposed correction, not an applied or verified fix; previous blank images and MOUNT02's open state remain.
+
+Private qualification now passes locked checking/strict Clippy/fmt/release and34 identity/model/fall/NPC controls. Both original60km/h mounted-hit native cases exit0 with original contact/lifecycle/recovery/cleanup/restoration and four captures each. Root actually views the first01 image in each: the horse is visible. In both, the existing standing root and all nine new fall skins use the same actual primary-view pipeline68, already Ok before contact and at the original first request (baseline159/default175). No witness drops; no capture delay or gate change. Baseline00 preserves the original visible standing geometry and02 shows the later horse/separate fallen cowboy. Public pipeline availability is still not GPU completion proof; the actual PNGs establish those selected pixels. Promote only identity-only.patch c593acad03e211d13040fab23560ccff52115b4191dd95d59f03a6cf1709d91d and its four controls; the opt-in renderer observer stays private. Main combined strict checks and fresh native captures remain required before closure.
+
+The separately combined SURF03 test fails before reverse at a real0.248m chassis/shoulder overlap; it is NOT an identity failure or a reverse-physics bug, and is explicitly excluded from this promotion. Its initial analytic-terrain placement missed the higher resident shoulder. Keep the failed test/source, zero-test filter mistake, API/Clippy repairs and all original blank-image receipts. No new ID, force/rig/default change, complete16-case, human or performance claim.
+
+2026-12-04 integrated verification: source c8010d9b/release d49faff1 passes all ten required commands,808application/775offline (fourignored each),235core (oneignored),74content/22Python. Both fresh main original mounted hit60 cases pass without the private observer, with visible first horse, separate later cowboy, bounded physical retirement, rider recovery and natural restoration. Root accepts literal RFU-MOUNT-02 technical scope with the preserved prior Cow physical-retirement evidence; its failed whole-case restoration/aliased flag is not rewritten. [Acceptance](testing/epic01-completion/standing-identity-main-c801/ROOT_ACCEPTANCE.md). README/ownership retain36/81 verified originals and45 remaining; no new IDs or broader human/full16/performance approval.
+
+All eight fresh current-map/rig original recovery runs also exit0 with two remounts and zero actually triggered exceptional rescues. Original Hills rescue-enabled configuration remains recorded; the coordinator's overly broad no-rescue description has a separate correction. No failed-standing capture was emitted, so the old17-body City blockage is neither reproduced nor proven fixed by these new trajectories. A proposed active-articulation experiment stays stopped/unimplemented; no force, joint or recovery-policy correction follows from a passing current case. [Exact current matrix and limits](testing/epic01-completion/recovery-native/current-eight-c801/README.md).

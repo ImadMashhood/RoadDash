@@ -1,0 +1,20 @@
+{
+  "activation": "external start around original public lab::run; no application source hook",
+  "complete_branch_witness_claim": false,
+  "counts": [
+    0,
+    87448,
+    9105,
+    18210,
+    9105,
+    0,
+    0,
+    0
+  ],
+  "dropped_events": 58332,
+  "incomplete_capture": true,
+  "recorded_events": 65536,
+  "scope": "original18row result passivity ONLY; not four enabled tests",
+  "suite_frame_metadata": "unpartitioned frame0; no per-case/frame API",
+  "tracing_enabled": true
+}

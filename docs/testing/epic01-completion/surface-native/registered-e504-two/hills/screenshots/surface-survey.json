@@ -1,0 +1,38 @@
+[
+  {
+    "case": 0,
+    "grounded": [
+      true,
+      true
+    ],
+    "lane": -2.830491065979004,
+    "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+    "position": [
+      -360.8707580566406,
+      121.90870666503906,
+      9707.8994140625
+    ],
+    "speed_mps": 25.822494506835938,
+    "station": 11047.890625,
+    "surface": "asphalt",
+    "ticks": 240
+  },
+  {
+    "case": 1,
+    "grounded": [
+      true,
+      true
+    ],
+    "lane": 7.4797468185424805,
+    "limits": "Actual authored terrain; native slopes differ. Matched-grade comparisons are in the adapter regression. Not a performance or human-feel approval.",
+    "position": [
+      -363.5517578125,
+      122.10608673095703,
+      9686.138671875
+    ],
+    "speed_mps": 14.259237289428711,
+    "station": 11028.43359375,
+    "surface": "sand",
+    "ticks": 240
+  }
+]

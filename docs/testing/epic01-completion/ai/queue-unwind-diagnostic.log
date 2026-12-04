@@ -1,0 +1,27 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 01s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+crawling entry threshold=1.8 tick=612 ids=2/3 pos=Vec3(164.39215, -2.3245811e-6, 266.47598)/Vec3(165.04588, -2.503395e-6, 268.14932) v=Vec3(-35.674706, 1.9428031e-5, 22.461807)/Vec3(-35.61186, 2.0003647e-5, 21.792261) lanes=1.856785/0.0882282 targets=Some(3)/Some(2) plans=Some(Plan { lane: 1.5317258, speed: 42.115505, avoiding: true })/Some(Plan { lane: 0.088182, speed: 41.837673, avoiding: true }) steering=-0.059401028/0
+crawling entry threshold=1.4 tick=672 ids=2/3 pos=Vec3(127.37342, -2.0861626e-6, 286.40778)/Vec3(128.03465, -2.4437904e-6, 287.63794) v=Vec3(-38.56325, 1.7640865e-5, 17.534704)/Vec3(-38.50878, 2.0370459e-5, 17.213758) lanes=1.4890885/0.09615578 targets=None/None plans=Some(Plan { lane: -1.36, speed: 57.716995, avoiding: false })/Some(Plan { lane: 0.096592695, speed: 42.333355, avoiding: true }) steering=-0.037157286/0
+crawling entry threshold=1.2 tick=703 ids=2/3 pos=Vec3(106.992004, -2.3841858e-6, 294.91986)/Vec3(107.67044, -2.4437904e-6, 295.90955) v=Vec3(-40.278893, 1.8650104e-5, 15.34621)/Vec3(-40.26556, 1.9266827e-5, 14.742229) lanes=1.261158/0.0990276 targets=None/None plans=Some(Plan { lane: -1.36, speed: 57.716995, avoiding: false })/Some(Plan { lane: 0.098752245, speed: 43.07946, avoiding: true }) steering=-0.08344677/0
+crawling entry threshold=1 tick=725 ids=2/3 pos=Vec3(92.02224, -1.9073486e-6, 300.21597)/Vec3(92.70015, -2.3245811e-6, 300.94644) v=Vec3(-41.34323, 1.7812832e-5, 13.508957)/Vec3(-41.3522, 1.8505772e-5, 12.71817) lanes=0.9939468/0.0973204 targets=None/None plans=Some(Plan { lane: -1.36, speed: 57.716995, avoiding: false })/Some(Plan { lane: 0.097255334, speed: 43.47113, avoiding: true }) steering=-0.09984563/0
+crawling queue car=false obstruction=133.25818 nearest=0.87078995 obstruction_clearance=2.262352 max_lane=7.256923 sustained_ticks=[437, 261, 110, 0] results=[(1, 1067.9731, 44.15717, 2.2629192), (2, 1199.6978, 44.983612, -1.2426593), (3, 1180.2649, 41.558277, -6.624857), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=738 ids=2/3 pos=Vec3(83.002365, -6.556511e-7, 303.01724)/Vec3(83.677536, -3.7550926e-6, 303.56717) v=Vec3(-41.9464, 0.00043427112, 11.894561)/Vec3(-41.86213, -0.00037350034, 11.924706) lanes=0.8016572/0.09317137 targets=None/None plans=Some(Plan { lane: -1.36, speed: 57.716995, avoiding: false })/Some(Plan { lane: 0.09447989, speed: 43.770332, avoiding: true }) steering=-0.109987244/0
+
+thread 'game::tests::crawling_rider_queue_passes_without_a_car_trigger' (1852175) panicked at src/game.rs:2347:13:
+assertion failed: nearest > 1.2 && nearest_obstruction > if car_queue { 2. } else { 1.2 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... FAILED
+
+failures:
+
+failures:
+    game::tests::crawling_rider_queue_passes_without_a_car_trigger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 602 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,23 @@
+{
+  "retention": "Only byte-identical convenience copies removed. Original raw files and their history remain unchanged. execution.json, runner-receipt.json, timing proof and final slot-zero sample remain intact.",
+  "files": [
+    {
+      "former_duplicate": "docs/testing/epic01-completion/recovery-native/epic01-epic01-query-metro1-metro-route1-timing/native.txt",
+      "original_retained": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/epic01-epic01-query-metro1-metro-route1-timing/native.txt",
+        "bytes": 454230,
+        "sha256": "ff9f6955dc2d7de6b6691cb50d9fcb5f831534fdc69eed8e329e536e8609b27f"
+      },
+      "byte_equality_verified": true
+    },
+    {
+      "former_duplicate": "docs/testing/epic01-completion/recovery-native/epic01-epic01-query-metro1-metro-route1-timing/racer-ai.json",
+      "original_retained": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/epic01-epic01-query-metro1-metro-route1-timing/screenshots/racer-ai.json",
+        "bytes": 1284081,
+        "sha256": "cbfbbbaa761f1c54c3b2d01298d89374d532de06c8749955c2198b172daee528"
+      },
+      "byte_equality_verified": true
+    }
+  ]
+}

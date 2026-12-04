@@ -1,0 +1,10 @@
+{
+  "baseline_rows": 9,
+  "all_baseline_non_timing_fields_exactly_equal": true,
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "old": "pavement-observer-passivity/ungated.json",
+  "new": "integrated-observer-passivity/ungated.json",
+  "performance_claim": false
+}

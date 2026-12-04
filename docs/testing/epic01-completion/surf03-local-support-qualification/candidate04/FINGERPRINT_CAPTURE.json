@@ -1,0 +1,69 @@
+{
+  "current_ELF_matches_executed_copy": true,
+  "copied_binary_sha256": "66ad25e201937807110d999a6129589ff489aa4a9260843be5badaa1820eefc4",
+  "actual_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/source#road-dash@0.1.0",
+    "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/source/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/source/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e",
+    "fresh": false
+  },
+  "files": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/cargo-fingerprints/invoked.timestamp",
+      "sha256": "5a109e6643e8d3e88642e3f35e85d2a83e639d07523aa6e99166c48178e965c3",
+      "bytes": 48
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/cargo-fingerprints/dep-test-lib-road_dash",
+      "sha256": "de8edc85bbe0104185780f44974e994eb16ed4f0a67eca7787bdd7fb66c3b41d",
+      "bytes": 19590
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/cargo-fingerprints/test-lib-road_dash",
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623",
+      "bytes": 16
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/cargo-fingerprints/test-lib-road_dash.json",
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4",
+      "bytes": 1331
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/cargo-fingerprints/road_dash-e268aaf9a1dc226e.d",
+      "sha256": "1225dd58559ed442cec559f0464bafb9ba4e2ec14f0732c6b7cf1405d59cc14c",
+      "bytes": 40205
+    }
+  ]
+}

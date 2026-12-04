@@ -1,0 +1,226 @@
+{
+  "case": {
+    "key": "inspect-city",
+    "track": "city",
+    "flags": [
+      "--inspect-world"
+    ],
+    "timeout": 60
+  },
+  "before": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/road-dash",
+    "--inspect-world",
+    "--output",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/inspect.json"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/performance"
+  },
+  "started_utc": "2026-12-04T05:34:18.074013+00:00",
+  "owned_group": 3065230,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "blocks": 53,
+      "buildings": 977,
+      "checkpoints": [
+        {
+          "fraction": 0.0,
+          "id": "start"
+        },
+        {
+          "fraction": 0.125,
+          "id": "gate-1"
+        },
+        {
+          "fraction": 0.25,
+          "id": "gate-2"
+        },
+        {
+          "fraction": 0.375,
+          "id": "gate-3"
+        },
+        {
+          "fraction": 0.5,
+          "id": "gate-4"
+        },
+        {
+          "fraction": 0.625,
+          "id": "gate-5"
+        },
+        {
+          "fraction": 0.75,
+          "id": "gate-6"
+        },
+        {
+          "fraction": 0.875,
+          "id": "gate-7"
+        },
+        {
+          "fraction": 1.0,
+          "id": "finish"
+        }
+      ],
+      "closed": false,
+      "district_zones": [
+        {
+          "district": "victorian_residential",
+          "end_m": 600.0,
+          "start_m": 0.0
+        },
+        {
+          "district": "industrial_warehouses",
+          "end_m": 1300.0,
+          "start_m": 600.0
+        },
+        {
+          "district": "run_down_quarter",
+          "end_m": 1800.0,
+          "start_m": 1300.0
+        },
+        {
+          "district": "commercial_high_street",
+          "end_m": 2600.0,
+          "start_m": 1800.0
+        },
+        {
+          "district": "office_centre",
+          "end_m": 3300.0,
+          "start_m": 2600.0
+        },
+        {
+          "district": "chinatown",
+          "end_m": 3800.0,
+          "start_m": 3300.0
+        },
+        {
+          "district": "commercial_high_street",
+          "end_m": 4400.0,
+          "start_m": 3800.0
+        },
+        {
+          "district": "victorian_residential",
+          "end_m": 5300.0,
+          "start_m": 4400.0
+        }
+      ],
+      "facade_designs": 85,
+      "legacy_world_preserved": true,
+      "length_m": 5300.0,
+      "rear_windows": 13423,
+      "runtime_asset_source": "architecture://front_modules and architecture://materials",
+      "scope": "validated full geometry/lot plan; not a physics or performance receipt",
+      "seed": 74219,
+      "shared_floor_slabs": 977,
+      "shared_roofs": 977,
+      "starting_grid": [
+        {
+          "distance": -176.0,
+          "id": "spawn-0",
+          "lane": -2.0
+        },
+        {
+          "distance": -8.0,
+          "id": "spawn-1",
+          "lane": 2.0
+        },
+        {
+          "distance": -20.0,
+          "id": "spawn-2",
+          "lane": -2.0
+        },
+        {
+          "distance": -32.0,
+          "id": "spawn-3",
+          "lane": 2.0
+        },
+        {
+          "distance": -44.0,
+          "id": "spawn-4",
+          "lane": -2.0
+        },
+        {
+          "distance": -56.0,
+          "id": "spawn-5",
+          "lane": 2.0
+        },
+        {
+          "distance": -68.0,
+          "id": "spawn-6",
+          "lane": -2.0
+        },
+        {
+          "distance": -80.0,
+          "id": "spawn-7",
+          "lane": 2.0
+        },
+        {
+          "distance": -92.0,
+          "id": "spawn-8",
+          "lane": -2.0
+        },
+        {
+          "distance": -104.0,
+          "id": "spawn-9",
+          "lane": 2.0
+        },
+        {
+          "distance": -116.0,
+          "id": "spawn-10",
+          "lane": -2.0
+        },
+        {
+          "distance": -128.0,
+          "id": "spawn-11",
+          "lane": 2.0
+        },
+        {
+          "distance": -140.0,
+          "id": "spawn-12",
+          "lane": -2.0
+        },
+        {
+          "distance": -152.0,
+          "id": "spawn-13",
+          "lane": 2.0
+        },
+        {
+          "distance": -164.0,
+          "id": "spawn-14",
+          "lane": -2.0
+        }
+      ],
+      "track_id": "city-run-5300"
+    },
+    "validated_pngs": []
+  },
+  "passed": true,
+  "wall_seconds": 0.06415255507454276,
+  "after": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inspect.json": {
+      "bytes": 3030,
+      "sha256": "3c7a2a731d9288ade8a4d105e48d02249d57fdf86bb4827795329997a12d1ce6"
+    }
+  }
+}

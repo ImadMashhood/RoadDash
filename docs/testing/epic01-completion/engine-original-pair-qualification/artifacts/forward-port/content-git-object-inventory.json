@@ -1,0 +1,326 @@
+{
+  "old": {
+    "content/biomechanics.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7b835d48be4af41451ad803aa3fe524f659e1bd6"
+    },
+    "content/catalog.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f9c943bd0c39a4abada68cb5120f9cfa867c3e58"
+    },
+    "content/crash_motion.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0409d0b08ddd0a7217969805d77a0a6b693aa7a7"
+    },
+    "content/hand-contacts.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "618b91593a8a5e70ab5d9a54d45a8a5c2c932a62"
+    },
+    "content/handling.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1910b83d774fe5974d2bc84a4691ab31186ea7a3"
+    },
+    "content/input.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "87f1fd9949bd78ce4f9fa87148b82f3062dcc183"
+    },
+    "content/police.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3ca60145dd557fb28c89c751f9c8282f20fc5758"
+    },
+    "content/props.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "30ed239b79c9d0d728c6f8eaf3823b9781b837a7"
+    },
+    "content/recovery.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "333f0bce3c79aad204e96352b94fa8930e8c9e38"
+    },
+    "content/rival_profiles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "462e4ff87f1e76b2867ab497f84dab7268001e81"
+    },
+    "content/tracks/city5300.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e4681cb2f03ada2afe1ff38940055832671d2020"
+    },
+    "content/tracks/handling.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ca47f97c15e3b88c59969d60de976501b106ec2a"
+    },
+    "content/tracks/hills-east.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a45117bdda6c52f682b22ccc03b0297ac37cd536"
+    },
+    "content/tracks/hills.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "21b72657f4071031b9a4d74e295836cb16c62339"
+    },
+    "content/tracks/valley.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2d679fd132bf62739806ba1c7caadad2754ba624"
+    },
+    "content/velocity_muscles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7bcd60a2b60204a3c828e6464643ed0a36c8273e"
+    },
+    "content/weapons.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c72a93a24aecb468b37a6da8b5c3de39be8deabf"
+    },
+    "content/world/architecture_rules.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a519b45bd440e1c1670b16b204190b376357866a"
+    },
+    "content/world/art.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "30f63577dabcc648ba62548b3b8553318faa26a2"
+    },
+    "content/world/building_archetypes_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fcfe87f76abed3181d4592ec4343cfa123faa0e2"
+    },
+    "content/world/city5300.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "63ce78b9e4d39419a02d0a0019c3b8bdfecabfe9"
+    },
+    "content/world/city_settings.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e60f581babb9b9678f2f6f7dcfb524cad4772bcd"
+    },
+    "content/world/destruction.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f5f670bc334b617c7f5f52230abc34c19f8e878f"
+    },
+    "content/world/dressing.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3db0a1ea32c3b530291e865277bdab4bd1a14885"
+    },
+    "content/world/living_city.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "db894bc06eb30220e78ff2538408fbe7ac716ca6"
+    },
+    "content/world/material_profiles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "88e61f9f83be1d083604866383f3c53fd6678c0c"
+    },
+    "content/world/metropolis.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "02158fc43f3ef4820319ad82b3004c97149af583"
+    },
+    "content/world/metropolis_elevation.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "74099ffa9014763c520dfe413d10fb203371616c"
+    },
+    "content/world/metropolis_facades.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2eb09b35caaf33bc78122f6a3b19c29c7c0c3562"
+    },
+    "content/world/metropolis_street_life.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "03530ede2cac3d2b97b1eca08f6a4e373591e85f"
+    },
+    "content/world/valley_construction_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b998b35defb0db7916121b27d5cfa4efc003dc53"
+    },
+    "content/world/valley_world_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ab87d220b60adf4ba9eea0cec366921647a2bb1b"
+    }
+  },
+  "new": {
+    "content/biomechanics.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7b835d48be4af41451ad803aa3fe524f659e1bd6"
+    },
+    "content/catalog.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f9c943bd0c39a4abada68cb5120f9cfa867c3e58"
+    },
+    "content/crash_motion.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0409d0b08ddd0a7217969805d77a0a6b693aa7a7"
+    },
+    "content/hand-contacts.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "618b91593a8a5e70ab5d9a54d45a8a5c2c932a62"
+    },
+    "content/handling.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1910b83d774fe5974d2bc84a4691ab31186ea7a3"
+    },
+    "content/input.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "87f1fd9949bd78ce4f9fa87148b82f3062dcc183"
+    },
+    "content/police.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3ca60145dd557fb28c89c751f9c8282f20fc5758"
+    },
+    "content/props.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "30ed239b79c9d0d728c6f8eaf3823b9781b837a7"
+    },
+    "content/recovery.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "333f0bce3c79aad204e96352b94fa8930e8c9e38"
+    },
+    "content/rival_profiles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "462e4ff87f1e76b2867ab497f84dab7268001e81"
+    },
+    "content/tracks/city5300.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e4681cb2f03ada2afe1ff38940055832671d2020"
+    },
+    "content/tracks/handling.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ca47f97c15e3b88c59969d60de976501b106ec2a"
+    },
+    "content/tracks/hills-east.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a45117bdda6c52f682b22ccc03b0297ac37cd536"
+    },
+    "content/tracks/hills.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "21b72657f4071031b9a4d74e295836cb16c62339"
+    },
+    "content/tracks/valley.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2d679fd132bf62739806ba1c7caadad2754ba624"
+    },
+    "content/velocity_muscles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7bcd60a2b60204a3c828e6464643ed0a36c8273e"
+    },
+    "content/weapons.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c72a93a24aecb468b37a6da8b5c3de39be8deabf"
+    },
+    "content/world/architecture_rules.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a519b45bd440e1c1670b16b204190b376357866a"
+    },
+    "content/world/art.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "30f63577dabcc648ba62548b3b8553318faa26a2"
+    },
+    "content/world/building_archetypes_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fcfe87f76abed3181d4592ec4343cfa123faa0e2"
+    },
+    "content/world/city5300.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "63ce78b9e4d39419a02d0a0019c3b8bdfecabfe9"
+    },
+    "content/world/city_settings.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e60f581babb9b9678f2f6f7dcfb524cad4772bcd"
+    },
+    "content/world/destruction.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f5f670bc334b617c7f5f52230abc34c19f8e878f"
+    },
+    "content/world/dressing.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3db0a1ea32c3b530291e865277bdab4bd1a14885"
+    },
+    "content/world/living_city.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "db894bc06eb30220e78ff2538408fbe7ac716ca6"
+    },
+    "content/world/material_profiles.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "88e61f9f83be1d083604866383f3c53fd6678c0c"
+    },
+    "content/world/metropolis.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "02158fc43f3ef4820319ad82b3004c97149af583"
+    },
+    "content/world/metropolis_elevation.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "74099ffa9014763c520dfe413d10fb203371616c"
+    },
+    "content/world/metropolis_facades.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2eb09b35caaf33bc78122f6a3b19c29c7c0c3562"
+    },
+    "content/world/metropolis_street_life.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "03530ede2cac3d2b97b1eca08f6a4e373591e85f"
+    },
+    "content/world/valley_construction_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b998b35defb0db7916121b27d5cfa4efc003dc53"
+    },
+    "content/world/valley_world_v1.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ab87d220b60adf4ba9eea0cec366921647a2bb1b"
+    }
+  }
+}

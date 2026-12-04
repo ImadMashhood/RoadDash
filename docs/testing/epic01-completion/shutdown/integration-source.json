@@ -1,0 +1,25 @@
+{
+  "status": "INTEGRATED_SOURCE_ONLY_PENDING_ROOT_CHECKS",
+  "adr": "ADR256",
+  "cargo_lock_pre_sha256": "153da4dc441da9b4072494409de44381e2fdccf47b85dd462d55dcc7267383fe",
+  "cargo_lock_post_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "all_package_versions_and_source_identities_match_private_overlay": true,
+  "only_registry_to_path_change": "bevy_render0.20.1; no added/different versions/features/dependencies",
+  "actual_render_features": [
+    "morph",
+    "multi_threaded"
+  ],
+  "private_test_module_sha256": "50324b76a1c21a6fe2ca425a4e026c16ad7c74ec4a88ad9b57df596acfc71c19",
+  "integrated_module_sha256": "9371a05c6e94752e8466995558c56c8333e504c8bb0b1ec5ea27f515de2bd970",
+  "difference_from_private_test_module": "Public API documentation only; root combined verification still pending",
+  "main_graphical_entries": [
+    "normal game/surveys",
+    "animation-lab-view",
+    "ragdoll-lab-view",
+    "online-native-test"
+  ],
+  "native_wait_seconds": 15,
+  "wasm_blocking_wait": false,
+  "source_only_metadata_refresh": true,
+  "no_main_build_or_native_executed": true
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "vehicle-profiles-accepted",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+      "vehicle_profiles::tests::",
+      "--ignored",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.13905319903278723
+  },
+  {
+    "name": "paired-ragdoll-accepted",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+      "--ragdoll-lab",
+      "--output",
+      "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/final-paired-ragdoll.json"
+    ],
+    "exit_code": 0,
+    "seconds": 12.20294249401195
+  }
+]

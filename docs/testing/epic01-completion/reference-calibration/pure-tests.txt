@@ -1,0 +1,19 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Finished `test` profile [optimized + debuginfo] target(s) in 13.12s
+     Running unittests src/lib.rs (target/debug/deps/rr_content-fa273950bfe7c3ae)
+
+running 1 test
+test reference_calibration::tests::independently_authored_numbered_specs_decode_without_proprietary_data ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 3 tests
+test reference_calibration::tests::independent_synthetic_spec_has_exact_signed_integer_calibration ... ok
+test reference_calibration::tests::native_geometry_boundaries_and_entry_callers_remain_distinct ... ok
+test reference_calibration::tests::reciprocal_pair_preserves_order_quantization_and_axis_selection ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 201 filtered out; finished in 0.00s
+

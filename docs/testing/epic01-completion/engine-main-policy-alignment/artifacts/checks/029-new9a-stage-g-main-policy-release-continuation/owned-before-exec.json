@@ -1,0 +1,22 @@
+{
+  "pid": 3368743,
+  "uid": 1000,
+  "pgrp": 3368743,
+  "session": 3368743,
+  "start_ticks": 60650525,
+  "recorded_utc": "2026-12-04T14:20:24.589607+00:00",
+  "phase": "BEFOREos.execvpe Cargo",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy",
+  "owner_token_sha256": "4cc356b2df4252375984216c20d9170de6c99783a0815e2a5a4394e9c146cdba"
+}

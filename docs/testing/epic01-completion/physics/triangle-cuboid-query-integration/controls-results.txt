@@ -1,0 +1,10 @@
+
+running 5 tests
+test captured_full_road_compound_clear ... ok
+test captured_road_initial_overlap_is_retained ... ok
+test captured_road_true_descent_is_retained ... ok
+test closest_points_face_edge_vertex_margin_and_symmetry ... ok
+test rotating_corner_crossing_is_retained ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

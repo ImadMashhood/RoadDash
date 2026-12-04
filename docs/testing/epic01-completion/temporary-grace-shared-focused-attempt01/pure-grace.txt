@@ -1,0 +1,10 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 5.24s
+     Running unittests src/lib.rs (target/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 2 tests
+test recovery::temporary_standup_grace_tests::invalid_or_unknown_witness_never_changes_original_three_second_watch ... ok
+test recovery::temporary_standup_grace_tests::only_first_observed_lifetime_can_extend_grace_and_final_query_is_once ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 226 filtered out; finished in 0.00s
+

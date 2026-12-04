@@ -1,0 +1,16 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 44s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 8 tests
+test environment::crossing_motion::tests::actual_patrol_holds_its_clock_then_resumes_one_step_after_physical_obstacle_removal ... ok
+test environment::crossing_motion::tests::actual_prediction_band_stops_cow_before_sweeping_into_current_owned_corpse ... ok
+test environment::crossing_motion::tests::current_full_rotation_sees_an_intermediate_corner_missed_by_both_endpoints ... ok
+test environment::crossing_motion::tests::held_patrol_phase_resumes_from_the_same_authored_step_without_backlog ... ok
+test environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable ... ok
+test environment::crossing_motion::tests::real_peer_kinematic_future_is_checked_even_when_its_current_velocity_is_zero ... ok
+test environment::crossing_motion::tests::unexpected_shape_or_current_backend_absence_fail_closed_and_unknown_owner_cannot_be_admitted ... ok
+test environment::crossing_motion::tests::unobstructed_real_crossing_factory_keeps_all_forty_roots_and_old_support_pose_bits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 774 filtered out; finished in 0.35s
+

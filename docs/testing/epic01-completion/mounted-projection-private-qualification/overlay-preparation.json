@@ -1,0 +1,48 @@
+{
+  "prepared_only": true,
+  "compile_or_tests_executed": false,
+  "frozen_base_manifest": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+  "overlay": "/tmp/epic01-mount9-diagnosis/overlay",
+  "root_shared_target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "baseline_rust_changes": [
+    "src/world_gen/hills/mounted.rs test-only insertion"
+  ],
+  "candidate_rust_changes": [
+    "src/world_gen/hills/mounted_support.rs bounded predictor"
+  ],
+  "fork_cache_reuse": {
+    "matched_vendor_files": 844,
+    "mismatches": [],
+    "private_manifest_only_paths": [
+      "vendor/bevy_rapier3d-0.37.0",
+      "vendor/cpal-0.17.3",
+      "vendor/rapier3d-0.36.1",
+      "vendor/parry3d-0.31.1",
+      "vendor/bevy_render-0.20.1"
+    ],
+    "actual_paths": [
+      "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0",
+      "/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3",
+      "/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1",
+      "/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1",
+      "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1"
+    ],
+    "main_read_only": true
+  },
+  "original_source": {
+    "Cargo.toml": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "src/world_gen/hills/mounted.rs": "2fe3461060abfa8a967bd96a4c4cd08b216dc52cdde856583ecf078109755c4f",
+    "src/world_gen/hills/mounted_support.rs": "89160433226168897fbd24f3f2e38dc28c7fcb62cb2118e68297a03e61451fe1"
+  },
+  "prepared_overlay": {
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "src/world_gen/hills/mounted.rs": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+    "src/world_gen/hills/mounted_support.rs": "89160433226168897fbd24f3f2e38dc28c7fcb62cb2118e68297a03e61451fe1"
+  },
+  "candidate_support_sha256": "0829a947337c9d3d3ee579dfe68b2cd273f9240782b75197056ad81d14fb1c90",
+  "assets": "read-only immutable exact5d assets/art symlinks; do not write",
+  "includes": "Only requested Cargo/src/crates/vendor/content/LICENSE plus immutable assets/art links; no output/art source duplication",
+  "main_edits": false
+}

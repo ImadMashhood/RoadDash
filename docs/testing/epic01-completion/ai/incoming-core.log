@@ -1,0 +1,12 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 11.63s
+     Running unittests src/lib.rs (/tmp/roaddash-epic01-ai-core/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 4 tests
+test traffic_avoidance::encounter_tests::intentional_moving_encounter_keeps_actual_chassis_clearance ... ok
+test traffic_avoidance::encounter_tests::encounter_checks_selected_bike_crossing_motion_static_walls_and_other_traffic ... ok
+test traffic_avoidance::encounter_tests::incoming_pair_preserves_existing_race_intent_without_forcing_a_fight_or_pace ... ok
+test traffic_avoidance::encounter_tests::encounter_never_grants_footprint_spacing_to_stopped_oncoming_or_fast_closing_bodies ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.00s
+

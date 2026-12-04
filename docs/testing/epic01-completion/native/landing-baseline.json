@@ -1,0 +1,159 @@
+{
+  "baseline": true,
+  "cases": [
+    {
+      "actual_solver_contact": true,
+      "crash_started": [],
+      "crash_started_count": 0,
+      "end_tick": 251,
+      "event_epoch": 1,
+      "expected_extreme_parts": 11,
+      "finite_owned_bodies": true,
+      "initial_down_mps": 0.0,
+      "initialized_ragdoll_parts": 0,
+      "passed": true,
+      "raw_landing_observations": [],
+      "stages": [
+        "Riding"
+      ],
+      "start_tick": 161,
+      "support_normals": [
+        [
+          0.00019945294479839504,
+          1.0,
+          -0.00004875000740867108
+        ],
+        [
+          0.00013129338913131505,
+          1.0,
+          -0.00003393762017367408
+        ],
+        [
+          -0.00004603443085215986,
+          1.0,
+          0.000016972984667518176
+        ]
+      ]
+    },
+    {
+      "actual_solver_contact": true,
+      "crash_started": [],
+      "crash_started_count": 0,
+      "end_tick": 342,
+      "event_epoch": 2,
+      "expected_extreme_parts": 11,
+      "finite_owned_bodies": true,
+      "initial_down_mps": 11.0,
+      "initialized_ragdoll_parts": 0,
+      "passed": true,
+      "raw_landing_observations": [
+        {
+          "crash": false,
+          "downward_relative_mps": 11.0,
+          "incoming": [
+            0.0,
+            -11.0,
+            0.0
+          ],
+          "normal_closing_mps": 10.999942779541016,
+          "physical_or_ballistic": true,
+          "racer": 0,
+          "support": 8589912143,
+          "support_normal": [
+            0.0032504694536328316,
+            0.9999947547912598,
+            -0.000021734367692261003
+          ],
+          "support_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 253
+        }
+      ],
+      "stages": [
+        "Riding"
+      ],
+      "start_tick": 252,
+      "support_normals": [
+        [
+          0.0032504694536328316,
+          0.9999947547912598,
+          -0.000021734367692261003
+        ],
+        [
+          0.0005608131177723408,
+          1.0000001192092896,
+          -0.00001761554813128896
+        ]
+      ]
+    },
+    {
+      "actual_solver_contact": true,
+      "crash_started": [
+        {
+          "crash": 1,
+          "racer": 0,
+          "stamp": {
+            "epoch": 3,
+            "sequence": 1,
+            "tick": 345
+          }
+        }
+      ],
+      "crash_started_count": 1,
+      "end_tick": 433,
+      "event_epoch": 3,
+      "expected_extreme_parts": 11,
+      "finite_owned_bodies": true,
+      "initial_down_mps": 20.0,
+      "initialized_ragdoll_parts": 11,
+      "passed": true,
+      "raw_landing_observations": [
+        {
+          "crash": true,
+          "downward_relative_mps": 20.0,
+          "incoming": [
+            0.0,
+            -20.0,
+            0.0
+          ],
+          "normal_closing_mps": 19.999677658081055,
+          "physical_or_ballistic": true,
+          "racer": 0,
+          "support": 8589912143,
+          "support_normal": [
+            0.005688791628926992,
+            0.9999837875366211,
+            -0.00006071955431252718
+          ],
+          "support_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tick": 344
+        }
+      ],
+      "stages": [
+        "Riding",
+        "Falling"
+      ],
+      "start_tick": 343,
+      "support_normals": [
+        [
+          0.005688791628926992,
+          0.9999837875366211,
+          -0.00006071955431252718
+        ]
+      ]
+    }
+  ],
+  "episode_ticks": 90,
+  "failure": null,
+  "fixture": "synthetic1cm initial chassis contact entry on isolated fixed pad; real production solver/policy; no post-setup fixture forces/poses",
+  "natural_recovery": "not certified by90tick episode; separate standard native recovery smoke remains required",
+  "passed": true,
+  "schema_version": 1
+}

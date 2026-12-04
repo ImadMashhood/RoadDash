@@ -1,0 +1,18 @@
+{
+  "status": "PRIVATE v2: lockedcheck/strictClippy/fmtPASS,6new+32existing controlsPASS; nativeUNRUN",
+  "files": {
+    "src/npc.rs": "70a95d6eb39cb6b618311ee79bdf8ed1dfabed1f0abb30767541e22a9f63cdba",
+    "src/world_gen/hills/mounted.rs": "2fe3461060abfa8a967bd96a4c4cd08b216dc52cdde856583ecf078109755c4f",
+    "src/world_gen/hills/props.rs": "35e7de57068df71d19436b8fd736e3d24f3e7fd6de798aa2ba6d82c9243c1c0f"
+  },
+  "after_files": {
+    "src/npc.rs": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c",
+    "src/world_gen/hills/mounted/fall_presentation/tests.rs": "2ec8d28077e5ee610d15f281a708f838ea568f26c9692d006447365e69808e4d",
+    "src/world_gen/hills/mounted/fall_presentation.rs": "b9bc091c4239043c7053c29a7c269c17bae4b7ab1ad58819dd31efeba6c7a17a",
+    "src/world_gen/hills/mounted.rs": "820eb59892707aad29af71429889d74a2be1f89ea85b407bc6c921ed8e171287",
+    "src/world_gen/hills/props.rs": "21ad21ae1b22aef1fad864d03771490cc24921e5e2f066ad9272dc5f84199c7f"
+  },
+  "patch_sha256": "3a3877573a9bf27dc293dad95a11ff062f3d40c9b6435fefc20463703ceebe76",
+  "qualification_result": "qualification/RESULT.json",
+  "qualification_result_sha256": "6789d3d395dbae3c96a0c26a915bf4a32cb0487d863f16cc922d128ab7891169"
+}

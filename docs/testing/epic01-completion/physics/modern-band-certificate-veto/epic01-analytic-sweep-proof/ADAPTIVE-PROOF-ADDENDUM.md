@@ -1,0 +1,9 @@
+# Adaptive source-only proposal: isolated measured checks
+
+The fixed256 source/Unknown receipt is preserved under `fixed256-unknown/`. `helper-diagnostic.rs` proved the rejection is native interval dependency width, not Bernstein failure: Y+ corner4 slab101 lower−9.283426e−6.
+
+`helper-adaptive.rs` keeps the same strict-positive real Bernstein gate and native arithmetic intervals, but recursively bisects a slab whose native lower bound is not positive. It never alters a margin/epsilon. A wholly nonpositive interval rejects the plane. Unresolved arithmetic, finite depth24 or16,384node budget exhaustion rejects the plane. The resource caps are general work bounds, not physical criteria. Every accepted leaf interval covers its complete closed time interval, both children jointly cover the parent, and same-plane proof is required for all eight corners. The Bernstein test is not skipped or relaxed; no deCasteljau change was necessary for these checks. At depth<=24, dyadic fraction endpoints from one binary32 input require at most48significant bits and are exact in binary64.
+
+All8 isolated tests pass; captured path returns Some(Y,+1),2376native nodes/deepest13, smallest positive native interval lower1.93715053e−7m. These lower bounds are conservative interval artifacts, NOT actual clearance estimates. Timing is functional receipt only. Inputs and output/source/binary hashes are in ADAPTIVE-EXECUTION.json.
+
+This does NOT authorize a backend discard: the manual capability assertion in the isolated captured input does not implement checks for actual caller flags, direct shape identity, zero COM, unscaled extents, exact target frame, source/backend graph, existing unit contract, actual incoming bound, final-pose equivalence, or pair semantics. Those proof obligations from PROOF.md remain open. No backend/app/native/38guard/paired18 run happened. No source was changed after the measured result. No change to LegacyHeap veto.

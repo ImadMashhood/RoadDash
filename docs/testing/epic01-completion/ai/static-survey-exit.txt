@@ -1,0 +1,7 @@
+
+running 2 tests
+test game::racer_ai_survey::tests::ai_slot_finish_is_detected_without_offline_results_phase ... ok
+test game::racer_ai_survey::tests::terminal_failure_serializes_partial_samples_and_capture_with_failure_exit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.00s
+

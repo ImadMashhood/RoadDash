@@ -1,0 +1,42 @@
+[
+  {
+    "file": "REVIEW.md",
+    "sha256": "8f1d89ffa04a38c9ad706fff04c396dc91fe2895b6699d8c0bc48c8cdbd0db68",
+    "bytes": 6407
+  },
+  {
+    "file": "scope.json",
+    "sha256": "3997965e173334851e739e4c9593da3988d538b4ce935fc4a6d0021b5cab9a42",
+    "bytes": 1758
+  },
+  {
+    "file": "physical-summary.json",
+    "sha256": "39fd833f6e6d4b9aab8e6627fde8039209dc53d9b40e8af6d8ba46da60d80765",
+    "bytes": 1107
+  },
+  {
+    "file": "run-index.json",
+    "sha256": "afc3d293067f09c79bb6a4fc9eef65692d26f3e2db21884bca3fd0d1cc5c55e3",
+    "bytes": 3443
+  },
+  {
+    "file": "production.patch",
+    "sha256": "e098e18ab8ab5226bd61d7ee047cec8867da6f5b73ab284711e0565190bcabde",
+    "bytes": 25118
+  },
+  {
+    "file": "private-qualification-evidence.tar.gz",
+    "sha256": "28a97de952358deb363278099ca56b2a6eb84732f59f36ff4223b10354e0811e",
+    "bytes": 3155299
+  },
+  {
+    "file": "candidate-source.tar.gz",
+    "sha256": "84ed878cb8b48f45d7c3911e9037cb5fbdfa8a49ba1107f7c99a160d668896e8",
+    "bytes": 58958
+  },
+  {
+    "file": "format.json",
+    "sha256": "4662d8065f45a69a3237ce50dac0cc717fe7329fdb9bc4b5fce6d30f8545f677",
+    "bytes": 191
+  }
+]

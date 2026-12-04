@@ -1,0 +1,55 @@
+{
+  "case": "animal-cow-near120",
+  "baseline": false,
+  "passed": false,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "near_completed",
+    "near_target_unchanged",
+    "near_rider_no_fall_no_rescue",
+    "near_rider_fell",
+    "runtime errors or foreign interference"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/00-pre-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "e994a05ec07957119765f5a1a0f18173373e422edc19555d23564c539e8f662f"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/01-closest-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "9b76765563c03ae63f0203defc80db0dbdad0636eb14bcbf9543be477728ba84"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/02-clear-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "4602e817c1ffe7e1f46b4818e101cee08c01a59f1426e8e90ad0faf6fe48feee"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/03-braked-and-stopped-after-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6672521c1fb700e5b88b3d1059c00bcb632b1011bed6e44b29fe8d6d4f02c0b7"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": false,
+  "mode": "near",
+  "speed_kmh": 120,
+  "cleanup_outcome": false,
+  "recovery_outcome": true
+}

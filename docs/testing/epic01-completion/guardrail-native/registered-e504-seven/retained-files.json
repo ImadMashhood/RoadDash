@@ -1,0 +1,175 @@
+{
+  "copied_byte_identical": true,
+  "files": [
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/matrix.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/matrix.json",
+      "bytes": 26008,
+      "sha256": "ca314d23164d6edf3f0b430a20c6cd9a4449cf28befc34ac2f1212e079e254f6"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/source-files.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/source-files.json",
+      "bytes": 147913,
+      "sha256": "f8e819e246c08313e82eed872ca6737966b0db0bca0ce7475b1f77631471a5d8"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/gaps-validator.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/gaps-validator.txt",
+      "bytes": 289,
+      "sha256": "6d92761bc117de2ed7019b1e71cc59453ee6a9452924afa503d5f136510ba805"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/valley-gaps-validator.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/valley-gaps-validator.txt",
+      "bytes": 295,
+      "sha256": "29430373e6b72d40b2efda0fc2950fa74989a00f3b48ed271f405a28d93fcbeb"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/valley-recovery-validator.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/valley-recovery-validator.txt",
+      "bytes": 456,
+      "sha256": "af5a00efe5d1a0c58d9290996ba7fbcee25aea20a96e02c5092951c0fa6a2ea5"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/west-current-validator.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/west-current-validator.txt",
+      "bytes": 453,
+      "sha256": "2c9327bf24d33bce743b3e07ddd84ae6f69c7fd8224f86baf8ffcbdc87e816cc"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/east-current-validator.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/east-current-validator.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/receipt.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/receipt.json",
+      "bytes": 311,
+      "sha256": "2641f9d9c278a17e40e4ff8b9afa4b60cd5a51e4a7c49dd64dc5bd2e63f765d3"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/native.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/native.txt",
+      "bytes": 899,
+      "sha256": "ab4ee70f4e645d12aa549edd910b8e365e1b7605df793cb44c37024863002401"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-report.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-report.json",
+      "bytes": 195,
+      "sha256": "e5c44dcef6234b4f44a214c5fde63e05f5984be72ddf80fdbbad8432605b2c68"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-00.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-00.png",
+      "bytes": 1423378,
+      "sha256": "b0ff34ef09aed543c244a91db5897a63a1b3380ff3c74d530c844d87cb55e4bc"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-01.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-01.png",
+      "bytes": 1446337,
+      "sha256": "65fe1bee351ca9b4ce7ab5eb3a44526c7a3b8dc161421a654cfd61c23af4414d"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-02.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-02.png",
+      "bytes": 1368747,
+      "sha256": "1b81a3e04186999b6b8f3e5f2dd6072bd67a040dccf08d524cc1973e297f41d8"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-03.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-03.png",
+      "bytes": 1415327,
+      "sha256": "4c6a51f41fe3281427c8c0590ba32d38abbee90bce5a0c4b3bed6f6b19e6bc8e"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/receipt.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/receipt.json",
+      "bytes": 317,
+      "sha256": "5952f04f740f59d74b5adef761d265f403ca115d1b939fec4bf516354b2690bc"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/native.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/native.txt",
+      "bytes": 906,
+      "sha256": "b25ff0a134a377871585334a953ef82bbd939016807a51929ac0b7c3011b0174"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-report.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-report.json",
+      "bytes": 194,
+      "sha256": "c37703031a1f31168cb377a46f0160d866b307247fee650bf98d2df42f15a438"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-00.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-00.png",
+      "bytes": 1202847,
+      "sha256": "504931c438bcc6e3077a3dba3b8a927ebc252afea4643a6d7d157259dfbdb264"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-01.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-01.png",
+      "bytes": 1221932,
+      "sha256": "a0404da7fcc6cc4715a14f70a392d8d8817c981e1571f4aeeafd14904bff4391"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-02.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-02.png",
+      "bytes": 1098092,
+      "sha256": "e38b1ea018eee6477c72bef3c17a1888b553add847a738bca4a6c6fbf5facb8b"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-03.png",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-03.png",
+      "bytes": 1187196,
+      "sha256": "3619b1b9f4c843799ed1f34d905414c445bd93a1fb92a3afbb03b4a09448f797"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/receipt.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/receipt.json",
+      "bytes": 570,
+      "sha256": "ff57eca766f2d43f5ebed9ac0bb0aab290e722707975f5ee94353f09c2555294"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/native.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/native.txt",
+      "bytes": 1463,
+      "sha256": "95fa6a0b4bc4b17148f28ce28b35f8c2cfd13585ade6ddc1a60806dc67b94d13"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/screenshots/smoke-metrics.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/screenshots/smoke-metrics.json",
+      "bytes": 4003,
+      "sha256": "b069b3ac1bb7b816b806c004e3b9e8609677b8d96a447f9273eaee7f531eb8af"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/receipt.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/receipt.json",
+      "bytes": 567,
+      "sha256": "b8a75a55c3e512c931e4519f30d700bb83eb65ed940627d5f266490ec3dfeeb0"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/native.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/native.txt",
+      "bytes": 1487,
+      "sha256": "1699e22a4d5a8a3b4807af6770d05b1d3b2d2682dcc6f4e535643a6add9dff5d"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/screenshots/smoke-metrics.json",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/screenshots/smoke-metrics.json",
+      "bytes": 3913,
+      "sha256": "a0c191d9e89b8135a681730c9e43d50807a3ef4951a4cd2c12a5108d15824a15"
+    },
+    {
+      "retained": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/east-current/native.txt",
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/east-current/native.txt",
+      "bytes": 907,
+      "sha256": "4e1e0caa09b7aa4d2ca375ae4fe0c1b7b995e1dda3d083dc48e39b2e584b656c"
+    }
+  ],
+  "native_raw_unchanged": true,
+  "raw_performance_and_unselected_smoke_images": "remain in original immutable raw directories; no timing claim"
+}

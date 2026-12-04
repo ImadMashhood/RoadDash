@@ -1,0 +1,333 @@
+{
+  "old_row": {
+    "actual_native_hoof_geometry": {
+      "actual_leg_graphs": [
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 0,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "upper": [
+            [
+              -0.28999999165534973,
+              1.0199999809265137,
+              0.6399999856948853
+            ],
+            [
+              -0.12311196327209473,
+              0.0,
+              0.0,
+              0.9923927783966064
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 1,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.2682107388973236,
+              0.0,
+              0.0,
+              0.9633602499961853
+            ]
+          ],
+          "upper": [
+            [
+              0.28999999165534973,
+              1.0199999809265137,
+              0.6399999856948853
+            ],
+            [
+              0.12311197072267532,
+              0.0,
+              0.0,
+              0.9923927783966064
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 2,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0435020737349987,
+              0.0,
+              0.0,
+              0.9990533590316772
+            ]
+          ],
+          "upper": [
+            [
+              -0.28999999165534973,
+              1.0199999809265137,
+              -0.6399999856948853
+            ],
+            [
+              0.019778622314333916,
+              0.0,
+              0.0,
+              0.9998043775558472
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 3,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "upper": [
+            [
+              0.28999999165534973,
+              1.0199999809265137,
+              -0.6399999856948853
+            ],
+            [
+              -0.01977866142988205,
+              0.0,
+              0.0,
+              0.9998043775558472
+            ]
+          ]
+        }
+      ],
+      "all_current_triangles_clear": false,
+      "clipped_pairs": 1420,
+      "ground_source": {
+        "buffer_geometry_fnv1a64": 11516850163134916416,
+        "entity": 4294964992,
+        "id": "terrain/3/61",
+        "original_triangle": 589
+      },
+      "max_signed_render_deficit_m": 0.0002913291100412607,
+      "root": {
+        "position": [
+          -423.7982482910156,
+          88.97508239746094,
+          9256.416015625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.9999236464500427,
+          0.0,
+          0.012359977699816227
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "triangle_requests": 672,
+      "worst_foot": {
+        "entity": 4294954197,
+        "triangle": 149
+      }
+    },
+    "effective_phase": 0.31666672229766846,
+    "pose_scope": "current local Transform graph at FixedPostUpdate, after production fixed simulation; not previous render GlobalTransform or a fresh leg_bind forecast",
+    "race_elapsed": 0.31666672229766846,
+    "stage": "mount-9-route0-10600",
+    "tick": 158
+  },
+  "new_row": {
+    "actual_native_hoof_geometry": {
+      "actual_leg_graphs": [
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 0,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "upper": [
+            [
+              -0.28999999165534973,
+              1.0199999809265137,
+              0.6399999856948853
+            ],
+            [
+              -0.12311196327209473,
+              0.0,
+              0.0,
+              0.9923927783966064
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 1,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.2682107388973236,
+              0.0,
+              0.0,
+              0.9633602499961853
+            ]
+          ],
+          "upper": [
+            [
+              0.28999999165534973,
+              1.0199999809265137,
+              0.6399999856948853
+            ],
+            [
+              0.12311197072267532,
+              0.0,
+              0.0,
+              0.9923927783966064
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 2,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0435020737349987,
+              0.0,
+              0.0,
+              0.9990533590316772
+            ]
+          ],
+          "upper": [
+            [
+              -0.28999999165534973,
+              1.0199999809265137,
+              -0.6399999856948853
+            ],
+            [
+              0.019778622314333916,
+              0.0,
+              0.0,
+              0.9998043775558472
+            ]
+          ]
+        },
+        {
+          "composition": "root*upper*lower; original local scale exactly1",
+          "leg": 3,
+          "lower": [
+            [
+              0.0,
+              -0.47999998927116394,
+              0.0
+            ],
+            [
+              -0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "upper": [
+            [
+              0.28999999165534973,
+              1.0199999809265137,
+              -0.6399999856948853
+            ],
+            [
+              -0.01977866142988205,
+              0.0,
+              0.0,
+              0.9998043775558472
+            ]
+          ]
+        }
+      ],
+      "all_current_triangles_clear": true,
+      "clipped_pairs": 1420,
+      "ground_source": {
+        "buffer_geometry_fnv1a64": 11516850163134916416,
+        "entity": 4294964992,
+        "id": "terrain/3/61",
+        "original_triangle": 589
+      },
+      "max_signed_render_deficit_m": -6.217276677489281e-06,
+      "root": {
+        "position": [
+          -423.7982482910156,
+          88.97537994384766,
+          9256.416015625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.9999236464500427,
+          0.0,
+          0.012359977699816227
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "triangle_requests": 672,
+      "worst_foot": {
+        "entity": 4294954197,
+        "triangle": 149
+      }
+    },
+    "effective_phase": 0.31666672229766846,
+    "pose_scope": "current local Transform graph at FixedPostUpdate, after production fixed simulation; not previous render GlobalTransform or a fresh leg_bind forecast",
+    "race_elapsed": 0.31666672229766846,
+    "stage": "mount-9-route0-10600",
+    "tick": 140
+  },
+  "same_phase": true,
+  "same_rotation": true,
+  "same_actual_leg_graphs": true,
+  "root_y_delta_m": 0.00029754638671875,
+  "limit": "Matched phase/graphs and XZ in two source-pinned native runs; not whole-world trajectory equivalence."
+}

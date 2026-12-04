@@ -1,0 +1,5 @@
+Reviewed all six accepted health reports and eighteen exact images listed in review.json. Bike/Rider/River outcomes each pass for default16-body and baseline11-body rigs. Cause-specific result text is visible. Every case records30clean post-retry checks; the final30rawsamples independently show100/100,Riding,no wreck/parts/Wasted. The old-generation cleanup assertion remains true.
+
+Both river cases start100/100 above the real waterline, record34descending airborne fixed ticks, then one splash at the actual first-water-contact position. Their results say CRASHED INTO THE RIVER and retry restores100/100. Splash-particle appearance is not established by these still frames.
+
+Screenshot requests/acknowledgements are asynchronous: Bike default initial pixels still show100/100 before WASTED; some river pixels retain a prior presentation state. The authoritative initial condition/contact comes from JSON, not those exact pixels. Original external interruptions remain separate. This is bounded synthetic functional evidence, not human, hardware, art or performance acceptance.

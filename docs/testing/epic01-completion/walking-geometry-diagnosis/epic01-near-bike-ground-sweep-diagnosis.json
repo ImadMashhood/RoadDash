@@ -1,0 +1,832 @@
+[
+  {
+    "failures_max3": [
+      {
+        "collider": {
+          "aabb_max": [
+            -540.7379150390625,
+            3.0683727264404297,
+            1142.08544921875
+          ],
+          "aabb_min": [
+            -700.7379150390625,
+            0.7800149917602539,
+            982.08544921875
+          ],
+          "body_type": "Fixed",
+          "entity": 4294965925,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape_type": "TriMesh",
+          "translation": [
+            -620.7379150390625,
+            1.3089685440063477,
+            1062.08544921875
+          ]
+        },
+        "exact_same_collider_samples": [
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -548.9784545898438,
+              3.476909875869751,
+              1073.6483154296875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.125,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -548.9979248046875,
+              3.4781644344329834,
+              1073.7071533203125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.25,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.017333984375,
+              3.479418992996216,
+              1073.76611328125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.375,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0368041992188,
+              3.4806735515594482,
+              1073.824951171875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.5,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0562744140625,
+              3.4819278717041016,
+              1073.8839111328125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.625,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.07568359375,
+              3.483182430267334,
+              1073.94287109375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.75,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0951538085938,
+              3.4844369888305664,
+              1074.001708984375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.875,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.1145629882812,
+              3.485691547393799,
+              1074.060546875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 1.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.134033203125,
+              3.4869461059570312,
+              1074.1195068359375
+            ]
+          }
+        ],
+        "from": [
+          -548.9784545898438,
+          3.476909875869751,
+          1073.6483154296875
+        ],
+        "linear_same_shape_filter": null,
+        "nonlinear_hit": "ShapeCastHit { time_of_impact: 9.536743e-7, details: Some(ShapeCastHitDetails { witness1: Vec3(-548.7379, 1.4511536, 1078.0854), witness2: Vec3(0.36, 0.47, 1.05), normal1: Vec3(-0.053776197, 0.60129714, -0.79721385), normal2: Vec3(0.30109414, -0.6157443, 0.72814924) }), status: Converged, subshape1: 479, subshape2: 0 }",
+        "segment": 22,
+        "to": [
+          -549.134033203125,
+          3.4869461059570312,
+          1074.1195068359375
+        ]
+      }
+    ],
+    "speed": 16.666667938232422
+  },
+  {
+    "failures_max3": [
+      {
+        "collider": {
+          "aabb_max": [
+            -523.3715209960938,
+            4.1144537925720215,
+            1104.103515625
+          ],
+          "aabb_min": [
+            -560.1520385742188,
+            2.533600330352783,
+            1024.39599609375
+          ],
+          "body_type": "Fixed",
+          "entity": 4294967264,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape_type": "TriMesh",
+          "translation": [
+            -548.5525512695312,
+            3.283785104751587,
+            1062.2926025390625
+          ]
+        },
+        "exact_same_collider_samples": [
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.7094116210938,
+              3.268486976623535,
+              1063.7510986328125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.125,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.7286987304688,
+              3.2696993350982666,
+              1063.8095703125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.25,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.748046875,
+              3.27091121673584,
+              1063.8681640625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.375,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.767333984375,
+              3.272123336791992,
+              1063.926513671875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.5,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.7866821289062,
+              3.2733354568481445,
+              1063.985107421875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.625,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.8060302734375,
+              3.274547576904297,
+              1064.04345703125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.75,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.8253173828125,
+              3.2757599353790283,
+              1064.10205078125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.875,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.8446044921875,
+              3.2769718170166016,
+              1064.1605224609375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 1.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -545.8639526367188,
+              3.278184175491333,
+              1064.218994140625
+            ]
+          }
+        ],
+        "from": [
+          -545.7094116210938,
+          3.268486976623535,
+          1063.7510986328125
+        ],
+        "linear_same_shape_filter": null,
+        "nonlinear_hit": "ShapeCastHit { time_of_impact: 9.536743e-7, details: Some(ShapeCastHitDetails { witness1: Vec3(-544.89514, 3.266381, 1062.5487), witness2: Vec3(0.36, 0.47, -1.05), normal1: Vec3(-0.24822445, 0.79877985, 0.5480287), normal2: Vec3(0.06382127, -0.78685373, -0.6138307) }), status: Converged, subshape1: 63, subshape2: 0 }",
+        "segment": 1,
+        "to": [
+          -545.8639526367188,
+          3.278184175491333,
+          1064.218994140625
+        ]
+      },
+      {
+        "collider": {
+          "aabb_max": [
+            -540.7379150390625,
+            3.0683727264404297,
+            1142.08544921875
+          ],
+          "aabb_min": [
+            -700.7379150390625,
+            0.7800149917602539,
+            982.08544921875
+          ],
+          "body_type": "Fixed",
+          "entity": 4294965925,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape_type": "TriMesh",
+          "translation": [
+            -620.7379150390625,
+            1.3089685440063477,
+            1062.08544921875
+          ]
+        },
+        "exact_same_collider_samples": [
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -548.9547729492188,
+              3.4753713607788086,
+              1073.5767822265625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.125,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -548.9740600585938,
+              3.4766159057617188,
+              1073.63525390625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.25,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -548.993408203125,
+              3.477860927581787,
+              1073.69384765625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.375,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0126953125,
+              3.4791059494018555,
+              1073.752197265625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.5,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0320434570312,
+              3.4803504943847656,
+              1073.810791015625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.625,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0513916015625,
+              3.481595039367676,
+              1073.8692626953125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.75,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0706787109375,
+              3.482840061187744,
+              1073.927734375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.875,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.0899658203125,
+              3.4840850830078125,
+              1073.9862060546875
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 1.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.1093139648438,
+              3.4853296279907227,
+              1074.044677734375
+            ]
+          }
+        ],
+        "from": [
+          -548.9547729492188,
+          3.4753713607788086,
+          1073.5767822265625
+        ],
+        "linear_same_shape_filter": null,
+        "nonlinear_hit": "ShapeCastHit { time_of_impact: 9.536743e-7, details: Some(ShapeCastHitDetails { witness1: Vec3(-548.7379, 1.4511536, 1078.0854), witness2: Vec3(0.36, 0.47, 1.05), normal1: Vec3(-0.047491472, 0.5931139, -0.80371666), normal2: Vec3(0.297166, -0.6077228, 0.7364545) }), status: Converged, subshape1: 479, subshape2: 0 }",
+        "segment": 22,
+        "to": [
+          -549.1093139648438,
+          3.4853296279907227,
+          1074.044677734375
+        ]
+      },
+      {
+        "collider": {
+          "aabb_max": [
+            -540.7379150390625,
+            3.0683727264404297,
+            1142.08544921875
+          ],
+          "aabb_min": [
+            -700.7379150390625,
+            0.7800149917602539,
+            982.08544921875
+          ],
+          "body_type": "Fixed",
+          "entity": 4294965925,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape_type": "TriMesh",
+          "translation": [
+            -620.7379150390625,
+            1.3089685440063477,
+            1062.08544921875
+          ]
+        },
+        "exact_same_collider_samples": [
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.1093139648438,
+              3.4853296279907227,
+              1074.044677734375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.125,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.1286010742188,
+              3.4865922927856445,
+              1074.1031494140625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.25,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.14794921875,
+              3.4878549575805664,
+              1074.16162109375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.375,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.167236328125,
+              3.4891176223754883,
+              1074.22021484375
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.5,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.1865844726562,
+              3.49038028717041,
+              1074.278564453125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.625,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.001562758581712842,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.2059326171875,
+              3.491642951965332,
+              1074.337158203125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.75,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.2252197265625,
+              3.492905616760254,
+              1074.3955078125
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 0.875,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.2445068359375,
+              3.494168281555176,
+              1074.4541015625
+            ]
+          },
+          {
+            "exact_contact": {
+              "contact_within_0_1": false
+            },
+            "fraction": 1.0,
+            "intersection": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+            "rotation": [
+              -0.009714169427752495,
+              -0.15882423520088196,
+              -0.0015627584652975202,
+              0.9872578382492065
+            ],
+            "translation": [
+              -549.2638549804688,
+              3.4954309463500977,
+              1074.5125732421875
+            ]
+          }
+        ],
+        "from": [
+          -549.1093139648438,
+          3.4853296279907227,
+          1074.044677734375
+        ],
+        "linear_same_shape_filter": null,
+        "nonlinear_hit": "ShapeCastHit { time_of_impact: 9.536743e-7, details: Some(ShapeCastHitDetails { witness1: Vec3(-548.7379, 1.4511536, 1078.0854), witness2: Vec3(0.36, 0.47, 1.05), normal1: Vec3(-0.091456935, 0.64878666, -0.75545436), normal2: Vec3(0.3237766, -0.66221184, 0.67575437) }), status: Converged, subshape1: 479, subshape2: 0 }",
+        "segment": 23,
+        "to": [
+          -549.2638549804688,
+          3.4954309463500977,
+          1074.5125732421875
+        ]
+      }
+    ],
+    "speed": 33.333335876464844
+  }
+]

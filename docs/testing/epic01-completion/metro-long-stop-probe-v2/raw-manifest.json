@@ -1,0 +1,107 @@
+[
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/docs/testing/issue26-racer-ai/epic01-metro-three-stops-c801-v2-pilot-metro-route1-timing/screenshots/racer-ai.json",
+    "original_bytes": 1707557,
+    "original_sha256": "2d2e7def68f18c18adf332bcf291d82709e1ed8d2bc948a1cafd0767353a282c",
+    "curated": "racer-ai.json.gz",
+    "curated_sha256": "d80c961d059ad486259406cfd3c45cf47c71598576d508918ca4a7b543dceddf",
+    "lossless_gzip": true
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/docs/testing/issue26-racer-ai/epic01-metro-three-stops-c801-v2-pilot-metro-route1-timing/receipt.json",
+    "original_bytes": 1167,
+    "original_sha256": "b6e4aae53e44c9ca55c36746d3cfba95d627fd1944830131651268000755c30c",
+    "curated": "original-runner-receipt.json",
+    "curated_sha256": "b6e4aae53e44c9ca55c36746d3cfba95d627fd1944830131651268000755c30c",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/docs/testing/issue26-racer-ai/epic01-metro-three-stops-c801-v2-pilot-metro-route1-timing/native.txt",
+    "original_bytes": 432467,
+    "original_sha256": "36a755b1bbddf019f758d596c8ab3bfadf4ef74930e50d5004006f5b13390780",
+    "curated": "native.txt.gz",
+    "curated_sha256": "e6b21977bcc4a51282734c8b09ada22cfb6baa2baaf508c88d218bf7f6b8f624",
+    "lossless_gzip": true
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/docs/testing/issue26-racer-ai/epic01-metro-three-stops-c801-v2-pilot-metro-route1-timing/performance/performance-3453271.jsonl",
+    "original_bytes": 5057685,
+    "original_sha256": "3105f11e23390bcb293e93331d17020b0c40e949fe9c6573c913d8528a38c5f8",
+    "curated": "performance.jsonl.gz",
+    "curated_sha256": "323284fc2107085fb1cc1fc1be057761108866e545984c5d0ef356a71b3eb20a",
+    "lossless_gzip": true
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/native-v2/orphan-monitor.json",
+    "original_bytes": 506,
+    "original_sha256": "77710981d905f6d1c896d7e194787883193cad1df8b38961c1dbee75abc9fd2b",
+    "curated": "orphan-monitor.json",
+    "curated_sha256": "77710981d905f6d1c896d7e194787883193cad1df8b38961c1dbee75abc9fd2b",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/native-v2/after-fences.json",
+    "original_bytes": 591,
+    "original_sha256": "33e662e511b7b3c59583907f7f8fff99a1b9496fad79ec03f6bdebdcd3359150",
+    "curated": "after-fences.json",
+    "curated_sha256": "33e662e511b7b3c59583907f7f8fff99a1b9496fad79ec03f6bdebdcd3359150",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/native-v2/launch.json",
+    "original_bytes": 1791,
+    "original_sha256": "356371da392c1418a438a5564b3c890bdfe40bf3ee18bd53400413ed58812f8f",
+    "curated": "launch.json",
+    "curated_sha256": "356371da392c1418a438a5564b3c890bdfe40bf3ee18bd53400413ed58812f8f",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/qualified-source.patch",
+    "original_bytes": 55282,
+    "original_sha256": "ad5f8afb8c44ad27f4a1580990beea60773ae0a7abf5de7fa0921ce51277eafd",
+    "curated": "qualified-source.patch",
+    "curated_sha256": "ad5f8afb8c44ad27f4a1580990beea60773ae0a7abf5de7fa0921ce51277eafd",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/qualified-source-pins.json",
+    "original_bytes": 1165,
+    "original_sha256": "41370c4dc45b6aede4e9fe3d793683cb534cfadc59992cb924635eb10f2b99ac",
+    "curated": "qualified-source-pins.json",
+    "curated_sha256": "41370c4dc45b6aede4e9fe3d793683cb534cfadc59992cb924635eb10f2b99ac",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/SUMMARY.md",
+    "original_bytes": 5881,
+    "original_sha256": "0cd840fb949eda9f6126e3fc8c5ed0a172ad899dda3136ba4e4cd8297fd0e6e2",
+    "curated": "CPU_QUALIFICATION.md",
+    "curated_sha256": "0cd840fb949eda9f6126e3fc8c5ed0a172ad899dda3136ba4e4cd8297fd0e6e2",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/STATIC_CONTROLS.json",
+    "original_bytes": 690,
+    "original_sha256": "99c406270337257560c6ff9d2fa8d27b68e8a4ab2f583e074d85161a3061f3f8",
+    "curated": "PROPOSAL_STATIC_CONTROLS.json",
+    "curated_sha256": "99c406270337257560c6ff9d2fa8d27b68e8a4ab2f583e074d85161a3061f3f8",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/final-binary-attestation.json",
+    "original_bytes": 2084,
+    "original_sha256": "ddbd8389b20b2796907e888fcc3c94c443bdca1d0091199246842005a55616ea",
+    "curated": "binary-attestation.json",
+    "curated_sha256": "ddbd8389b20b2796907e888fcc3c94c443bdca1d0091199246842005a55616ea",
+    "lossless_gzip": false
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/docs/testing/epic01-completion/recovery-native/epic01-metro-three-stops-c801-v2-pilot-metro-route1-timing/execution.json",
+    "original_bytes": 155994,
+    "original_sha256": "941e08fcbcf8fcb583fbb2b8051301e604b610a1eda8be0f4f668f9420f08e9b",
+    "curated": "outer-incomplete-execution.json.gz",
+    "curated_sha256": "17135e2d97e5a6f85dcf1fa98e0f174ec1f55f25cda50125a45733cf8983c8ed",
+    "lossless_gzip": true,
+    "status": "original outer receipt left running at wrapper143; not subsequently rewritten"
+  }
+]

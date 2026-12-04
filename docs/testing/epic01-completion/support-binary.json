@@ -1,0 +1,11 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/support-road-dash",
+  "binary_sha256": "6a7f9c47f324b3844ebbbedab63e0a56cf00e4442a788195294c75096446ad55",
+  "source_commit": "9c814a3c6c95d63faddbaf14686ad78bdd793392",
+  "git_head_at_freeze": "9c814a3c6c95d63faddbaf14686ad78bdd793392",
+  "captured_utc": "2026-12-03T03:58:37.687144+00:00",
+  "runtime_tree_matches_source_commit": true,
+  "checks": "docs/testing/epic01-completion/support-final-checks.json",
+  "lab_comparison": "docs/testing/epic01-completion/physics/support-lab-field-comparison.json",
+  "limits": "Separate immutable source9c binary, not the earlier quarantined build. Original #68 remains enabled/failing; baseline measured-field equality is not full-state determinism."
+}

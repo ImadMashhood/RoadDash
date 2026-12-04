@@ -1,0 +1,154 @@
+{
+  "copied_source_pinned_artifacts": [
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-lod-pair-attempt01/execution.json",
+      "source_sha256": "ae959b3ae4d0db2449be002decdddf29fe0c4372eb05eca299808ce30bc39ee2",
+      "bytes": 23589,
+      "curated": "execution.json",
+      "curated_sha256": "ae959b3ae4d0db2449be002decdddf29fe0c4372eb05eca299808ce30bc39ee2"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-lod-pair-attempt01/VISUAL_REVIEW.json",
+      "source_sha256": "eab491b00df5941f5cb9aa4784eba5c57d3d7ca6242c79228bdc7e7dab72badb",
+      "bytes": 6360,
+      "curated": "VISUAL_REVIEW.json",
+      "curated_sha256": "eab491b00df5941f5cb9aa4784eba5c57d3d7ca6242c79228bdc7e7dab72badb"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-lod-pair-attempt01/RESULT.json",
+      "source_sha256": "ad03e07ce9ffd35df9df7c3c59de2ab5e8451315a311c05e8dafd00f9c05256e",
+      "bytes": 885,
+      "curated": "RESULT.json",
+      "curated_sha256": "ad03e07ce9ffd35df9df7c3c59de2ab5e8451315a311c05e8dafd00f9c05256e"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/run_lod_pair.py",
+      "source_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+      "bytes": 7521,
+      "curated": "coordinator/run_lod_pair.py",
+      "curated_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/LOD_PREPARATION.json",
+      "source_sha256": "c097c97506ae7181572de5abdf24243ab9ae38d523c038241fa9e1a4503387a8",
+      "bytes": 3641,
+      "curated": "coordinator/LOD_PREPARATION.json",
+      "curated_sha256": "c097c97506ae7181572de5abdf24243ab9ae38d523c038241fa9e1a4503387a8"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/LOD_LAUNCH.txt",
+      "source_sha256": "179d9c1729ada77fdf98a87b06415f29e5e24968a2ac6916fc47183edfa45e82",
+      "bytes": 3755,
+      "curated": "coordinator/LOD_LAUNCH.txt",
+      "curated_sha256": "179d9c1729ada77fdf98a87b06415f29e5e24968a2ac6916fc47183edfa45e82"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/native.txt",
+      "source_sha256": "eee6faca6c8873d000c0d2b7a83ed863beb37ebdd51cc65c959674af9954bf24",
+      "bytes": 999,
+      "curated": "city/native.txt",
+      "curated_sha256": "eee6faca6c8873d000c0d2b7a83ed863beb37ebdd51cc65c959674af9954bf24"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/report.json",
+      "source_sha256": "fe55026fdf52893b70e532d13d81343bf66452aded442909b1db0aef802ab070",
+      "bytes": 431,
+      "curated": "city/original-report.json",
+      "curated_sha256": "fe55026fdf52893b70e532d13d81343bf66452aded442909b1db0aef802ab070"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/native.txt",
+      "source_sha256": "2f1e7b8d76546b7cf192a90bb60669dc9be6914200c7993879364fbd638c3c19",
+      "bytes": 926,
+      "curated": "valley/native.txt",
+      "curated_sha256": "2f1e7b8d76546b7cf192a90bb60669dc9be6914200c7993879364fbd638c3c19"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/report.json",
+      "source_sha256": "85d02ac4b293a9df009fe8f22932914daa5e881f65798bdbf815aba8c274b4ac",
+      "bytes": 439,
+      "curated": "valley/original-report.json",
+      "curated_sha256": "85d02ac4b293a9df009fe8f22932914daa5e881f65798bdbf815aba8c274b4ac"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0180.png",
+      "source_sha256": "18e87c9b6c982e9e5fde4fd858f2bee2a42347727150d4b9aa90e6cc124c1864",
+      "bytes": 1407466,
+      "curated": "reviewed-images/city/0180.png",
+      "curated_sha256": "18e87c9b6c982e9e5fde4fd858f2bee2a42347727150d4b9aa90e6cc124c1864"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0360.png",
+      "source_sha256": "b2bac7d5c97808d23e15c1881ca943bec73276040f8e1b105f4d4911c614d6cf",
+      "bytes": 1525698,
+      "curated": "reviewed-images/city/0360.png",
+      "curated_sha256": "b2bac7d5c97808d23e15c1881ca943bec73276040f8e1b105f4d4911c614d6cf"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0540.png",
+      "source_sha256": "c9a714953b64ddc87aad0371d1db18fa64f18be2aba83f76a772bb74f9a903eb",
+      "bytes": 1304389,
+      "curated": "reviewed-images/city/0540.png",
+      "curated_sha256": "c9a714953b64ddc87aad0371d1db18fa64f18be2aba83f76a772bb74f9a903eb"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0900.png",
+      "source_sha256": "5582c897eefe711df8e6be0fe8ab5553fa47aa92b4899331c265ff3e5e7fa670",
+      "bytes": 1447199,
+      "curated": "reviewed-images/city/0900.png",
+      "curated_sha256": "5582c897eefe711df8e6be0fe8ab5553fa47aa92b4899331c265ff3e5e7fa670"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0180.png",
+      "source_sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+      "bytes": 1521114,
+      "curated": "reviewed-images/valley/0180.png",
+      "curated_sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0360.png",
+      "source_sha256": "2e6d2a9d38b46ec1210ec3349449721d36e8d1a9c1aa51b3c9c6b783d47d0fe1",
+      "bytes": 782704,
+      "curated": "reviewed-images/valley/0360.png",
+      "curated_sha256": "2e6d2a9d38b46ec1210ec3349449721d36e8d1a9c1aa51b3c9c6b783d47d0fe1"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0450.png",
+      "source_sha256": "f27d2821e96646a813a7a3766dccc902ddaac3e8fc583c219f504a8fc0c02ab5",
+      "bytes": 791263,
+      "curated": "reviewed-images/valley/0450.png",
+      "curated_sha256": "f27d2821e96646a813a7a3766dccc902ddaac3e8fc583c219f504a8fc0c02ab5"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0540.png",
+      "source_sha256": "4b4e5d2a50b73164facde4fafaa3e8e25ebdd56af1268e8a96daa749f18eedea",
+      "bytes": 887096,
+      "curated": "reviewed-images/valley/0540.png",
+      "curated_sha256": "4b4e5d2a50b73164facde4fafaa3e8e25ebdd56af1268e8a96daa749f18eedea"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0630.png",
+      "source_sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b",
+      "bytes": 714374,
+      "curated": "reviewed-images/valley/0630.png",
+      "curated_sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json",
+      "source_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+      "bytes": 6828,
+      "curated": "frozen-binary-receipt.json",
+      "curated_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc"
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/src/world_gen/lod_survey.rs",
+      "source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d",
+      "bytes": 5306,
+      "curated": "original-lod-survey.rs",
+      "curated_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+    }
+  ],
+  "source_artifact_count": 21,
+  "generated_readme_sha256": "0051b615764f5ccd29ba73bc4c6f2a056929041b85f27880c0a3042cb95303ff",
+  "scope": "22decoded/9actuallyviewed; original functional assertionsPASS; limits preserved."
+}

@@ -1,0 +1,2114 @@
+{
+  "guards-original-modern": [
+    {
+      "case": "pair_hook_rejects_solid_and_sensor",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "collision_groups_reject_solid_and_sensor",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "bullet"
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "adversarial_moving_kinematic",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.32305723428726196,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.006385236978530884,
+      "sampled_sweep_penetration_m": 0.006385236978530884,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "automatic"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.004100725054740906,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.04458919167518616,
+      "sampled_sweep_penetration_m": 0.04458919167518616,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "bullet"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "bullet"
+    }
+  ],
+  "guards-original-candidate": [
+    {
+      "case": "pair_hook_rejects_solid_and_sensor",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "collision_groups_reject_solid_and_sensor",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "bullet"
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "adversarial_moving_kinematic",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "original_unparented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 13,
+        "unknown": 0,
+        "unsupported": 13
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 16,
+        "unknown": 0,
+        "unsupported": 16
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 15,
+        "unknown": 0,
+        "unsupported": 15
+      },
+      "dynamic_pair_penetration_m": 0.32305723428726196,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.006385236978530884,
+      "sampled_sweep_penetration_m": 0.006385236978530884,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "automatic"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.004100725054740906,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "original_unparented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.04458919167518616,
+      "sampled_sweep_penetration_m": 0.04458919167518616,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "bullet"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "original_unparented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "bullet"
+    }
+  ],
+  "guards-parented-modern": [
+    {
+      "case": "pair_hook_rejects_solid_and_sensor",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "collision_groups_reject_solid_and_sensor",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "bullet"
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "adversarial_moving_kinematic",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.32305723428726196,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.006385236978530884,
+      "sampled_sweep_penetration_m": 0.006385236978530884,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "automatic"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.004100725054740906,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.04458919167518616,
+      "sampled_sweep_penetration_m": 0.04458919167518616,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "Modern",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "bullet"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "Modern",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "bullet"
+    }
+  ],
+  "guards-parented-candidate": [
+    {
+      "case": "pair_hook_rejects_solid_and_sensor",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "collision_groups_reject_solid_and_sensor",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": 1.0,
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 0
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "bullet"
+    },
+    {
+      "case": "adversarial_external_bullet",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "adversarial_moving_kinematic",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "energy_ratio": 1.0,
+      "fixture_layout": "additive_parented_fixed",
+      "group_end": [
+        [
+          1.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.1850000023841858,
+          1.0,
+          2.0
+        ]
+      ],
+      "mover_end": [
+        0.18000000715255737,
+        1.0,
+        0.0
+      ],
+      "pass_geometry": true,
+      "peak_penetration_m": 0.004999987781047821,
+      "sampled_sweep_penetration_m": 0.0,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 1,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 1,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 7,
+        "eligible": 13,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 13,
+        "unknown": 6,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 12,
+        "eligible": 17,
+        "positive_fraction_discard": 3,
+        "selected_solid_hit": 17,
+        "unknown": 5,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 6,
+        "eligible": 15,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 15,
+        "unknown": 9,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.32305723428726196,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.006385236978530884,
+      "sampled_sweep_penetration_m": 0.006385236978530884,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "automatic"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 1,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 1,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "automatic"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "automatic"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "automatic"
+    },
+    {
+      "case": "single_chassis",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.7200000286102295,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.011675871908664703,
+      "sampled_sweep_penetration_m": 0.011676003225147724,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_translation",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.007967679761350155,
+      "sampled_sweep_penetration_m": 0.007967699319124222,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_spin_corner",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.0,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": true,
+      "peak_penetration_m": 0.017810307443141937,
+      "sampled_sweep_penetration_m": 0.017810307443141937,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "jointed_dynamic_target",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "dynamic_pair_penetration_m": 0.004100725054740906,
+      "energy_ratio": 1.0,
+      "finite": true,
+      "fixture_layout": "additive_parented_fixed",
+      "initial_clearance_m": 0.10000002384185791,
+      "initial_penetration_m": 0.0,
+      "pass_energy": true,
+      "pass_geometry": false,
+      "peak_penetration_m": 0.04458919167518616,
+      "sampled_sweep_penetration_m": 0.04458919167518616,
+      "sentinel_digest": 8324422056339314045,
+      "tier": "bullet"
+    },
+    {
+      "case": "sensor_cutoff",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "end_z": [
+        0.0950000062584877,
+        1.0
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "pass": true,
+      "sensor_events": 2,
+      "tier": "bullet"
+    },
+    {
+      "case": "slow_member",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_tier",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": true,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 1,
+        "unknown": 0,
+        "unsupported": 1
+      },
+      "digest": 1650148134371798276,
+      "end_z": [
+        0.125,
+        1.465000033378601
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.125,
+      "tier": "bullet"
+    },
+    {
+      "case": "mixed_policy",
+      "ccd_compatibility": "CertifiedBufferSeparation",
+      "child_ccd_active": false,
+      "coverage": {
+        "accounted": true,
+        "certified_including_zero": 0,
+        "eligible": 0,
+        "positive_fraction_discard": 0,
+        "selected_solid_hit": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "digest": 4317306407022283838,
+      "end_z": [
+        0.0026973169296979904,
+        1.3842352628707886,
+        1.5013225078582764
+      ],
+      "fixture_layout": "additive_parented_fixed",
+      "root_ccd_active": false,
+      "root_progress": 0.0026973169296979904,
+      "tier": "bullet"
+    }
+  ]
+}

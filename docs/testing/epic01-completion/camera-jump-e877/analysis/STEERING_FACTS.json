@@ -1,0 +1,175 @@
+{
+  "speed_median": 18.040029525756836,
+  "legacy_preview_seconds_median": 0.6651873813658052,
+  "grounded_postlanding_ticks": 219,
+  "lane_local_extrema": [
+    [
+      76,
+      0.31301289796829224
+    ],
+    [
+      127,
+      -1.34272301197052
+    ],
+    [
+      199,
+      2.148150682449341
+    ],
+    [
+      280,
+      -2.350905656814575
+    ]
+  ],
+  "steer_sign_changes": [
+    [
+      106,
+      -0.02222200483083725,
+      107,
+      0.01111133024096489
+    ],
+    [
+      168,
+      0.022221945226192474,
+      169,
+      -0.011111389845609665
+    ],
+    [
+      251,
+      -0.022221945226192474,
+      252,
+      0.011111389845609665
+    ]
+  ],
+  "slip_abs_peak_rad": 0.17613679595033327,
+  "slip_abs_median_rad": 0.09082451141005121,
+  "yaw_response_correlation_lag0_to30ticks": [
+    {
+      "lag_ticks": 0,
+      "correlation": 0.9760908277563639
+    },
+    {
+      "lag_ticks": 1,
+      "correlation": 0.9852643975903931
+    },
+    {
+      "lag_ticks": 2,
+      "correlation": 0.9918708338012591
+    },
+    {
+      "lag_ticks": 3,
+      "correlation": 0.9961248493147946
+    },
+    {
+      "lag_ticks": 4,
+      "correlation": 0.9981638143359797
+    },
+    {
+      "lag_ticks": 5,
+      "correlation": 0.9980725437197493
+    },
+    {
+      "lag_ticks": 6,
+      "correlation": 0.99590170971061
+    },
+    {
+      "lag_ticks": 7,
+      "correlation": 0.9916776036883497
+    },
+    {
+      "lag_ticks": 8,
+      "correlation": 0.9854245546562224
+    },
+    {
+      "lag_ticks": 9,
+      "correlation": 0.977147730531299
+    },
+    {
+      "lag_ticks": 10,
+      "correlation": 0.9668444752651739
+    },
+    {
+      "lag_ticks": 11,
+      "correlation": 0.9545119893980372
+    },
+    {
+      "lag_ticks": 12,
+      "correlation": 0.9401501336943321
+    },
+    {
+      "lag_ticks": 13,
+      "correlation": 0.9237672347478352
+    },
+    {
+      "lag_ticks": 14,
+      "correlation": 0.905393133204745
+    },
+    {
+      "lag_ticks": 15,
+      "correlation": 0.885072185240344
+    },
+    {
+      "lag_ticks": 16,
+      "correlation": 0.8628455013379303
+    },
+    {
+      "lag_ticks": 17,
+      "correlation": 0.8387627145497425
+    },
+    {
+      "lag_ticks": 18,
+      "correlation": 0.8128783979666064
+    },
+    {
+      "lag_ticks": 19,
+      "correlation": 0.7852536476734976
+    },
+    {
+      "lag_ticks": 20,
+      "correlation": 0.7559553164459097
+    },
+    {
+      "lag_ticks": 21,
+      "correlation": 0.7250580285384289
+    },
+    {
+      "lag_ticks": 22,
+      "correlation": 0.6926394026894522
+    },
+    {
+      "lag_ticks": 23,
+      "correlation": 0.6587812765818313
+    },
+    {
+      "lag_ticks": 24,
+      "correlation": 0.6235694895585101
+    },
+    {
+      "lag_ticks": 25,
+      "correlation": 0.5870947355627683
+    },
+    {
+      "lag_ticks": 26,
+      "correlation": 0.5494484883206054
+    },
+    {
+      "lag_ticks": 27,
+      "correlation": 0.5107242101920635
+    },
+    {
+      "lag_ticks": 28,
+      "correlation": 0.4710199734736285
+    },
+    {
+      "lag_ticks": 29,
+      "correlation": 0.43043899902931787
+    },
+    {
+      "lag_ticks": 30,
+      "correlation": 0.38908725729408444
+    }
+  ],
+  "max_correlation_descriptive_not_tuning": {
+    "lag_ticks": 4,
+    "correlation": 0.9981638143359797
+  }
+}

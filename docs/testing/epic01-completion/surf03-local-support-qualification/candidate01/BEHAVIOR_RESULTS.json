@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/candidate01-behavior-test-binary",
+        "--exact",
+        "vehicle::tests::surf03_stage_a_assisted_same_10740",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "label": "assisted",
+      "status": "FAIL",
+      "exit_code": 101,
+      "seconds": 24.768073797225952,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/assisted-360-once.txt",
+      "log_sha256": "1f04501ed568cd059d951630627ad10b58c80693bb872070723c9d859b759b59",
+      "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/behavior-once/assisted.json",
+      "receipt_sha256": "806e7ffe0c75d6717e45c3a5319b73ff3bc9df8aea15389fc9fadf62d302cbf6",
+      "binary_sha256_before_after": true
+    }
+  ],
+  "remaining_unrun": [
+    {
+      "label": "dynamic",
+      "filter": "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+      "status": "UNRUN"
+    }
+  ],
+  "fail_fast": true
+}

@@ -1,0 +1,18 @@
+
+running 1 test
+STATIC_FENCE captured outside goal full=true shared=true
+
+thread 'game::racer_ai_tests::captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity' (2153766) panicked at src/racer_ai_tests.rs:2098:13:
+assertion `left == right` failed: actual static admission disagrees with the captured controller trajectory: captured outside goal
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.11s
+

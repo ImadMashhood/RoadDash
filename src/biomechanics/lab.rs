@@ -2,6 +2,7 @@
 use super::*;
 use bevy::ecs::system::RunSystemOnce;
 use serde::Serialize;
+mod peak_snapshot;
 #[derive(Clone, Copy)]
 pub enum Scenario {
     Drop,
@@ -85,6 +86,13 @@ pub(super) fn art() -> crate::world::Art {
     }
 }
 pub fn fixture(enabled: bool, scenario: Scenario) -> App {
+    fixture_impl(enabled, scenario, true)
+}
+#[cfg(test)]
+pub(super) fn physical_fixture(enabled: bool, scenario: Scenario) -> App {
+    fixture_impl(enabled, scenario, false)
+}
+fn fixture_impl(enabled: bool, scenario: Scenario, presentation: bool) -> App {
     let mut app = App::new();
     let settings = Settings {
         enabled,
@@ -101,20 +109,25 @@ pub fn fixture(enabled: bool, scenario: Scenario) -> App {
         RapierPhysicsPlugin::<crate::crash_behavior::ReleaseHooks>::default().in_fixed_schedule(),
         BiomechanicsPlugin,
     ))
-    .insert_resource(settings)
-    .insert_resource(art())
-    .insert_resource(Time::<Fixed>::from_hz(60.0))
-    .insert_resource(TimestepMode::Fixed {
-        dt: 1.0 / 60.0,
-        substeps,
-    })
-    .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
-        std::time::Duration::from_secs_f64(1.0 / 60.0),
-    ))
-    .configure_sets(
-        FixedUpdate,
-        crate::runtime::SimSet::Gameplay.before(PhysicsSet::SyncBackend),
-    );
+    .insert_resource(settings);
+    if presentation {
+        app.insert_resource(art());
+    } else {
+        // Resource entities are allocated before actors in both production paths.
+        app.init_resource::<crate::actors::PendingHumans>();
+    }
+    app.insert_resource(Time::<Fixed>::from_hz(60.0))
+        .insert_resource(TimestepMode::Fixed {
+            dt: 1.0 / 60.0,
+            substeps,
+        })
+        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::from_secs_f64(1.0 / 60.0),
+        ))
+        .configure_sets(
+            FixedUpdate,
+            crate::runtime::SimSet::Gameplay.before(PhysicsSet::SyncBackend),
+        );
     app.add_systems(
         FixedUpdate,
         crate::recovery::constrain_crash_energy.after(PhysicsSet::Writeback),
@@ -137,38 +150,52 @@ pub fn fixture(enabled: bool, scenario: Scenario) -> App {
         1
     };
     app.world_mut()
-        .run_system_once(move |mut commands: Commands, art: Res<crate::world::Art>| {
-            for i in 0..count {
-                let velocity = match scenario {
-                    Scenario::EjectionLow => Vec3::Z * 8.0,
-                    Scenario::EjectionHigh => Vec3::Z * 75.0,
-                    Scenario::Tumble | Scenario::Wall => Vec3::Z * 18.0,
-                    _ => Vec3::ZERO,
-                };
-                let owner = commands
-                    .spawn((
-                        Velocity {
-                            linear: velocity,
-                            angular: if matches!(scenario, Scenario::Tumble) {
-                                Vec3::X * 2.0
-                            } else {
-                                Vec3::ZERO
+        .run_system_once(
+            move |mut commands: Commands, art: Option<Res<crate::world::Art>>| {
+                for i in 0..count {
+                    let velocity = match scenario {
+                        Scenario::EjectionLow => Vec3::Z * 8.0,
+                        Scenario::EjectionHigh => Vec3::Z * 75.0,
+                        Scenario::Tumble | Scenario::Wall => Vec3::Z * 18.0,
+                        _ => Vec3::ZERO,
+                    };
+                    let owner = commands
+                        .spawn((
+                            Velocity {
+                                linear: velocity,
+                                angular: if matches!(scenario, Scenario::Tumble) {
+                                    Vec3::X * 2.0
+                                } else {
+                                    Vec3::ZERO
+                                },
                             },
-                        },
-                        ImpactSeverity(0.4),
-                    ))
-                    .id();
-                crate::recovery::humanoid(
-                    &mut commands,
-                    &art,
-                    owner,
-                    4,
-                    Vec3::new((i % 5) as f32 * 1.6, 2.5, (i / 5) as f32 * 2.5),
-                    Quat::IDENTITY,
-                    velocity,
-                );
-            }
-        })
+                            ImpactSeverity(0.4),
+                        ))
+                        .id();
+                    let origin = Vec3::new((i % 5) as f32 * 1.6, 2.5, (i / 5) as f32 * 2.5);
+                    if presentation {
+                        crate::recovery::humanoid(
+                            &mut commands,
+                            art.as_ref().expect("presentation fixture Art"),
+                            owner,
+                            4,
+                            origin,
+                            Quat::IDENTITY,
+                            velocity,
+                        );
+                    } else {
+                        crate::recovery::humanoid_physical(
+                            &mut commands,
+                            owner,
+                            4,
+                            origin,
+                            Quat::IDENTITY,
+                            velocity,
+                        );
+                    }
+                }
+            },
+        )
         .unwrap();
     let w = app.world_mut();
     let records: Vec<_> = w
@@ -253,6 +280,8 @@ fn measure_app(
     ticks: usize,
     mut observe: impl FnMut(usize, &mut App, &Measurement),
 ) -> Measurement {
+    let capture_anchor_peak = peak_snapshot::enabled();
+    let mut anchor_peak = None;
     let config = app.world().resource::<Settings>().config.clone();
     let fixed_executor = if std::env::var("ROADDASH_FIXED_EXECUTOR").as_deref() == Ok("multi") {
         "MultiThreaded"
@@ -370,6 +399,9 @@ fn measure_app(
                 let error = p
                     .transform_point(raw.local_anchor1())
                     .distance(t.transform_point(raw.local_anchor2()));
+                if capture_anchor_peak && error > result.max_anchor_error_m {
+                    anchor_peak = Some(peak_snapshot::capture(w, e, tick + 1, error));
+                }
                 result.max_anchor_error_m = result.max_anchor_error_m.max(error);
                 result.final_anchor_error_m = result.final_anchor_error_m.max(error);
                 let angles = coordinates(p.rotation.inverse() * t.rotation);
@@ -432,6 +464,9 @@ fn measure_app(
                 pilot.supported
             );
         }
+    }
+    if capture_anchor_peak {
+        peak_snapshot::emit(anchor_peak, &result);
     }
     result
 }

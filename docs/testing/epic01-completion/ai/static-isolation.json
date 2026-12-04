@@ -1,0 +1,9 @@
+{
+  "purpose": "Diagnostic control only: old nonnegative gap clamp with new static curve. Not candidate source/native evidence.",
+  "changed_rule": "moving headway deficit max(0) restored only for compiled diagnostic control; signed candidate source restored immediately afterward",
+  "tests": {
+    "physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit": "pass",
+    "hills_trace_pair_reports_actual_authored_outcomes_without_forcing_contact": "pass"
+  },
+  "limitations": "Demonstrates headway delta causes combined regressions; does not justify reverting deficit safety or weakening existing physical acceptance."
+}

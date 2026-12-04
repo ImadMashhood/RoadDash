@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "case": {
+    "index": 9,
+    "route": 0,
+    "station": 10600,
+    "label": "mount-9-route0-10600",
+    "ticks": 480,
+    "shots": [
+      0,
+      480
+    ],
+    "crossing": false
+  },
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png",
+      "bytes": 1036536,
+      "sha256": "1b7f76b27ca93c5a39a30a7fb3df1d1357947270712af9a8ebd7d30bff64f827"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png",
+      "bytes": 971124,
+      "sha256": "7261c11078cc280587428cdc96dfde08d15ec9079456f23d3aedb3613cc43f23"
+    }
+  ],
+  "raw_references": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/native-hoof-mesh-identities.json",
+      "bytes": 32057,
+      "sha256": "40843e15d0a612a25de4cdc3993302f098ebc58d91b3883b327a0695b8c60b72"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/native-hoof-observations.json",
+      "bytes": 903647,
+      "sha256": "ffd5caf803ef8a32c6a263e5b287c84b7038f4ac45cfa99b0fbe19a2e43ddd8d"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/census-observations.json",
+      "bytes": 373698,
+      "sha256": "38073bcc0eb7cf834bd03f85726dc8a1815d74a0fbe9bf0b073706a4567513b0"
+    }
+  ],
+  "actual_hoof_samples": 480,
+  "maximum_signed_deficit_m": -3.9681908674538136e-06,
+  "observed_movement_from_first_m": 3.9969019731183457,
+  "active_census_rows": 8,
+  "pixel_review": "PENDING",
+  "continuous_or_whole_oval_proof": false,
+  "full_plan": false,
+  "human_or_performance_approval": false
+}

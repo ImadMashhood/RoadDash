@@ -1,0 +1,48 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: unused import: `RecoveryStage`
+ --> src/verification/landing.rs:5:26
+  |
+5 |     recovery::{Recovery, RecoveryStage},
+  |                          ^^^^^^^^^^^^^
+  |
+  = note: `-D unused-imports` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused variable: `owner`
+   --> src/verification/landing.rs:219:9
+    |
+219 |     let owner = state.owner.unwrap();
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_owner`
+    |
+    = note: `-D unused-variables` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(unused_variables)]`
+
+error: this `if` statement can be collapsed
+    --> src/recovery.rs:1668:25
+     |
+1668 | /                         if closing >= 0.5 {
+1669 | |                             if let Some(settings) = threshold_settings.as_mut() {
+1670 | |                                 settings.record(thresholds::LandingObservation {
+1671 | |                                     tick: clock.ticks,
+...    |
+1682 | |                         }
+     | |_________________________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+     = note: `-D clippy::collapsible-if` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+     |
+1668 ~                         if closing >= 0.5
+1669 ~                             && let Some(settings) = threshold_settings.as_mut() {
+1670 |                                 settings.record(thresholds::LandingObservation {
+ ...
+1680 |                                 });
+1681 ~                             }
+     |
+
+error: could not compile `road-dash` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 3 previous errors

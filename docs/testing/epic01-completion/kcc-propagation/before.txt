@@ -1,0 +1,15 @@
+
+running 1 test
+
+thread 'idle_and_animated_children_preserve_immediate_fixed_kcc_writeback' (1875579) panicked at src/runtime/physics_tests.rs:81:9:
+KCC writeback delayed by presentation hierarchy: parented=true animated=false tick=0 local=Transform { translation: Vec3(0.0, 0.95, 0.0), rotation: Quat(0.0, 0.0, 0.0, 1.0), scale: Vec3(1.0, 1.0, 1.0) } effective=Vec3(0.1, -7.51623e-5, 0.0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test idle_and_animated_children_preserve_immediate_fixed_kcc_writeback ... FAILED
+
+failures:
+
+failures:
+    idle_and_animated_children_preserve_immediate_fixed_kcc_writeback
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

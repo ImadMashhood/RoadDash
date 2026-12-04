@@ -1,0 +1,135 @@
+{
+  "preparation_revision": 2,
+  "runner_sha256": "e54aec3cb872619e992dbe47612c715c8ba24fb951b9b124e9bee43b0d9e4fbb",
+  "native_execution_performed": false,
+  "cargo_or_runtime_edits": false,
+  "syntax_compilation_passed": true,
+  "schema_control_count": 15,
+  "controls": [
+    {
+      "name": "valid_human_exported_preparation",
+      "expected": "accept exported preparation",
+      "actual_failures": [],
+      "passed": true
+    },
+    {
+      "name": "valid_health_exported_preparation",
+      "expected": "accept exported preparation",
+      "actual_failures": [],
+      "passed": true
+    },
+    {
+      "name": "not_ready",
+      "expected": "query_warmup_not_ready_or_error",
+      "actual_failures": [
+        "query_warmup_not_ready_or_error"
+      ],
+      "passed": true
+    },
+    {
+      "name": "double_countdown_start",
+      "expected": "countdown_not_started_exactly_once",
+      "actual_failures": [
+        "countdown_not_started_exactly_once"
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_fixed_time",
+      "expected": "completed_fixed_time_did_not_advance",
+      "actual_failures": [
+        "completed_fixed_time_did_not_advance"
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_sim_tick",
+      "expected": "completed_native_sim_tick_did_not_advance",
+      "actual_failures": [
+        "completed_native_sim_tick_did_not_advance"
+      ],
+      "passed": true
+    },
+    {
+      "name": "nonzero_race_elapsed",
+      "expected": "preparation_did_not_preserve_race_elapsed_zero",
+      "actual_failures": [
+        "preparation_did_not_preserve_race_elapsed_zero"
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_active_context",
+      "expected": "no_active_physics_context_after_preparation",
+      "actual_failures": [
+        "no_active_physics_context_after_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "isolation_after_request",
+      "expected": "isolation_not_before_same_countdown_request",
+      "actual_failures": [
+        "isolation_not_before_same_countdown_request"
+      ],
+      "passed": true
+    },
+    {
+      "name": "incoherent_retired_counts",
+      "expected": "invalid_or_missing_retired_actor_counts",
+      "actual_failures": [
+        "invalid_or_missing_retired_actor_counts",
+        "invalid_bounded_retired_entity_witness"
+      ],
+      "passed": true
+    },
+    {
+      "name": "unsynced_backend",
+      "expected": "retired_backend_handles_not_reported_removed",
+      "actual_failures": [
+        "retired_backend_handles_not_reported_removed"
+      ],
+      "passed": true
+    },
+    {
+      "name": "human_armed_before_preparation",
+      "expected": "human_measurement_precedes_completed_preparation",
+      "actual_failures": [
+        "human_measurement_precedes_completed_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "health_setup_before_preparation",
+      "expected": "health_initial_setup_precedes_completed_preparation",
+      "actual_failures": [
+        "health_initial_setup_precedes_completed_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "health_terminal_before_arming",
+      "expected": "health_terminal_precedes_armed_experiment",
+      "actual_failures": [
+        "health_terminal_precedes_armed_experiment"
+      ],
+      "passed": true
+    },
+    {
+      "name": "historical_e088_schema_remains_insufficient",
+      "expected": "missing_preparation_query_warmup",
+      "actual_failures": [
+        "missing_preparation_query_warmup"
+      ],
+      "passed": true
+    }
+  ],
+  "preserved_e088_file_hashes": {
+    "runner.py": "6e2e5e7dbb928d8f787a7b3ec587a3c516e8296ee63510c2f1b9ca1a70a55d2c",
+    "human-hit60-default-human-contact-native.json": "406a4e68742ce9ee83bed97665ed4c975ad32382ca2d60cf855c368e5fc52e62",
+    "human-hit60-default-receipt.json": "cc36029c60918205c074c9235cbd07fc8fb754da704775af5f1f11cf220b441e",
+    "provenance.json": "ae41e62b818f276bd24e97cd432ea71ff106b2f61d0dbce1e9da41421dd8780c"
+  },
+  "isolation_exact_once_limit": "No raw isolation-call counter exists; Option guard is source-enforced and bound by source manifest. Only exported tick/count/sync data are independently validated.",
+  "all_native_cases_pending_for_revision": true
+}

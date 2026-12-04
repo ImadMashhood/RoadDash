@@ -74,7 +74,7 @@ impl Pose {
     }
 }
 #[derive(Resource)]
-pub(crate) struct Library {
+pub struct Library {
     data: rr_content::motion::Library,
     keys: std::collections::BTreeMap<u16, Pose>,
     sole_local: [Vec3; 2],
@@ -455,7 +455,6 @@ fn update(
     mut query: Query<(&Rider, &Recovery, &mut Animator, Option<&Transform>)>,
     bodies: Query<&Transform, Without<Rider>>,
     context: bevy_rapier3d::prelude::ReadRapierContext,
-    art: Option<Res<crate::world::Art>>,
 ) {
     let Some(race) = race else { return };
     if !race.phase.simulating() && race.phase != crate::game::Phase::Finished {
@@ -498,7 +497,7 @@ fn update(
                 a.landed = rec
                     .landing
                     .as_ref()
-                    .and_then(|land| art.as_ref()?.models.as_ref()?.physical_frames(land))
+                    .and_then(|land| crate::models::physical_landing_frames(land))
                     .zip(rec.runner.and_then(|e| bodies.get(e).ok()))
                     .map(|(frames, root)| {
                         lib.landing_pose(
@@ -781,15 +780,23 @@ fn lift_visuals(
             );
     }
 }
+/// Authoritative fixed-step pose sampling, also installed by headless simulation.
+pub struct AuthorityMotionPlugin;
+impl Plugin for AuthorityMotionPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<Library>().add_systems(
+            FixedUpdate,
+            update.after(crate::runtime::SimSet::AfterPhysics),
+        );
+    }
+}
 pub struct MotionPlugin;
 impl Plugin for MotionPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<Library>()
-            .add_systems(
-                FixedUpdate,
-                update.after(crate::runtime::SimSet::AfterPhysics),
-            )
-            .add_systems(Update, lift_visuals.after(crate::vehicle::visuals));
+        if !app.is_plugin_added::<AuthorityMotionPlugin>() {
+            app.add_plugins(AuthorityMotionPlugin);
+        }
+        app.add_systems(Update, lift_visuals.after(crate::vehicle::visuals));
     }
 }
 #[cfg(test)]

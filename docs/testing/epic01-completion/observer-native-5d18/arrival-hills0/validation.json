@@ -1,0 +1,144 @@
+{
+  "data_integrity_passed": false,
+  "literal_acceptance_status": "pending root image/placement review",
+  "row_closed": false,
+  "pixels_reviewed": false,
+  "errors": [
+    "two original captures and their ACKs incomplete",
+    "two threshold wait origins absent"
+  ],
+  "warnings": [],
+  "limits": "HOLD_W writes existing VehicleIntent buffer.held, not OS keyboard edges; no actor teleports. Raw root guides are not pixel identity. Ground-hit samples alone do not classify pavement. Contact-pair absence is not geometric overlap proof. Save/reset/model contracts use separate existing civilian13 tests. No performance, human approval, broad hardware or automatic row closure.",
+  "camera_target_source_guard": "attested capture code checks normalized active chase-camera target against unique primary window before Screenshot::window; raw normalized target value is not serialized",
+  "typed_all44_census": {
+    "raw_enumeration_available": false,
+    "source_guard": "attested observer requires exact typed TrafficId0..43 each fixed tick, errors stop it; trace enumerates only six cohort actors"
+  },
+  "cohort_stats": {
+    "38": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.0038794279098510742,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 101.06404876708984,
+      "station_max_m": 879.7833251953125
+    },
+    "39": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.02574443817138672,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 80.30000305175781,
+      "station_max_m": 1143.7366943359375
+    },
+    "40": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003876328468322754,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 141.0621795654297,
+      "station_max_m": 919.7833251953125
+    },
+    "41": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003885984420776367,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 181.05935668945312,
+      "station_max_m": 959.7833251953125
+    },
+    "42": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.025704622268676758,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 150.3000030517578,
+      "station_max_m": 1186.3375244140625
+    },
+    "43": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 285,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.035012006759643555,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 221.05654907226562,
+      "station_max_m": 999.7833251953125
+    }
+  },
+  "captures": [],
+  "both_actual_directions_observed_somewhere_in_declared_trace": true,
+  "capture_windows": [],
+  "references": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-completion/traffic-arrival-observers-arrival-hills0/traffic-arrival.jsonl",
+      "bytes": 13667189,
+      "sha256": "4eb233ca2e687bc9d434557ccf346f75c72e3aabadf9b615178e1f88caaf491e"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-completion/traffic-arrival-observers-arrival-hills0/screenshots/racer-ai.json",
+      "bytes": 281374,
+      "sha256": "d01aeef6832472d3ae6744529c48811cb16cb7365f8c97cfc72d826586a8071a"
+    }
+  ],
+  "fixed_sample_count": 600,
+  "native_trace_rows": 602
+}

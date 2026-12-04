@@ -1,0 +1,46 @@
+
+running 19 tests
+test biomechanics::tests::animation_bind_axes_are_removed_before_physical_pose_following ... ok
+test biomechanics::tests::comparison_launch_needs_no_keyboard_toggle_and_keeps_explicit_baseline ... ok
+test biomechanics::tests::every_joint_keeps_limits_and_passive_motors_at_zero_activation ... ok
+test biomechanics::tests::quaternion_chart_is_hemisphere_invariant ... ok
+test biomechanics::tests::ejection_seed_preserves_com_momentum_and_existing_angular_velocity ... ok
+test biomechanics::tests::repeat_on_foot_knockdown_does_not_reuse_bike_anchor_space_animation ... ok
+test biomechanics::tests::roll_assistance_needs_support_and_does_not_change_the_baseline ... ok
+test biomechanics::tests::frontal_leg_release_uses_limited_motors_without_a_velocity_impulse ... ok
+test biomechanics::tests::upgrading_a_ragdoll_preserves_original_crash_direction_policy ... ok
+test biomechanics::tests::real_ejection_keeps_preimpact_spin_even_after_the_hidden_chassis_is_stopped ... ok
+test biomechanics::tests::support_classification_uses_the_contact_colliders_backend_body ... ok
+test biomechanics::tests::grounded_roll_converts_existing_energy_once_in_forward_and_side_directions ... ok
+test biomechanics::tests::pose_motor_holds_a_configurable_elbow_target_and_yields_to_external_torque ... ok
+KNEE_PASSIVE_LOAD old=0.5934739 new=0.16556099
+test biomechanics::tests::passive_knee_resistance_reduces_deflection_under_the_same_load ... ok
+KNEE_SEPARATION minimum=0.19485289
+test biomechanics::tests::inward_hip_loading_keeps_knees_on_their_own_sides ... ok
+BIOMECH_DROP Measurement { scenario: "drop", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.010439448, final_anchor_error_m: 3.91059e-6, max_limit_excess_rad: 0.053521156, max_speed_mps: 6.8503604, peak_speed_part: 10, peak_angular_part: 15, peak_angular_radps: 37.490044, max_elbow_flex_rad: 0.9867595, max_knee_flex_rad: 2.4935212, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2497.743913741184, initial_mechanical_energy_j: 2497.7439135989725, headless_wall_ms: 738.8208480000001 }
+BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.006337134, final_anchor_error_m: 8.620911e-6, max_limit_excess_rad: 0.33568227, max_speed_mps: 23.963013, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 105.35188, max_elbow_flex_rad: 2.5305762, max_knee_flex_rad: 0.8605153, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846595, initial_mechanical_energy_j: 13837.743990846595, headless_wall_ms: 900.94741 }
+
+thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (1921771) panicked at /home/imad/Documents/ChatGPT/RoadRash/src/biomechanics/tests.rs:150:9:
+assertion failed: r.max_limit_excess_rad < 0.10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+BIOMECH_HINGE Measurement { scenario: "hinge_stress", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 10.0, max_anchor_error_m: 0.007702973, final_anchor_error_m: 3.6037711e-6, max_limit_excess_rad: 0.105731726, max_speed_mps: 7.531748, peak_speed_part: 1, peak_angular_part: 13, peak_angular_radps: 40.01064, max_elbow_flex_rad: 0.665271, max_knee_flex_rad: 2.5457318, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2497.9024091081255, initial_mechanical_energy_j: 2497.743913598973, headless_wall_ms: 457.95926999999995 }
+
+thread 'biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding' (1921737) panicked at /home/imad/Documents/ChatGPT/RoadRash/src/biomechanics/tests.rs:140:5:
+assertion failed: force.max_limit_excess_rad < 0.08
+test biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding ... FAILED
+BIOMECH_PILEUP_900 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 15.0, max_anchor_error_m: 0.020153536, final_anchor_error_m: 0.00012711184, max_limit_excess_rad: 0.26237196, max_speed_mps: 7.5663805, peak_speed_part: 12, peak_angular_part: 12, peak_angular_radps: 68.38626, max_elbow_flex_rad: 1.5931143, max_knee_flex_rad: 2.5930052, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984576, initial_mechanical_energy_j: 37466.158703984576, headless_wall_ms: 5580.968679 }
+BIOMECH_PILEUP_1800 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 30.0, max_anchor_error_m: 0.020153536, final_anchor_error_m: 0.00012711184, max_limit_excess_rad: 0.26237196, max_speed_mps: 7.5663805, peak_speed_part: 12, peak_angular_part: 12, peak_angular_radps: 68.38626, max_elbow_flex_rad: 1.5931143, max_knee_flex_rad: 2.5930052, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984576, initial_mechanical_energy_j: 37466.158703984576, headless_wall_ms: 6625.01853 } first_all_sleep_update=Some(541)
+BIOMECH_PILEUP_900 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 15.0, max_anchor_error_m: 0.020153536, final_anchor_error_m: 0.00012711184, max_limit_excess_rad: 0.26237196, max_speed_mps: 7.5663805, peak_speed_part: 12, peak_angular_part: 12, peak_angular_radps: 68.38626, max_elbow_flex_rad: 1.5931143, max_knee_flex_rad: 2.5930052, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984576, initial_mechanical_energy_j: 37466.158703984576, headless_wall_ms: 4591.935244 }
+BIOMECH_PILEUP_1800 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 30.0, max_anchor_error_m: 0.020153536, final_anchor_error_m: 0.00012711184, max_limit_excess_rad: 0.26237196, max_speed_mps: 7.5663805, peak_speed_part: 12, peak_angular_part: 12, peak_angular_radps: 68.38626, max_elbow_flex_rad: 1.5931143, max_knee_flex_rad: 2.5930052, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984576, initial_mechanical_energy_j: 37466.158703984576, headless_wall_ms: 5195.652661 } first_all_sleep_update=Some(541)
+test biomechanics::tests::fifteen_crashes_have_bounded_entities_and_can_sleep ... ok
+
+failures:
+
+failures:
+    biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding
+    biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded
+
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 591 filtered out; finished in 11.84s
+

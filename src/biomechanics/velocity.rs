@@ -37,6 +37,8 @@ pub(super) struct Rig {
     parts: [Option<Body>; 16],
     mass: f32,
     momentum: Vec3,
+    max_linear_speed: f32,
+    max_angular_speed: f32,
     support: Vec3,
     any_support: Vec3,
     support_surfaces: Vec<Entity>,
@@ -121,7 +123,6 @@ pub(super) fn update(
         Option<&Muscle>,
     )>,
     mut velocities: Query<&mut Velocity>,
-    fixed: Query<&RigidBody>,
     mut brains: Query<(&OwnedBody, &mut Brain, &mut Pilot)>,
     mut scratch: Local<HashMap<Entity, Rig>>,
 ) {
@@ -144,6 +145,8 @@ pub(super) fn update(
         let rig = scratch.entry(owner.owner).or_default();
         rig.mass += mass.mass;
         rig.momentum += v.linear * mass.mass;
+        rig.max_linear_speed = rig.max_linear_speed.max(v.linear.length());
+        rig.max_angular_speed = rig.max_angular_speed.max(v.angular.length());
         rig.parts[segment.part] = Some(Body {
             entity,
             pose: *pose,
@@ -160,7 +163,7 @@ pub(super) fn update(
                     pair.collider1()
                 };
                 if !pair.has_any_active_contact()
-                    || !other.is_some_and(|e| fixed.get(e).is_ok_and(|b| *b == RigidBody::Fixed))
+                    || !other.is_some_and(|e| fixed_support(context, e))
                 {
                     continue;
                 }
@@ -226,9 +229,21 @@ pub(super) fn update(
                 }
             }
         }
-        let supported = rig.support.length_squared() > 0.1;
-        let normal = if supported {
+        // Match the muscle controller: a fully resting rig is supported by
+        // verified upward fixed-limb contacts even when arms/boots prop its
+        // core above the unchanged nearby-core probe.
+        let supported = rig.support.length_squared() > 0.1
+            || super::support::resting_fixed_support(
+                rig.any_support.length_squared() > 0.1,
+                rig.max_linear_speed,
+                rig.max_angular_speed,
+            );
+        let normal = if rig.support.length_squared() > 0.1 {
             rig.support.normalize()
+        } else if supported {
+            // Resting support may come solely from arms/boots. Use their
+            // verified upward normals, never normalize the empty core sum.
+            rig.any_support.normalize()
         } else {
             Vec3::Y
         };
@@ -588,7 +603,24 @@ mod tests {
     }
     #[test]
     fn supported_prone_slide_runs_a_bounded_recovery_attempt() {
+        prone_slide_recovery(false);
+    }
+    #[test]
+    fn standalone_world_chunks_support_bounded_prone_recovery() {
+        prone_slide_recovery(true);
+    }
+    fn prone_slide_recovery(standalone_ground: bool) {
         let mut app = lab::fixture(true, lab::Scenario::Drop);
+        if standalone_ground {
+            let floor = app
+                .world_mut()
+                .query_filtered::<(Entity, &Transform), With<Collider>>()
+                .iter(app.world())
+                .find(|(_, t)| t.translation.y < 0.0)
+                .map(|(entity, _)| entity)
+                .expect("fixture ground");
+            app.world_mut().entity_mut(floor).remove::<RigidBody>();
+        }
         for _ in 0..5 {
             app.update();
         }

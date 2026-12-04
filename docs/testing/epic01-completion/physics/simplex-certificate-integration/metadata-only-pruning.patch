@@ -1,0 +1,272 @@
+--- original-packaged-Cargo.toml
++++ vendored-Cargo.toml
+@@ -122,269 +122,6 @@
+ path = "src/lib.rs"
+ required-features = ["required-features"]
+ 
+-[[example]]
+-name = "aabb3d"
+-path = "examples/aabb3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "ball3d"
+-path = "examples/ball3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "bench_cover_smoothing"
+-path = "examples/bench_cover_smoothing.rs"
+-
+-[[example]]
+-name = "bounding_sphere3d"
+-path = "examples/bounding_sphere3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "capsule"
+-path = "examples/capsule.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "cone"
+-path = "examples/cone.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "contact_query3d"
+-path = "examples/contact_query3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "convex3d"
+-path = "examples/convex3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "convex_decomposition"
+-path = "examples/convex_decomposition.rs"
+-doc-scrape-examples = true
+-required-features = ["wavefront"]
+-
+-[[example]]
+-name = "convex_hull3d"
+-path = "examples/convex_hull3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "convex_try_new3d"
+-path = "examples/convex_try_new3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "cuboid3d"
+-path = "examples/cuboid3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "cylinder"
+-path = "examples/cylinder.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "distance_query3d"
+-path = "examples/distance_query3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "getting_started"
+-path = "examples/getting_started.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "mesh3d"
+-path = "examples/mesh3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "plane3d"
+-path = "examples/plane3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "plane_intersection"
+-path = "examples/plane_intersection.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "polyline3d"
+-path = "examples/polyline3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "project_point3d"
+-path = "examples/project_point3d.rs"
+-doc-scrape-examples = true
+-required-features = ["alloc"]
+-
+-[[example]]
+-name = "proximity_query3d"
+-path = "examples/proximity_query3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "solid_point_query3d"
+-path = "examples/solid_point_query3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "solid_ray_cast3d"
+-path = "examples/solid_ray_cast3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "time_of_impact_query3d"
+-path = "examples/time_of_impact_query3d.rs"
+-doc-scrape-examples = true
+-
+-[[example]]
+-name = "utils3d"
+-path = "examples/utils3d.rs"
+-
+-[[test]]
+-name = "deformable_trimesh"
+-path = "tests/deformable_trimesh.rs"
+-
+-[[test]]
+-name = "issue_106_shape_cast_status_consistency"
+-path = "tests/issue_106_shape_cast_status_consistency.rs"
+-
+-[[test]]
+-name = "issue_111_triangle_area_degenerate"
+-path = "tests/issue_111_triangle_area_degenerate.rs"
+-
+-[[test]]
+-name = "issue_157_frustum_contact"
+-path = "tests/issue_157_frustum_contact.rs"
+-
+-[[test]]
+-name = "issue_177_trimesh_debug"
+-path = "tests/issue_177_trimesh_debug.rs"
+-
+-[[test]]
+-name = "issue_17_tiny_trimesh_distance"
+-path = "tests/issue_17_tiny_trimesh_distance.rs"
+-
+-[[test]]
+-name = "issue_193_shape_cast_penetrating_normals"
+-path = "tests/issue_193_shape_cast_penetrating_normals.rs"
+-
+-[[test]]
+-name = "issue_215_plane_intersection_hang"
+-path = "tests/issue_215_plane_intersection_hang.rs"
+-
+-[[test]]
+-name = "issue_252_trimesh_inertia_offdiagonal"
+-path = "tests/issue_252_trimesh_inertia_offdiagonal.rs"
+-
+-[[test]]
+-name = "issue_26_shape_cast_target_distance"
+-path = "tests/issue_26_shape_cast_target_distance.rs"
+-
+-[[test]]
+-name = "issue_274_contact_heightfield"
+-path = "tests/issue_274_contact_heightfield.rs"
+-
+-[[test]]
+-name = "issue_315_touching_cuboids_contact"
+-path = "tests/issue_315_touching_cuboids_contact.rs"
+-
+-[[test]]
+-name = "issue_332_heightfield_point_projection"
+-path = "tests/issue_332_heightfield_point_projection.rs"
+-
+-[[test]]
+-name = "issue_345_voxels_workspace_key_overflow"
+-path = "tests/issue_345_voxels_workspace_key_overflow.rs"
+-
+-[[test]]
+-name = "issue_373_voxels_shape_cast_witness"
+-path = "tests/issue_373_voxels_shape_cast_witness.rs"
+-
+-[[test]]
+-name = "issue_382_voxels_iter_non_empty"
+-path = "tests/issue_382_voxels_iter_non_empty.rs"
+-
+-[[test]]
+-name = "issue_387_composite_contact_flipped"
+-path = "tests/issue_387_composite_contact_flipped.rs"
+-
+-[[test]]
+-name = "issue_395_project_point_nan"
+-path = "tests/issue_395_project_point_nan.rs"
+-
+-[[test]]
+-name = "issue_396_cylinder_intersection_false_negative"
+-path = "tests/issue_396_cylinder_intersection_false_negative.rs"
+-
+-[[test]]
+-name = "issue_399_bvh_rebuild_reuse"
+-path = "tests/issue_399_bvh_rebuild_reuse.rs"
+-
+-[[test]]
+-name = "issue_404_voxels_manifold_prediction"
+-path = "tests/issue_404_voxels_manifold_prediction.rs"
+-
+-[[test]]
+-name = "issue_429_shape_cast_toi_accuracy"
+-path = "tests/issue_429_shape_cast_toi_accuracy.rs"
+-
+-[[test]]
+-name = "issue_431_cuboid_distance_asymmetry"
+-path = "tests/issue_431_cuboid_distance_asymmetry.rs"
+-
+-[[test]]
+-name = "issue_70_capsule_cuboid_false_negatives"
+-path = "tests/issue_70_capsule_cuboid_false_negatives.rs"
+-
+-[[test]]
+-name = "issue_76_point_degenerate_triangle"
+-path = "tests/issue_76_point_degenerate_triangle.rs"
+-
+-[[test]]
+-name = "issue_79_closest_points_max_dist"
+-path = "tests/issue_79_closest_points_max_dist.rs"
+-
+-[[test]]
+-name = "issue_961_bvh_binned_build_panic"
+-path = "tests/issue_961_bvh_binned_build_panic.rs"
+-
+-[[test]]
+-name = "issue_969_round_shape_outline_zero_radius"
+-path = "tests/issue_969_round_shape_outline_zero_radius.rs"
+-
+-[[test]]
+-name = "issue_rapier810_cylinder_cap_manifold"
+-path = "tests/issue_rapier810_cylinder_cap_manifold.rs"
+-
+-[[test]]
+-name = "lib"
+-path = "tests/lib.rs"
+-
+-[[test]]
+-name = "sub_shape_id"
+-path = "tests/sub_shape_id.rs"
+-
+-[[test]]
+-name = "two_sided_internal_edges"
+-path = "tests/two_sided_internal_edges.rs"
+-
+-[[bench]]
+-name = "all"
+-path = "benches/all.rs"
+-
+ [dependencies.approx]
+ version = "0.5"
+ default-features = false

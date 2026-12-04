@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "case": {
+    "index": 5,
+    "route": 0,
+    "station": 6060,
+    "label": "mount-5-route0-6060",
+    "ticks": 1500,
+    "shots": [
+      0,
+      375,
+      750,
+      1125,
+      1500
+    ],
+    "crossing": true
+  },
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-00.png",
+      "bytes": 1156894,
+      "sha256": "5cb607d8c420197d4572876fc3005fdb42eb585b40c25e19cf38efa89b984765"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-01.png",
+      "bytes": 1004747,
+      "sha256": "a435fa084e117ee8e876dc34a5af8074b7b57742d79a73f1f99008d927f29867"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-02.png",
+      "bytes": 1040782,
+      "sha256": "1f27f38839e762febc155ecf046cc09c5c939357fb8714d32631a5215ff911ef"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-03.png",
+      "bytes": 1063838,
+      "sha256": "6b5216330dc2eeee73d6ce4bc9501a0ad8146862b54da4561afba4b7fcd06703"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-04.png",
+      "bytes": 1158620,
+      "sha256": "8b37669a8c3c8076e6be8c4a3a2a66642c9f6d79bc4abbbbd7d2f57bebd22691"
+    }
+  ],
+  "raw_references": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/native-hoof-mesh-identities.json",
+      "bytes": 32057,
+      "sha256": "8f26ea56713fa60b9e32570ccf5b37969dedd875ebde3ffed99b15da0817ae76"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/native-hoof-observations.json",
+      "bytes": 2833586,
+      "sha256": "bf585acd8c31c052561e56d70c6e94be9648ac8dccd38ad4ff4f48fa85fe6921"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/census-observations.json",
+      "bytes": 1082168,
+      "sha256": "2145b2545a2ef566e556606d8f65afcfcb48bdc09a7e5f8aec8221abee5ea332"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/fixed-crossing-observations.json",
+      "bytes": 366543,
+      "sha256": "619363677a175362598e03f827cad3f3936ee56d579ad4c7aae01b753994ff00"
+    }
+  ],
+  "actual_hoof_samples": 1500,
+  "maximum_signed_deficit_m": 0.0,
+  "observed_movement_from_first_m": 15.369858513995567,
+  "active_census_rows": 25,
+  "pixel_review": "PENDING",
+  "continuous_or_whole_oval_proof": false,
+  "full_plan": false,
+  "human_or_performance_approval": false
+}

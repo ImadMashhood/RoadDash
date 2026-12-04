@@ -1,0 +1,14 @@
+
+running 1 test
+
+thread 'Compute Task Pool (2)' (1838888) panicked at src/content.rs:185:13:
+unregistered live suit palette 18446744073709551615
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... FAILED
+
+failures:
+
+failures:
+    models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 0.86s

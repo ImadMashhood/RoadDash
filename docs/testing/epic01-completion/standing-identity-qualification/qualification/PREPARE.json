@@ -1,0 +1,38 @@
+{
+  "base_frozen": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-render-witness-d0-overlay",
+  "base_source_manifest": "2b7d029cbe6ff6a65696a998e6024fd6fff41e2bb1cde5ee0add6253376b2fbd",
+  "changed": {
+    "src/vehicle_tests.rs": {
+      "before_sha256": "778aa6a800320f4180ad9507ffcf0a9c9b3f722a53c17fc4ee08f3d4feef43da",
+      "after_sha256": "ab910db2d321bfba15331199974b247425d46eab09639b0821e9582d80f42f0d",
+      "mtime_ns": 1796390914773038241
+    },
+    "src/world_gen/hills/mounted.rs": {
+      "before_sha256": "782921fd807b46da53c3784317054273bfb443aac719f28ec48abac70973edfc",
+      "after_sha256": "e74c91b79b5734da4280992944829a7ad0eefe3e014205131f7ccad54128427b",
+      "mtime_ns": 1796390698050809443
+    },
+    "src/world_gen/hills/mounted/standing_identity_tests.rs": {
+      "before_sha256": null,
+      "after_sha256": "2bb62bbff3cf26e2908bac8d7eeb238e884b8b8a3000df59551f26223ae1819d",
+      "mtime_ns": 1796390530950727674
+    }
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "vendor": "unchanged ROOT read-only symlink for cache reuse",
+  "flags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "cargo_toml_sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+  "lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "jobs": 4,
+  "extra_test_scope": "parent-approved SURF03 snippet appended before first complete fence; runtime unchanged",
+  "initial_preparation_failure": "PREPARE-ATTEMPT01-FAILED.txt; incomplete-base fmt INVALID",
+  "api_repair": "check-attempt01 preserved E0596: AssetMut binding made mutable; no criteria/assertion/runtime parameter change",
+  "surf_clippy_repair": "Parent approved lexical Rider borrow scope instead of drop(Mut); failed clippy/source retained; no criteria change"
+}

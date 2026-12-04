@@ -1,0 +1,19 @@
+{
+  "pid": 3395750,
+  "pgrp": 3395750,
+  "session": 3395750,
+  "start_ticks": 61066116,
+  "uid": 1000,
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "test",
+    "--locked",
+    "--release",
+    "--lib",
+    "--features",
+    "engine_pair_17",
+    "material_detail::tests::pair_pending_identity_snapshot_is_bounded_and_read_only"
+  ],
+  "recorded_utc": "2026-12-04T15:29:40.503814+00:00"
+}

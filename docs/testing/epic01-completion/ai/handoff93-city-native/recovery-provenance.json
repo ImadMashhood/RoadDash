@@ -1,0 +1,67 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/handoff-road-dash",
+  "binary_sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+  "performance_claim": false,
+  "cases": [
+    {
+      "child_user_seconds": 84.099458,
+      "child_system_seconds": 12.410267,
+      "key": "city-recovery-medium",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/handoff-road-dash",
+        "--case",
+        "recovery",
+        "--track",
+        "city",
+        "--label",
+        "epic01-handoff93-city-city-recovery-medium"
+      ],
+      "binary_sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+      "returncode": 0,
+      "quality": "medium",
+      "seed": 25,
+      "performance_claim": false,
+      "wall_seconds": 31.93414995301282,
+      "raw_folder": "docs/testing/issue26-racer-ai/epic01-handoff93-city-city-recovery-medium",
+      "inherited_roaddash_overrides": "all removed",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+        "ROADDASH_QUALITY": "medium"
+      },
+      "native_sha256": "31f4fbbf483d7364181f56748e0cd050d4bd09bdefff644d11c22915a9b7897d",
+      "runtime_error_lines": [],
+      "receipt": {
+        "authority_ticks": null,
+        "authority_complete": null,
+        "survey_finished": false,
+        "recorded_frames": null,
+        "case": "recovery",
+        "track": "city",
+        "synthetic_segment": false,
+        "segment_passed": null,
+        "binary_sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+        "exit_code": 0,
+        "render_errors": false,
+        "completed": true,
+        "requested_frames": null,
+        "route": 0,
+        "timing_required": false,
+        "timing_complete": false,
+        "timing_proof": null,
+        "recorded_finished_ids": [],
+        "elapsed_seconds": 31.881683111190796,
+        "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+      },
+      "reports": {
+        "smoke-metrics.json": {
+          "path": "docs/testing/epic01-completion/ai/handoff93-city-native/city-recovery-medium-smoke-metrics.json",
+          "sha256": "2fb6bda755a219156d4cc7bf958ac6ebf00b292865e0859809af8b91db28ae8e"
+        }
+      }
+    }
+  ]
+}

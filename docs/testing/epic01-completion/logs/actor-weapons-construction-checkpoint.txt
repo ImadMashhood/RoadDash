@@ -1,0 +1,33 @@
+
+running 12 tests
+test weapons::tests::held_weapon_is_visible_only_for_the_active_striking_hand ... ok
+test weapons::tests::drops_use_support_below_live_position_under_roofs_and_on_platforms ... ok
+test weapons::tests::kicks_keep_inventory_but_hide_the_held_weapon ... ok
+test weapons::tests::fresh_grid_and_retry_restore_cast_loadouts_and_pause_does_not_rearm ... ok
+test weapons::tests::pickup_is_blocked_by_solid_wall_for_player_and_rival ... ok
+test weapons::tests::queued_drop_occurs_once_after_visible_contact_without_changing_hit ... ok
+club input/pickup side=-1 target=2.4 render_hz=30 hits=1
+test weapons::tests::pending_drop_is_deferred_crash_cancels_and_retry_cleans_inventory ... ok
+test weapons::tests::role_free_rival_obtains_same_club_and_uses_same_tell_in_close_combat ... ok
+test weapons::tests::authored_rule_changes_control_live_start_contact_reach_and_snapshot ... ok
+club input/pickup side=-1 target=3.05 render_hz=30 hits=0
+test weapons::tests::club_contact_respects_los_immunity_and_side ... ok
+club input/pickup side=1 target=2.4 render_hz=30 hits=1
+club input/pickup side=1 target=3.05 render_hz=30 hits=0
+club input/pickup side=-1 target=2.4 render_hz=60 hits=1
+club input/pickup side=-1 target=3.05 render_hz=60 hits=0
+club input/pickup side=1 target=2.4 render_hz=60 hits=1
+club input/pickup side=1 target=3.05 render_hz=60 hits=0
+club input/pickup side=-1 target=2.4 render_hz=120 hits=1
+club input/pickup side=-1 target=3.05 render_hz=120 hits=0
+club input/pickup side=1 target=2.4 render_hz=120 hits=1
+club input/pickup side=1 target=3.05 render_hz=120 hits=0
+club input/pickup side=-1 target=2.4 render_hz=144 hits=1
+club input/pickup side=-1 target=3.05 render_hz=144 hits=0
+club input/pickup side=1 target=2.4 render_hz=144 hits=1
+club input/pickup side=1 target=3.05 render_hz=144 hits=0
+test weapons::tests::real_buffered_pickup_club_pose_contact_and_matched_speed_whiffs ... ok
+test weapons::tests::every_family_keeps_identity_through_pickup_strike_and_drop ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 602 filtered out; finished in 5.14s
+

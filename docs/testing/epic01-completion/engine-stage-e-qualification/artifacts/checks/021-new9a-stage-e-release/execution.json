@@ -1,0 +1,47 @@
+{
+  "label": "new9a-stage-e-joint-order",
+  "operation": "release",
+  "status": "passed",
+  "started_utc": "2026-12-04T13:11:55.212799+00:00",
+  "scope": "Approved StageE joint-only qualification release; no native/performance",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-e-joint-order",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-e-joint-order",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "runner_sha256": "68aebf92a933999c1c2e53f70037deb81ccece2995b95b7234da0eb4e1f2fd69",
+  "source_manifest_sha256_before": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+  "flags": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "received_signals": [],
+  "native_or_performance_launched": false,
+  "cargo_pid": 3333639,
+  "owned_leader_identity": {
+    "pid": 3333639,
+    "uid": 1000,
+    "pgrp": 3333639,
+    "session": 3333639,
+    "start_ticks": 60239593
+  },
+  "exit_code": 0,
+  "wall_seconds": 313.408036437002,
+  "source_manifest_sha256_after": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T13:17:18.467872+00:00",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-e-joint-order/road-dash",
+  "binary_sha256": "0c877c08d7b19dc532d4c9c061792004d8758f5270f60bb74ecd824689d71169",
+  "binary_bytes": 249886808
+}

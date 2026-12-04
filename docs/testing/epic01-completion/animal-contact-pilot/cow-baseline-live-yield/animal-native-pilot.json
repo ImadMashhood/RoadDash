@@ -1,0 +1,14 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "animal-native-pilot.json.gz",
+  "uncompressed_bytes": 955813,
+  "uncompressed_sha256": "9fb8c31ec9e4865a2934cb33491011ab343b111efc6751dbd04d1d5361a1cdaf",
+  "gzip_sha256": "3fb5bb2f73e8d116f6c4cc80bd18da301f6f008da76f53bdab9674ce74269180",
+  "summary_fields": {
+    "case": "animal-cow-hit60",
+    "native_case_completed": false,
+    "errors": [],
+    "foreign_rows": 3
+  }
+}

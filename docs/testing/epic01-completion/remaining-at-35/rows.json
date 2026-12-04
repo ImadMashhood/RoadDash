@@ -1,0 +1,283 @@
+{
+  "status": "READ_ONLY_NOT_A_CLOSURE_DECISION",
+  "original_open_rows": 46,
+  "current_verified_originals": 35,
+  "rows": [
+    {
+      "id": "CROSS-IMPACT-01",
+      "literal_readme_row": "- [ ] **CROSS-IMPACT-01** Make live crossing actors and herd cattle crashable with ragdoll response. Reason: crossing cattle were excluded and other actors yielded to mounted bikes; part:01; dependencies: NPC knockdowns, herd contacts and accepted crash recovery; acceptance: solid live actors, both cow and rider fall at speed, mounted cowboy separation, bounded cleanup and signed vehicle carry including 120 versus 60; verification: domain and both-adapter contact tests plus native recovery smoke and full-course review. [Evidence](docs/testing/crossing-impacts-combat/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "technical+native+human",
+      "evidence_boundary_and_next_action": "Selected D0mount60bothrig hit/near passes do not cover120vs60 carry for all cow/crossing/mounted callers or full-course review; current early horse visual absence is real."
+    },
+    {
+      "id": "AI-SHARED-SCAN-01",
+      "literal_readme_row": "- [ ] **AI-SHARED-SCAN-01** Share static obstacle discovery across the race field. Reason: the busy Hills forecast makes hundreds of obstacle sweeps per fixed tick; part: 01; dependencies: RFU-AI-01 and PERF-08; acceptance: one shared discovery scan per active tick with conservative clearance and fewer exact casts; verification: geometry, physical queue and native matched reports. [Evidence](docs/testing/shared-rival-obstacles/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-native-cost",
+      "evidence_boundary_and_next_action": "Existing static/queue controls pass; required matched native exact-cast/authority reports remain unrun. Shared discovery code alone is not the report."
+    },
+    {
+      "id": "AI-HARD-01",
+      "literal_readme_row": "- [ ] **AI-HARD-01** Preserve the former Normal rival pace as Medium and offer a faster Hard. Reason: Medium race ended with a 16-second lead; part: 01; dependencies: AI-NORMAL-01 and normal race controls; acceptance: saved preference migration and a competitive Hard field; verification: settings, 175 km/h drive ceiling, bounded corner and matched human finish tests. [Hard speed and combat](docs/testing/hard-ai-combat/REPORT.md). [Evidence](docs/testing/race-performance-hard-world/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-balance",
+      "evidence_boundary_and_next_action": "Migration/ceilings/physical controls exist; competitive Hard requires matched human finishes explicitly."
+    },
+    {
+      "id": "FEEL-DOWNED-01",
+      "literal_readme_row": "- [ ] **FEEL-DOWNED-01** Broaden downed rider/wreck ride-over contact and double its hop height. Reason: user reports tight downed contacts and weak lift; part:01; dependencies: accepted ride-over response; acceptance: swept bounded margin, own-body/scenery exclusions, audible cooldown-limited contact, bounded arcade hop with preserved horizontal speed per ADR199 and unchanged upright rear-contact/rig policy; verification: core hop-height tests, physical contact/recovery regressions and native playtest. In progress: [implementation and evidence](docs/testing/menu-combat-polish/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-playtest",
+      "evidence_boundary_and_next_action": "Core bounded ride-over/audio/cooldown rules exist; scoped native downed-contact playtest is not established by ordinary impact/recovery receipts."
+    },
+    {
+      "id": "AI-METRO-01",
+      "literal_readme_row": "- [ ] **AI-METRO-01** Share approved Hills rival traffic flow with Metropolis. Reason: user explicitly wants the same racing AI on both modern courses; part:01; dependencies: AI-HILLS-01/02, route-relative geometry and real car colliders; acceptance: identical local horizon, physical-gap/centre/sidewalk selection and ordered search, actual car bounds, physical two-car encounters at city entry/dense city, split-aware native race/recovery and existing regressions; verification: [Metropolis race-flow evidence](docs/testing/metropolis-race-flow/REPORT.md). Partial: shared policy and physical cases pass; native rendered run is blocked by the NVIDIA driver/library mismatch. Full-course difficulty/combat/performance gates remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native+technical-review",
+      "evidence_boundary_and_next_action": "Shared policy and physical two-car cases exist; source-bound branch-aware blocked-lane/race/recovery evidence must be assembled, including unclassified Metro stops. Old driver mismatch is historical."
+    },
+    {
+      "id": "PERF-START-01",
+      "literal_readme_row": "- [ ] **PERF-START-01** Bound repeated AI static work and finish initial scene expansion before play. Reason: startup expands the world and subsequent CPU hitches coincide with repeated collision forecasts; part:01; dependencies: existing loading/readiness, AI forecasts and performance logs; acceptance: exact per-rider/per-tick static-query reuse, no stale safety results, complete scene instances/materials plus settled mesh frames before menu, matched cache-enabled/disabled work/timing and authoritative-state comparison, native recovery and checks; partial: early sampled states match with fewer casts; later native trajectories diverge, so sustained matched profiling stays open; verification: [source-matched profiler receipts](docs/testing/hills-weaving-startup/REPORT.md). Full nonblocking generation, GPU and broad hardware/loading gates remain RFU-PERF-01/02/04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-native-state+timing",
+      "evidence_boundary_and_next_action": "Existing sampled early matches are insufficient after historical later divergence; predeclared24000tick cache pair is still unrun. Keep declared field-coverage limits."
+    },
+    {
+      "id": "RFU-ENGINE-02",
+      "literal_readme_row": "- [ ] **RFU-ENGINE-02** Port rendering, scenes, UI, shaders, assets and the fixed physics adapter to Bevy 0.20. Reason: 0.18\u20130.20 have breaking APIs and Rapier solver changes; part: 01; dependencies: RFU-ENGINE-01; acceptance: all existing maps, facade lifecycle, save/control/audio/recovery paths and the accepted velocity-muscle/default and eleven-body baseline rigs work without intentional physics retuning; verification: strict tests/build, all-map native/LOD/survey checks and paired recovery/NPC regressions. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "cross-platform-software+native-integration",
+      "evidence_boundary_and_next_action": "Large migration/software/allmap evidence exists, but current main test-only DHT alignment awaits integrated/default/offline/newWindows CI, and current animal visual path remains defective. Do not require an invented broad human approval for migration itself."
+    },
+    {
+      "id": "RFU-ENGINE-03",
+      "literal_readme_row": "- [ ] **RFU-ENGINE-03** Establish whether the upgraded engine improves RoadDash performance before replacing the baseline. Reason: upstream renderer benchmarks do not measure this game and physics remains a material CPU cost; part: 01; dependencies: RFU-ENGINE-02 and frozen old-engine controls; acceptance: matched cold-load and warm-frame CPU/GPU measurements for Hills and Metropolis, visual parity and no material regression; verification: recorded native comparison, hardware and human review. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-performance+human",
+      "evidence_boundary_and_next_action": "Requires actual old/new cold/warm CPU/GPU Hills/Metro, visual parity and hardware/human review; headless18/numeric equality is not performance evidence."
+    },
+    {
+      "id": "RFU-RACE-03",
+      "literal_readme_row": "- [ ] **RFU-RACE-03** Make first place catchable while giving rivals a stronger, safe grid launch. Reason: latest Hills playtest reaches seventh quickly but cannot reliably catch the lead pack; part:01; dependencies: shared vehicle physics, RFU-AI-09 and race setup; acceptance: full-course human race balance and safe launch without collision or launch queues, no positional rubber band; verification: matched native launch/finish receipts and human race review. The earlier player-relative 5 km/h ceiling is superseded by RFU-RACE-04. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-balance",
+      "evidence_boundary_and_next_action": "Safe physical launch controls exist; actual lead-pack catchability/full-course human balance remains explicit."
+    },
+    {
+      "id": "RFU-RACE-04",
+      "literal_readme_row": "- [ ] **RFU-RACE-04** Use full launch throttle and a 155 km/h rival ceiling. Reason: player reaches seventh almost immediately while front rivals remain hard to catch; part:01; dependencies: RFU-RACE-03, shared vehicle adapter and safety planner; acceptance: each rival requests 100% throttle for the first five racing seconds whenever drive is permitted, rival physical and AI speed ceilings agree at 155 km/h, player/police limits and safety braking stay intact; verification: pure cap/intent tests, dynamic grid fixture, native launch and full-race review. Historical 155 km/h ceiling superseded by the latest user request and AI-PACE-01; retain the safe full-throttle launch, but use the bike-class ceiling. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-launch+full-race-review",
+      "evidence_boundary_and_next_action": "Retain current bike-class ceiling superseding155; full-throttle first5s intent already implemented. Need exact launch/full-race review, not restore obsolete155."
+    },
+    {
+      "id": "RFU-COMBAT-02",
+      "literal_readme_row": "- [ ] **RFU-COMBAT-02** Assign five persistent fighters that pursue the next nonfighter ahead, drop downed targets immediately, and make all other rivals retaliate after confirmed contact. Reason: too few fights are visible; part:01; dependencies: RFU-AI-09, contact events and roster reset; acceptance: exact five identities, acquire the next moving nonfighter ahead within reachable neighboring lanes and retain it through a short nearby overtake (AI-ENGAGE-01), no speed-matching stop loop, deterministic response/restart and physically confirmed attacks; verification: pure decision tests, native fight/contact counts and full-race queue review. Hard additionally admits close moving strikes from other rivals. [Hard speed and combat](docs/testing/hard-ai-combat/REPORT.md). This supersedes the RFU-AI-10/11 role-free and 50/50 proposals without deleting their history. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-full-race-queue",
+      "evidence_boundary_and_next_action": "Five roles/current retaliation/pure+physical contact exist; Hills attacks positive, Metro0combat-only miss and sampled stops remain separate. Need full-race queue interpretation, not demand a hit every course."
+    },
+    {
+      "id": "RFU-SKY-05",
+      "literal_readme_row": "- [ ] **RFU-SKY-05** Put more spatial cloud banks into Hills, Metropolis and Valley. Reason: clouds look too sparse or remain in the flat backdrop; part:01; dependencies: shared WESL cloud material and RFU-SKY-04 budget; acceptance: moving-camera parallax and route-wide coverage with frustum-limited cost; verification: bank/height tests, three-map native views and matched release GPU/frame measurements. Partial: Hills banks now spread over both sides of the route at varied heights. [Hills evidence](docs/testing/hills-cloud-field/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-GPU-cost+native",
+      "evidence_boundary_and_next_action": "Three-map moving-camera coverage/frustum cost needs actual matched release GPU/frame measurement; cloud count alone insufficient."
+    },
+    {
+      "id": "RFU-MOUNT-02",
+      "literal_readme_row": "- [ ] **RFU-MOUNT-02** Make impacted horses, cows and mounted cowboys fall physically. Reason: the mounted horse/cowboy currently remains upright after impact; part:01; dependencies:HILLS-05, NPC contact/knockdown and accepted rider recovery; acceptance: confirmed solid impacts create quadruped and separate cowboy ragdolls with bounded cleanup and no rider-rig change; verification: contact/lifecycle tests and both-rig native recovery. Partial: [animal follow-up](docs/testing/feedback-animals/REPORT.md); close art review remains open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "presentation-defect",
+      "evidence_boundary_and_next_action": "Current D0hit01 default/baseline has no visible horse despite physical contact/lifecycle/recovery pass. Existing bounded witness underway; fix proven presentation cause, not capture delay. Close art review remains explicit."
+    },
+    {
+      "id": "RFU-WILD-06",
+      "literal_readme_row": "- [ ] **RFU-WILD-06** Bring herds into view and give later Hills animal groups real road crossings. Reason: scenic herds are too remote and never create roadside encounters; part:01; dependencies: RFU-WILD-01..04, cow knockdown and traffic interaction; acceptance: bounded visible groups, solid timed crossing hazards, no static prop overlap and no new per-frame herd allocation; verification: authored swept paths, native contacts, both-rig recovery and matched cost. This supersedes RFU-WILD-04's off-road-only policy for authored crossing groups. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-contact+matched-cost",
+      "evidence_boundary_and_next_action": "Authored crossing groups exist; need bounded visible groups/contact/recovery/current cost proof, not full25counts as automatic approval."
+    },
+    {
+      "id": "RFU-GROUND-01",
+      "literal_readme_row": "- [ ] **RFU-GROUND-01** Make grass visually denser in Metropolis and Hills without breaking paths or the frame budget. Reason: open ground looks bare; part:01; dependencies: visual-only grass batches and RFU-ENGINE-03; acceptance: thicker near blades and longer readable Hills verge with unchanged collision and bounded batches; verification: generated geometry/census, native near/far views and matched release frame cost. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-visual+matched-cost",
+      "evidence_boundary_and_next_action": "Geometry/batches exist; readability/unchangedcollision and actual matched release cost remain; ENGINE03dependency not satisfied by count."
+    },
+    {
+      "id": "RFU-GROUND-02",
+      "literal_readme_row": "- [ ] **RFU-GROUND-02** Improve desert sand shading and animate restrained, sand-coloured translucent dust without onset popping. Reason: flat sand and abrupt opaque dust reduce visual quality; part:01; dependencies: Hills authored sand surface and fixed dust pool; acceptance: smooth terrain colour variation, fading/rotating drift, lower alpha, no paved-road emission and no late meshes; verification: pure alpha/placement tests, temporal native views and matched frame cost. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "temporal-visual+matched-cost",
+      "evidence_boundary_and_next_action": "Dust/material controls exist; actual temporal onset/fade/paved-exclusion visuals and matched cost remain."
+    },
+    {
+      "id": "RFU-GROUND-03",
+      "literal_readme_row": "- [ ] **RFU-GROUND-03** Give Hills western and desert terrain finer original surface detail and dust that matches local sand, keeps a stable footprint and fades into view and behind the player. Reason: flat sand, a mismatched plume tint and expanding dust distract from riding; part:01; dependencies: RFU-GROUND-02, resident ground mesh and fixed dust pool; acceptance: deterministic repeated detail uses no imported media or extra terrain draws, dust samples the ground palette at emission, remains fixed size and fades with time/rear distance; verification: texture/palette and alpha tests, temporal native western/desert views and matched frame cost. Partial: procedural texture and bounded dust update integrated; visual/performance review open. ADR183 adds coarser road aggregate, mottled meadow and rock on steep Hills faces. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "temporal-visual+matched-cost",
+      "evidence_boundary_and_next_action": "Existing texture/palette/alpha implementation; fixed footprint/behind fade need temporal native western/desert views and measured cost."
+    },
+    {
+      "id": "RFU-HILLS-04",
+      "literal_readme_row": "- [ ] **RFU-HILLS-04** Improve the later Hills course pacing beyond the western town. Reason: the last half lacks memorable encounters and landmarks; part:01; dependencies: RFU-WILD-06, RFU-GROUND-02, Hills dressing and traffic; acceptance: distinct roadside beats through the desert without blocking the route or losing performance; verification: full-course human ride, station-by-station scene survey and matched release cost. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-fullcourse+matched-cost",
+      "evidence_boundary_and_next_action": "Explicit full-course human pacing/landmarks and cost; scenic3stage success does not fulfill all desert beats."
+    },
+    {
+      "id": "RFU-HILLS-05",
+      "literal_readme_row": "- [ ] **RFU-HILLS-05** Halve imported Hills city pedestrian density for the next playtest. Reason: latest feedback says the city pedestrian population pops too much; part:01; dependencies: RFU-HILLS-02 and source city slice placement; acceptance: retain a deterministic alternating half of authored city walkers while keeping crossings and collision for retained walkers, without changing Metropolis; verification: exact city pedestrian census, native street traversal and full-course balance review. This latest density request supersedes the earlier Hills-city count target in RFU-HILLS-02; confirm whether visible spawn distance also needs tuning. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "selection-semantics+human",
+      "evidence_boundary_and_next_action": "Actual54candidate14current selection not literal historical alternating half; current11ordinary+3crossings retained. Optional user density clarification unanswered: no blind population/parity change. Full-course balance review explicit."
+    },
+    {
+      "id": "RFU-TRAFFIC-03",
+      "literal_readme_row": "- [ ] **RFU-TRAFFIC-03** Make ordinary civilian cars encounter and pass slower Hills tractors and semitrailers. Reason: sparse same-direction starts leave cars trailing heavy vehicles without visible overtakes; part:01; dependencies: RFU-TRAF-01\u201304, HILLS-09 and solid traffic collision; acceptance: collision-clear starts lead to physical opposing-lane passes when oncoming motor traffic permits, with no teleport or collision exemption; verification: core horizon/abort rules, physical car/heavy and oncoming fixtures, native Hills fleet survey and human traffic review. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-overtake+human",
+      "evidence_boundary_and_next_action": "13actual civilian fixtures and fixed-opening6car views exist; visible actual ordinarycar/heavy opposing-lane pass and human traffic review are not inferred from those starts."
+    },
+    {
+      "id": "RFU-AI-09",
+      "literal_readme_row": "- [ ] **RFU-AI-09** Let rival riders choose any usable line across road, sidewalk and a narrow clear verge near buildings. Reason: an outbound lane gate still makes queues pile up; part: 01; dependencies: AI-QUEUE-02, physical road/sidewalk geometry; acceptance: no racer right-side restriction, no building/solid overlap, bidirectional and branch-aware passing with traffic collision checks; verification: pure planner and physical/native blocked-lane cases on Hills and Metropolis. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "physical-native-blockedlane",
+      "evidence_boundary_and_next_action": "No extra human/FPS prerequisite imported into this literal row. Shared free-line controls exist; need exact Hills+Metro blocked-lane evidence/current source bridge and classify persistent Metro stops before saying all usable lines succeed."
+    },
+    {
+      "id": "RFU-AI-10",
+      "literal_readme_row": "- [ ] **RFU-AI-10** Replace fixed racer/killer roles with racing and opportunistic nearby strikes. Reason: role pursuit causes two attackers to slow one another to a stop; part: 01; dependencies: RFU-AI-09 and existing combat contact rules; acceptance: all rivals keep race pace without a chase target, nearby eligible riders may be struck, no role label or permanent hostility; verification: pure decisions, attack-contact and native queue trace. Current policy: RFU-COMBAT-02 supersedes this historical role-free proposal with five persistent fighters; preserve this ID/history and the remaining full-race progress and balance gates. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "superseded-policy+fullrace",
+      "evidence_boundary_and_next_action": "Role-free policy superseded byCOMBAT02; never implement old role removal. Retain current full-race progress/balance gates/history."
+    },
+    {
+      "id": "RFU-AI-11",
+      "literal_readme_row": "- [ ] **RFU-AI-11** Choose a bounded fight-or-flee response after each confirmed hit. Reason: retaliation should depend on the incident rather than a fixed rider class; part: 01; dependencies: RFU-AI-10; acceptance: a deterministic, reproducible 50/50 incident decision, fight only within contact range, flee at race pace, no speed matching or stop cycle; verification: incident/replay tests and paired native queue/full-race checks. Current policy: RFU-COMBAT-02 supersedes universal 50/50 retaliation with confirmed nonfighter retaliation; preserve deterministic incident/replay and full-race balance acceptance. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "superseded-policy+fullrace",
+      "evidence_boundary_and_next_action": "Universal50/50 superseded byCOMBAT02 confirmed nonfighter retaliation; preserve deterministic incident/replay and paired full-race/queue gates."
+    },
+    {
+      "id": "RFU-SURF-01",
+      "literal_readme_row": "- [ ] **RFU-SURF-01** Give sand the strongest driveable-surface speed penalty. Reason: issue29 reports insufficient sand slowdown; part: 01; dependencies: shared handling/Surface contract; acceptance: lower matched-grade acceleration and sustained speed than asphalt, dirt, gravel and grass, with stronger coasting slowdown; verification: both physical adapters, same bike/input/grade, native authored terrain and player-feel review. [Implementation/evidence](docs/testing/sand-speed/REPORT.md). Integrated flat-grade adapter and exact-binary native functional checks pass; human feel and broader hardware/performance acceptance remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-feel",
+      "evidence_boundary_and_next_action": "Both-adapter flat matched surfaces/native authored terrain pass. Explicit player-feel remains, not a justification to retune accepted physics."
+    },
+    {
+      "id": "RFU-SURF-03",
+      "literal_readme_row": "- [ ] **RFU-SURF-03** Preserve predictable sand entry, exit and reverse. Reason: a hard speed clamp or excessive resistance can trap riders; part: 01; dependencies: RFU-SURF-01/02; acceptance: gradual energy loss, recoverable road pace, forward/reverse and AI traversal with accepted rigs unchanged; verification: adapter entry/exit/reverse regressions, native both-rig recovery and player-feel review. [Evidence](docs/testing/sand-speed/REPORT.md). Integrated adapter reverse/entry/exit/AI and both-rig native recovery checks pass; steep-uphill parking reverse and human feel remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "small-physical-coverage+human-feel",
+      "evidence_boundary_and_next_action": "Flat entry/exit/reverse and one Assisted shoulder8200 test exist; actual steep-grade parked reverse bothDynamic/Assisted is a specific missing technical control. Human feel remains afterward."
+    },
+    {
+      "id": "RFU-PERF-01",
+      "literal_readme_row": "- [ ] **RFU-PERF-01** Measure and reduce Hills and Metropolis loading. Reason: issue25 reports excessive startup; part:01; dependencies: existing course construction/readiness; acceptance: repeated cold/warm samples separating generation, assets, collision, construction and playable readiness, fewer measured seconds with unchanged content/collision; verification: stage profiles, matched native runs and geometry/recovery regressions. Controlled cold-asset/warm repeats and both-rig/map recovery pass; see docs/testing/issue25-performance/REPORT.md. Partial: [Hills projection index](docs/testing/issue25-projection/REPORT.md) reduces matched warm readiness 25.86\u21928.25s with identical structural survey fields; final combined native surveys pass. Full cold-boot/presentation timing, combined-source recovery and broader hardware remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-loading",
+      "evidence_boundary_and_next_action": "Historical matched warm improvement exists; current combined cold/warm stage separation/presentation readiness and source-bound recovery/cost still needed, not manufactured from cached startup."
+    },
+    {
+      "id": "RFU-PERF-04",
+      "literal_readme_row": "- [ ] **RFU-PERF-04** Evaluate offline baking/caching, streaming, instancing, culling and bounded simulation against measured bottlenecks. Reason: issue25 requests substantial performance improvements; part:01; dependencies: RFU-PERF-01/02 and preserved world/physics contracts; acceptance: measured gains without removing resident hazards, source identities or required content; verification: matched profiles, deterministic geometry/collision and long-route recovery/streaming checks. Partial: [bounded Hills route index](docs/testing/issue25-projection/REPORT.md) is a measured spatial-pruning step; broader offline-bake/streaming/instancing and long-route acceptance remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "matched-performance+longroute",
+      "evidence_boundary_and_next_action": "Spatial pruning is measured partial evidence; wider resident-hazard-preserving streaming/instancing/simulation gains require actual matched profiles/longroute proof."
+    },
+    {
+      "id": "RFU-AI-01",
+      "literal_readme_row": "- [ ] **RFU-AI-01** Seek overtaking opportunities and race progress around slow/stopped riders. Reason: issue26 follow-up reports stopped racer/killer queues; part: 01 (NPC/combat06/07 integration); dependencies: AI-10, AI-QUEUE-02, shared vehicle controls and performance baseline; acceptance: stopped-player followers must pass when a reachable route exists; verification: [rules, physical regressions and native decision receipts](docs/testing/issue26-racer-ai/REPORT.md). The city/guardrail-integrated branch passes 647 tests, strict checks, locked builds and a release Metropolis race with both recovery rigs. Avoidance-driven stops up to 33 sampled seconds, all-map lane behavior, quiet cost and human balance remain open. A bounded station-3040 follow-up traced a real oncoming car and an occupied rear merge; an outbound-refuge candidate reduced sampled Riding zero-plan stops 20\u219214 over matched 7,500-frame native windows, while rider 1/11 queues still occurred. Keep this requirement open; [paired receipts](docs/testing/issue26-racer-ai/native-queue-3040-after/README.md) remain partial. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-queue",
+      "evidence_boundary_and_next_action": "Stopped follower physical cases exist; old3040 measured improvement partial, later ordinary Metro stops need actual blocker/route interpretation, not blanket waiting/human relabel."
+    },
+    {
+      "id": "RFU-AI-02",
+      "literal_readme_row": "- [ ] **RFU-AI-02** Let racers and killers choose any physically drivable lane, including a clear opposite lane for passing, then merge back after a committed pass. Reason: issue26 follow-up reports stopped racer/killer queues; part: 01 (NPC/combat06/07 integration); dependencies: AI-10, AI-QUEUE-02, shared vehicle controls and performance baseline; acceptance: predict outbound/return clearance, yield to oncoming/rear obstacles and preserve collision; verification: [rules, physical regressions and native decision receipts](docs/testing/issue26-racer-ai/REPORT.md). The city/guardrail-integrated branch passes 647 tests, strict checks, locked builds and a release Metropolis race with both recovery rigs. Avoidance-driven stops up to 33 sampled seconds, all-map lane behavior, quiet cost and human balance remain open. A bounded station-3040 follow-up traced a real oncoming car and an occupied rear merge; an outbound-refuge candidate reduced sampled Riding zero-plan stops 20\u219214 over matched 7,500-frame native windows, while rider 1/11 queues still occurred. Keep this requirement open; [paired receipts](docs/testing/issue26-racer-ai/native-queue-3040-after/README.md) remain partial. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-queue",
+      "evidence_boundary_and_next_action": "Outbound/return physical controls exist; actual committed merge/oncoming/rear safety in persistent queues remains partial."
+    },
+    {
+      "id": "RFU-AI-06",
+      "literal_readme_row": "- [ ] **RFU-AI-06** Remove mutual-killer braking and multi-rider combat queues. Reason: issue26 follow-up reports stopped racer/killer queues; part: 01 (NPC/combat06/07 integration); dependencies: AI-10, AI-QUEUE-02, shared vehicle controls and performance baseline; acceptance: bounded progress in passable scenarios and legitimate yielding in sealed corridors; verification: [rules, physical regressions and native decision receipts](docs/testing/issue26-racer-ai/REPORT.md). The city/guardrail-integrated branch passes 647 tests, strict checks, locked builds and a release Metropolis race with both recovery rigs. Avoidance-driven stops up to 33 sampled seconds, all-map lane behavior, quiet cost and human balance remain open. A bounded station-3040 follow-up traced a real oncoming car and an occupied rear merge; an outbound-refuge candidate reduced sampled Riding zero-plan stops 20\u219214 over matched 7,500-frame native windows, while rider 1/11 queues still occurred. Keep this requirement open; [paired receipts](docs/testing/issue26-racer-ai/native-queue-3040-after/README.md) remain partial. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "active-combat-queue-proof",
+      "evidence_boundary_and_next_action": "Pure locomotion queues and complementary escape matrix are real positives; do not substitute combat-disabled queues for all active retaliation/mutual combat progress. Current full-race queues remain unclassified."
+    },
+    {
+      "id": "RFU-AI-08",
+      "literal_readme_row": "- [ ] **RFU-AI-08** Add reproducible scenario and decision receipts. Reason: issue26 follow-up reports stopped racer/killer queues; part: 01 (NPC/combat06/07 integration); dependencies: AI-10, AI-QUEUE-02, shared vehicle controls and performance baseline; acceptance: headless rules/physical cases plus native full-race and measured cost evidence; verification: [rules, physical regressions and native decision receipts](docs/testing/issue26-racer-ai/REPORT.md). The city/guardrail-integrated branch passes 647 tests, strict checks, locked builds and a release Metropolis race with both recovery rigs. Avoidance-driven stops up to 33 sampled seconds, all-map lane behavior, quiet cost and human balance remain open. A bounded station-3040 follow-up traced a real oncoming car and an occupied rear merge; an outbound-refuge candidate reduced sampled Riding zero-plan stops 20\u219214 over matched 7,500-frame native windows, while rider 1/11 queues still occurred. Keep this requirement open; [paired receipts](docs/testing/issue26-racer-ai/native-queue-3040-after/README.md) remain partial. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-fullrace+measured-cost",
+      "evidence_boundary_and_next_action": "Reproducible reports/physical cases implemented; explicit full-race and measured cost evidence still incomplete. More report schemas would not close it."
+    },
+    {
+      "id": "AI-QUEUE-02",
+      "literal_readme_row": "- [ ] **AI-QUEUE-02** Resolve multi-rider slow queues with safe committed overtakes and escape from blocked approaches. Reason: user observes racers piling up despite the earlier single-queue fix; part: 01; dependencies: traffic avoidance and shared vehicle controls; acceptance: multiple rivals make progress around slower traffic when a reachable gap exists, without entering sidewalks or bypassing collision; verification: deterministic multi-rider physical regression and native queue observation. Implemented; four-rider physical regressions pass, dedicated rendered queue/human balance review remains open. Civilian circular-wait correction and verification are tracked in [traffic stall follow-up](docs/testing/traffic-stall/README.md); legitimate obstacle yielding is retained. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native-queue-review",
+      "evidence_boundary_and_next_action": "Four-rider physical and Hills escape complementary native cases pass; dedicated current multi-rider slow-traffic/committed-pass observation needed. Do not broaden to arbitrary human gate beyond its retained review clause."
+    },
+    {
+      "id": "CAST-AI-01",
+      "literal_readme_row": "- [ ] **CAST-AI-01** Use the approved portrait cast for race names, description-based equipment and distinct driving/combat traits. Reason: dossiers and race opponents were disconnected; part: 01; dependencies: AI-12, WEAPON-MODELS-01; acceptance: stable save IDs, fourteen distinct active opponents with matching dossier names/loadouts, bounded lane decisions, safe reverse recovery and obstacle-aware mounted/on-foot escapes; verification: cast/core tests, real dynamic reverse fixtures and native races; human balance remains open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "native+human-balance",
+      "evidence_boundary_and_next_action": "Stable validated cast/equipment/traits/real reverse/escape implementation exists; human balance explicitly remains, current queues/foot escapes cannot be certified by metadata."
+    },
+    {
+      "id": "AI-NORMAL-01",
+      "literal_readme_row": "- [ ] **AI-NORMAL-01** Validate the Medium comeback window and comparative Hard pace. Reason: one early crash can end a player\u2019s chance of catching the field; part: 01; dependencies: AI-PACE-01, AI-11 and saved settings; acceptance: default Medium and selectable Hard, reproducible post-remount gain and practical comeback on full courses; verification: preset, physical race fixture and human race evidence in the [balance report](docs/testing/normal-impact-audio/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-balance",
+      "evidence_boundary_and_next_action": "Medium/Hard settings and physical comeback controls exist; practical full-course comeback requires actual human race evidence."
+    },
+    {
+      "id": "AI-11",
+      "literal_readme_row": "- [ ] **AI-11** Review full-race role-free rider balance with human playtests. Reason: the new nearby-strike and incident fight-or-flee policy supersedes permanent racer/killer roles but does not yet establish fair aggression; part: 01; dependencies: RFU-AI-09/10/11 and historical AI-10; acceptance: completed races on both branches with visible free-line overtaking, readable nearby threats, practical escapes/recovery, no unavoidable spawn pileup and user-approved difficulty; verification: recorded human races and tuning feedback with crash/attack counts. Current policy: RFU-COMBAT-02 supersedes the historical role-free proposal; five persistent fighters remain selected, with full-race threat/recovery/difficulty acceptance open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-user-approval",
+      "evidence_boundary_and_next_action": "Explicit recorded human races and user-approved difficulty; role policy superseded but acceptance not automatically passed."
+    },
+    {
+      "id": "CRASHREF-004",
+      "literal_readme_row": "- [ ] **CRASHREF-004** Extend original-crash coverage and establish trajectory parity before changing the default. Reason: native 2.5D geometry, other callers and post-entry laws exceed the first 3D comparison; part: 01; dependencies: CRASHREF-001\u2013003, retail trajectory fixtures and explicit gameplay review; acceptance: low/static object, combat, downed-body/traction/wall caller routing, original condition/regeneration tables, pair ordering/reciprocal traffic response, and justified native-vs-Rapier bounce/drag trajectories documented and tested; verification: reproducible original-vs-modern traces, multi-rider contact/energy/recovery scenes and user comparison. Current comparison boundaries remain explicit in [research](docs/research/ORIGINAL_CRASH_CALCULATIONS.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "reference-trajectory+user-comparison",
+      "evidence_boundary_and_next_action": "Bounded research V201007 is closed separately; entire routing/reciprocal/postentry trajectory matrix and user comparison remain."
+    },
+    {
+      "id": "V2-01-005",
+      "literal_readme_row": "- [ ] **V2-01-005** Design and implement measured vehicle-impact and over-car crash responses. Partial: bounded tick/entity contact observations record both pre-solver world velocities, normal closing speed, rear/oncoming/side/grazing/stopped approach and solid collider height. Existing dissipative entry/CCD remain; measured over-car trajectories, bounded nose-down/vault response and user acceptance remain open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "implementation-trajectory+user",
+      "evidence_boundary_and_next_action": "Measured contacts integrated; bounded over-car nose-down/vault response/trajectories and user acceptance not implemented/approved merely by research."
+    },
+    {
+      "id": "V2-01-006",
+      "literal_readme_row": "- [ ] **V2-01-006** Add a combat knockoff loss-of-balance sequence. Partial: the default velocity-muscle path already performs mounted away-from-hit swerve/countersteer, three-hit release, seated-pose continuity and protective arms. Solid wall/vehicle contacts at \u22651m/s normal closing now interrupt either mounted phase without added launch or a new ordinary-riding threshold; both sides/phases and baseline are regression-tested. Full obstacle/terrain/multi-rider matrix, release velocity/pose trajectory measurements and recorded user gameplay approval remain open. [Audit and evidence](docs/testing/part01-runtime/README.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "trajectory-matrix+user",
+      "evidence_boundary_and_next_action": "Swerve/countersteer/release/contact interruption implemented; obstacle/terrain/multirider trajectory matrix and recorded user gameplay approval explicitly open."
+    },
+    {
+      "id": "V2-01-008",
+      "literal_readme_row": "- [ ] **V2-01-008** Exit gate: accept corrections before authoring motion. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-exit-gate",
+      "evidence_boundary_and_next_action": "Exit acceptance of corrections remains; closing research/support does not close full correction milestone."
+    },
+    {
+      "id": "P03-010",
+      "literal_readme_row": "- [ ] **P03-010** Run a ten-minute aggressive-turning soak without NaNs/tunneling/unexplained flips; record at least ten test rides and controller feedback. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "soak+human-rides;controller-waived",
+      "evidence_boundary_and_next_action": "Aggressive-turning soak and ten actual rides remain distinct from automated short fixtures. Only real controller-feedback portion user-waived."
+    },
+    {
+      "id": "P03-011",
+      "literal_readme_row": "- [ ] **P03-011** **Exit gate:** three presets feel distinct, a beginner can finish, and handling is fun and stable with placeholder art. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-beginner-feel",
+      "evidence_boundary_and_next_action": "Three distinct presets/beginner finish/fun/stability explicit external experience; cannot automate approval."
+    },
+    {
+      "id": "P03-020",
+      "literal_readme_row": "- [ ] **P03-020** Reproduce and numerically verify the entire reference handling, including original bike specs, drive/brake ramps, gear thresholds, nitro charges, surface tables and fixed-point effects. Verified local-disc calibration tables are available; complete numerical calibration and source reuse permission remain unresolved. See [precise remaining work](docs/research/ROAD_RASH_HANDLING.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "entire-reference-calibration+permission",
+      "evidence_boundary_and_next_action": "840calibration checks and bounded comparison are partial. Entire numerical reference behavior and stated source permission remain unresolved."
+    },
+    {
+      "id": "P04-004",
+      "literal_readme_row": "- [ ] **P04-004** Drive camera motion from interpolated fixed-step poses; verify no jitter at 120-144 Hz and readability through tight turns, impacts, and jumps. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-physical-refresh",
+      "evidence_boundary_and_next_action": "V3jump120/144 passes15s/480PNGeach and earlier4turn/impact passes are scoped software-clock evidence. Physical120\u2013144Hz no-jitter/readability human review remains unclaimed."
+    },
+    {
+      "id": "P04-008",
+      "literal_readme_row": "- [ ] **P04-008** Validate camera clipping, both input devices, comfort-setting persistence, and responsive handling with an external tester. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "external-tester;controller-waived",
+      "evidence_boundary_and_next_action": "Camera clipping/persistence/software input exist; explicit external tester comfort/responsiveness still required. Only controller hardware portion waived."
+    },
+    {
+      "id": "P04-009",
+      "literal_readme_row": "- [ ] **P04-009** **Exit gate:** riding is fast, comfortable, responsive, and finishable with keyboard and gamepad without unintended auto steering. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "human-comfort-finish;controller-waived",
+      "evidence_boundary_and_next_action": "Keyboard fast/comfortable/responsive/finishable exit approval remains; gamepad test waiver does not approve keyboard feel."
+    },
+    {
+      "id": "P04-014",
+      "literal_readme_row": "- [ ] **P04-014** Verify the default mapping for the OS-discovered controller that Gilrs reports as unmapped; exercise real buttons/axes and add a licensed mapping only if needed. Evidence: [native receipt](docs/testing/PART_04.md); physical mapping acceptance remains open. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+      "remaining_gate_class": "waived-controller-only",
+      "evidence_boundary_and_next_action": "Explicitly excluded current physical-controller-only test; preserve unchecked ID/history, not claim a test pass."
+    }
+  ]
+}

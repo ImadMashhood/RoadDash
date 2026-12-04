@@ -1,0 +1,16 @@
+{
+  "source_commit": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+  "source_manifest_sha256": "06e7e86aeb747be3b5fde913f2fadab03082a0b2002f1eb7bd4f4d51412a5227",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/sealed-road-dash",
+  "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+  "source_checks": [
+    "prepared before sealed launch",
+    "verified unchanged between cases",
+    "verified unchanged after both cases"
+  ],
+  "source_unchanged": true,
+  "binary_unchanged": true,
+  "runner_sha256": "afa8074bd2ad71a74b1952bfbe9e527829d417650d236bdbaa6fc041be5e3e15",
+  "captured_utc": "2026-12-03T08:11:34.778500+00:00",
+  "limits": "Source hashes paired with required build logs; no compiler cryptographic attestation or full-state determinism claim."
+}

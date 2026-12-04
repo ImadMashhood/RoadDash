@@ -1,0 +1,24 @@
+{
+  "status": "prepared sourceonly, no Cargo/native; rootfull12exclusive",
+  "source_manifest_sha256": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "source_files": 1214,
+  "Root_fork_files_verified": 832,
+  "original_e877_source_still_unchanged": true,
+  "new_Rust_tests": "UNRUN, expected9privatecamera",
+  "checks": "singlefilefmt+Python syntax PASS;3mockcontrolsPASS/no actualprocess or signal",
+  "files": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/source-receipt.json": "29d5bb21c78157014a8b6544077138a3a45a3581aafd8ea2aef4ad9751084afa",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/apply-receipt.json": "f9abace22625c48e79246f2ecd3ab151733bc9ea339f2e08ec370db3fca71ea5",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/validate_run.py": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/focus_audit.py": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/review_frames.py": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/run_two_profile_cases.py": "48c71cf09a95a256f44a5c7ceba4169ed24e98ae40507c6031a3fd25b90062e4",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/runner-provenance.json": "4bc8430d10a3407d8f1960739061782707dbb0b7ba8490c977e551b0fbce9fc9",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/test_runner.py": "8be640efb71c001463575b0484d751df38ce68183f844535005470949b9ea58f",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/runner-mock-controls.txt": "b77b3eecbb8b58408bbf2c56825f5a7e1c3ea451dc9b20633ade6ed8a8a1e8e9",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/prelanding-baselines.json": "baaf92bc99ed5242216c62baf530eec872318dc075c720e7e33c46a4158e3649",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/compare_prelanding.py": "eebab843cd342c4047ca24a30350d55f283cdf588c0a9a1119ae88f6ab7802da",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/PLAN.md": "491f18090b8baa09a4a9d79c3568a8bee9a0c9b5d81517c3adb7457f3d799469"
+  },
+  "new_actual_negative_packet": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/camera-jump-e877"
+}

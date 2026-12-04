@@ -1,0 +1,283 @@
+{
+  "source_commit_prefix": "7ef29fc3",
+  "read_only_review": true,
+  "native_execution_by_reviewer": false,
+  "accepted_case_count": 8,
+  "exact_images_seen": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit120-default/human-contact-3.png",
+      "sha256_from_receipt": "5ed049e990f60fc47233cf948d67786c49cb75f573b76d4e65f1e4b2b25e58d0",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-baseline/human-contact-3.png",
+      "sha256_from_receipt": "a8ba0f0522205e51aef906c42022f2f0ea4fd636d3bb80cbe2273ee5459d6ada",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-1.png",
+      "sha256_from_receipt": "860728ba825c85d2e7254dcbd5354054cb3e1fd7b90a34c9380d9fed078a9ec4",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-2.png",
+      "sha256_from_receipt": "f13a4834185ea115081a0c382564079658a773b9674d816aea8d1c7328d26840",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3-7ef29fc3-human-hit60-default/human-contact-3.png",
+      "sha256_from_receipt": "2717f6e7883e29b0a5f7e8baab93c35aea836f181fee241af61dacb98e63d231",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-hit120baseline-human-hit120-baseline/human-contact-3.png",
+      "sha256_from_receipt": "84e22c21a816834ce5dd6af8f238942f65ba239fc87f4a43f8e2dee41abe3e8b",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120baseline-human-near120-baseline/human-contact-3.png",
+      "sha256_from_receipt": "92a173a461357db939f6b0abbf16ffe48ec706cdf91f1506e3c4156d5e67016e",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near120default-human-near120-default/human-contact-3.png",
+      "sha256_from_receipt": "f03dff14fe50614eba38caeb6a5f10eda1b6758195597121fce3ebcc1013239f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60baseline-human-near60-baseline/human-contact-3.png",
+      "sha256_from_receipt": "bfa6c811cf23eb94235f8901d1eb1b4ceb088b8b44049a99b9afd68daf60adb5",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-1.png",
+      "sha256_from_receipt": "2fcca9148d5bbf7e73e890bbeefc1bc02109ae543932a62779a1a7440f7dfc26",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-2.png",
+      "sha256_from_receipt": "5a40b512491f856845cefb0cc27a7c858cecffd6679af2e1ef6c9c5f72bf318e",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-near60default-human-near60-default/human-contact-3.png",
+      "sha256_from_receipt": "40e75aaa926928bc3fc8067ea19078983a8401f0018314383a965900a81f4029",
+      "actual_image_viewed": true
+    }
+  ],
+  "cases": [
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit120-default-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit120-default-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": false,
+        "initial_speed_mps": 33.333335876464844,
+        "walked_m": 0.3199746012687683,
+        "knockdowns": 1,
+        "parts": 16,
+        "foreign_count": 0,
+        "actual_supported_ticks": 17,
+        "near_approach_ticks": 0,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": -0.006598520092666149,
+        "swept_clearance_upper_m": 0.0,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 1,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": true
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-baseline-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-baseline-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": false,
+        "initial_speed_mps": 16.666667938232422,
+        "walked_m": 0.6600226163864136,
+        "knockdowns": 1,
+        "parts": 11,
+        "foreign_count": 0,
+        "actual_supported_ticks": 34,
+        "near_approach_ticks": 0,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": -0.0043408521451056,
+        "swept_clearance_upper_m": 0.0,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 1,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": true
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-default-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3-7ef29fc3-native14/human-hit60-default-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": false,
+        "initial_speed_mps": 16.666667938232422,
+        "walked_m": 0.6600226163864136,
+        "knockdowns": 1,
+        "parts": 16,
+        "foreign_count": 0,
+        "actual_supported_ticks": 34,
+        "near_approach_ticks": 0,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": -0.0043318141251802444,
+        "swept_clearance_upper_m": 0.0,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 1,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": true
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-hit120baseline-native14/human-hit120-baseline-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-hit120baseline-native14/human-hit120-baseline-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": false,
+        "initial_speed_mps": 33.333335876464844,
+        "walked_m": 0.3199746012687683,
+        "knockdowns": 1,
+        "parts": 11,
+        "foreign_count": 0,
+        "actual_supported_ticks": 17,
+        "near_approach_ticks": 0,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": -0.005824638064950705,
+        "swept_clearance_upper_m": 0.0,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 1,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": true
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120baseline-native14/human-near120-baseline-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120baseline-native14/human-near120-baseline-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": true,
+        "initial_speed_mps": 33.333335876464844,
+        "walked_m": 0.6999762058258057,
+        "knockdowns": 0,
+        "parts": null,
+        "foreign_count": 0,
+        "actual_supported_ticks": 35,
+        "near_approach_ticks": 9,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": 1.939790964126587,
+        "swept_clearance_upper_m": 1.948533535003662,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 0,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": false
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120default-native14/human-near120-default-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near120default-native14/human-near120-default-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": true,
+        "initial_speed_mps": 33.333335876464844,
+        "walked_m": 0.6999762058258057,
+        "knockdowns": 0,
+        "parts": null,
+        "foreign_count": 0,
+        "actual_supported_ticks": 35,
+        "near_approach_ticks": 9,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": 1.9395568370819092,
+        "swept_clearance_upper_m": 1.9482909440994263,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 0,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": false
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60baseline-native14/human-near60-baseline-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60baseline-native14/human-near60-baseline-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": true,
+        "initial_speed_mps": 16.666667938232422,
+        "walked_m": 1.2000113725662231,
+        "knockdowns": 0,
+        "parts": null,
+        "foreign_count": 0,
+        "actual_supported_ticks": 60,
+        "near_approach_ticks": 19,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": 1.911953330039978,
+        "swept_clearance_upper_m": 1.9162684679031372,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 0,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": false
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60default-native14/human-near60-default-human-contact-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-near60default-native14/human-near60-default-receipt.json",
+      "receipt_passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "values": {
+        "passed": true,
+        "near_miss": true,
+        "initial_speed_mps": 16.666667938232422,
+        "walked_m": 1.2000113725662231,
+        "knockdowns": 0,
+        "parts": null,
+        "foreign_count": 0,
+        "actual_supported_ticks": 60,
+        "near_approach_ticks": 19,
+        "near_approach_supported": true,
+        "swept_clearance_lower_m": 1.9119901657104492,
+        "swept_clearance_upper_m": 1.916306495666504,
+        "production_npc_hit_messages": 0,
+        "production_collision_events": 0,
+        "production_swept_events": 0,
+        "current_batch_live_at_measurement_end": false
+      }
+    }
+  ],
+  "visual_findings": [
+    "All four hit final frames show rider and pedestrian falling with WIPED OUT text.",
+    "All four near final frames show mounted rider and 100/100 HUD; pedestrian is behind camera/out of frame by then.",
+    "Near60 default frames1/2 show an upright walking pedestrian ahead-left, then at the left image edge after passing.",
+    "Hit60 default frame1 target is occluded behind rider; frame2 shows WIPED OUT onset, so those approach images alone cannot establish visible pre-impact target."
+  ],
+  "limits": [
+    "Only these12 still images were personally viewed; decoded PNG checks for other images are runner evidence, not a manual viewing claim.",
+    "Actual walking distances and full-segment near clearance come from authoritative sampled/query reports; still frames alone do not measure speed, contact timing or continuous animation.",
+    "Four hit scenes report production_npc_hit_messages=0; actual production collision_events=1 and knockdown=1 provide the recorded pair witness.",
+    "The original wrapper external SIGTERM15 during fourth startup remains an interrupted uncompleted launch, separately retained; accepted hit120 baseline is the independent continuation.",
+    "Synthetic isolated one-time setup; no ordinary-race, performance, hardware, art acceptance or human playtest claim."
+  ]
+}

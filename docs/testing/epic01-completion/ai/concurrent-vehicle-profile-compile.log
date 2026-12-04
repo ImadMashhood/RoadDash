@@ -1,0 +1,44 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0615]: attempted to take value of method `center` on type `bevy::bevy_shape::Aabb3d`
+   --> src/vehicle_profiles.rs:247:44
+    |
+247 |                 let lo = Vec3::from(bounds.center - bounds.half_extents);
+    |                                            ^^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+247 |                 let lo = Vec3::from(bounds.center() - bounds.half_extents);
+    |                                                  ++
+
+error[E0609]: no field `half_extents` on type `bevy::bevy_shape::Aabb3d`
+   --> src/vehicle_profiles.rs:247:60
+    |
+247 |                 let lo = Vec3::from(bounds.center - bounds.half_extents);
+    |                                                            ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `min`, `max`
+
+error[E0615]: attempted to take value of method `center` on type `bevy::bevy_shape::Aabb3d`
+   --> src/vehicle_profiles.rs:248:44
+    |
+248 |                 let hi = Vec3::from(bounds.center + bounds.half_extents);
+    |                                            ^^^^^^ method, not a field
+    |
+help: use parentheses to call the method
+    |
+248 |                 let hi = Vec3::from(bounds.center() + bounds.half_extents);
+    |                                                  ++
+
+error[E0609]: no field `half_extents` on type `bevy::bevy_shape::Aabb3d`
+   --> src/vehicle_profiles.rs:248:60
+    |
+248 |                 let hi = Vec3::from(bounds.center + bounds.half_extents);
+    |                                                            ^^^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `min`, `max`
+
+Some errors have detailed explanations: E0609, E0615.
+For more information about an error, try `rustc --explain E0609`.
+error: could not compile `road-dash` (lib test) due to 4 previous errors

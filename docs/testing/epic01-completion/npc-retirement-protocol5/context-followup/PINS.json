@@ -1,0 +1,7 @@
+{
+  "base_candidate_sha256": "9f08a049b65fedf88940da34214b0341c92fab332346ae7c49e19495e647bfbf",
+  "followup_sha256": "6ded5c3669a968c1be7f0393cd11b47453dbdb7e1864fd46579d31cc514177ad",
+  "patch_sha256": "01386f82acfb48040b00e366df5b3039a22a12638641b580ab98d71ffa4b9e91",
+  "main_matches_candidate_before_patch": true,
+  "status": "privateNPC-onlydelta,rustfmtparsed,noCargo/test/native"
+}

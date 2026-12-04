@@ -1,0 +1,17 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/outcomes-road-dash",
+  "binary_sha256": "be2460bdfcdffc25253c40ac591f5076b0d631bc22befa576dbcccc97425742d",
+  "build_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release"
+  ],
+  "build_receipt": "followup-continuation-checks/checks.json",
+  "source_manifest_sha256": "07dfd38d639c01dc68d2965d067ff1c6fc162319c792ab048cd83cd903758221",
+  "source_file_count": 744,
+  "build_git_head_before": "0d08957b66ab04c46fb6a7ba55a77bd09b9782a2",
+  "build_working_tree_manifest": "followup-continuation-checks/checks.json",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "limits": "Source bytes were checked before/after required commands. This is a build receipt, not a formal compiler attestation or a native/hardware/performance pass. #68 remains enabled and failed."
+}

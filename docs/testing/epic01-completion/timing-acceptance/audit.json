@@ -1,0 +1,506 @@
+{
+  "read_only": true,
+  "new_native_or_cargo_executions": 0,
+  "requirement": "RACE-TIMING-LINES-01",
+  "exact_original_cases": [
+    "hills0",
+    "hills1",
+    "metro0",
+    "metro1",
+    "valley0",
+    "city0"
+  ],
+  "literal_readme_row": "- [ ] **RACE-TIMING-LINES-01** Use decorated timing lines and preserve solid braking run-out. Reason: intermediate gates invalidated Hills finishes and completed bikes ghosted; part: 01; dependencies: RACE-FINISH-01 and current finish awards; acceptance: each built-in point-to-point course finishes from either valid route after crossing the start, with retained time, place and solid bike braking; verification: timing, rear contact and native smoke. [Evidence](docs/testing/hills-race-polish-and-planning/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+  "source_blob_equivalence": {
+    "src/track.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "4893ff3331e12fc2cddcfad77b014d1e7266f789",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "4893ff3331e12fc2cddcfad77b014d1e7266f789",
+      "3354d6e3": "4893ff3331e12fc2cddcfad77b014d1e7266f789",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "src/game/racing.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "765f64eb134ef788d1ca14a4a13bc5f43752904e",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "765f64eb134ef788d1ca14a4a13bc5f43752904e",
+      "3354d6e3": "765f64eb134ef788d1ca14a4a13bc5f43752904e",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "src/game/driving.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "1e4a63f22ed365d075f21dd4f7097343bfd19a89",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "1e4a63f22ed365d075f21dd4f7097343bfd19a89",
+      "3354d6e3": "1e4a63f22ed365d075f21dd4f7097343bfd19a89",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "src/vehicle.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "f09e1b0e73455e3dc941281855ad5769b9aa77df",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "f09e1b0e73455e3dc941281855ad5769b9aa77df",
+      "3354d6e3": "f09e1b0e73455e3dc941281855ad5769b9aa77df",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "src/authority.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "03ca9157ecb82b8aa3bdba73a169c35a78bdbe4d",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "03ca9157ecb82b8aa3bdba73a169c35a78bdbe4d",
+      "3354d6e3": "03ca9157ecb82b8aa3bdba73a169c35a78bdbe4d",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "src/course_lines.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "21dfdb8241002e0c0f46aa4b9d275ddbad58c655",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "21dfdb8241002e0c0f46aa4b9d275ddbad58c655",
+      "3354d6e3": "21dfdb8241002e0c0f46aa4b9d275ddbad58c655",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "crates/rr_core/src/race.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "540b90ca37dcbb03cf329feb60e53591e6fc0410",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "540b90ca37dcbb03cf329feb60e53591e6fc0410",
+      "3354d6e3": "540b90ca37dcbb03cf329feb60e53591e6fc0410",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "crates/rr_core/src/events.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "c1795db816c6ba58594e2e3ce2cfa636902902d8",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "c1795db816c6ba58594e2e3ce2cfa636902902d8",
+      "3354d6e3": "c1795db816c6ba58594e2e3ce2cfa636902902d8",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "content": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "7c2b61db19415d7764ea4c2c7577ef0b30323b59",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "7c2b61db19415d7764ea4c2c7577ef0b30323b59",
+      "3354d6e3": "7c2b61db19415d7764ea4c2c7577ef0b30323b59",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "content/tracks": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "9c560b5554d511f1c8f2805423da25fc9726421b",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "9c560b5554d511f1c8f2805423da25fc9726421b",
+      "3354d6e3": "9c560b5554d511f1c8f2805423da25fc9726421b",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "content/world": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "32af63048a098c5a1bbde6ed313d6e3c9eb129aa",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "32af63048a098c5a1bbde6ed313d6e3c9eb129aa",
+      "3354d6e3": "32af63048a098c5a1bbde6ed313d6e3c9eb129aa",
+      "all_three_equal": true,
+      "b785_to3354_equal": true
+    },
+    "Cargo.toml": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "2bbf29ee998a9f94e1ec8f82f0daf629df7b7c3f",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "633db32ad655514ae3afe56c633c06b24192ba23",
+      "3354d6e3": "633db32ad655514ae3afe56c633c06b24192ba23",
+      "all_three_equal": false,
+      "b785_to3354_equal": true
+    },
+    "Cargo.lock": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "50f5459ec073de6d3d823f4ca892af3451a217e9",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "4328329200d13b39de86685c7b35857e9331827c",
+      "3354d6e3": "4328329200d13b39de86685c7b35857e9331827c",
+      "all_three_equal": false,
+      "b785_to3354_equal": true
+    },
+    "src/recovery.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "33aa8a71a82e949023746e706a2019da0de205f9",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "ee6702a237df0071eabb12d89965fae9a460dea9",
+      "3354d6e3": "8f5077f9bc38798f7441259b166204c230a02930",
+      "all_three_equal": false,
+      "b785_to3354_equal": false
+    },
+    "src/biomechanics/mod.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "7be64827cbd6ed342b8ed939c3688d9ca3f4dda2",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "894bcf4a9ec8c25fb58abd778e3d664f3b6a7853",
+      "3354d6e3": "86df7764f6f4a942123c061be2495ea621a9ad3d",
+      "all_three_equal": false,
+      "b785_to3354_equal": false
+    },
+    "src/world_gen/hills/geometry.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "25164925ccc1b71b3e9c419b130d515dc943c43b",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "25164925ccc1b71b3e9c419b130d515dc943c43b",
+      "3354d6e3": "5e75bdb616bde22d53e08a1b9c0feaff9711584a",
+      "all_three_equal": false,
+      "b785_to3354_equal": false
+    },
+    "src/world_gen/metropolis/geometry.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "eb2795779add121d0de61a21300b5bf2df156daa",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "e19308611287ac66ad50d02063a2bb42259891ea",
+      "3354d6e3": "e19308611287ac66ad50d02063a2bb42259891ea",
+      "all_three_equal": false,
+      "b785_to3354_equal": true
+    },
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "68e496f85be8db7770d5bbabad332609e4de2328",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "4e2d43cab8bb733fa69e07d9cc5be1e4782cc77b",
+      "3354d6e3": "4e2d43cab8bb733fa69e07d9cc5be1e4782cc77b",
+      "all_three_equal": false,
+      "b785_to3354_equal": true
+    },
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/context/mod.rs": {
+      "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "af938a8756405acf4f7745ad2e390d51b63d1290",
+      "b785f4a405185fd367dba3ecf5117c732fb2f96b": "5b119f5e753a37da15d67b6adeef0c76a15d14b3",
+      "3354d6e3": "5b119f5e753a37da15d67b6adeef0c76a15d14b3",
+      "all_three_equal": false,
+      "b785_to3354_equal": true
+    }
+  },
+  "timing_validator_sha256": {
+    "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "98aa40a1c591a35b4048144d6002d58e231b3c41a503edb5a504fa317fa00d5e",
+    "b785f4a405185fd367dba3ecf5117c732fb2f96b": "98aa40a1c591a35b4048144d6002d58e231b3c41a503edb5a504fa317fa00d5e",
+    "3354d6e3": "98aa40a1c591a35b4048144d6002d58e231b3c41a503edb5a504fa317fa00d5e"
+  },
+  "same_timing_validator": true,
+  "TimingProof_observe_impl_sha256": {
+    "3ffb711141a6604fb578c6b209ae23ecdcdc5b52": "77798ac474389a6c2db9ac47896ee24f063a74a9238ea65387675e8d34d507bc",
+    "b785f4a405185fd367dba3ecf5117c732fb2f96b": "77798ac474389a6c2db9ac47896ee24f063a74a9238ea65387675e8d34d507bc",
+    "3354d6e3": "77798ac474389a6c2db9ac47896ee24f063a74a9238ea65387675e8d34d507bc"
+  },
+  "same_TimingProof_impl": true,
+  "five_historical_passes_and_retained_failure": [
+    {
+      "case": "hills-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-hills0-quiet-sequence/hills-route0-timing-racer-ai.json",
+      "raw_report_sha256": "ef144df3ace799a61a9efb83f627c27f659a2d64676aef92ef0d3307a156405c",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 367.23779296875,
+        "on_foot": false,
+        "place": 7,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 114,
+          "tick": 22331
+        }
+      },
+      "proof": {
+        "finish_frame": 22219,
+        "finish_place": 7,
+        "finish_retained": true,
+        "finish_seconds": 367.23779296875,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 367.23779296875,
+          "on_foot": false,
+          "place": 7,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 114,
+            "tick": 22331
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 602
+      },
+      "frames": 22438,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 426.5008428879664
+    },
+    {
+      "case": "hills-route1-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/hills-route1-timing-racer-ai.json",
+      "raw_report_sha256": "133da49315769263023e04df46c6b2a6dceb445d2628acfe407c2980b1241035",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 332.82952880859375,
+        "on_foot": false,
+        "place": 7,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 102,
+          "tick": 20302
+        }
+      },
+      "proof": {
+        "finish_frame": 20154,
+        "finish_place": 7,
+        "finish_retained": true,
+        "finish_seconds": 332.82952880859375,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 332.82952880859375,
+          "on_foot": false,
+          "place": 7,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 102,
+            "tick": 20302
+          }
+        },
+        "route": 1,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 616
+      },
+      "frames": 20373,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 373.09116219199495
+    },
+    {
+      "case": "metro-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/metro-route0-timing-racer-ai.json",
+      "raw_report_sha256": "f156c3a9e1dfac478d127ff37360594add92aed74f285e1d85d73f4ddb6802a1",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": false,
+      "original_semantic_failures": [
+        "ordinary_engagement_missing"
+      ],
+      "official": {
+        "elapsed_seconds": 322.43206787109375,
+        "on_foot": false,
+        "place": 11,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 87,
+          "tick": 19700
+        }
+      },
+      "proof": {
+        "finish_frame": 19530,
+        "finish_place": 11,
+        "finish_retained": true,
+        "finish_seconds": 322.43206787109375,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 322.43206787109375,
+          "on_foot": false,
+          "place": 11,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 87,
+            "tick": 19700
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 744
+      },
+      "frames": 19754,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 558.6926905
+    },
+    {
+      "case": "metro-route1-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-continuation-quiet-sequence/metro-route1-timing-racer-ai.json",
+      "raw_report_sha256": "045ab2df1a223c7a42de4adfed7893544dd2a2a778fdfadc7c49dfc2f0e46561",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": false,
+      "original_timing_contract_passed": false,
+      "original_combined_wrapper_passed": false,
+      "original_semantic_failures": [
+        "process_exit_1",
+        "raw_authoritative_timing_proof_invalid_or_incomplete",
+        "runner_timing_proof_incomplete",
+        "authoritative_required_proof_incomplete",
+        "authoritative_wasted_exit_reason",
+        "authoritative_slot_zero_wasted_sample",
+        "ordinary_window_incomplete_without_natural_finish"
+      ],
+      "official": null,
+      "proof": {
+        "finish_frame": null,
+        "finish_place": null,
+        "finish_retained": false,
+        "finish_seconds": null,
+        "maximum_rescues": 0,
+        "official_finish": null,
+        "route": null,
+        "runout_complete": false,
+        "solid_after_finish": false,
+        "start_frame": 765
+      },
+      "frames": 34391,
+      "exit_code": 1,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 999.8611608509673
+    },
+    {
+      "case": "valley-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-legacy-quiet-sequence/valley-route0-timing-racer-ai.json",
+      "raw_report_sha256": "f67bf8f069007f8114e35ccb848db728c1dbfffca8b6a00fd95f957e193731d3",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 227.3885955810547,
+        "on_foot": false,
+        "place": 12,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 48,
+          "tick": 13932
+        }
+      },
+      "proof": {
+        "finish_frame": 13826,
+        "finish_place": 12,
+        "finish_retained": true,
+        "finish_seconds": 227.3885955810547,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 227.3885955810547,
+          "on_foot": false,
+          "place": 12,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 48,
+            "tick": 13932
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 623
+      },
+      "frames": 13947,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 213.9102325279964
+    },
+    {
+      "case": "city-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-legacy-quiet-sequence/city-route0-timing-racer-ai.json",
+      "raw_report_sha256": "e69cf52d7ef33d69bb588f934822785d2252308dc421d74c37f9b805cb17757f",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 140.29319763183594,
+        "on_foot": false,
+        "place": 15,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 30,
+          "tick": 8798
+        }
+      },
+      "proof": {
+        "finish_frame": 8599,
+        "finish_place": 15,
+        "finish_retained": true,
+        "finish_seconds": 140.29319763183594,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 140.29319763183594,
+          "on_foot": false,
+          "place": 15,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 30,
+            "tick": 8798
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 597
+      },
+      "frames": 8720,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 257.2542705539963
+    }
+  ],
+  "newer_metro1": {
+    "case": "metro-route1-timing",
+    "historical_source": "b785f4a405185fd367dba3ecf5117c732fb2f96b",
+    "source_manifest_sha256": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+    "binary_sha256": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+    "execution": "docs/testing/epic01-completion/recovery-native/epic01-epic01-query-metro1-metro-route1-timing/execution.json",
+    "report": "docs/testing/issue26-racer-ai/epic01-epic01-query-metro1-metro-route1-timing/screenshots/racer-ai.json",
+    "raw_report_sha256": "cbfbbbaa761f1c54c3b2d01298d89374d532de06c8749955c2198b172daee528",
+    "current_exact_timing_validator_passes": true,
+    "strict_original_receipt_passes": true,
+    "execution_passed": true,
+    "proof": {
+      "finish_frame": 18693,
+      "finish_place": 6,
+      "finish_retained": true,
+      "finish_seconds": 318.4854736328125,
+      "maximum_rescues": 0,
+      "official_finish": {
+        "elapsed_seconds": 318.4854736328125,
+        "on_foot": false,
+        "place": 6,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 95,
+          "tick": 18846
+        }
+      },
+      "route": 1,
+      "runout_complete": true,
+      "solid_after_finish": true,
+      "start_frame": 744
+    },
+    "frames": 18879,
+    "functional_wall_seconds_historical": 528.5333951389184,
+    "before_after_hashes_equal": true
+  },
+  "current_tests": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "checks_status": "required_checks_passed",
+    "log": "docs/testing/epic01-completion/animal-world-integrated-checks-final/workspace.txt",
+    "log_sha256": "0391626dd0de086661076013012d577233782f71516134eae84f786f39cd69cd",
+    "named_tests": {
+      "track::tests::hills_finishes_on_either_route_without_intermediate_gates": true,
+      "game::tests::grid_starts_before_timing_line": true,
+      "game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result": true,
+      "game::tests::missing_the_start_stops_at_the_open_finish_without_payout_and_retry_resets_timing": true,
+      "game::tests::fast_rear_contact_ragdolls_victim_without_hopping_the_attacker": true,
+      "vehicle::tests::finished_bikes_brake_to_a_solid_stop": true,
+      "game::tests::finish_awards_results_once_and_button_starts_next_race": true,
+      "game::racer_ai_survey::tests::ai_slot_finish_is_detected_without_offline_results_phase": true
+    }
+  },
+  "mixed_snapshot_coverage": {
+    "all_six_strict_passes_exist": true,
+    "single_3354_native_matrix": false,
+    "all_six_wall_seconds_old_five_plus_new_metro1": 2357.9825938008726
+  },
+  "limits": "Exact timing/component/content equality is not complete physics/world/trajectory equality. Old CCD/query/recovery changes and newer mounted actor/support changes remain material to whole-race execution. Existing original failedMetro1 and Metro0combat-only failure remain untouched. No mandatoryeverycommit/all6current gate is inferred; root reviews literaltechnical proof separately from broad race/recovery reliability."
+}

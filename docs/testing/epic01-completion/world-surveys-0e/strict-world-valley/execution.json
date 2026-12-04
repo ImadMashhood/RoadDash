@@ -1,0 +1,174 @@
+{
+  "case": {
+    "key": "world-valley",
+    "track": "valley",
+    "flags": [
+      "--world-survey"
+    ],
+    "timeout": 900
+  },
+  "before": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/road-dash",
+    "--world-survey"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "valley",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/performance"
+  },
+  "started_utc": "2026-12-04T05:34:46.223088+00:00",
+  "owned_group": 3065403,
+  "exit": 1,
+  "passed": false,
+  "error": "AssertionError('original process failed')",
+  "wall_seconds": 45.963069873978384,
+  "after": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 704,
+      "sha256": "1459b2eb2d6a3ca9ad3d18accc7f7b9f7c4243575ea640f03245f73ddc6d5bb7"
+    },
+    "screenshots/world-S01.png": {
+      "bytes": 393261,
+      "sha256": "22a1c5b2eb56c87fc98120ae3b107ec4c0d2f4d69caaf82d0aabcdc200c1ff62"
+    },
+    "screenshots/world-S02.png": {
+      "bytes": 388039,
+      "sha256": "4c4f2d68de8a7d5224d961b7bb93d853f016c0baedf06cec1785038ce136dfbd"
+    },
+    "screenshots/world-S03.png": {
+      "bytes": 405214,
+      "sha256": "38caac14c48e09079749366387ec04625a4609293add5f19eb9663ada3da5f50"
+    },
+    "screenshots/world-S04.png": {
+      "bytes": 389255,
+      "sha256": "969276792a56f0cdb791b3aa1718aa859ba7d25b4c16664e29d4e1fbd176a587"
+    },
+    "screenshots/world-S05.png": {
+      "bytes": 400336,
+      "sha256": "660a3380e2040127bbe24eaf79fce49ed93db3efe128be7f9f242708c43035be"
+    },
+    "screenshots/world-S06.png": {
+      "bytes": 424786,
+      "sha256": "64e86608b8255c45899d51b139aa3142fb54a902fc0a7c04aae2d645f4c9b981"
+    },
+    "screenshots/world-S07.png": {
+      "bytes": 412024,
+      "sha256": "9e5d70ec8960d7cf51697311146a8dc6283b90d2d0e35e32b5280984ef3c2fd8"
+    },
+    "screenshots/world-S08.png": {
+      "bytes": 544515,
+      "sha256": "a1412a27a0129b784137b6b3539c96595d332d5a93b7df39c7379481538154f0"
+    },
+    "screenshots/world-S09.png": {
+      "bytes": 537431,
+      "sha256": "96132d769a1ead5e7a1f7a049d5f12b191c693ce133aca4548f001f014d383c8"
+    },
+    "screenshots/world-S10.png": {
+      "bytes": 604596,
+      "sha256": "3757b3beb80e58e27c48225f7519e638fe037d602ee091d28c4ab5c5a8dafebe"
+    },
+    "screenshots/world-S11.png": {
+      "bytes": 578478,
+      "sha256": "15ef2ca319fc98e637ec4d618250a8ac5edaee01f1b4ec45fc1204e36a8b95df"
+    },
+    "screenshots/world-S12.png": {
+      "bytes": 432818,
+      "sha256": "09defc3371a1fafd135d69eefe0f9ef718e3b45ae192c4d813f9b54bd9436b39"
+    },
+    "screenshots/world-S13.png": {
+      "bytes": 429289,
+      "sha256": "7f7ee0a9b4a1639279b1a438bfdf8a86a9f9550f652708ae2d777341e3931b7c"
+    },
+    "screenshots/world-S14.png": {
+      "bytes": 393471,
+      "sha256": "d91757e10310f25c8c9c0754de43ef6a3c711410045151595efbc272bae98cc7"
+    },
+    "screenshots/world-S15.png": {
+      "bytes": 373664,
+      "sha256": "3d1c8cbc0704ef5eb27e62c630a2b38298966400c34d5d53c05d3c47cc66bbd8"
+    },
+    "screenshots/world-city-benchmark.png": {
+      "bytes": 466141,
+      "sha256": "0d3dcd4403ed813850c6423ab45c55e774eeab6c1925af83cf797e078c2c26cb"
+    },
+    "screenshots/world-city-road-height.png": {
+      "bytes": 631667,
+      "sha256": "b1448fc8ee8c6063923648f624691e924c9d31097fc07c1c4078291f291136f1"
+    },
+    "screenshots/world-survey.json": {
+      "bytes": 3520,
+      "sha256": "cef24b4c645a6d2866bf3cb5d32681991caf378df4865adfe748c76e071f7047"
+    },
+    "screenshots/world-rider-pose-0.png": {
+      "bytes": 529327,
+      "sha256": "b5b8a87fa1478fbf1da261516cf371aea106348b019828b7584cbbbfe558b936"
+    },
+    "screenshots/world-rider-pose-1.png": {
+      "bytes": 529146,
+      "sha256": "2ac1f5e987519e6d47270802f600fa437d7873c114327a10fcbb4ab83a5e667f"
+    },
+    "screenshots/world-rider-pose-2.png": {
+      "bytes": 528751,
+      "sha256": "d6e8648b6616bacdbf0bf81ed5f011885d5c7f22d5915adcd2f8ac0f02dac2e7"
+    },
+    "screenshots/world-rider-pose-3.png": {
+      "bytes": 527805,
+      "sha256": "8b29f7a889bd5ab73c5914e3280533a81eeb02f51921be32fee0b7c8d39ce9f4"
+    },
+    "screenshots/world-rider-pose-4.png": {
+      "bytes": 528405,
+      "sha256": "d10700861a582ecc0080cf461d355647b82527541905cd8effcd58579a6c1a80"
+    },
+    "screenshots/world-rider-pose-5.png": {
+      "bytes": 528611,
+      "sha256": "d5a4df2801cb972f7aec4be172963bdd532ab995e6b017156eb8f2fcaba00506"
+    },
+    "screenshots/world-rider-pose-6.png": {
+      "bytes": 529189,
+      "sha256": "0addd71c339d5afbbeb6b59198eeaa0850b8afbb27048bc37f0efd5654efe660"
+    },
+    "screenshots/world-rider-pose-7.png": {
+      "bytes": 527805,
+      "sha256": "8b29f7a889bd5ab73c5914e3280533a81eeb02f51921be32fee0b7c8d39ce9f4"
+    },
+    "screenshots/world-rider-pose-8.png": {
+      "bytes": 527805,
+      "sha256": "8b29f7a889bd5ab73c5914e3280533a81eeb02f51921be32fee0b7c8d39ce9f4"
+    },
+    "screenshots/roadside-farm_pickup.png": {
+      "bytes": 340292,
+      "sha256": "3a44cabf6c66cc2293ecad12f94b38d514619fb8b8431c59ff78d7d3f8c1dcf2"
+    },
+    "screenshots/roadside-city_transit.png": {
+      "bytes": 650114,
+      "sha256": "004d7bc9e6e16a8797545d859623d0c1da8f3c4c1b10d5e1850c9e37573e5b3a"
+    },
+    "screenshots/roadside-hill_picnic.png": {
+      "bytes": 372238,
+      "sha256": "fc7dd2fe014947da219749e69f7cd4bb295c4a8085ad3a34d2e7bcc6e5fabddd"
+    },
+    "performance/performance-3065403.jsonl": {
+      "bytes": 372935,
+      "sha256": "d23fe879687f4f989a1ed2163c77703481b98988181ba639ed484487b7eefd20"
+    },
+    "docs/testing/props-in-game/native-valley-run-01.json": {
+      "bytes": 3999,
+      "sha256": "83ba8c7c3ef762b967a0dfa90a7ac5fe5fcd880df3cca7dbe5d8ca164d162eaa"
+    }
+  }
+}

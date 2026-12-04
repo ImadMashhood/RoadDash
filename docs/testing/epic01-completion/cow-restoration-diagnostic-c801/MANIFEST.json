@@ -1,0 +1,100 @@
+[
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/PREPARATION.json",
+    "source_sha256": "af4039f1a6cf3dfe092fb675265d116e378e2ddd2fe469930178547189dcd4ff",
+    "curated": "orchestration/PREPARATION.json",
+    "curated_sha256": "af4039f1a6cf3dfe092fb675265d116e378e2ddd2fe469930178547189dcd4ff",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/COMMAND.sh",
+    "source_sha256": "2e5a4246e9793854b17f1f6b07c0eda809429e29f9c121d815c4ac0aed2c1b3e",
+    "curated": "orchestration/COMMAND.sh",
+    "curated_sha256": "2e5a4246e9793854b17f1f6b07c0eda809429e29f9c121d815c4ac0aed2c1b3e",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/run_once.py",
+    "source_sha256": "9e795940f025004ac1c96237cf57f422ca171c79a517e3d9bf473587ae69fdf8",
+    "curated": "orchestration/run_once.py",
+    "curated_sha256": "9e795940f025004ac1c96237cf57f422ca171c79a517e3d9bf473587ae69fdf8",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/verify_after.py",
+    "source_sha256": "9632de2fc02c30518e19da555abb994d5cd30c0a4f4324a1a2f86b08f29934c7",
+    "curated": "orchestration/verify_after.py",
+    "curated_sha256": "9632de2fc02c30518e19da555abb994d5cd30c0a4f4324a1a2f86b08f29934c7",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/RUNNER.log",
+    "source_sha256": "5ed9f7ff865001c8a7cc71f5ef0646af53bd70ead2f94c85e7addcfe75278806",
+    "curated": "orchestration/RUNNER.log",
+    "curated_sha256": "5ed9f7ff865001c8a7cc71f5ef0646af53bd70ead2f94c85e7addcfe75278806",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/MEDIA_BEFORE.json",
+    "source_sha256": "8f765f0665a1530860cc9c463fa563810702fcf01f82dddbbf236cc8e1cc84d5",
+    "curated": "orchestration/MEDIA_BEFORE.json",
+    "curated_sha256": "03ec2afa14aca0481963de4bd19ae90d9a7787dab3b55d8a44fcffa30a6248e9",
+    "lossless_gzip": true
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/AFTER_VERIFICATION.json",
+    "source_sha256": "85d7bc4690c66fa912bdde09f935fa6485f2ff8ffff463dc1f79908fc643a682",
+    "curated": "orchestration/AFTER_VERIFICATION.json",
+    "curated_sha256": "85d7bc4690c66fa912bdde09f935fa6485f2ff8ffff463dc1f79908fc643a682",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-cow-restoration-diagnostic-preparation/AFTER.log",
+    "source_sha256": "8f9032041c65a588627f3c78d3bd748d15ec4b73536057815ae38f11b71a64f7",
+    "curated": "orchestration/AFTER.log",
+    "curated_sha256": "8f9032041c65a588627f3c78d3bd748d15ec4b73536057815ae38f11b71a64f7",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/animal-contact-pilot/current-c801-cow-hit60-default-respawn-attempt01/execution.json",
+    "source_sha256": "6f366503fe34a0cb3d0b3fe8294f503af72e19c67d36952bd483e10906b34655",
+    "curated": "execution.json",
+    "curated_sha256": "6f366503fe34a0cb3d0b3fe8294f503af72e19c67d36952bd483e10906b34655",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/animal-contact-pilot/current-c801-cow-hit60-default-respawn-attempt01/summary.json",
+    "source_sha256": "af534e899c081f0b0ed14d6d36929457ac012d777b57a9c6220e456026b9b867",
+    "curated": "summary.json",
+    "curated_sha256": "af534e899c081f0b0ed14d6d36929457ac012d777b57a9c6220e456026b9b867",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-cow-hit60-default-respawn-attempt01/native.txt",
+    "source_sha256": "3d0dc2446958c1ad77430272c68411041d6927fb46b7a8d9819551294e30cc53",
+    "curated": "raw/native.txt.gz",
+    "curated_sha256": "9840d3ada5e3e0ce0c2a9b4d4b6de9174561ab41aef8b2778da9b32b02204746",
+    "lossless_gzip": true
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-cow-hit60-default-respawn-attempt01/captures/animal-native-pilot.json",
+    "source_sha256": "81d93f68d1d6c31145f7e496c46f4debddc9e2a36999304f892d8388d77b3d73",
+    "curated": "raw/animal-native-pilot.json.gz",
+    "curated_sha256": "414f2c4edf0e3e9cfbbe2dac10a6a49880cf11f94592f2fba142f79120c25a5d",
+    "lossless_gzip": true
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json",
+    "source_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+    "curated": "frozen-binary-receipt.json",
+    "curated_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+    "lossless_gzip": false
+  },
+  {
+    "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/baseline-before.json",
+    "source_sha256": "3dbcaeff040bd264c0b32a464c3c1f5a68ab87379425250c9885a3af41faab2c",
+    "curated": "original-backing-media-reference.json.gz",
+    "curated_sha256": "25744765baac39abdf89a074feb52bf9abfe3a973817a197277ad1175a79aef3",
+    "lossless_gzip": true
+  }
+]

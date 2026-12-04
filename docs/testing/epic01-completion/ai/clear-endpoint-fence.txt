@@ -1,0 +1,9 @@
+
+running 1 test
+STATIC_FENCE captured outside goal full=false shared=false
+STATIC_FENCE already drifting during brake full=false shared=false
+STATIC_FENCE clear road-center alternative full=true shared=true
+test game::racer_ai_tests::captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.12s
+

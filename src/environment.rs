@@ -31,6 +31,12 @@ pub struct CowLeg {
     lower: bool,
     rest: Vec3,
 }
+impl CowLeg {
+    /// Read-only semantic role for actual animation-driver evidence.
+    pub(crate) fn gait_role(&self) -> (usize, bool) {
+        (self.leg, self.lower)
+    }
+}
 #[derive(Component)]
 pub struct HazardZone {
     pub kind: PropKind,
@@ -610,7 +616,15 @@ pub fn build(
                         .insert((Ground, crate::vehicle::RideableStep));
                 }
                 if i % 9 == 0 {
-                    spawn_pedestrian(commands, art, v + Vec3::Y * 0.2, r, d);
+                    spawn_grounded_pedestrian_patrol(
+                        commands,
+                        art,
+                        track,
+                        v + Vec3::Y * 0.2,
+                        r,
+                        d,
+                        12.,
+                    );
                 }
             }
         }
@@ -660,7 +674,9 @@ pub fn build(
                     true,
                 );
             }
-            PropKind::Pedestrian => spawn_pedestrian(commands, art, p, q, d),
+            PropKind::Pedestrian => {
+                spawn_grounded_pedestrian_patrol(commands, art, track, p, q, d, 12.);
+            }
             PropKind::Cow => {
                 spawn_cow(commands, art, p.with_y(track.terrain_height(p.x, p.z)), q);
             }
@@ -841,6 +857,74 @@ pub(crate) fn spawn_cow(commands: &mut Commands, art: &Art, p: Vec3, q: Quat) ->
     crate::runtime::attach_visuals(commands, root, &parts);
     root
 }
+/// Generic walking support uses the resident Hills road/shoulder/terrain
+/// surface. Other maps retain their existing patrol height and skin offset.
+pub(crate) fn pedestrian_floor(track: &Track, p: Vec3) -> f32 {
+    let floor = if track.is_hills() {
+        crate::world_gen::hills::crossing_support(track, p)
+    } else {
+        track.terrain_height(p.x, p.z)
+    };
+    floor
+        + if track.earthworks.is_some() {
+            0.04
+        } else {
+            0.2
+        }
+}
+pub(crate) fn pedestrian_floor_with_support(
+    track: &Track,
+    p: Vec3,
+    pavement: Option<&crate::world_gen::metropolis::geometry::PavementSupport>,
+) -> f32 {
+    let resident = pedestrian_floor(track, p);
+    if track.is_hills() {
+        pavement
+            .and_then(|support| support.height(p.xz()))
+            .map_or(resident, |height| {
+                resident.max(
+                    height
+                        + if track.earthworks.is_some() {
+                            0.04
+                        } else {
+                            0.2
+                        },
+                )
+            })
+    } else {
+        resident
+    }
+}
+/// Track-aware generic spawn only. Authored crossings/cowboys retain the raw
+/// factory contract and their dedicated support paths.
+pub(crate) fn spawn_grounded_pedestrian_patrol(
+    commands: &mut Commands,
+    art: &Art,
+    track: &Track,
+    p: Vec3,
+    q: Quat,
+    seed: f32,
+    extent: f32,
+) -> Entity {
+    spawn_grounded_pedestrian_patrol_with_support(commands, art, track, p, q, seed, extent, None)
+}
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spawn_grounded_pedestrian_patrol_with_support(
+    commands: &mut Commands,
+    art: &Art,
+    track: &Track,
+    mut p: Vec3,
+    q: Quat,
+    seed: f32,
+    extent: f32,
+    pavement: Option<&crate::world_gen::metropolis::geometry::PavementSupport>,
+) -> Entity {
+    if track.is_hills() {
+        p.y = pedestrian_floor_with_support(track, p, pavement);
+    }
+    spawn_pedestrian_patrol(commands, art, p, q, seed, extent)
+}
+
 pub(crate) fn spawn_pedestrian(commands: &mut Commands, art: &Art, p: Vec3, q: Quat, seed: f32) {
     spawn_pedestrian_patrol(commands, art, p, q, seed, 12.);
 }
@@ -916,18 +1000,26 @@ pub(crate) fn spawn_pedestrian_patrol(
     crate::runtime::attach_visuals(commands, root, &parts);
     root
 }
+mod crossing_motion;
+pub use crossing_motion::Queries as CrossingMotionQueries;
+
 #[allow(clippy::type_complexity)]
 pub fn patrol(
     race: Res<Race>,
     track: Res<Track>,
+    pavement: Option<Res<crate::world_gen::metropolis::geometry::PavementSupport>>,
+    time: Option<Res<Time<Fixed>>>,
+    crossing_motion: CrossingMotionQueries,
     mut actors: Query<
         (
-            &Patrol,
+            Entity,
+            &mut Patrol,
             &mut Transform,
             Option<&CrossTraffic>,
             Has<crate::world_gen::hills::HillsCowboy>,
             Has<crate::world_gen::hills::wildlife::CrossingCow>,
             Option<&crate::world_gen::hills::wildlife::CrossingGround>,
+            Has<Pedestrian>,
         ),
         (
             Without<ColliderDisabled>,
@@ -939,7 +1031,30 @@ pub fn patrol(
     if race.phase != Phase::Racing {
         return;
     }
-    for (path, mut t, car, cowboy, crossing_cow, crossing_ground) in &mut actors {
+    // Both possible peer actions (hold / original authored move) are queried;
+    // no zero end-substep velocity is interpreted as a stationary kinematic.
+    let cow_targets = actors
+        .iter()
+        .filter(|(_, _, _, _, _, cow, _, _)| *cow)
+        .map(|(entity, path, _, _, _, _, ground, _)| {
+            (
+                entity,
+                crossing_motion::cow_target(path, &track, ground, race.elapsed),
+            )
+        })
+        .collect::<std::collections::BTreeMap<_, _>>();
+    let (context, candidates) = if cow_targets.is_empty() {
+        (None, None)
+    } else {
+        (
+            crossing_motion.context.single().ok(),
+            Some(crossing_motion.candidates()),
+        )
+    };
+    for (entity, mut path, mut t, car, cowboy, crossing_cow, crossing_ground, pedestrian) in
+        &mut actors
+    {
+        let mut desired = *t;
         let phase = (race.elapsed * path.speed / path.extent + path.phase).rem_euclid(4.0);
         let f = if path.one_way {
             phase.rem_euclid(2.0) - 1.0
@@ -949,13 +1064,15 @@ pub fn patrol(
             3.0 - phase
         };
         let p = path.center + path.axis * f * path.extent;
-        t.translation = p;
+        desired.translation = p;
         if let Some(ground) = crossing_ground {
-            t.translation.y = ground.at(f) + 0.015;
+            desired.translation.y = ground.at(f) + 0.015;
         } else if cowboy || crossing_cow {
-            t.translation.y = crate::world_gen::hills::crossing_support(&track, p) + 0.015;
+            desired.translation.y = crate::world_gen::hills::crossing_support(&track, p) + 0.015;
+        } else if pedestrian && track.is_hills() {
+            desired.translation.y = pedestrian_floor_with_support(&track, p, pavement.as_deref());
         } else if car.is_none() {
-            t.translation.y = track.terrain_height(p.x, p.z)
+            desired.translation.y = track.terrain_height(p.x, p.z)
                 + if track.earthworks.is_some() {
                     0.04
                 } else {
@@ -968,11 +1085,44 @@ pub fn patrol(
             -1.0
         };
         let heading = path.axis * direction;
-        t.rotation = if crossing_cow {
+        desired.rotation = if crossing_cow {
             crate::world_gen::hills::wildlife::cattle_heading(heading)
         } else {
             Quat::from_rotation_y(heading.x.atan2(heading.z))
         };
+        if crossing_cow {
+            if let Some(target) = cow_targets.get(&entity) {
+                desired.translation = target.translation;
+                desired.rotation = target.rotation;
+            }
+            let clear = context
+                .as_ref()
+                .zip(candidates.as_ref().and_then(|c| c.as_ref().ok()))
+                .zip(time.as_ref())
+                .is_some_and(|((context, candidates), time)| {
+                    crossing_motion
+                        .allowed(
+                            context,
+                            entity,
+                            &desired,
+                            &cow_targets,
+                            candidates,
+                            time.delta_secs(),
+                        )
+                        .unwrap_or(false)
+                });
+            if !clear {
+                // Exactly the skipped authored time; no backlog/catch-up motion.
+                if let Some(phase) = time
+                    .as_ref()
+                    .and_then(|time| crossing_motion::held_phase(&path, time.delta_secs()))
+                {
+                    path.phase = phase;
+                }
+                continue;
+            }
+        }
+        *t = desired;
     }
 }
 pub fn inspector(
@@ -1123,7 +1273,19 @@ pub(crate) fn spawn_crossing(
             ))
             .id();
         if let Some(props) = &art.props {
-            let visual = props.vehicle(commands, if offset < 0.0 { 2 } else { 9 });
+            let seed = if offset < 0.0 { 2 } else { 9 };
+            let stock = Collider::compound(vec![(
+                Vec3::Y,
+                Quat::IDENTITY,
+                Collider::cuboid(0.95, 0.9, 1.95),
+            )]);
+            commands
+                .entity(root)
+                .insert(crate::vehicle_profiles::traffic_collider(
+                    &props.vehicle_model(seed).id,
+                    stock,
+                ));
+            let visual = props.vehicle(commands, seed);
             crate::runtime::attach_visuals(commands, root, &[visual]);
             continue;
         }
@@ -1201,6 +1363,118 @@ pub(crate) fn teleport_kinematic(commands: &mut Commands, entity: Entity, pose: 
 mod tests {
     use super::*;
     use std::time::Duration;
+    #[test]
+    fn actual_factory_cow_drivers_move_four_beat_and_rest_when_not_racing_or_inactive() {
+        use bevy::ecs::system::RunSystemOnce;
+        let mut app = App::new();
+        app.add_plugins(MinimalPlugins)
+            .insert_resource(Race::default())
+            .add_systems(Update, animate_cow_legs);
+        app.world_mut()
+            .run_system_once(|mut commands: Commands| {
+                let art = Art {
+                    props: Some(crate::props::PropArt {
+                        catalog: rr_content::props::Catalog::from_json(crate::props::JSON).unwrap(),
+                        server: None,
+                    }),
+                    models: None,
+                    cube: Handle::default(),
+                    sphere: Handle::default(),
+                    wheel: Handle::default(),
+                    dark: Handle::default(),
+                    metal: Handle::default(),
+                    white: Handle::default(),
+                    colors: vec![],
+                    helmets: vec![],
+                    bike_colors: vec![],
+                };
+                let root = spawn_cow(&mut commands, &art, Vec3::new(1., 2., 3.), Quat::IDENTITY);
+                commands.entity(root).insert(Patrol {
+                    center: Vec3::new(1., 2., 3.),
+                    axis: Vec3::X,
+                    extent: 24.,
+                    speed: 0.88,
+                    phase: 0.,
+                    one_way: false,
+                });
+            })
+            .unwrap();
+        let owner = app
+            .world_mut()
+            .query_filtered::<Entity, With<Cow>>()
+            .single(app.world())
+            .unwrap();
+        let root_before = *app.world().get::<Transform>(owner).unwrap();
+        let shape_before = format!("{:?}", app.world().get::<Collider>(owner).unwrap().raw);
+        let drivers: Vec<_> = app
+            .world_mut()
+            .query::<(Entity, &CowLeg)>()
+            .iter(app.world())
+            .map(|(e, l)| (e, l.leg, l.lower, l.rest))
+            .collect();
+        assert_eq!(drivers.len(), 8);
+        let mut maxima = [(f32::NEG_INFINITY, 0usize); 4];
+        for step in 0..64 {
+            let mut race = app.world_mut().resource_mut::<Race>();
+            race.phase = Phase::Racing;
+            race.elapsed = step as f32 * std::f32::consts::TAU / (64. * 0.88 * 2.2);
+            app.update();
+            for &(e, leg, lower, _) in &drivers {
+                if !lower {
+                    let angle = app
+                        .world()
+                        .get::<Transform>(e)
+                        .unwrap()
+                        .rotation
+                        .to_euler(EulerRot::XYZ)
+                        .2;
+                    if angle > maxima[leg].0 {
+                        maxima[leg] = (angle, step);
+                    }
+                }
+            }
+        }
+        assert_eq!(
+            maxima.map(|(_, step)| step),
+            [16, 48, 32, 0],
+            "actual produced four-beat upper maxima, not a fresh pose forecast"
+        );
+        for inactive in [false, true] {
+            app.world_mut().resource_mut::<Race>().phase = if inactive {
+                Phase::Racing
+            } else {
+                Phase::Countdown
+            };
+            app.world_mut()
+                .get_mut::<crate::npc::Npc>(owner)
+                .unwrap()
+                .retired_awaiting_clear = inactive;
+            app.update();
+            for &(e, _, _, rest) in &drivers {
+                let t = app.world().get::<Transform>(e).unwrap();
+                // The zero-angle authored pivot round-trip has f32 cancellation;
+                // compare its exact zero-angle transform rather than an epsilon.
+                let pivot = Vec3::new(rest.x, 0.85, rest.z);
+                assert_eq!(t.translation, pivot + Quat::IDENTITY * (rest - pivot));
+                assert_eq!(t.rotation, Quat::IDENTITY);
+            }
+        }
+        assert_eq!(*app.world().get::<Transform>(owner).unwrap(), root_before);
+        assert_eq!(
+            *app.world().get::<RigidBody>(owner).unwrap(),
+            RigidBody::Fixed
+        );
+        assert_eq!(
+            format!("{:?}", app.world().get::<Collider>(owner).unwrap().raw),
+            shape_before
+        );
+        assert!(
+            drivers
+                .iter()
+                .all(|(e, _, _, _)| app.world().get::<RigidBody>(*e).is_none())
+        );
+    }
+
     #[test]
     fn road_meshes_have_upward_winding_and_collision_uses_fewer_triangles() {
         let t = Track::from_json(include_str!("../content/tracks/valley.json")).unwrap();

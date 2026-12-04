@@ -1,0 +1,20 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 35s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+AI-ORDINARY unarmed attempts=0 confirmed=false gap=28.806274 lane=-1.8483977 minimum_lateral=inf speeds=44.750393/44.974594 plans=Some(Plan { lane: 0.6399193, speed: 47.97457, avoiding: true })/Some(Plan { lane: -1.36, speed: 57.716995, avoiding: false })
+
+thread 'game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit' (1756491) panicked at src/racer_ai_tests.rs:1320:5:
+moving across-lane encounter never reached authored contact
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 587 filtered out; finished in 2.01s
+
+error: test failed, to rerun pass `--lib`

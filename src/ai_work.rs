@@ -270,12 +270,13 @@ impl HillsCorridors {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub(crate) struct HeldPlan {
     pub tick: u64,
     pub route: usize,
     pub station: f32,
     pub requested: f32,
+    pub encounter: Option<usize>,
     pub plan: rr_core::traffic_avoidance::Plan,
 }
 
@@ -285,11 +286,86 @@ struct Entry {
     speed: u32,
     clear: bool,
 }
+/// Immutable cadence configuration shared by acquisition and local plan reuse.
+#[derive(bevy::prelude::Resource, Clone, Copy)]
+pub(crate) struct Cadence {
+    period: u64,
+}
+impl Default for Cadence {
+    fn default() -> Self {
+        Self {
+            period: match std::env::var("ROADDASH_AI_REPLAN_HZ").as_deref() {
+                Ok("60") => 1,
+                Ok("20") => 3,
+                _ => 6,
+            },
+        }
+    }
+}
+impl Cadence {
+    pub(crate) fn due(&self, tick: u64, rider: usize) -> bool {
+        (tick + rider as u64).is_multiple_of(self.period)
+    }
+}
+
+/// Launch-time diagnostic configuration. An absent/invalid ordered override keeps
+/// the historical coupling: CACHE=0 selects exhaustive search and disables reuse.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+pub(crate) struct Configuration {
+    pub static_cache: bool,
+    pub ordered_search: bool,
+    pub ordered_search_override: Option<bool>,
+    pub blocked_cache: bool,
+    pub shared_scan: bool,
+    pub replan_period_ticks: u64,
+}
+impl Configuration {
+    fn parse(
+        cache: Option<&str>,
+        ordered: Option<&str>,
+        blocked: Option<&str>,
+        shared: Option<&str>,
+        replan_hz: Option<&str>,
+    ) -> Self {
+        let static_cache = cache != Some("0");
+        let ordered_search_override = match ordered {
+            Some("1") => Some(true),
+            Some("0") => Some(false),
+            _ => None,
+        };
+        Self {
+            static_cache,
+            ordered_search: ordered_search_override.unwrap_or(static_cache),
+            ordered_search_override,
+            blocked_cache: blocked != Some("0"),
+            shared_scan: shared != Some("0"),
+            replan_period_ticks: match replan_hz {
+                Some("60") => 1,
+                Some("20") => 3,
+                _ => 6,
+            },
+        }
+    }
+}
+impl Default for Configuration {
+    fn default() -> Self {
+        let read = |key| std::env::var(key).ok();
+        Self::parse(
+            read("ROADDASH_AI_STATIC_CACHE").as_deref(),
+            read("ROADDASH_AI_ORDERED_SEARCH").as_deref(),
+            read("ROADDASH_AI_BLOCKED_CACHE").as_deref(),
+            read("ROADDASH_AI_SHARED_SCAN").as_deref(),
+            read("ROADDASH_AI_REPLAN_HZ").as_deref(),
+        )
+    }
+}
+
 pub struct Work {
     cache: RefCell<Vec<Entry>>,
     counters: RefCell<Counters>,
     segments: RefCell<HashMap<[u32; 6], bool>>,
     enabled: bool,
+    ordered_search: bool,
     reuse_blocked: bool,
     shared_enabled: bool,
     replan_period: u64,
@@ -299,18 +375,20 @@ pub struct Work {
 }
 impl Default for Work {
     fn default() -> Self {
+        Self::with_configuration(Configuration::default())
+    }
+}
+impl Work {
+    fn with_configuration(config: Configuration) -> Self {
         Self {
             cache: RefCell::new(Vec::with_capacity(128)),
             counters: RefCell::default(),
             segments: RefCell::new(HashMap::with_capacity(256)),
-            enabled: std::env::var("ROADDASH_AI_STATIC_CACHE").as_deref() != Ok("0"),
-            reuse_blocked: std::env::var("ROADDASH_AI_BLOCKED_CACHE").as_deref() != Ok("0"),
-            shared_enabled: std::env::var("ROADDASH_AI_SHARED_SCAN").as_deref() != Ok("0"),
-            replan_period: match std::env::var("ROADDASH_AI_REPLAN_HZ").as_deref() {
-                Ok("60") => 1,
-                Ok("20") => 3,
-                _ => 6,
-            },
+            enabled: config.static_cache,
+            ordered_search: config.ordered_search,
+            reuse_blocked: config.blocked_cache,
+            shared_enabled: config.shared_scan,
+            replan_period: config.replan_period_ticks,
             shared_attempted: Cell::new(false),
             shared_current: Cell::new(false),
             shared: RefCell::new(StaticOccupancy::default()),
@@ -319,7 +397,7 @@ impl Default for Work {
 }
 impl Work {
     pub fn optimized(&self) -> bool {
-        self.enabled
+        self.ordered_search
     }
     pub fn begin_tick(&self) {
         *self.counters.borrow_mut() = Counters::default();
@@ -355,9 +433,13 @@ impl Work {
         clear
     }
 
+    pub(crate) fn perception_due(&self, tick: u64, rider: usize) -> bool {
+        (tick + rider as u64).is_multiple_of(self.replan_period)
+    }
+
     pub(crate) fn allows_reuse(&self, tick: u64, rider: usize, last_tick: u64) -> bool {
         self.replan_period > 1
-            && !(tick + rider as u64).is_multiple_of(self.replan_period)
+            && !self.perception_due(tick, rider)
             && tick.saturating_sub(last_tick) < self.replan_period
     }
 
@@ -443,6 +525,104 @@ impl Work {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ordered_override_preserves_unset_reference_and_parses_without_env_mutation() {
+        for cache in [None, Some("0"), Some("1"), Some("invalid")] {
+            for override_value in [None, Some("0"), Some("1"), Some("invalid"), Some("")] {
+                let config = Configuration::parse(cache, override_value, None, None, None);
+                let legacy = cache != Some("0");
+                assert_eq!(config.static_cache, legacy);
+                assert_eq!(
+                    config.ordered_search,
+                    match override_value {
+                        Some("0") => false,
+                        Some("1") => true,
+                        _ => legacy,
+                    }
+                );
+                assert_eq!(
+                    config.ordered_search_override,
+                    match override_value {
+                        Some("0") => Some(false),
+                        Some("1") => Some(true),
+                        _ => None,
+                    }
+                );
+                assert!(config.blocked_cache && config.shared_scan);
+                assert_eq!(config.replan_period_ticks, 6);
+            }
+        }
+        for (hz, ticks) in [("60", 1), ("20", 3), ("10", 6), ("bad", 6)] {
+            let config = Configuration::parse(Some("0"), Some("1"), Some("0"), Some("0"), Some(hz));
+            assert!(!config.blocked_cache && !config.shared_scan);
+            assert_eq!(config.replan_period_ticks, ticks);
+        }
+    }
+
+    #[test]
+    fn same_search_policy_cache_ab_preserves_planner_result_and_reduces_oracle_casts() {
+        use rr_core::traffic_avoidance::{Car, Memory, Request};
+        // An immutable deterministic static oracle: both admitted and blocked
+        // candidates, repeated within exactly one rider snapshot. No native or
+        // integrated authoritative-state equivalence is inferred from this test.
+        for ordered in ["0", "1"] {
+            let run = |cache| {
+                let config = Configuration::parse(
+                    Some(cache),
+                    Some(ordered),
+                    Some("0"),
+                    Some("0"),
+                    Some("60"),
+                );
+                let work = Work::with_configuration(config);
+                work.begin_tick();
+                work.begin_rider();
+                let request = Request {
+                    lane: 2.,
+                    speed: 30.,
+                    desired: 2.,
+                    cruise: 40.,
+                    bounds: (-7., 7.),
+                };
+                let cars = [Car {
+                    gap: 35.,
+                    lane: 2.,
+                    speed: 12.,
+                    lateral_speed: 0.,
+                    lateral_goal: None,
+                    half_width: 1.,
+                    half_length: 2.,
+                }];
+                let mut results = Vec::new();
+                for _ in 0..2 {
+                    let plan = Memory::default().plan_local_ordered(
+                        request,
+                        &cars,
+                        Some(4.),
+                        work.optimized(),
+                        |goal, speed| {
+                            work.static_clear(goal, speed, |casts| {
+                                casts.set(1);
+                                goal <= 0.
+                            })
+                        },
+                    );
+                    results.push((plan.lane.to_bits(), plan.speed.to_bits(), plan.avoiding));
+                }
+                (results, work.finish(Instant::now()))
+            };
+            let (off, off_work) = run("0");
+            let (on, on_work) = run("1");
+            assert_eq!(off, on);
+            assert_eq!(off[0], off[1]);
+            assert_eq!(off_work.static_requests, on_work.static_requests);
+            assert!(on_work.static_requests > 0);
+            assert_eq!(off_work.static_cache_hits, 0);
+            assert!(on_work.static_cache_hits > 0);
+            assert!(on_work.static_casts < off_work.static_casts);
+        }
+    }
 
     #[test]
     fn scheduled_plan_searches_are_staggered_at_ten_or_twenty_hertz() {

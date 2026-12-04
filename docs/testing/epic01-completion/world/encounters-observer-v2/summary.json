@@ -1,0 +1,78 @@
+{
+  "native_exit_code": 1,
+  "plan_completed": false,
+  "stages_attempted": 25,
+  "captures": 40,
+  "all_captures_acknowledged": true,
+  "all_captures_ready_through_ack": false,
+  "errors": [
+    "Hills-city-metro-walker-160 geometry/window became unready during capture",
+    "mount-5-route0-6060 full active visible cycle not observed"
+  ],
+  "mounted_cycles": [
+    {
+      "actual_elapsed": 69.35033416748047,
+      "begin_tick": 2624,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 13.999953269958496,
+        "min_across_m": -8.685127258300781,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": false,
+        "route": 0,
+        "station": 6060.0,
+        "uninterrupted_active": false,
+        "visible_gap_render_frames": 1081
+      },
+      "end_tick": 4276,
+      "label": "mount-5-route0-6060",
+      "observed": true
+    },
+    {
+      "actual_elapsed": 94.62239837646484,
+      "begin_tick": 4289,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 14.00001335144043,
+        "min_across_m": -14.00001335144043,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": true,
+        "route": 1,
+        "station": 6820.0,
+        "uninterrupted_active": true,
+        "visible_gap_render_frames": 0
+      },
+      "end_tick": 5792,
+      "label": "mount-6-route1-6820",
+      "observed": true
+    },
+    {
+      "actual_elapsed": 120.37789916992188,
+      "begin_tick": 5834,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 14.00000286102295,
+        "min_across_m": -14.00000286102295,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": true,
+        "route": 0,
+        "station": 7740.0,
+        "uninterrupted_active": true,
+        "visible_gap_render_frames": 0
+      },
+      "end_tick": 7337,
+      "label": "mount-7-route0-7740",
+      "observed": true
+    }
+  ],
+  "runtime_errors": [],
+  "source_binary_unchanged": true,
+  "performance_claim": false,
+  "new_requirement_closures": []
+}

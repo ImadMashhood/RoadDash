@@ -1,0 +1,59 @@
+{
+  "base_frozen": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada",
+  "private": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "fixture_pins": {
+    "docs/testing/polish-12/pass07/roughness-fixture.json": {
+      "git_commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+      "git_blob": "8ca574f72c7fbab51b1e5ebb87bc322cdcc26d29",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112"
+    },
+    "docs/testing/part02-authoring/fold-fixtures.json": {
+      "git_commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+      "git_blob": "1d75b53b54af66c011c744022c35a1863ba60640",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf"
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": {
+      "git_commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+      "git_blob": "c35b438631e104657ccd20e5f4cd8000dba1fd57",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1"
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": {
+      "git_commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+      "git_blob": "90aa0b57e239523672149666026159f7173fcfea",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518"
+    }
+  },
+  "changed": {
+    "docs/testing/epic01-completion/scripts/run_animal_pilot.py": {
+      "before_sha256": "2aac0e935bc3ed6e7aad1809b7d9e5b8e24756559e2f9dae9e57736ae5053aaa",
+      "after_sha256": "5f2d75a90a81b2b4075d15c2564659717d65159abae6e982139f721e87c95f83",
+      "mtime_ns": 1796388606772969089
+    },
+    "src/verification/animal_contacts.rs": {
+      "before_sha256": "827451fa409d003e7997e67352de0c010e05e51114f6b461237a5379989c5299",
+      "after_sha256": "197faea00fd5d7ca41a235eeddc7a46793078bd3de00d47ae1f239a1fd0cd155",
+      "mtime_ns": 1796388606774646547
+    },
+    "src/verification/animal_contacts/fall_render_witness.rs": {
+      "before_sha256": null,
+      "after_sha256": "43e2193bad72410c62753f4efcb0001b9a77b374c20f528530f7198bea48cf96",
+      "mtime_ns": 1796388768067063463
+    }
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+  "globalflags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "cargo_toml_sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+  "lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "profile": "copied exactD0Cargo profiles: devopt1,dependenciesopt3; releaseCargo defaults",
+  "jobs": 4,
+  "vendor": "unchangedROOTvendor read-onlysymlink; no sourcewrites",
+  "attempt01": "twoCopyvisibility.map API mismatches preserved; closure-onlyfix +approvedboundedcameraMainEntity metadata; no oldpredicatechanges"
+}

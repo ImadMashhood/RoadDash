@@ -1,0 +1,20 @@
+{
+  "actual_private_cargo_command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ],
+  "actual_default_features": [
+    "default",
+    "devtools",
+    "netplay",
+    "offline",
+    "parallel_physics"
+  ],
+  "baseline": "c801 default808 passed +4ignored =812total; revision03 adds4private tests =816total, hence815filtered for one exact test",
+  "separate_offline775": "Different no-default feature configuration, not the private qualification; no artifact or whole release-configuration equivalence inferred",
+  "production_source_and_915_vendor_crate_paths": "Exact c801 apart from disclosed test insertion and absolute read-only private Cargo paths; actual receipts retained"
+}

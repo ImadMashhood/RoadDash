@@ -1,0 +1,205 @@
+{
+  "preparation_only": true,
+  "release_status": "not built/frozen by this runner",
+  "plan": [
+    {
+      "key": "human-hit60-default",
+      "case": "human-hit60",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "human-hit60-baseline",
+      "case": "human-hit60",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "human-hit120-default",
+      "case": "human-hit120",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "human-hit120-baseline",
+      "case": "human-hit120",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "human-near60-default",
+      "case": "human-near60",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "human-near60-baseline",
+      "case": "human-near60",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "human-near120-default",
+      "case": "human-near120",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "human-near120-baseline",
+      "case": "human-near120",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "health-bike-default",
+      "case": "health-bike",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "health-bike-baseline",
+      "case": "health-bike",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "health-rider-default",
+      "case": "health-rider",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "health-rider-baseline",
+      "case": "health-rider",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    },
+    {
+      "key": "health-river-default",
+      "case": "health-river",
+      "baseline": false,
+      "rig": "default",
+      "expected_parts": 16,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test"
+      ]
+    },
+    {
+      "key": "health-river-baseline",
+      "case": "health-river",
+      "baseline": true,
+      "rig": "baseline",
+      "expected_parts": 11,
+      "timeout_seconds": 120,
+      "flags": [
+        "--smoke-test",
+        "--ragdoll-baseline"
+      ]
+    }
+  ],
+  "native_processes": 14,
+  "per_case_timeout_seconds": 120,
+  "fail_fast": true,
+  "inherited_roaddash_overrides": "all removed",
+  "explicit_settings": {
+    "track": "hills",
+    "vehicle": "dynamic",
+    "seed": 25,
+    "quality": "high",
+    "DHT": false,
+    "UPNP": false,
+    "terminal_only_failure_capture": true
+  },
+  "isolation": "unique per-process raw working directory, save directory, settings file and performance log directory",
+  "timeout_cleanup": "owned process group SIGTERM at 120s; 5s grace then SIGKILL; outer SIGTERM/SIGINT/SIGHUP also clean owned group",
+  "source_hash_convention": "same source-file selection as tools/run_epic01_native_sequence.py; actual count/hash acquired only from caller-approved frozen source",
+  "invocation": "--execute --binary <frozen-binary> --sha256 <binary-sha> --expected-source-sha256 <source-manifest-sha> --source-commit <runtime-commit> --tag <unique-tag>",
+  "images": {
+    "human": [
+      "human-contact-1.png",
+      "human-contact-2.png",
+      "human-contact-3.png"
+    ],
+    "health": [
+      "race-health-initial.png",
+      "race-health-wasted.png",
+      "race-health-results.png",
+      "race-health-retry.png"
+    ]
+  },
+  "execution_requires": [
+    "--execute",
+    "--binary",
+    "--sha256",
+    "--expected-source-sha256",
+    "--source-commit"
+  ],
+  "limits": "Synthetic one-time module setup only; production physics/events/frontend/retry afterward. No performance, hardware, human acceptance or ordinary-race claim."
+}

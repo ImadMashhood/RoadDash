@@ -1,0 +1,84 @@
+{
+  "scope": "CPU compatibility-policy qualification only; valid upstream buffered hits, not a bad-query repair",
+  "source_sha256": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "binary_sha256": "785d81fab2a3404d735c3dcc1f24e6a568c042dbc9705ebbdd30a2fd61ab4748",
+  "approved_patch_sha256": "fb4ff228b6396fed5612c0cbd3d78c250484ad61a575606d48643f56080dad65",
+  "files_existing": 9,
+  "files_new": 1,
+  "original_assertions_passed": 4,
+  "original_assertions_failed": 0,
+  "lab_rows": 18,
+  "all9_baseline_exact_E": true,
+  "all18_typed_comparisons_preserved": true,
+  "whole_row_exact_counts": {
+    "old": 0,
+    "original_new": 1,
+    "A": 1,
+    "B": 2,
+    "C": 3,
+    "D": 10,
+    "E": 10,
+    "F": 10,
+    "current_main": 8
+  },
+  "all3_orders_and_floor_handles_match_main_both_rigs": true,
+  "captured_creation_pose_mismatches": 0,
+  "captured_initial_numeric_main_differences": 0,
+  "actual_guard_modes": [
+    {
+      "mode": "baseline",
+      "actual_coverage_delta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_sync_only": {
+        "owned_bodies": 11,
+        "effective_policies": {
+          "Modern": 11
+        },
+        "hard_ccd_enabled": {
+          "True": 11
+        },
+        "all_single_collider": true,
+        "all_local_COM_zero": true,
+        "exact_identity_collider_parent_pose_count": 11
+      },
+      "scope": "Snapshot facts are first Sync only. Successful positive branch is direct runtime guard evidence; transient guard values are not individually dumped."
+    },
+    {
+      "mode": "biomechanical",
+      "actual_coverage_delta": [
+        120,
+        120,
+        39,
+        81,
+        0,
+        5
+      ],
+      "first_sync_only": {
+        "owned_bodies": 16,
+        "effective_policies": {
+          "CertifiedBufferSeparation": 16
+        },
+        "hard_ccd_enabled": {
+          "False": 16
+        },
+        "all_single_collider": true,
+        "all_local_COM_zero": true,
+        "exact_identity_collider_parent_pose_count": 16
+      },
+      "scope": "Snapshot facts are first Sync only. Successful positive branch is direct runtime guard evidence; transient guard values are not individually dumped."
+    }
+  ],
+  "actual_positive_trace_lines": 5,
+  "trace_limit": 16,
+  "same_F_geometry_input_matches": 2,
+  "prior_G028_interrupted_unknown_sender": true,
+  "single_coordinated_continuation029_passed_no_signals": true,
+  "native_or_performance_claim": false,
+  "engine03_complete": false
+}

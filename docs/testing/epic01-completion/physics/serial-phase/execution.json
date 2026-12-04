@@ -1,0 +1,49 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+  "binary_sha256": "3c534aaf76c4940a8989156f99167c2fc5648603eb30a45a37d8a2b291e3982e",
+  "build_command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "started_utc": "2026-12-03T11:14:45.885100+00:00",
+  "runs": [
+    {
+      "case": "walker-volume",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "verification::actor_contacts::tests::actual_hills_1210_walking_factory_volume_records_static_ground_overlap",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "env": {},
+      "exit_code": 0,
+      "ran_exactly_one": true,
+      "log": "walker-volume.txt",
+      "log_sha256": "3b38cbf719490ff0d0af9461d71e9f76126f5bbebacb4a2143218e2a7d05847d"
+    },
+    {
+      "case": "anchor-trace",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "env": {
+        "ROADDASH_TRACE_JOINT_PHASES": "1",
+        "ROADDASH_CAPTURE_LAB_ANCHOR_PEAK": "1"
+      },
+      "exit_code": 101,
+      "ran_exactly_one": true,
+      "log": "anchor-trace.txt",
+      "log_sha256": "f0fa62d2bdde3fd7f6ee8349acd5c1960a6e211cd427db8866651f2e30a0551b"
+    }
+  ],
+  "limits": "Preliminary main-checkout build with exact executable hash. No complete immutable source manifest was recorded for this diagnostic build; later final-source required checks supersede build validation. Raw test/log/geometry observations remain unchanged."
+}

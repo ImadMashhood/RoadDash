@@ -1,0 +1,329 @@
+--- base83/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
++++ private-safeguarded/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
+@@ -271,6 +271,19 @@
+     Disabled,
+ }
+ 
++/// Opt-in synchronization of enabled dynamic impulse-joint components during CCD.
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
++pub enum CcdSynchronizationPolicy {
++    /// Preserve ordinary independent per-body motion clamping.
++    #[default]
++    Independent,
++    /// Clamp a fully opted, active, uniform-tier dynamic articulation to its
++    /// earliest original-motion impact fraction. Mixed/boundary components
++    /// conservatively retain Independent behavior.
++    CommonMinFraction,
++}
++
+ /// Angular limit coordinate convention; motors and numeric limits are unchanged.
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+@@ -297,6 +310,9 @@
+     /// Explicit limit chart. Absent serialized fields retain current semantics.
+     #[cfg_attr(feature = "serde-serialize", serde(default))]
+     pub angular_coordinate_chart: AngularCoordinateChart,
++    /// Explicit CCD synchronization; missing serialized fields stay independent.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub ccd_synchronization_policy: CcdSynchronizationPolicy,
+     /// The degrees-of-freedoms motorised by this joint.
+     pub motor_axes: JointAxesMask,
+     /// The coupled degrees of freedom of this joint.
+@@ -336,6 +352,7 @@
+             locked_axes: JointAxesMask::empty(),
+             limit_axes: JointAxesMask::empty(),
+             angular_coordinate_chart: AngularCoordinateChart::Modern,
++            ccd_synchronization_policy: CcdSynchronizationPolicy::Independent,
+             motor_axes: JointAxesMask::empty(),
+             coupled_axes: JointAxesMask::empty(),
+             limits: [JointLimits::default(); SPATIAL_DIM],
+--- base83/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
++++ private-safeguarded/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
+@@ -1,10 +1,11 @@
+ use crate::alloc_prelude::*;
+-use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, SoftBodySet};
++use crate::dynamics::{CcdSynchronizationPolicy, ImpulseJointSet, IntegrationParameters, IslandManager, RigidBodySet, RigidBodyHandle, SoftBodySet};
++use parry::utils::hashmap::HashMap;
+ use crate::geometry::{
+     BroadPhaseBvh, Collider, ColliderHandle, ColliderSet, CollisionEvent, NarrowPhase,
+ };
+-use crate::math::Real;
+-use crate::parry::bounding_volume::Aabb;
++use crate::math::{Real, Vector};
++use crate::parry::bounding_volume::{Aabb, BoundingVolume};
+ use crate::pipeline::{EventHandler, PhysicsHooks, QueryFilter};
+ use crate::prelude::{ActiveEvents, CollisionEventFlags};
+ use parry::query::sweep_toi::Sweep;
+@@ -172,6 +173,7 @@
+         islands: &IslandManager,
+         bodies: &mut RigidBodySet,
+         colliders: &ColliderSet,
++        joints: &ImpulseJointSet,
+         soft_bodies: &SoftBodySet,
+         broad_phase: &mut BroadPhaseBvh,
+         narrow_phase: &NarrowPhase,
+@@ -189,6 +191,9 @@
+             .filter(|h| bodies[*h].ccd.ccd_active)
+             .partition(|h| !is_bullet(&bodies[*h]));
+ 
++        let groups = Self::synchronization_groups(joints, bodies, islands);
++        let desired: HashMap<_, _> = groups.iter().flat_map(|(members, _)| members.iter())
++            .map(|&handle| (handle, bodies[handle].pos.next_position)).collect();
+         let mut all_results = Vec::new();
+ 
+         // Pass 1: fast non-bullet bodies vs fixed targets (all targets are stationary, so
+@@ -238,11 +243,13 @@
+             all_results.extend(results);
+         }
+         Self::apply_clamps(bodies, &all_results);
++        // Non-bullet target poses must be final before the deferred bullet pass.
++        Self::apply_synchronized_clamps(params, bodies, colliders, &groups, &desired, false, &mut all_results);
+ 
+         // Pass 2: bullets vs everything except other bullets. Targets read the (already
+         // clamped) `next_position` from pass 1 (deferred bullet stage).
+         if !bullets.is_empty() {
+-            let bullet_results = {
++            let mut bullet_results = {
+                 let query_pipeline = broad_phase.as_query_pipeline(
+                     narrow_phase.query_dispatcher(),
+                     bodies,
+@@ -266,6 +273,7 @@
+                 })
+             };
+             Self::apply_clamps(bodies, &bullet_results);
++            Self::apply_synchronized_clamps(params, bodies, colliders, &groups, &desired, true, &mut bullet_results);
+             all_results.extend(bullet_results);
+         }
+ 
+@@ -347,4 +355,175 @@
+             }
+         }
+     }
++
++    /// Build JOINT-only components. Contacts and fixed/kinematic bodies never
++    /// connect unrelated objects. Partial opt-in, inactive, mixed-tier or
++    /// world-attached components keep ordinary independent clamping.
++    fn synchronization_groups(
++        joints: &ImpulseJointSet,
++        bodies: &RigidBodySet,
++        islands: &IslandManager,
++    ) -> Vec<(Vec<RigidBodyHandle>, bool)> {
++        if !joints.iter().any(|(_, j)| j.data.is_enabled() && j.data.ccd_synchronization_policy == CcdSynchronizationPolicy::CommonMinFraction) {
++            return Vec::new();
++        }
++        let mut adjacent: HashMap<RigidBodyHandle, Vec<(RigidBodyHandle, bool)>> = HashMap::default();
++        let mut boundary: HashMap<RigidBodyHandle, ()> = HashMap::default();
++        for (_, j) in joints.iter().filter(|(_,j)| j.data.is_enabled()) {
++            let (Some(a), Some(b)) = (bodies.get(j.body1), bodies.get(j.body2)) else { continue };
++            if a.is_dynamic() && b.is_dynamic() {
++                let selected = j.data.ccd_synchronization_policy == CcdSynchronizationPolicy::CommonMinFraction;
++                adjacent.entry(j.body1).or_default().push((j.body2,selected));
++                adjacent.entry(j.body2).or_default().push((j.body1,selected));
++            } else {
++                if a.is_dynamic() { boundary.insert(j.body1, ()); }
++                if b.is_dynamic() { boundary.insert(j.body2, ()); }
++            }
++        }
++        let active: HashMap<_,_> = islands.active_bodies().map(|h| (h,())).collect();
++        let mut seeds: Vec<_> = adjacent.keys().copied().collect();
++        seeds.sort_unstable_by_key(|h| h.into_raw_parts());
++        let mut visited: HashMap<RigidBodyHandle, ()> = HashMap::default();
++        let mut groups = Vec::new();
++        for seed in seeds {
++            if visited.contains_key(&seed) { continue }
++            let tier = is_bullet(&bodies[seed]);
++            let mut pending = vec![seed];
++            let mut members = Vec::new();
++            let mut eligible = true;
++            while let Some(handle) = pending.pop() {
++                if visited.insert(handle, ()).is_some() { continue }
++                let body = &bodies[handle];
++                eligible &= active.contains_key(&handle) && body.is_enabled() && !body.is_soft_frame()
++                    && is_bullet(body) == tier && !boundary.contains_key(&handle);
++                members.push(handle);
++                for &(other, selected) in &adjacent[&handle] {
++                    eligible &= selected;
++                    if !visited.contains_key(&other) { pending.push(other); }
++                }
++            }
++            if eligible {
++                members.sort_unstable_by_key(|h| h.into_raw_parts());
++                groups.push((members, tier));
++            }
++        }
++        groups
++    }
++
++    /// Reuse every body's ORIGINAL Sweep, never a witness transform and never
++    /// interpolate an already-clamped end. Velocities/flags/settings stay intact.
++    fn apply_synchronized_clamps(
++        params: &IntegrationParameters,
++        bodies: &mut RigidBodySet,
++        colliders: &ColliderSet,
++        groups: &[(Vec<RigidBodyHandle>, bool)],
++        desired: &HashMap<RigidBodyHandle, crate::math::Pose>,
++        bullet_tier: bool,
++        results: &mut [BodyContinuousResult],
++    ) {
++        for (members, tier) in groups {
++            if *tier != bullet_tier { continue }
++            let fraction = results.iter().filter(|r| members.contains(&r.handle))
++                .map(|r| r.fraction).fold(1.0, Real::min);
++            if fraction >= 1.0 { continue }
++            // Independent CCD endpoints stay untouched until the WHOLE proposal
++            // is certified. Rejection cannot leave partial poses or pseudo cutoffs.
++            let independent: Vec<_> = members.iter().map(|&h| (h,bodies[h].pos.next_position)).collect();
++            let candidate: Vec<_> = members.iter().map(|&handle| {
++                let rb = &bodies[handle];
++                let sweep = Sweep::from_poses(&rb.pos.position, &desired[&handle], rb.mprops.local_mprops.local_com);
++                (handle, sweep.transform_at(fraction))
++            }).collect();
++            if !Self::synchronized_proposal_safe(params,bodies,colliders,members,desired,&candidate) {
++                for &(handle,pose) in &independent { debug_assert_eq!(bodies[handle].pos.next_position,pose); }
++                continue;
++            }
++            for result in results.iter_mut().filter(|r| members.contains(&r.handle)) {
++                result.fraction = result.fraction.min(fraction);
++            }
++            for (handle,pose) in candidate { bodies.index_mut_internal(handle).pos.next_position=pose; }
++        }
++    }
++
++
++    /// COM-swept sphere enclosing the collider at EVERY rotation along the
++    /// original motion, not just its endpoint AABBs.
++    fn rotation_conservative_bounds(
++        body: &crate::dynamics::RigidBody,
++        collider: &Collider,
++        end: &crate::math::Pose,
++    ) -> Option<Aabb> {
++        let parent=collider.parent.as_ref()?;
++        let local=collider.shape().compute_local_aabb();
++        let center=(local.mins+local.maxs)*0.5;
++        let half=(local.maxs-local.mins)*0.5;
++        let local_com=body.mprops.local_mprops.local_com;
++        let radius=(parent.pos_wrt_parent.transform_point(center)-local_com).length()+half.length();
++        let a=body.pos.position.transform_point(local_com);
++        let b=end.transform_point(local_com);
++        if !radius.is_finite() || !a.is_finite() || !b.is_finite() { return None; }
++        Some(Aabb::new(a.min(b)-Vector::splat(radius),a.max(b)+Vector::splat(radius)))
++    }
++
++    /// Static-only capability certificate: any unrelated non-fixed swept hazard
++    /// makes this component retain Independent, including moving kinematics and
++    /// bullets. No ownership, gameplay identity, chart or world-island heuristic.
++    fn synchronized_proposal_safe(
++        params: &IntegrationParameters,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        members: &[RigidBodyHandle],
++        desired: &HashMap<RigidBodyHandle, crate::math::Pose>,
++        candidate: &[(RigidBodyHandle, crate::math::Pose)],
++    ) -> bool {
++        let allowed=params.allowed_linear_error();
++        if !allowed.is_finite() || allowed < 0.0 { return false; }
++        let mut sweep_bounds: Option<Aabb>=None;
++        for &handle in members {
++            let body=&bodies[handle];
++            for &ch in body.colliders() {
++                let Some(co)=colliders.get(ch) else {return false};
++                if !co.is_enabled() || co.is_sensor() {continue;}
++                let Some(aabb)=Self::rotation_conservative_bounds(body,co,&desired[&handle]) else {return false};
++                sweep_bounds=Some(match sweep_bounds {Some(old)=>Aabb::new(old.mins.min(aabb.mins),old.maxs.max(aabb.maxs)),None=>aabb});
++            }
++        }
++        let Some(sweep_bounds)=sweep_bounds else {return false};
++        for (_,co) in colliders.iter() {
++            if !co.is_enabled() || co.is_sensor() {continue;}
++            // A deforming surface has no rigid original motion bound here.
++            if co.is_deformable_collider() {return false;}
++            let Some(parent)=co.parent.as_ref() else {continue};
++            if members.contains(&parent.handle) {continue;}
++            let Some(other)=bodies.get(parent.handle) else {return false};
++            if other.is_fixed() {continue;}
++            let Some(hazard)=Self::rotation_conservative_bounds(other,co,&other.pos.next_position) else {return false};
++            if sweep_bounds.intersects(&hazard) {return false;}
++        }
++        // Only actual existing integration error is allowed. Unsupported or
++        // inconsistent contact results reject the COMPLETE proposal atomically.
++        for &(handle,pose) in candidate {
++            let body=&bodies[handle];
++            for &ch in body.colliders() {
++                let Some(co)=colliders.get(ch) else {return false};
++                if !co.is_enabled() || co.is_sensor() {continue;}
++                let Some(parent)=co.parent.as_ref() else {return false};
++                let world=pose*parent.pos_wrt_parent;
++                let bounds=co.shape().compute_aabb(&world);
++                for (_,fixed) in colliders.iter() {
++                    if !fixed.is_enabled() || fixed.is_sensor() {continue;}
++                    let is_fixed=fixed.parent.as_ref().map(|p|bodies.get(p.handle).is_some_and(|b|b.is_fixed())).unwrap_or(true);
++                    if !is_fixed || !bounds.intersects(&fixed.compute_aabb()) {continue;}
++                    match crate::parry::query::contact(&world,co.shape(),fixed.position(),fixed.shape(),allowed) {
++                        Ok(Some(contact)) if contact.dist.is_finite() && contact.dist >= -allowed
++                            && contact.point1.is_finite() && contact.point2.is_finite()
++                            && contact.normal1.is_finite() && contact.normal2.is_finite()=>{},
++                        _=>return false,
++                    }
++                }
++            }
++        }
++        true
++    }
++
+ }
+--- base83/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs
++++ private-safeguarded/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs
+@@ -57,6 +57,7 @@
+         islands: &IslandManager,
+         bodies: &mut RigidBodySet,
+         colliders: &mut ColliderSet,
++        impulse_joints: &ImpulseJointSet,
+         soft_bodies: &SoftBodySet,
+         broad_phase: &mut BroadPhaseBvh,
+         narrow_phase: &NarrowPhase,
+@@ -72,6 +73,7 @@
+             islands,
+             bodies,
+             colliders,
++            impulse_joints,
+             soft_bodies,
+             broad_phase,
+             narrow_phase,
+@@ -601,6 +603,7 @@
+                         islands,
+                         bodies,
+                         colliders,
++                        impulse_joints,
+                         soft_bodies,
+                         broad_phase,
+                         narrow_phase,
+--- base83/src/biomechanics/mod.rs
++++ private-safeguarded/src/biomechanics/mod.rs
+@@ -188,6 +188,9 @@
+     .local_anchor1(s[part].anchor - s[parent].position)
+     .local_anchor2(s[part].anchor - s[part].position)
+     .build();
++    if std::env::var_os("RR_COMMON_MIN_FRACTION").is_some() {
++        j.raw.ccd_synchronization_policy = bevy_rapier3d::rapier::dynamics::CcdSynchronizationPolicy::CommonMinFraction;
++    }
+     j.raw.angular_coordinate_chart =
+         bevy_rapier3d::rapier::dynamics::AngularCoordinateChart::LegacySineHalf;
+     for (i, axis) in AXES.into_iter().enumerate() {
+--- base83/src/biomechanics/tests.rs
++++ private-safeguarded/src/biomechanics/tests.rs
+@@ -852,3 +852,14 @@
+         }
+     }
+ }
++
++
++#[test]
++fn private_common_fraction_paired_matrix_receipt() {
++    println!("COMMON_MIN_MODE {}", std::env::var_os("RR_COMMON_MIN_FRACTION").is_some());
++    for enabled in [true, false] {
++        for scenario in lab::Scenario::ALL {
++            println!("COMMON_MIN_MEASURE {}", serde_json::to_string(&lab::measure(enabled,scenario,900)).unwrap());
++        }
++    }
++}

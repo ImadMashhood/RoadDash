@@ -1,0 +1,156 @@
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
+@@ -574,10 +574,15 @@
+             continue;
+         };
+ 
+-        // Swept box: union of the collider's AABBs at the start and end poses.
+-        let start_aabb = co1.shape.compute_aabb(&start);
+-        let end_aabb = co1.shape.compute_aabb(&end);
+-        let swept_aabb = start_aabb.merged(&end_aabb);
++        // PRIVATE probe control only. A proposed production repair would use
++        // the conservative branch unconditionally and remove this environment switch.
++        let swept_aabb = if std::env::var_os("RR_OLD_ENDPOINT_QUERY_BOUNDS").is_some() {
++            co1.shape
++                .compute_aabb(&start)
++                .merged(&co1.shape.compute_aabb(&end))
++        } else {
++            rotation_conservative_query_aabb(co1.shape.as_ref(), &start, &end, local_com)
++        };
+ 
+         let mut handle_candidate = |ch2: ColliderHandle, co2: &Collider| {
+             if ch2 == *ch1 {
+@@ -720,3 +725,121 @@
+ ) -> Vec<T> {
+     handles.iter().map(|h| f(*h, hooks)).collect()
+ }
++
++/// Broad-phase bound for the ENTIRE original COM-linear rotating sweep.
++/// The local shape bounding sphere is recentered on the true COM; expanding
++/// the COM-segment AABB by that radius covers every intermediate orientation.
++fn rotation_conservative_query_aabb(
++    shape: &dyn Shape,
++    start: &Pose,
++    end: &Pose,
++    local_com: Vector,
++) -> Aabb {
++    let sphere = shape.compute_local_bounding_sphere();
++    let radius = sphere.radius() + (sphere.center() - local_com).length();
++    let a = start.transform_point(local_com);
++    let b = end.transform_point(local_com);
++    Aabb::new(
++        a.min(b) - Vector::splat(radius),
++        a.max(b) + Vector::splat(radius),
++    )
++}
++
++#[cfg(all(test, feature = "dim3"))]
++mod rotational_query_bounds_regression {
++    use super::*;
++    use crate::dynamics::{IntegrationParameters, RigidBodyBuilder};
++    use crate::geometry::ColliderBuilder;
++    use crate::math::Rotation;
++    use crate::parry::query::{DefaultQueryDispatcher, contact};
++
++    #[test]
++    fn rotating_box_midstep_floor_hit_survives_broadphase_culling() {
++        let params = IntegrationParameters {
++            dt: 1.0 / 240.0,
++            ..Default::default()
++        };
++        let start = Pose::from_parts(
++            Vector::new(0., 0.98, 0.),
++            Rotation::from_axis_angle(Vector::Z, Real::to_radians(70.0)),
++        );
++        let end = Pose::from_parts(
++            start.translation,
++            Rotation::from_axis_angle(Vector::Z, Real::to_radians(110.0)),
++        );
++        let mut bodies = RigidBodySet::new();
++        let mut colliders = ColliderSet::new();
++        let handle = bodies.insert(RigidBodyBuilder::dynamic().pose(start));
++        let moving = colliders.insert_with_parent(
++            ColliderBuilder::cuboid(1., 0.05, 0.05).mass(1.).build(),
++            handle,
++            &mut bodies,
++        );
++        let floor = colliders.insert(
++            ColliderBuilder::cuboid(20., 0.5, 20.)
++                .translation(Vector::new(0., -0.5, 0.))
++                .build(),
++        );
++        {
++            let rb = bodies.index_mut_internal(handle);
++            rb.recompute_mass_properties_from_colliders(&colliders);
++            rb.pos.next_position = end;
++            rb.ccd_vels = rb
++                .pos
++                .interpolate_velocity(params.inv_dt(), rb.local_center_of_mass());
++            assert!(rb.ccd.is_moving_fast_with_next_position(
++                params.dt,
++                &rb.ccd_vels,
++                &rb.pos,
++                rb.local_center_of_mass(),
++                rb.mprops.max_extent()
++            ));
++        }
++        let shape = colliders[moving].shape();
++        let floor_shape = &colliders[floor];
++        let floor_aabb = floor_shape
++            .compute_aabb()
++            .loosened(params.prediction_distance());
++        let old_query = shape.compute_aabb(&start).merged(&shape.compute_aabb(&end));
++        assert!(
++            !old_query.intersects(&floor_aabb),
++            "old broadphase must demonstrate the actual miss"
++        );
++        let middle = Sweep::from_poses(&start, &end, Vector::ZERO).transform_at(0.5);
++        assert!(
++            contact(
++                &middle,
++                shape,
++                floor_shape.position(),
++                floor_shape.shape(),
++                0.
++            )
++            .unwrap()
++            .is_some_and(|hit| hit.dist < 0.),
++            "the intermediate original sweep truly intersects the floor"
++        );
++        let conservative = rotation_conservative_query_aabb(shape, &start, &end, Vector::ZERO);
++        assert!(conservative.intersects(&floor_aabb));
++        let targets = [(floor, floor_aabb)];
++        let result = sweep_fast_body(
++            handle,
++            &bodies,
++            &colliders,
++            end,
++            CcdTargets::Lists {
++                fixed: &targets,
++                soft: &[],
++            },
++            &DefaultQueryDispatcher,
++            &(),
++            params.dt,
++            params.allowed_linear_error(),
++            PseudoHitMode::Ignore,
++        );
++        assert!(
++            result.fraction > 0. && result.fraction < 1.,
++            "rotating collision must reach actual TOI, got {}",
++            result.fraction
++        );
++    }
++}
+--- a/src/biomechanics/tests.rs
++++ b/src/biomechanics/tests.rs
+@@ -852,3 +852,9 @@
+         }
+     }
+ }
++
++#[test]
++fn private_rotation_bounds_paired_matrix_receipt() {
++    println!("OLD_ENDPOINT_QUERY_BOUNDS {}",std::env::var_os("RR_OLD_ENDPOINT_QUERY_BOUNDS").is_some());
++    for enabled in [true,false] { for scenario in lab::Scenario::ALL { println!("ROTATION_BOUNDS_MEASURE {}",serde_json::to_string(&lab::measure(enabled,scenario,900)).unwrap()); } }
++}

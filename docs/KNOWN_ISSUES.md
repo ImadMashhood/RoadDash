@@ -1,5 +1,95 @@
 # Known issues and remaining acceptance
 
+2026-12-04 Published8512 Windows software CI retains one isolated-DHT endpoint failure (796passed/1failed/4ignored); nine other jobs pass. Private Linux qualification preserves an unperturbed250ms PASS and a controlled real-loopback expiry distinction:500ms delayed response is rejected at250ms but accepted at existing production/default2s, with the same8s outer bound/exact endpoint and no retries. Original Windows cause is unproven. ADR280 promotes only production-matching cfg(test) request policy and bounded phase/batch/termination diagnostics; runtime worker unchanged. New integrated main/default/offline/Windows verification remains pending; no hardware waiver or test pass is inferred. [Exact qualification and preserved failure](testing/epic01-completion/dht-request-policy/RESULT.md).
+
+2026-12-04 Current checkpoint supersedes historical9d CI status below: publishedf734 has all ten Linux/Windows jobs passing. Epic01 remains32/81 verified plus two corrections,49 original rows open. New5d selected-Cow gait supplement passes32 decoded/reviewed frames/two periods; original v1 remains incomplete. Cow hit standing reactivation is correctly blocked by the actual player chassis; separate yield restores but retains foreign Traffic17 contact. Original player-arrival framing fails because its unsteered rider leaves the road; separately labeled fixed-view supplement now verifies literal RFU-HILLS-06 with two actual reviewed captures/600 rows and13 civilian regressions. Desert mount9 has one actual0.000291329m hoof penetration due to a source-consistent quaternion-projection discrepancy; the bounded support predictor correction passes private RED/GREEN and16 controls and is applied locally, with main strict/full/native checks pending; no waived tolerance. Private camera v2 retains two full15s jump failures at later Falling295 despite clean first landing; cause unrecorded. Published close mounted images show deliberate whitebox quadruped fall visuals. ADR279 horse-only skin correction now passes38 private controls and is integrated locally, with combined full/native verification pending; no native continuity claim yet. Human/physical-refresh, reference, matched cost, full-course and broad recovery gates remain open. [Observer outcomes](testing/epic01-completion/observer-native-5d18/README.md), [desert evidence](testing/epic01-completion/desert-mounted-5d18/REVIEW.md), [camera results](testing/epic01-completion/camera-private-e07-v2/README.md). Earlier entries retain their original chronology.
+
+2026-12-04 Published9d CI is FAILED on one Windows furnishing-test quaternion snapshot premise in both default/offline configurations; Linux and all eight feature jobs pass. The exact authored-heading/same-platform conversion correction is applied locally and passes the full760-application/234-core/74-content workspace suite. Final offline/release/native checks and new committed Windows CI remain pending. Earlier V4/3354 platform CI passes are historical receipts, not a green9d claim. [Exact failure and correction](testing/epic01-completion/published-9d-ci/WINDOWS_REVIEW.md).
+
+2026-12-03 RFU-HILLS-03 technical crossing scope verified from current8f independent mount5/full-run6/7 scoped1500-row cycles, reviewed street views, source support/reservation controls and two fresh both-rig mounted-hit recovery passes. Original full25plan still FAILS mount5 knockdown/cycle; no continuous gait, broad cleanup, human or performance pass. Paired18 lab numerics match off/on and priorb48. Counts292/360;30 original Epic01 plus two corrections,51 remain. [Exact scope](testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md).
+
+2026-12-03 New frozen8f12/cffa checkpoint passes735 app/706 offline,221 core/74 content/22 Python and all required checks/builds. Ready original Cow scenes survive physical knockdown:22 actual native leases/19 same-instance restore-queued witnesses,0 fresh fallbacks; all40 captures remain ready. Full25 stages are observed but the original plan still FAILS mount5 inactive/visible-cycle gates. RFU-HILLS-02 narrow technical city furnishing/walking/crossing acceptance is verified; separate historical-half/full-course density, mounted/cow contact/cleanup/hoof, verge AI, performance and human gates remain open. Counts291 verified/361 open;29 original Epic01 plus two corrections,52 original remain. [Exact evidence and limits](testing/epic01-completion/REPORT.md#frozen8f12-ready-cow-skin-and-complete-world-observations).
+
+2026-12-03 Completed unpublished1194-source bcf7/binaryb489 checkpoint: all ten required commands pass across phase1+phase2 (731 app/702 offline, four ignored each;221 core, one ignored;74 content/22 Python, fmt/strict Clippy/debug+release/audit). Exact immutable overlay shares only old b48 art/assets read-only. All4 Cow near60/120 default/baseline native cases pass original40s gates;16 PNGs decoded,0 visually reviewed; mounted4 still running/pending, not a refreshed16-case pass. Actual Hills factory206 identities/shape properties and618 source GLB base bounds/access comparisons pass; RFU-HILLS-02 fresh native street/walking review remains pending. Cow lease/yield proposal stays private/uncompiled; controller attempt02 INVALID setup/zero rows, source restored, warm-up fix private. Historical3354 matrix4PASS12FAIL and all other failures retained. Counts290/362,28+2,53 unchanged/no closures. [Exact checkpoint and limits](testing/epic01-completion/REPORT.md#frozen1194-bcf7-software-checkpoint-and-four-cow-near-passes).
+
+2026-12-03 Current documented review: completed unpublished source857/2914 passes723 app/694 offline,220 core/66 content and all ten required commands, but its native follow-up is mixed: mounted near60 default passes40s/four captures; cow default still terminates RecoveryBlocked, cow baseline restoration is correctly blocked by the parked player chassis on32 attempts (actual cow overlap0.822m, proxy0.922m); verge fails before setup on the original Countdown Kinematic body. No NPC admission relaxation is warranted. Frozen3354's exact16 animal matrix remains4PASS12FAIL;24 of60 decoded PNGs reviewed, not60. Source857's exact1191-file archive is locally safeguarded with SHA37cf24bf…; current clearance-query/verge-preparation candidate is not published and full checks/native remain pending. No closures/new IDs; counts290 complete/362 open,28 original Epic01 plus two corrections,53 remaining. [Current receipts, exact hashes and limits](testing/epic01-completion/REPORT.md#frozen3354-matrix-and-unpublished-source8572914-follow-up).
+
+2026-12-03 Earlier integrated verifier checkpoint passes all required checks (715 app/686 offline,218 core/66 content). Literal RFU-RAIL-01/02 and RFU-SURF-02 technical criteria are verified by current physical/schema tests and fresh reviewed native surveys; separate human/performance gates remain open. Epic01 has27/81 original requirements verified plus two corrections,54 remaining (289/363 global). Full-world cycle/watchdog failures remain failed, interrupted guardrail recovery remains partial, and the expanded16-case animal/actual-mesh/Hills831m native cases are pending. [Integrated receipt](testing/epic01-completion/animal-world-integrated-checks-final/checks.json).
+
+2026-12-03 Earlier scoped checkpoint: FOOT-SPAWN-01 is verified against its literal placement criteria and all8 fresh frozen1f80 map/rig recovery smokes pass. This does not establish a cause for the retained historical City body/wreck blockage or universal recovery. The separate canonical-contact candidate default mounted hit60 pilot now passes with correct ownership, live geometry, cleanup/recovery/restoration and four reviewed images; its distinct speculative active-pair corroboration is recorded without inventing a positive impulse. Full current integrated checks, other15 animal cases, complete world/hoof checks and performance/human gates remain open. Earlier failed attempts below remain unchanged. [Candidate scope](testing/epic01-completion/animal-contact-pilot/canonical-mount-default/REVIEW.json), [placement acceptance](testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md).
+
+2026-12-03 frozen mounted source637a25c6 passes700 app/671 offline tests and paired labs, but its first native pilot exits1. Preflight clears, a real pair is observed, the rider recovers and the animal restores. Lifecycle metadata wrongly assigns five anatomical cowboy bodies to the horse (15/11 lists versus actual10/16 joint components). The older live aggregate clearance and post-solver independent-probe checks also fail. Registration and diagnostic corrections are under verification; no physical retuning or retrospective pass is claimed. [Exact retained outcome](testing/epic01-completion/animal-contact-pilot/mounted-mount-default/REVIEW.json).
+
+2026-12-03 platform v4 verifies P01-011/P01-018 within native synthetic-input/digital-audio scope and the explicit Windows hardware waiver: Fedora44/RTX3080 Vulkan launch, observed W hold/release,23.857086m progress, exact PID/client-owned stereo output and normal OS-close exit0/noERROR/hashstable. Physical keyboard/listening/feel remain unclaimed. Existing measured cadence fixture and all ten CI jobs pass. Current Metro route1 full timing passes318.485474s/place6/frame18693, runout/solidafterfinish and zerorescues; historical route1 failures remain below, other map/cache gates stay open. World query-mount5 still fails readiness after1500 cycles/fivePNGs despite clean exit1/noSIGSEGV; animal query-mount still fails actual hoof Box/Ground overlap after clear40-segment bike approach, without contacts/images. No mount/world row closes or production hoof-placement fix is claimed. [Current scoped receipts](testing/epic01-completion/REPORT.md#platform-v4-and-metropolis-route1-checkpoint).
+
+2026-12-03 current query checkpoint: REG-RAGDOLL-01/#68 is verified. Its original enabled high-speed bound passes strict locked687-app/658-offline tests; published b785 CI run47170868640 succeeds in all ten Linux/Windows jobs. Paired18 lab rows are finite and exact against the previous runtime, including all nine baseline controls. Fresh Hills/Metropolis default/baseline native recovery all passes with natural exit0, no runtime ERROR and unchanged source/binary hashes. [Current receipts and scope](testing/epic01-completion/REPORT.md#reg-ragdoll-01-verified-current-query-checkpoint). The retained b35 City-default actual body/wreck blockage is unresolved; current full-map/route recovery, mounted hoof support, actor/contact, cache and performance acceptance remain open. Windows hardware/controller waivers are not test passes. Earlier entries below are chronological checkpoints; their #68/CI failures remain historical evidence, superseded by this narrow verification.
+
+2026-12-03 Metro1 source3ff ordinary timing fails with actual RecoveryBlocked at6559.08m/570.07159s/frame34391, native/runner1, no runtimeERROR. Its earlier facade stop is captured separately. The terminal17-shape/33-candidate capture shows torso-to-floor1.669453m above the existing1.6m guard; this is not yet a proven clear-placement false rejection or the same deep-interlock case as Valley. No threshold/physics edit. Completed source3ff Windows/Linux CI each has631/1/4 default and602/1/4 offline, solely unchanged#68. Full timing/cache/recovery acceptance remains open.
+
+2026-12-03 source3ff complementary native matrix now verifies HILLS-ESCAPE-RETRY-01: the separate sealed control passes all-three-route unavailability, ordinary braking/no reverse and healthy release with zero contacts/overlaps. Original scene raw coverage-only failure remains preserved. Both Hills timing routes pass, but Metropolis/Valley/City cases and the sustained cache pair remain pending. The opening screenshots do not yet verify RFU-HILLS-06 traffic density; no clear nearby ordinary-car cohort is identifiable. No physics parameters changed; #68 remains enabled and failing.
+
+2026-12-03 current source93 replay: gated reverse handoff removes the reproduced
+truck contact and the later fence contact. Original native scene now has zero
+contacts/overlaps, no invalid rider, both healthy Riding with forward progress,
+and moved front trucks. Overall passed remains false solely because the old
+preferred-goal-only unavailable-escape coverage flag is false: actual candidate1
+has a valid route before release. Keep that result intact; add a separate truly
+sealed negative control to cover all-goals-unavailable handling. No rider14
+force/hop/rig changes were made. Full app631/1/4 retains only#68; all other
+required checks/builds/audit pass. Full-course timing/cache and other native
+acceptance remain open.
+
+2026-12-03 passive source855 replay: full software checks/release retain630/1/4,
+but native strict queue still fails (active_contact_ticks191/overlap_ticks21).
+First rider7 contact remains748; rider14 first contact is1006. Added data shows
+rider14 unsupported with zero tire force at900–960, despite inward steering;
+grip saturation and an outward filtered goal are not supported explanations.
+Rider7's earlier crash may precede an accepted downed ride-over hop; launch cause
+is not proved. Prioritize its reverse escape continuing after normal forward
+plans reopen before changing rider14 physics. Backend kinematic velocity is the
+last substep's snapshot, not the whole-tick prescribed speed: installed and old
+adapters both commit position-based targets during their first internal substep.
+Do not infer a stationary Traffic27 or exact closing speed from its near-zero
+final velocity alone. This is a functional rerun, not a bitwise reproduction;
+all native predicates remain enabled and City/Hills remain unrun.
+
+2026-12-03 current checkpoint: clean runtime609/metadata89f passes formatting,
+strict Clippy, debug/release builds, offline compilation, model/KCC and audit
+checks; full app630 passed/one enabled#68 failure/four ignored. Corrected9c/a86
+Windows CI verifies bracing and byte-hash repairs; overall CI remains red only#68
+at those checkpoints. The first frozen endpoint89 native queue still fails:
+active_contact_ticks=89, physical_overlap_ticks=16, invalid_rider=true and
+progress_ok=false. First observed contact748 is rider7 against ordinary world
+semitrailer Traffic27; a later rider14 contact984 involves the fixture fence.
+Current samples lack exact contact-time body/traffic velocities and yaw. Continued
+reverse escape after forward plans reopen and outward carry despite an inward
+goal are observations, not established causes. The preferred-goal-only unavailable
+escape witness also predates the new bounded endpoint policy and needs truthful
+availability diagnostics. No assertion or geometry is relaxed. The sequence stops
+before City/Hills, so final-source recovery/timing/cache proof remains open.
+See [current report](testing/epic01-completion/REPORT.md). No new requirement IDs.
+
+2026-12-03 historical source9c checkpoint: contradictory resting-support publication and byte-changing Windows checkout are corrected. Local workspace626 passed/1 enabled#68 failure/4 ignored; model/KCC guards and paired lab pass, with all9 baseline scenarios equal across23 non-timing fields. Corrected Windows CI was pending at that checkpoint and has since verified the fixes; prior source83 also failed bracing and byte-hash checks. The corrected actual30m/s Valley smoke passes both remounts; its old deeply interlocked stationary capture is retained as a strict3s blocked negative. Queue diagnostics confirmed pre-release trailer contact from unbraked near-zero AI creep; the later intent fix does not resolve all queue contacts. Other phase gates remain open.
+
+2026-12-02 current user scope exception: actual Windows hardware launch/input/audio and human gamepad/controller playtests are explicitly waived for this Epic01 completion. Historical hardware limitations below remain factual unverified records, not current blockers or test passes. Other software/physics/native/performance and human gates remain unchanged.
+
+2026-12-02 continued Epic 01 implementation: authoritative contracts, active identity,
+real netplay boundaries, presentation presets, stand-up volume admission and explicit
+crash thresholds are integrated. Final combined regressions/native receipts and
+remaining acceptance are tracked in the [current report](testing/epic01-completion/REPORT.md).
+The following first-pass entry describes its historical checkpoint; it is superseded
+where the current report records a later fix and executed verification.
+
+2026-12-02 Epic 01 correction pass (ADR223): nearby target retention, bodyless
+fixed support, NPC child-collider lifecycle and modal remount input are corrected.
+The high-speed ragdoll bounds (#68) and standalone static-contact parity (#83)
+failures remain enabled and unresolved. The offline mount phase correction
+does not resolve online knockdown phase/respawn reconciliation. Full-course
+timing/contact/feel, typed authoritative event contracts, complete subsystem/
+netplay feature boundaries, Windows/controller evidence and matched performance
+remain open; see [all 81 requirement gates](testing/epic01-2026-12-02/VERIFICATION.md).
+
+
 - The polished menu stills use local foliage motion. Career advancement art
   has no native progression screen yet. The broader production art, hardware
   and accessibility review stays open under UI-02 and UI-05.
@@ -1539,3 +1629,163 @@ PERF-ALLMAP-01 (2026-11-17): exact route queries and conservative ready-scene ow
 
 
 2026-12-01 reconciliation: the menu-tour fixture failure is resolved by explicitly opting its test into flyover mode; polished art remains the default. The two current locked-workspace failures are tracked as REG-RAGDOLL-01 ([#68](https://github.com/ImadMashhood/RoadDash/issues/68)) and REG-STATIC-01 ([#83](https://github.com/ImadMashhood/RoadDash/issues/83)). Their assertions remain enabled.
+
+
+2026-12-03 Epic01 branch reconciliation: REG-STATIC-01 is verified on the focused
+branch; the strict workspace suite still fails the enabled #68 high-speed ankle
+bound. Final ECS/backend anchors agree at0.1617580354m; the responsible solver
+phase remains under investigation. FOOT-SPAWN-01 is reopened after a supported
+neighbor false rejection; the simple reorder is rejected because it also admits
+an airborne negative. The first e088 native contact fixture failed before setup
+on a cold Garage query pipeline; ordinary Countdown readiness is corrected in
+source and awaits the new native matrix. Windows hardware/controller checks
+were excluded by the user, not passed. [Current evidence](testing/epic01-completion/REPORT.md).
+
+2026-12-03 pavement/readiness follow-up: the newly exposed raised-road/sidewalk
+walking overlaps and constant-rotation preflight mismatch are corrected with
+shared exact pavement support and exact translation queries. Six focused cases
+and the final645 passing app controls verify them; native drive-through/health
+review remains pending. The only full-workspace failure is still#68. Its real
+foot CCD clamp and winning fixed-floor Hit are recorded; no private compatibility
+candidate is promoted. [Current evidence](testing/epic01-completion/REPORT.md).
+
+
+2026-12-03 native/world follow-up: all14 original controlled human/health cases
+have accepted native exits and reviewed captures on the frozen7ef source. Those
+resolve RFU-NPC-02/RFU-RACE-HEALTH-01; independent combined river evidence resolves
+RFU-RIVER-02. The broader world survey still fails city walkers160/304 and mounted5/7
+readiness/completion; only mounted6 meets its full fixed-row cycle guard. Observer
+serialization overhead and an elevated mislabelled underdeck camera are corrected
+in diagnostic source, with full required checks except#68 and unchanged18-row
+lab physics; the corrected native survey remains pending. The private legacy-heap
+candidate is rejected for real penetration regressions. Main#68 and FOOT-SPAWN-01
+remain open; no full Epic01 completion or performance/human acceptance is claimed.
+
+
+2026-12-03 observer-v2 follow-up: the lighter survey saves40 acknowledged images
+with no runtime ERROR but remains exit1 for walker160 transient capture readiness
+loss (active in all148 census samples; cause unrecorded) and mount5 real knockdown
+during its25s cycle. Mount6/7 full1500-row cycles pass. The repaired underdeck image
+now actually shows the underside overhead; no overall survey closure is claimed.
+The three Windows diagnostic/tmp path errors are corrected to OS temp paths and
+pass full local checks except#68; actual Windows CI confirmation remains pending.
+
+
+2026-12-03 v3 independent-native follow-up: walker160 passes its selected stage.
+Mount5 records a full1500-row uninterrupted cycle but is NOT an accepted native
+pass: final capture readiness loses one global pending scene root for one tick,
+then process SIGSEGV−11 occurs after report/5PNGs. The core first thread is NVIDIA
+620.70.06 Vulkan pipeline creation; cause is not established. Retain under the
+open RFU-ENGINE-02/native acceptance scope. No original full-survey failure is
+rewritten or roadmap ID closed. [Receipts](testing/epic01-completion/world/v3-independent-case-summary.json).
+
+
+2026-12-03 source7b CI reconciliation: all three OS-temp diagnostic tests now
+pass on Linux and Windows, default and offline. Both default suites648/1/4 and
+offline619/1/4 retain only#68. All8 feature jobs pass. This resolves the recorded
+Windows software path defect; the user-waived hardware checks remain unverified.
+The current contact-qualified stand-up source passes35 focused controls but
+full combined/native acceptance remains pending; FOOT-SPAWN-01 stays unchecked.
+
+
+2026-12-03 current combined-source reconciliation: the original#68 high-speed
+assertion now passes all local checks and published62 Linux CI; native and
+Windows confirmation remain pending. Current local677 app/648 offline tests
+pass with0 failures/4 ignored. The animal verifier's nested-compound aggregation
+panic is corrected without omitting shape leaves. Its next native attempt exits1
+before contact for a full-path sweep rejection at segment4/collider955v0; actual
+collider identity/query witnesses are under investigation. Historical failures
+above remain preserved; no animal-contact/recovery or full Epic01 pass is claimed.
+
+
+2026-12-03 b35 native follow-up:7/8 paired map recovery controls pass; Citydefault
+second recovery enters Falling/RecoveryBlocked and the unchanged smoke times
+out, while its first remount and Citybaseline pass. Actual terminal ground-ray
+height is valid; contact-qualified over-height caching is not active. Preserve
+this failure pending exact own-wreck route replay. The animal preflight blocker
+is the authored road TriMesh; exact private reproduction shows an approximate
+closest-witness/nonlinear-cast mismatch. ADR257 candidate remains private. No
+full native, engine or Epic01 completion is claimed.
+
+
+2026-12-03 mounted support checkpoint: current700-app/671-offline software
+checks pass; the initial new gait-diagnostic failure remains archived and its
+authored-versus-derived scale model is corrected without tolerance changes.
+Root-Y rendered-foot support/index/source-audit/Track-fault changes preserve
+shapes, gait and rigs. Native mounted acceptance is pending: prior hoof-admission
+and global-readiness failures are not retroactively passed. ADR260 adds bounded
+first-failure and pending-root identity observations only; no City recovery fix
+or pending-root cause is established. Exact18-row lab equality excludes only
+headless_wall_ms and does not prove recovery-observer-path passivity, native
+equality or performance. See [current evidence](testing/epic01-completion/REPORT.md#mounted-support-software-checkpoint-native-pending).
+
+
+2026-12-03 mounted contact follow-up: all required software checks pass706 app/
+677 offline tests, with ownership/real both-rig cleanup/model differential and
+current-live leaf/impulse-corroborated probe controls passing. Horse10 and
+cowboy16-or11 ownership bookkeeping is corrected without physical tuning;
+baseline fixture Recovery.parts now receives its actual returned11 bodies.
+The original637 pilot and four-image review remain failed. Fresh native
+acceptance is unrun. The new18-row lab comparison is finite and exact off/on
+excluding only headless_wall_ms, without proving recovery-observer-path
+passivity. Software controls do not retrospectively pass contact/cleanup,
+resolve City recovery or identify the earlier pending scene root.
+[Checks and limits](testing/epic01-completion/REPORT.md#mounted-contact-registration-and-verifier-software-checkpoint).
+
+
+2026-12-03 registered native follow-up: all8 fresh map/rig recovery cases pass
+original crash/run/remount assertions with natural exit0/noERROR/hash stability.
+Together with35 production placement controls this satisfies FOOT-SPAWN-01;
+earlier City and support-order failures remain historical evidence, not
+retroactive passes or universal recovery promises. Mount5's selected world stage
+now passes original1500-cycle/readiness/five-image guards; full25-plan and
+animated-hoof certification remain open. Registered mounted-contact pilot still
+fails its independent contact criterion despite correct ownership and successful
+cleanup/recovery/restoration. Predicted shape contact/active finite gap alone
+does not replace its failed criterion; the new method correction is unverified.
+[Acceptance audit](testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md) and
+[failed pilot](testing/epic01-completion/animal-contact-pilot/registered-mount-default/REVIEW.json).
+
+
+2026-12-04 current retained failures on published0e41463a/56add853: the
+original verge case fails at frame1686/progress430.44m, with first contact1794;
+the all-map recovery matrix is7/8, with Citydefault genuinely trapped by its own
+wreck and no proven safe rejected route. These remain failed, without a rescue
+or blanket placement claim. Strict Valley structural p95 is17.611ms at actual
+800×600, above the16.7ms gate; software checks do not close performance.
+New e07d178a Cowguard/Walker native acceptance remains pending at this
+checkpoint, with no retroactive pass for older failures. ADR274/275 retain the
+current implementation decisions; published56 CI and local e07 required checks
+are separate from native acceptance.
+
+2026-12-04 HILLS-VERGE-ESCAPE-01 now passes the fresh strict e07 native
+current-world healthy reconstruction. The earlier0e failure remains failed;
+the missing historical contact/recovery state is not reconstructed exactly.
+Root-reviewed paved/final images show loaded pavement; the blue approach image
+is not loaded-scene readiness proof. Cow native cases remain pending.
+[Exact acceptance and limits](testing/epic01-completion/HILLS-VERGE-ACCEPTANCE.md).
+
+
+2026-12-04 e07 follow-up: strict Hills verge now passes on the new source; earlier failed verdicts remain unchanged. Cow near60 passes, but its separate gait census loses original global readiness after246 rows before two complete periods. Original Cow hit60 has zero recorded foreign contacts and retires physical parts, yet standing restoration remains blocked at40s. Separate real reverse/brake/OFF input permits restoration but records one foreign contact, so both impact verdicts remain failed. No timeout, collision exclusion or recovery admission is relaxed. [Exact native evidence](testing/epic01-completion/crossing-actors-native-e07/README.md).
+
+2026-12-04 D0 mounted follow-up: required software checks and four selected mounted60km/h contact/near lifecycle cases pass, but both completed first impact images omit the newly fallen horse. Numeric drawability is not GPU pixel proof; RFU-MOUNT-02 stays open pending a measured rendering fix. Crossing6 also fails its uninterrupted active-cycle gate after439 valid clear hoof rows; independent crossing7 passes its original1500 rows, without changing the failed six-case matrix. [Mounted review](testing/epic01-completion/mounted-fall-native-d0/REVIEW.md), [crossing evidence](testing/epic01-completion/desert-mounted-d0/ASSESSMENT.md).
+
+Published8512 CI completes9/10 jobs: Windows full workspace has one real isolated-DHT endpoint assertion failure (796passed/1failed/4ignored); its offline suite and other steps pass. Cause is not established by the log. The250ms test-only UDP request deadline differs from the installed production2s default; controlled loopback diagnosis is pending. The user's Windows hardware waiver does not waive this automated regression. [Original CI receipt](testing/epic01-completion/ci-8512/RESULT.json).
+
+2026-12-04 c801 follow-up: the first-impact missing horse is corrected and RFU-MOUNT-02's literal technical scope is verified. Both fresh main rider modes pass original hit60 contact/cleanup/recovery/restoration, with actually reviewed immediate horse pixels and separate later cowboy; all ten local checks pass808app/775offline/235core/74content/22Python. Earlier D0 blank captures remain failed historical evidence. Whole-Cow restoration/full16/current120/human/performance gates remain separate. [Acceptance and limits](testing/epic01-completion/standing-identity-main-c801/ROOT_ACCEPTANCE.md).
+
+The fresh c801 eight-map/rig recovery matrix passes with zero triggered rescues; it does not replay or fix the old genuine17-body City interlock. No new active-recovery force or policy was introduced. The proposed sand-reverse test's0.248m admission overlap was a real analytic-terrain-versus-resident-shoulder placement mismatch; reverse behavior has not yet been measured by that failed setup. [Current recovery](testing/epic01-completion/recovery-native/current-eight-c801/README.md). Published fea84 separately completes all ten CI jobs on earlier D0; new c801 Windows CI is still pending publication, and earlier8512's exact DHT cause remains unproven. [fea84 CI](testing/epic01-completion/published-fea84-ci/README.md).
+
+2026-12-04 publication follow-up: current c801 is pushed as bad3f616 and its new CI47359470917 is running, rather than awaiting publication. Earlier fea84 has ten successful CI jobs; this does not establish a current bad3 CI result. Current map/rig recovery passes all eight cases, but the historical Metropolis AI race driver failure remains preserved and source-matched split-aware race traversal is still pending.
+
+2026-12-04 Current c801 Assisted terrain-support defect reproduced: a full-body-clear local pose on shoulder/0/10700..10780 is overwritten by the analytic route height after one normal fixed tick, producing actual ECS/backend penetration0.676707625m. The complete raw failure and earlier fixture errors remain preserved. A bounded private correction is under investigation, with no Dynamic/rig/hop/bridge retuning or promotion yet. [Exact evidence](testing/epic01-completion/surf03-assisted-admission-c801/README.md).
+
+2026-12-04 Both current c801 Metropolis player timing/finish/run-out cases pass and scoped AI-METRO-01 technical sharing is verified. Genuine unfinished Riding/zero-plan sampled runs remain near5917m (route1 rider6 span170.958s; route0 rider12 span116.971s) and9013m (route1 rider13 span68.983s). Discrete samples are not exact continuous durations, but prohibit queue-free/full-field approval. Existing AI/queue/balance requirements remain open; all original raw data and actual rider7 stop/recovery are retained. [Paired evidence and limits](testing/epic01-completion/metro-flow-c801/README.md).
+
+2026-12-04 CI follow-up: both published runtime bad3 and d051 now complete all ten automated jobs successfully. Earlier pending descriptions above are historical;8512 remains a failed run with exact cause unproven. Hardware/human and functional issues are not closed by automated CI. [Original job receipts](testing/epic01-completion/published-d051-ci/README.md).
+
+2026-12-04 Full current16 animal matrix remainsFAILED (12PASS/4FAIL). Three Cow-hit cases retire physical parts without restoring standing within the original40s;120baseline restores but records32 retained additional-contact rows, typed separately as selectedCow↔Cow, selectedCow↔Traffic17, and Traffic17↔Runner/Mounting Rider0. This is not permission to exempt contacts or admit an obstructed standing actor. Aggregate tool exit143 is unexplained despite completed16-case receipts; individual original native exits remain twelve0/four1. [Exact evidence](testing/epic01-completion/animal-current16-c801/README.md).
+
+2026-12-04 Current structural surveys retain both frame-cost misses: Metropolis32.278297ms (native0, costflagfalse), Valley19.569181ms (original native1 wholeFAIL), target16.7ms. Concurrent CPU work and differing resolutions prohibit quiet performance/gain claims. The wall-filled Valley benchmark still precedes the later street-camera interval and cannot excuse the measured failure. Private Ground C1–4 remain vetoed; C4 records an actual linearGroundhit despite clear endpoints, so path safety is not waived. [Structural packet](testing/epic01-completion/structural-native-c801/README.md), [Ground reasons](testing/epic01-completion/surf03-local-support-qualification/reason04/ASSESSMENT.md).
+
+2026-12-04 Diagnostic follow-up preserves mixed outcomes. A new Cow-hit60/default wholeFAIL shows actual player/wreck intersects the full standing body in all32 retained attempts; refusal is correct for this run, not a proven standing-admission bug. Two real Traffic17 contacts independently fail isolation. The Metro metadata-v2 native passes but fails to reproduce historical long stops; outer wrapper143 remains unresolved, and missing milestones cannot establish cause. Private Ground C5 passes moving tests but fails unchanged stationary immediate-neighbor band after four rows; it remains vetoed and unpromoted. [Cow facts](testing/epic01-completion/cow-restoration-diagnostic-c801/README.md), [Metro limits](testing/epic01-completion/metro-long-stop-probe-v2/README.md), [Ground mixed verdict](testing/epic01-completion/surf03-local-support-qualification/candidate05/ASSESSMENT.md).

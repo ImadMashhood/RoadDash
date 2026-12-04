@@ -1,0 +1,90 @@
+[
+  {
+    "name": "fmt-frozen",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.5352079960284755
+  },
+  {
+    "name": "clippy-default-frozen",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 18.926725269004237
+  },
+  {
+    "name": "clippy-offline-frozen",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 19.38225752004655
+  },
+  {
+    "name": "check-offline-debug-frozen",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,devtools,debug_physics,parallel_physics"
+    ],
+    "exit_code": 0,
+    "seconds": 17.01633762801066
+  },
+  {
+    "name": "check-netplay-serial-frozen",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,netplay"
+    ],
+    "exit_code": 0,
+    "seconds": 17.269983865029644
+  },
+  {
+    "name": "check-default-debug-frozen",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--features",
+      "debug_physics"
+    ],
+    "exit_code": 0,
+    "seconds": 16.342371632053982
+  }
+]

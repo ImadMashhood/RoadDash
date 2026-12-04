@@ -1,0 +1,24 @@
+{
+  "old": {
+    "executable": "/tmp/epic01-support-order-artifacts/old-road-dash-tests",
+    "sha256": "f89a89e185447f971ce97e1c03dc680ab66abd7e31d437edfe6019e42540f520",
+    "command": [
+      "/tmp/epic01-support-order-artifacts/old-road-dash-tests",
+      "recovery::standup::tests::support_order_tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 101
+  },
+  "candidate": {
+    "executable": "/tmp/epic01-support-order-artifacts/candidate-road-dash-tests",
+    "sha256": "16e1c3e3c2ddfbe56ec1395be6bc03291bacabeef43ebf81ce0ea2adfedfaa84",
+    "command": [
+      "/tmp/epic01-support-order-artifacts/candidate-road-dash-tests",
+      "recovery::standup::tests::support_order_tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 101
+  }
+}

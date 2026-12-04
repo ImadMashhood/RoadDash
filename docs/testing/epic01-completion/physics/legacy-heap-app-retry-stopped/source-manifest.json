@@ -1,0 +1,213 @@
+{
+  "status": "STOPPED: accepted anatomy16 removes hard Ccd by design; mode attached to removed component never selected LegacyScene. Historical activation requires hardCCD, so preserving flags leaves16inactive. No hybrid/flag changes authorized.",
+  "base_head": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "production_backend_base": "83fbc4cbb32319d606d47959e923c7172a151963",
+  "scope": "One LegacyScene body selects GLOBAL historical CCD for that entire step, including Modern-body interactions. No opted body uses the unchanged current algorithm. This is not per-body isolation.",
+  "baseline": "No production edit; isolated11Modern unchanged.",
+  "current_parry": "0.31.1; oldRapier0.31 declared Parry0.25.1; no arithmetic identity claim",
+  "old_source": [
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "5e7ea280f2f86d330f9e88c8b01f5fbeb7243824e84f662c07f0d1402d455361"
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/toi_entry.rs",
+      "sha256": "973a1531a5474484c602cc57f6ea690a9f8cc84f2faf8d4e8ccb8f2774f98415"
+    }
+  ],
+  "modified": [
+    {
+      "path": "src/biomechanics/lab.rs",
+      "production_sha256": "ea8ea4bd01fafbeb908aa8d5982fd1df765c6fb8961af60c7219a98e82fc81fd",
+      "private_sha256": "91709747181f3065ea759bc9a399aa943b885ddd278d458d8f882375553969c6"
+    },
+    {
+      "path": "src/biomechanics/mod.rs",
+      "production_sha256": "db3ed036f7dfccbb1d174f2a9d6a29efc31c6d6d8326c9ed5799708c02ae6112",
+      "private_sha256": "7c7a0b69a4d085a62c8881f18cfb00afb2b3621bce8c409633597e911d88206f"
+    },
+    {
+      "path": "src/biomechanics/tests.rs",
+      "production_sha256": "93a61d8ea51db5667bcbad706f124d66f55904fe92a5547a7dcdb3d808a5e14f",
+      "private_sha256": "e24c8324c94d4939bfbb2c60fb05f63d07dea7c38fd0078431b6803de1b52aae"
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs",
+      "production_sha256": "957aefeaa749cd4e07cae939463076b9c61aafbe853bd1c4ce83336aecf08b0a",
+      "private_sha256": "b106544ceb83da0930f9d8579b734b7da3acd652e3fd609028740a423c7f55f4"
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs",
+      "production_sha256": "32453d196dae20d56a032db450c51ff694717f363d72d09b1e72dad5641a7347",
+      "private_sha256": "5f078a3665153aba8d641805d60812342c88963bc0a039739abab04a15ef20f6"
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/plugin/plugin.rs",
+      "production_sha256": "d957a8a3b6273bb0959198e8655e3c37e65cfa673f88f96fb75fda1560093cb9",
+      "private_sha256": "049d2ccbacf48c00ae2a64cebf39b70fcac64d40f540582ef41e729312e2d84a"
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs",
+      "production_sha256": "a79d151a605090bb079429a1617e4462efba96a77908df470273b361e9fb6ecf",
+      "private_sha256": "30bcd9991b19281ffa8fe02b3c3ca7fb87cc47727b77f56623ef0b746d00054c"
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+      "production_sha256": "00d0ccba27b39a155d6628a5c950649c2c59110bccd845e7208d441ab767da3e",
+      "private_sha256": "bca5cf2a029f1a0ca0036d941e2b1d7af795b3517eb373efa48942d4cf486a2d"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs",
+      "production_sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8",
+      "private_sha256": "aeedc77ee2f31eabb620a13082d82b3601eae08405f55226d576aed9fb4ab85a"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs",
+      "production_sha256": null,
+      "private_sha256": "bf2198e8f5610fadeafb45cb3e28ccc55110409e04c15441cee2b5dc0cb9972f"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs",
+      "production_sha256": null,
+      "private_sha256": "62d04dff983a57a386d075ca28eca9a2de4465bf92809b9c62b08eae963cf6bb"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs",
+      "production_sha256": "703e09bcf4e3fa5cdfe9d1c7a10dfee956af4b36c3af5e6b2d67dd58e755b3a1",
+      "private_sha256": "753dc7619c97e86f7d9f3482d816d9447673465959937a39f95e81a2b122b029"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "production_sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9",
+      "private_sha256": "79f651e92de65bb61c5f174692d852d336820ffd14b76a41d59199c764fc4a9e"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs",
+      "production_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+      "private_sha256": "d901e3b76ed2cee3277ea9ed39b1595a9dd2cf39a54600cf9452e0f40e489a95"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs",
+      "production_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+      "private_sha256": "35fa2816f2e4252aceb1456cab87920db1cc9cbf191b144639139d1d0d91f812"
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+      "production_sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447",
+      "private_sha256": "e690b0c2c83ffd3dd7f517d539fd7ce6ee6aed5e01e21e73813af93267245d0e"
+    }
+  ],
+  "source_archive_sha256": "68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f",
+  "old_license_sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+  "old_license": "Apache-2.0, full11347-byte installed package LICENSE; no crateVCS metadata present",
+  "old_derived_semantics": {
+    "activation": "ccd_thickness/10 rather than Modern*.5; old force pretest also differs and is NOT yet ported",
+    "extent": "bounding-sphere center norm+radius in body origin coordinates rather than Modern COM max_extent",
+    "minimum_progress": "min(dt, .15*ccd_thickness/max_point_velocity)",
+    "narrowphase": "installed public nonlinear cast; not bit-identical oldParry0.25.1"
+  },
+  "base_head_at_full_prep": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "snapshot_difference_not_port": [
+    "src/game/driving.rs: production AI owner changed it after private coherent source copy; not included in physics patch"
+  ],
+  "stage1_only_pass_source_sha256": "f693b97e0a138ebac6aed4f4e143efaaf54000e40437d0e3d7d8c67dcf80f3af",
+  "stage1_only_pass_artifact_sha256": "fb744a18d2a71c5a04ca4dbbcd9ac1e8c8d30010e9e30afafed492f24c94c099",
+  "full_port_built": false,
+  "full_port_tested": false,
+  "test_source_preserved_prefix": true,
+  "production_tests_preserved": [
+    "support_classification_uses_the_contact_colliders_backend_body",
+    "comparison_launch_needs_no_keyboard_toggle_and_keeps_explicit_baseline",
+    "every_joint_keeps_limits_and_passive_motors_at_zero_activation",
+    "quaternion_chart_is_hemisphere_invariant",
+    "ejection_seed_preserves_com_momentum_and_existing_angular_velocity",
+    "native_drop_settles_and_hinges_resist_torque_without_exploding",
+    "wall_impact_and_high_speed_ejection_remain_bounded",
+    "fifteen_crashes_have_bounded_entities_and_can_sleep",
+    "pose_motor_holds_a_configurable_elbow_target_and_yields_to_external_torque",
+    "animation_bind_axes_are_removed_before_physical_pose_following",
+    "real_ejection_keeps_preimpact_spin_even_after_the_hidden_chassis_is_stopped",
+    "repeat_on_foot_knockdown_does_not_reuse_bike_anchor_space_animation",
+    "upgrading_a_ragdoll_preserves_original_crash_direction_policy",
+    "passive_knee_resistance_reduces_deflection_under_the_same_load",
+    "inward_hip_loading_keeps_knees_on_their_own_sides",
+    "player_bracing_is_supported_bounded_and_released_without_changing_limits",
+    "grounded_roll_converts_existing_energy_once_in_forward_and_side_directions",
+    "roll_assistance_needs_support_and_does_not_change_the_baseline",
+    "frontal_leg_release_uses_limited_motors_without_a_velocity_impulse",
+    "queued_human_presentation_preserves_factory_handles_and_physical_motion",
+    "captured_windows_resting_support_survives_both_production_publications"
+  ],
+  "guard38_geometry_unchanged": "Existing19cases each Modern/LegacyScene plus4 supplementary pairhook/collisiongroup solid+sensor negatives; all original geometry/energy caps retained. Automatic non-enabled bodies intentionally keep original flags.",
+  "guard_source_sha256": "fe980fc6a802c77ecf19ccc87a711e283445b5a528a29e0a0439983420c45c3f",
+  "atomic_commit": "Validate every proposed clamped pose finite before sensor emission or any pose write; historical raw frozen times retained for sensor endpoint query; final clamps use old minimum progress.",
+  "scratch_candidate_scope": "All enabled candidate colliders conservatively enumerated; rejection only by full historical COM-segment enclosing sphere AABB; no live broadphase state writes.",
+  "full_backend_compiled": true,
+  "full_heap_behavior_tested": false,
+  "first_positive": {
+    "passed": 1,
+    "failed": 0,
+    "filtered_out": 82,
+    "compile_seconds": 9.94
+  },
+  "compile_glue_fixes": [
+    "alloc Vec/vec imports",
+    "BoundingVolume trait import",
+    "mutable LegacyHeapSolver local"
+  ],
+  "warnings_remain": 9,
+  "modified_source_manifest_sha256": "d69bab50f145ce9755aab612e652ee7246ccd26e24b685b6929b5b0ec3a62d26",
+  "full_backend_artifact_sha256": "8409b4f61f00728766cf889947dbe55f3a0b830603b44fd411bd6bf50fc70f7b",
+  "adapter_audit": "SOURCE ONLY: init/change/load/remove forwarding and explicit reflection covered; copied unchanged existing CPAL patch to close local application graph; actual factory+backend16/11mode and Ccd removal checks prepared but NOT compiled/run.",
+  "private_cpal_manifest_sha256": "b356ad487418771557b9051659df2155c8a213ed674fd9a35c0850c9930511b1",
+  "next_meaningful_gate": "biomechanics::tests::private_legacy_scene_selection_is_explicit_and_baseline_is_modern then unchanged biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+  "estimated_cpu_window": "4\u20136min warmed compilation/link plus seconds for gate, unmeasured estimate; suggest hard8min stop, jobs2/nice10.",
+  "app_first_build": {
+    "exit_code": 101,
+    "errors": "3include_str paths under art/buildings/mesh_assets",
+    "tests_run": 0,
+    "new_executable": false,
+    "fix": "private art symlink to existing production art, without source/test semantic edits"
+  },
+  "art_includes": [
+    {
+      "path": "art/buildings/mesh_assets/catalog_designs.json",
+      "sha256": "02ac778d994cd01a9d7338c32c5f33316fba86c77406f9f6bfd99670a34c9c43"
+    },
+    {
+      "path": "art/buildings/mesh_assets/far_facades/MANIFEST.json",
+      "sha256": "d853a3127523d15192960fcbc3d8ee3c58293fbe7902704a809b366340e935b1"
+    },
+    {
+      "path": "art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+      "sha256": "936e08ae334ceb78ff6c4f39991313f6525d4b2c33c56a42d17f481031ad3501"
+    }
+  ],
+  "incorrect_assumption_correction": "Expected16Ccd components in newselector was wrong. Original accepted anatomy inserts then removes Ccd after SoftCcd(.35); baseline11retains hardCcd. Selector failure is an invalid newexpectation, not acceptedfixture regression.",
+  "app_retry": {
+    "compile_exit": 0,
+    "compile_time": "3m48s",
+    "artifact_sha256": "7d1348117eaebab123a9a5bee5389eea247b0d65dcf56f94410891afb8dd9218",
+    "selector": {
+      "matched": 1,
+      "passed": 0,
+      "failed": 1,
+      "filtered_out": 635,
+      "failure": "expected16Ccd; actual0, correct for original anatomy"
+    },
+    "original_wall_high": {
+      "matched": 1,
+      "passed": 0,
+      "failed": 1,
+      "filtered_out": 635,
+      "wall_anchor_m": 0.009747991,
+      "wall_angle_rad": 0.052673936,
+      "high_anchor_m": 0.16175804,
+      "high_angle_rad": 0.031487882,
+      "meaning": "ExactlyModern metrics; no actual heap-mode witness. Not algorithm validation/veto."
+    },
+    "heap_runtime_proved": false
+  },
+  "scope_obstacle": "A separate body/scene mode marker could survive Ccd removal, but exact old0.31enabled gating still excludes ALL16authored hardCCD-off limbs. Activating them needs prohibited hardflag change or newautomatic hybrid. Stop without claiming engine impossible.",
+  "no_further_work": "No production edits, newmode marker, newcandidate, tests, Cargo or GPU after immediate CPUrelease. Full21/18/38 suites unrun."
+}

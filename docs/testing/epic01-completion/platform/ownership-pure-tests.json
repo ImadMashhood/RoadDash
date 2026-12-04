@@ -1,0 +1,23 @@
+{
+  "pure_controls_passed": 12,
+  "audio_controls": [
+    "linked-client PID plus consistent server security PID resolves missing stream PID",
+    "direct exact PID remains valid without a linked-client record",
+    "conflicting PID evidence is rejected",
+    "application name alone never attributes ownership",
+    "two owned streams remain two, never arbitrary selection",
+    "duplicate client-index records are rejected",
+    "missing indexes never join accidentally",
+    "malformed Boolean PID is rejected"
+  ],
+  "controls": [
+    "CoreKeyEvent/union ABI and complete press/release fields",
+    "targeted owner-client delivery with propagateFalse/mask0 despite unrelated focus",
+    "finally releases only owned synthetic key to exact target",
+    "lost-PID release fails closed without send or global fallback"
+  ],
+  "display_opened": false,
+  "OS_input_sent": false,
+  "native_launched": false,
+  "audio_recorded": false
+}

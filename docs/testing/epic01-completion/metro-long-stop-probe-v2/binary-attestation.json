@@ -1,0 +1,39 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/road-dash",
+  "binary_sha256": "e135a34ba5b6ddcbc12d6f839e048b03f59804f27264ec97301854d8b7059d9c",
+  "source_manifest_sha256": "e22170d6b393944bcc9fdd7261a54b2df6825b3939301b400c3c836bc0954363",
+  "source_file_count": 1211,
+  "frozen_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate",
+  "primary_asset_root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate/assets",
+  "base_source": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "original_binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "source_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/cpu/final-build-receipt.json",
+  "source_receipt_sha256": "f2c2444c13972ac70fd024b5b8adf69ced891edbbfe2282aa392cd4abd58ce26",
+  "media_fences": {
+    "canonical1209": {
+      "count": 1209,
+      "base_before_after_identical": true,
+      "sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557"
+    },
+    "vendor_crates915": {
+      "count": 915,
+      "base_before_after_identical": true,
+      "sha256": "92221d853d7a00930fa82398daf28c4960ee2069c4c7071674873afe6ea1ab2f"
+    },
+    "media4487": {
+      "count": 4487,
+      "base_before_after_identical": true,
+      "sha256": "14b918b99b394dc654cc915c5d29d6c35808546b34ecf06877d3e0a808b91c80",
+      "candidate_media_identical": true
+    }
+  },
+  "helper_sha256": "4f60fdc1963e7186281128921323de478572a6ad3e5f22e99516f368115e8fc8",
+  "original_racer_runner_sha256": "5a2a7dee4b9ae057ca91845b49e2f50433cec2e73ff718837cd78125eea882b2",
+  "compiled_source_subset": {
+    "vendor_crates_original915": "914same/1coreEscape instrumented; +1newCore module. Vendor bytes unchanged.",
+    "source_total": 1211
+  },
+  "native_run": false,
+  "performance_or_human_claim": false,
+  "same_solver_bit_parity_claim": false
+}

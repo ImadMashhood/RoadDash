@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-04T12:07:58.050892+00:00",
+  "status": "interrupted_unknown_external_termination_not_compiler_verdict",
+  "observed_tool_exit_code": 143,
+  "actual_cargo_exit_unknown": true,
+  "source_unchanged": true,
+  "source_sha256": "94c92c21215fc1325306bd4370a6ebddf513743c740b711dbfa675797e87247d",
+  "owned_worker_absence_receipt": "interruption-observed.json",
+  "archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-c/interrupted-016",
+  "files_sha256": {
+    "runner.py": "ce2387368e1bfd741edbb0475c5dfeb8aea3c4450180aa8ea2916f77b6dff243",
+    "source-before.json": "525a3a579bf1ebaff622c9daf03a5ba7816597297949f9ee830a88ec11d28833",
+    "execution.json": "a9e99249698cbbcfaf26afc723a287bbe10dd1b795071779c773ce60a5a03e92",
+    "cargo-check.txt": "e292b2f0ee689b80ef1b824b976ccf51c076524eeb234c9465bf405d0f21d12c",
+    "interruption-observed.json": "0146872e176b0ab80fb224a19eb0dd28ac68913e26a2ca7c7838b9d7928dfff5",
+    "source-after-interruption.json": "525a3a579bf1ebaff622c9daf03a5ba7816597297949f9ee830a88ec11d28833"
+  },
+  "elapsed_evidence": "Start11:59:18.446640UTC; Cargoabsent at12:04:04UTC firstinspection; exactsignal time/sender/TTLunknown. No explicit exec timeout parameter available/supplied; do not infer a timeout cause.",
+  "root_coordination": "Root reports no signals/cleanup in its native6 executions; no terminating initiator attributed",
+  "continuation": "One parent-approved fresh017 attempt, same source/protocol/criteria/flags; no retryloop"
+}

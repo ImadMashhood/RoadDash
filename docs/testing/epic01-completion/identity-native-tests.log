@@ -1,0 +1,12 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 54.94s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 4 tests
+test content::identity_tests::old_cosmetic_aliases_keep_their_original_meanings_and_wire_version ... ok
+test content::identity_tests::active_binding_tracks_roster_cosmetics_and_modes_without_mutating_the_actor ... ok
+test content::identity_tests::a_same_tick_inventory_change_is_resolved_before_telemetry ... ok
+test content::identity_tests::real_vehicle_telemetry_uses_stable_ids_and_retains_legacy_slot_fields ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 589 filtered out; finished in 0.00s
+

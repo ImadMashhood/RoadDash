@@ -1,0 +1,17 @@
+warning: resolver for the non root package will be ignored, specify resolver at the workspace root:
+package:   /tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml
+workspace: /tmp/epic01-modern-band-simplex-D/Cargo.toml
+     Locking 3 packages to latest Rust 1.86 compatible versions
+      Adding bincode v1.3.3
+      Adding oorandom v11.1.5
+      Adding serde_arrays v0.2.0
+   Compiling serde_derive v1.0.229
+   Compiling log v0.4.34
+   Compiling ena v0.14.4
+   Compiling parry3d v0.31.1 (/tmp/epic01-parry-simplex-repair)
+   Compiling serde v1.0.229
+   Compiling bincode v1.3.3
+   Compiling serde_json v1.0.154
+   Compiling oorandom v11.1.5
+   Compiling rapier3d v0.36.1 (/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 07s

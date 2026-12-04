@@ -1,0 +1,26 @@
+[
+  {
+    "call": 0,
+    "root_y": 104.19841766357422,
+    "support_y": 104.19841462373734,
+    "computed_signed_query_reference_offset_m": 3.039836883544922e-06,
+    "pure_rule_return": 3.039836883544922e-06,
+    "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+  },
+  {
+    "call": 1,
+    "root_y": 104.19841766357422,
+    "support_y": 104.1984035372734,
+    "computed_signed_query_reference_offset_m": 1.4126300811767578e-05,
+    "pure_rule_return": 1.4126300811767578e-05,
+    "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+  },
+  {
+    "call": 2,
+    "root_y": 104.19828796386719,
+    "support_y": 104.19829976558685,
+    "computed_signed_query_reference_offset_m": -1.1801719665527344e-05,
+    "pure_rule_return": null,
+    "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+  }
+]

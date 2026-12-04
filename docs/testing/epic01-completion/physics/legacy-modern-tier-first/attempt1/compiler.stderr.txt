@@ -1,0 +1,13 @@
+error: rustc 1.94.0 is not supported by the following packages:
+  bevy@0.20.1 requires rustc 1.97.1
+  bevy_ecs@0.20.1 requires rustc 1.95.0
+  bevy_reflect@0.20.1 requires rustc 1.95.0
+  wesl@0.6.0 requires rustc 1.97.1
+  wesl-core@0.1.0 requires rustc 1.97.1
+  wesl-macros@0.6.0 requires rustc 1.97.1
+  wgsl-parse@0.6.0 requires rustc 1.97.1
+  wgsl-types@0.6.0 requires rustc 1.97.1
+Either upgrade rustc or select compatible dependency versions with
+`cargo update <name>@<current-ver> --precise <compatible-ver>`
+where `<compatible-ver>` is the latest version supporting rustc 1.94.0
+

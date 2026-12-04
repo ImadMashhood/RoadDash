@@ -1,0 +1,88 @@
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Finished `test` profile [optimized + debuginfo] target(s) in 12.48s
+     Running unittests src/lib.rs (target/debug/deps/rr_content-fa273950bfe7c3ae)
+
+running 74 tests
+test biomechanics::tests::shipped_configuration_and_rejection ... ok
+test crash_motion::tests::bounded_energy_and_joint_targets ... ok
+test destruction::tests::all_roles_are_validated_and_unbounded_budgets_rejected ... ok
+test crash_thresholds::tests::production_thresholds_preserve_accepted_limits_and_reject_unsafe_authoring ... ok
+test construction::tests::construction_rejects_bad_binding_grid_dimensions_junctions_and_unknown_fields ... ok
+test furnishing_audit::tests::added_only_repair_preserves_originals_models_order_sizes_and_headings ... ok
+test furnishing_audit::tests::full_triangle_floor_detects_interior_raised_ridge ... ok
+test furnishing_audit::tests::duplicated_floor_does_not_hide_interior_hole_from_full_base ... ok
+test furnishing_audit::tests::center_inside_does_not_make_overhanging_base_supported ... ok
+test furnishing_audit::tests::invalid_input_is_error_instead_of_clear_or_relocated ... ok
+test furnishing_audit::tests::known_shared_edge_roundoff_is_zero_but_real_tiny_gap_remains ... ok
+test furnishing_audit::tests::building_overlap_distinguished_from_prop_pair_clearance ... ok
+test hand_contacts::tests::authoring_states_reject_busy_held_hands_and_out_of_range_weights ... ok
+test animation::tests::detached_stretched_nonfinite_and_cyclic_skeletons_are_rejected ... ok
+test handling::tests::steering_response_defaults_remain_compatible_and_invalid_tuning_is_rejected ... ok
+test handling::tests::version_mass_and_nonfinite_presets_are_rejected ... ok
+test hand_contacts::tests::shapes_preserve_side_contacts_and_relaxed_hands ... ok
+test furnishing_audit::tests::measured_factory_overhangs_fail_before_and_full_base_coverage_passes_after ... ok
+test hand_contacts::tests::invalid_socket_hinge_and_quaternion_authoring_is_rejected ... ok
+test identity::tests::cosmetics_cannot_change_physics_and_mismatched_namespace_or_schema_is_rejected ... ok
+test identity::tests::all_authored_families_resolve_without_using_display_names_or_enum_serialization ... ok
+test metropolis::tests::authored_palette_order_matches_runtime_identity ... ok
+test animation::tests::authoring_schema_cannot_carry_physics_or_executable_fields ... ok
+test facade_atlas::tests::every_authored_band_has_an_identity_preserving_tile ... ok
+test metropolis::tests::polygon_indices_and_nonfinite_vertices_are_rejected ... ok
+test animation::tests::invalid_references_duplicate_ids_paths_and_guessed_timing_are_rejected ... ok
+test facade_atlas::tests::incompatible_bounds_sources_mips_and_missing_tiles_are_rejected ... ok
+test metropolis_palette::tests::actual_approach_authoring_rejects_broken_weights_order_and_families ... ok
+test motion::tests::explicit_extended_contacts_and_mirrored_timing_are_validated ... ok
+test motion::tests::malformed_hierarchy_durations_and_quaternions_are_rejected ... ok
+test motion::tests::shipped_clips_are_valid_and_unknown_payloads_are_rejected ... ok
+test police::tests::rejects_unfair_and_unknown_authoring ... ok
+test props::tests::complete_catalog_rejects_path_escapes_bad_bounds_and_unexpected_physics ... ok
+test props::tests::traffic_identity_is_stable_without_renderer_or_asset_readiness ... ok
+test recovery::tests::validated_tuning_rejects_teleport_and_immediate_assist_settings ... ok
+test reference_calibration::tests::independently_authored_numbered_specs_decode_without_proprietary_data ... ok
+test rivals::tests::observed_riders_have_distinct_stats_and_relationships ... ok
+test tests::earlier_schema_one_catalogs_gain_default_steering_without_losing_tuning ... ok
+test tests::invalid_tuning_and_schema_are_rejected ... ok
+test tests::missing_references_and_duplicate_ids_are_rejected ... ok
+test tests::shipped_catalog_and_references_validate ... ok
+test track::surface_compatibility::legacy_names_and_new_sand_roundtrip_without_schema_migration ... ok
+test track::tests::all_surface_metadata_is_finite_and_grass_is_driveable ... ok
+test track::tests::authoring_rejects_invalid_geometry_gates_and_spawns ... ok
+test track::tests::hills_authoring_requires_shared_station_knots_and_flat_town ... ok
+test track::tests::narrow_back_road_verges_are_valid_but_zero_or_nonfinite_are_not ... ok
+test vehicle_profiles::tests::independently_authored_solid_hull_rejects_flat_and_unsafe_data ... ok
+test velocity_muscles::tests::configured_work_and_rates_are_bounded ... ok
+test weapon_models::tests::arsenal_has_reducing_bounded_lods_and_exact_grips ... ok
+test weapon_models::tests::rejects_wrong_axis_unsafe_paths_and_missing_family ... ok
+test weapons::tests::condition_damage_is_optional_for_legacy_catalogs_and_bounded_for_new_catalogs ... ok
+test weapons::tests::every_family_has_validated_distinct_cost_reach_and_stable_identity ... ok
+test weapons::tests::invalid_ability_is_rejected ... ok
+test weapons::tests::malformed_clip_returns_error_without_panicking ... ok
+test weapons::tests::old_club_only_catalog_remains_loadable_and_unknown_versions_fail ... ok
+test weapons::tests::shipped_ability_and_contact_keys_validate ... ok
+test wildlife::tests::rejects_nonfinite_steep_and_road_intrusion ... ok
+test world::tests::canonical_quotas_and_seeded_assignments_match_every_section_and_archetype ... ok
+test world::tests::rejects_invalid_topology_quotas_ids_heights_versions_and_unknown_fields ... ok
+test world::tests::station_ownership_and_blending_are_continuous_at_all_borders ... ok
+test world_art::tests::atmosphere_rejects_opaque_near_field_and_invalid_authoring ... ok
+test world_art::tests::every_allowed_density_preserves_near_traffic_contrast ... ok
+test world_art::tests::lighting_rejects_invalid_colors_direction_and_unsupported_lut_operator ... ok
+test hand_contacts::tests::current_context_authoring_directory_has_complete_valid_hands ... ok
+test city::tests::generated_city_has_complete_reserved_blocks_and_whole_buildings ... ok
+test animation::tests::editable_library_is_connected_finite_and_complete ... ok
+test metropolis::tests::road_profiles_reject_gaps_too_many_lanes_and_overwide_layouts ... ok
+test metropolis::tests::race_bounds_reject_internal_checks_outside_playable_interval ... ok
+test metropolis::elevation_tests::reject_bad_profile_and_stale_path_heights ... ok
+test metropolis::tests::pedestrian_patrols_are_bounded_unique_and_finite ... ok
+test metropolis::tests::crossing_endpoints_and_population_budgets_are_validated ... ok
+test metropolis::tests::approved_world_loads_and_rejects_broken_geometry_routes_and_styles ... ok
+test metropolis::tests::furniture_rejects_unknown_roles_duplicates_and_nonfinite_dimensions ... ok
+test city::tests::malformed_sites_district_gaps_and_missing_frontage_are_rejected ... ok
+
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+   Doc-tests rr_content
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

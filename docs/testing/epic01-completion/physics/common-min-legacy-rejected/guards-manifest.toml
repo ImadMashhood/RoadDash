@@ -1,0 +1,11 @@
+[package]
+name="rr-common-min-guards"
+version="0.1.0"
+edition="2024"
+[dependencies]
+rapier3d={path="/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-source/vendor/rapier3d-0.36.1",features=["parallel"]}
+serde_json="1"
+[profile.dev]
+opt-level=1
+[profile.dev.package."*"]
+opt-level=3

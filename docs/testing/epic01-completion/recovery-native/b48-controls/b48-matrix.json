@@ -1,0 +1,55 @@
+{
+  "planned": 8,
+  "executed": 8,
+  "passed": true,
+  "cases": [
+    {
+      "track": "hills",
+      "baseline": false,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "metro",
+      "baseline": false,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "city",
+      "baseline": false,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "valley",
+      "baseline": false,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "hills",
+      "baseline": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "metro",
+      "baseline": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "city",
+      "baseline": true,
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "track": "valley",
+      "baseline": true,
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

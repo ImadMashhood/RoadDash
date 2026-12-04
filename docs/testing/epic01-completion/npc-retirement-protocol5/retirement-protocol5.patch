@@ -1,0 +1,1112 @@
+--- a/crates/rr_core/src/online.rs
++++ b/crates/rr_core/src/online.rs
+@@ -2,7 +2,13 @@
+ use crate::{AttackSide, VehicleIntent};
+ use serde::{Deserialize, Serialize};
+ pub const RACERS: usize = 15;
+-pub const PROTOCOL: u32 = 4;
++// Protocol5 adds explicit retired-but-not-standing NPC state. Protocol4 peers
++// must be rejected rather than treating an empty physical batch as standing.
++pub const PROTOCOL: u32 = 5;
++pub fn compatible_protocol(remote: u32) -> bool {
++    remote == PROTOCOL
++}
++
+ /// Voice chat fades out over 55 meters of world-space separation.
+ pub fn proximity_voice_gain(distance: f32) -> u8 {
+     const RANGE_METERS: f32 = 55.;
+@@ -86,6 +92,14 @@
+ mod tests {
+     use super::*;
+     #[test]
++    fn retired_actor_protocol_rejects_legacy_without_save_migration() {
++        assert_eq!(PROTOCOL, 5);
++        assert!(compatible_protocol(5));
++        assert!(!compatible_protocol(4));
++        assert!(!compatible_protocol(6));
++        assert_eq!(crate::SAVE_SCHEMA_VERSION, 1);
++    }
++    #[test]
+     fn code_round_trip() {
+         for ip in [[127, 0, 0, 1], [192, 168, 20, 55], [255, 255, 255, 255]] {
+             for port in [1, 47654, 65535] {
+--- a/src/npc.rs
++++ b/src/npc.rs
+@@ -19,25 +19,34 @@
+ #[derive(Component)]
+ pub struct Npc {
+     pub kind: NpcKind,
++    // Immutable factory identity; the respawn pose below follows actual impacts.
++    authored_origin: Vec3,
+     pub hits: rr_core::HitChain,
+     pub parts: Vec<Entity>,
+     pub spawn: Transform,
+     pub elapsed: f32,
+     pub fresh: bool,
++    /// Physical parts have retired; standing still awaits the unchanged clear-spot gate.
++    pub retired_awaiting_clear: bool,
+ }
+ impl Npc {
+     pub fn new(kind: NpcKind, spawn: Transform) -> Self {
+         Self {
+             kind,
++            authored_origin: spawn.translation,
+             hits: default(),
+             parts: vec![],
+             spawn,
+             elapsed: 0.0,
+             fresh: false,
+-        }
++            retired_awaiting_clear: false,
++        }
++    }
++    pub fn authored_origin(&self) -> Vec3 {
++        self.authored_origin
+     }
+     pub fn active(&self) -> bool {
+-        self.parts.is_empty()
++        self.parts.is_empty() && !self.retired_awaiting_clear
+     }
+ }
+ pub(crate) fn cow_ragdoll_physical(
+@@ -313,6 +322,7 @@
+             npc.spawn = *t;
+             npc.elapsed = 0.0;
+             npc.fresh = true;
++            npc.retired_awaiting_clear = false;
+             let velocity = if direct {
+                 velocity * if npc.kind == NpcKind::Cow { 0.55 } else { 0.7 }
+             } else {
+@@ -368,12 +378,25 @@
+             continue;
+         }
+         npc.elapsed += dt;
+-        if let Some(torso) = npc.parts.first().and_then(|e| bodies.get(*e).ok()) {
+-            t.translation = torso.translation;
+-        } else {
+-            npc.elapsed = 20.0;
++        if !npc.retired_awaiting_clear {
++            if let Some(torso) = npc.parts.first().and_then(|e| bodies.get(*e).ok()) {
++                t.translation = torso.translation;
++            } else {
++                npc.elapsed = 20.0;
++            }
+         }
+         if npc.elapsed > 18.0 || matches!(race.phase, Phase::Countdown | Phase::Garage) {
++            // Real physical lifetime ends before the standing occupancy query.
++            // Elapsed becomes only the retry timer after this transition.
++            if !npc.retired_awaiting_clear {
++                for part in npc.parts.drain(..) {
++                    commands.entity(part).despawn();
++                }
++                npc.retired_awaiting_clear = true;
++                commands
++                    .entity(entity)
++                    .remove::<crate::biomechanics::PhysicalRig>();
++            }
+             if race.phase == Phase::Racing
+                 && let Ok(context) = context.single()
+             {
+@@ -437,9 +460,9 @@
+                     continue;
+                 }
+             }
+-            for part in npc.parts.drain(..) {
+-                commands.entity(part).despawn();
+-            }
++            npc.retired_awaiting_clear = false;
++            npc.elapsed = 0.;
++            npc.fresh = false;
+             *t = npc.spawn;
+             crate::environment::teleport_kinematic(&mut commands, entity, npc.spawn);
+             *visible = Visibility::Visible;
+@@ -821,4 +844,146 @@
+         }
+         assert!(app.world().get::<Npc>(e).unwrap().active());
+     }
++    #[test]
++    fn original_cow_and_pedestrian_retire_physics_while_spawn_remains_blocked() {
++        use bevy::ecs::system::RunSystemOnce;
++        for kind in [NpcKind::Cow, NpcKind::Pedestrian] {
++            let mut app = crate::game::tests::simulation();
++            app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
++            let (p, q) = app
++                .world()
++                .resource::<crate::track::Track>()
++                .sample(180., 20.);
++            let owner = app
++                .world_mut()
++                .run_system_once(move |mut commands: Commands, art: Res<Art>| match kind {
++                    NpcKind::Cow => crate::environment::spawn_cow(&mut commands, &art, p, q),
++                    NpcKind::Pedestrian => crate::environment::spawn_pedestrian_patrol(
++                        &mut commands,
++                        &art,
++                        p,
++                        q,
++                        1.,
++                        6.,
++                    ),
++                })
++                .unwrap();
++            app.world_mut()
++                .write_message(NpcHit(owner, Vec3::Z * 8., false));
++            app.update();
++            app.update();
++            let original = app.world().get::<Npc>(owner).unwrap().parts.clone();
++            assert!(!original.is_empty());
++            let blocker = app
++                .world_mut()
++                .spawn((
++                    RigidBody::Fixed,
++                    Collider::cuboid(1.4, 1.5, 1.4),
++                    Transform::from_translation(p + Vec3::Y),
++                ))
++                .id();
++            let blocker_pose = *app.world().get::<Transform>(blocker).unwrap();
++            for _ in 0..900 {
++                app.update();
++            }
++            assert!(
++                !app.world()
++                    .get::<crate::npc::Npc>(owner)
++                    .unwrap()
++                    .retired_awaiting_clear
++            );
++            assert!(
++                !app.world()
++                    .get::<crate::npc::Npc>(owner)
++                    .unwrap()
++                    .parts
++                    .is_empty()
++            );
++            for _ in 0..300 {
++                app.update();
++            }
++            let npc = app.world().get::<Npc>(owner).unwrap();
++            assert!(npc.retired_awaiting_clear && npc.parts.is_empty() && !npc.active());
++            assert!(original.iter().all(|&e| app.world().get_entity(e).is_err()));
++            assert!(app.world().get::<ColliderDisabled>(owner).is_some());
++            assert!(app.world().get::<RigidBodyDisabled>(owner).is_some());
++            assert_eq!(
++                *app.world().get::<Visibility>(owner).unwrap(),
++                Visibility::Hidden
++            );
++            assert_eq!(
++                *app.world().get::<Transform>(blocker).unwrap(),
++                blocker_pose
++            );
++            let mut maximum_retry_age = 0.0_f32;
++            for _ in 0..90 {
++                app.update();
++                let n = app.world().get::<Npc>(owner).unwrap();
++                assert!(n.retired_awaiting_clear && !n.active() && n.parts.is_empty());
++                maximum_retry_age = maximum_retry_age.max(n.elapsed);
++            }
++            assert!(
++                maximum_retry_age > 17.6,
++                "retired actor must not take missing-torso fastpath/query every tick"
++            );
++            app.world_mut().entity_mut(blocker).despawn();
++            for _ in 0..60 {
++                app.update();
++                if app.world().get::<Npc>(owner).unwrap().active() {
++                    break;
++                }
++            }
++            let npc = app.world().get::<Npc>(owner).unwrap();
++            assert!(npc.active() && !npc.retired_awaiting_clear && npc.parts.is_empty());
++            assert!(app.world().get::<ColliderDisabled>(owner).is_none());
++            assert!(app.world().get::<RigidBodyDisabled>(owner).is_none());
++            assert_eq!(
++                app.world_mut()
++                    .query::<&OwnedBody>()
++                    .iter(app.world())
++                    .filter(|b| b.owner == owner)
++                    .count(),
++                0
++            );
++        }
++    }
++    #[test]
++    fn paused_clock_preserves_deadline_and_countdown_clears_retired_wait() {
++        let (mut app, owner) = fixture(NpcKind::Cow);
++        app.world_mut()
++            .write_message(NpcHit(owner, Vec3::Z * 8., false));
++        app.update();
++        app.update();
++        let parts = app.world().get::<Npc>(owner).unwrap().parts.clone();
++        let elapsed = app.world().get::<Npc>(owner).unwrap().elapsed;
++        app.world_mut().resource_mut::<Race>().phase = Phase::Paused;
++        for _ in 0..1200 {
++            app.update();
++        }
++        let npc = app.world().get::<Npc>(owner).unwrap();
++        assert_eq!(npc.elapsed.to_bits(), elapsed.to_bits());
++        assert_eq!(npc.parts, parts);
++        assert!(!npc.retired_awaiting_clear);
++        app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
++        let p = app.world().get::<Npc>(owner).unwrap().spawn.translation;
++        app.world_mut().spawn((
++            RigidBody::Fixed,
++            Collider::cuboid(1.5, 1.5, 1.5),
++            Transform::from_translation(p + Vec3::Y),
++        ));
++        for _ in 0..1200 {
++            app.update();
++        }
++        assert!(
++            app.world()
++                .get::<Npc>(owner)
++                .unwrap()
++                .retired_awaiting_clear
++        );
++        app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
++        app.update();
++        let npc = app.world().get::<Npc>(owner).unwrap();
++        assert!(npc.active() && !npc.retired_awaiting_clear);
++        assert_eq!(npc.elapsed, 0.);
++    }
+ }
+--- a/src/online/matchmaking.rs
++++ b/src/online/matchmaking.rs
+@@ -128,7 +128,10 @@
+             protocol,
+             nonce: echo,
+             available: true,
+-        } if protocol == PROTOCOL && echo == nonce && rr_core::online::eligible_rtt(rtt) => {
++        } if rr_core::online::compatible_protocol(protocol)
++            && echo == nonce
++            && rr_core::online::eligible_rtt(rtt) =>
++        {
+             Ok((code.to_string(), rtt))
+         }
+         _ => Err("host unavailable or RTT exceeds 250 ms".into()),
+--- a/src/online/replication.rs
++++ b/src/online/replication.rs
+@@ -637,6 +637,7 @@
+         .iter_mut(world)
+         .map(|(entity, mut npc, mut transform)| {
+             npc.parts.clear();
++            npc.retired_awaiting_clear = false;
+             npc.elapsed = 0.;
+             npc.fresh = false;
+             npc.hits = default();
+@@ -645,6 +646,15 @@
+         })
+         .collect();
+     for entity in npcs {
++        if let Some(mut mounted) =
++            world.get_mut::<crate::world_gen::hills::mounted::Mounted>(entity)
++        {
++            // All real OwnedBody entities were retired by the loop above.
++            let _ = mounted.take_cowboy_parts();
++        }
++        world
++            .entity_mut(entity)
++            .remove::<crate::biomechanics::PhysicalRig>();
+         world
+             .entity_mut(entity)
+             .remove::<(ColliderDisabled, RigidBodyDisabled)>();
+--- a/src/online/transport.rs
++++ b/src/online/transport.rs
+@@ -77,6 +77,10 @@
+         gain: u8,
+         packet: &'a voice::Packet,
+     },
++}
++
++fn compatible_hello(protocol: u32, name: &str, secret: &str, expected_secret: &str) -> bool {
++    rr_core::online::compatible_protocol(protocol) && secret == expected_secret && name.len() <= 96
+ }
+ 
+ fn voice_gain(positions: &[Option<Vec3>; RACERS], speaker: usize, listener: usize) -> u8 {
+@@ -999,7 +1003,8 @@
+                     guest.seen = Instant::now();
+                     match message {
+                         ClientMessage::Probe { protocol, nonce }
+-                            if protocol == PROTOCOL && guest.slot.is_none() =>
++                            if rr_core::online::compatible_protocol(protocol)
++                                && guest.slot.is_none() =>
+                         {
+                             let _ = guest.peer.send(&ServerMessage::Offer {
+                                 protocol: PROTOCOL,
+@@ -1020,9 +1025,7 @@
+                             name,
+                             secret,
+                         } if guest.slot.is_none()
+-                            && protocol == PROTOCOL
+-                            && secret == host.secret
+-                            && name.len() <= 96 =>
++                            && compatible_hello(protocol, &name, &secret, &host.secret) =>
+                         {
+                             let available = (1..RACERS).find(|s| {
+                                 !occupied.contains(s)
+@@ -1219,6 +1222,31 @@
+ mod admission_tests {
+     use super::*;
+     #[test]
++    fn protocol4_hello_cannot_enter_protocol5_retired_actor_session() {
++        for (protocol, accepted) in [(4, false), (5, true), (6, false)] {
++            let bytes = serde_json::to_vec(&ClientMessage::Hello {
++                protocol,
++                name: "guest".into(),
++                secret: "session".into(),
++            })
++            .unwrap();
++            let hello: ClientMessage = serde_json::from_slice(&bytes).unwrap();
++            let ClientMessage::Hello {
++                protocol,
++                name,
++                secret,
++            } = hello
++            else {
++                panic!("actual hello wire variant")
++            };
++            assert_eq!(
++                compatible_hello(protocol, &name, &secret, "session"),
++                accepted
++            );
++        }
++        assert!(!compatible_hello(5, "guest", "wrong", "session"));
++    }
++    #[test]
+     fn proximity_voice_reaches_only_a_nearby_admitted_peer_over_the_race_wire() {
+         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+         let mut guests = Vec::new();
+--- a/src/online/world_state.rs
++++ b/src/online/world_state.rs
+@@ -31,6 +31,8 @@
+     pose: Pose,
+     parts: Vec<Pose>,
+     elapsed: f32,
++    // Required in protocol5: empty physical parts can still mean hidden waiting.
++    retired: bool,
+ }
+ #[derive(Serialize, Deserialize)]
+ struct Prop {
+@@ -54,6 +56,7 @@
+             && self.actors.iter().all(|a| {
+                 a.pose.valid()
+                     && a.elapsed.is_finite()
++                    && (!a.retired || a.parts.is_empty())
+                     && a.parts.len() <= 16
+                     && a.parts.iter().all(Pose::valid)
+             })
+@@ -75,15 +78,23 @@
+                         .is_some_and(|t| interested(t.translation, viewers, 750.))
+                 })
+         })
+-        .map(|(npc, t)| Actor {
+-            key: key(npc.spawn.translation),
+-            pose: Pose::from(t),
+-            parts: npc
++        .filter_map(|(npc, t)| {
++            let parts: Vec<_> = npc
+                 .parts
+                 .iter()
+                 .filter_map(|e| world.get::<Transform>(*e).map(Pose::from))
+-                .collect(),
+-            elapsed: npc.elapsed,
++                .collect();
++            // Never turn a missing physical batch into a false standing packet.
++            if parts.len() != npc.parts.len() {
++                return None;
++            }
++            Some(Actor {
++                key: key(npc.authored_origin()),
++                pose: Pose::from(t),
++                parts,
++                elapsed: npc.elapsed,
++                retired: npc.retired_awaiting_clear,
++            })
+         })
+         .collect();
+     let crossings=world.query_filtered::<(&crate::environment::Patrol,&Transform),With<crate::environment::CrossTraffic>>().iter(world)
+@@ -108,10 +119,13 @@
+     }
+ }
+ pub(super) fn apply(world: &mut World, state: State) {
++    if !state.valid() {
++        return;
++    }
+     let actors: BTreeMap<_, _> = world
+         .query::<(Entity, &crate::npc::Npc)>()
+         .iter(world)
+-        .map(|(e, n)| (key(n.spawn.translation), e))
++        .map(|(e, n)| (key(n.authored_origin()), e))
+         .collect();
+     let present: BTreeSet<_> = state.actors.iter().map(|a| a.key).collect();
+     for (key, &entity) in &actors {
+@@ -134,6 +148,16 @@
+             for e in npc.parts.drain(..) {
+                 world.despawn(e);
+             }
++            let cowboy = world
++                .get_mut::<crate::world_gen::hills::mounted::Mounted>(entity)
++                .map(|mut mounted| mounted.take_cowboy_parts())
++                .unwrap_or_default();
++            for e in cowboy {
++                world.despawn(e);
++            }
++            world
++                .entity_mut(entity)
++                .remove::<crate::biomechanics::PhysicalRig>();
+         } else if npc.parts.is_empty() {
+             let appearance = world
+                 .get::<crate::props::ActorAppearance>(entity)
+@@ -165,7 +189,17 @@
+             world.entity_mut(*e).insert(Visibility::Visible);
+         }
+         npc.elapsed = actor.elapsed;
+-        let visible = npc.parts.is_empty();
++        npc.retired_awaiting_clear = actor.retired;
++        let visible = npc.active();
++        if visible {
++            world
++                .entity_mut(entity)
++                .remove::<bevy_rapier3d::prelude::ColliderDisabled>();
++        } else {
++            world
++                .entity_mut(entity)
++                .insert(bevy_rapier3d::prelude::ColliderDisabled);
++        }
+         world.entity_mut(entity).insert((
+             npc,
+             if visible {
+@@ -237,6 +271,7 @@
+                     pose: Pose::from(&transform),
+                     parts: vec![],
+                     elapsed: 0.,
++                    retired: false,
+                 }],
+                 ..Default::default()
+             },
+@@ -285,4 +320,286 @@
+         world.spawn((crate::game::Rider::new(0), rec, Transform::IDENTITY));
+         assert_eq!(viewers(&mut world), vec![[2000., 0., 0.]]);
+     }
+-}
++    #[test]
++    fn retired_wire_is_required_and_never_allows_parts_or_false_standing() {
++        let t = Transform::IDENTITY;
++        let actor = Actor {
++            key: key(t.translation),
++            pose: Pose::from(&t),
++            parts: vec![],
++            elapsed: 17.5,
++            retired: true,
++        };
++        let state = State {
++            actors: vec![actor],
++            ..default()
++        };
++        assert!(state.valid());
++        let mut json = serde_json::to_value(&state).unwrap();
++        json["actors"][0].as_object_mut().unwrap().remove("retired");
++        assert!(
++            serde_json::from_value::<State>(json).is_err(),
++            "protocol5 must not silently accept ambiguous protocol4 actor state"
++        );
++        let mut invalid = state;
++        invalid.actors[0].parts.push(Pose::from(&t));
++        assert!(!invalid.valid());
++    }
++    #[test]
++    fn actual_host_retired_empty_batch_stays_hidden_on_guest_interest_leave_and_restore_both_rigs()
++    {
++        use bevy::ecs::system::RunSystemOnce;
++        for anatomy in [false, true] {
++            let mut host = crate::game::tests::simulation();
++            let mut guest = crate::game::tests::simulation();
++            let track = crate::track::Track::hills().unwrap();
++            let (p, q) = track.sample_route(0, 6060., 0.);
++            let mut owners = Vec::new();
++            for app in [&mut host, &mut guest] {
++                app.insert_resource(crate::track::Track::hills().unwrap());
++                app.world_mut().resource_mut::<crate::game::Race>().phase =
++                    crate::game::Phase::Racing;
++                app.world_mut()
++                    .resource_mut::<crate::biomechanics::Settings>()
++                    .enabled = anatomy;
++                let owner = app
++                    .world_mut()
++                    .run_system_once(move |mut commands: Commands, art: Res<crate::world::Art>| {
++                        crate::environment::spawn_cow(&mut commands, &art, p, q)
++                    })
++                    .unwrap();
++                crate::world_gen::hills::mounted::install_retirement_test_fixture(
++                    app.world_mut(),
++                    owner,
++                );
++                app.world_mut()
++                    .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
++                app.update();
++                app.update();
++                assert_eq!(
++                    app.world()
++                        .get::<crate::npc::Npc>(owner)
++                        .unwrap()
++                        .parts
++                        .len(),
++                    10
++                );
++                owners.push(owner);
++            }
++            let h = owners[0];
++            let g = owners[1];
++            guest.insert_resource(crate::online::guest_state_for_test());
++            let blocker = host
++                .world_mut()
++                .spawn((
++                    bevy_rapier3d::prelude::RigidBody::Fixed,
++                    bevy_rapier3d::prelude::Collider::cuboid(1.5, 1.5, 1.5),
++                    Transform::from_translation(p + Vec3::Y),
++                ))
++                .id();
++            host.update();
++            host.world_mut()
++                .get_mut::<crate::npc::Npc>(h)
++                .unwrap()
++                .elapsed = 19.;
++            host.update();
++            assert!(
++                host.world()
++                    .get::<crate::npc::Npc>(h)
++                    .unwrap()
++                    .retired_awaiting_clear
++            );
++            let packet = serde_json::to_vec(&capture(host.world_mut(), &[p.to_array()])).unwrap();
++            let state: State = serde_json::from_slice(&packet).unwrap();
++            assert!(state.valid());
++            apply(guest.world_mut(), state);
++            for _ in 0..60 {
++                guest.update();
++            }
++            let n = guest.world().get::<crate::npc::Npc>(g).unwrap();
++            assert!(n.retired_awaiting_clear && !n.active() && n.parts.is_empty());
++            assert_eq!(
++                *guest.world().get::<Visibility>(g).unwrap(),
++                Visibility::Hidden
++            );
++            assert_eq!(
++                guest
++                    .world_mut()
++                    .query::<&crate::recovery::OwnedBody>()
++                    .iter(guest.world())
++                    .filter(|b| b.owner == g)
++                    .count(),
++                0
++            );
++            assert!(
++                guest
++                    .world()
++                    .get::<crate::biomechanics::PhysicalRig>(g)
++                    .is_none()
++            );
++            apply(guest.world_mut(), State::default());
++            apply(
++                guest.world_mut(),
++                capture(host.world_mut(), &[p.to_array()]),
++            );
++            assert!(!guest.world().get::<crate::npc::Npc>(g).unwrap().active());
++            super::super::replication::clear_remote(guest.world_mut());
++            let n = guest.world().get::<crate::npc::Npc>(g).unwrap();
++            assert!(n.active() && !n.retired_awaiting_clear);
++            apply(
++                guest.world_mut(),
++                capture(host.world_mut(), &[p.to_array()]),
++            );
++            assert!(
++                guest
++                    .world()
++                    .get::<crate::npc::Npc>(g)
++                    .unwrap()
++                    .retired_awaiting_clear
++            );
++            host.world_mut().despawn(blocker);
++            for _ in 0..60 {
++                host.update();
++                if host.world().get::<crate::npc::Npc>(h).unwrap().active() {
++                    break;
++                }
++            }
++            assert!(host.world().get::<crate::npc::Npc>(h).unwrap().active());
++            apply(
++                guest.world_mut(),
++                capture(host.world_mut(), &[p.to_array()]),
++            );
++            assert!(guest.world().get::<crate::npc::Npc>(g).unwrap().active());
++            assert_eq!(
++                *guest.world().get::<Visibility>(g).unwrap(),
++                Visibility::Visible
++            );
++        }
++    }
++    #[test]
++    fn moving_impact_keeps_authored_key_through_retirement_interest_and_reset() {
++        use bevy::ecs::system::RunSystemOnce;
++        let mut host = crate::game::tests::simulation();
++        let mut guest = crate::game::tests::simulation();
++        for app in [&mut host, &mut guest] {
++            app.world_mut().resource_mut::<crate::game::Race>().phase = crate::game::Phase::Racing;
++        }
++        let (p, q) = host
++            .world()
++            .resource::<crate::track::Track>()
++            .sample(180., 20.);
++        let mut owners = Vec::new();
++        for app in [&mut host, &mut guest] {
++            let owner = app
++                .world_mut()
++                .run_system_once(move |mut commands: Commands, art: Res<crate::world::Art>| {
++                    crate::environment::spawn_cow(&mut commands, &art, p, q)
++                })
++                .unwrap();
++            owners.push(owner);
++        }
++        let h = owners[0];
++        let g = owners[1];
++        guest.insert_resource(crate::online::guest_state_for_test());
++        host.world_mut()
++            .entity_mut(h)
++            .insert(crate::environment::Patrol {
++                center: p,
++                axis: Vec3::X,
++                extent: 6.,
++                speed: 1.2,
++                phase: 0.5,
++                one_way: false,
++            });
++        for _ in 0..8 {
++            host.update();
++        }
++        let moved = host.world().get::<Transform>(h).unwrap().translation;
++        assert_ne!(key(moved), key(p));
++        host.world_mut()
++            .write_message(crate::combat::NpcHit(h, Vec3::Z * 8., false));
++        host.update();
++        host.update();
++        let spawn = host.world().get::<crate::npc::Npc>(h).unwrap().spawn;
++        assert_ne!(key(spawn.translation), key(p));
++        let packet = capture(host.world_mut(), &[p.to_array()]);
++        assert_eq!(packet.actors[0].key, key(p));
++        apply(guest.world_mut(), packet);
++        assert_eq!(
++            guest.world().get::<crate::npc::Npc>(g).unwrap().parts.len(),
++            10
++        );
++        let blocker = host
++            .world_mut()
++            .spawn((
++                bevy_rapier3d::prelude::RigidBody::Fixed,
++                bevy_rapier3d::prelude::Collider::cuboid(1.5, 1.5, 1.5),
++                Transform::from_translation(spawn.translation + Vec3::Y),
++            ))
++            .id();
++        host.update();
++        host.world_mut()
++            .get_mut::<crate::npc::Npc>(h)
++            .unwrap()
++            .elapsed = 19.;
++        host.update();
++        assert!(
++            host.world()
++                .get::<crate::npc::Npc>(h)
++                .unwrap()
++                .retired_awaiting_clear
++        );
++        apply(
++            guest.world_mut(),
++            capture(host.world_mut(), &[p.to_array()]),
++        );
++        assert!(
++            guest
++                .world()
++                .get::<crate::npc::Npc>(g)
++                .unwrap()
++                .retired_awaiting_clear
++        );
++        apply(guest.world_mut(), State::default());
++        apply(
++            guest.world_mut(),
++            capture(host.world_mut(), &[p.to_array()]),
++        );
++        assert!(!guest.world().get::<crate::npc::Npc>(g).unwrap().active());
++        super::super::replication::clear_remote(guest.world_mut());
++        assert_eq!(
++            key(guest
++                .world()
++                .get::<crate::npc::Npc>(g)
++                .unwrap()
++                .authored_origin()),
++            key(p)
++        );
++        apply(
++            guest.world_mut(),
++            capture(host.world_mut(), &[p.to_array()]),
++        );
++        assert!(!guest.world().get::<crate::npc::Npc>(g).unwrap().active());
++        host.world_mut().despawn(blocker);
++        for _ in 0..60 {
++            host.update();
++            if host.world().get::<crate::npc::Npc>(h).unwrap().active() {
++                break;
++            }
++        }
++        assert!(host.world().get::<crate::npc::Npc>(h).unwrap().active());
++        apply(
++            guest.world_mut(),
++            capture(host.world_mut(), &[p.to_array()]),
++        );
++        assert!(guest.world().get::<crate::npc::Npc>(g).unwrap().active());
++        assert_eq!(
++            key(guest
++                .world()
++                .get::<crate::npc::Npc>(g)
++                .unwrap()
++                .authored_origin()),
++            key(p)
++        );
++    }
++}
+--- a/src/props.rs
++++ b/src/props.rs
+@@ -574,7 +574,7 @@
+             commands.entity(root).insert(Visibility::Hidden);
+             continue;
+         }
+-        if npc.active() {
++        if npc.active() || npc.retired_awaiting_clear {
+             if lease.original_drivers.iter().any(|&e| !alive.contains(e)) {
+                 if let Some(index) = index.as_deref_mut() {
+                     index.0.remove(&lease.owner);
+@@ -585,7 +585,8 @@
+             binding.drivers.clone_from(&lease.original_drivers);
+             debug!(owner = ?lease.owner, ?root, scene = ?lease.scene, instance = ?lease.instance,
+                 lod = binding.lod, original_parent = ?lease.original_parent,
+-                drivers = ?binding.drivers, "Cow ready skin restore queued before standing render");
++                retired_awaiting_clear = npc.retired_awaiting_clear,
++                drivers = ?binding.drivers, "Cow ready skin return queued (standing or retired hidden owner)");
+             if let Some(index) = index.as_deref_mut() {
+                 index.0.remove(&lease.owner);
+             }
+@@ -594,7 +595,14 @@
+                 .insert((
+                     ChildOf(lease.original_parent),
+                     lease.original_local,
+-                    lease.original_visibility,
++                    // Retired is a normal hidden wait stage. An explicit Visible
++                    // child must not bypass the still-hidden original NPC owner.
++                    if npc.retired_awaiting_clear && lease.original_visibility != Visibility::Hidden
++                    {
++                        Visibility::Inherited
++                    } else {
++                        lease.original_visibility
++                    },
+                 ))
+                 .remove::<CowSkinLease>();
+         } else if npc.parts != lease.bodies
+@@ -1511,4 +1519,97 @@
+         assert!(f.app.world().get_entity(f.root).is_err());
+         assert!(f.app.world().get_entity(replacement).is_ok());
+     }
+-}
++    #[test]
++    fn normal_retired_stage_returns_ready_skin_hidden_without_missing_driver_fault() {
++        let mut f = fixture(1, true);
++        let original = f
++            .app
++            .world()
++            .get::<ActorBinding>(f.root)
++            .unwrap()
++            .drivers
++            .clone();
++        let instance = **f.app.world().get::<WorldInstance>(f.root).unwrap();
++        assert!(lease(&mut f).is_ok());
++        for &body in &f.bodies {
++            f.app.world_mut().despawn(body);
++        }
++        {
++            let mut npc = f
++                .app
++                .world_mut()
++                .get_mut::<crate::npc::Npc>(f.owner)
++                .unwrap();
++            npc.parts.clear();
++            npc.retired_awaiting_clear = true;
++        }
++        f.app.update();
++        assert!(
++            !f.app
++                .world()
++                .get::<crate::npc::Npc>(f.owner)
++                .unwrap()
++                .active()
++        );
++        assert!(f.app.world().get::<CowSkinLease>(f.root).is_none());
++        assert_eq!(
++            f.app.world().get::<ChildOf>(f.root).unwrap().parent(),
++            f.original_parent
++        );
++        assert_eq!(
++            f.app.world().get::<ActorBinding>(f.root).unwrap().drivers,
++            original
++        );
++        assert_ne!(
++            *f.app.world().get::<Visibility>(f.root).unwrap(),
++            Visibility::Visible
++        );
++        assert_eq!(
++            *f.app.world().get::<Visibility>(f.owner).unwrap(),
++            Visibility::Hidden
++        );
++        assert_eq!(
++            **f.app.world().get::<WorldInstance>(f.root).unwrap(),
++            instance
++        );
++        assert!(
++            !f.app
++                .world()
++                .resource::<CowSkinLeaseIndex>()
++                .0
++                .contains_key(&f.owner)
++        );
++        for _ in 0..3 {
++            f.app.update();
++            assert!(f.app.world().get::<CowSkinLease>(f.root).is_none());
++        }
++        f.app
++            .world_mut()
++            .get_mut::<crate::npc::Npc>(f.owner)
++            .unwrap()
++            .retired_awaiting_clear = false;
++        f.app
++            .world_mut()
++            .entity_mut(f.owner)
++            .insert((Transform::from_xyz(3., 4., 5.), Visibility::Visible));
++        f.app.update();
++        let mut query = f.app.world_mut().query::<&SkinnedMesh>();
++        let joints = query.iter(f.app.world()).next().unwrap().joints.clone();
++        for (&joint, &driver) in joints.iter().zip(&original) {
++            assert!(
++                (f.app
++                    .world()
++                    .get::<GlobalTransform>(joint)
++                    .unwrap()
++                    .translation()
++                    - f.app
++                        .world()
++                        .get::<GlobalTransform>(driver)
++                        .unwrap()
++                        .translation())
++                .length()
++                    < 1e-5
++            );
++        }
++    }
++}
+--- a/src/world_gen/hills/mounted.rs
++++ b/src/world_gen/hills/mounted.rs
+@@ -183,6 +183,9 @@
+         }
+         self.cowboy_parts.extend_from_slice(extra);
+         true
++    }
++    pub(crate) fn take_cowboy_parts(&mut self) -> Vec<Entity> {
++        std::mem::take(&mut self.cowboy_parts)
+     }
+     pub fn support(&self) -> &super::mounted_support::MountedSupport {
+         &self.support
+@@ -652,16 +655,16 @@
+     velocities: Query<&Velocity>,
+ ) {
+     for (entity, mut mounted, npc, transform) in &mut mounts {
+-        if npc.active() {
++        if npc.active() || npc.retired_awaiting_clear {
+             if !mounted.cowboy_parts.is_empty() {
+                 commands
+                     .entity(entity)
+                     .remove::<crate::biomechanics::PhysicalRig>();
+             }
+-            for part in mounted.cowboy_parts.drain(..) {
++            for part in mounted.take_cowboy_parts() {
+                 commands.entity(part).despawn();
+             }
+-        } else if mounted.cowboy_parts.is_empty() {
++        } else if !npc.parts.is_empty() && mounted.cowboy_parts.is_empty() {
+             let velocity = npc
+                 .parts
+                 .first()
+@@ -679,10 +682,21 @@
+         }
+     }
+ }
++#[cfg(all(test, feature = "netplay"))]
++pub(crate) fn install_retirement_test_fixture(world: &mut World, owner: Entity) {
++    world.entity_mut(owner).insert(Mounted {
++        index: 5,
++        last_elapsed: 0.,
++        phase_delay: 0.,
++        cowboy_parts: Vec::new(),
++        support: tests::support_for_tests(),
++    });
++}
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    fn support_for_tests() -> std::sync::Arc<super::super::mounted_support::MountedSupport> {
++    pub(super) fn support_for_tests()
++    -> std::sync::Arc<super::super::mounted_support::MountedSupport> {
+         let track = Track::hills().unwrap();
+         let world = World::new();
+         let mut queue = bevy::ecs::world::CommandQueue::default();
+@@ -1182,4 +1196,148 @@
+             );
+         }
+     }
+-}
++    #[test]
++    fn blocked_standing_retires_both_real_rigs_once_and_does_not_recreate_cowboy() {
++        use crate::recovery::OwnedBody;
++        for anatomical in [false, true] {
++            let mut app = crate::game::tests::simulation();
++            app.world_mut()
++                .resource_mut::<crate::biomechanics::Settings>()
++                .enabled = anatomical;
++            app.insert_resource(Track::hills().unwrap());
++            app.world_mut().resource_mut::<Race>().phase = crate::game::Phase::Racing;
++            let support = support_for_tests();
++            let transform =
++                pose_with_support(app.world().resource::<Track>(), 5, 0., &support).unwrap();
++            let owner = app
++                .world_mut()
++                .spawn((
++                    Mounted {
++                        index: 5,
++                        last_elapsed: 0.,
++                        phase_delay: 0.,
++                        cowboy_parts: Vec::new(),
++                        support,
++                    },
++                    crate::npc::Npc::new(crate::npc::NpcKind::Cow, transform),
++                    transform,
++                    Visibility::Visible,
++                    RigidBody::KinematicPositionBased,
++                    Collider::cuboid(0.5, 1., 1.),
++                ))
++                .id();
++            app.world_mut()
++                .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
++            app.update();
++            app.update();
++            let horse = app
++                .world()
++                .get::<crate::npc::Npc>(owner)
++                .unwrap()
++                .parts
++                .clone();
++            let cowboy = app
++                .world()
++                .get::<Mounted>(owner)
++                .unwrap()
++                .cowboy_parts
++                .clone();
++            assert_eq!(horse.len(), 10);
++            assert_eq!(cowboy.len(), if anatomical { 16 } else { 11 });
++            let spawn = app.world().get::<crate::npc::Npc>(owner).unwrap().spawn;
++            let blocker = app
++                .world_mut()
++                .spawn((
++                    RigidBody::Fixed,
++                    Collider::cuboid(1.5, 1.5, 1.5),
++                    Transform::from_translation(spawn.translation + Vec3::Y),
++                ))
++                .id();
++            for _ in 0..900 {
++                app.update();
++            }
++            assert!(
++                !app.world()
++                    .get::<crate::npc::Npc>(owner)
++                    .unwrap()
++                    .retired_awaiting_clear
++            );
++            assert!(
++                !app.world()
++                    .get::<crate::npc::Npc>(owner)
++                    .unwrap()
++                    .parts
++                    .is_empty()
++            );
++            for _ in 0..300 {
++                app.update();
++            }
++            let npc = app.world().get::<crate::npc::Npc>(owner).unwrap();
++            assert!(npc.retired_awaiting_clear && !npc.active() && npc.parts.is_empty());
++            assert!(
++                horse
++                    .iter()
++                    .chain(&cowboy)
++                    .all(|&e| app.world().get_entity(e).is_err())
++            );
++            assert!(
++                app.world()
++                    .get::<Mounted>(owner)
++                    .unwrap()
++                    .cowboy_parts
++                    .is_empty()
++            );
++            assert!(
++                app.world()
++                    .get::<crate::biomechanics::PhysicalRig>(owner)
++                    .is_none()
++            );
++            for _ in 0..90 {
++                app.update();
++                assert!(
++                    app.world()
++                        .get::<Mounted>(owner)
++                        .unwrap()
++                        .cowboy_parts
++                        .is_empty()
++                );
++                assert_eq!(
++                    app.world_mut()
++                        .query::<&OwnedBody>()
++                        .iter(app.world())
++                        .filter(|b| b.owner == owner)
++                        .count(),
++                    0
++                );
++            }
++            app.world_mut().despawn(blocker);
++            for _ in 0..60 {
++                app.update();
++                if app.world().get::<crate::npc::Npc>(owner).unwrap().active() {
++                    break;
++                }
++            }
++            assert!(app.world().get::<crate::npc::Npc>(owner).unwrap().active());
++            app.world_mut()
++                .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
++            app.update();
++            app.update();
++            assert_eq!(
++                app.world()
++                    .get::<crate::npc::Npc>(owner)
++                    .unwrap()
++                    .parts
++                    .len(),
++                10
++            );
++            assert_eq!(
++                app.world()
++                    .get::<Mounted>(owner)
++                    .unwrap()
++                    .cowboy_parts
++                    .len(),
++                if anatomical { 16 } else { 11 }
++            );
++        }
++    }
++}

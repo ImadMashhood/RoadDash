@@ -1,0 +1,9 @@
+[
+  "cargo",
+  "+1.97.1",
+  "test",
+  "--locked",
+  "--release",
+  "--lib",
+  "pair_diagnostic_tests"
+]

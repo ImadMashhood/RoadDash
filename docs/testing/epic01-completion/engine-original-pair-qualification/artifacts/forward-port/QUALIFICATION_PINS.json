@@ -1,0 +1,59 @@
+{
+  "parry_source_repair": {
+    "src/query/gjk/voronoi_simplex3.rs": {
+      "published_source_sha256": "e98dff10973194683a5f54dd2ab7c373b9a7e8f565d15607e9e8226da00b4950",
+      "current_repair_sha256": "bcbc9d55482b7c84f5be1a3569a53ffa7896cd8b7497eb154951251d31493904"
+    },
+    "src/query/default_query_dispatcher.rs": {
+      "published_source_sha256": "b7608f6a294ddb0b1478773512579017c00a5f5c4a551bccb28de3dd2e8e3e8d",
+      "current_repair_sha256": "a9744e8b95fd524892a02495e87b7d23324f146cfbce2f80ac508dd187b2058f"
+    }
+  },
+  "physical_producer_functions": {
+    "pub fn specs()": {
+      "byte_equal": true,
+      "old_sha256": "7bebfbd9239a0c83a37119c20b91a20d249b41806786d8c75c3faf6eb0ea6810",
+      "new_sha256": "7bebfbd9239a0c83a37119c20b91a20d249b41806786d8c75c3faf6eb0ea6810"
+    },
+    "pub fn joint(": {
+      "byte_equal": true,
+      "old_sha256": "a479d60dd4d8b13c14b91e6ca3588801be0f9008adcacafcdfcea4c52c4c4fa3",
+      "new_sha256": "a479d60dd4d8b13c14b91e6ca3588801be0f9008adcacafcdfcea4c52c4c4fa3"
+    },
+    "fn set_drive(": {
+      "byte_equal": true,
+      "old_sha256": "8c8195bc3a968d618d9e1122c46f92aee0e80176eb90e4a91d5394003f50ad5b",
+      "new_sha256": "8c8195bc3a968d618d9e1122c46f92aee0e80176eb90e4a91d5394003f50ad5b"
+    },
+    "fn release_pose(": {
+      "byte_equal": true,
+      "old_sha256": "4327c71efd7e23428c730449a4c52d8bed6bfc12d0d5ee6879095af322499388",
+      "new_sha256": "4327c71efd7e23428c730449a4c52d8bed6bfc12d0d5ee6879095af322499388"
+    }
+  },
+  "license_and_provenance_files": {
+    "vendor/parry3d-0.31.1/LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+    "vendor/parry3d-0.31.1/VENDORING.md": "e8698f4c91d504e0417edbdcacf5ffae6229830103bef11f58501fdf63f2c3e5",
+    "vendor/bevy_rapier3d-0.37.0/LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+    "vendor/bevy_rapier3d-0.37.0/PATCHES.md": "d932ddbbac3802a7014e9b00f2bef5b9c26fc8bd22862be1f12eadc27619a810",
+    "vendor/rapier3d-0.36.1/LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+    "vendor/rapier3d-0.36.1/PATCHES.md": "d7d385ce120222818b69c1cf4ecf73fb5487739f632e77ff1dc87982e35e0b66"
+  },
+  "common_visibility_only_patch_sha256": "e4f938ccf2ac2a391e5ef1259853f920e4d4b85c1261f5285a3ad97c9e2178af",
+  "parry_only_patch_sha256": "2ef9351749134db7b80ba5966eed1f7d1b80af179dcc50b8989bc23a5fb7e808",
+  "private_visibility_patches_apply_to_both_profiles": true,
+  "Cargo_or_native_executed": false,
+  "installed_engine_default_fonts": {
+    "0.17.3": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_text-0.17.3/src/FiraMono-subset.ttf",
+      "sha256": "45131c5e913a5c7b4311101303e3c320a97b93a27a64b7262b533ee0d31ae03c",
+      "bytes": 18848
+    },
+    "0.20.1": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_text-0.20.1/src/FiraMono-subset.ttf",
+      "sha256": "45131c5e913a5c7b4311101303e3c320a97b93a27a64b7262b533ee0d31ae03c",
+      "bytes": 18848
+    }
+  },
+  "engine_default_font_bytes_equal": true
+}

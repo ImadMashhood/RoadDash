@@ -1,0 +1,45 @@
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source)
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source/crates/rr_core)
+error[E0631]: type mismatch in function arguments
+   --> src/verification/animal_contacts/fall_render_witness.rs:257:68
+    |
+257 |             "view_visible":world.get::<ViewVisibility>(entity).map(ViewVisibility::get),
+    |                                                                --- ^^^^^^^^^^^^^^^^^^^
+    |                                                                |   |
+    |                                                                |   expected due to this
+    |                                                                |   found signature defined here
+    |                                                                required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(&bevy::bevy_camera::visibility::ViewVisibility) -> _`
+               found function signature `fn(bevy::bevy_camera::visibility::ViewVisibility) -> _`
+note: required by a bound in `std::option::Option::<T>::map`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/option.rs:1157:4
+help: consider wrapping the function in a closure
+    |
+257 |             "view_visible":world.get::<ViewVisibility>(entity).map(|arg0: &bevy::bevy_camera::visibility::ViewVisibility| ViewVisibility::get(*arg0)),
+    |                                                                    ++++++++++++++++++++++++++++++++++++++++++++++++++++++                    +++++++
+
+error[E0631]: type mismatch in function arguments
+   --> src/verification/animal_contacts/fall_render_witness.rs:258:78
+    |
+258 |             "inherited_visible":world.get::<InheritedVisibility>(entity).map(InheritedVisibility::get),
+    |                                                                          --- ^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                                          |   |
+    |                                                                          |   expected due to this
+    |                                                                          |   found signature defined here
+    |                                                                          required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(&bevy::bevy_camera::visibility::InheritedVisibility) -> _`
+               found function signature `fn(bevy::bevy_camera::visibility::InheritedVisibility) -> _`
+note: required by a bound in `std::option::Option::<T>::map`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/option.rs:1157:4
+help: consider wrapping the function in a closure
+    |
+258 |             "inherited_visible":world.get::<InheritedVisibility>(entity).map(|arg0: &bevy::bevy_camera::visibility::InheritedVisibility| InheritedVisibility::get(*arg0)),
+    |                                                                              +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                         +++++++
+
+For more information about this error, try `rustc --explain E0631`.
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

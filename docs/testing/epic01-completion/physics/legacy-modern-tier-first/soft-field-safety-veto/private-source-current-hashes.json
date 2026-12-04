@@ -1,0 +1,20 @@
+{
+  "base": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "status": "VETOED private source snapshot; paired18 test/telemetry source prepared but not built/run",
+  "files": {
+    "src/biomechanics/mod.rs": "b572d1b15c1d5d30dbb1f7bdd485d63ac039cb06f9c9d5b76c26330e29a52ff1",
+    "src/biomechanics/tests.rs": "ca2279dcbba611bf2a77430d83eb22c10136dd16c0cf461a9ae7e3ef2fae5b13",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": "aecdcf5630544992bf903a6b0376956395171489f4bfa123d09e9c314ebc930f",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": "6c5033b827fa186f7c135e9758fe63829bccc95244745739099570f27c8b98de",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": "d6021746da2ae3cbe5d93055e3ce9bbd145fa5af953cd9fe475aaeaca4a29333",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": "3affd3578f795f7848d18d05ffe3651b7a0432236d6c1d6a1229290334ddc995",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": "640b7f4d93cfd487cfd35d07c26660ddf097e2751afb3fe13a92546ee4530707",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": "d0cc5c06d426b199cca6e76b4f0ce456733ae88f8e643f75f614cccadb6dad0a",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs": "161cc4e1c51a92236dbcffbecf54298c4dedfeade6f1b3a0bbf1125dfc067e01",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs": "a42b9dee6b628440d616f3716863635fd98227c2da17c24fd93a450e2942bee5",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": "ceb9148260befad0fbd7abfeb24c19e5d380989357e13c3966499174b0a2e106",
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846",
+    "src/biomechanics/lab.rs": "3957fa8309c97bf5e3317b3ab6c47685beaa9a763054b90b1d4365b0ced8ff69"
+  }
+}

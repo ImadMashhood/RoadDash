@@ -1,0 +1,171 @@
+{
+  "active_fixed_ticks": 974,
+  "adapter": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "name": "NVIDIA GeForce RTX 3080"
+  },
+  "colliders": 4957,
+  "comfort": {
+    "anti_nausea": false,
+    "deadzone": 0.15000000596046448,
+    "fov_degrees": 75.0,
+    "shake": 0.5,
+    "smoothing": 10.0,
+    "speed_fov": true,
+    "speed_lines": false
+  },
+  "entities": 71254,
+  "exceptional_recovery": {
+    "counts_first_and_hill": [
+      0,
+      0
+    ],
+    "extended_hills_fixture": false,
+    "penalties_seconds": [
+      0.0,
+      0.0
+    ],
+    "stationary_seconds": [
+      0.0,
+      0.0
+    ],
+    "unassisted_both": true
+  },
+  "fixed_recovery_stages": [
+    true,
+    true,
+    true
+  ],
+  "fixed_ticks": 1233,
+  "gamepads_connected": 1,
+  "last_gameplay_ms": 0.2743529975414276,
+  "last_physics_ms": 1.1688159704208374,
+  "measurement": "bounded wall-clock sample, not GPU timing or a hardware certification",
+  "recovery_at_run_capture": {
+    "farm_distance_and_height_delta_m": [
+      16.295700073242188,
+      0.3531227111816406
+    ],
+    "hill_distance_and_height_delta_m": [
+      7.41690731048584,
+      0.8069343566894531
+    ]
+  },
+  "render_frames": 1234,
+  "render_running_captured": true,
+  "route": 0,
+  "second_crash_initialization": {
+    "backend_velocity_mps": [
+      10.57117748260498,
+      -0.2857658565044403,
+      28.074337005615234
+    ],
+    "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+    "motion_velocity_mps": [
+      10.57117748260498,
+      -0.2857658565044403,
+      28.074337005615234
+    ],
+    "requested_speed_mps": 30.0
+  },
+  "target_hz": 60.0,
+  "track": {
+    "closed": false,
+    "collision_triangles": 2697403,
+    "gates": 14,
+    "id": "metro-run-01",
+    "length_m": 12000.0,
+    "race_finish_m": 10500.0,
+    "race_length_m": 10000.0,
+    "race_start_m": 500.0,
+    "render_triangles": 4465033
+  },
+  "vehicle": {
+    "active_content": {
+      "cosmetics": {
+        "helmet": "helmet-classic",
+        "suit": "suit-player"
+      },
+      "physics": {
+        "adapter": "bike-dynamic-01",
+        "bike": "prototype-bike-01",
+        "handling": "balanced",
+        "rig": "rider-eleven-body-01"
+      },
+      "rider": "rider-you",
+      "schema_version": 1,
+      "track": "metro-run-01",
+      "weapon": null
+    },
+    "bike_id": "prototype-bike-01",
+    "conditions": {
+      "balance": 100.0,
+      "bike_durability": 54.95258331298828,
+      "fight_stamina": 2500.0,
+      "rider_condition": 77.8883056640625
+    },
+    "crash_state": "Riding",
+    "dt": 0.01666666753590107,
+    "gear": 1,
+    "grip_force_n": 4059.355224609375,
+    "grounded": [
+      true,
+      true
+    ],
+    "handling_id": "balanced",
+    "health": 100.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": 0.00005970108031760901,
+    "lean": 0.0,
+    "physics_adapter_id": "bike-dynamic-01",
+    "position": [
+      599.2249755859375,
+      74.6204605102539,
+      6998.46630859375
+    ],
+    "preset": "balanced",
+    "protocol_schema_version": 5,
+    "racer_slot": 0,
+    "raw_steer": 0.0,
+    "rider_id": 0,
+    "rider_rig_id": "rider-eleven-body-01",
+    "rpm": 1200.0,
+    "slip": 0.0,
+    "slip_angle": 0.0,
+    "speed_mps": 0.0007413620478473604,
+    "spring_force_n": [
+      1353.1749267578125,
+      1353.061767578125
+    ],
+    "stable_rider_id": "rider-you",
+    "steering_force": 0.0,
+    "surface_mu": 1.5,
+    "suspension_m": [
+      -0.0010112524032592773,
+      -0.0010169148445129395
+    ],
+    "tick": 974,
+    "tire_force_n": [
+      0.0,
+      0.0
+    ],
+    "track_id": "metro-run-01",
+    "velocity": [
+      -0.00011291600822005421,
+      -0.002415655879303813,
+      0.0007327125058509409
+    ],
+    "weapon_id": null,
+    "yaw_rate": 0.0
+  },
+  "wall_frame_average_ms": 21.6418399810791,
+  "wall_frame_p95_ms": 26.55895233154297
+}

@@ -1,0 +1,39 @@
+{
+  "status": "ONE_NO_GAMEPLAY_SDK_BINDING_TEST_PASS",
+  "test_count": {
+    "pass": 1,
+    "fail": 0,
+    "filtered": 0
+  },
+  "binary": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding-test",
+    "bytes": 1862781024,
+    "sha256": "ad83eefd041184b12d0e08e2300caf84aea9df680d5a1ec66e1adc54b34146fa"
+  },
+  "source": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding.rs",
+    "bytes": 4546,
+    "sha256": "29d4b3cdcdbf0f6b853139876a5bec96c49342c245a3212cbbf4eaa0c8eaba8f"
+  },
+  "report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/report.json",
+    "bytes": 6057,
+    "sha256": "891b09fbbda14c342ff4c64ae2d3e32a5e258d53abc8f3469263585adf9eefa3"
+  },
+  "dependencies_stable_after": true,
+  "no_main_target_writes": true,
+  "no_cargo_no_native_no_ground_query_no_corrective_algorithm": true,
+  "harness_repairs": [
+    "attempt01 invalid leading-dot Rust float literals and missing CARGO_MANIFEST_DIR for Bevy derive; no test ran",
+    "attempt02 automated leading-dot repair also replaced tuple field access; parse failure; no test ran",
+    "attempt03 explicit tuple syntax repaired; actual dependency versions unchanged; test ran exactly once"
+  ],
+  "clock": "actual Fixed time 0.016666667 to 0.033333334, after SyncBackend samples",
+  "limits": [
+    "unit-scale unparented standalone shape reproduces factory contract; prior game report did not retain runtime parent/scale",
+    "no Ground or contact path clearance measured",
+    "no claim about all continuous substep roundoff or universal linearity from equal endpoint quaternions",
+    "no source promotion or candidate04"
+  ],
+  "completed_unix": 1796405417.1620495
+}

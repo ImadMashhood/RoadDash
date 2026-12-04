@@ -1264,3 +1264,113 @@ license URL https://github.com/bevyengine/bevy/blob/v0.20.1/LICENSE-MIT . Use th
 API to distinguish ready asset files from instantiated scene children before
 menu/race entry (ADR171). No source copied, no dependency migration, no media.
 The original0.17.3 row is historical and does not describe the current lockfile.
+
+
+2026-12-02 Epic 01 compatibility completion: inspected the exact installed
+bevy_rapier3d 0.37.0 registry package and its pinned Rapier 0.36.1 backend. The
+package declares Apache-2.0; its VCS metadata points to dimforge/rapier commit
+475caa3ff4646fd9a796b67d14116256f4962bc7 with a dirty release tree. Archived
+[upstream license](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE)
+and exact registry provenance in vendor/bevy_rapier3d-0.37.0/PATCHES.md. ADR226
+vendors only runtime build source/notices and changes collider initialization
+order; no example/media assets are imported. The corrected orientation metric
+retains all prior physical thresholds and adds invalid-quaternion checks.
+
+Inspected the official [Rapier changelog](https://github.com/dimforge/rapier/blob/master/CHANGELOG.md)
+on 2026-12-02: its latest documented section is 0.36.1; no documented later
+release fixing the jointed CCD case was found. Temporary general constrained-CCD
+and prior iteration-semantics experiments failed the existing angular control
+gates and were rejected. Their source/provenance/results are retained in
+testing/epic01-completion/PHYSICS.md; no backend algorithm or rig tuning was
+promoted. This is declared-source/license evidence, not legal clearance. No
+reference Road Rash implementation or proprietary media was copied.
+
+
+2026-12-02 ADR233: inspected the installed Bevy 0.20.1
+`bevy_transform/src/systems.rs` public `mark_dirty_trees`/parent propagation
+contract and the same-version Rapier adapter manual SyncBackend chain. The
+adapter omitted required dirty-tree invalidation after KCC writes. Its existing
+vendored Apache source now calls the public Bevy API before propagation; no Bevy
+source is copied. Exactly two adapter runtime files are modified, documented in
+PATCHES.md. A failing-before/green-after bare/idle/animated child regression and
+unchanged model parity verify the diagnosis. The temporary legacy-limit/CCD
+backend experiments remain rejected on baseline and multi-contact penetration
+vetoes; no such backend code or tuning is promoted.
+
+2026-12-02 reference calibration: independently reconstructed bounded scalar
+calibration and geometry/reciprocal caller arithmetic from verified local retail
+execution and existing reference observations. The optional pinned Unicorn 2.1.4
+oracle matches 840/840 derived integer channels; original EXE/RSC bytes and derived
+retail tables remain local. New Rust/Python is independently authored, not copied
+from the unlicensed reconstruction. R01 source reuse remains REFERENCE ONLY /
+UNVERIFIED; complete handling/regeneration/caller/trajectory and rights gates
+remain open. See testing/epic01-completion/REFERENCE_CALIBRATION.md.
+
+
+2026-12-02 ADR236 follow-up — classify exact installed rapier3d0.36.1 as a
+modified DEPENDENCY, distinct from the rejected global legacy/CCD experiments.
+Registry archive SHA256
+`033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317`;
+VCS `475caa3ff4646fd9a796b67d14116256f4962bc7`, dirty=true, path
+`crates/rapier3d`. Full Apache-2.0 LICENSE fetched from that pinned revision's
+[repository root](https://raw.githubusercontent.com/dimforge/rapier/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE),
+SHA256 `ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c`,
+retained in vendor and docs/third_party/licenses. Runtime build source, manifests,
+README and notices only are imported; no examples, test media or proprietary
+reference assets. Exactly five backend files carry modification notices and
+upstream/patched hashes, documented in vendor/rapier3d-0.36.1/PATCHES.md and
+initialization-order/adr236-source-manifest.json under the completion report.
+
+The prior exact Apache rapier3d0.31.0 crate supplies limit-coordinate/Jacobian/
+bias semantics (archive SHA256
+`68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f`;
+no VCS metadata, exact file/license hashes retained). A typed per-joint chart
+keeps Modern as default and opts in only the anatomical velocity constructor;
+scalar/SIMD per-lane/generic rows are covered. No global game/user-data heuristic,
+CCD coherence, PGS remapping, numerical rig/solver setting or package-version
+change is promoted. The adapter now has four modified runtime files for stable
+collider/body/impulse-joint ordering and KCC dirty-tree propagation. Full library
+backend82/82 and both-rig actual factory parity pass; #68 anchor, final strict
+matrix and paired native/feel gates remain explicitly open. This is source/
+declared-license provenance, not an independent legal-clearance claim.
+
+
+### Existing CI Rust-cache input verification — 2026-12-03
+
+Inspected [Swatinem/rust-cache v2 action inputs](https://github.com/Swatinem/rust-cache/blob/v2/action.yml), file blob1481945d779f128e201b6aa5498c53fe4ae9632c, to verify the supported cache-on-failure input (defaultfalse). Existing action/version retained; enable compiled-dependency cache retention for failed validation jobs while preserving all failed exit statuses. No upstream implementation or new package is imported and no runtime/performance claim is made. Existing action/source policy is unchanged.
+
+### R08 follow-up — Exact BevyRender0.20.1 shutdown lifetime intake (2026-12-03)
+
+ADR256 imports the complete canonical crates.io `bevy_render0.20.1` package,
+archive SHA256 `0c74591faf8ff1b84beb59e93f05b233a03c62d1cbc446874bd2231b72dde184`,
+with original authors, MIT OR Apache-2.0 declarations and both license texts.
+Classify as DEPENDENCY, same installed version/features/transitives. One upstream
+file changes and one original helper is added for bounded pipeline producer/job
+lifetime cleanup; no media or reference game code is imported. Exact source and
+license hashes, modified-file inventory and limits are recorded in
+[BevyRender intake](BEVY_RENDER_0_20_1_INTAKE.json) and
+`vendor/bevy_render-0.20.1/PATCHES.md`. Private ownership tests/API checking are
+technical evidence, not a native crash remedy, legal clearance or hardware pass.
+Main combined checks/CI/native shutdown remain required; the original crash is
+preserved. Unrelated GPU tasks/resources are not covered by this narrow fence.
+
+### Pinned Parry0.31.1 closest-query follow-up (2026-12-03)
+
+ADR257 retains the existing DEPENDENCY intake of the published Apache-2.0 crate
+(archive SHA256 `7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e`;
+VCS3383f51cbbe9af70565427e7a66c605e1557c1fc, packaged dirty=true). Local primary
+source shows the default Triangle/Cuboid specialization projects one supporting
+vertex, while reverse-order dispatch uses generic support-map GJK. The original
+Hills road/accepted bike reconstruction reproduces a false nonlinear Converged
+hit; one dispatcher call now uses that existing generic implementation. No new
+upstream code, media, dependency version or license assumption is imported. The
+standard Apache license copy SHA256 remains
+`ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c`.
+
+Original RoadDash procedural road vertices and accepted bike collider values
+form the saved regression; source/provenance and exact query limits are recorded
+in `src/verification/animal_contacts/query_fixture.json`. Private seven geometry
+controls/original21/paired18/all9 equality and84 unchanged safety rows support
+integration, not native TriMesh-world equivalence, hardware/performance or legal
+clearance. See `vendor/parry3d-0.31.1/VENDORING.md` and
+`docs/testing/epic01-completion/physics/triangle-cuboid-query-integration`.

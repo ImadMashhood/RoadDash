@@ -1,0 +1,137 @@
+{
+  "files": [
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/RESULT.md",
+      "sha256": "bffe7847a2d6060e794b4500e726cb5adafb5f7067470f4f9427b7f4bb6aba20",
+      "bytes": 2395,
+      "retained": "RESULT.md"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/focused-mounted.log",
+      "sha256": "72569f152bc52a8d6eaab2bcb0b8758d2e89830534e0dd09edef37704d46b6af",
+      "bytes": 2122,
+      "retained": "focused-mounted.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/candidate-green-recompiled.log",
+      "sha256": "15d42942c1909c8c3294e539b1032814ae9ce147f824de7947e8ba21f5b28b1e",
+      "bytes": 456,
+      "retained": "candidate-green-recompiled.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/candidate-green.log",
+      "sha256": "4680899d02fe9c78ddd3bb0a71d7f71bc18eee7219cfc8bb4b00a5b90b1708b5",
+      "bytes": 890,
+      "retained": "candidate-green.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-red-qualified.log",
+      "sha256": "5811355be08b9fabaa9591942351c4f71819b9aa0fc0bf6cd8ece19308e7e35f",
+      "bytes": 960,
+      "retained": "baseline-red-qualified.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-red-retry.log",
+      "sha256": "e18f97b3269b0a3bfd2383cf35b92afff970fc2a928ba37aeff1f43f01966148",
+      "bytes": 2000,
+      "retained": "baseline-red-retry.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/compiler-environment.json",
+      "sha256": "07ffba54ecdfe0c9ea7e05ab5f8423b78687b0c7991f927fb33d54717e1003c1",
+      "bytes": 1240,
+      "retained": "compiler-environment.json"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/execution.json",
+      "sha256": "166baf8ca21be68f1fff848baafc55f8a4def5ead9436d4a90f44e60495fff9c",
+      "bytes": 7277,
+      "retained": "execution.json"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-red.log",
+      "sha256": "19a19f522588489d783505eec3ba59cf8c99637042d8be7f279aabaf77c60898",
+      "bytes": 2816,
+      "retained": "baseline-red.log"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/OVERLAY-PLAN.md",
+      "sha256": "ef061feda42d368a1ee9bbd1c6b59b484347b005413fa3b2f257488ae0fa23fe",
+      "bytes": 2929,
+      "retained": "OVERLAY-PLAN.md"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/overlay-preparation.json",
+      "sha256": "c076109f3d8ed4c676e136ca5fa360a86c25c36d1c430b3bd28b4d6a9e257f9e",
+      "bytes": 2347,
+      "retained": "overlay-preparation.json"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/predictor-only.patch",
+      "sha256": "ecf7c1ca1a331d6048c2d0fb1e290c69bef18706c6ac974af5fafc5c901c9e7c",
+      "bytes": 1718,
+      "retained": "predictor-only.patch"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-test-only.patch",
+      "sha256": "28915efd0f8a202fbb1111ec4140fa4008a794c805d11b960980a4e9fa6305ab",
+      "bytes": 1846,
+      "retained": "baseline-test-only.patch"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/candidate.patch",
+      "sha256": "8e6bdff5e084223eb53b491b2203911fff25db052f6e1dedf6974c843a2cf18a",
+      "bytes": 3564,
+      "retained": "candidate.patch"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/numeric-probe.json",
+      "sha256": "ac434f18afacbfe7bb26ad3a5013cfd1a5e51fafee81646bbc62a9bc04f63099",
+      "bytes": 3446,
+      "retained": "numeric-probe.json"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/probe.py",
+      "sha256": "7950dc756fd9cc55fad203a783a4249216d8de9fd4b92122ed26a36ed85a181f",
+      "bytes": 4446,
+      "retained": "probe.py"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-sources/Cargo.lock",
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+      "bytes": 154588,
+      "retained": "baseline-sources/Cargo.lock"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-sources/Cargo.toml",
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+      "bytes": 2727,
+      "retained": "baseline-sources/Cargo.toml"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/src/world_gen/hills/mounted.rs",
+      "sha256": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+      "bytes": 50750,
+      "retained": "src/world_gen/hills/mounted.rs"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/src/world_gen/hills/mounted_support.rs",
+      "sha256": "0829a947337c9d3d3ee579dfe68b2cd273f9240782b75197056ad81d14fb1c90",
+      "bytes": 35883,
+      "retained": "src/world_gen/hills/mounted_support.rs"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-sources/src/world_gen/hills/mounted_support.rs",
+      "sha256": "89160433226168897fbd24f3f2e38dc28c7fcb62cb2118e68297a03e61451fe1",
+      "bytes": 34971,
+      "retained": "baseline-sources/src/world_gen/hills/mounted_support.rs"
+    },
+    {
+      "original": "/tmp/epic01-mount9-diagnosis/baseline-sources/src/world_gen/hills/mounted.rs",
+      "sha256": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+      "bytes": 50750,
+      "retained": "baseline-sources/src/world_gen/hills/mounted.rs"
+    }
+  ],
+  "scope": "Private qualification only; originalsource/nativefailures retained; no main source promotion or new native pass."
+}

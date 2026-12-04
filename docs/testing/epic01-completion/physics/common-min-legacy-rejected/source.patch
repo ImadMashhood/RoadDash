@@ -1,0 +1,231 @@
+--- base83/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
++++ private-common-min/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
+@@ -271,6 +271,19 @@
+     Disabled,
+ }
+ 
++/// Opt-in synchronization of enabled dynamic impulse-joint components during CCD.
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
++pub enum CcdSynchronizationPolicy {
++    /// Preserve ordinary independent per-body motion clamping.
++    #[default]
++    Independent,
++    /// Clamp a fully opted, active, uniform-tier dynamic articulation to its
++    /// earliest original-motion impact fraction. Mixed/boundary components
++    /// conservatively retain Independent behavior.
++    CommonMinFraction,
++}
++
+ /// Angular limit coordinate convention; motors and numeric limits are unchanged.
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ #[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+@@ -297,6 +310,9 @@
+     /// Explicit limit chart. Absent serialized fields retain current semantics.
+     #[cfg_attr(feature = "serde-serialize", serde(default))]
+     pub angular_coordinate_chart: AngularCoordinateChart,
++    /// Explicit CCD synchronization; missing serialized fields stay independent.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub ccd_synchronization_policy: CcdSynchronizationPolicy,
+     /// The degrees-of-freedoms motorised by this joint.
+     pub motor_axes: JointAxesMask,
+     /// The coupled degrees of freedom of this joint.
+@@ -336,6 +352,7 @@
+             locked_axes: JointAxesMask::empty(),
+             limit_axes: JointAxesMask::empty(),
+             angular_coordinate_chart: AngularCoordinateChart::Modern,
++            ccd_synchronization_policy: CcdSynchronizationPolicy::Independent,
+             motor_axes: JointAxesMask::empty(),
+             coupled_axes: JointAxesMask::empty(),
+             limits: [JointLimits::default(); SPATIAL_DIM],
+--- base83/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
++++ private-common-min/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
+@@ -1,5 +1,6 @@
+ use crate::alloc_prelude::*;
+-use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, SoftBodySet};
++use crate::dynamics::{CcdSynchronizationPolicy, ImpulseJointSet, IntegrationParameters, IslandManager, RigidBodySet, RigidBodyHandle, SoftBodySet};
++use parry::utils::hashmap::HashMap;
+ use crate::geometry::{
+     BroadPhaseBvh, Collider, ColliderHandle, ColliderSet, CollisionEvent, NarrowPhase,
+ };
+@@ -172,6 +173,7 @@
+         islands: &IslandManager,
+         bodies: &mut RigidBodySet,
+         colliders: &ColliderSet,
++        joints: &ImpulseJointSet,
+         soft_bodies: &SoftBodySet,
+         broad_phase: &mut BroadPhaseBvh,
+         narrow_phase: &NarrowPhase,
+@@ -189,6 +191,9 @@
+             .filter(|h| bodies[*h].ccd.ccd_active)
+             .partition(|h| !is_bullet(&bodies[*h]));
+ 
++        let groups = Self::synchronization_groups(joints, bodies, islands);
++        let desired: HashMap<_, _> = groups.iter().flat_map(|(members, _)| members.iter())
++            .map(|&handle| (handle, bodies[handle].pos.next_position)).collect();
+         let mut all_results = Vec::new();
+ 
+         // Pass 1: fast non-bullet bodies vs fixed targets (all targets are stationary, so
+@@ -238,11 +243,13 @@
+             all_results.extend(results);
+         }
+         Self::apply_clamps(bodies, &all_results);
++        // Non-bullet target poses must be final before the deferred bullet pass.
++        Self::apply_synchronized_clamps(bodies, &groups, &desired, false, &mut all_results);
+ 
+         // Pass 2: bullets vs everything except other bullets. Targets read the (already
+         // clamped) `next_position` from pass 1 (deferred bullet stage).
+         if !bullets.is_empty() {
+-            let bullet_results = {
++            let mut bullet_results = {
+                 let query_pipeline = broad_phase.as_query_pipeline(
+                     narrow_phase.query_dispatcher(),
+                     bodies,
+@@ -266,6 +273,7 @@
+                 })
+             };
+             Self::apply_clamps(bodies, &bullet_results);
++            Self::apply_synchronized_clamps(bodies, &groups, &desired, true, &mut bullet_results);
+             all_results.extend(bullet_results);
+         }
+ 
+@@ -347,4 +355,84 @@
+             }
+         }
+     }
++
++    /// Build JOINT-only components. Contacts and fixed/kinematic bodies never
++    /// connect unrelated objects. Partial opt-in, inactive, mixed-tier or
++    /// world-attached components keep ordinary independent clamping.
++    fn synchronization_groups(
++        joints: &ImpulseJointSet,
++        bodies: &RigidBodySet,
++        islands: &IslandManager,
++    ) -> Vec<(Vec<RigidBodyHandle>, bool)> {
++        if !joints.iter().any(|(_, j)| j.data.is_enabled() && j.data.ccd_synchronization_policy == CcdSynchronizationPolicy::CommonMinFraction) {
++            return Vec::new();
++        }
++        let mut adjacent: HashMap<RigidBodyHandle, Vec<(RigidBodyHandle, bool)>> = HashMap::default();
++        let mut boundary: HashMap<RigidBodyHandle, ()> = HashMap::default();
++        for (_, j) in joints.iter().filter(|(_,j)| j.data.is_enabled()) {
++            let (Some(a), Some(b)) = (bodies.get(j.body1), bodies.get(j.body2)) else { continue };
++            if a.is_dynamic() && b.is_dynamic() {
++                let selected = j.data.ccd_synchronization_policy == CcdSynchronizationPolicy::CommonMinFraction;
++                adjacent.entry(j.body1).or_default().push((j.body2,selected));
++                adjacent.entry(j.body2).or_default().push((j.body1,selected));
++            } else {
++                if a.is_dynamic() { boundary.insert(j.body1, ()); }
++                if b.is_dynamic() { boundary.insert(j.body2, ()); }
++            }
++        }
++        let active: HashMap<_,_> = islands.active_bodies().map(|h| (h,())).collect();
++        let mut seeds: Vec<_> = adjacent.keys().copied().collect();
++        seeds.sort_unstable_by_key(|h| h.into_raw_parts());
++        let mut visited: HashMap<RigidBodyHandle, ()> = HashMap::default();
++        let mut groups = Vec::new();
++        for seed in seeds {
++            if visited.contains_key(&seed) { continue }
++            let tier = is_bullet(&bodies[seed]);
++            let mut pending = vec![seed];
++            let mut members = Vec::new();
++            let mut eligible = true;
++            while let Some(handle) = pending.pop() {
++                if visited.insert(handle, ()).is_some() { continue }
++                let body = &bodies[handle];
++                eligible &= active.contains_key(&handle) && body.is_enabled() && !body.is_soft_frame()
++                    && is_bullet(body) == tier && !boundary.contains_key(&handle);
++                members.push(handle);
++                for &(other, selected) in &adjacent[&handle] {
++                    eligible &= selected;
++                    if !visited.contains_key(&other) { pending.push(other); }
++                }
++            }
++            if eligible {
++                members.sort_unstable_by_key(|h| h.into_raw_parts());
++                groups.push((members, tier));
++            }
++        }
++        groups
++    }
++
++    /// Reuse every body's ORIGINAL Sweep, never a witness transform and never
++    /// interpolate an already-clamped end. Velocities/flags/settings stay intact.
++    fn apply_synchronized_clamps(
++        bodies: &mut RigidBodySet,
++        groups: &[(Vec<RigidBodyHandle>, bool)],
++        desired: &HashMap<RigidBodyHandle, crate::math::Pose>,
++        bullet_tier: bool,
++        results: &mut [BodyContinuousResult],
++    ) {
++        for (members, tier) in groups {
++            if *tier != bullet_tier { continue }
++            let fraction = results.iter().filter(|r| members.contains(&r.handle))
++                .map(|r| r.fraction).fold(1.0, Real::min);
++            if fraction >= 1.0 { continue }
++            for result in results.iter_mut().filter(|r| members.contains(&r.handle)) {
++                result.fraction = result.fraction.min(fraction);
++            }
++            for &handle in members {
++                let rb = bodies.index_mut_internal(handle);
++                let sweep = Sweep::from_poses(&rb.pos.position, &desired[&handle], rb.mprops.local_mprops.local_com);
++                rb.pos.next_position = sweep.transform_at(fraction);
++            }
++        }
++    }
++
+ }
+--- base83/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs
++++ private-common-min/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs
+@@ -57,6 +57,7 @@
+         islands: &IslandManager,
+         bodies: &mut RigidBodySet,
+         colliders: &mut ColliderSet,
++        impulse_joints: &ImpulseJointSet,
+         soft_bodies: &SoftBodySet,
+         broad_phase: &mut BroadPhaseBvh,
+         narrow_phase: &NarrowPhase,
+@@ -72,6 +73,7 @@
+             islands,
+             bodies,
+             colliders,
++            impulse_joints,
+             soft_bodies,
+             broad_phase,
+             narrow_phase,
+@@ -601,6 +603,7 @@
+                         islands,
+                         bodies,
+                         colliders,
++                        impulse_joints,
+                         soft_bodies,
+                         broad_phase,
+                         narrow_phase,
+--- base83/src/biomechanics/mod.rs
++++ private-common-min/src/biomechanics/mod.rs
+@@ -188,6 +188,9 @@
+     .local_anchor1(s[part].anchor - s[parent].position)
+     .local_anchor2(s[part].anchor - s[part].position)
+     .build();
++    if std::env::var_os("RR_COMMON_MIN_FRACTION").is_some() {
++        j.raw.ccd_synchronization_policy = bevy_rapier3d::rapier::dynamics::CcdSynchronizationPolicy::CommonMinFraction;
++    }
+     j.raw.angular_coordinate_chart =
+         bevy_rapier3d::rapier::dynamics::AngularCoordinateChart::LegacySineHalf;
+     for (i, axis) in AXES.into_iter().enumerate() {
+--- base83/src/biomechanics/tests.rs
++++ private-common-min/src/biomechanics/tests.rs
+@@ -852,3 +852,14 @@
+         }
+     }
+ }
++
++
++#[test]
++fn private_common_fraction_paired_matrix_receipt() {
++    println!("COMMON_MIN_MODE {}", std::env::var_os("RR_COMMON_MIN_FRACTION").is_some());
++    for enabled in [true, false] {
++        for scenario in lab::Scenario::ALL {
++            println!("COMMON_MIN_MEASURE {}", serde_json::to_string(&lab::measure(enabled,scenario,900)).unwrap());
++        }
++    }
++}

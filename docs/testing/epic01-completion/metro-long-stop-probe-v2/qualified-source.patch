@@ -1,0 +1,1134 @@
+--- a/crates/rr_core/src/escape.rs
++++ b/crates/rr_core/src/escape.rs
+@@ -1,5 +1,6 @@
+ //! Bounded obstacle-aware rejoin planning; callers supply real swept-body clearance.
+ use std::{cmp::Reverse, collections::BinaryHeap};
++pub mod observation;
+ pub mod oriented;
+ const DRIVE_ALIGNMENT: f32 = 0.65;
+ const BLOCKED_SECONDS: f32 = 1.5;
+@@ -128,6 +129,22 @@
+     backward: bool,
+ }
+ impl Memory {
++    pub fn observation_state(&self) -> observation::State {
++        observation::State {
++            best_progress: self.best_progress,
++            stalled: self.stalled,
++            retry: self.retry,
++            blocked: self.blocked,
++            path: self.path.iter().take(1024).copied().collect(),
++            path_total: self.path.len(),
++            path_truncated: self.path.len() > 1024,
++            heading: self.heading,
++            reverse: self.reverse,
++            backward: self.backward,
++            oriented: format!("{:?}", self.oriented),
++        }
++    }
++
+     pub fn active(&self) -> bool {
+         self.heading.is_some()
+     }
+@@ -267,6 +284,22 @@
+         endpoint_clear: impl Fn([f32; 2]) -> bool,
+         clear: impl Fn([f32; 2], [f32; 2]) -> bool,
+     ) -> Option<Command> {
++        observation::emit(|| observation::Event::Input {
++            position,
++            progress,
++            heading,
++            wants_progress,
++            budget: *budget,
++            state: self.observation_state(),
++        });
++        let observed_endpoint_clear = |point| {
++            let result = endpoint_clear(point);
++            observation::emit(|| observation::Event::Endpoint {
++                point,
++                clear: result,
++            });
++            result
++        };
+         self.retry = (self.retry - dt).max(0.);
+         let best = *self.best_progress.get_or_insert(progress);
+         if progress > best + 4. {
+@@ -284,26 +317,34 @@
+             self.retry = 2.;
+             let goals = goal_candidates();
+             let preferred = goals.first().copied();
+-            let selected = preferred.filter(|goal| endpoint_clear(*goal)).or_else(|| {
+-                let preferred = preferred?;
+-                let cost = |goal: [f32; 2]| {
+-                    (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
+-                };
+-                goals
+-                    .iter()
+-                    .copied()
+-                    .skip(1)
+-                    .filter(|goal| endpoint_clear(*goal))
+-                    .min_by(|a, b| {
+-                        cost(*a)
+-                            .total_cmp(&cost(*b))
+-                            .then(a[0].total_cmp(&b[0]))
+-                            .then(a[1].total_cmp(&b[1]))
+-                    })
+-            });
++            let selected = preferred
++                .filter(|goal| observed_endpoint_clear(*goal))
++                .or_else(|| {
++                    let preferred = preferred?;
++                    let cost = |goal: [f32; 2]| {
++                        (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
++                    };
++                    goals
++                        .iter()
++                        .copied()
++                        .skip(1)
++                        .filter(|goal| observed_endpoint_clear(*goal))
++                        .min_by(|a, b| {
++                            cost(*a)
++                                .total_cmp(&cost(*b))
++                                .then(a[0].total_cmp(&b[0]))
++                                .then(a[1].total_cmp(&b[1]))
++                        })
++                });
+             self.path = selected
+                 .and_then(|goal| route(position, goal, &clear))
+                 .unwrap_or_default();
++            observation::emit(|| observation::Event::Search {
++                goals,
++                selected,
++                state: self.observation_state(),
++                budget_after: *budget,
++            });
+         }
+         let distance =
+             |a: [f32; 2], b: [f32; 2]| ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt();
+@@ -320,6 +361,9 @@
+             self.oriented.clear();
+             self.reverse = false;
+             // Let the ordinary swept traffic plan resume if no escape route exists.
++            observation::emit(|| observation::Event::ReturnedNone {
++                state: self.observation_state(),
++            });
+             return None;
+         };
+         let d = distance(next, position).max(0.001);
+@@ -365,6 +409,18 @@
+             command.reverse = false;
+             command.waypoint = None;
+         }
++        observation::emit(|| observation::Event::Chord {
++            position,
++            next,
++            heading,
++            dot,
++            sign,
++            safe,
++            continuation,
++            original_go: command.original_go,
++            blocked_before,
++            state: self.observation_state(),
++        });
+         Some(command)
+     }
+     /// Record the certified action actually selected this tick, once. Owner
+--- /dev/null
++++ b/crates/rr_core/src/escape/observation.rs
+@@ -0,0 +1,192 @@
++//! Opt-in same-thread observation of existing calls; never supplies decisions.
++use std::cell::RefCell;
++#[derive(Clone, Debug, serde::Serialize)]
++pub struct State {
++    pub best_progress: Option<f32>,
++    pub stalled: f32,
++    pub retry: f32,
++    pub blocked: f32,
++    pub path: Vec<[f32; 2]>,
++    pub path_total: usize,
++    pub path_truncated: bool,
++    pub heading: Option<[f32; 2]>,
++    pub reverse: bool,
++    pub backward: bool,
++    pub oriented: String,
++}
++#[derive(Debug, serde::Serialize)]
++pub enum Event {
++    Input {
++        position: [f32; 2],
++        progress: f32,
++        heading: [f32; 2],
++        wants_progress: bool,
++        budget: usize,
++        state: State,
++    },
++    Endpoint {
++        point: [f32; 2],
++        clear: bool,
++    },
++    Search {
++        goals: [[f32; 2]; 3],
++        selected: Option<[f32; 2]>,
++        state: State,
++        budget_after: usize,
++    },
++    Chord {
++        position: [f32; 2],
++        next: [f32; 2],
++        heading: [f32; 2],
++        dot: f32,
++        sign: f32,
++        safe: bool,
++        continuation: bool,
++        original_go: bool,
++        blocked_before: f32,
++        state: State,
++    },
++    ReturnedNone {
++        state: State,
++    },
++    Feedback {
++        feedback: String,
++        state: State,
++    },
++}
++#[derive(Debug, serde::Serialize)]
++pub struct Trace {
++    pub events: Vec<Event>,
++    pub omitted: u64,
++}
++thread_local! {static CURRENT:RefCell<Option<Trace>>=const{RefCell::new(None)};}
++pub fn begin() {
++    CURRENT.with(|v| {
++        *v.borrow_mut() = Some(Trace {
++            events: Vec::new(),
++            omitted: 0,
++        })
++    });
++}
++pub fn active() -> bool {
++    CURRENT.with(|v| v.borrow().is_some())
++}
++pub fn emit(event: impl FnOnce() -> Event) {
++    CURRENT.with(|v| {
++        let mut v = v.borrow_mut();
++        if let Some(v) = v.as_mut() {
++            if v.events.len() < 32 {
++                v.events.push(event());
++            } else {
++                v.omitted += 1;
++            }
++        }
++    });
++}
++pub fn finish() -> Option<Trace> {
++    CURRENT.with(|v| v.borrow_mut().take())
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn absent_does_not_evaluate_capture_and_cap_is_explicit() {
++        finish();
++        emit(|| panic!("disabled capture evaluated"));
++        assert!(!active());
++        begin();
++        for _ in 0..34 {
++            emit(|| Event::Endpoint {
++                point: [0.; 2],
++                clear: false,
++            });
++        }
++        let t = finish().unwrap();
++        assert_eq!(t.events.len(), 32);
++        assert_eq!(t.omitted, 2);
++        assert!(!active());
++    }
++}
++
++#[cfg(test)]
++mod passivity {
++    use super::*;
++    use crate::escape::Memory;
++    type Outcome = (String, Vec<([f32; 2], [f32; 2])>, usize, Option<Trace>);
++    fn blocked(enabled: bool) -> Outcome {
++        finish();
++        if enabled {
++            begin();
++        }
++        let mut memory = Memory::default();
++        let mut budget = 1;
++        let calls = RefCell::new(Vec::new());
++        let command = memory.command_with_goals(
++            1,
++            11.,
++            [0.; 2],
++            0.,
++            [0., 1.],
++            || [[0., 22.], [12., 22.], [-12., 22.]],
++            false,
++            &mut budget,
++            |_| true,
++            |a, b| {
++                calls.borrow_mut().push((a, b));
++                false
++            },
++        );
++        assert!(command.is_none());
++        (format!("{memory:?}"), calls.into_inner(), budget, finish())
++    }
++    #[test]
++    fn original_endpoint_and_search_calls_are_identical_off_on() {
++        let off = blocked(false);
++        let on = blocked(true);
++        assert_eq!(off.0, on.0);
++        assert_eq!(off.1, on.1);
++        assert_eq!(off.2, on.2);
++        let events = on.3.unwrap().events;
++        assert_eq!(
++            events
++                .iter()
++                .filter(|e| matches!(e, Event::Endpoint { .. }))
++                .count(),
++            1
++        );
++        assert!(
++            events.iter().any(
++                |e| matches!(e,Event::Search{selected:Some(_),state,..}if state.path.is_empty())
++            )
++        );
++    }
++    #[test]
++    fn actual_safe_misaligned_chord_is_recorded_without_changing_command() {
++        begin();
++        let mut memory = Memory::default();
++        let mut budget = 1;
++        let command = memory
++            .command_with_goals(
++                1,
++                11.,
++                [0.; 2],
++                0.,
++                [0., 1.],
++                || [[22., 0.]; 3],
++                false,
++                &mut budget,
++                |_| true,
++                |_, _| true,
++            )
++            .unwrap();
++        assert!(!command.original_go);
++        assert!(memory.active());
++        let trace = finish().unwrap();
++        assert!(
++            trace
++                .events
++                .iter()
++                .any(|e| matches!(e,Event::Chord{safe:true,dot,original_go:false,..}if *dot==0.))
++        );
++    }
++}
+--- a/src/ai_work.rs
++++ b/src/ai_work.rs
+@@ -396,6 +396,9 @@
+     }
+ }
+ impl Work {
++    pub(crate) fn observation_configuration(&self) -> serde_json::Value {
++        serde_json::json!({"cache":self.enabled,"ordered":self.ordered_search,"blocked_cache":self.reuse_blocked,"shared":self.shared_enabled,"replan_period":self.replan_period,"shared_current":self.shared_current.get(),"shared_attempted":self.shared_attempted.get(),"shared_solids":self.shared.borrow().solids.len(),"shared_bounds":format!("{:?}",self.shared.borrow().bounds)})
++    }
+     pub fn optimized(&self) -> bool {
+         self.ordered_search
+     }
+@@ -430,6 +433,10 @@
+         if clear {
+             self.counters.borrow_mut().shared_clear_segments += 1;
+         }
++        crate::game::stop_observation::event(
++            "shared_segment",
++            || serde_json::json!({"from":from.to_array(),"to":to.to_array(),"shared_current":self.shared_current.get(),"clear":clear}),
++        );
+         clear
+     }
+ 
+@@ -448,6 +455,10 @@
+         counters.plan_reuses += u64::from(reused);
+         counters.plan_searches += u64::from(!reused);
+         counters.immediate_replans += u64::from(immediate);
++        crate::game::stop_observation::event(
++            "held_plan",
++            || serde_json::json!({"reused":reused,"immediate":immediate}),
++        );
+     }
+ 
+     /// Flush on every rider: owner, origin, road frame and static world must match.
+@@ -470,6 +481,10 @@
+                 .find(|e| e.goal == goal.to_bits() && e.speed == speed.to_bits())
+         {
+             self.counters.borrow_mut().static_cache_hits += 1;
++            crate::game::stop_observation::event(
++                "static_request",
++                || serde_json::json!({"goal":goal,"speed":speed,"source":"exact_memo_hit","clear":e.clear,"casts":0}),
++            );
+             return e.clear;
+         }
+         let start = Instant::now();
+@@ -478,6 +493,10 @@
+         let mut c = self.counters.borrow_mut();
+         c.static_ms += start.elapsed().as_secs_f64() * 1000.;
+         c.static_casts += casts.get();
++        crate::game::stop_observation::event(
++            "static_request",
++            || serde_json::json!({"goal":goal,"speed":speed,"source":"original_solve","clear":clear,"casts":casts.get()}),
++        );
+         if self.enabled && self.cache.borrow().len() < 256 {
+             self.cache.borrow_mut().push(Entry {
+                 goal: goal.to_bits(),
+@@ -497,7 +516,12 @@
+         solve: impl FnOnce() -> bool,
+     ) -> bool {
+         if !self.enabled {
+-            return solve();
++            let result = solve();
++            crate::game::stop_observation::event(
++                "segment",
++                || serde_json::json!({"from":from.to_array(),"to":to.to_array(),"source":"uncached_solve","clear":result}),
++            );
++            return result;
+         }
+         let key = [from.x, from.y, from.z, to.x, to.y, to.z].map(f32::to_bits);
+         let store_blocked = self.reuse_blocked && !tracing;
+@@ -507,9 +531,17 @@
+             if !clear {
+                 self.counters.borrow_mut().static_blocked_cache_hits += 1;
+             }
++            crate::game::stop_observation::event(
++                "segment",
++                || serde_json::json!({"key":key,"source":"exact_segment_hit","clear":clear}),
++            );
+             return clear;
+         }
+         let clear = solve();
++        crate::game::stop_observation::event(
++            "segment",
++            || serde_json::json!({"key":key,"source":"original_segment_solve","clear":clear}),
++        );
+         if (clear || store_blocked) && self.segments.borrow().len() < 512 {
+             self.segments.borrow_mut().insert(key, clear);
+         }
+@@ -525,6 +557,59 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    #[test]
++    fn passive_observation_keeps_exact_memo_calls_and_logical_counts() {
++        let run = |enabled| {
++            let mut probe = crate::game::stop_observation::Probe::default();
++            if enabled {
++                assert!(probe.begin(
++                    300,
++                    6,
++                    0,
++                    5917.,
++                    Some(rr_core::traffic_avoidance::Plan {
++                        lane: 0.,
++                        speed: 0.,
++                        avoiding: true
++                    }),
++                    || serde_json::json!({})
++                ));
++            }
++            let work = Work::with_configuration(Configuration::parse(None, None, None, None, None));
++            let solves = Cell::new(0);
++            let first = work.static_clear(2., 4., |casts| {
++                solves.set(solves.get() + 1);
++                casts.set(1);
++                false
++            });
++            let second =
++                work.static_clear(2., 4., |_| panic!("memo hit must not run original solve"));
++            let a = Vec3::ZERO;
++            let b = Vec3::Z;
++            let segment = work.segment_clear(a, b, false, || {
++                solves.set(solves.get() + 1);
++                true
++            });
++            let repeat = work.segment_clear(a, b, false, || {
++                panic!("segment hit must not run original solve")
++            });
++            let c = *work.counters.borrow();
++            if enabled {
++                probe.finish(|| serde_json::json!({}));
++            }
++            (
++                [first, second, segment, repeat],
++                solves.get(),
++                [
++                    c.static_requests,
++                    c.static_cache_hits,
++                    c.static_casts,
++                    c.static_blocked_cache_hits,
++                ],
++            )
++        };
++        assert_eq!(run(false), run(true));
++    }
+ 
+     #[test]
+     fn ordered_override_preserves_unset_reference_and_parses_without_env_mutation() {
+--- a/src/game.rs
++++ b/src/game.rs
+@@ -821,6 +821,9 @@
+ mod oriented_escape;
+ mod racer_perception;
+ mod racing;
++pub(crate) mod stop_observation;
++#[doc(hidden)]
++pub use stop_observation::Probe as PassiveStopProbe;
+ mod traffic_driving;
+ pub use driving::drive;
+ pub use racer_perception::RacerPerceptionPlugin;
+--- a/src/game/driving.rs
++++ b/src/game/driving.rs
+@@ -47,6 +47,7 @@
+         mut walker_history,
+         clock,
+         mut metrics,
++        mut long_stop,
+     ): (
+         Res<GameContent>,
+         Res<crate::vehicle::VehiclePhysicsAdapter>,
+@@ -60,6 +61,7 @@
+         Local<super::crossing_walkers::History>,
+         Res<crate::runtime::SimulationClock>,
+         Option<ResMut<crate::diagnostics::Metrics>>,
++        Option<ResMut<super::stop_observation::Probe>>,
+     ),
+     police: Res<crate::police::Police>,
+     mut audio: MessageWriter<AudioCue>,
+@@ -615,6 +617,11 @@
+                     corner_braking
+                 );
+             }
++            let observed_long=track.metropolis.is_some()&&long_stop.as_deref_mut().is_some_and(|p|p.begin(clock.ticks,r.id,r.route,r.progress,r.ai_plan,||serde_json::json!({
++                "tick":clock.ticks,"fixed_dt":dt,"id":r.id,"owner":format!("{entity:?}"),"route":r.route,"station":r.progress,"lane":r.lane,"speed":r.speed,"race_elapsed":race.elapsed,
++                "ecs_position":transform.translation.to_array(),"ecs_rotation":transform.rotation.to_array(),"pose_finite":transform.translation.is_finite()&&transform.rotation.is_finite()&&transform.scale.is_finite(),"motion":r.motion_velocity.to_array(),
++                "recovery":format!("{:?}",recovery.stage),"vehicle_adapter":format!("{:?}",*adapter),"work":work.observation_configuration(),"memory":super::stop_observation::intent(&r),"pre_bike":bike_states.get(entity).ok().map(|b|serde_json::json!({"grounded":b.grounded,"grip_force":b.grip_force,"applied_tire_force":b.applied_tire_force.to_array(),"slip":b.slip,"slip_angle":b.slip_angle,"surface_mu":b.surface_mu,"yaw_rate":b.yaw_rate})),
++                "backend":context.single().map(|ctx|super::stop_observation::collider(&ctx,entity,names.get(entity).ok().map(Name::as_str))).unwrap_or_else(|error|serde_json::json!({"context_error":format!("{error:?}")}))})));
+             let mut queue_launch_deficit = 0.0_f32;
+             let mut queue_active_deficit = 0.0_f32;
+             let mut quick_player_queue = false;
+@@ -822,6 +829,11 @@
+                     && old.route == r.route && (r.progress - old.station).abs() < 12.
+                     && (desired - old.requested).abs() < 0.75
+                 });
++                super::stop_observation::event("planner_input",||serde_json::json!({"lane":lane,"request":format!("{input:?}"),"bounds":[bounds.0,bounds.1],"street_offset":offset,"width":width,"desired":desired,"planning_pace":planning_pace,
++                    "rider_proxies":riders.iter().take(32).map(|c|serde_json::json!({"gap":c.gap,"lane":c.lane,"speed":c.speed,"lateral_speed":c.lateral_speed,"lateral_goal":c.lateral_goal,"half_width":c.half_width,"half_length":c.half_length})).collect::<Vec<_>>(),"rider_proxies_truncated":riders.len()>32,
++                    "rider_frames":rider_frames.iter().take(32).map(|(id,f)|serde_json::json!({"id":id,"route":f.0,"lateral_speed":f.1,"signed_speed":f.2,"finished":f.3,"prior_goal":f.4,"combat_target":f.5,"velocity":f.6.to_array(),"position":f.7.translation.to_array(),"rotation":f.7.rotation.to_array(),"lean":f.8,"fixed_animation_pose_public":f.9.map(|pose|serde_json::json!({"root":pose.root.to_array(),"held":pose.held,"lean":pose.lean,"tuck":pose.tuck,"hands":pose.hands,"rotations":pose.rotations.map(|q|q.to_array()),"private_planting_normals_exported":false}))})).collect::<Vec<_>>(),"rider_frames_truncated":rider_frames.len()>32,
++                    "traffic_world":traffic.iter().take(256).map(|(e,c,p,y,d)|serde_json::json!({"entity":format!("{e:?}"),"route":c.route,"station":c.progress,"lane":c.lane,"signed_speed":c.speed,"position":p.translation.to_array(),"rotation":p.rotation.to_array(),"lateral_speed":y.lateral_speed,"lateral_goal":y.lateral_goal,"disabled_component":d.is_some()})).collect::<Vec<_>>(),"traffic_world_truncated":traffic.iter().count()>256,
++                    "cars_total":cars.len(),"cars":cars.iter().take(256).map(|c|serde_json::json!({"gap":c.gap,"lane":c.lane,"speed":c.speed,"lateral_speed":c.lateral_speed,"lateral_goal":c.lateral_goal,"half_width":c.half_width,"half_length":c.half_length})).collect::<Vec<_>>(),"cars_truncated":cars.len()>256,"riders_total":rider_proxy_count,"held":format!("{held:?}"),"horizon":local_horizon,"trace_ai":trace_ai}));
+                 let preliminary = rr_core::traffic_avoidance::Memory::default()
+                     .plan_local(input, &cars, local_horizon, |_, _| true);
+                 let queue_pace = if launching { planning_pace } else { race_pace };
+@@ -849,6 +861,7 @@
+                     let forecast_speed = pace.min(speed.max(4.));
+                     work.static_clear(goal, forecast_speed, |cast_count| {
+                         let Ok(ctx) = context.single() else {
++                            super::stop_observation::event("actual_missing_static_context",||serde_json::json!({"return":false}));
+                             return false;
+                         };
+                         if !trace_ai {
+@@ -921,6 +934,7 @@
+                                             ..default()
+                                         },
+                                     ) {
++                                        super::stop_observation::event("actual_static_blocker",||serde_json::json!({"goal":goal,"pace":pace,"forecast_speed":forecast_speed,"path":path,"step":step,"from":previous[path].to_array(),"to":next.to_array(),"radius":radius,"toi":hit.time_of_impact,"filter":"static non-sensor nonGround; excludes owner+own parts+soft targets","collider":super::stop_observation::collider(&ctx,hit_entity,names.get(hit_entity).ok().map(Name::as_str))}));
+                                         if trace_ai {
+                                             println!("RFU_AI_STATIC id={} station={} speed={} goal={} pace={} step={} hit={:?} name={:?} toi={} position={:?}", trace_id, progress, speed, goal, pace, step, hit_entity, names.get(hit_entity).ok().map(Name::as_str), hit.time_of_impact, poses.get(hit_entity).ok().map(GlobalTransform::translation));
+                                         }
+@@ -1004,6 +1018,10 @@
+                 in_race_frame(plan)
+             });
+             r.ai_plan = traffic_plan;
++            super::stop_observation::event(
++                "actual_traffic_plan",
++                || serde_json::json!({"plan":traffic_plan.map(|p|serde_json::json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding})),"target_before_hold":target,"chase_goal":chase_goal,"passing":r.ai_pass.active(),"combat_target_not_drive_target":r.combat_mind.target_id()}),
++            );
+             let traffic_holding = rr_core::pursuit::hold_for_traffic(traffic_plan);
+             let traffic_braking = traffic_holding
+                 || traffic_plan.is_some_and(|p| p.avoiding && r.speed > p.speed + 0.25);
+@@ -1061,6 +1079,10 @@
+                         .then_some(if quick_player_queue { 0.45 } else { 2.5 }),
+                     queue_needs_space,
+                 );
++            super::stop_observation::event(
++                "queue_backoff",
++                || serde_json::json!({"rear_clear":rear_clear,"target":target,"throttle":throttle,"brake":brake,"traffic_holding":traffic_holding,"reposition_queue":reposition_queue,"truck_queue":truck_queue,"queue_launch_deficit":queue_launch_deficit,"queue_active_deficit":queue_active_deficit,"queue_needs_space":queue_needs_space,"escape_committed":escape_committed,"backing":backing,"escape_budget_before":escape_budget,"drive_memory":format!("{:?}",r.ai_drive)}),
++            );
+             if backing {
+                 r.ai_escape = default();
+                 throttle = false;
+@@ -1258,7 +1280,7 @@
+                     let from = Vec3::new(a.x, track.terrain_height(a.x, a.y) + 0.85, a.y);
+                     let to = Vec3::new(b.x, track.terrain_height(b.x, b.y) + 0.85, b.y);
+                     let delta = to - from;
+-                    ctx.cast_shape(
++                    let hit = ctx.cast_shape(
+                         from,
+                         Quat::IDENTITY,
+                         delta.normalize_or_zero(),
+@@ -1271,8 +1293,12 @@
+                         QueryFilter::default()
+                             .exclude_rigid_body(entity)
+                             .predicate(&predicate),
+-                    )
+-                    .is_none()
++                    );
++                    super::stop_observation::event(
++                        "actual_escape_sweep",
++                        || serde_json::json!({"from":from.to_array(),"to":to.to_array(),"radius":1.1,"stop_at_penetration":false,"filter":"original default filter; excludes owner+own parts+Ground; includes sensors","blocker":hit.as_ref().map(|(other,h)|serde_json::json!({"toi":h.time_of_impact,"collider":super::stop_observation::collider(&ctx,*other,names.get(*other).ok().map(Name::as_str))}))}),
++                    );
++                    hit.is_none()
+                 };
+                 let escape_lane = truck_escape_lane
+                     .filter(|_| truck_queue)
+@@ -1307,7 +1333,8 @@
+                         QueryFilter::default()
+                             .exclude_rigid_body(entity)
+                             .predicate(&predicate),
+-                        |_, _| {
++                        |other, _| {
++                            super::stop_observation::event("actual_endpoint_blocker",||serde_json::json!({"point":point.to_array(),"radius":1.1,"collider":super::stop_observation::collider(&ctx,other,names.get(other).ok().map(Name::as_str))}));
+                             free = false;
+                             false
+                         },
+@@ -1315,6 +1342,10 @@
+                     free
+                 };
+                 let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
++                super::stop_observation::event(
++                    "escape_call",
++                    || serde_json::json!({"road_heading":road_heading.to_array(),"body_heading":body_heading.to_array(),"any_grounded":grounded,"wants":wants,"ordinary_intent":super::stop_observation::intent(&r),"budget_before":escape_budget}),
++                );
+                 if let Some(command) = r.ai_escape.command_with_goals(
+                     entity.to_bits(),
+                     dt,
+@@ -1357,7 +1388,17 @@
+                     );
+                     let go = admission.go;
+                     let reverse = command.reverse;
++                    super::stop_observation::event(
++                        "actual_admission",
++                        || serde_json::json!({"go":admission.go,"feedback":format!("{:?}",admission.feedback),"reverse":command.reverse,"continuation":command.continuation,"original_go":command.original_go,"waypoint":waypoint,"both_grounded":both_grounded}),
++                    );
+                     r.ai_escape.record_action(command, admission.feedback);
++                    rr_core::escape::observation::emit(|| {
++                        rr_core::escape::observation::Event::Feedback {
++                            feedback: format!("{:?}", admission.feedback),
++                            state: r.ai_escape.observation_state(),
++                        }
++                    });
+                     r.ai_drive.cancel_reverse();
+                     r.ai_escape.reverse = reverse && go;
+                     r.drive_intent.throttle = go && !reverse;
+@@ -1381,6 +1422,9 @@
+                 } else {
+                     r.ai_escape.oriented.clear();
+                 }
++            }
++            if observed_long && let Some(probe) = long_stop.as_deref_mut() {
++                probe.finish(||serde_json::json!({"intent":super::stop_observation::intent(&r),"plan":r.ai_plan.map(|p|serde_json::json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding})),"budget_after":escape_budget}));
+             }
+             if trace_ai {
+                 println!(
+--- a/src/game/oriented_escape.rs
++++ b/src/game/oriented_escape.rs
+@@ -159,13 +159,15 @@
+     };
+     ctx.with_query_pipeline(filter, |pipeline| {
+         let mut count = 0;
+-        for (_, other) in pipeline.intersect_aabb_conservative(bounds) {
++        for (observed_entity, other) in pipeline.intersect_aabb_conservative(bounds) {
+             count += 1;
+             if count > MAX_COLLIDERS {
+                 return false;
+             }
+             let fixed = query::NonlinearRigidMotion::constant_position(*other.position());
+-            match query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true) {
++            let observed_result = query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true);
++            super::stop_observation::event(if matches!(&observed_result,Ok(None)){"actual_oriented_cast_clear"}else{"actual_oriented_cast_hit_or_error"},||serde_json::json!({"cast_expression":"actual_owner_shape","motion_start":motion.start.translation.to_array(),"motion_rotation":motion.start.rotation.to_array(),"local_center":motion.local_center.to_array(),"linear_velocity":motion.linvel.to_array(),"angular_velocity":motion.angvel.to_array(),"min_time":0.,"max_time":1.,"stop_at_penetration":true,"travel_bound":travel_bound,"prediction":budget.prediction,"own_skin":budget.own_skin,"other_contact_skin":other.contact_skin(),"other":super::stop_observation::collider(ctx,observed_entity,None),"result":format!("{observed_result:?}")}));
++            match observed_result {
+                 Ok(None) => {}
+                 Ok(Some(_)) | Err(_) => return false,
+             }
+@@ -177,7 +179,7 @@
+                 let Some(guard) = guard_shape(shape, margin, 0) else {
+                     return false;
+                 };
+-                match query::cast_shapes_nonlinear(
++                let observed_result = query::cast_shapes_nonlinear(
+                     motion,
+                     guard.as_ref(),
+                     &fixed,
+@@ -185,7 +187,9 @@
+                     0.,
+                     1.,
+                     true,
+-                ) {
++                );
++            super::stop_observation::event(if matches!(&observed_result,Ok(None)){"actual_oriented_cast_clear"}else{"actual_oriented_cast_hit_or_error"},||serde_json::json!({"cast_expression":"inflated_guard","motion_start":motion.start.translation.to_array(),"motion_rotation":motion.start.rotation.to_array(),"local_center":motion.local_center.to_array(),"linear_velocity":motion.linvel.to_array(),"angular_velocity":motion.angvel.to_array(),"min_time":0.,"max_time":1.,"stop_at_penetration":true,"travel_bound":travel_bound,"prediction":budget.prediction,"own_skin":budget.own_skin,"other_contact_skin":other.contact_skin(),"other":super::stop_observation::collider(ctx,observed_entity,None),"result":format!("{observed_result:?}")}));
++            match observed_result {
+                     Ok(None) => {}
+                     Ok(Some(_)) | Err(_) => return false,
+                 }
+@@ -215,13 +219,15 @@
+     ctx.with_query_pipeline(filter, |pipeline| {
+         let mut count = 0;
+         let mut blocked = false;
+-        for (_, other) in pipeline.intersect_aabb_conservative(bounds) {
++        for (observed_entity, other) in pipeline.intersect_aabb_conservative(bounds) {
+             count += 1;
+             if count > MAX_COLLIDERS {
+                 return false;
+             }
+             let fixed = query::NonlinearRigidMotion::constant_position(*other.position());
+-            match query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true) {
++            let observed_result = query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true);
++            super::stop_observation::event(if matches!(&observed_result,Ok(None)){"actual_oriented_cast_clear"}else{"actual_oriented_cast_hit_or_error"},||serde_json::json!({"cast_expression":"actual_owner_shape","motion_start":motion.start.translation.to_array(),"motion_rotation":motion.start.rotation.to_array(),"local_center":motion.local_center.to_array(),"linear_velocity":motion.linvel.to_array(),"angular_velocity":motion.angvel.to_array(),"min_time":0.,"max_time":1.,"stop_at_penetration":true,"travel_bound":0.,"prediction":budget.prediction,"own_skin":budget.own_skin,"other_contact_skin":other.contact_skin(),"other":super::stop_observation::collider(ctx,observed_entity,None),"result":format!("{observed_result:?}")}));
++            match observed_result {
+                 Ok(None) => {}
+                 Ok(Some(_)) => blocked = true,
+                 Err(_) => return false,
+@@ -234,7 +240,7 @@
+                 let Some(guard) = guard_shape(shape, margin, 0) else {
+                     return false;
+                 };
+-                match query::cast_shapes_nonlinear(
++                let observed_result = query::cast_shapes_nonlinear(
+                     motion,
+                     guard.as_ref(),
+                     &fixed,
+@@ -242,7 +248,9 @@
+                     0.,
+                     1.,
+                     true,
+-                ) {
++                );
++            super::stop_observation::event(if matches!(&observed_result,Ok(None)){"actual_oriented_cast_clear"}else{"actual_oriented_cast_hit_or_error"},||serde_json::json!({"cast_expression":"inflated_guard","motion_start":motion.start.translation.to_array(),"motion_rotation":motion.start.rotation.to_array(),"local_center":motion.local_center.to_array(),"linear_velocity":motion.linvel.to_array(),"angular_velocity":motion.angvel.to_array(),"min_time":0.,"max_time":1.,"stop_at_penetration":true,"travel_bound":0.,"prediction":budget.prediction,"own_skin":budget.own_skin,"other_contact_skin":other.contact_skin(),"other":super::stop_observation::collider(ctx,observed_entity,None),"result":format!("{observed_result:?}")}));
++            match observed_result {
+                     Ok(None) => {}
+                     Ok(Some(_)) => blocked = true,
+                     Err(_) => return false,
+@@ -268,7 +276,7 @@
+         let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| is_ground(e);
+         for z in [-0.78, 0.78] {
+             let origin = pose.translation + pose.rotation * Vec3::new(0., 0.9, z);
+-            let Some((_, hit)) = ctx.cast_ray_and_get_normal(
++            let observed_support = ctx.cast_ray_and_get_normal(
+                 origin,
+                 Vec3::NEG_Y,
+                 1.35,
+@@ -277,7 +285,12 @@
+                     .exclude_rigid_body(owner)
+                     .exclude_sensors()
+                     .predicate(&predicate),
+-            ) else {
++            );
++            super::stop_observation::event(
++                "actual_support_ray",
++                || serde_json::json!({"origin":origin.to_array(),"direction":[0.,-1.,0.],"max_toi":1.35,"solid":true,"sample":i,"z":z,"hit":observed_support.as_ref().map(|(entity,h)|serde_json::json!({"collider":super::stop_observation::collider(ctx,*entity,None),"toi":h.time_of_impact,"normal":h.normal.to_array()}))}),
++            );
++            let Some((_, hit)) = observed_support else {
+                 return false;
+             };
+             if (pose.rotation * Vec3::Y).dot(hit.normal) < 0.2 {
+@@ -335,6 +348,10 @@
+         && memory
+             .oriented
+             .continuation_for(owner.to_bits(), goal, reverse);
++    super::stop_observation::event(
++        "oriented_entry",
++        || serde_json::json!({"owner":format!("{owner:?}"),"go":go,"reverse":reverse,"goal":goal,"grounded":grounded,"fallback_heading":fallback_heading,"continuation":continuation,"memory":memory.observation_state()}),
++    );
+     if reverse {
+         return Admission::original(go);
+     }
+@@ -361,13 +378,26 @@
+     };
+     let direct =
+         query::NonlinearRigidMotion::new(pose, Vec3::ZERO, Vec3::ZERO, Vec3::Y * direct_angle);
+-    let rotation_clear = motion_clear(ctx, body.shape(), &direct, 0., filter, contact_budget);
++    let rotation_clear = super::stop_observation::observed_bool("actual_oriented_rotation", || {
++        motion_clear(ctx, body.shape(), &direct, 0., filter, contact_budget)
++    });
++    super::stop_observation::event(
++        "oriented_geometry",
++        || serde_json::json!({"owner_shape":super::stop_observation::collider(ctx,owner,None),"heading":heading.to_array(),"goal":goal,"distance":distance,"angle":direct_angle,"rotation_clear":rotation_clear,"departing":memory.oriented.departing,"prediction":contact_budget.prediction,"own_skin":contact_budget.own_skin,"other_max_skin":contact_budget.other_max_skin}),
++    );
+     // Existing original actions stay unchanged unless this owner is already
+     // departing, or a real queried obstacle positively blocks the desired turn.
+     if rotation_clear && !memory.oriented.departing {
++        super::stop_observation::event(
++            "oriented_branch",
++            || serde_json::json!({"reason":"rotation_clear_original_action","original_go":go}),
++        );
+         return Admission::original(go);
+     }
+-    if !rotation_clear && !positive_obstruction(ctx, body.shape(), &direct, filter, contact_budget)
++    if !rotation_clear
++        && !super::stop_observation::observed_bool("actual_positive_turn_obstruction", || {
++            positive_obstruction(ctx, body.shape(), &direct, filter, contact_budget)
++        })
+     {
+         return unresolved_admission(memory, heading.xz().to_array(), go);
+     }
+@@ -380,6 +410,10 @@
+         || distance <= f32::EPSILON
+         || !(go || continuation)
+     {
++        super::stop_observation::event(
++            "oriented_branch",
++            || serde_json::json!({"reason":"entry_guard","grounded":grounded,"pose_finite":pose.translation.is_finite(),"unit_rotation":pose.rotation.is_normalized(),"distance":distance,"original_go":go,"continuation":continuation}),
++        );
+         memory.heading = hold;
+         return if go || continuation {
+             Admission::checked(false)
+@@ -400,8 +434,16 @@
+     let safe = end.is_finite()
+         && end_station >= progress
+         && end_station <= goal_station.min(progress + 22.)
+-        && motion_clear(ctx, body.shape(), &motion, chord, filter, contact_budget)
+-        && supports(ctx, &motion, chord, owner, &is_ground);
++        && super::stop_observation::observed_bool("actual_oriented_motion", || {
++            motion_clear(ctx, body.shape(), &motion, chord, filter, contact_budget)
++        })
++        && super::stop_observation::observed_bool("actual_oriented_support", || {
++            supports(ctx, &motion, chord, owner, &is_ground)
++        });
++    super::stop_observation::event(
++        "oriented_result",
++        || serde_json::json!({"safe":safe,"end":end.to_array(),"end_station":end_station,"goal_station":goal_station,"progress":progress,"chord":chord,"rotation_clear":rotation_clear}),
++    );
+     if !safe {
+         memory.heading = hold;
+         return Admission::checked(false);
+--- /dev/null
++++ b/src/game/stop_observation.rs
+@@ -0,0 +1,243 @@
++//! Private opt-in observation. It never supplies a result to gameplay.
++use super::*;
++use serde_json::{Value, json};
++use std::{cell::RefCell, collections::BTreeMap};
++const MAX_SAMPLES: usize = 9;
++const MAX_PER_ACTOR: usize = 3;
++const MAX_WATCHED_CALLS_PER_ACTOR: usize = 1200;
++#[derive(Resource, Default)]
++pub struct Probe {
++    rows: Vec<Value>,
++    per_actor: BTreeMap<usize, usize>,
++    watched: BTreeMap<usize, usize>,
++    roles: BTreeMap<usize, u8>,
++    last_tick: BTreeMap<usize, u64>,
++    first_tick: BTreeMap<usize, u64>,
++}
++struct Current {
++    tick: u64,
++    id: usize,
++    pre: Value,
++    events: BTreeMap<&'static str, Vec<Value>>,
++    omitted: BTreeMap<&'static str, u64>,
++}
++thread_local! {static CURRENT:RefCell<Option<Current>>=const{RefCell::new(None)};}
++pub(crate) fn selected(id: usize, route: usize, station: f32) -> bool {
++    ((id == 6 || id == 12) && route == 0 && (5910. ..=5930.).contains(&station))
++        || (id == 13 && route == 1 && (9005. ..=9030.).contains(&station))
++}
++pub(crate) fn event(kind: &'static str, value: impl FnOnce() -> Value) {
++    CURRENT.with(|v| {
++        let mut v = v.borrow_mut();
++        if let Some(v) = v.as_mut() {
++            let rows = v.events.entry(kind).or_default();
++            if rows.len() < 32 {
++                rows.push(value());
++            } else {
++                *v.omitted.entry(kind).or_default() += 1;
++            }
++        }
++    });
++}
++impl Probe {
++    pub(crate) fn begin(
++        &mut self,
++        tick: u64,
++        id: usize,
++        route: usize,
++        station: f32,
++        old_plan: Option<rr_core::traffic_avoidance::Plan>,
++        pre: impl FnOnce() -> Value,
++    ) -> bool {
++        if self.rows.len() >= MAX_SAMPLES
++            || !selected(id, route, station)
++            || !old_plan.is_some_and(|p| p.avoiding && p.speed == 0.)
++            || self.per_actor.get(&id).copied().unwrap_or(0) >= MAX_PER_ACTOR
++            || self.roles.get(&id) == Some(&7)
++            || self.watched.get(&id).copied().unwrap_or(0) >= MAX_WATCHED_CALLS_PER_ACTOR
++            || self.last_tick.get(&id).is_some_and(|last| tick <= *last)
++            || self.first_tick.get(&id).is_some_and(|first| {
++                tick.saturating_sub(*first) >= MAX_WATCHED_CALLS_PER_ACTOR as u64
++            })
++        {
++            return false;
++        }
++        self.first_tick.entry(id).or_insert(tick);
++        self.last_tick.insert(id, tick);
++        *self.watched.entry(id).or_default() += 1;
++        CURRENT.with(|v| {
++            *v.borrow_mut() = Some(Current {
++                tick,
++                id,
++                pre: pre(),
++                events: BTreeMap::new(),
++                omitted: BTreeMap::new(),
++            })
++        });
++        rr_core::escape::observation::begin();
++        true
++    }
++    pub(crate) fn finish(&mut self, post_drive: impl FnOnce() -> Value) {
++        let current = CURRENT.with(|v| v.borrow_mut().take());
++        let core = rr_core::escape::observation::finish();
++        if let Some(current) = current {
++            let mut observed = 1u8;
++            if core.as_ref().is_some_and(|t| {
++                t.events
++                    .iter()
++                    .any(|e| matches!(e, rr_core::escape::observation::Event::Search { .. }))
++            }) {
++                observed |= 2;
++            }
++            let misaligned = core.as_ref().is_some_and(|t| {
++                t.events.iter().any(|e| {
++                    matches!(
++                        e,
++                        rr_core::escape::observation::Event::Chord {
++                            safe: true,
++                            original_go: false,
++                            ..
++                        }
++                    )
++                })
++            });
++            let rejected = current
++                .events
++                .get("actual_admission")
++                .is_some_and(|events| events.iter().any(|e| e["feedback"] == "Rejected"));
++            if misaligned || rejected {
++                observed |= 4;
++            }
++            let old = self.roles.get(&current.id).copied().unwrap_or(0);
++            let new = observed & !old;
++            if new == 0 {
++                return;
++            }
++            self.roles.insert(current.id, old | new);
++            *self.per_actor.entry(current.id).or_default() += 1;
++            self.rows.push(json!({"tick":current.tick,"id":current.id,"retained_new_roles":{"initial":new&1!=0,"actual_search":new&2!=0,"actual_safe_misalignment_or_rejected_admission":new&4!=0},"pre_drive":current.pre,"existing_calls":current.events,"omitted_by_kind":current.omitted,"core_existing_calls":core,"post_drive":post_drive(),"semantics":"same-thread actual drive calls before physics; NOT postphysics geometry queries or an exact replay"}));
++        }
++    }
++    pub(crate) fn sampled(&self, tick: u64, id: usize) -> bool {
++        self.rows.iter().any(|r| r["tick"] == tick && r["id"] == id)
++    }
++    pub(crate) fn report(&self, report_tick: u64) -> Value {
++        let milestones=[(6,0),(12,0),(13,1)].map(|(id,route)|{
++            let roles=self.roles.get(&id).copied().unwrap_or(0);
++            json!({"id":id,"actual_route":route,"initial_observed":roles&1!=0,"actual_search_observed":roles&2!=0,"safe_misalignment_or_rejected_admission_observed":roles&4!=0,"first_watch_tick":self.first_tick.get(&id),"last_watch_tick":self.last_tick.get(&id),"watch_expired":self.first_tick.get(&id).is_some_and(|t|report_tick.saturating_sub(*t)>=MAX_WATCHED_CALLS_PER_ACTOR as u64),"never_observed_semantics":"unknown; not proof no search/route/obstacle existed"})
++        });
++        json!({"report_tick":report_tick,"milestones":milestones,"samples":self.rows,"max_total":MAX_SAMPLES,"max_per_actor":MAX_PER_ACTOR,"watched_calls":self.watched,"watch_first_ticks":self.first_tick,"watch_last_ticks":self.last_tick,"maximum_watch_span_fixed_ticks":MAX_WATCHED_CALLS_PER_ACTOR,"max_watched_calls_per_actor":MAX_WATCHED_CALLS_PER_ACTOR,"sample_roles":self.roles,"retention":"first qualifying state; first actual Search; first actual safe-misaligned chord/rejected admission. Roles may share one row; absent events remain unknown.","default_off":true,"original_acceptance_unchanged":true,"full_solver_replay":false})
++    }
++}
++pub(crate) fn intent(r: &Rider) -> Value {
++    json!({"raw_drive_intent":r.drive_intent,"throttle":r.drive_intent.throttle,"brake":r.drive_intent.brake,"steer":r.drive_intent.steer,"throttle_amount":r.drive_intent.throttle_strength(),"brake_amount":r.drive_intent.brake_strength(),"escape":r.ai_escape.observation_state(),"ai_drive":format!("{:?}",r.ai_drive),"ai_pass":format!("{:?}",r.ai_pass),"held_plan":format!("{:?}",r.ai_held_plan),"static_guard_until":r.ai_static_guard_until,"lean":r.lean,"side_velocity":r.side_velocity,"steering_force":r.steering.force,"prior_plan":r.ai_plan.map(|p|json!({"lane":p.lane,"speed":p.speed,"avoiding":p.avoiding}))})
++}
++struct Limited {
++    text: String,
++    chars: usize,
++    truncated: bool,
++}
++impl std::fmt::Write for Limited {
++    fn write_str(&mut self, s: &str) -> std::fmt::Result {
++        for c in s.chars() {
++            if self.chars >= 8192 {
++                self.truncated = true;
++                return Err(std::fmt::Error);
++            }
++            self.text.push(c);
++            self.chars += 1;
++        }
++        Ok(())
++    }
++}
++fn shape_text(shape: &dyn bevy_rapier3d::parry::shape::Shape) -> Limited {
++    let mut out = Limited {
++        text: String::new(),
++        chars: 0,
++        truncated: false,
++    };
++    if std::fmt::write(&mut out, format_args!("{:?}", shape.as_typed_shape())).is_err() {
++        out.truncated = true;
++    }
++    out
++}
++pub(crate) fn collider(ctx: &RapierContext<'_>, entity: Entity, name: Option<&str>) -> Value {
++    let Some(handle) = ctx.colliders.entity2collider().get(&entity) else {
++        return json!({"entity":format!("{entity:?}"),"missing_backend":true});
++    };
++    let Some(c) = ctx.colliders.colliders.get(*handle) else {
++        return json!({"entity":format!("{entity:?}"),"missing_backend":true});
++    };
++    let shape = shape_text(c.shape());
++    let body = c.parent().and_then(|h| ctx.rigidbody_set.bodies.get(h));
++    json!({"entity":format!("{entity:?}"),"name":name,"handle":format!("{handle:?}"),"position":c.translation().to_array(),"rotation":c.rotation().to_array(),
++        "shape":shape.text,"shape_truncated":shape.truncated,"enabled":c.is_enabled(),"sensor":c.is_sensor(),"groups":format!("{:?}",c.collision_groups()),"active_types":c.active_collision_types().bits(),"contact_skin":c.contact_skin(),
++        "body":body.map(|b|json!({"pose":[b.translation().x,b.translation().y,b.translation().z],"rotation":b.rotation().to_array(),"linear_velocity":b.linvel().to_array(),"angular_velocity":b.angvel().to_array(),"body_type":format!("{:?}",b.body_type()),"sleeping":b.is_sleeping(),"body_enabled":b.is_enabled(),"mass":b.mass(),"world_center_of_mass":b.center_of_mass().to_array(),"local_center_of_mass":b.local_center_of_mass().to_array()}))})
++}
++pub(crate) fn observed_bool(kind: &'static str, query: impl FnOnce() -> bool) -> bool {
++    let result = query();
++    event(kind, || json!({"result":result}));
++    result
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn watch_deadline_and_event_retention_are_explicit() {
++        let mut p = Probe::default();
++        let plan = Some(rr_core::traffic_avoidance::Plan {
++            lane: 0.,
++            speed: 0.,
++            avoiding: true,
++        });
++        assert!(p.begin(300, 6, 0, 5917., plan, || json!({})));
++        p.finish(|| json!({}));
++        assert!(p.begin(1499, 6, 0, 5917., plan, || json!({})));
++        p.finish(|| panic!("no new milestone must not format retained post-state"));
++        assert_eq!(p.rows.len(), 1);
++        assert!(!p.begin(1500, 6, 0, 5917., plan, || panic!(
++            "expired watch must not format pre-state"
++        )));
++    }
++    #[test]
++    fn actual_route_selection_and_total_budget() {
++        assert!(selected(6, 0, 5917.57));
++        assert!(!selected(6, 1, 5917.57));
++        assert!(selected(12, 0, 5916.64));
++        assert!(selected(13, 1, 9012.63));
++        CURRENT.with(|v| *v.borrow_mut() = None);
++        event("disabled", || panic!("disabled formatting evaluated"));
++        let mut p = Probe::default();
++        let plan = Some(rr_core::traffic_avoidance::Plan {
++            lane: 0.,
++            speed: 0.,
++            avoiding: true,
++        });
++        for (id, route, s) in [(6, 0, 5917.), (12, 0, 5917.), (13, 1, 9013.)] {
++            for (stage, tick) in [300, 600, 900].into_iter().enumerate() {
++                let accepted = p.begin(tick, id, route, s, plan, || json!({}));
++                if accepted {
++                    if stage == 1 {
++                        rr_core::escape::observation::emit(|| {
++                            rr_core::escape::observation::Event::Search {
++                                goals: [[0.; 2]; 3],
++                                selected: None,
++                                state: rr_core::escape::Memory::default().observation_state(),
++                                budget_after: 0,
++                            }
++                        });
++                    }
++                    if stage == 2 {
++                        event("actual_admission", || json!({"feedback":"Rejected"}));
++                    }
++                    p.finish(|| json!({}));
++                }
++            }
++        }
++        assert_eq!(p.rows.len(), 9);
++        assert!(!p.begin(1200, 13, 1, 9013., plan, || panic!(
++            "budget evaluated input"
++        )));
++    }
++}
+--- a/src/racer_ai_survey.rs
++++ b/src/racer_ai_survey.rs
+@@ -139,6 +139,9 @@
+ pub(crate) fn install(app: &mut App) {
+     if std::env::var("ROADDASH_AI_STOP_OBSERVER").as_deref() == Ok("1") {
+         stop_observer::install(app);
++        if std::env::var("ROADDASH_AI_LONG_STOP_PROBE").as_deref() == Ok("1") {
++            app.init_resource::<crate::game::stop_observation::Probe>();
++        }
+     }
+     assert!(
+         !(std::env::var("ROADDASH_AI_SURVEY_TIMING").as_deref() == Ok("1")
+@@ -190,7 +193,10 @@
+     mut start: ResMut<AuthorityStart>,
+     clock: Res<crate::runtime::SimulationClock>,
+     mut capture: Option<ResMut<authority_digest::Capture>>,
+-    stop_observations: Option<Res<stop_observer::Capture>>,
++    (stop_observations, long_stop): (
++        Option<Res<stop_observer::Capture>>,
++        Option<Res<crate::game::stop_observation::Probe>>,
++    ),
+     screen: Res<State<crate::runtime::AppScreen>>,
+     mut next: ResMut<NextState<crate::runtime::AppScreen>>,
+     mut race: ResMut<Race>,
+@@ -437,6 +443,7 @@
+             "authority_start":&*start,
+             "first_racing_tick":capture.as_ref().and_then(|capture|capture.first_tick),
+             "passive_stop_observations":stop_observations.as_deref().map(stop_observer::Capture::report),
++            "actual_long_stop_predrive":long_stop.as_deref().map(|probe|probe.report(clock.ticks)),
+             "timing_required":timing_required, "timing_complete":timing_complete,"timing_proof":state.timing,
+             "hold_w_player":std::env::var("ROADDASH_AI_SURVEY_HOLD_W").as_deref()==Ok("1"),
+             "synthetic_segment":segment,"segment_passed":segment_passed,
+--- a/src/racer_ai_survey/stop_observer.rs
++++ b/src/racer_ai_survey/stop_observer.rs
+@@ -17,7 +17,7 @@
+ }
+ impl Capture {
+     pub(super) fn report(&self) -> serde_json::Value {
+-        serde_json::json!({"version":1,"first_sample":"first qualifying postphysics fixed tick","subsequent_sample_stride_fixed_ticks":30,"maximum_samples_per_racer":120,
++        serde_json::json!({"version":2,"long_stop_scope":"Additional rows only for exact predrive sampled tick/id; max9 new rows joined to actual_long_stop_predrive. Existing observer queries are POSTPHYSICS recomputation, not original planner decisions.","first_sample":"first qualifying postphysics fixed tick","subsequent_sample_stride_fixed_ticks":30,"maximum_samples_per_racer":120,
+             "detail_minimum_gap_fixed_ticks":300,"maximum_details_per_racer":3,
+             "selection":"Metro rider7 station7870..7930, rider4 station9350..9410, rider0 route1 station6030..6100; Riding and recorded plan.speed exactly0",
+             "production_sources":["src/game/driving.rs escape endpoint adapter","src/game.rs rival_escape_goal/ai_free_bounds","crates/rr_core/src/escape.rs route"],
+@@ -74,6 +74,7 @@
+     race: Res<Race>,
+     clock: Res<crate::runtime::SimulationClock>,
+     track: Res<Track>,
++    long_stop: Option<Res<crate::game::stop_observation::Probe>>,
+     riders: Query<(
+         Entity,
+         &Rider,
+@@ -130,9 +131,18 @@
+         chain
+     };
+     for (entity, rider, recovery, pose, shape, bike) in &riders {
+-        if !selected(rider.id, rider.route, rider.progress)
+-            || recovery.stage != RecoveryStage::Riding
+-            || !rider.ai_plan.is_some_and(|plan| plan.speed == 0.)
++        let selected_long = long_stop
++            .as_deref()
++            .is_some_and(|p| p.sampled(clock.ticks, rider.id));
++        let selected_capture = if long_stop.is_some() {
++            selected_long
++        } else {
++            selected(rider.id, rider.route, rider.progress)
++        };
++        if !selected_capture
++            || (!selected_long
++                && (recovery.stage != RecoveryStage::Riding
++                    || !rider.ai_plan.is_some_and(|plan| plan.speed == 0.)))
+             || capture
+                 .samples_by_racer
+                 .get(&rider.id)

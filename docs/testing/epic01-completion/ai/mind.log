@@ -1,0 +1,26 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 7.95s
+     Running unittests src/lib.rs (/tmp/roaddash-epic01-ai-core/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 18 tests
+test rival_ai::tests::alignment_does_not_spend_exchange_time_and_moving_opponents_can_be_matched ... ok
+test rival_ai::tests::flee_suppresses_contact_until_timeout_and_fight_retaliates_nearby ... ok
+test rival_ai::tests::contact_prediction_checks_lateral_motion_and_uses_forward_not_display_speed ... ok
+test rival_ai::tests::moving_exchange_requests_one_safe_lane_replan_per_target ... ok
+test rival_ai::tests::launch_forecast_holds_a_spaced_grid_but_still_detects_a_real_blocker ... ok
+test rival_ai::tests::five_fighters_select_the_next_nonfighter_ahead_and_clear_downed_targets ... ok
+test rival_ai::tests::moving_exchange_retains_a_passed_target_then_returns_to_racing ... ok
+test rival_ai::tests::nearby_catchup_is_bounded_and_never_follows_a_stopped_opponent ... ok
+test rival_ai::tests::nearby_exchange_retains_its_opponent_through_alignment_and_an_overtake ... ok
+test rival_ai::tests::close_chain_keeps_a_racing_leader ... ok
+test rival_ai::tests::nearby_retention_never_pursues_a_downed_stopped_or_distant_rider ... ok
+test rival_ai::tests::nonfighters_always_fight_back_and_fighters_keep_reproducible_incident_coin ... ok
+test rival_ai::tests::proactive_selection_prefers_the_next_reachable_lane_not_the_far_side_of_the_road ... ok
+test rival_ai::tests::nonfighter_can_start_a_close_moving_exchange ... ok
+test rival_ai::tests::speed_loss_or_floor_releases_an_exchange_and_blocks_immediate_retarget ... ok
+test rival_ai::tests::strike_admission_predicts_contact_instead_of_swinging_after_a_fast_pass ... ok
+test rival_ai::tests::unarmed_windup_admission_never_exceeds_the_actual_direct_hit_volume ... ok
+test rival_ai::tests::unreachable_pre_strike_pursuit_returns_to_racing_without_extending_the_exchange ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.00s
+

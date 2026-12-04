@@ -1,5 +1,69 @@
 # Development history
 
+2026-12-04 UTC — Preserve once-only Metro metadata-v2 diagnostic (nativePASS, wrapper143unknown, historicalstopsunobserved) and Cow standing-blocker diagnostic (wholeFAIL, genuineplayer/wreckoverlap, twoTraffic17contacts, outerbookkeepingerror separately retained). No collision waiver or forced restoration. Ground C5 first3stages/pure3 pass but strictstationaryfails atindex3; unpromoted/vetoed. Mainc801/d49 and all originalfailures/IDs unchanged;37/81originals,44remaining.
+
+2026-12-04 UTC — Retain current Metro/Valley structural originals,31 source-pinned artifacts,43 decoded PNGs and10 actual delegated reviews (Root3 overlapping). Valley native1 wholeFAIL and both p95 misses remain; no quiet benchmark/gain claim. Preserve private Ground C1–4 vetoes, once-only reason observations and exact360-row passivity; C4 actual linearGroundhit prohibits endpoint-only safety claims. Root leavesENGINE02 open while Assisted defect remains. No main code/physics/requirements change;37/81 original complete,44remaining;299/353 globally.
+
+2026-12-04 UTC — Publish complete current16 animal evidence (12PASS/4FAIL), City/Valley LOD functional receipts and explicitly private old-engine CPU/native-preflight qualification. Retain three Cow restoration failures,120baseline independent contact failure and unexplained aggregate tool143; no contact exemption or unsafe standing admission. Runtime bad3 and checkpoint d051 each finish all ten automated Linux/Windows jobs successfully; physical hardware/human and all unmet functional/performance gates remain open. No runtime change, new ID, checklist closure, external media/research intake or next part. Counts remain37/81 originals,44remaining;299complete/353open globally.
+
+2026-12-04 UTC — Current c801 shared Metropolis race-flow acceptance: both original route0/1 races pass retained official finishes and solid stopped run-out, zero exceptional rescues/natural exits; same-source eight map/rig recoveries and all ten check13 commands pass. Root reviews five actual views including sidewalk remount; independent review covers all nine. Preserve long sampled rival stops, earlier driver failure and all human/queue/balance/cost gates. Only AI-METRO-01 closes:37/81 originals,44remaining;299complete/353open globally. Separately preserve the newly reproduced Assisted resident-shoulder burial after one ordinary fixed tick; a private candidate is not promoted. No new IDs/intake/dependencies/physics tuning or next major part.
+
+2026-12-04 UTC — Epic01 combined correction checkpoint: bounded NPC physical retirement with safe standing retry, protocol5 required retired-state/authored identity, query-witnessed temporary NPC recovery grace and action-direction escape feedback. Exact1199-source0e software passes760 application/727 offline,234 core/74 content/22 Python plus all required lint/checks/debug/release. Reviewed test-only Windows quaternion portability correction preserves source heading and exact same-platform conversion. Captured-brake physical control passes; original native stall/current-map and committed CI remain pending. a556 cattle cases remain overallFAIL despite player recovery and extra-input restoration. No new IDs, external intake, physics-spec tuning or major-part advance;30/81 original Epic01 verified,51 remaining.
+
+## 2026-12-03 — Native fixture readiness, pavement support and CCD provenance (ADR250–252)
+
+- Warm native preflight through one ordinary Countdown physics step; retire isolated actors before backend sync and preserve genuinely live obstacles. Keep the original cold-Garage rejection receipt.
+- Reproduce generic Hills pedestrians intersecting raised road/sidewalk geometry. Share resident road support and an immutable scene-owned index of actual generated pavement triangles between initial placement and patrol; retain paths, IDs, crossings, shapes and walking offsets.
+- Use exact full-shape translation preflight for unchanged rotations, retain nonlinear checks for rotation and real Ground/wall controls. All six focused regression cases pass; full final-source checks/native matrix remain pending at this entry.
+- Trace #68 to a real foot CCD clamp after a nearly closed ankle solve; preserve its winning fixed-floor Hit, unchanged strict failure, and all physical guards. The private compatibility candidate remains unpromoted.
+- Reopen FOOT-SPAWN-01 after the supported-neighbor/airborne differential rejects simple support reordering. Add fresh terminal contacts/support-ray provenance without changing admission.
+- Retain all652 IDs and current15 original epic completions; no next major part, hardware pass or performance claim.
+
+## 2026-12-03 — Resting-support publication and checkout portability (ADR239)
+
+- Use the same existing resting fixed-limb support criteria in muscles and velocity, including actual nonzero limb normals when core support is absent; preserve every physical threshold/rig value. Captured Windows-state pipeline, finite outputs, wall negatives and unchanged bracing/release guards pass locally.
+- Preserve byte-hashed source/assets/licenses/evidence through Windows-style checkout;138 actual checkout hashes match, old attributes reproduce the CI byte changes. Expected hashes and scoped license intake are unchanged.
+- Preserve compiled CI dependencies after failed checks with the existing action's supported input; failed checks retain their failure status. Actual Windows rerun/full validation remains pending.
+
+## 2026-12-03 — Consistent moving-crash smoke and captured blocked state (ADR238)
+
+- Prove the stationary Valley capture has deeply interlocked parts on opposite wreck faces. Preserve it as a strict placement rejection and actual3s RecoveryBlocked negative, with no rescue or object motion;17 standup guards pass.
+- Revert every unproven slope/apex production candidate; retain failed probes and their limited interpretation in the evidence archive.
+- Initialize the smoke's actual second-crash velocity consistently with its requested30m/s, matching the first Hills setup. Retain original two-remount/contact/rescue/timeout assertions and record initialized vectors without calling them solver impact measurements. Refreshed native/CPU verification remains pending.
+- Record RFU-RENDER-01 and P01-010 current-scope completion from the900-frame real moving-camera control, zero-tick visibility and explicit Windows hardware waiver.
+
+## 2026-12-03 — Epic01 native evidence and render-frame visibility (ADR237)
+
+- Verify independent crash thresholds on both native rigs, Metropolis static-contact parity/recovery/survey, and actual locked Linux/Windows compilation. Preserve all652 requirement IDs;11 original epic rows and one separate blocker are verified at this checkpoint.
+- Capture the real zero-fixed-tick camera Hidden latch and correct visibility using the displayed rider pose after the final camera update. Preserve recovery hiding and all authoritative transforms/collision; final native visibility verification remains pending.
+- Retain the intermittent Valley second-recovery failure alongside passing repeats. Add opt-in bounded failure-only evidence capture without changing admission or timers.
+- Reject private common-minimum CCD and rotational query-bounds candidates on their actual safety/regression failures; retain#68 unchanged and open. No private physics experiment is promoted.
+- Record the user’s explicit Windows hardware/gamepad test waiver without claiming hardware verification or deleting the original requirement history. Keep other acceptance gates open and the integration PR draft.
+
+## 2026-12-02 — Epic 01 integrated contracts and runtime corrections (ADR224–230)
+
+- Add typed bounded authoritative lifecycle events with actual host-only publishers,
+  epoch reset and single-result semantics; bind validated active content identities
+  independently of cosmetics and preserve saves/protocol 4.
+- Compile actual transport/discovery/NAT/live voice behind netplay; preserve default
+  multiplayer, add offline rejection tests and Linux/Windows feature CI configurations.
+- Add low/medium/high presentation budgets; retain high defaults and all collision.
+- Validate full stand-up capsules and authored building interiors before removing
+  ragdolls; retain valid roof/car origins, bounded swept local search and explicit
+  blocked-recovery outcome.
+- Make condition/crash thresholds explicit, preserving ordinary three-hit balance
+  and requiring authenticated extreme support impacts instead of inferred world speed.
+- Correct moving encounter retention/alignment and stale-clock completion; investigate
+  whole-suite queue safety before accepting ordinary native combat evidence.
+- Stabilize backend collider initialization and correct the parity angle metric
+  without changing its tolerance; retain the independent high-speed bounds gate.
+- Keep measured authored car profiles opt-in and derived geometry local while
+  whole-body/tall-car/recovery, source-release and user acceptance remain open.
+- Split the shared driving adapter and install six real fixed-step subsystem
+  plugins while preserving the existing system order.
+- Preserve failed/rejected experiment receipts and independent human, hardware,
+  original-calibration and performance gates. [Integration evidence](testing/epic01-completion/REPORT.md).
+
 ## 2026-12-02 — Consolidate tickets into phase epics (ADR222)
 
 - Replace 143 active work-package cards with 16 phase epics and two separate blocking bug tickets.
@@ -2554,3 +2618,186 @@ MENU-RIDER-01 / ADR220: root-authored fitted geometry from the selected front/T-
 
 
 2026-11-16 — Added the local native rider preview, fitted its helmet crash hitbox and folded completed checklist work. [Evidence](RIDER_PREVIEW.md).
+
+
+## 2026-12-03 — Epic01 river evidence and diagnostic survey follow-up
+
+- Verified RFU-RIVER-02 using existing geometry controls and independently reviewed
+  overview/real native beneath-deck captures. README/PROGRESS now record21 of81
+  original Epic01 requirements verified,282 complete/370 open globally,61 Part01.
+- Preserved the25-stage native encounter survey with32 captures and four real
+  actor-readiness/completion failures; no false full-survey closure.
+- Streamed observer detail without changing readiness gates or actors; repaired
+  diagnostic underdeck camera using actual river/bridge geometry. Required checks
+  pass except enabled#68;648 app controls pass. Same/prior-build18-row labs agree
+  on all non-timing fields. Corrected-camera native acceptance remains pending.
+- Archived the private legacy-heap safety veto; no candidate physics is integrated.
+  New continuous-separation work remains private and unverified. No new task IDs,
+  asset/license imports, performance claims or next-major-part work.
+
+
+## 2026-12-03 — Preserve incomplete native survey and repair Windows diagnostics
+
+- Corrected-camera survey:25 stages/40 acknowledged captures, no runtime ERROR;
+  overall exit1 retains walker160 capture readiness loss and mount5 interrupted
+  cycle. Mount6/7 each pass1500 active visible fixed rows. Real bank/underdeck
+  images reviewed; no new checklist closure or performance claim.
+- Replaced3 cfg(test) absolute/tmp receipt paths with OS temp paths, preserving
+  all assertions and write failures. Full required checks pass except#68 with
+ 648 app passes; Windows runner confirmation remains pending.
+- No production physics change, new requirement IDs or asset imports.
+
+
+## 2026-12-03 — Bound encounter loss diagnostics; reject CCD certificate candidate
+
+- Added first-loss scene/target/window observations and exact-stage diagnostic
+  selection; filtered runs cannot claim full-plan completion. All5 focused
+  controls and full650 app passes verify the observer source; only#68 remains
+  failing. All other required checks/builds pass. Native selected cases pending.
+- Private whole-motion certificate passes21 biomechanics and18 paired lab cases
+  with all9 baseline rows exact, but is vetoed by additive unchanged-geometry
+  spinning-corner safety evidence. No physics candidate promoted, no altered
+  thresholds, task closures, asset imports or next-part work.
+
+
+## 2026-12-03 — Integrate verified conservative CCD/query and support fixes
+
+- Fixed same-version Parry previous-simplex witness retention with3preserving
+  swaps. Added bounded, backend-checked solid-buffer certification for anatomy16;
+  baseline11 and accepted physical settings stay unchanged. Old vetoes retained.
+- Added current-foot geometric/solver support caching with35 focused guards and
+  the opt-in original-animal four-case hit60 pilot (native cases still unrun).
+- Full local source now675 app/646 offline passes,0 failures,4 ignored; core211/1
+  ignored, content66, all required builds/checks/audit/Python pass. Original#68
+  assertion is enabled/passing. Main18 observer pair finite/equal, all9 baseline
+  rows exact. New-source Windows/native acceptance and existing gates stay open.
+- Recorded exact Parry source/license/metadata intake, source7b completed CI and
+  independent-world failure/core evidence. No checklist closure or next-part work.
+
+
+## 2026-12-03 — Preserve animal preflight failures and flatten query compounds
+
+- Retained the first native pilot panic, then flattened original compound shapes
+  in diagnostic aggregation with composed poses and all original leaf geometry.
+  Added two focused geometry controls; four verifier tests now pass.
+- Current required checks pass677 app/648 offline with0 failures/4 ignored,
+  core211/1 ignored, content66, fmt/strict Clippy/builds/audit/Python.
+- Corrected native pilot exits1 before contact at a rejected approach sweep;
+  no clearance bypass, native acceptance or new checklist closure. Published62
+  Linux CI passes; Windows/native remaining gates stay open.
+
+
+## 2026-12-03 — Track pipeline lifetime through native shutdown
+
+- ADR256 exact-version BevyRender source intake adds bounded producer/future/
+  result cleanup tracking and a shared graphical-runner boundary, preserving
+  AppExit status and pure CLI behavior. Original driver crash remains open.
+- Full required current-source checks pass677 app/648 offline,0 failures; actual
+  helper7 ownership tests pass. Paired18 finite/equal and all18 non-timing rows
+  match previous runtime exactly, including all9 baseline controls.
+- Added frozen-receipt world/recovery runners; native execution on the new
+  release is pending. No new task IDs, checklist closures or next-part work.
+
+
+## 2026-12-03 — Repair exact triangle witnesses and preserve real recovery blocks
+
+- ADR257 redirects one pinned Parry Triangle/Cuboid closest-point dispatch to
+  existing generic GJK. Captured authored-road false-hit reproduction and7
+  permanent controls pass; private21/18/84 comparisons retain all prior gates.
+- Converted the obsolete diagnostic false-hit expectation into full-path linear/
+  nonlinear zero-false-hit checks with real Ground positives. Original failed
+  full-run receipt and earlier diagnostic evidence retained.
+- ADR258 adds optional search/memoization separation and predeclared authority
+  setup timing for meaningful controlled comparison, preserving defaults.
+- Full combined required checks pass687 app/658 offline,0 failures; core211/1
+  ignored, content66, builds/strict checks/audit/Python all pass. Native pending.
+- Retained b35 native7/8 recovery results and City exact-geometry diagnosis: real
+  own-wreck collisions, no safe sampled rigid egress, no justified policy or rig
+  relaxation. No task closure, hardware/feel approval or next-part work.
+
+
+## 2026-12-03 — Continued Epic01 native acceptance and verifier coverage
+
+- Published1f80 adds exact rendered-foot support, immutable terrain provenance,
+  latched coverage faults, actual mounted cowboy lifecycle registration and
+  scoped recovery/readiness observers. Required checks pass706 app/677 offline,
+  core218/content66; eighteen paired labs remain finite and exact excluding
+  only wall timing. All eleven-body control rows remain exact.
+- Fresh immutable1f80/e504 native recovery passes all8 map/rig cases.
+  FOOT-SPAWN-01 closes against literal placement criteria and35 controls;
+  counts286 verified/366 open,24/81 original Epic01 plus two corrections.
+- Independent mount5 world stage passes; full25-stage attempt later exits1 with
+ 39 acknowledged images: mount5 enters genuine knockdown, while active/ready
+  mount7 reaches1403/1500 samples before its90s watchdog during a gameplay
+  slowdown. Initiator and hotspot remain unproved. Original failures retained.
+- Retained registered mounted contact attempt fails independent contact despite
+  correct10/16 membership and cleanup/recovery/restoration. The distinct v2
+  canonical active-pair method then passes a fresh default mounted hit60 pilot
+  with28 live checks and four reviewed images, without inventing positive
+  impulse, penetration, executed trajectory or CCD-cause claims.
+- Fresh original14-case pedestrian/health matrix passes cleanly with48 decoded
+  acknowledged PNGs; fresh visual review of that set is unclaimed.
+- Fresh Hills/Valley guardrail surveys pass actual controller crossings with
+  zero rescues and eight reviewed images. Seven-case companion recovery plan
+  remains incomplete:4pass/1external-SIGTERM interruption/2unrun.
+- Fresh authored Hills/Metropolis surface surveys both pass, with four reviewed
+  images and supported wheels. Native Metro offroad is Grass, not invented Sand;
+  differing native slopes do not constitute matched-grade measurements.
+- Implemented sixteen-case animal verifier, current-graph procedural hoof
+  measurements and a labelled831m stalled-rival reconstruction. Original
+  production physics/control settings and acceptance predicates stay intact.
+  Integrated checks initially expose Parry ShapeIntersection API misuse and
+  two strict Clippy issues; corrected with earlier receipts retained. Final
+  integrated verification/native cases remain pending at this entry.
+- Added ADR262–264 and bounded private CPU-stack sampling preparation; no
+  profiler attach/performance gain, human feel approval, new task ID or next
+  major development part is claimed.
+
+- Final integrated1190-file source16742a25… passes715 app/686 offline,218core/
+  66content and all10 required commands. Root verifies RFU-RAIL-01/02 and
+  RFU-SURF-02 against original technical criteria; counts289/363,27/81+two
+  corrections/54remaining. Separate human/performance gates remain open.
+  Fresh integrated native matrix is pending; no new task IDs.
+
+
+## 2026-12-03 — Epic01 ready Cow scene reuse and city acceptance
+
+ADR270 leases a validated ready original Cow scene to the existing physical
+visual drivers and restores the original binding before standing render,
+preserving root/scene instance/currentLOD and accepted physics/standing
+admission. Four actual engine scene-spawner controls and full frozen8f12
+checks pass735 app/706 offline,221 core/74 content/22 Python plus required
+builds/lint/audit. Original fixture reflection/API negatives are retained.
+Fresh original25-stage native execution reaches all25 and40 ready acknowledged
+captures,22 actual Cow leases/19 same-instance restoration queues/zero fresh
+fallbacks, but still FAILS mount5 inactive/full-visible-cycle criteria. Six
+actual city PNGs were technically reviewed; no all40/human/performance claim.
+
+RFU-HILLS-02 meets its original technical city furnishing/walking/crossing
+criteria using actual unchanged producer/placement evidence, active ordinary
+walkers, a genuinely completed imported crossing and current city captures.
+Its separate HILLS05 density/full-course balance and all mounted/cow/hoof/AI
+performance/human gates remain open. All652 IDs are retained:291 verified/361
+open globally,29 original Epic01 plus two corrections,52 original remain.
+No new task IDs, imported media/dependencies, physics tuning or next-part work.
+The valid private controller study preserves direct/R8 contact negatives and
+R16/R32 constant-heading positives without claiming production handoff.
+Actual Cow post-remount diagnostic remains read-only, not a yield approval.
+[Exact receipts and limitations](testing/epic01-completion/REPORT.md#frozen8f12-ready-cow-skin-and-complete-world-observations).
+
+
+2026-12-03 RFU-HILLS-03 technical mounted-street-crossing acceptance is verified.
+Frozen8f12 independent original mount5 passes1500 active/visible/current-hoof
+samples with zero gaps/maxdeficit0; original full-world6/7 each pass1500,
+while the full25plan stays FAILED on mount5's genuine knockdown. Root views
+three independent5 shots and full6/7shot02. Two fresh original mounted-hit60
+default/baseline cases pass full40s impact/cleanup/recovery/restoration gates;
+eight PNGs decode, none of that pair reviewed.18 paired lab numeric fields
+match off/on and priorb48 excluding wall time. Earlier claim that checking
+only top-level recovery.rs transfers all old recovery behavior is explicitly
+rejected: standup.rs changed, so fresh tests supply the evidence. No physics
+tuning, universal continuous-gait/contact guarantee or human/performance pass.
+All652 IDs retained:292verified/360open globally;30 original Epic01 plus two
+corrections,51 original remain. Broader cow gait/cleanup/hoof/art, AI, reference
+and performance/human gates stay open. See
+[acceptance](testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md).

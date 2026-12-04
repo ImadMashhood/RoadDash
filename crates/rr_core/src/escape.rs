@@ -1,5 +1,28 @@
 //! Bounded obstacle-aware rejoin planning; callers supply real swept-body clearance.
 use std::{cmp::Reverse, collections::BinaryHeap};
+pub mod oriented;
+const DRIVE_ALIGNMENT: f32 = 0.65;
+const BLOCKED_SECONDS: f32 = 1.5;
+const BLOCKED_RETRY_SECONDS: f32 = 0.5;
+const RETRY_STALLED: f32 = 11.;
+/// Original planner result and a narrowly retained checked-action continuation.
+/// Consume each command once when recording actual admission feedback.
+#[derive(Debug)]
+pub struct Command {
+    pub original_go: bool,
+    pub reverse: bool,
+    pub continuation: bool,
+    owner: Option<u64>,
+    waypoint: Option<[f32; 2]>,
+    blocked_before: f32,
+    dt: f32,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ActionFeedback {
+    Original,
+    Accepted,
+    Rejected,
+}
 pub fn route(
     start: [f32; 2],
     goal: [f32; 2],
@@ -100,6 +123,7 @@ pub struct Memory {
     blocked: f32,
     path: Vec<[f32; 2]>,
     pub heading: Option<[f32; 2]>,
+    pub oriented: oriented::State,
     pub reverse: bool,
     backward: bool,
 }
@@ -107,6 +131,47 @@ impl Memory {
     pub fn active(&self) -> bool {
         self.heading.is_some()
     }
+    /// A reverse detour yields only to an available ordinary forward intent.
+    /// Keep existing retry timing while resetting the progress anchor after backing.
+    pub fn release_reverse_to_race(
+        &mut self,
+        progress: f32,
+        plan: Option<crate::traffic_avoidance::Plan>,
+        intent: crate::VehicleIntent,
+        grounded: bool,
+        road_heading_dot: f32,
+        special_truck_queue: bool,
+    ) -> bool {
+        if !self.active()
+            || !self.backward
+            || !grounded
+            || special_truck_queue
+            || road_heading_dot <= DRIVE_ALIGNMENT
+            || !road_heading_dot.is_finite()
+            || !plan.is_some_and(|plan| plan.speed > 4.)
+            || !intent.throttle
+            || intent.throttle_strength() <= 0.
+            || intent.brake
+        {
+            return false;
+        }
+        self.path.clear();
+        self.oriented.clear();
+        self.heading = None;
+        self.reverse = false;
+        self.best_progress = Some(progress);
+        self.stalled = 0.;
+        true
+    }
+    /// Passive observation of the retained endpoint; never changes planning.
+    pub fn current_goal(&self) -> Option<[f32; 2]> {
+        self.path.last().copied()
+    }
+    /// Steering follows the next waypoint; final-endpoint observers stay unchanged.
+    pub fn current_waypoint(&self) -> Option<[f32; 2]> {
+        self.path.first().copied()
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn tick(
         &mut self,
@@ -119,6 +184,89 @@ impl Memory {
         budget: &mut usize,
         clear: impl Fn([f32; 2], [f32; 2]) -> bool,
     ) -> Option<(bool, bool)> {
+        self.tick_with_goals(
+            dt,
+            position,
+            progress,
+            heading,
+            || [goal; 3],
+            wants_progress,
+            budget,
+            |_| true,
+            clear,
+        )
+    }
+    /// Preflight a bounded set of observed endpoints only when a replan is due.
+    /// Keep the preferred endpoint when free, otherwise choose the nearest free
+    /// alternative and perform at most ONE search from the existing attempt budget.
+    #[allow(clippy::too_many_arguments)]
+    pub fn tick_with_goals(
+        &mut self,
+        dt: f32,
+        position: [f32; 2],
+        progress: f32,
+        heading: [f32; 2],
+        goal_candidates: impl FnOnce() -> [[f32; 2]; 3],
+        wants_progress: bool,
+        budget: &mut usize,
+        endpoint_clear: impl Fn([f32; 2]) -> bool,
+        clear: impl Fn([f32; 2], [f32; 2]) -> bool,
+    ) -> Option<(bool, bool)> {
+        self.plan_with_goals(
+            None,
+            dt,
+            position,
+            progress,
+            heading,
+            goal_candidates,
+            wants_progress,
+            budget,
+            endpoint_clear,
+            clear,
+        )
+        .map(|command| (command.original_go, command.reverse))
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn command_with_goals(
+        &mut self,
+        owner: u64,
+        dt: f32,
+        position: [f32; 2],
+        progress: f32,
+        heading: [f32; 2],
+        goal_candidates: impl FnOnce() -> [[f32; 2]; 3],
+        wants_progress: bool,
+        budget: &mut usize,
+        endpoint_clear: impl Fn([f32; 2]) -> bool,
+        clear: impl Fn([f32; 2], [f32; 2]) -> bool,
+    ) -> Option<Command> {
+        self.plan_with_goals(
+            Some(owner),
+            dt,
+            position,
+            progress,
+            heading,
+            goal_candidates,
+            wants_progress,
+            budget,
+            endpoint_clear,
+            clear,
+        )
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn plan_with_goals(
+        &mut self,
+        owner: Option<u64>,
+        dt: f32,
+        position: [f32; 2],
+        progress: f32,
+        heading: [f32; 2],
+        goal_candidates: impl FnOnce() -> [[f32; 2]; 3],
+        wants_progress: bool,
+        budget: &mut usize,
+        endpoint_clear: impl Fn([f32; 2]) -> bool,
+        clear: impl Fn([f32; 2], [f32; 2]) -> bool,
+    ) -> Option<Command> {
         self.retry = (self.retry - dt).max(0.);
         let best = *self.best_progress.get_or_insert(progress);
         if progress > best + 4. {
@@ -127,11 +275,35 @@ impl Memory {
         } else {
             self.stalled += dt;
         }
+        if self.path.is_empty() {
+            self.oriented.clear();
+        }
         let threshold = if wants_progress { 3. } else { 10. };
         if self.path.is_empty() && self.stalled > threshold && self.retry == 0. && *budget > 0 {
             *budget -= 1;
             self.retry = 2.;
-            self.path = route(position, goal, &clear).unwrap_or_default();
+            let goals = goal_candidates();
+            let preferred = goals.first().copied();
+            let selected = preferred.filter(|goal| endpoint_clear(*goal)).or_else(|| {
+                let preferred = preferred?;
+                let cost = |goal: [f32; 2]| {
+                    (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
+                };
+                goals
+                    .iter()
+                    .copied()
+                    .skip(1)
+                    .filter(|goal| endpoint_clear(*goal))
+                    .min_by(|a, b| {
+                        cost(*a)
+                            .total_cmp(&cost(*b))
+                            .then(a[0].total_cmp(&b[0]))
+                            .then(a[1].total_cmp(&b[1]))
+                    })
+            });
+            self.path = selected
+                .and_then(|goal| route(position, goal, &clear))
+                .unwrap_or_default();
         }
         let distance =
             |a: [f32; 2], b: [f32; 2]| ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt();
@@ -145,6 +317,7 @@ impl Memory {
         }
         let Some(next) = self.path.first().copied() else {
             self.heading = None;
+            self.oriented.clear();
             self.reverse = false;
             // Let the ordinary swept traffic plan resume if no escape route exists.
             return None;
@@ -164,16 +337,68 @@ impl Memory {
                 position[1] + direction[1] * d.min(3.),
             ],
         );
-        self.blocked = if safe { 0. } else { self.blocked + dt };
-        if self.blocked > 1.5 {
-            self.path.clear();
-            self.heading = None;
-            self.reverse = false;
-            self.retry = 0.5;
-            self.stalled = 11.;
-            return Some((false, false));
+        let blocked_before = self.blocked;
+        if let Some(owner) = owner {
+            self.oriented.synchronize(owner, Some(next), self.backward);
         }
-        Some((safe && dot * sign > 0.65, self.backward))
+        let continuation = owner.is_some_and(|owner| {
+            self.oriented
+                .continuation_for(owner, Some(next), self.backward)
+        });
+        // A retained departure commands a different direction. Its actual
+        // full-shape admission supplies this tick's blocked feedback below.
+        if !continuation {
+            self.blocked = if safe { 0. } else { self.blocked + dt };
+        }
+        let mut command = Command {
+            original_go: safe && dot * sign > DRIVE_ALIGNMENT,
+            reverse: self.backward,
+            continuation,
+            owner,
+            waypoint: Some(next),
+            blocked_before,
+            dt,
+        };
+        if !continuation && self.blocked > BLOCKED_SECONDS {
+            self.abandon_blocked();
+            command.original_go = false;
+            command.reverse = false;
+            command.waypoint = None;
+        }
+        Some(command)
+    }
+    /// Record the certified action actually selected this tick, once. Owner
+    /// and waypoint changes cannot apply old feedback to a new route.
+    pub fn record_action(&mut self, command: Command, feedback: ActionFeedback) {
+        let Some(owner) = command.owner else {
+            return;
+        };
+        if self.path.first().copied() != command.waypoint
+            || !self.oriented.identity_matches(owner, command.waypoint)
+            || command.reverse
+        {
+            return;
+        }
+        match feedback {
+            ActionFeedback::Accepted => self.blocked = 0.,
+            ActionFeedback::Rejected => self.blocked = command.blocked_before + command.dt,
+            ActionFeedback::Original if command.continuation => {
+                // Missing certification cannot silently continue ownership.
+                self.blocked = command.blocked_before + command.dt;
+            }
+            ActionFeedback::Original => return,
+        }
+        if self.blocked > BLOCKED_SECONDS {
+            self.abandon_blocked();
+        }
+    }
+    fn abandon_blocked(&mut self) {
+        self.path.clear();
+        self.heading = None;
+        self.oriented.clear();
+        self.reverse = false;
+        self.retry = BLOCKED_RETRY_SECONDS;
+        self.stalled = RETRY_STALLED;
     }
 }
 #[derive(Clone, Debug, Default)]
@@ -218,6 +443,221 @@ mod tests {
             !((x.abs() < 8. && (8. ..11.).contains(&z))
                 || ((5. ..8.).contains(&x.abs()) && (-10. ..11.).contains(&z)))
         })
+    }
+    #[test]
+    fn grounded_reverse_detour_yields_to_reopened_forward_route_without_retry_reset() {
+        let mut memory = Memory {
+            stalled: 11.,
+            ..Default::default()
+        };
+        let mut budget = 1;
+        assert!(
+            memory
+                .tick(
+                    1. / 60.,
+                    [0., 0.],
+                    100.,
+                    [0., 1.],
+                    [0., 22.],
+                    false,
+                    &mut budget,
+                    u_clear
+                )
+                .is_some()
+        );
+        assert!(memory.active() && memory.backward);
+        let saved = memory.clone();
+        let retry = memory.retry;
+        let requested = crate::traffic_avoidance::Plan {
+            lane: 0.,
+            speed: 13.,
+            avoiding: true,
+        };
+        let plan = Some(requested);
+        let intent = crate::VehicleIntent {
+            throttle: true,
+            throttle_amount: 1.,
+            ..Default::default()
+        };
+        for (available, controls, grounded, alignment, special) in [
+            (None, intent, true, 1., false),
+            (
+                Some(crate::traffic_avoidance::Plan {
+                    speed: 4.,
+                    ..requested
+                }),
+                intent,
+                true,
+                1.,
+                false,
+            ),
+            (plan, crate::VehicleIntent::default(), true, 1., false),
+            (
+                plan,
+                crate::VehicleIntent {
+                    brake: true,
+                    ..intent
+                },
+                true,
+                1.,
+                false,
+            ),
+            (
+                plan,
+                crate::VehicleIntent {
+                    throttle_amount: -1.,
+                    ..intent
+                },
+                true,
+                1.,
+                false,
+            ),
+            (plan, intent, false, 1., false),
+            (plan, intent, true, 0.65, false),
+            (plan, intent, true, 1., true),
+        ] {
+            let mut denied = saved.clone();
+            assert!(
+                !denied.release_reverse_to_race(
+                    94., available, controls, grounded, alignment, special
+                )
+            );
+            assert_eq!(denied.current_goal(), saved.current_goal());
+            assert_eq!(denied.retry, retry);
+        }
+        let mut digital = saved.clone();
+        assert!(
+            digital.release_reverse_to_race(
+                94.,
+                plan,
+                crate::VehicleIntent {
+                    throttle_amount: 0.,
+                    ..intent
+                },
+                true,
+                1.,
+                false
+            ),
+            "legacy held digital input is full throttle"
+        );
+        assert!(memory.release_reverse_to_race(94., plan, intent, true, 1., false));
+        assert!(!memory.active());
+        assert_eq!(memory.current_goal(), None);
+        assert!(!memory.reverse);
+        assert_eq!(memory.retry, retry);
+        assert_eq!(memory.best_progress, Some(94.));
+        let mut next_budget = 1;
+        assert_eq!(
+            memory.tick(
+                1. / 60.,
+                [0., 0.],
+                94.,
+                [0., 1.],
+                [0., 22.],
+                true,
+                &mut next_budget,
+                u_clear
+            ),
+            None
+        );
+        assert_eq!(
+            next_budget, 1,
+            "handoff must not immediately recreate the old detour"
+        );
+        let mut forward = saved;
+        forward.backward = false;
+        assert!(!forward.release_reverse_to_race(94., plan, intent, true, 1., false));
+    }
+    #[test]
+    fn occupied_endpoint_uses_one_free_alternative_only_when_replan_is_due() {
+        use std::cell::Cell;
+        let endpoints = Cell::new(0);
+        let mut memory = Memory::default();
+        let mut budget = 1;
+        let goals = [[0., 9.], [10., 9.], [-10., 9.]];
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(endpoints.get(), 0);
+        assert_eq!(budget, 1);
+        memory.stalled = 4.;
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(endpoints.get(), 3);
+        assert_eq!(budget, 0);
+        assert!(!memory.path.is_empty());
+        assert!(goals[1..].contains(memory.path.last().unwrap()));
+        let checks = endpoints.get();
+        memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || goals,
+            true,
+            &mut budget,
+            |p| {
+                endpoints.set(endpoints.get() + 1);
+                u_clear(p, p)
+            },
+            u_clear,
+        );
+        assert_eq!(
+            endpoints.get(),
+            checks,
+            "a held path must not add endpoint work each tick"
+        );
+    }
+    #[test]
+    fn all_occupied_endpoints_spend_one_attempt_without_running_a_full_search() {
+        use std::cell::Cell;
+        let segments = Cell::new(0);
+        let mut budget = 1;
+        let mut memory = Memory {
+            stalled: 4.,
+            ..Default::default()
+        };
+        let result = memory.tick_with_goals(
+            1. / 60.,
+            [0., 0.],
+            0.,
+            [0., 1.],
+            || [[0., 9.], [0., 10.], [0., 9.]],
+            true,
+            &mut budget,
+            |p| u_clear(p, p),
+            |_, _| {
+                segments.set(segments.get() + 1);
+                true
+            },
+        );
+        assert_eq!(result, None);
+        assert_eq!(segments.get(), 0);
+        assert_eq!(budget, 0);
+        assert!(!memory.active());
     }
     #[test]
     fn exceptional_seek_waits_for_full_stagnation_and_never_overrides_manual_or_progress() {
@@ -371,5 +811,148 @@ mod memory_tests {
             |_, _| false,
         );
         assert!(!m.active());
+    }
+}
+
+#[cfg(test)]
+mod action_feedback_tests {
+    use super::*;
+    const OWNER: u64 = 0x100000007;
+    const GOAL: [f32; 2] = [10., 20.];
+    const DT: f32 = 1. / 60.;
+    fn memory(owned: bool) -> Memory {
+        let mut memory = Memory {
+            path: vec![GOAL],
+            heading: Some([0., 1.]),
+            ..Default::default()
+        };
+        memory.oriented.synchronize(OWNER, Some(GOAL), false);
+        memory.oriented.departing = owned;
+        memory
+    }
+    fn command(memory: &mut Memory, owner: u64, safe: bool) -> Command {
+        memory
+            .command_with_goals(
+                owner,
+                DT,
+                [0., 0.],
+                0.,
+                [0., 1.],
+                || panic!("retained path must not replan"),
+                false,
+                &mut 0,
+                |_| true,
+                |_, _| safe,
+            )
+            .unwrap()
+    }
+    #[test]
+    fn accepted_checked_departure_does_not_expire_from_an_unrelated_proxy_chord() {
+        let mut memory = memory(true);
+        for _ in 0..240 {
+            let cmd = command(&mut memory, OWNER, false);
+            assert!(!cmd.original_go && cmd.continuation && !cmd.reverse);
+            memory.record_action(cmd, ActionFeedback::Accepted);
+            assert_eq!(memory.blocked, 0.);
+            assert_eq!(memory.path, vec![GOAL]);
+        }
+    }
+    #[test]
+    fn checked_failures_expire_with_original_timer_even_when_proxy_is_clear() {
+        for initially_owned in [false, true] {
+            let mut memory = memory(initially_owned);
+            for _ in 0..90 {
+                let cmd = command(&mut memory, OWNER, true);
+                assert!(cmd.original_go);
+                memory.record_action(cmd, ActionFeedback::Rejected);
+                assert_eq!(memory.path, vec![GOAL]);
+            }
+            let cmd = command(&mut memory, OWNER, true);
+            memory.record_action(cmd, ActionFeedback::Rejected);
+            assert!(memory.path.is_empty());
+            assert_eq!(memory.retry, BLOCKED_RETRY_SECONDS);
+            assert_eq!(memory.stalled, RETRY_STALLED);
+            assert!(memory.heading.is_none());
+            assert!(!memory.oriented.departing);
+        }
+    }
+    #[test]
+    fn owner_goal_reverse_and_empty_path_do_not_authorize_continuation() {
+        let mut changed_owner = memory(true);
+        assert!(!command(&mut changed_owner, OWNER + 1, false).continuation);
+        let mut changed_goal = memory(true);
+        changed_goal.path = vec![[11., 20.]];
+        assert!(!command(&mut changed_goal, OWNER, false).continuation);
+        let mut reverse = memory(true);
+        reverse.backward = true;
+        let cmd = command(&mut reverse, OWNER, false);
+        assert!(cmd.reverse);
+        assert!(!cmd.continuation);
+        let mut no_path = memory(true);
+        no_path.path.clear();
+        assert!(
+            no_path
+                .command_with_goals(
+                    OWNER,
+                    DT,
+                    [0., 0.],
+                    0.,
+                    [0., 1.],
+                    || panic!("no search budget"),
+                    false,
+                    &mut 0,
+                    |_| true,
+                    |_, _| true
+                )
+                .is_none()
+        );
+        assert!(!no_path.oriented.departing);
+    }
+    #[test]
+    fn path_completion_releases_checked_ownership_without_new_movement() {
+        let mut memory = memory(true);
+        assert!(
+            memory
+                .command_with_goals(
+                    OWNER,
+                    DT,
+                    GOAL,
+                    0.,
+                    [0., 1.],
+                    || panic!("completed retained path"),
+                    false,
+                    &mut 0,
+                    |_| true,
+                    |_, _| true
+                )
+                .is_none()
+        );
+        assert!(!memory.oriented.departing);
+        assert!(memory.heading.is_none());
+    }
+    #[test]
+    fn stale_action_feedback_does_not_change_a_new_owner_or_waypoint() {
+        let mut memory = memory(true);
+        let cmd = command(&mut memory, OWNER, true);
+        memory.oriented.synchronize(OWNER + 1, Some(GOAL), false);
+        memory.blocked = 0.25;
+        memory.record_action(cmd, ActionFeedback::Rejected);
+        assert_eq!(memory.blocked, 0.25);
+        let mut memory = self::memory(true);
+        let cmd = command(&mut memory, OWNER, true);
+        memory.path = vec![[11., 20.]];
+        memory.oriented.synchronize(OWNER, Some([11., 20.]), false);
+        memory.blocked = 0.25;
+        memory.record_action(cmd, ActionFeedback::Rejected);
+        assert_eq!(memory.blocked, 0.25);
+    }
+    #[test]
+    fn absent_actual_certification_cannot_hold_a_continuation_forever() {
+        let mut memory = memory(true);
+        for _ in 0..91 {
+            let cmd = command(&mut memory, OWNER, true);
+            memory.record_action(cmd, ActionFeedback::Original);
+        }
+        assert!(memory.path.is_empty());
     }
 }

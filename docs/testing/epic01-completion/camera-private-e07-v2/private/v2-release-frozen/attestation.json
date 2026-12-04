@@ -1,0 +1,25 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-frozen/road-dash",
+  "binary_sha256": "e3043be5394f089c37352915ac6b95e59b8fae0d79daff5ade70a37886ea98cc",
+  "binary_bytes": 264918752,
+  "base_source_manifest_sha256": "e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710",
+  "full_compile_source_manifest_sha256": "f6b67a4ab185a5265cb6453515fab6869569173b6289e2dee2ba57a99d03b618",
+  "full_compile_input_count": 1214,
+  "canonical_source_manifest_sha256": "25021f3a95b3edc62807daa123a73336d442d5e85606a808a736dd711688f9c5",
+  "canonical_source_file_count": 1208,
+  "source_receipt_1208": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-frozen/source-receipt-1208.json",
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-attempt01/receipt.json",
+  "runner": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/run_six.py",
+  "runner_pins": {
+    "run_six.py": "7251581207d22d167a15690ba42515b37c02bd323f8ed205e3d383f80637ca0f",
+    "validate_run.py": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1",
+    "focus_audit.py": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+    "review_frames.py": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63",
+    "test_v2.py": "76bd95db52c992d08f0aa80ec234a6bf1c541bdf1b0a0844aa92f5b0d643233e"
+  },
+  "mock_controls": "5PASS,no actual spawn/signals",
+  "CPU_controls": "fmt,strictClippy,4Rustcontrols,release PASS;source unchanged",
+  "native_GPU": "V2 UNRUN;coordinator grant required",
+  "original_9611_cd0f_failed_evidence": "preserved unchanged;original143cause unknown",
+  "P04_004": "OPEN;no physical120/144Hz or human readability approval"
+}

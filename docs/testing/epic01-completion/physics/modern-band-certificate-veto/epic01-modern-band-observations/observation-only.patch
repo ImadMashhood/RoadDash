@@ -1,0 +1,34 @@
+--- frozen-guard-before.rs
++++ observational-guard.rs
+@@ -201,7 +201,8 @@
+     let mut pair_penetration = 0f32;
+     let mut finite = true;
+     let mut digest = DefaultHasher::new();
+-    for _ in 0..300 {
++    let mut first_sample_excess=false;
++    for tick in 0..300 {
+         let before: Vec<_> = dynamic
+             .iter()
+             .map(|(h, _)| *bodies[*h].position())
+@@ -248,6 +249,21 @@
+                             .unwrap()
+                     {
+                         sampled = sampled.max(-hit.dist);
++                        if !first_sample_excess && -hit.dist>0.02 {
++                            first_sample_excess=true;
++                            eprintln!("SAMPLED_SWEEP_FIRST {}",serde_json::json!({
++                                "case":kind,"tier":if bullet{"bullet"}else{"automatic"},"policy":if common{"CertifiedBufferSeparation"}else{"Modern"},"layout":layout(),
++                                "tick":tick+1,"body":format!("{h:?}"),"moving_collider":format!("{c:?}"),"target_collider":format!("{s:?}"),
++                                "before_translation":before[i].translation.to_array(),"before_rotation":before[i].rotation.to_array(),
++                                "final_translation":p.translation.to_array(),"final_rotation":p.rotation.to_array(),
++                                "sample_fraction":k as f32/32.,"sample_translation":pose.translation.to_array(),"sample_rotation":pose.rotation.to_array(),
++                                "moving_shape":format!("{:?}",cols[*c].shape().as_typed_shape()),
++                                "target_translation":other.position().translation.to_array(),"target_rotation":other.position().rotation.to_array(),"target_shape":format!("{:?}",other.shape().as_typed_shape()),
++                                "signed_distance":hit.dist,"point1":hit.point1.to_array(),"point2":hit.point2.to_array(),"normal1":hit.normal1.to_array(),"normal2":hit.normal2.to_array(),
++                                "sample_model":"glamx Pose3::lerp = SLERP rotation + origin LERP; actual existing guard unchanged"
++                            }));
++                        }
++
+                     }
+                 }
+             }

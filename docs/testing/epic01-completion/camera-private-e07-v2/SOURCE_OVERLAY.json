@@ -1,0 +1,68 @@
+{
+  "base": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a",
+  "base_source_manifest_sha256": "e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710",
+  "full_compile_file_count": 1214,
+  "changes": [
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "exists_in_e07": false
+    },
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "exists_in_e07": false
+    },
+    {
+      "path": "docs/testing/part02-authoring/fold-fixtures.json",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "exists_in_e07": false
+    },
+    {
+      "path": "docs/testing/polish-12/pass07/roughness-fixture.json",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "exists_in_e07": false
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "sha256": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "exists_in_e07": false
+    },
+    {
+      "path": "src/bin/private_camera_schedule.rs",
+      "sha256": "c0bf4b1c02cd8e0a9be3b39371bb38a88c79744c7fb3d9381c5ce745ab477fa7",
+      "exists_in_e07": false
+    },
+    {
+      "path": "src/game.rs",
+      "sha256": "2ea578173ff7bd9d709263da53362c9276de485f0efe18fedf982e46a3660208",
+      "exists_in_e07": true
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "017cd739b4036dd521c7305ca9c02c2d4236b0f11f47e9fd7978adb1eab38073",
+      "exists_in_e07": true
+    },
+    {
+      "path": "src/private_camera_cases.rs",
+      "sha256": "b3847f8edab2633b54a01f004c05f8e803b708bcd90de7f5924717ad65dfc4b0",
+      "exists_in_e07": false
+    },
+    {
+      "path": "src/private_camera_probe.rs",
+      "sha256": "1972793d898d15170e638e9393cae8e78fa307c3c06584253b59dad30ca4be01",
+      "exists_in_e07": false
+    },
+    {
+      "path": "src/private_camera_tests.rs",
+      "sha256": "19528a6853c8e7f7116e5283420e247baa61e0b9a42df8b0c31e23c20f35384a",
+      "exists_in_e07": false
+    },
+    {
+      "path": "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js",
+      "sha256": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276",
+      "exists_in_e07": false
+    }
+  ],
+  "scope": "Exact additional/different full compile inputs against preserved e07; no mutation of private source. Reconstruct with original1214 input inventory and preserved base."
+}

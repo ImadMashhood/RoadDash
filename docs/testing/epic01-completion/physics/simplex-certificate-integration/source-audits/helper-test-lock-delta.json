@@ -1,0 +1,19 @@
+{
+  "added": [
+    [
+      "bincode",
+      "1.3.3"
+    ],
+    [
+      "oorandom",
+      "11.1.5"
+    ],
+    [
+      "serde_arrays",
+      "0.2.0"
+    ]
+  ],
+  "removed": [],
+  "common_checksum_source_drift": [],
+  "common_packages": 579
+}

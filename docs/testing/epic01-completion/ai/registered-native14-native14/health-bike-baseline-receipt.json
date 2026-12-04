@@ -1,0 +1,99 @@
+{
+  "preparation_contract_passed": true,
+  "preparation_validation_failures": [],
+  "preparation_revision": 3,
+  "preparation_query_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 2.300000046,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 138,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 2,
+    "requested_fixed_elapsed": 2.283333379,
+    "requested_sim_tick": 137
+  },
+  "preparation_actor_isolation": null,
+  "case": "health-bike",
+  "rig": "baseline",
+  "key": "health-bike-baseline",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+    "--smoke-test",
+    "--ragdoll-baseline"
+  ],
+  "source_commit": "1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5",
+  "source_manifest_sha256_before": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "source_manifest_sha256_after": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "binary_sha256_before": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "binary_sha256_after": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "raw_folder": "output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline",
+  "native_exit_code": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "wrapper_interrupt_signal": null,
+  "launch_or_wait_error": null,
+  "process_group_cleanup": [],
+  "wall_seconds": 21.523519385023974,
+  "native_log_sha256": "db5bd79054212cfe5cbfc53e951e902da7e5932c6fc8c8abb408dde63d7ca24b",
+  "runtime_errors": [],
+  "actual_high_quality_verified": true,
+  "raw_report_sha256": "82450206e876d6615ca7339d395718604e1fbe62045012cb868d89f6fdf5507a",
+  "module_passed": true,
+  "semantic_failures": [],
+  "passed": true,
+  "images": [
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/race-health-initial.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1720847,
+      "sha256": "cae29e3a43d2c7531676669ac5ba2ee90824a45126d23200850c8b8f33939d1f"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/race-health-wasted.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1759502,
+      "sha256": "2f6e76eca63e0b93020b71e825e88a48ffea8f00953f0a39fb26d3e055990de6"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/race-health-results.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1391708,
+      "sha256": "35402e899f70fefeac85e49054fe0119f4123c24a9c20c5fc5deabf888e2cc57"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/race-health-retry.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1681323,
+      "sha256": "9c72fbb657e4c907c8733daf1e77dd8b78bc9dc9a00301e8f5b2f2c3034a3ee2"
+    }
+  ],
+  "inherited_roaddash_overrides": "all removed before explicit settings",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "health-bike",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-bike-baseline/performance"
+  },
+  "captured_utc": "2026-12-03T22:38:50.650892+00:00",
+  "performance_claim": false
+}

@@ -1,0 +1,78 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-animal-road-nlm/guards#rr-legacy-heap-guards@0.1.0",
+    "manifest_path": "/tmp/epic01-animal-road-nlm/guards/Cargo.toml",
+    "target": {
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ],
+      "name": "rr-legacy-heap-guards",
+      "src_path": "/tmp/epic01-animal-road-nlm/guards/src/main.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": false,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+    "fresh": false
+  },
+  "sha256": "b5326c3f446d6a9cd74935646b147c0053d8ad364c8cf5ccdfd3c37ba409d97f",
+  "runs": [
+    {
+      "key": "original-modern",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/animal-road-nlm-private/guards-repaired"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.31469123298302293
+    },
+    {
+      "key": "original-certificate",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/animal-road-nlm-private/guards-repaired",
+        "--certificate"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.31481434300076216
+    },
+    {
+      "key": "parented-modern",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/animal-road-nlm-private/guards-repaired",
+        "--parented-fixed"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.3147353860549629
+    },
+    {
+      "key": "parented-certificate",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/animal-road-nlm-private/guards-repaired",
+        "--parented-fixed",
+        "--certificate"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.4648662800900638
+    }
+  ],
+  "total_rows": 84
+}

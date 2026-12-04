@@ -1,0 +1,9 @@
+$ nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+NVIDIA GeForce RTX 3080, 620.70.06
+$ uname -sr
+Linux 7.3.3-200.fc44.x86_64
+$ rustc --version
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+
+Observed native game process on NVIDIA GPU:
+1695834, /home/imad/Documents/ChatGPT/RoadRash/target/release/road-dash, 1845 MiB

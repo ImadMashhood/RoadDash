@@ -1,0 +1,72 @@
+{
+  "actually_viewed_images": [
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png",
+        "bytes": 1036536,
+        "sha256": "1b7f76b27ca93c5a39a30a7fb3df1d1357947270712af9a8ebd7d30bff64f827"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Pale/tan horse and blue-shirt cowboy visible in loaded dunes beside road; pose and scenery change. Shadows/gait leg lifting do not imply all hooves planted."
+    },
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png",
+        "bytes": 971124,
+        "sha256": "7261c11078cc280587428cdc96dfde08d15ec9079456f23d3aedb3613cc43f23"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Pale/tan horse and blue-shirt cowboy visible in loaded dunes beside road; pose and scenery change. Shadows/gait leg lifting do not imply all hooves planted."
+    },
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-8-route0-9550/captures/00-mount-8-route0-9550-00.png",
+        "bytes": 1060289,
+        "sha256": "fde4454fb25cee829455e04b5a76e540eb5e141ae7ab8e68c7a96015f3245a0a"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-00.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Brown horse and reddish-shirt cowboy visible in loaded dunes in both frames. Background animal-like silhouettes are not independently counted from pixels."
+    },
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-8-route0-9550/captures/00-mount-8-route0-9550-01.png",
+        "bytes": 1026069,
+        "sha256": "3d040b28de9e4f3d91e9e06ddb91f97bb1c1b5badb14b1456a46bce88f3e7e06"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-01.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Brown horse and reddish-shirt cowboy visible in loaded dunes in both frames. Background animal-like silhouettes are not independently counted from pixels."
+    },
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-10-route0-11600/captures/00-mount-10-route0-11600-00.png",
+        "bytes": 1062601,
+        "sha256": "cb5f243b6b560219905b7a57f9d343130427ac0e6cf51fc857780fd6d1c37e73"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-00.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Brown horse and reddish-shirt cowboy visible on loaded dune slope; cactus, shadows and changed background/pose visible."
+    },
+    {
+      "image": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-10-route0-11600/captures/00-mount-10-route0-11600-01.png",
+        "bytes": 1061007,
+        "sha256": "90df8e1db1e5ff24f57ae972b986f0c31ad5f734bbc04cee42823a6cba8d972e"
+      },
+      "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-01.png",
+      "actually_viewed_by": "verification_tracking",
+      "observation": "Brown horse and reddish-shirt cowboy visible on loaded dune slope; cactus, shadows and changed background/pose visible."
+    }
+  ],
+  "count": 6,
+  "all_archived_pngs_decoded": 16,
+  "other_image_review": "Root separately reviewed crossing6 shot02 as restored standing at HUD25.75. This reviewer has not viewed crossing5/6 PNGs.",
+  "limits": [
+    "Scenic frames are two movement-window views per actor, not full-oval recurrence or continuous foot proof.",
+    "No whole-course art, human approval, performance, physical keyboard or hardware claim.",
+    "Capture stage ages and elapsed times are recorded independently in RESULT.json; late crossing6 captures cannot prove fallen pose at nominal12.5s."
+  ]
+}

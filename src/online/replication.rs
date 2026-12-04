@@ -308,28 +308,7 @@ pub(super) fn publish(world: &mut World) {
     }
     world.insert_resource(state);
 }
-#[derive(Component)]
-pub struct NetworkPose {
-    from: Transform,
-    to: Transform,
-    received: Instant,
-}
-impl NetworkPose {
-    const BLEND_SECONDS: f32 = 0.05;
-
-    pub(crate) fn presentation_velocity(&self) -> Vec3 {
-        (self.to.translation - self.from.translation) / Self::BLEND_SECONDS
-    }
-
-    pub(crate) fn shown(&self) -> Transform {
-        let alpha = (self.received.elapsed().as_secs_f32() / Self::BLEND_SECONDS).clamp(0., 1.);
-        Transform {
-            translation: self.from.translation.lerp(self.to.translation, alpha),
-            rotation: self.from.rotation.slerp(self.to.rotation, alpha),
-            scale: self.to.scale,
-        }
-    }
-}
+pub use crate::online::presentation::NetworkPose;
 pub(super) fn put_pose(world: &mut World, entity: Entity, pose: &Pose) {
     let next = pose.transform();
     let old = world.get::<NetworkPose>(entity).map_or_else(
@@ -466,10 +445,9 @@ pub(super) fn receive(world: &mut World) {
             let mut queue = bevy::ecs::world::CommandQueue::default();
             let palette = world.get::<Rider>(entity).unwrap().palette_index;
             {
-                let art = world.resource::<crate::world::Art>();
                 let mut commands = Commands::new(&mut queue, world);
                 if racer.wreck.is_some() && rec.wreck.is_none() {
-                    let e = crate::world::bike(&mut commands, art, palette, false);
+                    let e = crate::actors::bike(&mut commands, palette, false);
                     commands
                         .entity(e)
                         .insert(crate::game::Debris(f32::INFINITY))
@@ -480,7 +458,7 @@ pub(super) fn receive(world: &mut World) {
                     rec.wreck = Some(e);
                 }
                 if racer.runner.is_some() && rec.runner.is_none() {
-                    let (e, pose) = crate::world::runner(&mut commands, art, palette);
+                    let (e, pose) = crate::actors::runner(&mut commands, palette);
                     commands
                         .entity(e)
                         .insert(crate::game::Debris(f32::INFINITY))
@@ -492,9 +470,8 @@ pub(super) fn receive(world: &mut World) {
                     rec.pose = Some(pose);
                 }
                 if !racer.parts.is_empty() && rec.parts.is_empty() {
-                    rec.parts = crate::recovery::humanoid(
+                    rec.parts = crate::recovery::humanoid_physical(
                         &mut commands,
-                        art,
                         entity,
                         palette,
                         Vec3::ZERO,
@@ -660,6 +637,7 @@ pub(super) fn clear_remote(world: &mut World) {
         .iter_mut(world)
         .map(|(entity, mut npc, mut transform)| {
             npc.parts.clear();
+            npc.retired_awaiting_clear = false;
             npc.elapsed = 0.;
             npc.fresh = false;
             npc.hits = default();
@@ -668,6 +646,15 @@ pub(super) fn clear_remote(world: &mut World) {
         })
         .collect();
     for entity in npcs {
+        if let Some(mut mounted) =
+            world.get_mut::<crate::world_gen::hills::mounted::Mounted>(entity)
+        {
+            // All real OwnedBody entities were retired by the loop above.
+            let _ = mounted.take_cowboy_parts();
+        }
+        world
+            .entity_mut(entity)
+            .remove::<crate::biomechanics::PhysicalRig>();
         world
             .entity_mut(entity)
             .remove::<(ColliderDisabled, RigidBodyDisabled)>();

@@ -1,0 +1,23 @@
+{
+  "raw_compiler_jsonl_retained_privately": [
+    {
+      "archived_name": "harness-compiler-executor1141.jsonl",
+      "original_preserved_path": "/tmp/epic01-bevy-render-shutdown-private/harness-compiler-executor1141.jsonl",
+      "sha256": "33df97056618f459d7a09e1226ffbc61324c2d77d5ae754e1f8014a83ed3b2e1",
+      "bytes": 49658
+    },
+    {
+      "archived_name": "harness-compiler.jsonl",
+      "original_preserved_path": "/tmp/epic01-bevy-render-shutdown-private/harness-compiler.jsonl",
+      "sha256": "fa6af2ac8ce5b2c185b108f672b5d5b852d2175f76d5de64ca4cb5678a06e29a",
+      "bytes": 49629
+    },
+    {
+      "archived_name": "overlay-check-compiler.jsonl",
+      "original_preserved_path": "/tmp/epic01-bevy-render-shutdown-private/overlay-check-compiler.jsonl",
+      "sha256": "31c6fc178341949ebbaffec0e39888ae8bade7657a1864a69e6e9cebc00306c9",
+      "bytes": 228541
+    }
+  ],
+  "limits": "Compiled artifact and integration results are summarized in small existing receipts; raw JSONL remains local /tmp, not shipped."
+}

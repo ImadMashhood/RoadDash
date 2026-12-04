@@ -1,0 +1,13 @@
+{
+  "status": "QUALIFIED_SELECTED_LAB_SDK_REFERENCE_ONLY",
+  "root_rlib_unchanged": true,
+  "rows_exact_to_each_D0_report": {
+    "ungated": 18,
+    "gated": 18
+  },
+  "excluded_only": [
+    "headless_wall_ms"
+  ],
+  "root_target_writes": false,
+  "root_Cargo_run": false
+}

@@ -1,0 +1,21 @@
+{
+  "lossless_archive_index": true,
+  "index": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json",
+  "archive": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json.gz",
+  "uncompressed_bytes": 323630,
+  "uncompressed_sha256": "9fcaf5132f581cc041670203464d2c878a44d33fad9647710493c9130fd2037a",
+  "gzip_sha256": "f1cb5abb9cd1aa5857fd6b148362eb59908340c082724a5a9e15990f3e5bfd25",
+  "original_verdict_fields": {
+    "passed": false,
+    "physical_distance": 2.998997926712036,
+    "observed_fixed_ticks": 2400,
+    "paved_sustained_ticks": 0,
+    "nonsupport_contact_ticks": 0,
+    "foreign_overlap_ticks": 0,
+    "healthy_riding": true,
+    "errors": [
+      "bounded physical paved progress or sustained support not attained",
+      "bounded-final-progress capture lost readiness/dimensions"
+    ]
+  }
+}

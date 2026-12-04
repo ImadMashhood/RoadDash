@@ -1,0 +1,20 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 08s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-3a6b146a2bd8ffee)
+
+running 2 tests
+
+thread 'controls::interaction_buffer_tests::modal_settings_cancel_a_pending_interaction_even_without_a_fixed_tick' (1683013) panicked at src/controls.rs:619:13:
+a remount requested before the modal must not survive it
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test controls::interaction_buffer_tests::on_foot_interaction_survives_zero_tick_frames_and_consumes_once ... ok
+test controls::interaction_buffer_tests::modal_settings_cancel_a_pending_interaction_even_without_a_fixed_tick ... FAILED
+
+failures:
+
+failures:
+    controls::interaction_buffer_tests::modal_settings_cancel_a_pending_interaction_even_without_a_fixed_tick
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 567 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

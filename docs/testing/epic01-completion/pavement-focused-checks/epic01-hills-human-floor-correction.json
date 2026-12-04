@@ -1,0 +1,98 @@
+{
+  "after_production_patrol": {
+    "factory_shape_type": "Compound",
+    "pose": {
+      "rotation": [
+        0.0,
+        0.5858193635940552,
+        0.0,
+        0.8104416131973267
+      ],
+      "translation": [
+        -546.2174072265625,
+        3.683927059173584,
+        1073.5933837890625
+      ]
+    },
+    "static_intersections_max8": [],
+    "target": 4294963490,
+    "terrain_at_root": 1.2968236207962036,
+    "world_bounds": [
+      [
+        -546.72265625,
+        3.613927125930786,
+        1073.088134765625
+      ],
+      [
+        -545.712158203125,
+        6.053927421569824,
+        1074.0986328125
+      ]
+    ]
+  },
+  "initial_factory": {
+    "factory_shape_type": "Compound",
+    "pose": {
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "translation": [
+        -546.5022583007812,
+        1.4968466758728027,
+        1073.499267578125
+      ]
+    },
+    "static_intersections_max8": [
+      {
+        "aabb_max": [
+          -523.3715209960938,
+          4.1144537925720215,
+          1104.103515625
+        ],
+        "aabb_min": [
+          -560.1520385742188,
+          2.533600330352783,
+          1024.39599609375
+        ],
+        "body_type": "Fixed",
+        "entity": 4294967264,
+        "ground": true,
+        "name": null,
+        "road_chunk": true,
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shape_type": "TriMesh",
+        "translation": [
+          -548.5525512695312,
+          3.283785104751587,
+          1062.2926025390625
+        ]
+      }
+    ],
+    "target": 4294963490,
+    "terrain_at_root": 1.296846628189087,
+    "world_bounds": [
+      [
+        -546.9022827148438,
+        1.4268467426300049,
+        1073.0992431640625
+      ],
+      [
+        -546.1022338867188,
+        3.866846799850464,
+        1073.8992919921875
+      ]
+    ]
+  },
+  "limits": "Explicit archived old-terrain placement control followed by the integrated shared production floor. No x/z relocation, replacement plane, shape or force change. A downward footprint ray alone is not a full-volume clearance certificate.",
+  "native_execution": false,
+  "production_patrol_elapsed": 0.25,
+  "setup": "exact native human-hit60 1200/1210 candidate; actual factory collider and actual Hills/CitySlice static geometry"
+}

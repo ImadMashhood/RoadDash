@@ -1,0 +1,96 @@
+[
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/main.rs",
+    "line": 218,
+    "supports": "survey CLI selects smoke",
+    "sha256": "2e8e4bdcb21cc946ca5da992d1df4ee58ecbb1cc4b33527928b109022e5dd613"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/lib.rs",
+    "line": 75,
+    "supports": "smoke skips Preferences::load",
+    "sha256": "58d62cda23b9798d8396a8ac5028b678aa735f84b800a4cb3e36cacaf23b8101"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/controls.rs",
+    "line": 347,
+    "supports": "ControlsPlugin initializes default Preferences",
+    "sha256": "97a2af0b21eadab976d55ba5f0f0e5bd37c3abba2ad071f0658f6538a8f76177"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/settings.rs",
+    "line": 33,
+    "supports": "PreferencesFile vsync default true",
+    "sha256": "50c9d1064f0b2abce7fcc6db25a34e9edcf80e28a38fadffa24135f53148760d"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/settings.rs",
+    "line": 507,
+    "supports": "apply_preferences sets actual Window request",
+    "sha256": "50c9d1064f0b2abce7fcc6db25a34e9edcf80e28a38fadffa24135f53148760d"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/engine_pair_probe.rs",
+    "line": 57,
+    "supports": "exact setup tick and prior eight aggregate-ready observations",
+    "sha256": "e01f0c052eb7c9c372fea6830d9a85aaba214ba700153a2028d828cb0d8099a8"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/engine_pair_probe.rs",
+    "line": 182,
+    "supports": "aggregate readiness includes all roots, material and pipelines",
+    "sha256": "e01f0c052eb7c9c372fea6830d9a85aaba214ba700153a2028d828cb0d8099a8"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/engine_pair_probe.rs",
+    "line": 275,
+    "supports": "Last observation and ready-frame update",
+    "sha256": "e01f0c052eb7c9c372fea6830d9a85aaba214ba700153a2028d828cb0d8099a8"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/frontend.rs",
+    "line": 886,
+    "supports": "actual scene camera phase/settings activation",
+    "sha256": "64ff0448ac579de04d17f3e3841753e4f302443326c060a640f22e06032efe51"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/hills_revision_survey.rs",
+    "line": 143,
+    "supports": "gate before original frame setup",
+    "sha256": "cc523085d052d3d2379e3b49abe4043ad00e32977e5297795b60ce4eeed4fc69"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/hills_revision_survey.rs",
+    "line": 393,
+    "supports": "original fixed frame screenshot schedule",
+    "sha256": "cc523085d052d3d2379e3b49abe4043ad00e32977e5297795b60ce4eeed4fc69"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/hills_revision_survey.rs",
+    "line": 423,
+    "supports": "original acceptance assertions",
+    "sha256": "cc523085d052d3d2379e3b49abe4043ad00e32977e5297795b60ce4eeed4fc69"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/material_detail.rs",
+    "line": 72,
+    "supports": "settled queue predicate",
+    "sha256": "e31c545c7dc1d6dda1eb6a177733a75b8485255ccd9c8f7a2c885e8bc39545b3"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732/src/material_detail.rs",
+    "line": 153,
+    "supports": "Added/Modified materials enqueue work",
+    "sha256": "e31c545c7dc1d6dda1eb6a177733a75b8485255ccd9c8f7a2c885e8bc39545b3"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-forward-port-audit/instrumentation/run_pair.py",
+    "lines": [
+      103,
+      105,
+      108
+    ],
+    "supports": "strict readiness, perspective camera and no-vsync validator errors",
+    "sha256": "22d924fd97737d35ef52a02ca48d32b5b32f887b09ce34cf51e44026eab181b0"
+  }
+]

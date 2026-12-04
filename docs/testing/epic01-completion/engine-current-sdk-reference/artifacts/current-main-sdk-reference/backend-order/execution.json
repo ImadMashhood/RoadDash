@@ -1,0 +1,95 @@
+{
+  "status": "OBSERVED_CALIBRATED_MAIN_LAB_REFERENCE",
+  "scope": "Current selected lab SDK only; exact18 D0 calibration already passed, no whole-game equality",
+  "compile_command": [
+    "rustup",
+    "run",
+    "1.97.1",
+    "rustc",
+    "--edition=2021",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current_main_backend_probe.rs",
+    "--crate-name",
+    "actual_main_backend",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=1",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps",
+    "--extern",
+    "road_dash=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libroad_dash-98347b213f2ad722.rlib",
+    "--extern",
+    "bevy=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy-712c307a23f74e2d.rlib",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy_rapier3d-20c90952ab984ef8.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libserde_json-4e27a49c22369bae.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/backend-order/probe"
+  ],
+  "source_sha256": "bf06882a2ce2b5c2ab114098102f4fa8111dac73cb65e76cce367d966fc46662",
+  "root_rlib_sha256": "bfd2e3fbdc85391dd0473d9ffe8430561b19b5ab3465232022c2cdf3c3b72bfb",
+  "dependency_binding": {
+    "bevy": {
+      "declared_dependency_fingerprint_u64": 11693888815376090453,
+      "matching_marker": "/home/imad/Documents/ChatGPT/RoadRash/target/release/.fingerprint/bevy-712c307a23f74e2d/lib-bevy",
+      "actual_library": "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy-712c307a23f74e2d.rlib",
+      "actual_sha256": "ec2555fb46e016eceb4195587002a8ebd0def4c05af75212c4a719a51ca119d6",
+      "all_matching_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy-712c307a23f74e2d.rlib"
+      ]
+    },
+    "bevy_rapier3d": {
+      "declared_dependency_fingerprint_u64": 11694923514427111884,
+      "matching_marker": "/home/imad/Documents/ChatGPT/RoadRash/target/release/.fingerprint/bevy_rapier3d-20c90952ab984ef8/lib-bevy_rapier3d",
+      "actual_library": "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy_rapier3d-20c90952ab984ef8.rlib",
+      "actual_sha256": "e9ddff4ed662c3bd582b584af3fee245d1fd736489de8db94123ff1aae2aa39b",
+      "all_matching_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libbevy_rapier3d-20c90952ab984ef8.rlib"
+      ]
+    },
+    "serde_json": {
+      "declared_dependency_fingerprint_u64": 16804299244466389262,
+      "matching_marker": "/home/imad/Documents/ChatGPT/RoadRash/target/release/.fingerprint/serde_json-4e27a49c22369bae/lib-serde_json",
+      "actual_library": "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libserde_json-4e27a49c22369bae.rlib",
+      "actual_sha256": "7f632e3ca43930f7ca2cca64d91da3c496db001141f4f948590820189d38a9b1",
+      "all_matching_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libserde_json-4e27a49c22369bae.rlib"
+      ]
+    }
+  },
+  "root_Cargo": false,
+  "root_target_writes": false,
+  "compile_exit_code": 0,
+  "compile_wall_seconds": 5.934319288935512,
+  "probe_binary_sha256": "c996db2988219b3801651d9afb05240ea3d4c2740746908c7de12a231185ff73",
+  "run": {
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/backend-order/probe",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/backend-order/actual-main-first-backend.json"
+    ],
+    "pid": 3321548,
+    "exit_code": 0,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "wall_seconds": 1.9175164999905974,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "libraries_unchanged": true,
+  "report_sha256": "4ffecd8ce70e6c2f8d74298e2f03c3038a9d13ff6630966e747603c6e557815e",
+  "original_peak_checks": [
+    {
+      "mode": "baseline",
+      "probe_peak_f32bits": "484e853d",
+      "calibrated_lab_f32bits": "484e853d",
+      "exact": true
+    },
+    {
+      "mode": "biomechanical",
+      "probe_peak_f32bits": "8828a33a",
+      "calibrated_lab_f32bits": "8828a33a",
+      "exact": true
+    }
+  ],
+  "native_gpu_or_performance_claim": false
+}

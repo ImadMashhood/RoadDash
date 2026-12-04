@@ -1,0 +1,122 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.6182366180000827,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-fmt.txt",
+    "utc": "2026-12-03T08:00:20.314326+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 18.77852264099056,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-clippy.txt",
+    "utc": "2026-12-03T08:00:39.093360+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 217.84589902998414,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-workspace.txt",
+    "utc": "2026-12-03T08:04:16.939832+00:00"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.4071663139620796,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-models.txt",
+    "utc": "2026-12-03T08:04:19.348435+00:00"
+  },
+  {
+    "name": "kcc",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "idle_and_animated_children_preserve_immediate_fixed_kcc_writeback",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.04602516896557063,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-kcc.txt",
+    "utc": "2026-12-03T08:04:19.394974+00:00"
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 24.65919409500202,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-build.txt",
+    "utc": "2026-12-03T08:04:44.054595+00:00"
+  },
+  {
+    "name": "offline-check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 0,
+    "seconds": 13.886637090996373,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-offline-check.txt",
+    "utc": "2026-12-03T08:04:57.941767+00:00"
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.9399030419881456,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-audit.txt",
+    "utc": "2026-12-03T08:04:58.882257+00:00"
+  },
+  {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 86.85878419998335,
+    "log": "docs/testing/epic01-completion/logs/sealed-final-release.txt",
+    "utc": "2026-12-03T08:06:25.741481+00:00"
+  }
+]

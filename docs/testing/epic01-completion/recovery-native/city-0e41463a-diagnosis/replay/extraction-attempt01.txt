@@ -1,0 +1,4 @@
+Initial extraction refused Capsule instead of guessing its dimensions:
+ValueError: unsupported buffer shape capsule
+No fixture/query execution occurred. Second extraction parses and exact-f32
+validates actual Capsule endpoints/radius from the old placement buffer.

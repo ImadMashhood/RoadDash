@@ -18,11 +18,24 @@ fn shadow_policy(
     track: &Track,
     requested: Option<&str>,
 ) -> (bevy::light::CascadeShadowConfig, ShadowBudget) {
+    shadow_policy_with_quality(track, requested, crate::quality::selected())
+}
+
+fn shadow_policy_with_quality(
+    track: &Track,
+    requested: Option<&str>,
+    quality: crate::quality::Preset,
+) -> (bevy::light::CascadeShadowConfig, ShadowBudget) {
     let extended_course = track.metropolis.is_some() || track.is_hills();
     let requested = requested
         .and_then(|s| s.parse::<f32>().ok())
         .filter(|distance| distance.is_finite() && (150.0..=600.0).contains(distance));
-    let maximum_distance = requested.unwrap_or(if extended_course { 500.0 } else { 150.0 });
+    let course_distance: f32 = if extended_course { 500.0 } else { 150.0 };
+    let default_distance = quality
+        .budget()
+        .shadow_distance_cap_m
+        .map_or(course_distance, |cap| course_distance.min(cap));
+    let maximum_distance = requested.unwrap_or(default_distance);
     let mut cascades = bevy::light::CascadeShadowConfigBuilder {
         num_cascades: 4,
         first_cascade_far_bound: 10.0,
@@ -375,6 +388,17 @@ pub fn bike(commands: &mut Commands, art: &Art, color: usize, with_rider: bool) 
     let root = commands
         .spawn((Transform::default(), Visibility::default()))
         .id();
+    attach_bike(commands, art, root, color, with_rider);
+    root
+}
+
+pub(crate) fn attach_bike(
+    commands: &mut Commands,
+    art: &Art,
+    root: Entity,
+    color: usize,
+    with_rider: bool,
+) {
     let mut children = Vec::new();
     if let Some(models) = &art.models {
         children.extend(models.motorcycle(commands, color));
@@ -480,7 +504,6 @@ pub fn bike(commands: &mut Commands, art: &Art, color: usize, with_rider: bool) 
         children.push(pose);
     }
     crate::runtime::attach_visuals(commands, root, &children);
-    root
 }
 
 #[derive(Component)]
@@ -545,6 +568,17 @@ pub fn runner(commands: &mut Commands, art: &Art, color: usize) -> (Entity, Enti
     let pose = commands
         .spawn((Transform::from_xyz(0.0, -0.95, 0.0), Visibility::default()))
         .id();
+    attach_runner(commands, art, root, pose, color);
+    (root, pose)
+}
+
+pub(crate) fn attach_runner(
+    commands: &mut Commands,
+    art: &Art,
+    root: Entity,
+    pose: Entity,
+    color: usize,
+) {
     let mut parts = Vec::new();
     for (i, (position, _, _)) in crate::human::SPECS.iter().enumerate() {
         let e = crate::human::segment(commands, art, color, i, *position, Quat::IDENTITY);
@@ -569,7 +603,6 @@ pub fn runner(commands: &mut Commands, art: &Art, color: usize) -> (Entity, Enti
     }
     commands.entity(pose).add_children(&parts);
     crate::runtime::attach_visuals(commands, root, &[pose]);
-    (root, pose)
 }
 
 pub fn animate_runners(
@@ -659,6 +692,23 @@ mod tests {
             let (_, budget) = shadow_policy(&track, Some(invalid));
             assert_eq!(budget.maximum_distance_m, 500.0);
             assert!(!budget.override_applied);
+        }
+    }
+    #[test]
+    fn quality_caps_distant_shadows_but_retains_explicit_diagnostic_overrides() {
+        let track = Track::hills().unwrap();
+        for (preset, distance) in [
+            (crate::quality::Preset::Low, 150.),
+            (crate::quality::Preset::Medium, 300.),
+            (crate::quality::Preset::High, 500.),
+        ] {
+            let (cascades, budget) = shadow_policy_with_quality(&track, None, preset);
+            assert_eq!(budget.maximum_distance_m, distance);
+            assert_eq!(cascades.bounds[0], 10.);
+            assert_eq!(cascades.bounds.len(), 4);
+            let (_, override_budget) = shadow_policy_with_quality(&track, Some("600"), preset);
+            assert_eq!(override_budget.maximum_distance_m, 600.);
+            assert!(override_budget.override_applied);
         }
     }
     #[test]

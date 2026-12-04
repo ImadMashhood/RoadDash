@@ -1,0 +1,10 @@
+    Blocking waiting for file lock on build directory
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 5m 56s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-1e2e1616de240c7a)
+
+running 1 test
+test online::offline::tests::offline_adapter_rejects_transport_actions_and_keeps_simulation_authoritative ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 557 filtered out; finished in 0.01s
+

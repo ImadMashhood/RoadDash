@@ -1,0 +1,150 @@
+{
+  "scope": "Original historical full-game CPU qualification; no native/GPU/performance/human approval",
+  "old_ref": "3732f179c6885e848960d3a5424e08a34ad27650",
+  "new_first_port_ref": "9a6618ebdd414f4471daf14fd938f9c892ab8e11",
+  "compiler": "rustc1.97.1; explicit target-cpu=x86-64; jobs1; incremental0",
+  "release_builds": {
+    "scope": "isolated CPU release compilation; NOT game performance or physical qualification",
+    "labels": {
+      "old3732": {
+        "status": "passed",
+        "command": [
+          "cargo",
+          "+1.97.1",
+          "build",
+          "--locked",
+          "--release",
+          "--bin",
+          "road-dash",
+          "--jobs",
+          "1",
+          "--features",
+          "engine_pair_17"
+        ],
+        "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+        "recorded_flags": {
+          "RUSTFLAGS": "-C target-cpu=x86-64",
+          "CARGO_INCREMENTAL": "0"
+        },
+        "source_manifest_sha256_before": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+        "source_manifest_sha256_after": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+        "source_unchanged": true,
+        "exit_code": 0,
+        "wall_seconds": 1443.7750387790147,
+        "binary_sha256": "34d7490420a1e9d8d902de0608e30915af926aeab78223f49e3136ed12a46970",
+        "binary_bytes": 198746592,
+        "receipt": "checks/007-old3732-release/execution.json"
+      },
+      "new9a": {
+        "status": "passed",
+        "command": [
+          "cargo",
+          "+1.97.1",
+          "build",
+          "--locked",
+          "--release",
+          "--bin",
+          "road-dash",
+          "--jobs",
+          "1"
+        ],
+        "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+        "recorded_flags": {
+          "RUSTFLAGS": "-C target-cpu=x86-64",
+          "CARGO_INCREMENTAL": "0"
+        },
+        "source_manifest_sha256_before": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+        "source_manifest_sha256_after": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+        "source_unchanged": true,
+        "exit_code": 0,
+        "wall_seconds": 1953.2857193240197,
+        "binary_sha256": "18aa49f18ffa1594d6985c1bd18f26576b779e9b7758ee4749bad3ba5c369753",
+        "binary_bytes": 249881792,
+        "receipt": "checks/008-new9a-release/execution.json"
+      }
+    }
+  },
+  "physical_results": {
+    "scope": "original optimized physical qualification only, not native/performance/complete no-regression",
+    "profiles": {
+      "old3732": {
+        "status": "original_controls_passed",
+        "original_tests_passed": 4,
+        "original_tests_failed": 0,
+        "source_unchanged": true,
+        "binary_unchanged": true,
+        "lab_finite_rows": 18,
+        "lab_rows": 18,
+        "max_anchor_error_m": 0.046063438,
+        "max_limit_excess_rad": 0.21973735,
+        "max_speed_mps": 77.09819,
+        "high_speed_rows": [
+          {
+            "scenario": "ejection_high",
+            "mode": "baseline",
+            "bodies": 11,
+            "max_anchor_error_m": 0.046063438,
+            "max_limit_excess_rad": 0.21973735,
+            "physics_substeps": 3,
+            "extra_solver_iterations": 0,
+            "initial_mass_kg": 56.5,
+            "initial_momentum_error": 0.0
+          },
+          {
+            "scenario": "ejection_high",
+            "mode": "biomechanical",
+            "bodies": 16,
+            "max_anchor_error_m": 0.0039207176,
+            "max_limit_excess_rad": 0.009397507,
+            "physics_substeps": 4,
+            "extra_solver_iterations": 8,
+            "initial_mass_kg": 69.99999,
+            "initial_momentum_error": 0.0
+          }
+        ]
+      },
+      "new9a": {
+        "status": "original_failures_retained",
+        "original_tests_passed": 3,
+        "original_tests_failed": 1,
+        "source_unchanged": true,
+        "binary_unchanged": true,
+        "lab_finite_rows": 18,
+        "lab_rows": 18,
+        "max_anchor_error_m": 0.1662408,
+        "max_limit_excess_rad": 0.8921564,
+        "max_speed_mps": 75.89174,
+        "high_speed_rows": [
+          {
+            "scenario": "ejection_high",
+            "mode": "baseline",
+            "bodies": 11,
+            "max_anchor_error_m": 0.065090716,
+            "max_limit_excess_rad": 0.3123844,
+            "physics_substeps": 3,
+            "extra_solver_iterations": 0,
+            "initial_mass_kg": 56.5,
+            "initial_momentum_error": 0.0
+          },
+          {
+            "scenario": "ejection_high",
+            "mode": "biomechanical",
+            "bodies": 16,
+            "max_anchor_error_m": 0.1662408,
+            "max_limit_excess_rad": 0.19046322,
+            "physics_substeps": 4,
+            "extra_solver_iterations": 8,
+            "initial_mass_kg": 70.0,
+            "initial_momentum_error": 0.0
+          }
+        ]
+      }
+    },
+    "engine03_complete": false
+  },
+  "original_source_and_binary_remain_in_output": true,
+  "copied_asset_or_executable_bytes": 0,
+  "original_failure_preserved": true,
+  "candidate_a": "Subsequently completed separately:3PASS1FAIL;18finite/all18non-timing rows exactoriginal9a. No original report rewritten; see output stage-a/ASSESSMENT.json. StageB proposalonly.",
+  "engine03_complete": false
+}

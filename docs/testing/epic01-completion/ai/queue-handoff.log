@@ -1,0 +1,41 @@
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+warning: struct `DriveFrame` is never constructed
+ --> src/game/racing.rs:8:19
+  |
+8 | pub(crate) struct DriveFrame {
+  |                   ^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `begin_step` is never used
+  --> src/game/racing.rs:26:15
+   |
+26 | pub(crate) fn begin_step(
+   |               ^^^^^^^^^^
+
+warning: function `adjudicate` is never used
+  --> src/game/racing.rs:61:15
+   |
+61 | pub(crate) fn adjudicate(
+   |               ^^^^^^^^^^
+
+warning: function `drive` is never used
+ --> src/game/traffic_driving.rs:6:15
+  |
+6 | pub(crate) fn drive(
+  |               ^^^^^
+
+warning: `road-dash` (lib test) generated 4 warnings
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 47s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+crawling queue car=false obstruction=133.25818 nearest=2.262352 obstruction_clearance=2.262352 max_lane=7.256923 sustained_ticks=[437, 322, 278, 0] results=[(1, 1067.9731, 44.15717, 2.2629192), (2, 1208.6714, 44.983807, -1.2429137), (3, 1191.0981, 44.669064, 1.0646363), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=180 ids=3/4 pos=Vec3(305.34717, -2.7418137e-6, 78.32548)/Vec3(303.1619, -2.026558e-6, 77.73997) v=Vec3(-3.1672082, 2.1317606e-5, 13.129924)/Vec3(-0.48435372, 1.6341293e-5, 1.9106957) lanes=-0.26242453/1.9997548 targets=None/None plans=Some(Plan { lane: -0.4000001, speed: 54.64735, avoiding: true })/Some(Plan { lane: 1.6500146, speed: 56.922413, avoiding: true }) steering=-0.019655544/-0.113918565
+crawling queue car=true obstruction=155.00526 nearest=11.774941 obstruction_clearance=2.428122 max_lane=6.5218544 sustained_ticks=[203, 507, 829, 0] results=[(1, 948.82324, 44.158165, 2.260362), (2, 1075.897, 44.983425, -1.2415824), (3, 1136.4827, 44.673927, 3.9109008), (4, 1195.6238, 44.96336, 1.2516041)]
+crawling nearest detail: tick=183 ids=2/3 pos=Vec3(304.17896, -2.2649765e-6, 59.23017)/Vec3(302.80634, -2.6226044e-6, 70.924835) v=Vec3(-1.504063, 1.9132123e-5, 3.693314)/Vec3(-1.5135809, 2.0935595e-5, 3.74974) lanes=5.0432014/3.9538963 targets=None/None plans=Some(Plan { lane: 5.842504, speed: 4.019852, avoiding: true })/Some(Plan { lane: 4.499998, speed: 4.0, avoiding: true }) steering=0.165305/0.1027605
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 603 filtered out; finished in 6.23s
+

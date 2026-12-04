@@ -1,0 +1,61 @@
+
+running 21 tests
+test biomechanics::tests::animation_bind_axes_are_removed_before_physical_pose_following ... ok
+test biomechanics::tests::captured_windows_resting_support_survives_both_production_publications ... ok
+test biomechanics::tests::comparison_launch_needs_no_keyboard_toggle_and_keeps_explicit_baseline ... ok
+test biomechanics::tests::ejection_seed_preserves_com_momentum_and_existing_angular_velocity ... ok
+test biomechanics::tests::every_joint_keeps_limits_and_passive_motors_at_zero_activation ... ok
+test biomechanics::tests::fifteen_crashes_have_bounded_entities_and_can_sleep ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=240 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=240 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_PILEUP_900 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 15.0, max_anchor_error_m: 0.01586266, final_anchor_error_m: 5.902401e-5, max_limit_excess_rad: 0.02156964, max_speed_mps: 8.411458, peak_speed_part: 12, peak_angular_part: 13, peak_angular_radps: 52.790825, max_elbow_flex_rad: 1.3567115, max_knee_flex_rad: 2.4432557, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9993, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984525, initial_mechanical_energy_j: 37466.158703984525, headless_wall_ms: 5904.715398 }
+BIOMECH_PILEUP_1800 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 30.0, max_anchor_error_m: 0.01586266, final_anchor_error_m: 5.902401e-5, max_limit_excess_rad: 0.02156964, max_speed_mps: 8.411458, peak_speed_part: 12, peak_angular_part: 13, peak_angular_radps: 52.790825, max_elbow_flex_rad: 1.3567115, max_knee_flex_rad: 2.4432557, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9993, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984525, initial_mechanical_energy_j: 37466.158703984525, headless_wall_ms: 7051.856002 } first_all_sleep_update=Some(587)
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=240 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=240 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_PILEUP_900 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 15.0, max_anchor_error_m: 0.01586266, final_anchor_error_m: 5.902401e-5, max_limit_excess_rad: 0.02156964, max_speed_mps: 8.411458, peak_speed_part: 12, peak_angular_part: 13, peak_angular_radps: 52.790825, max_elbow_flex_rad: 1.3567115, max_knee_flex_rad: 2.4432557, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9993, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984525, initial_mechanical_energy_j: 37466.158703984525, headless_wall_ms: 4228.441041 }
+BIOMECH_PILEUP_1800 Measurement { scenario: "fifteen_crashes", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 240, simulated_seconds: 30.0, max_anchor_error_m: 0.01586266, final_anchor_error_m: 5.902401e-5, max_limit_excess_rad: 0.02156964, max_speed_mps: 8.411458, peak_speed_part: 12, peak_angular_part: 13, peak_angular_radps: 52.790825, max_elbow_flex_rad: 1.3567115, max_knee_flex_rad: 2.4432557, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 240, resting_ragdolls: 15, finite: true, initial_mass_kg: 1049.9993, initial_momentum_error: 0.0, peak_mechanical_energy_j: 37466.158703984525, initial_mechanical_energy_j: 37466.158703984525, headless_wall_ms: 4774.244506000001 } first_all_sleep_update=Some(587)
+ok
+test biomechanics::tests::frontal_leg_release_uses_limited_motors_without_a_velocity_impulse ... ok
+test biomechanics::tests::grounded_roll_converts_existing_energy_once_in_forward_and_side_directions ... ok
+test biomechanics::tests::inward_hip_loading_keeps_knees_on_their_own_sides ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+KNEE_SEPARATION minimum=0.26660407
+ok
+test biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_DROP Measurement { scenario: "drop", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0044679265, final_anchor_error_m: 2.3877636e-5, max_limit_excess_rad: 0.007107973, max_speed_mps: 6.696014, peak_speed_part: 12, peak_angular_part: 13, peak_angular_radps: 47.340595, max_elbow_flex_rad: 0.55810124, max_knee_flex_rad: 2.4423287, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 69.99999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2497.7439138225236, initial_mechanical_energy_j: 2497.743913598972, headless_wall_ms: 713.01843 }
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_HINGE Measurement { scenario: "hinge_stress", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 10.0, max_anchor_error_m: 0.0036686163, final_anchor_error_m: 3.620829e-6, max_limit_excess_rad: 0.0030314922, max_speed_mps: 7.544359, peak_speed_part: 13, peak_angular_part: 14, peak_angular_radps: 34.964985, max_elbow_flex_rad: 0.646665, max_knee_flex_rad: 2.4430315, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2498.216538774406, initial_mechanical_energy_j: 2497.743913598973, headless_wall_ms: 342.570936 }
+ok
+test biomechanics::tests::passive_knee_resistance_reduces_deflection_under_the_same_load ... KNEE_PASSIVE_LOAD old=0.5934739 new=0.16556099
+ok
+test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+ok
+test biomechanics::tests::pose_motor_holds_a_configurable_elbow_target_and_yields_to_external_torque ... ok
+test biomechanics::tests::quaternion_chart_is_hemisphere_invariant ... ok
+test biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion ... 
+thread 'biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion' (2421396) panicked at src/biomechanics/tests.rs:837:17:
+factory position enabled=true tick=0: immediate=(0, Transform { translation: Vec3(5.0380753e-5, 4.037633, 0.00033102313), rotation: Quat(0.007978571, -0.00014287497, 0.00017175477, 0.9999682), scale: Vec3(1.0, 1.0, 1.0) }, Velocity { linear: Vec3(0.002618392, -0.4897076, 0.0072446475), angular: Vec3(0.45939866, -0.014902475, 0.01883626) }, 1, None, 1, GlobalTransform(Affine3A { matrix3: Mat3A { x_axis: Vec3A(0.9999999, 0.00034121872, 0.00028848153), y_axis: Vec3A(-0.00034577848, 0.9998726, 0.015956584), z_axis: Vec3A(-0.00028300012, -0.015956681, 0.9998726) }, translation: Vec3A(5.0380753e-5, 4.037633, 0.00033102313) }), 29v0, "None") queued=(0, Transform { translation: Vec3(1.3131911e-5, 4.037627, 0.00073772436), rotation: Quat(0.0036032274, -0.00010254345, 3.6921883e-5, 0.9999935), scale: Vec3(1.0, 1.0, 1.0) }, Velocity { linear: Vec3(0.00074813777, -0.49002686, 0.028915709), angular: Vec3(0.055863496, -0.010857213, 0.004377713) }, 1, None, 1, GlobalTransform(Affine3A { matrix3: Mat3A { x_axis: Vec3A(1.0, 7.310431e-5, 0.00020535164), y_axis: Vec3A(-7.458226e-5, 0.999974, 0.0072064004), z_axis: Vec3A(-0.00020481947, -0.0072064153, 0.999974) }, translation: Vec3A(1.3131911e-5, 4.037627, 0.00073772436) }), 29v0, "None")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test biomechanics::tests::real_ejection_keeps_preimpact_spin_even_after_the_hidden_chassis_is_stopped ... ok
+test biomechanics::tests::repeat_on_foot_knockdown_does_not_reuse_bike_anchor_space_animation ... ok
+test biomechanics::tests::roll_assistance_needs_support_and_does_not_change_the_baseline ... ok
+test biomechanics::tests::support_classification_uses_the_contact_colliders_backend_body ... ok
+test biomechanics::tests::upgrading_a_ragdoll_preserves_original_crash_direction_policy ... ok
+test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.004117021, final_anchor_error_m: 1.881681e-5, max_limit_excess_rad: 0.034433007, max_speed_mps: 24.023884, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 62.67624, max_elbow_flex_rad: 1.8109708, max_knee_flex_rad: 2.4443607, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 69.99999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 582.677817 }
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0012447992, final_anchor_error_m: 1.5590078e-5, max_limit_excess_rad: 0.00742501, max_speed_mps: 75.0, peak_speed_part: 0, peak_angular_part: 15, peak_angular_radps: 112.012764, max_elbow_flex_rad: 2.3779361, max_knee_flex_rad: 2.4270248, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 69.99999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 715.478671 }
+ok
+
+failures:
+
+failures:
+    biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 630 filtered out; finished in 15.46s
+

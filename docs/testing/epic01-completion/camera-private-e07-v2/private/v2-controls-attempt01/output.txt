@@ -1,0 +1,12 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 01s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 4 tests
+test private_camera_cases::input_controls::driver_handedness_matches_production_forward_cross_up ... ok
+test private_camera_cases::input_controls::transition_only_driver_preserves_held_and_unrelated_edges ... ok
+test game::private_camera_tests::actual_presentation_only_camera_override_is_detected_without_body_writes ... ok
+test game::private_camera_tests::actual_production_camera_records_zero_one_ticks_and_preserves_actual_body_bits ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 790 filtered out; finished in 0.73s
+

@@ -1,0 +1,14 @@
+{
+  "readme_row": "- [ ] **V2-01-007** Compare the reference crash/control code and evaluate bounded physics changes. [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).",
+  "blueprint_row": "| V2-01-007 | Compare the reference crash/control code and evaluate bounded physics changes | Pinned observations separate original rules, current bugs and new arcade choices; no blanket engine migration or unmeasured ragdoll rewrite. Active recovery work is deferred to Part 03. | Reference notes, before/after traces and ADR for every behavior change; existing passive ragdoll fixture still passes. |",
+  "dependency_reason": "EXECUTION_V2 Part01 depends on accepted ART-03 build and existing fixed simulation/tests; preserve user-approved handling/passive control. Part03 active-recovery deferral is historical and latest explicit user authorization/velocity selection remains authoritative.",
+  "not_imported_gates": [
+    "P03-020 entire-reference numeric handling parity",
+    "CRASHREF-004 complete caller/trajectory parity",
+    "V2-01-005/006 full vault/swerve outcome completion",
+    "V2-01-008 explicit retained-feel/gameplay approval",
+    "RFU-ENGINE-03 matched engine FPS/GPU improvement",
+    "legal redistribution/source-reuse clearance"
+  ],
+  "current_status": "acceptance candidate for root decision only; no live task change"
+}

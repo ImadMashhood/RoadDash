@@ -1,0 +1,18 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Finished `test` profile [optimized + debuginfo] target(s) in 8.68s
+     Running unittests src/lib.rs (target/debug/deps/rr_content-fa273950bfe7c3ae)
+
+running 1 test
+test crash_thresholds::tests::production_thresholds_preserve_accepted_limits_and_reject_unsafe_authoring ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 3 tests
+test crash_thresholds::tests::landings_use_relative_normal_closing_and_preserve_normal_jumps ... ok
+test crash_thresholds::tests::police_policy_is_independent_but_never_changes_the_ordinary_three_hit_rule ... ok
+test crash_thresholds::tests::ordinary_and_default_police_keep_exact_three_hit_chain_without_duplicates ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 193 filtered out; finished in 0.00s

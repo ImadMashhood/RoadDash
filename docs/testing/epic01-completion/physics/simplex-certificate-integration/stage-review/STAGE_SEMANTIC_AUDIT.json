@@ -1,0 +1,21 @@
+{
+  "runtime_tokens_equal_tested_D_after_same_rustfmt_excluding_comments_whitespace_optional_trailing_commas": {
+    "src/biomechanics/mod.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": true
+  },
+  "all_runtime_tokens_equal": true,
+  "original21_source_prefix_byte_unchanged": true,
+  "new_or_modified_tests": "isolatedchild wrapper and2publicquery/simplex regressions are newSTAGEONLY/uncompiled untilrootchecks",
+  "parry_modifiedfile_rustfmt_byte_unchanged": true,
+  "child_exact_literal": "biomechanics::tests::private_band_policy_marks_actual16_and_certifies_buffer_hits",
+  "child_checks": "statussuccess+running1test+1passed; no module_path orparentsetenv"
+}

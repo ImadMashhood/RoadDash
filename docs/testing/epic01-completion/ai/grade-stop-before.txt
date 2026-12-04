@@ -1,0 +1,18 @@
+
+running 1 test
+GRADE_STOP contacts=279 overlaps=0 stopped_plan_ticks=960
+
+thread 'game::racer_ai_tests::live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes' (2125685) panicked at src/racer_ai_tests.rs:1987:5:
+assertion `left == right` failed: a stopped AI must hold the real grade without reaching the trailer
+  left: 279
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 631 filtered out; finished in 0.78s
+

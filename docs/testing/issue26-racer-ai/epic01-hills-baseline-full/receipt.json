@@ -1,0 +1,29 @@
+{
+  "survey_finished": true,
+  "recorded_frames": 22311,
+  "case": "race",
+  "track": "hills",
+  "synthetic_segment": false,
+  "segment_passed": null,
+  "binary_sha256": "6e193098bef85892374978aa3379fff0a9d2b300a7823570318412d2a78f911b",
+  "exit_code": 0,
+  "render_errors": false,
+  "completed": true,
+  "requested_frames": 36000,
+  "recorded_finished_ids": [
+    2,
+    1,
+    11,
+    10,
+    4,
+    9,
+    6,
+    8,
+    12,
+    7,
+    0,
+    5
+  ],
+  "elapsed_seconds": 481.0530517101288,
+  "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+}

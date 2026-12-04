@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--check"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-fall-presentation-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "start": 1796382175.3575487,
+  "command_sha256": "34419032201d77ff73e6e28209383f46a5b34bb39f715c749886af38b6f2728d",
+  "exit_code": 0,
+  "end": 1796382178.4828167
+}

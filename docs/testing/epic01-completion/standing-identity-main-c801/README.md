@@ -1,0 +1,28 @@
+# Fresh main standing-identity checkpoint — c801
+
+This dedicated evidence package preserves two fresh **original mounted hit60** cases on source `c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557` (1209 files), release binary `d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65`. Both finish native exit0 with their unchanged original40s predicates and four capture ACKs. These are native runs by the root agent; the curator ran no native or Cargo session. No live checklist is changed here.
+
+| Original case | Actual solid pair → knockdown | Physical batches | Cleanup/recovery/restoration | Foreign events |
+|---|---|---|---|---|
+| Baseline |150 →151|10 quadruped +11 cowboy|all true; restoration1232|0|
+| Default |162 →163|10 quadruped +16 cowboy|all true; restoration1244|0|
+
+[CASE_FACTS.json](CASE_FACTS.json) preserves typed original facts and exact request/ACK ticks; lossless raw JSON is retained per case. [SOURCE_BRIDGE.json](SOURCE_BRIDGE.json) links exact main/archive/binary pins and the promoted identity-only patch. Main has other independently reviewed changes, so this is a fresh source-fenced checkpoint rather than a bitwise replay of private qualification.
+
+All ten required software commands pass across the copied attempt13 phase1/2 receipts:808 application,775 offline,235 core,74 content and22 Python tests, with original ignored controls retained. fmt, strict workspace/all-target Clippy, debug/offline checks/build, audit and release pass. Wall times are functional measurements, not game performance evidence.
+
+## Actual eight-image technical review
+
+All eight original1440×900 PNGs were decoded and independently viewed. Both00 images show the coherent standing horse/seated cowboy. Both01 images contain the horse immediately; early upright/overlapping humans/bike do **not** alone prove a settled fall or full separation. Both02 images show a horse pitched off standing pose, a distinct cowboy lying on asphalt and the remounted player. Both03 images show a coherent restored horse/cowboy. Stylized head/neck/leg deformation is visible; these stills do not approve every pose or continuous motion. See [VISUAL_REVIEW.json](VISUAL_REVIEW.json) for exact image hashes and metadata. No human approval is recorded.
+
+The root independently reviewed the first-impact images too. Unlike the earlier blank-horse captures, the horse is visible in both first01s. The original observer is absent in these main runs, so no GPU pipeline IDs are inferred. The separate [private renderer witness](../standing-identity-qualification/README.md) records the same standing/fall pipeline68 ready before contact; [before evidence](../mounted-render-witness-before/README.md) retains pipeline82 Creating and the actual blank image. Request/ACK ticks are not GPU image timestamps.
+
+## Literal RFU-MOUNT-02 candidate assessment — not a closure
+
+The live row requires confirmed solid impacts to create quadruped and separate cowboy ragdolls with bounded cleanup and no rider-rig change; verification is contact/lifecycle tests and both-rig native recovery, with close art review noted open. The horse side now has actual pair/full-geometry contact corroboration, distinct10-body quadruped and11/16-body cowboy batches, bounded cleanup/restoration, both-rig original recovery and fresh visible pixels. Source/physical differential controls preserve accepted rider/body/joint specifications; the startup identity patch changes presentation attributes/inverse binds on existing visible mesh roots only. It creates no extra actor/mesh entity, changes no physical specification, body pose, force, clock, input or capture wait.
+
+Cow contact positives remain valid *within correctly failed whole-case reports*. In [5d original evidence](../observer-native-5d18/README.md), actual solid pair146 leads to knockdown147 and player recovery, with no foreign events. Standing restoration remains blocked by the actual player collider:32 probes1227–2188 show a real full-standing-shape intersection−0.594676m. This is not a passed Cow whole case. The raw field `original_part_entities_retired=false` aliases the broader cleanup/restoration flag in that verifier; independently sampled native facts at1230/race18.283226 and through2520/race39.782898 have `npc_retired_awaiting_clear=true`, `npc_parts=0`, `physical_animal_count=0`, `physical_cowboy_count=0` and riderRiding. Those facts prove bounded physical retirement separately from safe standing restoration. Existing lifecycle tests cover retirement while spawn remains blocked and pause/reset/missing-context behavior.
+
+The separate extra-input Cow run restores but remains whole-case FAIL due to actual Traffic17 foreign event540; it is not original E-only matrix coverage. Older E07/a556/3354 and blank-horse failures remain preserved, not rewritten. No claim is made that every Cow crash restores or that the full16/120carry/moving-car/foreign-free matrix passes. Those broader gates are not added as new literal MOUNT02 clauses; their actual failures remain material to their own requirements. Root must decide acceptance of this scoped technical candidate and any remaining close art concern before changing tracking. No unrequested human/universal-rest/full16 gate is imposed here.
+
+[MANIFEST.json](MANIFEST.json) hashes every copied artifact against its source; huge raw JSON is losslessly gzip-compressed and decompression verified. Runner-format copies have distinct pins. No binary, complete source archive, vendor, art, bulk performance JSONL or failed private SURF adjunct is copied/promoted. Original sources, evidence and verdicts are untouched.

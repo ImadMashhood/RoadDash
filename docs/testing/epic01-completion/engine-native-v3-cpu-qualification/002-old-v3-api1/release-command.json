@@ -1,0 +1,11 @@
+[
+  "cargo",
+  "+1.97.1",
+  "build",
+  "--locked",
+  "--release",
+  "--bin",
+  "road-dash",
+  "--features",
+  "engine_pair_17"
+]

@@ -1,0 +1,108 @@
+{
+  "current_wreck": 4294967205,
+  "feet": [
+    {
+      "foot": 4294967212,
+      "qualifying_anchors": [
+        {
+          "anchor": 4294967213,
+          "anchor_body_type": "Fixed",
+          "anchor_pose": [
+            207.07244873046875,
+            58.36674499511719,
+            3192.831787109375
+          ],
+          "current_matched_solver": true,
+          "point_evidence": [
+            {
+              "geometric_distance": 0.009987262077629566,
+              "id": 2,
+              "impulse": 0.0,
+              "solver_distance": 0.009987262077629566
+            },
+            {
+              "geometric_distance": 0.0006365805747918785,
+              "id": 0,
+              "impulse": 0.08196830749511719,
+              "solver_distance": 0.0006365805747918785
+            },
+            {
+              "geometric_distance": 0.017414376139640808,
+              "id": 1,
+              "impulse": 0.0,
+              "solver_distance": 0.017414376139640808
+            },
+            {
+              "geometric_distance": 0.007749011740088463,
+              "id": 3,
+              "impulse": 0.0,
+              "solver_distance": 0.007749011740088463
+            }
+          ],
+          "strict_geometric": false
+        },
+        {
+          "anchor": 4294967225,
+          "anchor_body_type": "Fixed",
+          "anchor_pose": [
+            206.74183654785156,
+            58.163238525390625,
+            3192.669189453125
+          ],
+          "current_matched_solver": true,
+          "point_evidence": [
+            {
+              "geometric_distance": 0.00013510137796401978,
+              "id": 2,
+              "impulse": 0.060953203588724136,
+              "solver_distance": 0.00013510137796401978
+            }
+          ],
+          "strict_geometric": false
+        }
+      ]
+    },
+    {
+      "foot": 4294967207,
+      "qualifying_anchors": [
+        {
+          "anchor": 4294967208,
+          "anchor_body_type": "Fixed",
+          "anchor_pose": [
+            206.4573974609375,
+            58.349266052246094,
+            3192.592529296875
+          ],
+          "current_matched_solver": true,
+          "point_evidence": [
+            {
+              "geometric_distance": -0.009092152118682861,
+              "id": 0,
+              "impulse": 3.512050151824951,
+              "solver_distance": -0.009092152118682861
+            },
+            {
+              "geometric_distance": -0.015988055616617203,
+              "id": 2,
+              "impulse": 3.642915725708008,
+              "solver_distance": -0.015988055616617203
+            },
+            {
+              "geometric_distance": -0.019488932564854622,
+              "id": 1,
+              "impulse": 3.940548896789551,
+              "solver_distance": -0.019488932564854622
+            },
+            {
+              "geometric_distance": -0.01653522625565529,
+              "id": 3,
+              "impulse": 4.502260684967041,
+              "solver_distance": -0.01653522625565529
+            }
+          ],
+          "strict_geometric": false
+        }
+      ]
+    }
+  ]
+}

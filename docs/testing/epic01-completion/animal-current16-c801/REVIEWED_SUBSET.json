@@ -1,0 +1,416 @@
+{
+  "unique_images_actually_viewed": 17,
+  "decoded_total": 61,
+  "remaining_images_not_visually_reviewed": 44,
+  "human_performance_or_continuous_approval": false,
+  "images": [
+    {
+      "case": "mount-hit60-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/01-separated-physical-bodies.png",
+      "sha256": "ac3ad9b2341f59abf7920b7156f4b917a6b5ee4f46b69659c2a0d2a48a2830fc",
+      "bytes": 1280471,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 161,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 159,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit60-default/01-separated-physical-bodies.png",
+      "technical_observation": "Horse visible immediately, early upright/overlapping cowboy/player/bike. This early still is not settled-fall or full-separation proof."
+    },
+    {
+      "case": "mount-hit60-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/02-rider-recovered.png",
+      "sha256": "7b303219248a3377d94fbd5647b4ebb03d6dc9b1feb20aea3f8036922c2ce9b9",
+      "bytes": 1281448,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 393,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 391,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit60-default/02-rider-recovered.png",
+      "technical_observation": "Pitched/deformed horse plus distinct cowboy lying on road and remounted player. Readable horse, stylized pose; not continuous/all-pose art approval."
+    },
+    {
+      "case": "mount-hit60-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+      "sha256": "46dbbc7facc60a37276dd26a18cac72a4b955ab2dd27591a03ff6c75c44c7853",
+      "bytes": 1283495,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 160,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 158,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit60-baseline/01-separated-physical-bodies.png",
+      "technical_observation": "Horse visible immediately, early upright/overlapping cowboy/player/bike. This early still is not settled-fall or full-separation proof."
+    },
+    {
+      "case": "mount-hit60-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/02-rider-recovered.png",
+      "sha256": "278a6b31710bd0bbca9b822e550f3d71d5d8202cf31e3e0ef595ff109e093928",
+      "bytes": 1279910,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 450,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 448,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit60-baseline/02-rider-recovered.png",
+      "technical_observation": "Pitched/deformed horse plus distinct cowboy lying on road and remounted player. Readable horse, stylized pose; not continuous/all-pose art approval."
+    },
+    {
+      "case": "cow-hit60-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-default/captures/02-rider-recovered.png",
+      "sha256": "03f9cb78bafa587419be28c52b558ad8d6be431f33c0fa33ce7f4af332bbb4fc",
+      "bytes": 1154984,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 784,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 782,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit60-default/02-rider-recovered.png",
+      "technical_observation": "Recovered player, side-fallen cow at lower left; original restoration failure remains. Still not final40s geometry or safe-spawn proof."
+    },
+    {
+      "case": "cow-hit60-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/02-rider-recovered.png",
+      "sha256": "9b191692920b46f48074a63c518c21c96e63718e64fbbddd55be9322c2d594ec",
+      "bytes": 1156005,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 443,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 441,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit60-baseline/02-rider-recovered.png",
+      "technical_observation": "Recovered player, inverted/side-fallen cow with raised legs at lower left. Original restoration failure remains."
+    },
+    {
+      "case": "mount-hit120-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/01-separated-physical-bodies.png",
+      "sha256": "a38d9e940b620915c99fc75d873cca5e311f648ae9f83389fbb9d36bf4ddc8a3",
+      "bytes": 1277080,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 135,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 133,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit120-default/01-separated-physical-bodies.png",
+      "technical_observation": "Horse visible immediately, early upright/overlapping cowboy/player/bike. This early still is not settled-fall or full-separation proof."
+    },
+    {
+      "case": "mount-hit120-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/03-rider-recovered.png",
+      "sha256": "a3292134d9690c3ddca1d70954213f647e32411f4a9107cb3f060730c114adc9",
+      "bytes": 1269579,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 1430,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/03-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 1428,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit120-default/03-rider-recovered.png",
+      "technical_observation": "Later rider-recovered image is after natural animal restoration: standing horse/cowboy in distance; no intermediate fallen-horse still here. Capture order follows actual stage events, not fixed filenames."
+    },
+    {
+      "case": "mount-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/01-separated-physical-bodies.png",
+      "sha256": "e2dc48c46a19f36672ae0ebc35322d9a4b4f0a7f976b63339740c8f16ab81020",
+      "bytes": 1280089,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 142,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 140,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit120-baseline/01-separated-physical-bodies.png",
+      "technical_observation": "Horse visible immediately, early upright/overlapping cowboy/player/bike. This early still is not settled-fall or full-separation proof."
+    },
+    {
+      "case": "mount-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/02-rider-recovered.png",
+      "sha256": "2205670c1dbd13d36d1e171e0ff2e54adbba9194944304fd9a3380f306f217a5",
+      "bytes": 1281540,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 741,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 739,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-hit120-baseline/02-rider-recovered.png",
+      "technical_observation": "Pitched/deformed horse plus distinct cowboy lying on road and remounted player. Readable horse, stylized pose; not continuous/all-pose art approval."
+    },
+    {
+      "case": "cow-hit120-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-default/captures/02-rider-recovered.png",
+      "sha256": "3fe02d7a9cac80097b0eba682297a55b58a93624470ceee0fdc6da4317473355",
+      "bytes": 1165046,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 552,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 550,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit120-default/02-rider-recovered.png",
+      "technical_observation": "Recovered player and nearby red pickup, airborne inverted cow at upper right. No identity/contact cause inferred from pixels; original retained foreign count0 and failed restoration remain."
+    },
+    {
+      "case": "cow-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/00-pre-contact.png",
+      "sha256": "c54a36bda0d97efbcc54c92db3c5b44c0391021a47c9c33151272f196e3b0da5",
+      "bytes": 1162091,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 140,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 138,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit120-baseline/00-pre-contact.png",
+      "technical_observation": "Original crossing cohort and player visible. Still does not prove collider clearance."
+    },
+    {
+      "case": "cow-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/01-separated-physical-bodies.png",
+      "sha256": "9b30c004d68ce48758261ea7be2fc92d55e5bf4b4763e34195162ea7ce0515ec",
+      "bytes": 1170870,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 148,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 146,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit120-baseline/01-separated-physical-bodies.png",
+      "technical_observation": "Early cow/player/bike cluster; stage label alone not a fully fallen pose."
+    },
+    {
+      "case": "cow-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/02-rider-recovered.png",
+      "sha256": "f055e00c6e7111427eb1c255ff0c832355a817cd613cfd7be7c7c88badfe572c",
+      "bytes": 1143096,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 759,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 757,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit120-baseline/02-rider-recovered.png",
+      "technical_observation": "Remounted player, multiple side-fallen cows and red pickup visible. Typed event report establishes identities independently; no pickup causality inferred from still."
+    },
+    {
+      "case": "cow-hit120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/03-natural-animal-restoration.png",
+      "sha256": "b16df509c560a23d0934edeecd50663491d497e5c6942e37c7d7dc900e5b7475",
+      "bytes": 1163463,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 1229,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1227,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-hit120-baseline/03-natural-animal-restoration.png",
+      "technical_observation": "Standing cow beside player, other fallen cows remain in background. Native restoration true but foreign-contact whole verdict FAIL."
+    },
+    {
+      "case": "mount-near120-baseline",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/01-closest-pass.png",
+      "sha256": "d47d1158bd36fbcd5cfa34c9a23b3bd6c1d0b33d255f9dcf460c8ecac1408fb4",
+      "bytes": 1264956,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 154,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 152,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/mount-near120-baseline/01-closest-pass.png",
+      "technical_observation": "Closest-pass still: player and selected standing animal visibly close. Perspective alone does not prove 3D disjointness; original actual interval/fullshape gates supply that separate evidence."
+    },
+    {
+      "case": "cow-near120-default",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/01-closest-pass.png",
+      "sha256": "87b1c5d7950891d3f718577e1b69dda1527d5570889fcd0b1d35d2f15c7a7d3f",
+      "bytes": 1156591,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "capture": {
+        "ack_tick": 142,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 140,
+        "width": 1440
+      },
+      "decoded_by_curator": true,
+      "actually_visually_reviewed_by_curator": true,
+      "curated_selection": "reviewed-images/cow-near120-default/01-closest-pass.png",
+      "technical_observation": "Closest-pass still: player and selected standing animal visibly close. Perspective alone does not prove 3D disjointness; original actual interval/fullshape gates supply that separate evidence."
+    }
+  ]
+}

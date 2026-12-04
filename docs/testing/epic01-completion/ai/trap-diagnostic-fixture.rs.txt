@@ -1,0 +1,80 @@
+fn ai_routes_out_of_a_three_sided_trap_with_physical_motion() {
+    let mut app = app(1, 60);
+    let (origin, q) = {
+        let w = app.world_mut();
+        let (r, t) = w.query::<(&Rider, &Transform)>().single(w).unwrap();
+        (
+            t.translation,
+            w.resource::<Track>()
+                .sample_route(r.route, r.progress, 0.)
+                .1,
+        )
+    };
+    {
+        let w = app.world_mut();
+        let mut r = w.query::<&mut Rider>().single_mut(w).unwrap();
+        r.id = 1;
+        r.immunity = 1000.;
+    }
+    app.world_mut().resource_mut::<Race>().elapsed = 6.;
+    for (offset, size) in [
+        (Vec3::new(0., 1.5, 9.), Vec3::new(16., 3., 2.)),
+        (Vec3::new(-7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+        (Vec3::new(7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+    ] {
+        app.world_mut().spawn((
+            RigidBody::Fixed,
+            Collider::cuboid(size.x / 2., size.y / 2., size.z / 2.),
+            Transform::from_translation(origin + q * offset).with_rotation(q),
+            crate::world::Obstacle,
+        ));
+    }
+    let mut backed = false;
+    let mut routed = false;
+    let mut escaped = false;
+    let mut furthest = f32::NEG_INFINITY;
+    for tick in 0..2400 {
+        if std::env::var_os("ROADDASH_DIAG_TRAP_STATIC").is_some() && matches!(tick, 1140 | 1260) {
+            let w = app.world_mut();
+            w.query::<&mut Rider>().single_mut(w).unwrap().ai_trace_next =
+                if tick == 1140 { Some(0.) } else { None };
+        }
+        app.update();
+        let w = app.world_mut();
+        let (r, t, recovery) = w
+            .query::<(&Rider, &Transform, &Recovery)>()
+            .single(w)
+            .unwrap();
+        let local = q.inverse() * (t.translation - origin);
+        if tick % 120 == 0 || tick == 2399 {
+            println!(
+                "TRAP-TRACE tick={tick} local={local:?} station={} lane={} speed={} plan={:?} escape={} heading={:?} escape_reverse={} backing={} intent={:?}",
+                r.progress,
+                r.lane,
+                r.speed,
+                r.ai_plan,
+                r.ai_escape.active(),
+                r.ai_escape.heading,
+                r.ai_escape.reverse,
+                r.ai_drive.reversing(),
+                r.drive_intent
+            );
+        }
+        furthest = furthest.max(local.z);
+        backed |= local.z < -12.;
+        routed |= r.ai_escape.active();
+        escaped |= local.z > 16.;
+        assert_eq!(
+            recovery.stage,
+            RecoveryStage::Riding,
+            "escape must use the bike, not a recovery teleport"
+        );
+        if escaped {
+            break;
+        }
+    }
+    assert!(
+        routed && backed && escaped,
+        "routed={routed}, backed={backed}, escaped={escaped}, furthest={furthest}"
+    );
+}

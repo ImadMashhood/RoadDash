@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-city/screenshots/lod-city/0090.png",
+    "sha256": "60a97625adf94e0840783ba2444931d5e96a461aa5e973f038465bb9e4dddc2e",
+    "reviewed": true,
+    "observation": "City street facades and road visibly rendered.",
+    "scope": "single static view; no human art, continuous transition or performance approval"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-valley/screenshots/lod-valley/0540.png",
+    "sha256": "96e93d0e34af9d273b3a7fb72e1df050d8975dbdbcc1231a894c529023b31772",
+    "reviewed": true,
+    "observation": "Valley side/rear building surfaces, nearby landscape and distant buildings visibly rendered.",
+    "scope": "single static view; no human art, continuous transition or performance approval"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-metro-survey/metro/screenshots/metro-00.png",
+    "sha256": "97cc45822e90d581f9e29c17715c53e4f6738a4b386dacabfd4578cf113400d5",
+    "reviewed": true,
+    "observation": "Farm highway, foliage and distant skyline rendered.",
+    "scope": "single static view; no human art, continuous transition or performance approval"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-metro-survey/metro/screenshots/metro-13.png",
+    "sha256": "6fc36a61230e743e6af7f5acce2951dc0e467e4764c6d150d072494a5f10e199",
+    "reviewed": true,
+    "observation": "Dense city facades, sidewalk and branching road rendered.",
+    "scope": "single static view; no human art, continuous transition or performance approval"
+  }
+]

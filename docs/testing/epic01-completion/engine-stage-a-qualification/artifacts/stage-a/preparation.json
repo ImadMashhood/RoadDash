@@ -1,0 +1,16 @@
+{
+  "status": "prepared_approved_stage_a",
+  "candidate_source_manifest_sha256": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "changed_existing": [
+    "Cargo.toml",
+    "Cargo.lock"
+  ],
+  "added_file_count": 435,
+  "vendored_changed_vs_pristine": [
+    "src/query/gjk/voronoi_simplex3.rs"
+  ],
+  "all_existing_content_ai_specs_controllers_assets_identical": true,
+  "unrelated_resolution_or_version_change": false,
+  "original_source_binary_unchanged": true,
+  "patch_sha256": "0e96e4003c3bde08cd8e6ce3694879c3e3b4a9e6c6de762ac2806adca43063c5"
+}

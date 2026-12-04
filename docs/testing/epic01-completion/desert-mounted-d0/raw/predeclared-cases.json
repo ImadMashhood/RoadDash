@@ -1,0 +1,83 @@
+[
+  {
+    "index": 9,
+    "route": 0,
+    "station": 10600,
+    "label": "mount-9-route0-10600",
+    "ticks": 480,
+    "shots": [
+      0,
+      480
+    ],
+    "crossing": false
+  },
+  {
+    "index": 8,
+    "route": 0,
+    "station": 9550,
+    "label": "mount-8-route0-9550",
+    "ticks": 480,
+    "shots": [
+      0,
+      480
+    ],
+    "crossing": false
+  },
+  {
+    "index": 10,
+    "route": 0,
+    "station": 11600,
+    "label": "mount-10-route0-11600",
+    "ticks": 480,
+    "shots": [
+      0,
+      480
+    ],
+    "crossing": false
+  },
+  {
+    "index": 5,
+    "route": 0,
+    "station": 6060,
+    "label": "mount-5-route0-6060",
+    "ticks": 1500,
+    "shots": [
+      0,
+      375,
+      750,
+      1125,
+      1500
+    ],
+    "crossing": true
+  },
+  {
+    "index": 6,
+    "route": 1,
+    "station": 6820,
+    "label": "mount-6-route1-6820",
+    "ticks": 1500,
+    "shots": [
+      0,
+      375,
+      750,
+      1125,
+      1500
+    ],
+    "crossing": true
+  },
+  {
+    "index": 7,
+    "route": 0,
+    "station": 7740,
+    "label": "mount-7-route0-7740",
+    "ticks": 1500,
+    "shots": [
+      0,
+      375,
+      750,
+      1125,
+      1500
+    ],
+    "crossing": true
+  }
+]

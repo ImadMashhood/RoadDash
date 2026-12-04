@@ -1,0 +1,16 @@
+{
+  "kind": "Independent OFFLINE sampled OBB-plane arithmetic; no compiler/engine/native run",
+  "files": {
+    "sample_clearance.py": "2550b65f14ef0030d661a6b1b87660b61b125db6d4ae18a427ac4c307c9cbe96",
+    "sampled-clearance.json": "eaddc62b0f0a591bcc30004f694630e067998a701b0051f6af793fceeac35ddc"
+  },
+  "inputs": {
+    "src/biomechanics/mod.rs": "db3ed036f7dfccbb1d174f2a9d6a29efc31c6d6d8326c9ed5799708c02ae6112",
+    "src/biomechanics/lab.rs": "d4ae0836bf349b01fc831bbb797005ea8cb40dbf23330866b17ba241490a19f0",
+    "docs/testing/epic01-completion/readiness-focused-checks/cast-trace.txt": "3334bc6fca6f4e7177b5016aa4a5ac6e5a4ca21faad6eeba356deb97e220fed9"
+  },
+  "floor_source": "lab::fixture_impl fixed cuboid(500,.5,500) at(0,-.5,0), topY0; cast2 reports exact collider0 Fixed Cuboid pose",
+  "foot_source": "anatomical specs part15 size(.20,.12,.32), shape(s) cuboid branch, centered COM from symmetric uniform cuboid",
+  "path_source": "installed Parry0.31.1 Sweep::from_poses + transform_at: COM lerp and normalized shortest-hemisphere quaternion lerp",
+  "limits": "10001 samples, Python binary64, captured round-trip Debug f32 poses. Not continuous interval validation or native-f32 proof. Report positive samples and full current.005 clearance band separately."
+}

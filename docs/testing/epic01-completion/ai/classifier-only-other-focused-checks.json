@@ -1,0 +1,71 @@
+{
+  "partial_only": "PhysicalAI23/24 remains failed; this does not claim complete focused gate.",
+  "checks": [
+    {
+      "name": "combat",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "combat::tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 1.5805795619962737,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-combat.txt"
+    },
+    {
+      "name": "queue",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "crawling_rider_queue_passes_without_a_car_trigger",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 6.1308701550005935,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-queue.txt"
+    },
+    {
+      "name": "combat-contact",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "combat::contact::tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 0.020207025983836502,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-combat-contact.txt"
+    },
+    {
+      "name": "models",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "models::tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 2.120853333035484,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-models.txt"
+    },
+    {
+      "name": "standup",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "recovery::standup::tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4896175869507715,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-standup.txt"
+    },
+    {
+      "name": "static-work",
+      "command": [
+        "target/debug/deps/road_dash-16177445c288376c",
+        "ai_work::tests",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11374867102131248,
+      "log": "docs/testing/epic01-completion/ai/classifier-only-static-work.txt"
+    }
+  ]
+}

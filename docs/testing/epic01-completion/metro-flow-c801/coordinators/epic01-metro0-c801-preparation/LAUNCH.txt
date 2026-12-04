@@ -1,0 +1,72 @@
+{
+  "preparation_only": false,
+  "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "source_file_count": 1209,
+  "command": [
+    "/usr/bin/python3",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/tools/run_racer_ai_checks.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+    "--case",
+    "race",
+    "--track",
+    "metro",
+    "--route",
+    "0",
+    "--frames",
+    "36000",
+    "--timing-lines",
+    "--require-complete",
+    "--label",
+    "epic01-current-c801-metro0-timing-attempt01"
+  ],
+  "original_runner_sha256": "5a2a7dee4b9ae057ca91845b49e2f50433cec2e73ff718837cd78125eea882b2",
+  "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+  "attestation_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+  "build_receipt_sha256": "d3d18780a18a288bfe72e1e22fc5f2e5666bfcfe09ab55f176b0082766f16c86",
+  "coordinator_sha256": "4d4f0081bd0630ee1e1a9d174d77acc96186a4a6a279ecc08d04ae7ef332954a",
+  "overrides": {
+    "ROADDASH_TRACK": "metro",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+    "ROADDASH_AI_STOP_OBSERVER": "1"
+  },
+  "inherited_roaddash_environment": "all removed",
+  "production_defaults": "quality/executor/cache/loading unset",
+  "original_child_timeout_seconds": 1800,
+  "outer_timeout_seconds": 1850,
+  "cleanup": "original pinned helper cleanup_owned_group: own fresh session/group only; TERM10s then KILL/reap10s",
+  "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro0-timing-attempt01",
+  "output_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro0-c801-preparation/epic01-current-c801-metro0-timing-attempt01-evidence",
+  "scope": "One original unteleported Metro0 timing/finish/recovery case; no synthetic segment, new criteria, performance or human approval."
+}
+METRO0_START 3393807
+METRO0_PROGRESS 20
+METRO0_PROGRESS 40
+METRO0_PROGRESS 60
+METRO0_PROGRESS 80
+METRO0_PROGRESS 100
+METRO0_PROGRESS 120
+METRO0_PROGRESS 140
+METRO0_PROGRESS 160
+METRO0_PROGRESS 180
+METRO0_PROGRESS 200
+METRO0_PROGRESS 220
+METRO0_PROGRESS 240
+METRO0_PROGRESS 260
+METRO0_PROGRESS 280
+METRO0_PROGRESS 300
+METRO0_PROGRESS 320
+METRO0_PROGRESS 340
+METRO0_PROGRESS 360
+METRO0_PROGRESS 380
+METRO0_PROGRESS 400
+METRO0_PROGRESS 420
+METRO0_PROGRESS 440
+METRO0_PROGRESS 460
+METRO0_END passed []

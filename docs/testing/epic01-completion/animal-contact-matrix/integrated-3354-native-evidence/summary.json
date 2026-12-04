@@ -1,0 +1,10 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "summary.json.gz",
+  "uncompressed_bytes": 1239642,
+  "uncompressed_sha256": "b6902ad427a9745964b147ea7c7a1e3b8c366ce845331680043ad864cd985a6c",
+  "gzip_sha256": "661142c834c4fca50d89ff48300d8fbd44588b49ca593cf76b9f6495059039a7",
+  "summary_fields": {},
+  "scope": "Full original JSON bytes retained losslessly in adjacent deterministic gzip; all results/failures/data unchanged. Frozen raw sources and execution receipts remain available."
+}

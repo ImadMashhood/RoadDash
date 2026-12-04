@@ -1,0 +1,24 @@
+{
+  "status": "PRIVATE / RUSTFMT PARSED / UNCOMPILED / UNRUN",
+  "base_main_sha256": "f29180546ea22461766f81ad199adf18147e354090d1cdcb0ec519d474891976",
+  "main_matches_base": true,
+  "no_production_api_changes": true,
+  "profile": "single declared2.5m reverse, W until existing near-zero/zero-crossing, OFF; original40s",
+  "files": {
+    "src/verification/animal_contacts.rs": "e0fc2317a3a74f90535af47b79ad41929569915cb5a8b801dbf10509cdfeee14",
+    "src/verification/animal_contacts/legal_yield.rs": "e0bbf82894655d22ee1bbf7a331fd1c3aeed8020722447cde16b4f5e1c475ed5",
+    "src/verification/animal_contacts/legal_yield/tests.rs": "8d5355493e70ed5f7c39c9c3fc51373f21dddddb76092cce5e9e530f589f939a",
+    "docs/testing/epic01-completion/scripts/run_animal_pilot.py": "8046c602cb9bb7abc6dda9684b8eb91aa15194eeac5fb9684eb571ad08cf0637"
+  },
+  "cow_lease_drawable_seed_preserved": true,
+  "bases": {
+    "src/verification/animal_contacts.rs": {
+      "sha256": "f29180546ea22461766f81ad199adf18147e354090d1cdcb0ec519d474891976",
+      "main_matches": true
+    },
+    "docs/testing/epic01-completion/scripts/run_animal_pilot.py": {
+      "sha256": "8ab755afc6275a0621399fa04f303bc90c7829e15a73a8283c3f199695de3af4",
+      "main_matches": true
+    }
+  }
+}

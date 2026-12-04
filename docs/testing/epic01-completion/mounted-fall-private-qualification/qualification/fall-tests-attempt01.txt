@@ -1,0 +1,14 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-fall-presentation-private/qualification/source)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 43s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 6 tests
+test world_gen::hills::mounted::fall_presentation::tests::actual_producer_inactive_stride_is_read_without_recomputing_attach_phase ... ok
+test world_gen::hills::mounted::fall_presentation::tests::current_stride_neutral_skin_matches_original_authored_world_vertices ... ok
+test world_gen::hills::mounted::fall_presentation::tests::invalid_empty_registry_creates_no_skin_or_bind_assets ... ok
+test world_gen::hills::mounted::fall_presentation::tests::original_standing_geometry_and_colors_remain_exact_and_fall_has_no_cowboy ... ok
+test world_gen::hills::mounted::fall_presentation::tests::presentation_preserves_actual_physical_batches_and_cleans_retired_generations_both_rigs ... ok
+test world_gen::hills::mounted::fall_presentation::tests::semantic_caps_share_exact_joint_transform_under_relative_body_rotations ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 801 filtered out; finished in 24.24s
+

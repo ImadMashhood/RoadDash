@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/run_pair.py",
+      "sha256": "95f6eba178dffd4665cbdc0d399726cb0c0c261e81e4fc276dd7e456a9c8d6bd"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/seal_profile.py",
+      "sha256": "f71d1aaa2dd9f471cebaee3cbecd870ffe339591f7a6b5f9561e91c5f015ad47"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/test_preflight_runner.before-final-pins.py",
+      "sha256": "fa255a6daf0ed83e819574c6cb41032c8021fdcddfd54b32dfd6ca7a16556421"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/test_preflight_runner.py",
+      "sha256": "3fedbdfc8e687f60a0d856c7c344ac6a46ace9fb3d7bd4eeffc8556249f2854d"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/tests-final-bindings-retry.txt",
+      "sha256": "f587717a7544db7fdf05ffca80b1f1c2487535021764c5620c70f8d156dcbfbb"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/tests-final-bindings.txt",
+      "sha256": "a76895099cb4ce82a5ebdd91a37e8d1e8c44e826de17b0db8b836f1d514ffe25"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/tests.txt",
+      "sha256": "27fa14f2279f4533804e4aa3f1b3a47c10220de8d76b86ef4bd53d4ce3279c4b"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/runner-prepared/validate_receipts.py",
+      "sha256": "518184cdddab706bc887842f412f5b44afeb377a3e137072b14d7c9e86f0099a"
+    }
+  ],
+  "executed_native": false,
+  "ready_for_native": false,
+  "remaining": "New full native seals/Root GPU handoff needed. Original byte-identical validator retained; no gate change.",
+  "mock_failure_retained": "tests-final-bindings.txt fails because synthetic fixture still used original old/G pins; fixture exact constants corrected, retry16PASS",
+  "sealer_metadata_scope": "Now reads actual qualification checks_scope rather than hardcoding fresh original4/18. Not executed."
+}

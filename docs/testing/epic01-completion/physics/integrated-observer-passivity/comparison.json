@@ -1,0 +1,75 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/integrated-road-dash",
+  "binary_sha256": "fa7391cdd1270ece55f42394567e1a8d5e3fe36d5a5014fcd3348d7cbf16b664",
+  "started_utc": "2026-12-03T15:47:55.937110+00:00",
+  "performance_claim": false,
+  "runs": [
+    {
+      "label": "ungated",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/integrated-road-dash",
+        "--ragdoll-lab",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/physics/integrated-observer-passivity/ungated.json"
+      ],
+      "exit_code": 0,
+      "output": "ungated.json",
+      "log": "ungated.txt",
+      "wall_seconds_functional_only": 12.935755849000998,
+      "binary_unchanged": true
+    },
+    {
+      "label": "gated",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/integrated-road-dash",
+        "--ragdoll-lab",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/physics/integrated-observer-passivity/gated.json"
+      ],
+      "exit_code": 0,
+      "output": "gated.json",
+      "log": "gated.txt",
+      "wall_seconds_functional_only": 13.937631180044264,
+      "binary_unchanged": true
+    }
+  ],
+  "rows_per_run": [
+    18,
+    18
+  ],
+  "excluded_timing_fields": [
+    "headless_wall_ms"
+  ],
+  "all_non_timing_fields_match": true,
+  "finite_all": true,
+  "status": "matched",
+  "field_names": [
+    "bodies",
+    "extra_solver_iterations",
+    "final_anchor_error_m",
+    "final_max_angular_radps",
+    "final_max_speed_mps",
+    "finite",
+    "fixed_executor",
+    "headless_wall_ms",
+    "initial_mass_kg",
+    "initial_mechanical_energy_j",
+    "initial_momentum_error",
+    "max_anchor_error_m",
+    "max_elbow_flex_rad",
+    "max_knee_flex_rad",
+    "max_limit_excess_rad",
+    "max_speed_mps",
+    "mode",
+    "peak_angular_part",
+    "peak_angular_radps",
+    "peak_mechanical_energy_j",
+    "peak_speed_part",
+    "physics_substeps",
+    "resting_ragdolls",
+    "scenario",
+    "simulated_seconds",
+    "sleeping_bodies"
+  ],
+  "finished_utc": "2026-12-03T15:48:23.442268+00:00"
+}

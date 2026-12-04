@@ -1,0 +1,207 @@
+{
+  "observed_utc": "2026-12-04T14:37:03.338823+00:00",
+  "head_sha": "fea84b951a9b0b6a916fe13c6d1b3586e1cd45ab",
+  "run_id": 47339281948,
+  "event": "pull_request",
+  "url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47339281948",
+  "status": "completed",
+  "conclusion": "success",
+  "successful_jobs": 10,
+  "failed_jobs": 0,
+  "actual_failed_tests": [],
+  "feature_jobs_passed": 8,
+  "platforms": [
+    {
+      "platform": "linux",
+      "job_id": 145062639201,
+      "default_app": {
+        "status": "ok",
+        "passed": 804,
+        "failed": 0,
+        "ignored": 4,
+        "seconds": 353.32,
+        "line": "2026-12-04T13:25:01.0792203Z test result: ok. 804 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 353.32s"
+      },
+      "offline_app": {
+        "status": "ok",
+        "passed": 771,
+        "failed": 0,
+        "ignored": 4,
+        "seconds": 329.46,
+        "line": "2026-12-04T13:46:32.2689587Z test result: ok. 771 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 329.46s"
+      },
+      "core": {
+        "status": "ok",
+        "passed": 235,
+        "failed": 0,
+        "ignored": 1,
+        "seconds": 0.11,
+        "line": "2026-12-04T13:25:01.9770587Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s"
+      },
+      "content": {
+        "status": "ok",
+        "passed": 74,
+        "failed": 0,
+        "ignored": 0,
+        "seconds": 0.44,
+        "line": "2026-12-04T13:25:01.8686220Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s"
+      },
+      "failed_tests": [],
+      "critical_actual_pass_lines": [
+        "2026-12-04T13:19:11.5020578Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+        "2026-12-04T13:19:17.3619418Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+        "2026-12-04T13:21:08.7542329Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-04T13:21:10.0723756Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-04T13:21:11.5486395Z test online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace ... ok",
+        "2026-12-04T13:41:04.9039358Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+        "2026-12-04T13:41:08.9813181Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+        "2026-12-04T13:42:55.9059431Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-04T13:42:57.4697935Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok"
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 298,
+        "reference_observations": 30
+      },
+      "raw_log": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/published-fea84-ci/linux.log",
+        "bytes": 439935,
+        "sha256": "235bbe0a3a494308fd981a1b94dba19db320e21c9bdbbccd277013fece906dba",
+        "representation": "decoded logs UTF8 bytes returned by connectedGitHub tool; originalCRLF/BOM retained"
+      },
+      "all_result_lines": [
+        "2026-12-04T13:25:01.0792203Z test result: ok. 804 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 353.32s",
+        "2026-12-04T13:25:01.2503514Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.2958442Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.3430479Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.3626547Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.3804486Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.4245276Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:01.8686220Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s",
+        "2026-12-04T13:25:01.9770587Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "2026-12-04T13:25:04.4491925Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:04.8098065Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:05.0128088Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:51.1619961Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s",
+        "2026-12-04T13:25:51.2696503Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "2026-12-04T13:25:51.6413674Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:25:51.8345768Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.7788073Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 807 filtered out; finished in 66.04s",
+        "2026-12-04T13:27:16.7915717Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.7993684Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.8074813Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.8166354Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.8251799Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:27:16.8329711Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.2689587Z test result: ok. 771 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 329.46s",
+        "2026-12-04T13:46:32.4344685Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.4774184Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.5182046Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.5345829Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.5666464Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:32.5742233Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:33.0442132Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+        "2026-12-04T13:46:33.1582699Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "2026-12-04T13:46:35.6345463Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:36.0081529Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:46:36.2033764Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "platform": "windows",
+      "job_id": 145062639588,
+      "default_app": {
+        "status": "ok",
+        "passed": 804,
+        "failed": 0,
+        "ignored": 4,
+        "seconds": 258.54,
+        "line": "2026-12-04T13:36:12.5110871Z test result: ok. 804 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 258.54s"
+      },
+      "offline_app": {
+        "status": "ok",
+        "passed": 771,
+        "failed": 0,
+        "ignored": 4,
+        "seconds": 251.08,
+        "line": "2026-12-04T14:00:57.4916754Z test result: ok. 771 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 251.08s"
+      },
+      "core": {
+        "status": "ok",
+        "passed": 235,
+        "failed": 0,
+        "ignored": 1,
+        "seconds": 0.08,
+        "line": "2026-12-04T13:36:13.2718137Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+      },
+      "content": {
+        "status": "ok",
+        "passed": 74,
+        "failed": 0,
+        "ignored": 0,
+        "seconds": 0.47,
+        "line": "2026-12-04T13:36:13.1791265Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s"
+      },
+      "failed_tests": [],
+      "critical_actual_pass_lines": [
+        "2026-12-04T13:31:55.3978537Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+        "2026-12-04T13:31:59.1584297Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+        "2026-12-04T13:33:04.3086557Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok",
+        "2026-12-04T13:33:05.8606272Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-04T13:33:15.6127348Z test online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace ... ok",
+        "2026-12-04T13:56:47.9211301Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok",
+        "2026-12-04T13:56:51.7026445Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok",
+        "2026-12-04T13:57:52.9447319Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok",
+        "2026-12-04T13:57:53.1814831Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok"
+      ],
+      "audit": {
+        "dependency_declarations": 576,
+        "runtime_asset_records": 298,
+        "reference_observations": 30
+      },
+      "raw_log": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/published-fea84-ci/windows.log",
+        "bytes": 420951,
+        "sha256": "bf8b2cc599c27618349e40841f2fa040942484d60565bbf2cce00cb68d96b733",
+        "representation": "decoded logs UTF8 bytes returned by connectedGitHub tool; originalCRLF/BOM retained"
+      },
+      "all_result_lines": [
+        "2026-12-04T13:36:12.5110871Z test result: ok. 804 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 258.54s",
+        "2026-12-04T13:36:12.5483609Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:12.6015497Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:12.6163767Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:12.6673376Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:12.6818900Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:12.6967286Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:13.1791265Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s",
+        "2026-12-04T13:36:13.2718137Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "2026-12-04T13:36:16.1598062Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:16.5865922Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:36:16.8106717Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:37:22.4999263Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+        "2026-12-04T13:37:22.5926502Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "2026-12-04T13:37:23.0112673Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T13:37:23.2303778Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.4916754Z test result: ok. 771 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 251.08s",
+        "2026-12-04T14:00:57.5685430Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.5845664Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.6396002Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.6544408Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.7041679Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:57.7565598Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:00:58.3335227Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s",
+        "2026-12-04T14:00:58.4249217Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "2026-12-04T14:01:01.3035491Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:01:01.7337038Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-04T14:01:01.9581661Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "Published fea84/D0 software only, not newerc801/DHT test-only correction source.",
+    "The original250ms DHT test passes on both platforms here; previous8512failure staysfailed and itscause unproved. This is not evidence new2s candidate repairedthatWindowsfailure.",
+    "Windows/Linux compile/test/audit evidence, not actualWindowsGPUhardware/input/audio orhuman/performance approval.",
+    "Linuxsoak step passes; Windowssoak step isexplicitlyskipped.",
+    "No remoteissue/PR/project mutation ornewclosure byCIcuration."
+  ]
+}

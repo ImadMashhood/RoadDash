@@ -1,0 +1,43 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "verification::actor_contacts::tests::",
+    "--",
+    "--nocapture"
+  ],
+  "matching_tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "log": "query-warmup-isolation-focused.txt",
+  "log_sha256": "d8fb2d03b237ed988431770bf955ea52ab578b6e05903f031b1075865b1cf5d5",
+  "shared_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 0.050000001,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 0,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 3,
+    "requested_fixed_elapsed": 0.033333334,
+    "requested_sim_tick": 0
+  },
+  "verified": [
+    "actual Hills/CitySlice geometry and production Dynamic bike at original1200 setup",
+    "live foreign bike blocks preflight",
+    "ECS-despawned backend ghost still blocks before normal sync",
+    "ordinary adapter removal clears backend handles and original preflight accepts",
+    "fresh Garage registered-ground query miss reproduced",
+    "shared normal Countdown warm-up starts exactly once",
+    "zero-fixed-tick render stays unready without resetting Countdown",
+    "completed active fixed step accepts identical path and original1.35m guard"
+  ],
+  "native_rerun": false,
+  "limits": "Focused headless fixture lifecycle checks only. No production clock/physics/policy/geometry change, no wider support ray, candidate relocation or manual backend refresh. e088 native failure remains preserved."
+}

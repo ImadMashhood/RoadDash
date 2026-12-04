@@ -1,0 +1,182 @@
+{
+  "status": "FAILED_NATIVE_RETAINED",
+  "source_commit": "1f80ac00",
+  "raw_report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-animal-registered-mount-default-native/captures/animal-native-pilot.json",
+    "sha256": "2307b3954836d50451a06eddd83f18014400f813aea7d55d51b50a8a089f812b",
+    "bytes": 1779323
+  },
+  "observations": {
+    "errors": [],
+    "finite": true,
+    "real_pair_observed": 146,
+    "actual_live_fullbody_static_checks": 28,
+    "independent_continuous_probe_hits": 0,
+    "independent_pre_response_solver_confirmed_probe_hits": 0,
+    "independent_contact_outcome": false,
+    "independent_cleanup_outcome": true,
+    "independent_recovery_outcome": true,
+    "separate_physical_batches": true,
+    "original_part_entities_retired": true,
+    "restored_root_and_child_colliders_valid": true
+  },
+  "registered_batch_counts": {
+    "animal": 10,
+    "cowboy": 16
+  },
+  "first_pre_response_proof": {
+    "a_angular_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "a_backend": {
+      "contact_skin": 0.0,
+      "soft_ccd_prediction": 0.0
+    },
+    "a_entity": 4294954258,
+    "a_linear_velocity": [
+      0.014648436568677425,
+      -0.0036621091421693563,
+      0.0
+    ],
+    "a_predicted": {
+      "position": [
+        -557.5653686523438,
+        69.99494171142578,
+        4933.18212890625
+      ],
+      "rotation": [
+        0.0,
+        0.7450712323188782,
+        0.0,
+        -0.6669849157333374
+      ]
+    },
+    "a_previous": {
+      "position": [
+        -557.5656127929688,
+        69.99500274658203,
+        4933.18212890625
+      ],
+      "rotation": [
+        0.0,
+        0.7450712323188782,
+        0.0,
+        -0.6669849157333374
+      ]
+    },
+    "actual_pair": {
+      "active": true,
+      "actual_pair": true,
+      "matched_solver_points": [
+        {
+          "contact_id": 2,
+          "geometric_distance": 0.008428562432527542,
+          "positive_finite": false,
+          "same_geometric_point_normal_impulse": 0.0,
+          "solver_distance": 0.008428562432527542
+        },
+        {
+          "contact_id": 3,
+          "geometric_distance": 0.009184849448502064,
+          "positive_finite": false,
+          "same_geometric_point_normal_impulse": 0.0,
+          "solver_distance": 0.009184849448502064
+        },
+        {
+          "contact_id": 1,
+          "geometric_distance": 0.015941543504595757,
+          "positive_finite": false,
+          "same_geometric_point_normal_impulse": 0.0,
+          "solver_distance": 0.015941543504595757
+        }
+      ]
+    },
+    "b_angular_velocity": [
+      -6.943469799125523e-08,
+      1.972531284640902e-18,
+      -4.699565181454091e-09
+    ],
+    "b_backend": {
+      "contact_skin": 0.0,
+      "soft_ccd_prediction": 0.0
+    },
+    "b_entity": 4294951946,
+    "b_linear_velocity": [
+      -1.7820076942443848,
+      0.057707492262125015,
+      16.04851722717285
+    ],
+    "b_predicted": {
+      "position": [
+        -557.7418823242188,
+        70.02391815185547,
+        4931.9462890625
+      ],
+      "rotation": [
+        2.87808510357479e-09,
+        -0.05526473745703697,
+        8.354952840683438e-11,
+        0.998471736907959
+      ]
+    },
+    "b_previous": {
+      "position": [
+        -557.712158203125,
+        70.02295684814453,
+        4931.6787109375
+      ],
+      "rotation": [
+        3.457987673982643e-09,
+        -0.05526473745703697,
+        9.067530060136164e-11,
+        0.998471736907959
+      ]
+    },
+    "canonical_prediction_distance": 0.019999999552965164,
+    "counterfactual_not_executed_motion": true,
+    "current_tick": 146,
+    "fixed_dt": 0.01666666753590107,
+    "frozen_child_binding_scope": "actual prior collider shape; no continuous child gait claim",
+    "geometry": {
+      "actual_root_interval_lower_m": -0.00842116866260767,
+      "actual_root_interval_upper_m": 0.0,
+      "continuous_shape_hit": true,
+      "shape_binding": "original backend aggregate including initial child bindings; live articulation is checked separately"
+    },
+    "independent_predicted_full_shape_hit": true,
+    "no_added_margin_or_injected_contact": true,
+    "previous_tick": 145,
+    "same_actual_pair_positive_solver_impulse": false,
+    "source": "one-step unconstrained prediction from previous ACTUAL backend poses/velocities; independent geometry plus same-current-pair solver impulse"
+  },
+  "image_review": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-animal-registered-mount-default-native/captures/00-pre-contact.png",
+      "sha256": "7ca0f8ad822aac198132f6d83b00d0302af1870afb7814a89c23b2ba66dadfa4",
+      "reviewed_by_agent": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-animal-registered-mount-default-native/captures/01-separated-physical-bodies.png",
+      "sha256": "a2974b1dbbf91f22fc9821472bcc72ac0d9963c3080e26e375264f8559b3da2d",
+      "reviewed_by_agent": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-animal-registered-mount-default-native/captures/02-rider-recovered.png",
+      "sha256": "7f5f32dec34a30957d710bc65a71268d5a4dbf910575e6835fba83be530966b3",
+      "reviewed_by_agent": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-animal-registered-mount-default-native/captures/03-natural-animal-restoration.png",
+      "sha256": "20d21fbd0b39f2b0dbb9ac308977b6ec125ead95e492a3eeee5b798046c333d2",
+      "reviewed_by_agent": true
+    }
+  ],
+  "limits": [
+    "The live checker and lifecycle subchecks pass, but overall contact acceptance remains false.",
+    "Independent full-shape prediction hits; actual pair has finite positive gaps inside canonical0.02m prediction distance, with zero per-point impulses.",
+    "No retrospective pass or CCD causal claim; revised corroboration requires separate validation.",
+    "Placeholder quadruped rendering remains; no human art/feel/performance approval."
+  ]
+}

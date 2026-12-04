@@ -1,0 +1,8 @@
+
+running 3 tests
+test game::racer_ai_survey::authority_digest::tests::duplicate_ids_and_nonfinite_fields_are_reported ... ok
+test game::racer_ai_survey::authority_digest::tests::ordering_is_canonical_but_pose_and_input_changes_are_visible ... ok
+test game::racer_ai_survey::authority_digest::tests::fixed_post_observer_reads_completed_tick_without_mutating_body ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 617 filtered out; finished in 0.00s
+

@@ -1,0 +1,23 @@
+{
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/23-river-deck-overview-00.png",
+      "bytes": 1191835,
+      "sha256": "f553beb95256769e92bfaa4367fa7f92a74048da524e829bda2577677a1c9e67",
+      "reviewer": "root",
+      "actually_viewed": true,
+      "observation": "Broad water intersects both canyon banks well below the visible bridge deck. Source and no-extra-support controls establish collision/fall behavior independently."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/24-river-under-bridge-00.png",
+      "bytes": 849624,
+      "sha256": "c0bdc60514efb00bb5ef15036a3c7d6e2a5362b6a802669a45487e4b4e2748da",
+      "reviewer": "root",
+      "actually_viewed": true,
+      "observation": "Bridge underside is clearly overhead; canyon walls and sky visible. Water is outside this upward camera image; actual above-water/below-deck location comes from runtime camera and tested geometry."
+    }
+  ],
+  "human_art_approval": false,
+  "performance_claim": false,
+  "overall_survey_passed": false
+}

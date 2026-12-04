@@ -1,0 +1,36 @@
+{
+  "production_files": {
+    "src/game.rs": {
+      "base_sha256": "1ad04b24c91cd859f2ef7d89862018c0d4a5d5b031730b9f27a56621d7e8f5f1",
+      "candidate_sha256": "fe6ce7c0dfe665b32656afa03f0d9649f75ff00f431011bc310e9de8189470ca"
+    },
+    "src/game/driving.rs": {
+      "base_sha256": "139a82366da681f4d89dd8b1dc9f3c4b0b10223f8153929c0a333cd3afb1bb42",
+      "candidate_sha256": "95406a3ff40074982d2941801327116d5d1c46a1d3382b89006ed7ba43d9534b"
+    },
+    "src/game/oriented_escape.rs": {
+      "base_sha256": null,
+      "candidate_sha256": "d569e1cccfbebdfc20d020db23570645d4b27e41f4773fb217d048cd51492a3a"
+    },
+    "crates/rr_core/src/escape.rs": {
+      "base_sha256": "0e08714f150e809d74924d2470f923082162844d5b475e4a4a0a33336f1efe3c",
+      "candidate_sha256": "681e939025331b4e562bca2181939d4acbc798d5047ccbc8d37e5c2bbec24202"
+    },
+    "crates/rr_core/src/escape/oriented.rs": {
+      "base_sha256": null,
+      "candidate_sha256": "3fdf7633b0104cc7105dd957551b25855b2d1805d42e657ee7e94f3e174562e5"
+    }
+  },
+  "production_patch_sha256": "e098e18ab8ab5226bd61d7ee047cec8867da6f5b73ab284711e0565190bcabde",
+  "source_base_main": "8f12e67c05d670e6ecabc62bb6486225e4a809c0203f8e7728624a5568cd884b",
+  "tested_simple_candidate": "75fadee3ca47eb8177d72e38204e00ea8fecef74f5fbadc40f6003c4e4c9cced",
+  "tested_query_and_action_equivalence": {
+    "guard_shape": true,
+    "motion_clear": true,
+    "positive_obstruction": true,
+    "angle": true,
+    "supports": true,
+    "admission_tail_from_original_chord_through_handoff": true
+  },
+  "status": "PRIVATE packaging cleanup + explicit active-query-loss handling + new focused tests UNCOMPILED/UNRUN; no main edits. Prior physical/26regression proof applies to immutable attempt08-10 source only."
+}

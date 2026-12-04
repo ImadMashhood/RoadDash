@@ -1,0 +1,57 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0061]: this function takes 9 arguments but 8 arguments were supplied
+   --> src/game/crossing_walkers_tests.rs:287:17
+    |
+287 |                 crate::world_gen::hills::city_slice::spawn(
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+294 |                     &art,
+    |                     ---- argument #7 of type `std::option::Option<&bevy::bevy_asset::AssetServer>` is missing
+    |
+note: function defined here
+   --> src/world_gen/hills/city_slice.rs:274:8
+    |
+274 | pub fn spawn(
+    |        ^^^^^
+...
+281 |     server: Option<&AssetServer>,
+    |     ----------------------------
+help: provide the argument
+    |
+287 |                 crate::world_gen::hills::city_slice::spawn(
+...
+293 |                     None,
+294 ~                     /* std::option::Option<&bevy::bevy_asset::AssetServer> */,
+295 ~                     &art,
+    |
+
+error: type `game::crossing_walkers::History` is more private than the item `game::driving::drive`
+   --> src/game/driving.rs:10:1
+    |
+ 10 | / pub fn drive(
+ 11 | |     time: Res<Time<Fixed>>,
+ 12 | |     mut frame: ResMut<super::racing::DriveFrame>,
+ 13 | |     mut controls: ResMut<Controls>,
+...   |
+126 | |     ),
+127 | | ) {
+    | |_^ function `game::driving::drive` is reachable at visibility `pub`
+    |
+note: but type `game::crossing_walkers::History` is only usable at visibility `pub(in crate::game)`
+   --> src/game/crossing_walkers.rs:29:1
+    |
+ 29 | pub(super) struct History {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `-D private-interfaces` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(private_interfaces)]`
+
+error: type `game::crossing_walkers::History` is private
+   --> src/runtime/gameplay.rs:112:38
+    |
+112 |         app.add_systems(FixedUpdate, game::drive.in_set(game::DriveSet::Racers));
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ private type
+
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `road-dash` (lib test) due to 1 previous error

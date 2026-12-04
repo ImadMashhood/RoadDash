@@ -182,6 +182,7 @@ pub struct Rider {
     pub progress: f32,
     pub lane: f32,
     pub speed: f32,
+    /// Temporary balance percentage; legacy field name retained for compatibility.
     pub health: f32,
     pub race_health: rr_core::race::RaceHealth,
     pub wasted: Option<rr_core::race::WasteCause>,
@@ -236,6 +237,14 @@ impl Rider {
         }
     }
 
+    pub fn conditions(&self) -> rr_core::crash_thresholds::Conditions {
+        rr_core::crash_thresholds::Conditions {
+            balance: self.health,
+            fight_stamina: self.fight_stamina,
+            bike_durability: self.race_health.bike,
+            rider_condition: self.race_health.rider,
+        }
+    }
     pub fn racing(&self) -> bool {
         self.finished.is_none() && self.wasted.is_none()
     }
@@ -376,7 +385,7 @@ fn hills_car_start(index: usize) -> Option<f32> {
         0 => Some(350.),  // follows the 450 m semi
         3 => Some(2650.), // follows the 2750 m tractor
         i if (HILLS_HEAVY_END..HILLS_HEAVY_END + HILLS_OPENING_CARS).contains(&i) => {
-            Some(500. + (i - HILLS_HEAVY_END) as f32 * 70.)
+            Some([880., 80., 920., 960., 150., 1000.][i - HILLS_HEAVY_END])
         }
         _ => None,
     }
@@ -394,23 +403,17 @@ fn assign_roster(rider: &mut Rider, track: &Track, content: &GameContent, select
     }
 }
 
-pub fn setup_race(
-    mut commands: Commands,
-    art: Res<Art>,
-    track: Res<Track>,
-    content: Res<GameContent>,
-) {
+/// Authoritative roster startup; it needs authored content and terrain, never GPU assets.
+pub fn setup_racers(mut commands: Commands, track: Res<Track>, content: Res<GameContent>) {
+    spawn_racers(&mut commands, &track, &content);
+}
+fn spawn_racers(commands: &mut Commands, track: &Track, content: &GameContent) {
     commands.insert_resource(Profile::load());
     for id in 0..NAMES.len() {
         let mut rider = Rider::new(id);
-        assign_roster(&mut rider, &track, &content, 0);
+        assign_roster(&mut rider, track, content, 0);
         let (p, q) = track.sample_route(rider.route, rider.progress, rider.lane);
-        let root = world::bike(
-            &mut commands,
-            &art,
-            content.0.riders[id].palette_index,
-            true,
-        );
+        let root = crate::actors::bike(commands, content.0.riders[id].palette_index, true);
         let character = &content.0.riders[rider.roster_slot];
         commands.entity(root).insert((
             rider,
@@ -422,6 +425,10 @@ pub fn setup_race(
             },
         ));
     }
+}
+
+pub fn setup_race(mut commands: Commands, track: Res<Track>, content: Res<GameContent>) {
+    spawn_racers(&mut commands, &track, &content);
     let car_count = if track.is_hills() {
         HILLS_HEAVY_END + HILLS_OPENING_CARS
     } else {
@@ -514,58 +521,89 @@ pub fn setup_race(
             ))
             .id();
         if let Some((kind, _)) = heavy {
-            crate::heavy_traffic::spawn(&mut commands, &art, root, kind, i);
-            continue;
-        }
-        if let Some(props) = &art.props {
-            let visual = props.vehicle(&mut commands, i);
+            crate::heavy_traffic::spawn_physical(&mut commands, root, kind, i);
+        } else {
+            let stock = Collider::compound(vec![(
+                Vec3::new(0., 0.95, 0.),
+                Quat::IDENTITY,
+                Collider::cuboid(0.95, 0.9, 1.95),
+            )]);
+            commands.entity(root).insert((
+                crate::vehicle_profiles::traffic_collider(
+                    crate::vehicle_profiles::traffic_model_id(i),
+                    stock,
+                ),
+                crate::actors::PendingTraffic {
+                    index: i,
+                    heavy: None,
+                },
+            ));
             if crate::props::vehicle_is_pickup(i) {
                 commands.entity(root).insert(crate::sound::PickupEngine);
             }
-            crate::runtime::attach_visuals(&mut commands, root, &[visual]);
-            continue;
         }
-        let mut parts = vec![];
-        for (p, s, mat) in [
-            (
-                Vec3::new(0.0, 0.70, 0.0),
-                Vec3::new(1.85, 0.65, 3.8),
-                art.colors[(i + 2) % 8].clone(),
-            ),
-            (
-                Vec3::new(0.0, 1.25, -0.18),
-                Vec3::new(1.62, 0.65, 1.9),
-                art.dark.clone(),
-            ),
-            (
-                Vec3::new(0.0, 0.8, 1.91),
-                Vec3::new(1.4, 0.16, 0.05),
-                art.white.clone(),
-            ),
-        ] {
+    }
+}
+
+pub(crate) fn attach_traffic(
+    commands: &mut Commands,
+    art: &Art,
+    root: Entity,
+    i: usize,
+    heavy: Option<crate::heavy_traffic::Kind>,
+) {
+    if let Some(kind) = heavy {
+        crate::heavy_traffic::attach(commands, art, root, kind, i);
+        return;
+    }
+    if let Some(props) = &art.props {
+        let visual = props.vehicle(commands, i);
+        crate::runtime::attach_visuals(commands, root, &[visual]);
+        return;
+    }
+    let mut parts = vec![];
+    for (p, s, mat) in [
+        (
+            Vec3::new(0.0, 0.70, 0.0),
+            Vec3::new(1.85, 0.65, 3.8),
+            art.colors[(i + 2) % 8].clone(),
+        ),
+        (
+            Vec3::new(0.0, 1.25, -0.18),
+            Vec3::new(1.62, 0.65, 1.9),
+            art.dark.clone(),
+        ),
+        (
+            Vec3::new(0.0, 0.8, 1.91),
+            Vec3::new(1.4, 0.16, 0.05),
+            art.white.clone(),
+        ),
+    ] {
+        parts.push(world::part(
+            commands,
+            art.cube.clone(),
+            mat,
+            p,
+            s,
+            Quat::IDENTITY,
+        ));
+    }
+    for x in [-0.94, 0.94] {
+        for z in [-1.15, 1.15] {
             parts.push(world::part(
-                &mut commands,
-                art.cube.clone(),
-                mat,
-                p,
-                s,
-                Quat::IDENTITY,
+                commands,
+                art.wheel.clone(),
+                art.dark.clone(),
+                Vec3::new(x, 0.4, z),
+                Vec3::ONE,
+                Quat::from_rotation_z(std::f32::consts::FRAC_PI_2),
             ));
         }
-        for x in [-0.94, 0.94] {
-            for z in [-1.15, 1.15] {
-                parts.push(world::part(
-                    &mut commands,
-                    art.wheel.clone(),
-                    art.dark.clone(),
-                    Vec3::new(x, 0.4, z),
-                    Vec3::ONE,
-                    Quat::from_rotation_z(std::f32::consts::FRAC_PI_2),
-                ));
-            }
-        }
-        crate::runtime::attach_visuals(&mut commands, root, &parts);
     }
+    crate::runtime::attach_visuals(commands, root, &parts);
+}
+
+pub fn setup_camera(mut commands: Commands, track: Res<Track>) {
     let spawn = &track.definition.spawns[0];
     let (p, q) = track.sample(track.grid_station(spawn.distance), spawn.lane);
     commands.spawn((
@@ -671,6 +709,7 @@ pub fn input(
     let restart = std::mem::take(&mut controls.restart)
         && matches!(race.phase, Phase::Racing | Phase::Paused | Phase::Finished);
     if start || restart {
+        commands.queue(crate::authority::begin_race);
         grid_weapons.roll(
             riders
                 .iter()
@@ -777,2107 +816,19 @@ pub fn input(
     }
 }
 
-#[allow(clippy::too_many_arguments, clippy::type_complexity)]
-pub fn drive(
-    time: Res<Time<Fixed>>,
-    mut controls: ResMut<Controls>,
-    track: Res<Track>,
-    art: Res<Art>,
-    mut race: ResMut<Race>,
-    mut riders: Query<
-        (
-            Entity,
-            &mut Rider,
-            &mut Recovery,
-            &mut Transform,
-            &mut Visibility,
-        ),
-        Without<Traffic>,
-    >,
-    mut traffic: Query<
-        (
-            Entity,
-            &mut Traffic,
-            &mut Transform,
-            &mut TrafficYield,
-            Option<&ColliderDisabled>,
-        ),
-        Without<Rider>,
-    >,
-    mut commands: Commands,
-    mut profile: ResMut<Profile>,
-    (
-        content,
-        persistence,
-        adapter,
-        handling,
-        weapons,
-        network_inputs,
-        mut civilian_scratch,
-        mut civilian_timings,
-        strike_timings,
-        work,
-        mut hills_corridors,
-        clock,
-        mut metrics,
-    ): (
-        Res<GameContent>,
-        Res<Persistence>,
-        Res<crate::vehicle::VehiclePhysicsAdapter>,
-        Res<crate::vehicle::Tuning>,
-        Res<crate::weapons::WeaponRules>,
-        Option<Res<crate::online::AuthorityInputs>>,
-        Local<(
-            Vec<rr_core::civilian::Vehicle>,
-            Vec<rr_core::civilian::Vehicle>,
-        )>,
-        Option<ResMut<civilian_survey::PlanningTimings>>,
-        Res<crate::combat::StrikeTimings>,
-        Local<crate::ai_work::Work>,
-        Local<Option<crate::ai_work::HillsCorridors>>,
-        Res<crate::runtime::SimulationClock>,
-        Option<ResMut<crate::diagnostics::Metrics>>,
-    ),
-    police: Res<crate::police::Police>,
-    mut physics: Query<&mut RapierConfiguration>,
-    mut audio: MessageWriter<AudioCue>,
-    context: ReadRapierContext,
-    (ground, owned, poses, shapes, crossing_cars, names, soft_targets): (
-        Query<(), With<world::Ground>>,
-        Query<&recovery::OwnedBody>,
-        Query<&GlobalTransform>,
-        Query<&Collider>,
-        Query<
-            (
-                &Transform,
-                Option<&crate::environment::Patrol>,
-                Option<&Velocity>,
-                Option<&crate::world_gen::metropolis::Crossing>,
-                Option<&ColliderDisabled>,
-                Has<crate::world_gen::hills::wildlife::CrossingCow>,
-            ),
-            (
-                Or<(
-                    With<crate::environment::CrossTraffic>,
-                    With<crate::world_gen::hills::wildlife::CrossingCow>,
-                )>,
-                Without<Traffic>,
-                Without<Rider>,
-            ),
-        >,
-        Query<&Name>,
-        recovery::RideOverTargets,
-    ),
-    (mut swept, mut attacks): (
-        MessageWriter<recovery::SweptContact>,
-        MessageWriter<crate::combat::AttackIntent>,
-    ),
-) {
-    // Physics has its own clock: pause debris together with the race.
-    for mut config in &mut physics {
-        config.physics_pipeline_active =
-            !matches!(race.phase, Phase::Paused | Phase::Garage | Phase::Finished);
-    }
-    if race.phase == Phase::Paused || race.phase == Phase::Finished {
-        return;
-    }
-    let drive_started = std::time::Instant::now();
-    work.begin_tick();
-    let dt = time.delta_secs();
-    let dynamic = *adapter == crate::vehicle::VehiclePhysicsAdapter::Dynamic;
-    let player_intent = controls.buffer.held;
-    let player_attack = controls.buffer.take_attack();
-    let tuning = &content.0.bikes[0];
-    if race.phase == Phase::Countdown {
-        race.countdown -= dt;
-        if race.countdown <= 0.0 {
-            race.phase = Phase::Racing;
-            race.message = "GO / MAKE IT COUNT".into();
-            race.message_time = 2.0;
-        }
-    }
-    let active = race.phase == Phase::Racing;
-    if active {
-        race.elapsed += dt;
-    }
-    race.message_time = (race.message_time - dt).max(0.0);
-    race.shake = (race.shake - dt * 2.0).max(0.0);
-    // One broad-phase envelope for the field. Segments outside it still receive
-    // the original exact sweep, including on split routes and unusual tracks.
-    if track.is_hills() && (hills_corridors.is_none() || track.is_changed()) {
-        *hills_corridors = Some(crate::ai_work::HillsCorridors::bake(&track));
-    }
-    let scan_bounds = active
-        .then(|| {
-            riders.iter().fold(
-                None,
-                |bounds: Option<(Vec3, Vec3)>, (_, rider, recovery, pose, _)| {
-                    if rider.human_controlled()
-                        || !rider.racing()
-                        || recovery.stage != RecoveryStage::Riding
-                    {
-                        return bounds;
-                    }
-                    let reach = Vec3::new(1., 0.5, 1.) * (rider.speed.max(4.) * 12. + 26.);
-                    let min = pose.translation - reach;
-                    let max = pose.translation + reach;
-                    Some(bounds.map_or((min, max), |(lo, hi)| (lo.min(min), hi.max(max))))
-                },
-            )
-        })
-        .flatten()
-        .map(|(min, max)| bevy::shape::Aabb3d {
-            min: min.into(),
-            max: max.into(),
-        });
-    let snapshots: Vec<(Entity, usize, f32, f32, f32, bool, bool)> = riders
-        .iter()
-        .map(|(e, r, _, _, _)| {
-            (
-                e,
-                r.id,
-                r.progress,
-                r.lane,
-                r.speed,
-                r.crashed > 0.0 || r.wasted.is_some(),
-                r.finished.is_some(),
-            )
-        })
-        .collect();
-    let rider_frames: std::collections::BTreeMap<_, _> = riders
-        .iter()
-        .map(|(_, r, _, _, _)| {
-            let (_, road) = track.sample_route(r.route, r.progress, r.lane);
-            let forward_speed = r.motion_velocity.dot(road * Vec3::Z);
-            // Contact-solver drift on an otherwise parked bike is not oncoming
-            // traffic. Preserve the sign of meaningful reverse motion.
-            let forward_speed = rr_core::traffic_avoidance::rider_forward_speed(forward_speed);
-            (
-                r.id,
-                (
-                    r.route,
-                    r.motion_velocity.dot(road * Vec3::NEG_X),
-                    forward_speed,
-                    r.finished.is_some(),
-                ),
-            )
-        })
-        .collect();
-    let targets: Vec<_> = riders
-        .iter()
-        .filter(|(_, r, state, _, _)| {
-            r.racing() || (r.finished.is_some() && state.stage == RecoveryStage::Riding)
-        })
-        .map(|(_, r, state, t, _)| {
-            let downed = state.stage != RecoveryStage::Riding;
-            let (progress, lane, _) = if downed {
-                track.project_route(
-                    r.route,
-                    state
-                        .runner
-                        .or(state.torso)
-                        .and_then(|e| poses.get(e).ok())
-                        .map_or(t.translation, GlobalTransform::translation),
-                    r.progress,
-                )
-            } else {
-                (r.progress, r.lane, 0.0)
-            };
-            rr_core::pursuit::Target {
-                id: r.id,
-                progress,
-                lane,
-                speed: r.speed,
-                downed,
-            }
-        })
-        .collect();
-    let player_progress = snapshots.iter().find(|s| s.1 == 0).map_or(0.0, |s| s.2);
+mod crossing_walkers;
+mod driving;
+mod oriented_escape;
+mod racer_perception;
+mod racing;
+mod traffic_driving;
+pub use driving::drive;
+pub use racer_perception::RacerPerceptionPlugin;
+pub use racing::{DriveFrame, DriveSet};
+pub(crate) use racing::{adjudicate as adjudicate_race, begin_step as begin_drive_step};
+pub(crate) use traffic_driving::drive as drive_traffic;
 
-    // Resolve world geometry and route frames once for the whole rider field.
-    let local_flow = ai_uses_local_flow(&track);
-    let traffic_snapshot: Vec<_> = if active {
-        traffic
-            .iter()
-            .map(|(entity, car, body, yielding, _)| {
-                let default_bounds = (Vec3::ZERO, Vec3::new(0.95, 0.9, 1.95));
-                let (center, half) = if local_flow {
-                    shapes.get(entity).map_or(default_bounds, |shape| {
-                        let (lo, hi) = recovery::collider_bounds(&Transform::IDENTITY, shape);
-                        ((lo + hi) * 0.5, (hi - lo) * 0.5)
-                    })
-                } else {
-                    default_bounds
-                };
-                let longitudinal_offset = if center.z.abs() > 0.001 {
-                    let road_forward =
-                        track.sample_route(car.route, car.progress, car.lane).1 * Vec3::Z;
-                    center.z
-                        * if (body.rotation * Vec3::Z).dot(road_forward) >= 0. {
-                            1.
-                        } else {
-                            -1.
-                        }
-                } else {
-                    0.
-                };
-                let proxy = rr_core::traffic_avoidance::Car {
-                    gap: 0.,
-                    lane: track.lane_at(car.route, car.progress, body.transform_point(center))
-                        - track.street_offset(car.route, car.progress),
-                    speed: car.speed,
-                    lateral_speed: yielding.lateral_speed,
-                    lateral_goal: yielding.lateral_goal,
-                    half_width: half.x,
-                    half_length: half.z,
-                };
-                (car.route, car.progress, longitudinal_offset, proxy)
-            })
-            .collect()
-    } else {
-        Vec::new()
-    };
-    let crossing_snapshot: Vec<_> = if active {
-        crossing_cars
-            .iter()
-            .map(|(pose, path, velocity, crossing, disabled, cattle)| {
-                let world_velocity = if crossing.is_some() {
-                    // The city crossing mover reports its actual displacement during a yield.
-                    velocity.map_or(Vec3::ZERO, |v| v.linear)
-                } else if disabled.is_some() {
-                    Vec3::ZERO
-                } else if let Some(path) = path {
-                    let phase =
-                        (race.elapsed * path.speed / path.extent + path.phase).rem_euclid(4.);
-                    path.axis * path.speed * if path.one_way || phase < 2. { 1. } else { -1. }
-                } else {
-                    velocity.map_or(Vec3::ZERO, |v| v.linear)
-                };
-                let half = if cattle {
-                    Vec2::new(1.1, 0.5)
-                } else {
-                    Vec2::new(0.95, 1.95)
-                };
-                (*pose, world_velocity, half)
-            })
-            .collect()
-    } else {
-        Vec::new()
-    };
-
-    let mut escape_budget = 1usize;
-    let mut crossings = Vec::new();
-    for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
-        if !r.racing() {
-            if active && !dynamic && r.finished.is_some() && recovery.stage == RecoveryStage::Riding
-            {
-                let speed = r.speed;
-                r.speed = (speed - crate::vehicle::FINISH_BRAKE_MPS2 * dt).max(0.);
-                if speed > 0. {
-                    let step = speed * dt;
-                    let station = if track.definition.closed {
-                        r.progress + step
-                    } else {
-                        (r.progress + step).min(track.length)
-                    };
-                    let (destination, heading) = track.sample_route(r.route, station, r.lane);
-                    let delta = destination - transform.translation;
-                    r.motion_velocity = heading * Vec3::Z * speed;
-                    let contact = context.single().ok().and_then(|ctx| {
-                        let relevant = |other, _: &bevy_rapier3d::rapier::geometry::Collider| {
-                            !ground.contains(other)
-                                && !soft_targets.contains(entity, other)
-                                && !owned.get(other).is_ok_and(|body| body.owner == entity)
-                        };
-                        ctx.cast_shape(
-                            transform.translation + Vec3::Y * 0.85,
-                            transform.rotation,
-                            delta,
-                            &bevy_rapier3d::parry::shape::Cuboid::new(Vec3::new(0.38, 0.65, 1.12)),
-                            ShapeCastOptions {
-                                max_time_of_impact: 1.,
-                                stop_at_penetration: false,
-                                ..default()
-                            },
-                            QueryFilter::exclude_dynamic()
-                                .exclude_rigid_body(entity)
-                                .exclude_sensors()
-                                .predicate(&relevant),
-                        )
-                    });
-                    if let Some((other, hit)) = contact {
-                        transform.translation += delta * hit.time_of_impact.clamp(0., 1.);
-                        (r.progress, r.lane, _) =
-                            track.project_route(r.route, transform.translation, r.progress);
-                        r.speed = 0.;
-                        swept.write(recovery::SweptContact(entity, other));
-                    } else {
-                        transform.translation = destination;
-                        transform.rotation = heading;
-                        r.progress = station;
-                    }
-                } else {
-                    r.motion_velocity = Vec3::ZERO;
-                }
-            }
-            continue;
-        }
-        if recovery.stage != RecoveryStage::Riding {
-            r.ai_held_plan = None;
-            *visibility = Visibility::Hidden;
-            continue;
-        }
-        *visibility = Visibility::Visible;
-        let previous_progress = r.progress;
-        let previous_position = transform.translation;
-        let mut suspended_bridge_pose = None;
-        if active {
-            r.immunity = (r.immunity - dt).max(0.0);
-            r.impact_cooldown = (r.impact_cooldown - dt).max(0.0);
-            if r.hop_height > 0.0 || r.hop_velocity > 0.0 {
-                r.hop_velocity -= 9.81 * dt;
-                r.hop_height += r.hop_velocity * dt;
-                if r.hop_height <= 0.0 {
-                    r.hop_height = 0.0;
-                    if r.hop_velocity < -2.0 {
-                        r.hop_velocity *= -0.32;
-                    } else {
-                        r.hop_velocity = 0.0;
-                    }
-                    audio.write(AudioCue::new(Cue::Land, transform.translation));
-                }
-            }
-            r.attack = (r.attack - dt).max(0.0);
-            let is_player = r.human_controlled();
-            let remote_input = network_inputs.as_ref().and_then(|n| n.get(r.id));
-            let player_intent = remote_input.map_or(player_intent, |i| i.vehicle);
-            let player_attack = remote_input.map_or(player_attack, |i| i.attack);
-            let police_goal = r
-                .police
-                .then(|| police.drive_goal(&r, &track, tuning.top_speed_mps));
-            let profile = r.ai_profile;
-            r.combat_mind.tick(dt);
-            let character = rr_core::cast::character(r.id);
-            // Use the capped bike class before applying roster pace, preserving
-            // the speed difference needed to earn an overtake or close a fight.
-            let bike_top = if is_player || r.police {
-                tuning.top_speed_mps
-            } else {
-                race.rival_difficulty.bike_ceiling(tuning.top_speed_mps)
-            };
-            let race_pace = profile.race_pace(bike_top) * character.map_or(1., |c| c.pace);
-            rr_core::pursuit::calm(&mut r.relationships, profile, dt);
-            r.fight_stamina = (r.fight_stamina + 120.0 * dt).min(profile.stamina);
-            let me = rr_core::pursuit::Target {
-                id: r.id,
-                progress: r.progress,
-                lane: r.lane,
-                speed: r.speed,
-                downed: false,
-            };
-            let mut eligible = [me; NAMES.len() + 1];
-            let mut eligible_count = 0;
-            for t in &targets {
-                if track.same_corridor(
-                    r.route,
-                    r.progress,
-                    rider_frames.get(&t.id).map_or(0, |frame| frame.0),
-                    t.progress,
-                ) && eligible_count < eligible.len()
-                {
-                    eligible[eligible_count] = *t;
-                    eligible_count += 1;
-                }
-            }
-            // Combat distances use one carriageway frame even through offset
-            // city bends; traffic proxies below retain their original stations.
-            let mut combat_targets = eligible;
-            for t in &mut combat_targets[..eligible_count] {
-                let route = rider_frames.get(&t.id).map_or(0, |frame| frame.0);
-                t.lane += track.street_offset(r.route, r.progress)
-                    - track.street_offset(route, t.progress);
-                if track.definition.closed {
-                    t.progress = r.progress + wrapped_gap(t.progress - r.progress, track.length);
-                }
-            }
-            // Police stay physical traffic, but are not race opponents. A slow
-            // patrol must not divert every nearby fighter into an endless duel.
-            let mut fight_targets = combat_targets;
-            let mut fight_count = 0;
-            for t in &combat_targets[..eligible_count] {
-                if t.id != crate::police::OFFICER_ID
-                    && !rider_frames.get(&t.id).is_some_and(|frame| frame.3)
-                {
-                    fight_targets[fight_count] = *t;
-                    fight_count += 1;
-                }
-            }
-            let chase = if r.police {
-                police
-                    .target
-                    .filter(|_| police.mind.state.wanted())
-                    .map(|t| t.0)
-            } else if is_player {
-                None
-            } else if !r.networked {
-                r.combat_mind.choose_nearby(
-                    race.elapsed,
-                    me,
-                    &fight_targets[..fight_count],
-                    profile.reach,
-                )
-            } else {
-                r.combat_mind.choose(
-                    race.elapsed,
-                    me,
-                    &fight_targets[..fight_count],
-                    profile.reach,
-                )
-            };
-            let chase =
-                if !is_player && !r.police && r.combat_mind.interrupt_exchange(me.speed, chase) {
-                    r.strike = None;
-                    r.attack = 0.;
-                    None
-                } else {
-                    chase
-                };
-            let chase_goal = if r.police {
-                police_goal
-            } else if is_player {
-                None
-            } else {
-                let spacing = if r.weapon.is_some() { 1.75 } else { 1.05 };
-                r.combat_mind
-                    .drive_with_spacing(me, chase, race_pace, spacing)
-            };
-            if !is_player && !r.police && r.combat_mind.take_lane_handoff(me, chase) {
-                // A completed pass can otherwise keep the fighter several lanes
-                // away. Release only its memory; all real safety sweeps below
-                // still validate the requested encounter line from scratch.
-                r.ai_pass = default();
-            }
-            let mut throttle = if let Some((_, speed)) = police_goal {
-                r.speed < speed - 0.05
-            } else if is_player {
-                player_intent.throttle
-            } else {
-                true
-            };
-            let mut brake = if let Some((_, speed)) = police_goal {
-                r.speed > speed + 0.1
-            } else if is_player {
-                player_intent.brake
-            } else {
-                chase_goal.is_some_and(|(_, speed)| r.speed > speed + 3.0)
-            };
-            let boost = is_player
-                && handling.player_nitro_enabled
-                && player_intent.nitro
-                && throttle
-                && r.nitro > 0.5;
-            let top = if is_player {
-                if boost {
-                    tuning.nitro_speed_mps
-                } else {
-                    tuning.top_speed_mps
-                }
-            } else {
-                chase_goal.map_or(race_pace, |(_, speed)| speed)
-            };
-            let top = if !is_player && !r.police {
-                race.rival_difficulty.adjust_pace(top)
-            } else {
-                top
-            };
-            let curve = [0., 0.6, 1.1, 1.6]
-                .into_iter()
-                .map(|seconds| {
-                    track
-                        .curvature_route(r.route, r.progress + r.speed.abs().max(12.) * seconds)
-                        .abs()
-                })
-                .fold(0.0_f32, f32::max);
-            let corner_limit = rr_core::pursuit::race_corner_speed(
-                curve,
-                race.rival_difficulty.corner_budget(
-                    rr_core::pursuit::RACE_LOOKAHEAD_LATERAL_ACCEL_MPS2,
-                    !r.networked && !r.police,
-                ),
-            )
-            .max(12.);
-            let surface = track.surface_route(r.route, r.progress, r.lane);
-            let on_grass = (r.lane - track.street_offset(r.route, r.progress)).abs()
-                > track.half_width(r.progress);
-            let surface_limit =
-                |pace: f32| surface.speed_limit(if on_grass { pace.min(32.) } else { pace });
-            let mut target = surface_limit(if is_player {
-                top
-            } else {
-                top.min(corner_limit)
-            });
-            let corner_braking = !is_player && r.speed > target + 1.5;
-            let hard_limiter_braking = !is_player
-                && !r.police
-                && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
-                && r.speed > rr_core::pursuit::HARD_RIVAL_TOP_MPS + 0.10;
-            if corner_braking || hard_limiter_braking {
-                brake = true;
-                throttle = false;
-            }
-            let trace_ai = r.ai_trace_next.is_some_and(|next| race.elapsed >= next);
-            if trace_ai {
-                r.ai_trace_next = Some(race.elapsed + 0.5);
-                println!(
-                    "RFU_AI_SPEED id={} elapsed={} station={} speed={} curve={} race_pace={} top={} target={} corner_braking={}",
-                    r.id,
-                    race.elapsed,
-                    r.progress,
-                    r.speed,
-                    curve,
-                    race_pace,
-                    top,
-                    target,
-                    corner_braking
-                );
-            }
-            let mut queue_launch_deficit = 0.0_f32;
-            let mut quick_player_queue = false;
-            let mut truck_escape_lane = None;
-            let traffic_plan = (!is_player).then(|| {
-                let offset = track.street_offset(r.route, r.progress);
-                let width = track
-                    .metropolis
-                    .as_ref()
-                    .map_or(track.half_width(r.progress), |m| {
-                        let (_, _, width) = rr_core::streets::markings(
-                            &m.street_life.lane_sections,
-                            r.route,
-                            r.progress,
-                        );
-                        width
-                    });
-                // Civilian traffic keeps its convention. Rivals may use the
-                // whole physical corridor, including clear sidewalk space.
-                let bounds = hills_corridors.as_ref().filter(|_| track.is_hills())
-                    .and_then(|baked| baked.bounds(r.progress, offset))
-                    .unwrap_or_else(|| ai_free_bounds(&track, r.route, r.progress));
-                let roam = (width - 0.9).clamp(0.0, 3.4);
-                // Spread default racing lines across the paved road without
-                // changing the legacy first-racer's escape direction.
-                let racing_lines = [-0.8, 0.7, -0.4, 0.0, 0.4];
-                let launching = !r.police && race.elapsed < 5.;
-                let planning_pace = if launching {
-                    rr_core::rival_ai::planning_pace(race.elapsed, r.speed, target)
-                } else if !r.police && chase_goal.is_none()
-                    && race.rival_difficulty == rr_core::pursuit::RivalDifficulty::Hard
-                {
-                    // Keep the existing braking-leader preview. The motor and
-                    // planner output are still capped by the actual drive target.
-                    let nominal = profile.race_pace(tuning.top_speed_mps) * character.map_or(1., |c| c.pace);
-                    surface_limit(nominal.min(corner_limit))
-                } else {
-                    target
-                };
-                let passing_line = if launching {
-                    None
-                } else {
-                    rr_core::rival_ai::passing_lane(me, &combat_targets[..eligible_count])
-                };
-                let desired = if launching {
-                    r.lane
-                } else {
-                    chase_goal.map(|(lane, _)| lane).or(passing_line)
-                        .unwrap_or(offset + roam * racing_lines[r.id % racing_lines.len()])
-                };
-                // Explicit pass, combat and flee lines may use a clear sidewalk.
-                // Clamp only to the full physical corridor; static sweeps reject
-                // solid buildings or props inside it.
-                let desired = desired.clamp(bounds.0, bounds.1);
-
-                let mut cars: Vec<_> = traffic_snapshot
-                    .iter()
-                    .filter_map(|&(route, station, longitudinal_offset, proxy)| {
-                        if !track.same_corridor(r.route, r.progress, route, station) {
-                            return None;
-                        }
-                        let coarse_gap = station - r.progress;
-                        let coarse = if track.definition.closed { wrapped_gap(coarse_gap, track.length) } else { coarse_gap };
-                        if coarse.abs() > 1520. { return None; }
-                        let gap = coarse_gap + longitudinal_offset;
-                        let gap = if track.definition.closed { wrapped_gap(gap, track.length) } else { gap };
-                        (gap.abs() < 1500.).then_some(rr_core::traffic_avoidance::Car { gap, ..proxy })
-                    })
-                    .collect();
-                let main_proxy_count = cars.len();
-                let truck_launch_deficit = if track.is_hills() {
-                    cars.iter()
-                        .filter(|car| car.half_length > 3. && (0. ..0.65).contains(&car.speed))
-                        .map(|car| (rr_core::traffic_avoidance::queue_launch_deficit(r.lane - offset, *car), car))
-                        .max_by(|a, b| a.0.total_cmp(&b.0))
-                        .map_or(0., |(deficit, truck)| {
-                            if deficit > 0.5 {
-                                let center = truck.lane + offset;
-                                let clearance = truck.half_width + 2.;
-                                truck_escape_lane = [center - clearance, center + clearance]
-                                    .into_iter()
-                                    .filter(|lane| (bounds.0..=bounds.1).contains(lane))
-                                    .min_by(|a, b| (a - r.lane).abs().total_cmp(&(b - r.lane).abs()));
-                            }
-                            deficit
-                        })
-                } else {
-                    0.
-                };
-                let (_, road) = track.sample_route(r.route, r.progress, r.lane);
-                let forward = (road * Vec3::Z).with_y(0.0).normalize();
-                let lateral = (road * Vec3::NEG_X).with_y(0.0).normalize();
-                for (pose, world_velocity, half) in &crossing_snapshot {
-                    let delta = pose.translation - transform.translation;
-                    if delta.xz().length_squared() > 350.0_f32.powi(2) || delta.y.abs() > 4.0 {
-                        continue;
-                    }
-                    let x = pose.rotation * Vec3::X;
-                    let z = pose.rotation * Vec3::Z;
-                    cars.push(rr_core::traffic_avoidance::Car {
-                        gap: delta.dot(forward),
-                        lane: r.lane - offset + delta.dot(lateral),
-                        speed: world_velocity.dot(forward),
-                        lateral_speed: world_velocity.dot(lateral),
-                        lateral_goal: None,
-                        half_width: x.dot(lateral).abs() * half.x + z.dot(lateral).abs() * half.y,
-                        half_length: x.dot(forward).abs() * half.x + z.dot(forward).abs() * half.y,
-                    });
-                }
-                let crossing_proxy_count = cars.len() - main_proxy_count;
-                // Rider-only queues must enter the same predictive planner as
-                // cars. Previously this snapshot was added only *after* a car
-                // hazard, so crawling racers never planned around one another.
-                let riders: Vec<_> = eligible[..eligible_count]
-                    .iter()
-                    .filter_map(|other| {
-                        let gap = if track.definition.closed {
-                            wrapped_gap(other.progress - r.progress, track.length)
-                        } else {
-                            other.progress - r.progress
-                        };
-                        if other.id == r.id || other.downed || gap.abs() >= 200.0 {
-                            return None;
-                        }
-                        let proxy = rr_core::traffic_avoidance::Car {
-                                gap,
-                                lane: other.lane
-                                    - track.street_offset(
-                                        rider_frames.get(&other.id).map_or(0, |f| f.0),
-                                        other.progress,
-                                    ),
-                                // Display speed is unsigned. Reverse motion must
-                                // not make the next follower accelerate into a backoff.
-                                speed: rider_frames.get(&other.id).map_or(other.speed, |frame| frame.2),
-                                lateral_speed: rider_frames
-                                    .get(&other.id)
-                                    .map_or(0.0, |frame| frame.1),
-                                lateral_goal: None,
-                                half_width: 0.36,
-                                half_length: 1.05,
-                        };
-                        if other.id == 0 && width >= 4.5
-                            && rr_core::traffic_avoidance::queue_launch_deficit(r.lane - offset, proxy) > 0.
-                        {
-                            quick_player_queue = true;
-                        }
-                        Some(proxy)
-                    })
-                    .collect();
-                // Keep persistent passing memory in street-centred coordinates,
-                // so a bend cannot move a committed escape back into its leader.
-                let lane = r.lane - offset;
-                queue_launch_deficit = riders.iter().map(|other| {
-                    rr_core::traffic_avoidance::queue_launch_deficit(lane, *other)
-                }).fold(truck_launch_deficit, f32::max);
-                let desired = desired - offset;
-                let bounds = (bounds.0 - offset, bounds.1 - offset);
-                let in_race_frame = |mut plan: rr_core::traffic_avoidance::Plan| {
-                    plan.lane += offset;
-                    plan
-                };
-                // A calm grid must still see an actually occupied launch lane.
-                // Include riders before the cheap clear-road path, without
-                // pretending a stationary rider is already accelerating.
-                if launching { cars.extend_from_slice(&riders); }
-                let local_horizon = ai_uses_local_flow(&track).then(|| rr_core::traffic_avoidance::local_flow_horizon(r.speed));
-                let input = rr_core::traffic_avoidance::Request {
-                    lane,
-                    speed: r.speed,
-                    desired,
-                    cruise: planning_pace,
-                    bounds,
-                };
-                let staggered = track.is_hills() && !r.networked && !r.police && !trace_ai;
-                let held = r.ai_held_plan.filter(|old| {
-                    staggered && work.allows_reuse(clock.ticks, r.id, old.tick)
-                    && old.route == r.route && (r.progress - old.station).abs() < 12.
-                    && (desired - old.requested).abs() < 0.75
-                });
-                if let Some(old) = held {
-                    if !launching {
-                        cars.extend_from_slice(&riders);
-                    }
-                    if let Some(plan) = rr_core::traffic_avoidance::retained_plan(
-                        input, old.plan, &cars, local_horizon,
-                    ) {
-                        work.record_replan(true, false);
-                        return in_race_frame(plan);
-                    }
-                    if !launching { cars.truncate(main_proxy_count + crossing_proxy_count); }
-                }
-                work.record_replan(false, held.is_some());
-                let preliminary = rr_core::traffic_avoidance::Memory::default()
-                    .plan_local(input, &cars, local_horizon, |_, _| true);
-                let queue_pace = if launching { planning_pace } else { race_pace };
-                let rider_queue = riders.iter().any(|other| {
-                    rr_core::traffic_avoidance::slow_queue_ahead(lane, queue_pace, *other)
-                        || (!launching && rr_core::traffic_avoidance::leader_blocks_line(input, *other, local_horizon))
-                });
-                if !preliminary.avoiding
-                    && !r.ai_pass.active()
-                    && !rider_queue
-                    && chase_goal.is_none()
-                    && passing_line.is_none()
-                    && race.elapsed >= r.ai_static_guard_until
-                    && (bounds.0..=bounds.1).contains(&desired)
-                {
-                    if trace_ai {
-                        println!("RFU_AI_PLANNER id={} elapsed={} station={} lane={} speed={} preliminary={preliminary:?} proxies={cars:?}", r.id, race.elapsed, r.progress, lane, r.speed);
-                    }
-                    r.ai_held_plan = staggered.then_some(crate::ai_work::HeldPlan {
-                        tick: clock.ticks, route: r.route, station: r.progress,
-                        requested: desired, plan: preliminary,
-                    });
-                    return in_race_frame(preliminary);
-                }
-                // Once passing, include every upright racer, including rear and
-                // fast alongside traffic, not just the slow queue's leaders.
-                if !launching { cars.extend(riders); }
-                let trace_id = r.id;
-                let progress = r.progress;
-                let route = r.route;
-                let speed = r.speed;
-                let committed = r.ai_pass.committed_lane();
-                work.begin_rider();
-                let drivable = |goal: f32, pace: f32| {
-                    let forecast_speed = pace.min(speed.max(4.));
-                    work.static_clear(goal, forecast_speed, |cast_count| {
-                        let Ok(ctx) = context.single() else {
-                            return false;
-                        };
-                        if !trace_ai {
-                            work.prepare_shared(|| scan_bounds, |bounds, scene| {
-                                let relevant = |e, _: &bevy_rapier3d::rapier::geometry::Collider| !ground.contains(e);
-                                let filter = QueryFilter {
-                                    flags: QueryFilterFlags::EXCLUDE_DYNAMIC
-                                        | QueryFilterFlags::EXCLUDE_KINEMATIC,
-                                    ..default()
-                                }.exclude_sensors().predicate(&relevant);
-                                ctx.with_query_pipeline(filter, |pipeline| {
-                                    scene.refresh(bounds, pipeline.intersect_aabb_conservative(bounds))
-                                })
-                            });
-                        }
-                        let predicate =
-                            |e, _: &bevy_rapier3d::rapier::geometry::Collider| !ground.contains(e)
-                                && !soft_targets.contains(entity, e)
-                                && owned.get(e).map_or(true, |o| o.owner != entity);
-                        let filter = QueryFilter {
-                            flags: QueryFilterFlags::EXCLUDE_DYNAMIC
-                                | QueryFilterFlags::EXCLUDE_KINEMATIC,
-                            ..default()
-                        }
-                        .exclude_rigid_body(entity)
-                        .exclude_sensors()
-                        .predicate(&predicate);
-                        let origin = transform.translation + Vec3::Y * 0.85;
-                        let radius = 0.65;
-                        let probe = bevy_rapier3d::parry::shape::Ball::new(radius);
-                        // A broad lane change or sidewalk excursion needs the full
-                        // sweep even though both sides now lie inside free bounds.
-                        let steps = if goal.abs() > width - 0.65 || (goal - lane).abs() > 2.5 {
-                            24
-                        } else {
-                            12
-                        };
-                        // At a lower current speed the bike has more time to move
-                        // laterally before reaching a fixed wall. Forecast that
-                        // conservative approach instead of only the cruise request.
-                        // Static geometry is checked along the actual curved road,
-                        // not a straight chord through a sidewalk/building at a bend.
-                        ctx.with_query_pipeline(filter, |pipeline| {
-                            let mut previous = origin;
-                            for step in 1..=steps {
-                                let t = step as f32 * 0.5;
-                                let station = (progress + forecast_speed * t).min(track.length);
-                                // Keep the static sweep inside the bike's reachable lateral
-                                // envelope while its existing steering and lean unwind.
-                                let lateral = lane
-                                    + (goal - lane).clamp(
-                                        -0.6 * (t - 0.4).max(0.),
-                                        0.6 * (t - 0.4).max(0.),
-                                    )
-                                    + track.street_offset(route, station);
-                                let (position, _) = track.sample_route(route, station, lateral);
-                                let next = position + Vec3::Y * 0.85;
-                                if !work.segment_clear(previous, next, trace_ai, || {
-                                    if !trace_ai && work.shared_clear(previous, next) {
-                                        return true;
-                                    }
-                                    let delta = next - previous;
-                                    cast_count.set(cast_count.get() + 1);
-                                    if let Some((hit_entity, hit)) = pipeline.cast_shape(
-                                        previous,
-                                        Quat::IDENTITY,
-                                        delta.normalize_or_zero(),
-                                        &probe,
-                                        ShapeCastOptions {
-                                            max_time_of_impact: delta.length(),
-                                            ..default()
-                                        },
-                                    ) {
-                                        if trace_ai {
-                                            println!("RFU_AI_STATIC id={} station={} speed={} goal={} pace={} step={} hit={:?} name={:?} toi={} position={:?}", trace_id, progress, speed, goal, pace, step, hit_entity, names.get(hit_entity).ok().map(Name::as_str), hit.time_of_impact, poses.get(hit_entity).ok().map(GlobalTransform::translation));
-                                        }
-                                        return false;
-                                    }
-                                    true
-                                }) {
-                                    return false;
-                                }
-                                previous = next;
-                            }
-                            true
-                        })
-                    })
-                };
-                let plan = r.ai_pass.plan_local_ordered(input, &cars, local_horizon, work.optimized(), drivable);
-                if ai_static_guard_blocked(lane, desired, committed, |goal| !drivable(goal, planning_pace)) {
-                    // Continue checking the nearby fixed obstacle after a combat
-                    // or passing request expires; clean cruising may resume once
-                    // geometry is clear for two seconds of real plans.
-                    r.ai_static_guard_until = race.elapsed + 2.;
-                }
-                if trace_ai {
-                    println!("RFU_AI_PLANNER id={} elapsed={} station={} lane={} speed={} desired={} bounds={bounds:?} rider_queue={} launch_deficit={} preliminary={preliminary:?} final={plan:?} home={:?} main_proxies={} crossing_proxies={} proxies={cars:?}", r.id, race.elapsed, progress, lane, speed, desired, rider_queue, queue_launch_deficit, r.ai_pass.home_lane(), main_proxy_count, crossing_proxy_count);
-                }
-                r.ai_held_plan = staggered.then_some(crate::ai_work::HeldPlan {
-                    tick: clock.ticks, route: r.route, station: r.progress,
-                    requested: desired, plan,
-                });
-                in_race_frame(plan)
-            });
-            r.ai_plan = traffic_plan;
-            let traffic_braking =
-                traffic_plan.is_some_and(|p| p.avoiding && r.speed > p.speed + 0.25);
-            if let Some(plan) = traffic_plan.filter(|p| p.avoiding) {
-                target = target.min(plan.speed);
-                throttle &= r.speed < target - 0.05;
-                brake |= traffic_braking;
-            }
-            let rear_clear = !is_player
-                && (r.speed < 1. || r.ai_drive.reversing())
-                && context.single().is_ok_and(|ctx| {
-                    let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
-                        !ground.contains(e) && owned.get(e).map_or(true, |o| o.owner != entity)
-                    };
-                    ctx.cast_shape(
-                        transform.translation + Vec3::Y * 0.8,
-                        transform.rotation,
-                        -(transform.rotation * Vec3::Z),
-                        Collider::cuboid(0.48, 0.45, 1.05).raw.as_ref(),
-                        ShapeCastOptions {
-                            max_time_of_impact: 3.5,
-                            ..default()
-                        },
-                        QueryFilter::default()
-                            .exclude_rigid_body(entity)
-                            .predicate(&predicate),
-                    )
-                    .is_none()
-                });
-            let stalled_speed = r.speed;
-            let reposition_queue = queue_launch_deficit > 0.5
-                && stalled_speed.abs() < 0.65
-                && traffic_plan.is_some_and(|p| p.avoiding && p.speed < 0.1);
-            // With a usable lane beside the truck, the swept escape can move
-            // sideways even when a follower blocks a straight reverse.
-            let truck_queue = truck_escape_lane.is_some()
-                && stalled_speed.abs() < 2.
-                && traffic_plan.is_some_and(|p| p.avoiding && p.speed < 4.);
-            if reposition_queue && !truck_queue {
-                // Re-anchor escape progress after deliberate backing; the old
-                // pre-backoff station would otherwise look like another stall.
-                r.ai_escape = default();
-            }
-            let escape_committed = r.ai_escape.active();
-            let backing = !is_player
-                && r.ai_drive.step_with_queue(
-                    dt,
-                    stalled_speed,
-                    race.elapsed > 5. && target > 4. && throttle,
-                    rear_clear,
-                    (race.elapsed > 5. && reposition_queue && !truck_queue && !escape_committed)
-                        .then_some(if quick_player_queue { 0.45 } else { 2.5 }),
-                    queue_launch_deficit > 0.
-                        && (!quick_player_queue
-                            || traffic_plan.is_none_or(|p| !p.avoiding || p.speed < 1.)),
-                );
-            if backing {
-                r.ai_escape = default();
-                throttle = false;
-                brake = true;
-            }
-            if !dynamic {
-                if (is_player || backing)
-                    && let Some(acceleration) = rr_core::reverse::acceleration(
-                        r.speed,
-                        throttle,
-                        brake,
-                        if backing {
-                            1.
-                        } else {
-                            player_intent.brake_strength()
-                        },
-                        dt,
-                    )
-                {
-                    r.speed += acceleration * dt;
-                } else {
-                    if throttle && r.speed < target {
-                        let acceleration = if boost {
-                            tuning.nitro_acceleration_mps2
-                        } else {
-                            tuning.acceleration_mps2
-                        };
-                        r.speed = (r.speed
-                            + dt * acceleration
-                                * player_intent.throttle_strength().max(if is_player {
-                                    0.0
-                                } else {
-                                    1.0
-                                })
-                                * surface.traction()
-                                * surface.drive_scale())
-                        .min(target);
-                    } else if r.speed > target || !throttle {
-                        r.speed = r.speed.signum()
-                            * (r.speed.abs() - dt * tuning.coast_drag_mps2).max(0.0);
-                    }
-                    if brake {
-                        r.speed = (r.speed
-                            - dt * tuning.brake_mps2
-                                * if r.police || traffic_braking {
-                                    1.0
-                                } else {
-                                    player_intent.brake_strength()
-                                })
-                        .max(0.0);
-                    }
-                }
-            }
-            if !dynamic {
-                r.speed += surface.rolling_acceleration(r.speed, dt) * dt;
-                if !is_player && !r.police {
-                    r.speed = r.speed.min(race.rival_difficulty.adjust_pace(
-                        rr_core::pursuit::rival_drive_ceiling(
-                            profile,
-                            character.map_or(1., |c| c.pace),
-                            bike_top,
-                            r.combat_mind.motor_request(bike_top),
-                        ),
-                    ));
-                }
-            }
-            if boost {
-                r.nitro = (r.nitro - dt * 25.0).max(0.0);
-            } else {
-                r.nitro = (r.nitro + dt * 8.0).min(100.0);
-            }
-            let mut steer;
-            if is_player {
-                r.raw_steer = player_intent.steer;
-                let speed = r.speed.abs();
-                let response = handling.presets[handling.selected].steering;
-                steer = r.steering.step(player_intent.steer, speed, dt, response);
-                // High speed on a tight curve pushes the rider toward the outside shoulder.
-                if !dynamic {
-                    r.lane +=
-                        track.curvature_route(r.route, r.progress) * r.speed * r.speed * dt * 0.025;
-                }
-            } else {
-                let plan = traffic_plan.expect("AI traffic plan");
-                let desired = r.ai_drive.stable_lane(
-                    plan.lane,
-                    dt / character.map_or(1., |c| c.patience),
-                    plan.avoiding,
-                );
-                steer = if race.elapsed < 3.0 && traffic_plan.is_none_or(|p| !p.avoiding) {
-                    0.0
-                } else {
-                    let (_, road) = track.sample_route(r.route, r.progress, r.lane);
-                    let lateral_speed = r.motion_velocity.dot(road * Vec3::NEG_X);
-                    let next = rr_core::pursuit::lane_steering(
-                        desired - r.lane,
-                        lateral_speed,
-                        r.speed,
-                        handling.presets[handling.selected].turn_response,
-                        r.steering.force,
-                        dt,
-                    );
-                    r.steering.force = next;
-                    next
-                };
-            }
-            r.drive_intent = rr_core::VehicleIntent {
-                throttle,
-                brake,
-                steer: if backing { -steer } else { steer },
-                nitro: boost,
-                throttle_amount: if is_player {
-                    player_intent.throttle_strength()
-                } else {
-                    {
-                        let speed = if traffic_plan.is_some_and(|p| p.avoiding) {
-                            target
-                        } else {
-                            chase_goal.map_or(target, |(_, speed)| speed)
-                        };
-                        if r.police {
-                            ((speed - r.speed) * 0.25).clamp(0.0, 1.0)
-                        } else {
-                            rr_core::pursuit::rival_throttle_amount(race.elapsed, r.speed, speed)
-                        }
-                    }
-                },
-                brake_amount: if is_player {
-                    player_intent.brake_strength()
-                } else {
-                    if brake {
-                        if r.police
-                            || traffic_braking
-                            || corner_braking
-                            || hard_limiter_braking
-                            || backing
-                        {
-                            1.0
-                        } else {
-                            0.25
-                        }
-                    } else {
-                        0.0
-                    }
-                },
-            };
-            if !is_player
-                && dynamic
-                && race.elapsed > 5.
-                && (!reposition_queue || truck_queue)
-                && !backing
-                && let Ok(ctx) = context.single()
-            {
-                let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
-                    !ground.contains(e) && owned.get(e).map_or(true, |o| o.owner != entity)
-                };
-                let clear = |a: Vec2, b: Vec2| {
-                    let from = Vec3::new(a.x, track.terrain_height(a.x, a.y) + 0.85, a.y);
-                    let to = Vec3::new(b.x, track.terrain_height(b.x, b.y) + 0.85, b.y);
-                    let delta = to - from;
-                    ctx.cast_shape(
-                        from,
-                        Quat::IDENTITY,
-                        delta.normalize_or_zero(),
-                        Collider::ball(1.1).raw.as_ref(),
-                        ShapeCastOptions {
-                            max_time_of_impact: delta.length(),
-                            stop_at_penetration: false,
-                            ..default()
-                        },
-                        QueryFilter::default()
-                            .exclude_rigid_body(entity)
-                            .predicate(&predicate),
-                    )
-                    .is_none()
-                };
-                let escape_lane = truck_escape_lane
-                    .filter(|_| truck_queue)
-                    .unwrap_or_else(|| traffic_plan.map_or(0., |plan| plan.lane));
-                let goal = rival_escape_goal(&track, r.route, r.progress, r.lane, escape_lane);
-                let position = transform.translation.xz();
-                let goal = position + (goal.xz() - position).clamp_length_max(65.);
-                let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
-                let progress = r.progress;
-                if let Some((go, reverse)) = r.ai_escape.tick(
-                    dt,
-                    position.to_array(),
-                    progress,
-                    (transform.rotation * Vec3::Z)
-                        .xz()
-                        .normalize_or_zero()
-                        .to_array(),
-                    goal.to_array(),
-                    wants,
-                    &mut escape_budget,
-                    |a, b| clear(Vec2::from_array(a), Vec2::from_array(b)),
-                ) {
-                    r.ai_drive.cancel_reverse();
-                    r.ai_escape.reverse = reverse && go;
-                    r.drive_intent.throttle = go && !reverse;
-                    r.drive_intent.brake = !go || reverse;
-                    r.drive_intent.throttle_amount = if go && !reverse {
-                        ((4. - r.speed) * 0.4).clamp(0., 1.)
-                    } else {
-                        0.
-                    };
-                    r.drive_intent.brake_amount = if !go || reverse || r.speed > 4.5 {
-                        1.
-                    } else {
-                        0.
-                    };
-                    r.drive_intent.steer = 0.;
-                    steer = 0.;
-                    if r.speed > 4.5 {
-                        r.drive_intent.throttle = false;
-                        r.drive_intent.brake = true;
-                    }
-                }
-            }
-            if trace_ai {
-                println!(
-                    "RFU_AI_CONTROL elapsed={} station={} effective_throttle={} effective_brake={} escape={} reverse={}",
-                    race.elapsed,
-                    r.progress,
-                    r.drive_intent.throttle_strength(),
-                    r.drive_intent.brake_strength(),
-                    r.ai_escape.active(),
-                    r.ai_escape.reverse
-                );
-            }
-            if !dynamic {
-                r.lane += r.side_velocity * dt;
-
-                r.lane += steer
-                    * handling.presets[handling.selected].turn_response
-                    * (tuning.steering_rate_base + r.speed * tuning.steering_rate_speed)
-                    * dt;
-            }
-            r.side_velocity *= (-dt * 2.5).exp();
-            r.lean = if is_player {
-                r.lean.lerp(
-                    rr_core::steering::visual_bank(steer),
-                    1.0 - (-dt * 16.0).exp(),
-                )
-            } else {
-                rr_core::steering::step_rival_bank(
-                    r.lean,
-                    steer,
-                    track.curvature_route(r.route, r.progress),
-                    r.speed,
-                    dt,
-                )
-            };
-            if on_grass && !dynamic && surface != rr_core::surface::Surface::Sand {
-                r.speed = r.speed.signum() * (r.speed.abs() - dt * 1.8).max(0.0);
-            }
-            if !dynamic {
-                r.progress += r.speed * dt;
-            }
-            if !dynamic && !track.definition.closed {
-                let unarmed = track.uses_timing_lines() && !r.gates.timing_armed(&track);
-                let limit = if unarmed {
-                    track.race_interval().finish
-                } else {
-                    track.length
-                };
-                if r.progress >= limit {
-                    r.progress = limit;
-                    if unarmed {
-                        r.speed = 0.;
-                    }
-                }
-            }
-            if !dynamic
-                && track.is_hills()
-                && (crate::track::hills::BRIDGE_START..=crate::track::hills::BRIDGE_END)
-                    .contains(&r.progress)
-            {
-                let (center, rotation) = track.sample_route(r.route, r.progress, 0.);
-                if previous_position.y >= center.y - 2. {
-                    // The assisted adapter must test the suspended deck before its
-                    // generic off-road sampler can snap it onto the canyon floor.
-                    suspended_bridge_pose = Some((center - rotation * Vec3::X * r.lane, rotation));
-                }
-            }
-            let hazard =
-                traffic_plan.is_some_and(|plan| plan.avoiding && plan.speed + 3. < me.speed);
-            let chase = if !is_player && !r.police && hazard {
-                if r.combat_mind.interrupt_exchange(me.speed, None) {
-                    r.strike = None;
-                    r.attack = 0.;
-                }
-                None
-            } else {
-                chase
-            };
-            // Human and AI share damage and cooldown rules. Attack only one side at once.
-            let attack_side = if is_player {
-                player_attack
-            } else if race.elapsed > 8.0
-                && r.speed > if r.police { 6. } else { 40. / 3.6 }
-                && r.fight_stamina
-                    >= if r.weapon.is_some() {
-                        weapons
-                            .get(r.weapon.unwrap_or(rr_core::weapons::Weapon::Club))
-                            .stamina
-                    } else {
-                        250.0
-                    }
-            {
-                chase
-                    .filter(|t| {
-                        r.can_fight(t.id) && !t.downed && {
-                            let kick = r.weapon.is_none()
-                                && r.attack_serial.is_multiple_of(
-                                    if character.is_some_and(|c| c.kick) {
-                                        2
-                                    } else {
-                                        profile.kick_roll
-                                    },
-                                );
-                            let ability = r.weapon.map(|w| weapons.get(w));
-                            let windup = strike_timings.contact_after(kick, ability);
-                            let velocities = [
-                                rider_frames
-                                    .get(&r.id)
-                                    .map_or([me.speed, 0.0], |f| [f.2, f.1]),
-                                rider_frames
-                                    .get(&t.id)
-                                    .map_or([t.speed, 0.0], |f| [f.2, f.1]),
-                            ];
-                            rr_core::rival_ai::contact_frame(me, *t, velocities, windup)
-                                .is_some_and(|(me, target)| {
-                                    if let Some(ability) = ability {
-                                        rr_core::rival_ai::strike_window(
-                                            me,
-                                            target,
-                                            windup,
-                                            ability.longitudinal_reach,
-                                            ability.lateral_reach,
-                                        )
-                                    } else {
-                                        rr_core::rival_ai::strike_window(
-                                            me,
-                                            target,
-                                            windup,
-                                            if kick { 1.25 } else { 0.58 },
-                                            if kick { 1.55 } else { 1.20 },
-                                        ) && (target.lane - me.lane).abs() >= 1.05
-                                    }
-                                })
-                        }
-                    })
-                    .map(|t| {
-                        if r.weapon.is_none()
-                            && r.attack_serial.is_multiple_of(
-                                if character.is_some_and(|c| c.kick) {
-                                    2
-                                } else {
-                                    profile.kick_roll
-                                },
-                            )
-                        {
-                            rr_core::AttackSide::Kick
-                        } else if t.lane > r.lane {
-                            rr_core::AttackSide::Right
-                        } else {
-                            rr_core::AttackSide::Left
-                        }
-                    })
-            } else {
-                None
-            };
-            if let Some(attack_side) = attack_side
-                && r.attack <= 0.0
-                && (r.weapon.is_none()
-                    || matches!(attack_side, rr_core::AttackSide::Kick)
-                    || weapons
-                        .get(r.weapon.unwrap_or(rr_core::weapons::Weapon::Club))
-                        .can_start(r.fight_stamina))
-            {
-                r.attack = if r.weapon.is_some() && attack_side != rr_core::AttackSide::Kick {
-                    weapons
-                        .get(r.weapon.unwrap_or(rr_core::weapons::Weapon::Club))
-                        .cooldown
-                } else if is_player {
-                    0.65
-                } else {
-                    r.combat_mind.cooldown(profile.attack_cooldown())
-                };
-                r.attack_serial = r.attack_serial.wrapping_add(1);
-                if !is_player && !r.police {
-                    r.combat_mind.strike_started(me.speed);
-                }
-                if r.weapon.is_some() && attack_side != rr_core::AttackSide::Kick {
-                    r.fight_stamina -= weapons
-                        .get(r.weapon.unwrap_or(rr_core::weapons::Weapon::Club))
-                        .stamina;
-                } else if !is_player {
-                    r.fight_stamina -= 250.0;
-                }
-                r.kicking = matches!(attack_side, rr_core::AttackSide::Kick);
-                r.attack_side = attack_side.sign();
-                attacks.write(crate::combat::AttackIntent(entity, attack_side));
-            }
-            if r.health <= 0.0 && recovery.stagger.is_none() {
-                let (origin, rotation) = if dynamic {
-                    (transform.translation, transform.rotation)
-                } else {
-                    suspended_bridge_pose
-                        .unwrap_or_else(|| track.sample_route(r.route, r.progress, r.lane))
-                };
-                recovery::crash(
-                    &mut commands,
-                    &art,
-                    entity,
-                    &mut r,
-                    &mut recovery,
-                    origin,
-                    rotation,
-                    Vec3::ZERO,
-                    &context,
-                );
-                *visibility = Visibility::Hidden;
-                if is_player {
-                    race.shake = 1.0;
-                    race.message = "WIPED OUT / GETTING BACK UP".into();
-                    race.message_time = 3.5;
-                }
-            }
-        }
-        let (p, q) = suspended_bridge_pose
-            .unwrap_or_else(|| track.sample_route(r.route, r.progress, r.lane));
-        let mut destination = if dynamic && active {
-            transform.translation
-        } else {
-            p + Vec3::Y * r.hop_height
-        };
-        let delta = destination - transform.translation;
-        if !dynamic {
-            r.motion_velocity = if active && dt > 0.0 && delta.length() < 5.0 {
-                delta / dt
-            } else if active {
-                q * Vec3::Z * r.speed + Vec3::Y * r.hop_velocity
-            } else {
-                Vec3::ZERO
-            };
-        }
-        if !dynamic
-            && active
-            && delta.length_squared() > 0.0000001
-            && recovery.stage == RecoveryStage::Riding
-            && let Ok(context) = context.single()
-        {
-            // Bound controller movement against real geometry, including very slow
-            // lateral steering, rather than letting kinematic bikes pass through it.
-            let predicate = |other, _: &bevy_rapier3d::rapier::geometry::Collider| {
-                !ground.contains(other)
-                    && !soft_targets.contains(entity, other)
-                    && !owned.get(other).is_ok_and(|body| body.owner == entity)
-            };
-            // Dynamic debris is pushed by Rapier contacts; only immovable or
-            // controller-driven geometry must bound this controller's sweep.
-            let filter = QueryFilter::exclude_dynamic()
-                .exclude_rigid_body(entity)
-                .exclude_sensors()
-                .predicate(&predicate);
-            let shape = Collider::cuboid(0.38, 0.96, 1.12);
-            let options = bevy_rapier3d::parry::query::ShapeCastOptions {
-                max_time_of_impact: 1.0,
-                target_distance: 0.01,
-                stop_at_penetration: false,
-                ..default()
-            };
-            if let Some((other, hit)) = context.cast_shape(
-                transform.translation + transform.rotation * Vec3::Y,
-                transform.rotation,
-                delta,
-                shape.raw.as_ref(),
-                options,
-                filter,
-            ) {
-                let low = shapes.get(other).ok().zip(poses.get(other).ok()).and_then(
-                    |(shape, global)| {
-                        let pose = global.compute_transform();
-                        let (lo, hi) = recovery::collider_bounds(&pose, shape);
-                        rr_core::contact::low_geometry(lo.y, hi.y, p.y).then_some(hi.y)
-                    },
-                );
-                if let Some(top) = low {
-                    let rise = (top - p.y + 0.08).max(0.0);
-                    // Assisted mode follows the original's low-object height stack.
-                    // Re-sweep at that height; a wall behind the low object stays solid.
-                    let raised = transform.translation.with_y(p.y + rise);
-                    let clear = context
-                        .cast_shape(
-                            raised + transform.rotation * Vec3::Y,
-                            transform.rotation,
-                            delta.with_y(0.0),
-                            shape.raw.as_ref(),
-                            options,
-                            filter,
-                        )
-                        .map_or(1.0, |(_, hit)| hit.time_of_impact.clamp(0.0, 1.0));
-                    r.hop_height = r.hop_height.max(rise);
-                    r.hop_velocity = r.hop_velocity.max(0.0);
-                    destination = raised + delta.with_y(0.0) * clear;
-                    let (progress, lane, _) = track.project_route(r.route, destination, r.progress);
-                    r.progress = progress;
-                    r.lane = lane;
-                } else {
-                    destination =
-                        transform.translation + delta * hit.time_of_impact.clamp(0.0, 1.0);
-                    let (progress, lane, _) = track.project_route(r.route, destination, r.progress);
-                    r.progress = progress;
-                    r.lane = lane;
-                    r.hop_height = (destination.y - p.y).max(0.0);
-                }
-                swept.write(recovery::SweptContact(entity, other));
-            }
-        }
-        if suspended_bridge_pose.is_some()
-            && recovery.stage == RecoveryStage::Riding
-            && let Ok(ctx) = context.single()
-        {
-            let is_ground =
-                |other, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(other);
-            // Sweep solids above first: a blocked move must not fall through a
-            // hanger or wall. Query below the deck plane, independent of hops.
-            let supported = ctx
-                .cast_ray(
-                    destination.with_y(p.y + 0.7),
-                    Vec3::NEG_Y,
-                    1.2,
-                    true,
-                    QueryFilter::default()
-                        .exclude_rigid_body(entity)
-                        .predicate(&is_ground),
-                )
-                .is_some();
-            if !supported {
-                // Crossing the asphalt/deck support-height offset is not an
-                // upward launch impulse. Preserve road grade and an existing hop.
-                r.motion_velocity.y = (q * Vec3::Z * r.speed).y + r.hop_velocity;
-                // Existing crash construction carries the just-computed lateral
-                // steering/kick momentum into the real wreck and accepted rig.
-                // Gravity, contacts and recovery take over; no downward teleport.
-                recovery::crash(
-                    &mut commands,
-                    &art,
-                    entity,
-                    &mut r,
-                    &mut recovery,
-                    destination,
-                    q,
-                    Vec3::ZERO,
-                    &context,
-                );
-                transform.translation = destination;
-                transform.rotation = q;
-                *visibility = Visibility::Hidden;
-                if r.human_controlled() {
-                    race.shake = 1.;
-                    race.message = "OFF THE BRIDGE / GETTING BACK UP".into();
-                    race.message_time = 3.5;
-                }
-                continue;
-            }
-        }
-        if active && recovery.stage == RecoveryStage::Riding {
-            let progress = r.progress;
-            let route = r.route;
-            r.gates.observe_race(
-                &track,
-                route,
-                previous_position,
-                destination,
-                previous_progress,
-                progress,
-            );
-            if !r.police && r.gates.completed_laps >= LAPS && r.racing() {
-                let travel = if track.definition.closed {
-                    (progress - previous_progress).rem_euclid(track.length)
-                } else {
-                    progress - previous_progress
-                };
-                let finish = track.race_interval().finish;
-                let remaining = if track.definition.closed {
-                    (finish - previous_progress).rem_euclid(track.length)
-                } else {
-                    finish - previous_progress
-                };
-                let fraction = (remaining / travel.max(0.001)).clamp(0., 1.);
-                crossings.push((fraction, r.id, entity));
-            }
-        }
-        if !dynamic || !active {
-            if let Ok(ctx) = context.single() {
-                let predicate =
-                    |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
-                if let Some((_, hit)) = ctx.cast_ray_and_get_normal(
-                    destination + Vec3::Y * 0.7,
-                    -Vec3::Y,
-                    1.2,
-                    true,
-                    QueryFilter::default()
-                        .exclude_rigid_body(entity)
-                        .predicate(&predicate),
-                ) {
-                    let height = destination.y + 0.7 - hit.time_of_impact;
-                    if height - destination.y <= 0.35 {
-                        destination.y = height + r.hop_height;
-                    }
-                }
-            }
-            transform.translation = destination;
-            transform.rotation =
-                q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
-                    r.drive_intent.steer,
-                    r.speed,
-                )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
-                    * Quat::from_rotation_x(-r.hop_velocity * 0.025);
-        }
-    }
-    if !crossings.is_empty() {
-        crossings.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
-        let mut place = 1 + snapshots.iter().filter(|s| s.6).count();
-        for (fraction, _, entity) in crossings {
-            if let Ok((_, mut rider, _, _, _)) = riders.get_mut(entity)
-                && finish_rider(
-                    &mut rider,
-                    &mut race,
-                    &mut profile,
-                    persistence.0,
-                    place,
-                    false,
-                    track.uses_timing_lines(),
-                )
-            {
-                rider.finished = Some((race.elapsed - dt * (1. - fraction)).max(0.));
-                place += 1;
-            }
-        }
-    }
-    if let Some(metrics) = metrics.as_mut() {
-        metrics.ai_work.merge(work.finish(drive_started));
-    }
-    if active && race.phase == Phase::Finished {
-        race.race_in_progress = riders
-            .iter()
-            .any(|(_, r, _, _, _)| !r.police && r.id != 0 && r.racing());
-    }
-    if active
-        && race.phase != Phase::Finished
-        && race.player_wasted.is_none()
-        && race.player_finish_runout.is_none()
-        && !race.continued
-    {
-        race.place = 1 + riders
-            .iter()
-            .filter(|(_, r, _, _, _)| {
-                !r.police && r.id != 0 && r.wasted.is_none() && r.progress > player_progress
-            })
-            .count();
-    }
-    let traffic_started = civilian_timings.as_ref().map(|_| std::time::Instant::now());
-    let mut planner_elapsed = std::time::Duration::ZERO;
-    let mut cars: Vec<_> = traffic
-        .iter()
-        .map(|(entity, c, _, y, _)| {
-            let default_bounds = (Vec3::splat(-1.95), Vec3::splat(1.95));
-            let (lo, hi) = shapes.get(entity).map_or(default_bounds, |shape| {
-                recovery::collider_bounds(&Transform::IDENTITY, shape)
-            });
-            (
-                c.route,
-                c.progress,
-                c.lane,
-                c.speed,
-                y.cruise.unwrap_or(c.speed).signum(),
-                y.lane_slot,
-                entity,
-                hi.z.max(0.),
-                (-lo.z).max(0.),
-                hi.x.abs().max(lo.x.abs()),
-            )
-        })
-        .collect();
-    let interest: Vec<_> = if track.metropolis.is_some() {
-        targets
-            .iter()
-            .map(|t| {
-                track
-                    .sample_route(
-                        rider_frames.get(&t.id).map_or(0, |frame| frame.0),
-                        t.progress,
-                        t.lane,
-                    )
-                    .0
-                    .xz()
-            })
-            .collect()
-    } else {
-        vec![]
-    };
-    let planner_started = civilian_timings.as_ref().map(|_| std::time::Instant::now());
-    cars.sort_by_key(|c| c.6);
-    let (fleet, peers) = &mut *civilian_scratch;
-    fleet.clear();
-    fleet.extend(cars.iter().filter_map(|c| {
-        let Ok((_, car, _, y, _)) = traffic.get(c.6) else {
-            return None;
-        };
-        let ratio = y
-            .lane_ratio
-            .unwrap_or(car.lane / track.half_width(car.progress));
-        let (home, opposite, divider) = civilian_lanes(&track, c.0, c.1, c.4, c.5, ratio);
-        Some(rr_core::civilian::Vehicle {
-            id: c.6.to_bits(),
-            station: c.1,
-            lane: home + (opposite - home) * y.passing.blend - divider,
-            home: home - divider,
-            speed: c.3,
-            cruise: y.cruise.unwrap_or(car.speed),
-            front: c.7,
-            rear: c.8,
-            half_width: c.9,
-            reserved: y.passing.reserved(),
-        })
-    }));
-    if cars.len() != fleet.len() {
-        cars.retain(|c| fleet.iter().any(|v| v.id == c.6.to_bits()));
-    }
-    if let Some(started) = planner_started {
-        planner_elapsed += started.elapsed();
-    }
-    for index in 0..cars.len() {
-        let Ok((entity, mut car, mut transform, mut yielding, disabled)) =
-            traffic.get_mut(cars[index].6)
-        else {
-            continue;
-        };
-        let old_position = transform.translation;
-        let cruise = *yielding.cruise.get_or_insert(car.speed);
-        if race.elapsed < yielding.last_elapsed {
-            if track.metropolis.is_some() || track.is_hills() {
-                car.progress = yielding.start_progress.unwrap_or(car.progress);
-            }
-            car.speed = cruise;
-            yielding.honk_remaining = 0.0;
-            yielding.passing = default();
-            yielding.pass_geometry_remaining = 0.;
-            yielding.pass_geometry_clear = false;
-            yielding.merge_geometry_clear = false;
-        }
-        yielding.last_elapsed = race.elapsed;
-        if active {
-            let direction = cruise.signum();
-            let (front, rear) = cars
-                .iter()
-                .find(|c| c.6 == entity)
-                .map_or((1.95, 1.95), |c| (c.7, c.8));
-            let gap = targets
-                .iter()
-                .filter(|t| {
-                    track.same_corridor(
-                        car.route,
-                        car.progress,
-                        rider_frames.get(&t.id).map_or(0, |frame| frame.0),
-                        t.progress,
-                    )
-                })
-                .filter(|t| {
-                    if !t.downed {
-                        return false;
-                    }
-                    if !yielding.passing.reserved() {
-                        return (t.lane - car.lane).abs() < 1.8;
-                    }
-                    // A returning pass must yield to a downed person in the
-                    // home lane too, before its moving envelope reaches them.
-                    let ratio = yielding
-                        .lane_ratio
-                        .unwrap_or(car.lane / track.half_width(car.progress));
-                    let (home, opposite, _) = civilian_lanes(
-                        &track,
-                        car.route,
-                        t.progress,
-                        direction,
-                        yielding.lane_slot,
-                        ratio,
-                    );
-                    let lane = t.lane - track.street_offset(car.route, t.progress);
-                    lane >= home.min(opposite) - 1.8 && lane <= home.max(opposite) + 1.8
-                })
-                .filter_map(|t| {
-                    let gap = (t.progress - car.progress) * direction;
-                    if track.is_hills() || yielding.passing.reserved() {
-                        rr_core::traffic::occupied_gap(gap, front, rear)
-                    } else {
-                        (0.0..80.0).contains(&gap).then_some(gap)
-                    }
-                })
-                .min_by(f32::total_cmp);
-            let mut desired = rr_core::traffic::yielding_speed(cruise, gap);
-            if track.is_hills() {
-                let now = track.sample_route(car.route, car.progress, car.lane).1;
-                let ahead = track
-                    .sample_route(car.route, car.progress + direction * 12., car.lane)
-                    .1;
-                desired = desired.min(rr_core::traffic::curve_speed(
-                    cruise,
-                    now.angle_between(ahead),
-                    12.,
-                ));
-            }
-            if track.metropolis.is_some() || track.is_hills() {
-                let planner_started = civilian_timings.as_ref().map(|_| std::time::Instant::now());
-                peers.clear();
-                peers.extend(
-                    fleet
-                        .iter()
-                        .enumerate()
-                        .filter(|(other, _)| {
-                            *other != index
-                                && track.same_corridor(
-                                    car.route,
-                                    car.progress,
-                                    cars[*other].0,
-                                    cars[*other].1,
-                                )
-                        })
-                        .map(|(_, v)| *v),
-                );
-                let ratio = *yielding
-                    .lane_ratio
-                    .get_or_insert(car.lane / track.half_width(car.progress));
-                let (home, opposite, divider) = civilian_lanes(
-                    &track,
-                    car.route,
-                    car.progress,
-                    direction,
-                    yielding.lane_slot,
-                    ratio,
-                );
-                let future = civilian_lanes(
-                    &track,
-                    car.route,
-                    car.progress + direction * 300.,
-                    direction,
-                    yielding.lane_slot,
-                    ratio,
-                );
-                yielding.pass_geometry_remaining = (yielding.pass_geometry_remaining - dt).max(0.);
-                if yielding.passing.needs_clearance() && yielding.pass_geometry_remaining == 0. {
-                    yielding.pass_geometry_remaining = 0.2;
-                    let swept_clear = |returning: bool| {
-                        let Ok(ctx) = context.single() else {
-                            return false;
-                        };
-                        let Ok(shape) = shapes.get(entity) else {
-                            return false;
-                        };
-                        let predicate =
-                            |e, _: &bevy_rapier3d::rapier::geometry::Collider| !ground.contains(e);
-                        let mut previous = transform.translation;
-                        for step in 1..=12 {
-                            let t = step as f32 * 0.5;
-                            let station =
-                                car.progress + direction * desired.max(car.speed.abs()) * t;
-                            let (h, o, _) = civilian_lanes(
-                                &track,
-                                car.route,
-                                station,
-                                direction,
-                                yielding.lane_slot,
-                                ratio,
-                            );
-                            let blend = if returning {
-                                (yielding.passing.blend - t / 3.).max(0.)
-                            } else {
-                                (yielding.passing.blend + t / 3.).min(1.)
-                            };
-                            let lane = h + (o - h) * blend;
-                            let width = track.metropolis.as_ref().map_or_else(
-                                || track.half_width(station),
-                                |m| {
-                                    rr_core::streets::markings(
-                                        &m.street_life.lane_sections,
-                                        car.route,
-                                        station,
-                                    )
-                                    .2
-                                },
-                            );
-                            if lane.abs() + fleet[index].half_width + 0.3 > width {
-                                return false;
-                            }
-                            let (next, q) = track.street_sample(car.route, station, lane);
-                            let delta = next - previous;
-                            let filter = QueryFilter {
-                                flags: QueryFilterFlags::EXCLUDE_DYNAMIC
-                                    | QueryFilterFlags::EXCLUDE_KINEMATIC,
-                                ..default()
-                            }
-                            .exclude_sensors()
-                            .predicate(&predicate);
-                            let rotation = q * if direction < 0. {
-                                Quat::from_rotation_y(std::f32::consts::PI)
-                            } else {
-                                Quat::IDENTITY
-                            };
-                            if ctx
-                                .cast_shape(
-                                    previous,
-                                    rotation,
-                                    delta.normalize_or_zero(),
-                                    shape.raw.as_ref(),
-                                    ShapeCastOptions {
-                                        max_time_of_impact: delta.length(),
-                                        ..default()
-                                    },
-                                    filter,
-                                )
-                                .is_some()
-                            {
-                                return false;
-                            }
-                            previous = next;
-                        }
-                        true
-                    };
-                    let depart = swept_clear(false);
-                    let merge = swept_clear(true);
-                    yielding.pass_geometry_clear = depart;
-                    yielding.merge_geometry_clear = merge;
-                }
-                let permitted = gap.is_none()
-                    && yielding.pass_geometry_clear
-                    && (future.0 - future.2 - home + divider).abs() < 0.5;
-                let clearance = rr_core::civilian::Clearance {
-                    depart: permitted,
-                    merge: yielding.merge_geometry_clear && gap.is_none_or(|g| g >= 5.),
-                    forward_distance: if track.definition.closed {
-                        f32::INFINITY
-                    } else if direction > 0. {
-                        track.length - car.progress
-                    } else {
-                        car.progress
-                    },
-                };
-                let plan = yielding.passing.step(
-                    fleet[index],
-                    peers,
-                    opposite - divider,
-                    clearance,
-                    desired,
-                    dt,
-                );
-                desired = desired.min(plan.speed);
-                fleet[index].reserved = yielding.passing.reserved();
-                if let Some(started) = planner_started {
-                    planner_elapsed += started.elapsed();
-                }
-            }
-            if let Some(m) = &track.metropolis
-                && !yielding.passing.reserved()
-            {
-                let lead = cars
-                    .iter()
-                    .filter(|c| {
-                        c.4 == direction
-                            && track.same_corridor(car.route, car.progress, c.0, c.1)
-                            && c.6 != entity
-                            && rr_core::streets::shares_lane_ahead(
-                                &m.street_life.lane_sections,
-                                car.route,
-                                car.progress,
-                                direction > 0.,
-                                yielding.lane_slot,
-                                c.5,
-                            )
-                    })
-                    .filter_map(|c| {
-                        let gap = (c.1 - car.progress) * direction;
-                        // Strict progress order with exact-station identity ties keeps
-                        // compressed/merging queues free of circular waits.
-                        rr_core::streets::leader_gap(gap, c.6 < entity).map(|gap| (gap, c.3))
-                    })
-                    .filter(|c| c.0 < 100.)
-                    .min_by(|a, b| a.0.total_cmp(&b.0));
-                desired = desired.min(rr_core::streets::following_speed(cruise, lead));
-            }
-            if track.is_hills() {
-                for lead in cars.iter().filter(|c| {
-                    !yielding.passing.reserved()
-                        && c.6 != entity
-                        && c.4 == direction
-                        && track.same_corridor(car.route, car.progress, c.0, c.1)
-                        && (c.2 - car.lane).abs() < 2.5
-                }) {
-                    let ahead = (lead.1 - car.progress) * direction;
-                    if ahead > 0. && ahead < 100. {
-                        desired = desired.min(rr_core::traffic::following_speed(
-                            cruise, ahead, front, lead.8, lead.3,
-                        ));
-                    }
-                }
-            }
-            let speed = car.speed.abs();
-            car.speed = direction
-                * if desired < speed {
-                    (speed - 6.0 * dt).max(desired)
-                } else {
-                    (speed + 2.0 * dt).min(desired)
-                };
-            yielding.honk_remaining = (yielding.honk_remaining - dt).max(0.0);
-            if gap.is_some_and(|gap| gap < 30.0) && yielding.honk_remaining <= 0.0 {
-                audio.write(AudioCue::new(Cue::Honk, transform.translation));
-                yielding.honk_remaining = 3.0;
-            }
-            car.progress += car.speed * dt;
-            if !track.definition.closed {
-                if car.progress > track.length + 80.0 {
-                    car.progress = if yielding.city_only { 3250. } else { -80. };
-                    yielding.passing = default();
-                }
-                if car.progress < if yielding.city_only { 3250. } else { -80. } {
-                    car.progress = track.length + 80.0;
-                    yielding.passing = default();
-                }
-            }
-        }
-        let ratio = *yielding
-            .lane_ratio
-            .get_or_insert(car.lane / track.half_width(car.progress));
-        let (home, opposite, _) = civilian_lanes(
-            &track,
-            car.route,
-            car.progress,
-            cruise.signum(),
-            yielding.lane_slot,
-            ratio,
-        );
-        car.lane = home + (opposite - home) * yielding.passing.blend;
-        let (p, q) = track.street_sample(car.route, car.progress, car.lane);
-        let offset = track.street_offset(car.route, car.progress);
-        let placed_lane = track.lane_at(car.route, car.progress, p) - offset;
-        yielding.lateral_speed = yielding.lateral_sample.map_or(0., |(station, lane)| {
-            if (car.progress - station).abs() < 5. && dt > 0. {
-                (placed_lane - lane) / dt
-            } else {
-                0.
-            }
-        });
-        yielding.lateral_sample = Some((car.progress, placed_lane));
-        let destination = match yielding.passing.phase {
-            rr_core::civilian::Phase::Pass => opposite,
-            rr_core::civilian::Phase::Merge => home,
-            rr_core::civilian::Phase::Follow | rr_core::civilian::Phase::Abort => car.lane,
-        };
-        let (goal, _) = track.street_sample(car.route, car.progress, destination);
-        yielding.lateral_goal = Some(track.lane_at(car.route, car.progress, goal) - offset);
-        if track.metropolis.is_some() {
-            car.lane = track.lane_at(car.route, car.progress, p);
-        }
-        if track.metropolis.is_some() {
-            let nearest = interest
-                .iter()
-                .map(|r| r.distance_squared(p.xz()))
-                .fold(f32::INFINITY, f32::min)
-                .sqrt();
-            let enabled = rr_core::streets::collision_active(nearest, disabled.is_none());
-            if enabled && disabled.is_some() {
-                commands.entity(entity).remove::<ColliderDisabled>();
-            } else if !enabled && disabled.is_none() {
-                commands.entity(entity).insert(ColliderDisabled);
-            }
-        }
-        transform.translation = p;
-        transform.rotation = q * if cruise < 0.0 {
-            Quat::from_rotation_y(std::f32::consts::PI)
-        } else {
-            Quat::IDENTITY
-        };
-        if old_position.distance(p) > 5. {
-            crate::environment::teleport_kinematic(&mut commands, entity, *transform);
-        }
-    }
-    if active && let (Some(started), Some(timings)) = (traffic_started, civilian_timings.as_mut()) {
-        timings.record(
-            planner_elapsed.as_secs_f64() * 1000.,
-            started.elapsed().as_secs_f64() * 1000.,
-        );
-    }
-}
-
-/// One racer-level completion path for bike and on-foot timing crossings.
-pub(crate) fn finish_rider(
-    rider: &mut Rider,
-    race: &mut Race,
-    profile: &mut Profile,
-    persist: bool,
-    place: usize,
-    on_foot: bool,
-    runout: bool,
-) -> bool {
-    if rider.police
-        || (race.arrested && !rider.networked)
-        || !rider.racing()
-        || rider.gates.completed_laps < LAPS
-    {
-        return false;
-    }
-    rider.finished = Some(race.elapsed);
-    rider.finished_on_foot = on_foot;
-    rider.podium_finish = (1..=3).contains(&place);
-    rider.drive_intent = rr_core::VehicleIntent {
-        brake: true,
-        brake_amount: 1.,
-        ..default()
-    };
-    rider.side_velocity = 0.;
-    rider.raw_steer = 0.;
-    if rider.id == 0 {
-        race.place = place;
-    }
-    if rider.id == 0 && !rider.networked {
-        race.place = place;
-        race.earned = rr_core::race_award(place, race.takedowns);
-        profile.races += 1;
-        profile.wins += u32::from(place == 1);
-        profile.credits += race.earned;
-        profile.best_seconds = Some(
-            profile
-                .best_seconds
-                .map_or(race.elapsed, |b| b.min(race.elapsed)),
-        );
-        if persist {
-            profile.save();
-        }
-        if runout && !on_foot {
-            race.player_finish_runout = Some(race.elapsed + 8.);
-        } else {
-            race.phase = Phase::Finished;
-        }
-    }
-    true
-}
+pub(crate) use racing::finish_rider;
 
 pub(crate) fn spectated_rider<'a>(riders: impl Iterator<Item = &'a Rider>) -> Option<&'a Rider> {
     riders
@@ -3105,21 +1056,42 @@ const CAMERA_OCCLUSION_RADIUS_M: f32 = 1.4;
 fn rival_obscures_camera(camera: Vec3, rival: Vec3) -> bool {
     camera.distance(rival + Vec3::Y * 1.3) < CAMERA_OCCLUSION_RADIUS_M
 }
+#[allow(clippy::type_complexity)]
 pub fn camera_occlusion(
     state: Option<Res<crate::online::NetState>>,
+    fixed: Res<Time<Fixed>>,
     camera: Query<&Transform, With<ChaseCamera>>,
-    mut riders: Query<(&Rider, &Transform, &mut Visibility), Without<ChaseCamera>>,
+    mut riders: Query<
+        (
+            &Rider,
+            &Recovery,
+            &Transform,
+            Option<&crate::runtime::PoseHistory>,
+            Option<&crate::online::replication::NetworkPose>,
+            &mut Visibility,
+        ),
+        Without<ChaseCamera>,
+    >,
 ) {
     let Ok(camera) = camera.single() else {
         return;
     };
-    let local_slot = state.as_ref().map_or(0, |s| s.local_slot);
-    for (rider, transform, mut visibility) in &mut riders {
-        if rider.id != local_slot
-            && rival_obscures_camera(camera.translation, transform.translation)
-        {
-            *visibility = Visibility::Hidden;
+    let local_slot = state.as_ref().map_or(0, |state| state.local_slot);
+    for (rider, recovery, transform, history, network, mut visibility) in &mut riders {
+        if rider.id == local_slot {
+            continue;
         }
+        let shown = network.map_or_else(
+            || crate::runtime::interpolated(transform, history, fixed.overstep_fraction()),
+            |network| network.shown(),
+        );
+        *visibility = if recovery.stage != RecoveryStage::Riding
+            || rival_obscures_camera(camera.translation, shown.translation)
+        {
+            Visibility::Hidden
+        } else {
+            Visibility::Visible
+        };
     }
 }
 
@@ -3932,7 +1904,7 @@ pub(crate) mod tests {
                             }
                         }
                     })
-                    .after(drive)
+                    .after(DriveSet::Complete)
                     .before(crate::vehicle::forces),
                 );
             }
@@ -4203,12 +2175,28 @@ pub(crate) mod tests {
             }
             app.insert_resource(Track::from_definition(definition).unwrap());
             app.insert_resource(crate::vehicle::VehiclePhysicsAdapter::Dynamic);
+            // This control requires a sustained outer pass from every follower.
+            // A real resident inner barrier makes that route necessary; without
+            // it, a safe inner-road pass legitimately satisfies queue draining.
+            for station in (15..=220).step_by(5) {
+                let (p, q) = app.world().resource::<Track>().sample(station as f32, -1.5);
+                app.world_mut().spawn((
+                    RigidBody::Fixed,
+                    Collider::cuboid(1.25, 1.5, 2.8),
+                    Transform::from_translation(p + Vec3::Y * 1.3).with_rotation(q),
+                ));
+            }
             let mut owners = Vec::new();
             for id in 1..=4 {
                 let mut rider = Rider::new(id);
                 rider.progress = 25. + id as f32 * 12.;
                 rider.lane = 2.;
                 rider.speed = 2.;
+                // This control isolates ordinary traffic clearance/health from
+                // intentional melee alignment/damage. Active encounter-to-race
+                // follow-through is covered by the real 20 m combat fixture.
+                rider.attack = 1000.;
+                rider.combat_mind.defer_combat(1000.);
                 let (p, q) = app
                     .world()
                     .resource::<Track>()
@@ -4261,7 +2249,7 @@ pub(crate) mod tests {
                             }
                         }
                     })
-                    .after(drive)
+                    .after(DriveSet::Complete)
                     .before(crate::vehicle::forces),
                 );
                 owners[3]
@@ -4269,11 +2257,14 @@ pub(crate) mod tests {
             app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
             app.world_mut().resource_mut::<Race>().elapsed = 10.;
             let mut nearest = f32::MAX;
+            let mut nearest_detail = String::new();
+            let mut entry_threshold = 0usize;
+            let thresholds = [1.8, 1.4, 1.2, 1.0];
             let mut max_lane = 0_f32;
             let mut streak = [0usize; 4];
             let mut sustained = [0usize; 4];
             let mut nearest_obstruction = f32::MAX;
-            for _ in 0..1800 {
+            for tick in 0..1800 {
                 app.update();
                 for (i, owner) in owners.iter().enumerate() {
                     let r = app.world().get::<Rider>(*owner).unwrap();
@@ -4309,7 +2300,35 @@ pub(crate) mod tests {
                     for other in &owners[i + 1..] {
                         let a = app.world().get::<Transform>(*owner).unwrap().translation;
                         let b = app.world().get::<Transform>(*other).unwrap().translation;
-                        nearest = nearest.min(a.xz().distance(b.xz()));
+                        let distance = a.xz().distance(b.xz());
+                        if distance < nearest {
+                            nearest = distance;
+                            let other_rider = app.world().get::<Rider>(*other).unwrap();
+                            nearest_detail = format!(
+                                "tick={tick} ids={}/{} pos={a:?}/{b:?} v={:?}/{:?} lanes={}/{} targets={:?}/{:?} plans={:?}/{:?} steering={}/{}",
+                                r.id,
+                                other_rider.id,
+                                r.motion_velocity,
+                                other_rider.motion_velocity,
+                                r.lane,
+                                other_rider.lane,
+                                r.combat_mind.target_id(),
+                                other_rider.combat_mind.target_id(),
+                                r.ai_plan,
+                                other_rider.ai_plan,
+                                r.steering.force,
+                                other_rider.steering.force
+                            );
+                            if entry_threshold < thresholds.len()
+                                && distance < thresholds[entry_threshold]
+                            {
+                                println!(
+                                    "crawling entry threshold={} {nearest_detail}",
+                                    thresholds[entry_threshold]
+                                );
+                                entry_threshold += 1;
+                            }
+                        }
                     }
                 }
             }
@@ -4328,6 +2347,7 @@ pub(crate) mod tests {
             println!(
                 "crawling queue car={car_queue} obstruction={lead} nearest={nearest} obstruction_clearance={nearest_obstruction} max_lane={max_lane} sustained_ticks={sustained:?} results={results:?}"
             );
+            println!("crawling nearest detail: {nearest_detail}");
             for owner in &owners[..3] {
                 let r = app.world().get::<Rider>(*owner).unwrap();
                 assert!(
@@ -4493,6 +2513,7 @@ pub(crate) mod tests {
             bevy::state::app::StatesPlugin,
             crate::runtime::RoadLifecyclePlugin,
             crate::runtime::RoadSimulationPlugin,
+            crate::actors::ActorPresentationPlugin,
             crate::controls::RoadInputPlugin,
         ))
         .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
@@ -4555,7 +2576,7 @@ pub(crate) mod tests {
             match cause {
                 WasteCause::Bike => rider.race_health.damage(100., 0.),
                 WasteCause::Rider => rider.race_health.damage(0., 100.),
-                WasteCause::River => unreachable!(),
+                WasteCause::River | WasteCause::RecoveryBlocked => unreachable!(),
             }
             step(&mut app, 65);
             let race = app.world().resource::<Race>();
@@ -6127,3 +4148,8 @@ pub(crate) mod racer_ai_survey;
 
 #[path = "civilian_survey.rs"]
 pub(crate) mod civilian_survey;
+
+#[path = "native_acceptance.rs"]
+pub(crate) mod native_acceptance;
+#[path = "verge_acceptance.rs"]
+pub(crate) mod verge_acceptance;

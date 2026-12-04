@@ -1,0 +1,602 @@
+{
+  "file_count": 149,
+  "files": {
+    "BASE_REFERENCE.json": {
+      "bytes": 582,
+      "sha256": "eb4fcf34bf93ebe01dda9c3885014483f5b6dd8bd1dabfcc28c51dd8f205b1ff"
+    },
+    "CURATION.json": {
+      "bytes": 69079,
+      "sha256": "cae5448f76aa2b01ea6fc49321a5bab7fffc6dc97160249bee04b615b7e8ecad"
+    },
+    "README.md": {
+      "bytes": 8020,
+      "sha256": "fb50a90134c52298e9b3097475f3062c4124bb29605bd2fc0ff7487824815ad4"
+    },
+    "candidate01/ACTUAL_COMPILER_ARTIFACT.json": {
+      "bytes": 1082,
+      "sha256": "142297c2732f4ac5e3076193b286a995ce1144b3355f1299bb9a505786a13c0c"
+    },
+    "candidate01/BEHAVIOR_BINARY.json": {
+      "bytes": 1402,
+      "sha256": "5a2f2a685384969c62998bdc92d6fb23bd00d43ad31fcb3e2f51db2b9b0ddfe9"
+    },
+    "candidate01/BEHAVIOR_COMPILE.json": {
+      "bytes": 408,
+      "sha256": "33a9140532925f837f9963625bbac4c27d0d2b9864c1f2c5462540bf45d26c94"
+    },
+    "candidate01/BEHAVIOR_PLAN.json": {
+      "bytes": 941,
+      "sha256": "2b71afd4efb3856f4b979d3eda029d9589da61775a1cd076b212fe66445cc073"
+    },
+    "candidate01/BEHAVIOR_RESULTS.json": {
+      "bytes": 1118,
+      "sha256": "e5ff6f07d8e9bd00ef9ca9516b8c2301c515a2933ed2f08d733a15dacb7f5239"
+    },
+    "candidate01/BINARY.json": {
+      "bytes": 1393,
+      "sha256": "048fedbe2a8966cb856f50ba9431761b55c261703742e2e45767d28dae1b1520"
+    },
+    "candidate01/COMPILE.json": {
+      "bytes": 400,
+      "sha256": "60b3c22c0db3912d21c91faa86fee9aa25488b5b65708ff974c78f1937c0e7cf"
+    },
+    "candidate01/GATE_RESULT.json": {
+      "bytes": 830,
+      "sha256": "78cc62c1df14eccc79d91ed881a36f7bb36263cd8a14be75eeadfcbbda3ab0a4"
+    },
+    "candidate01/PREPARATION.json": {
+      "bytes": 1193,
+      "sha256": "597547e7b43ef564c806d37a704397db40fd4be4dca680b65d1508cea4527c59"
+    },
+    "candidate01/PROTOCOL.md": {
+      "bytes": 2936,
+      "sha256": "6a4425eb829a665379ade38102fa38d8ae6fbe5a8f441f651fa05978ac874994"
+    },
+    "candidate01/RESULT.json": {
+      "bytes": 4086,
+      "sha256": "165e662abfc4a396a8157a497f8951a3859335661609e3af402c7c832165b2f4"
+    },
+    "candidate01/RESULT.md": {
+      "bytes": 2583,
+      "sha256": "e040ffe6e6918870fbbea610e337c90135518bada3054daed819b03f6b16a762"
+    },
+    "candidate01/assisted-360-once.txt.gz": {
+      "bytes": 2643,
+      "sha256": "b3d3f3ef0118d85edf3beb89268a94e11decc71a801fcc19a98018d5f06a80c8"
+    },
+    "candidate01/behavior-once/assisted.json.gz": {
+      "bytes": 29788,
+      "sha256": "256d1b862619edba71c3d2d72e11396fa3ce8f4483d19d5c6dfe1832fd8d93bb"
+    },
+    "candidate01/compile-attempt01.jsonl.gz": {
+      "bytes": 29311,
+      "sha256": "04704215fc07bed1dd7295734c748802d9634f285e8d29ef46a9c0fa429ea193"
+    },
+    "candidate01/compile-behavior-attempt01.jsonl.gz": {
+      "bytes": 29247,
+      "sha256": "a5671d8fa93fe1df7cbd35e0a4d551f9644636c54a28e924db360e6724d4892c"
+    },
+    "candidate01/contact-candidate.patch": {
+      "bytes": 1496,
+      "sha256": "c9e3894b92cc6c2594e60b60515cc9aab985f5b544a71fba1d761e6c71c5beb7"
+    },
+    "candidate01/driving-candidate.patch": {
+      "bytes": 8546,
+      "sha256": "b6f031d9b6ea634c9d6abdcf531e3ff64fa4681126666ab0fe589b9525086da5"
+    },
+    "candidate01/gate-once/assisted-full-shape-one-tick.json.gz": {
+      "bytes": 3019,
+      "sha256": "12f5b95d87a809881a9b9fe0ee1cb0fc0b030b9b08194dccbf2e427afcd33790"
+    },
+    "candidate01/one-tick-gate-once.txt.gz": {
+      "bytes": 2700,
+      "sha256": "5bac936aad880c6c28ca7ab62329fe85327d46a6837745ffb4cca89a5f46332f"
+    },
+    "candidate01/source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "candidate01/source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "candidate01/source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 3503,
+      "sha256": "b1bf7566cd51d8117a614648c83a251fe217517ceb7166b01e33df48db487daf"
+    },
+    "candidate01/source/src/game/driving.rs.gz": {
+      "bytes": 19806,
+      "sha256": "4d86a574714e61fbedbfa1560127b5df785bfc70485c3b716515a05ca7ae8477"
+    },
+    "candidate01/source/src/vehicle_tests.rs.gz": {
+      "bytes": 20071,
+      "sha256": "01e9edb0dd7d89ddbb3050760e23b511de60a31f8032a797e6412fe5a6429fdc"
+    },
+    "candidate02/ACTUAL_COMPILER_ARTIFACT.json": {
+      "bytes": 1097,
+      "sha256": "dc42915a44bffe8cc197561df4f4f0f5a57840a97e8ce59c47d2d7dd89b7d088"
+    },
+    "candidate02/BINARY.json": {
+      "bytes": 1401,
+      "sha256": "be42e48bd2eec277ff969b7511cea39058dc608f56eb7b64634326ec6f37b702"
+    },
+    "candidate02/COMPILE.json": {
+      "bytes": 392,
+      "sha256": "487cae49450d717b7911e6e039e746e06b646d459ef3088944c46562d0f75a04"
+    },
+    "candidate02/INSTALLED_API_CONTRACT.json": {
+      "bytes": 1721,
+      "sha256": "1cfa12e974bf45a383f16be5c21f53a65e118ca2d19557a590614979ff186009"
+    },
+    "candidate02/PREPARATION.json": {
+      "bytes": 1467,
+      "sha256": "edcb591c4b32ee365f406ff63ee30ac36fc9790df5a0245697a321786963de41"
+    },
+    "candidate02/PROTOCOL.md": {
+      "bytes": 1924,
+      "sha256": "6ab5742e3ac44b69493c1306bbf477a59d4b36a7ca2d8a08483b2119d97fb7b7"
+    },
+    "candidate02/RESULT.json.gz": {
+      "bytes": 3770,
+      "sha256": "2ba7101bcfb943ca6614aa247a0470597e4b8c45124496780a42cf7e786fc1e7"
+    },
+    "candidate02/RESULT.md": {
+      "bytes": 2442,
+      "sha256": "565b25aef41dcaf923739cf2a9355bf605087a88b9306b6b75f2f7be9f868e67"
+    },
+    "candidate02/STAGED_RESULTS.json": {
+      "bytes": 1837,
+      "sha256": "9f09627ede69cb6fce16f2daabf3e369a2b35a67407e5cfd51c88bf2245132f6"
+    },
+    "candidate02/assisted360-once.txt.gz": {
+      "bytes": 2618,
+      "sha256": "d305e60a3b57b7b0c5fd0eeac2414c2de7f46bbd55832615683b1a7b9e2f2990"
+    },
+    "candidate02/cargo-fingerprint/CAPTURE.json": {
+      "bytes": 1564,
+      "sha256": "c72bbdadacbd6a1e842d374c2bf71e267bd83a6d605b4f10fc9a53e55604669b"
+    },
+    "candidate02/cargo-fingerprint/test-lib-road_dash": {
+      "bytes": 16,
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623"
+    },
+    "candidate02/cargo-fingerprint/test-lib-road_dash.d.gz": {
+      "bytes": 4213,
+      "sha256": "bc0c1c8e0cade31900a6de64e2b1a0c1a1be5db53a0cb8fabfbf5ee93a0f3677"
+    },
+    "candidate02/cargo-fingerprint/test-lib-road_dash.json": {
+      "bytes": 1331,
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4"
+    },
+    "candidate02/compile-attempt01.jsonl.gz": {
+      "bytes": 29031,
+      "sha256": "e9096b980d88a8f92cd3580dc9b9d01afbc0758bd1658f1ec17ec42c6fb5a5f1"
+    },
+    "candidate02/directional-movement-only.patch": {
+      "bytes": 975,
+      "sha256": "5d02e08e1ec9d6fa3ed051b97846ef0b5e18d5b9f368d6f2980d0e9bc686271e"
+    },
+    "candidate02/one-tick-once.txt.gz": {
+      "bytes": 2697,
+      "sha256": "8707701c7ffbd56e850774b92147e61d70f3aba9e3026f6509cac83ef46434f9"
+    },
+    "candidate02/source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "candidate02/source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "candidate02/source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 3503,
+      "sha256": "b1bf7566cd51d8117a614648c83a251fe217517ceb7166b01e33df48db487daf"
+    },
+    "candidate02/source/src/game/driving.rs.gz": {
+      "bytes": 19812,
+      "sha256": "69e59a6eaddc9e4c62e09a1fdafeefce1efb2f0b857ea375e8200f917418e028"
+    },
+    "candidate02/source/src/vehicle_tests.rs.gz": {
+      "bytes": 20071,
+      "sha256": "01e9edb0dd7d89ddbb3050760e23b511de60a31f8032a797e6412fe5a6429fdc"
+    },
+    "candidate02/staged-once/assisted-full-shape-one-tick.json.gz": {
+      "bytes": 3019,
+      "sha256": "12f5b95d87a809881a9b9fe0ee1cb0fc0b030b9b08194dccbf2e427afcd33790"
+    },
+    "candidate02/staged-once/assisted.json.gz": {
+      "bytes": 2867,
+      "sha256": "699a7ab742ceac60ecebbd77587cc15bc8bfd3f1105e7a9199c750986642b7f1"
+    },
+    "candidate02/unused-parameter-cleanup.patch": {
+      "bytes": 269,
+      "sha256": "a6447f3d488bfc19bd464aebe0020fd7ce99095588d720754c0c055d747773ee"
+    },
+    "candidate02-reason/BINARY.json": {
+      "bytes": 1429,
+      "sha256": "fb38b311cc0102691d27cce14aa7e9edf09889e76cc12dc2f55e2d04505cb622"
+    },
+    "candidate02-reason/COMPILE.json": {
+      "bytes": 400,
+      "sha256": "2578dec06d335d0e7548e146bfff715e85416c9fc06991b68bc895a4a0a5aad7"
+    },
+    "candidate02-reason/DERIVED_QUERY_REFERENCE_OFFSETS.json": {
+      "bytes": 967,
+      "sha256": "d484b5fbe9b22acf7755fa1bcbdeedd10059dd66034c12deca5f299a07188231"
+    },
+    "candidate02-reason/DIAGNOSTIC_NOT_ACCEPTANCE.txt.gz": {
+      "bytes": 4083,
+      "sha256": "a1988a6af357fa427efcf63adeb3e1a3642bbfd6f28be39b6078e966d3b7f13e"
+    },
+    "candidate02-reason/DIAGNOSTIC_RESULT.json": {
+      "bytes": 892,
+      "sha256": "5df51b3c6c7350125fe78309d287b1c14bd2454be7ee37c08730d9b29d189e8b"
+    },
+    "candidate02-reason/PASSIVITY.json": {
+      "bytes": 765,
+      "sha256": "30bbcd56b780c2d8a5fe380b0d0b26d22c037b52c28e5f3da235519c2a32cf19"
+    },
+    "candidate02-reason/PREPARATION.json": {
+      "bytes": 911,
+      "sha256": "9f2c8f50d52cdfbbb6ae1b4189e46ff519530669ec591b299682ac4be62dbd25"
+    },
+    "candidate02-reason/RESULT.json": {
+      "bytes": 5263,
+      "sha256": "4b2edb0bfe825f093752c8b302a5d6a35b5920c7f45eb4d6dfdf2661cd60266a"
+    },
+    "candidate02-reason/RESULT.md": {
+      "bytes": 2868,
+      "sha256": "9d78e5aa73df3cdd93c08405b8ad9f886561f751fb71bd882d1280131e7bd322"
+    },
+    "candidate02-reason/cargo-fingerprint/CAPTURE.json": {
+      "bytes": 264,
+      "sha256": "5aca2db341d067903200757da1c54b56a43d1e3f44c89cc35e7467c6809d0eff"
+    },
+    "candidate02-reason/cargo-fingerprint/test-lib-road_dash": {
+      "bytes": 16,
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623"
+    },
+    "candidate02-reason/cargo-fingerprint/test-lib-road_dash.d.gz": {
+      "bytes": 4218,
+      "sha256": "585548f338ba64c7aa1570d0c2c736a7e1c115a5b7083c0abb9e058d67ec82a4"
+    },
+    "candidate02-reason/cargo-fingerprint/test-lib-road_dash.json": {
+      "bytes": 1331,
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4"
+    },
+    "candidate02-reason/compile-attempt01.jsonl.gz": {
+      "bytes": 29039,
+      "sha256": "075362271262c28b0429f2bd5ca272a6f1c8c87b68a9bb3c5df7a80d2345941f"
+    },
+    "candidate02-reason/diagnostic-once/assisted.json.gz": {
+      "bytes": 2867,
+      "sha256": "699a7ab742ceac60ecebbd77587cc15bc8bfd3f1105e7a9199c750986642b7f1"
+    },
+    "candidate02-reason/events.json.gz": {
+      "bytes": 2040,
+      "sha256": "5155cb4f9f7941dbab2c78de57afdaf23a5121a1cd7a0bf8391369b2144b8567"
+    },
+    "candidate02-reason/frozen-source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "candidate02-reason/frozen-source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "candidate02-reason/frozen-source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 3503,
+      "sha256": "b1bf7566cd51d8117a614648c83a251fe217517ceb7166b01e33df48db487daf"
+    },
+    "candidate02-reason/frozen-source/src/game/driving.rs.gz": {
+      "bytes": 21098,
+      "sha256": "7e04b1f3f2ce5faa93afe8595d48fc7896c726bfb46feafee36fc3ca0457674e"
+    },
+    "candidate02-reason/frozen-source/src/vehicle_tests.rs.gz": {
+      "bytes": 20071,
+      "sha256": "01e9edb0dd7d89ddbb3050760e23b511de60a31f8032a797e6412fe5a6429fdc"
+    },
+    "candidate02-reason/reason-only-observer.patch": {
+      "bytes": 12825,
+      "sha256": "bbd8425200a12887f2a23121e3a5f36de6a3a993666120f899bdf72d6dd4c72f"
+    },
+    "candidate03/BINARY.json": {
+      "bytes": 1401,
+      "sha256": "a517b2a8f316108311c8c60bd08ad4c01096e3ad1960d05a8db2b08cfa58459c"
+    },
+    "candidate03/COMPILE_RESULTS.json": {
+      "bytes": 939,
+      "sha256": "e13ef799494c82e294137e201c6773eb35005ec21fb56d864a2cd91ce0d71254"
+    },
+    "candidate03/CORE_BINARY.json": {
+      "bytes": 1380,
+      "sha256": "06e232ffd2bd4f8956c184ba1d675166a4178d9c2c4c6251ec4c0e6b6cafe012"
+    },
+    "candidate03/PREPARATION.json": {
+      "bytes": 1373,
+      "sha256": "8f731ad5a2163a5918d84b755bdbe633ccec94e005393c02a7beca690a008332"
+    },
+    "candidate03/PRIVATE_DECISION.json": {
+      "bytes": 716,
+      "sha256": "ae85c029f16d76bb0e67f1a45df430fff96409c34b7f6299531c151484eca0e5"
+    },
+    "candidate03/PROTOCOL.md": {
+      "bytes": 2401,
+      "sha256": "4e33b64e664c0ba26656177aaf02a68dee22641274eb117b1abfc01aa1ce6ecf"
+    },
+    "candidate03/RESULT.json": {
+      "bytes": 4524,
+      "sha256": "a8ee8f28e2499db5f2180ee2a6ada62ec13a0eccd15d42d93d5938ce6a2e0d37"
+    },
+    "candidate03/RESULT.md": {
+      "bytes": 2226,
+      "sha256": "9ca5c28147645e8606e4215f25a43179c1cc0febdafa8ed602e58dad0c6eb67a"
+    },
+    "candidate03/STAGED_RESULTS.json": {
+      "bytes": 1839,
+      "sha256": "f8f3ff3e15a2d7c3a088022a40c97c977b37c932fa77c3ae912728c6dec83768"
+    },
+    "candidate03/app-no-run-attempt01.jsonl.gz": {
+      "bytes": 29076,
+      "sha256": "0c991a574e73e71f0231d77e005916effbf3f47e744fb1f290e9030bf0e3deeb"
+    },
+    "candidate03/assisted360-once.txt.gz": {
+      "bytes": 3046,
+      "sha256": "787422f43f57d78eee86979a276aae11a6f1f65b7fa0113d861252eceb7331d1"
+    },
+    "candidate03/cargo-fingerprints/app/CAPTURE.json": {
+      "bytes": 223,
+      "sha256": "09d6c67498f1821318f03736afd68d5d00c98a705f248971348c97647bd0485c"
+    },
+    "candidate03/cargo-fingerprints/app/test-lib-road_dash": {
+      "bytes": 16,
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623"
+    },
+    "candidate03/cargo-fingerprints/app/test-lib-road_dash.json": {
+      "bytes": 1331,
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4"
+    },
+    "candidate03/cargo-fingerprints/app/test-lib.d.gz": {
+      "bytes": 4212,
+      "sha256": "3f90d4cbd2c0ba80ccad7bcb714a868276499566fa0a3e29708bb26e1a4cf845"
+    },
+    "candidate03/cargo-fingerprints/core/CAPTURE.json": {
+      "bytes": 223,
+      "sha256": "4fddec1f42a3d91e6394cfeb4d899757dc19cfa1d4d713336be5003da0568a66"
+    },
+    "candidate03/cargo-fingerprints/core/test-lib-rr_core": {
+      "bytes": 16,
+      "sha256": "86a15c5ef47670b4fa271383d93ad22710e7b7108f6da18bca845cf40fe245d8"
+    },
+    "candidate03/cargo-fingerprints/core/test-lib-rr_core.json": {
+      "bytes": 408,
+      "sha256": "fa4486289785a7afbc28eb49ef22b19b4a354681a9cb8092e28235e1e4f3e063"
+    },
+    "candidate03/cargo-fingerprints/core/test-lib.d.gz": {
+      "bytes": 564,
+      "sha256": "26886cbd93c3691e8196050adc100983e729ebf79c7be7b0442c6c45fd7f191c"
+    },
+    "candidate03/contact-candidate03.patch": {
+      "bytes": 3830,
+      "sha256": "d2a88af98725d8cdbc759cdb5a739ee134cdce3749c123b6bb636085927d60e1"
+    },
+    "candidate03/core-no-run-attempt01.jsonl.gz": {
+      "bytes": 1339,
+      "sha256": "ae1a81c12686f6c8cf0a70b4233f76389eff50500bcf008bf9f2637d1603a779"
+    },
+    "candidate03/driving-candidate03.patch": {
+      "bytes": 1602,
+      "sha256": "03f11a9c2dc4b424106d975b6f3ff32910500e8fe0cee7c186fd4bbbe64cd907"
+    },
+    "candidate03/frozen-source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "candidate03/frozen-source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "candidate03/frozen-source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 4069,
+      "sha256": "6f06e681c6a303e3447f751f7c4df52a87262e804d99e8910073ae5a0cd0e67b"
+    },
+    "candidate03/frozen-source/src/game/driving.rs.gz": {
+      "bytes": 19864,
+      "sha256": "60c83e19823e7998e4529e83bc45450bec813020150ee78d0d2f02d58db65a6c"
+    },
+    "candidate03/frozen-source/src/vehicle_tests.rs.gz": {
+      "bytes": 20862,
+      "sha256": "09ff061bdbf9f155ec2ae5082d4db1595889be7eab6ba0ef546ce4771504e40e"
+    },
+    "candidate03/one-tick-once.txt.gz": {
+      "bytes": 2698,
+      "sha256": "5d73a2077b6307a1d6cbdf5d60e255f0e7622da4c520ee2beef64ca47666af38"
+    },
+    "candidate03/staged-once/assisted-full-shape-one-tick.json.gz": {
+      "bytes": 3019,
+      "sha256": "12f5b95d87a809881a9b9fe0ee1cb0fc0b030b9b08194dccbf2e427afcd33790"
+    },
+    "candidate03/staged-once/assisted.json.gz": {
+      "bytes": 36006,
+      "sha256": "3a39c3138c3dae895896eeb492976d66475d1c292aae630f8949b750afec1ba0"
+    },
+    "candidate03/vehicle_tests-candidate03.patch": {
+      "bytes": 6974,
+      "sha256": "ada5a4e04bb4de0c4fa5e521571ea47bb85be7d91d686609e207d28206ee7c39"
+    },
+    "candidate03-reason/ACTUAL_CLOCK_OWNER_MAPPING.json": {
+      "bytes": 8751,
+      "sha256": "3e3007e261c30cd96d4a7317d5a188cc0af948a83973ca6546f118dc094dc758"
+    },
+    "candidate03-reason/BINARY.json": {
+      "bytes": 1429,
+      "sha256": "e9dc6973c911d151d94c807675254267109d23befa696ed51bd526540c057c9d"
+    },
+    "candidate03-reason/COMPILE.json": {
+      "bytes": 400,
+      "sha256": "b8ecea2931ac9391307c5cc62eb7647d110acfe63b1e2fbfc9812cfd9f2e986f"
+    },
+    "candidate03-reason/DIAGNOSTIC_NOT_ACCEPTANCE.txt.gz": {
+      "bytes": 8357,
+      "sha256": "1d72239cbe146e2bb7169c2add68d3a4bb724b7ad39aaca7299ddd12dd6f04a9"
+    },
+    "candidate03-reason/DIAGNOSTIC_RESULT.json": {
+      "bytes": 892,
+      "sha256": "8e349b41d04395343d0c40ff1eb1338a67edefe5f4900f3b23fd091b40230f2f"
+    },
+    "candidate03-reason/PASSIVITY.json": {
+      "bytes": 673,
+      "sha256": "ae6c7048f63f3fa710740f4602f65a1c5dde82306976b57898d3830f9f16e217"
+    },
+    "candidate03-reason/PREPARATION.json": {
+      "bytes": 1324,
+      "sha256": "0c3d9d679c31c870fc9eea6552bd9e0f2f1df4a8ece2a209a8e92434a1406944"
+    },
+    "candidate03-reason/RESULT.json.gz": {
+      "bytes": 2987,
+      "sha256": "0bb632272f405325660470c7135384e36f28d3f75c505376256c21012b70abb4"
+    },
+    "candidate03-reason/RESULT.md": {
+      "bytes": 3459,
+      "sha256": "94d712aaca181feb99e37d24cbd5d812e90755e5a91020d884a893ed9b88907c"
+    },
+    "candidate03-reason/SOURCE_JOIN.json": {
+      "bytes": 313,
+      "sha256": "ae46879c9a395b33cd8148f97ef2b4148728cfffca6a4fecb7557649877db3be"
+    },
+    "candidate03-reason/cargo-fingerprint/CAPTURE.json": {
+      "bytes": 264,
+      "sha256": "60e2722e3199ee7c3128c99826220f1c0501f2c18f4bf005d28c36b7b55b20ca"
+    },
+    "candidate03-reason/cargo-fingerprint/test-lib-road_dash": {
+      "bytes": 16,
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623"
+    },
+    "candidate03-reason/cargo-fingerprint/test-lib-road_dash.d.gz": {
+      "bytes": 4218,
+      "sha256": "09f9367ef54d0b682a1f7d6a363da64cd39785b66fcb548077654c5dece74b9a"
+    },
+    "candidate03-reason/cargo-fingerprint/test-lib-road_dash.json": {
+      "bytes": 1331,
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4"
+    },
+    "candidate03-reason/compile-attempt01.jsonl.gz": {
+      "bytes": 29054,
+      "sha256": "93de2df5f7075d9d7096ecbbe5a40fd8740c7253ed7c3da2f3a0ff33599bbba6"
+    },
+    "candidate03-reason/diagnostic-once/assisted.json.gz": {
+      "bytes": 36006,
+      "sha256": "3a39c3138c3dae895896eeb492976d66475d1c292aae630f8949b750afec1ba0"
+    },
+    "candidate03-reason/events.json.gz": {
+      "bytes": 5843,
+      "sha256": "b8e3a64f550884704210bfded782b63414f6bd7a90cf24a8ade873df38ff416f"
+    },
+    "candidate03-reason/frozen-source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "candidate03-reason/frozen-source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "candidate03-reason/frozen-source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 4069,
+      "sha256": "6f06e681c6a303e3447f751f7c4df52a87262e804d99e8910073ae5a0cd0e67b"
+    },
+    "candidate03-reason/frozen-source/src/game/driving.rs.gz": {
+      "bytes": 21654,
+      "sha256": "663b3154013c08b9b30127ba611d9321a4094c33ebb95d5318b9c984bb8dcc92"
+    },
+    "candidate03-reason/frozen-source/src/vehicle_tests.rs.gz": {
+      "bytes": 20862,
+      "sha256": "09ff061bdbf9f155ec2ae5082d4db1595889be7eab6ba0ef546ce4771504e40e"
+    },
+    "candidate03-reason/reason-only-observer.patch": {
+      "bytes": 15965,
+      "sha256": "e7bd0135d5c7f9f8d301d253db13947063194a87a5611b51bdcc683f399aa88c"
+    },
+    "reason-only/ACTUAL_COMPILER_ARTIFACT.json": {
+      "bytes": 1082,
+      "sha256": "e13c2575f2e58fbe68901eed208cbef6cd3e3d517a597d8f4ae0cf1f224b48a0"
+    },
+    "reason-only/BINARY.json": {
+      "bytes": 1381,
+      "sha256": "4ce2db47aa3341defc00735af02b9e6c3e79ba50e856b8b494ee37b83b0c97de"
+    },
+    "reason-only/COMPILE.json": {
+      "bytes": 388,
+      "sha256": "cbc623618d3a3286fa867271418b0ea3b25161eb2154e2a3a245a440540368f1"
+    },
+    "reason-only/DIAGNOSTIC_NOT_ACCEPTANCE.txt.gz": {
+      "bytes": 6661,
+      "sha256": "1f426f767d6efe7781ba44b906e5aa24cbbd20b2ae9537a8f2b79377f8ba42e6"
+    },
+    "reason-only/DIAGNOSTIC_RESULT.json": {
+      "bytes": 855,
+      "sha256": "e708bd3978fa187cf1239ab10d5bee49da167a7354554f57d752024f0e66e4d7"
+    },
+    "reason-only/PASSIVITY.json": {
+      "bytes": 972,
+      "sha256": "d816661a2fd2d567852182ddf596a30b63e2f6c4a02181ee66e2e8cef70eedca"
+    },
+    "reason-only/PREPARATION.json": {
+      "bytes": 1418,
+      "sha256": "1288fbd2f614a3bbfcefa8023807ec9f89b66a71209fe609eb1b0a15493023c9"
+    },
+    "reason-only/RESULT.json.gz": {
+      "bytes": 2879,
+      "sha256": "3baabda5047355677f13f8275b1168baaefa1d6a27352f1b95a8155d3ba58423"
+    },
+    "reason-only/RESULT.md": {
+      "bytes": 3873,
+      "sha256": "4e2081cbb209d1db46ac2cb012d0c6b0e093a35e1e252823b0db3164b58987e0"
+    },
+    "reason-only/SOURCE_JOIN.json": {
+      "bytes": 478,
+      "sha256": "07fc3d81a8e3ac8bef2c9bcfcbeeef56b471e19a4bc07db98f130873520dceca"
+    },
+    "reason-only/STATIC_QUERY_CALL_COUNTS.json": {
+      "bytes": 457,
+      "sha256": "e889d59acebb2d3907c571e0dc20276bf9d3bfe5b088fc8eb6f5cdeb0685db3a"
+    },
+    "reason-only/compile-attempt01.jsonl.gz": {
+      "bytes": 29023,
+      "sha256": "b98d2a5d98891e80157db385d81816a22c97e1e521087867be0d9f24b85ef13d"
+    },
+    "reason-only/diagnostic-once/assisted.json.gz": {
+      "bytes": 29788,
+      "sha256": "256d1b862619edba71c3d2d72e11396fa3ce8f4483d19d5c6dfe1832fd8d93bb"
+    },
+    "reason-only/events.json.gz": {
+      "bytes": 4262,
+      "sha256": "8ebdd2c20ec3f50abe9710876eba163a7f81daadbcf98e0f0e83295d6dee9726"
+    },
+    "reason-only/reason-only-observer.patch": {
+      "bytes": 12726,
+      "sha256": "cb2bf161b447ca482edf4de176216dc6fd65223c13a225a300448a0512761913"
+    },
+    "reason-only/source/Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "reason-only/source/Cargo.toml": {
+      "bytes": 2727,
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917"
+    },
+    "reason-only/source/crates/rr_core/src/contact.rs.gz": {
+      "bytes": 3503,
+      "sha256": "b1bf7566cd51d8117a614648c83a251fe217517ceb7166b01e33df48db487daf"
+    },
+    "reason-only/source/src/game/driving.rs.gz": {
+      "bytes": 21097,
+      "sha256": "de304b3b10db10048890380381183f52d2752982b977c01749134d3f68734e53"
+    },
+    "reason-only/source/src/vehicle_tests.rs.gz": {
+      "bytes": 20071,
+      "sha256": "01e9edb0dd7d89ddbb3050760e23b511de60a31f8032a797e6412fe5a6429fdc"
+    }
+  },
+  "validation": "all copied/decompressed artifacts verified; noELF/vendor/art duplication"
+}

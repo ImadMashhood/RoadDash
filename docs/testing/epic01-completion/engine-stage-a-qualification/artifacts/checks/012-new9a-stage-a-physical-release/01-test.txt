@@ -1,0 +1,23 @@
+    Finished `release` profile [optimized] target(s) in 0.30s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/road_dash-8b40028e6639f0e7)
+
+running 1 test
+test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+
+failures:
+
+---- biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded stdout ----
+BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0080888765, final_anchor_error_m: 5.722866e-6, max_limit_excess_rad: 0.04515809, max_speed_mps: 22.56653, peak_speed_part: 1, peak_angular_part: 12, peak_angular_radps: 145.18872, max_elbow_flex_rad: 2.5556407, max_knee_flex_rad: 2.2781847, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 578.904297 }
+BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.1662408, final_anchor_error_m: 1.5262165e-5, max_limit_excess_rad: 0.19046322, max_speed_mps: 75.89174, peak_speed_part: 1, peak_angular_part: 12, peak_angular_radps: 158.09372, max_elbow_flex_rad: 2.531398, max_knee_flex_rad: 2.4404807, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 630.539902 }
+
+thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (3272910) panicked at src/biomechanics/tests.rs:88:9:
+assertion failed: r.max_anchor_error_m < 0.05
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 458 filtered out; finished in 1.22s
+
+error: test failed, to rerun pass `--lib`

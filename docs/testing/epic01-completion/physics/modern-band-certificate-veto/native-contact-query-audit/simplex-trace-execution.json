@@ -1,0 +1,44 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/contact-simplex-trace",
+    "/tmp/epic01-modern-band-observations/first-excess-snapshots.json"
+  ],
+  "binary_sha256": "f99f79825de17e344a2ecd074a8de04191f5fd081ced3b64b5842b5131e0c8d5",
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/rr-band-contact-probe#rr-legacy-heap-guards@0.1.0",
+    "manifest_path": "/tmp/rr-band-contact-probe/Cargo.toml",
+    "target": {
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ],
+      "name": "rr-legacy-heap-guards",
+      "src_path": "/tmp/rr-band-contact-probe/src/main.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": false,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+    "fresh": false
+  },
+  "exit_code": 0,
+  "all_query_outputs_equal_preinstrumentation": true
+}

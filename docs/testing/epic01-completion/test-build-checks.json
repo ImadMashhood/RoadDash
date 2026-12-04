@@ -1,0 +1,48 @@
+[
+  {
+    "name": "workspace-tests-frozen",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 226.8780486889882
+  },
+  {
+    "name": "domain-tests-frozen",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core",
+      "-p",
+      "rr_content"
+    ],
+    "exit_code": 0,
+    "seconds": 9.020022790995426
+  },
+  {
+    "name": "build-debug-frozen",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 25.577327981009148
+  },
+  {
+    "name": "build-release-frozen",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 93.91323276201729
+  }
+]

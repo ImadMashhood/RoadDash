@@ -1,0 +1,18 @@
+{
+  "preparation_only": true,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/sealed-road-dash",
+  "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+  "source_manifest_sha256": "06e7e86aeb747be3b5fde913f2fadab03082a0b2002f1eb7bd4f4d51412a5227",
+  "source_file_count": 740,
+  "plan": [
+    {
+      "case": "sealed-escape-retry",
+      "requires": "raw passed=true; all three candidates unavailable; no escape/drive reverse; ordinary hold; all physical and progress guards"
+    },
+    {
+      "case": "escape-retry",
+      "requires": "same frozen binary; retain raw passed/exit; all physical guards; coverage-only raw false remains explicit"
+    }
+  ],
+  "execution_requires": "Explicit targeted case runner; permanent quiet-sequence plan was not executed"
+}

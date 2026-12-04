@@ -1,0 +1,50 @@
+    Blocking waiting for file lock on build directory
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: invalid path separator in function definition
+   --> src/online/mod.rs:137:28
+    |
+137 | pub struct Authorityrr_core::online::Inputs(pub BTreeMap<usize, rr_core::online::Input>);
+    |                            ^^
+    |
+help: remove invalid path separator
+    |
+137 - pub struct Authorityrr_core::online::Inputs(pub BTreeMap<usize, rr_core::online::Input>);
+137 + pub struct Authorityrr_coreonline::Inputs(pub BTreeMap<usize, rr_core::online::Input>);
+    |
+
+error: expected `where`, `{`, `(`, or `;` after struct name, found `online`
+   --> src/online/mod.rs:137:30
+    |
+137 | pub struct Authorityrr_core::online::Inputs(pub BTreeMap<usize, rr_core::online::Input>);
+    |                              ^^^^^^ expected `where`, `{`, `(`, or `;` after struct name
+
+warning: unexpected `cfg` condition value: `netplay`
+   --> src/authority.rs:329:11
+    |
+329 |     #[cfg(feature = "netplay")]
+    |           ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `feature` are: `debug_physics`, `default`, `devtools`, `hanabi-experiment`, `offline`, and `parallel_physics`
+    = help: consider adding `netplay` as a feature in `Cargo.toml`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unused import: `course::map_launch_arguments`
+  --> src/frontend.rs:17:16
+   |
+17 | pub(crate) use course::map_launch_arguments;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0308]: mismatched types
+   --> src/runtime.rs:119:17
+    |
+118 |             local.translation =
+    |             ----------------- expected due to the type of this binding
+119 |                 physical.rotation.inverse() * (shown.translation - physical.translation);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Vec3`, found `Quat`
+
+For more information about this error, try `rustc --explain E0308`.
+warning: `road-dash` (lib test) generated 2 warnings
+error: could not compile `road-dash` (lib test) due to 3 previous errors; 2 warnings emitted
