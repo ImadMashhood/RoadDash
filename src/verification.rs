@@ -6,6 +6,7 @@ pub(crate) mod landing;
 pub(crate) mod movement;
 pub(crate) mod query_warmup;
 pub(crate) mod race_health;
+pub(crate) mod traffic_arrival;
 use crate::{
     game::{Phase, Race, Rider},
     recovery::{Recovery, RecoveryStage},

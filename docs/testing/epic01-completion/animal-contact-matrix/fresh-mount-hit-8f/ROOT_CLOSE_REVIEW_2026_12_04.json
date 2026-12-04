@@ -1,0 +1,43 @@
+{
+  "reviewed_utc": "2026-12-04T10:32:49.084774+00:00",
+  "reviewer": "root agent via actual full-resolution view_image",
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/observer-native-5d18/observers-cow-hit60/images/01-separated-physical-bodies.png",
+      "sha256": "7f2eb636d3ec9677233c7d8ea841729acdb3d13a5cc1f54c65610ca6b2e1b4a4"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/observer-native-5d18/observers-cow-hit60/images/02-rider-recovered.png",
+      "sha256": "307fa05f9839d3eb3bbd8af5ee1469d0b382399374118a2585a8428a93952403"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/observer-native-5d18/observers-cow-yield60/images/01-separated-physical-bodies.png",
+      "sha256": "3e79aea97553857d90c042e4c0b6a2bbafe8d899976a4ecc9ea893c429265d35"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/01-separated-physical-bodies.png",
+      "sha256": "a2c8c5dbcb7fe566d2a3ac7237b1946f726d3c769bdc77a2419722d03ae763e7"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/02-rider-recovered.png",
+      "sha256": "719c9a6065ceb659b0e381b6b49fcec1b7a5d8ca8ef85aa3496313f24c9902c3"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+      "sha256": "1fc18645c06c3739941ee636d4cb7597e1790ba5463c134f98dbee5f0a727e93"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/03-natural-animal-restoration.png",
+      "sha256": "659aa1373f05bb02e2136007f073a9b13f339f53897dc01ace5099ad5b429fe4"
+    }
+  ],
+  "observations": [
+    "Cow initial separation images remain near-upright/overlapping at early contact; label alone is not visible fall proof.",
+    "Cow hit recovered image shows side-fallen coherent cow torso/head skin; legs are occluded, no full skin-pose certificate.",
+    "Mounted default recovered image shows separate fallen cowboy below/left and separately rotated white box quadruped proxy.",
+    "Mounted baseline restoration image shows original coherent procedural horse/cowboy restored.",
+    "Fallen horse uses deliberate unskinned generic quadruped fallback; not visual continuity of original procedural horse."
+  ],
+  "acceptance": "No task closure or human art approval. Four of eight fresh mounted images reviewed; other four remain unreviewed. Original software/native verdicts unchanged.",
+  "source_limits": "Mounted images exact8f/cffa, Cow images exact5d/6138. No assumed whole-runtime byte equivalence."
+}

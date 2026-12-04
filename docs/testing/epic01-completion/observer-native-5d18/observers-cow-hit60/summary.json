@@ -1,0 +1,68 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": false,
+  "passed": false,
+  "legal_yield_study": false,
+  "respawn_diagnostics_requested": true,
+  "original_pilot_passed": false,
+  "supplementary_close_gait_view": {
+    "requested": false,
+    "native_report_present": false,
+    "completion": "unverified; requires separate identity, phase, PNG decoding and visual review",
+    "human_approval": false
+  },
+  "cow_motion_study": {
+    "requested": false,
+    "report_present": false,
+    "schema_valid": false,
+    "two_ready_periods_observed": false,
+    "rows_count": null,
+    "errors": null,
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_cleanup_outcome",
+    "original_part_entities_retired",
+    "restored_root_and_child_colliders_valid",
+    "natural_restoration missing real fixed tick",
+    "four distinct expected capture stages"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-hit60/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b454e7bc5852fa0d45314fd82108b1c08e7e82a292bb5dd7463e0dfdb37ebe32"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-hit60/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7f2eb636d3ec9677233c7d8ea841729acdb3d13a5cc1f54c65610ca6b2e1b4a4"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-hit60/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "307fa05f9839d3eb3bbd8af5ee1469d0b382399374118a2585a8428a93952403"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": true,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": true
+}

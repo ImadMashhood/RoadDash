@@ -1,11 +1,12 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "canonical_source": "README.md",
   "rule": "Verified tasks in Part 00; unfinished tasks in their current execution phase. Historical ID prefixes are retained.",
   "parts": {
     "00": {
       "title": "Completed and verified foundations",
       "task_ids": [
+        "RFU-HILLS-06",
         "HILLS-VERGE-ESCAPE-01",
         "RFU-HILLS-03",
         "RFU-HILLS-02",
@@ -326,7 +327,6 @@
         "RFU-HILLS-04",
         "RFU-HILLS-05",
         "RFU-TRAFFIC-03",
-        "RFU-HILLS-06",
         "RFU-AI-09",
         "RFU-AI-10",
         "RFU-AI-11",

@@ -21,6 +21,7 @@ use bevy_rapier3d::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+mod cow_gait;
 mod cow_motion;
 mod legal_yield;
 mod phase_bindings;
@@ -147,6 +148,7 @@ struct Trial {
 pub(crate) fn install(app: &mut App) {
     super::query_warmup::install(app);
     cow_motion::install(app);
+    cow_gait::install(app);
     let name = std::env::var("ROADDASH_NATIVE_ACCEPTANCE").expect("explicit animal case");
     let case = parse_case(&name);
     let out = std::env::var_os("ROADDASH_ANIMAL_OUT")
@@ -520,6 +522,73 @@ fn blocker_metadata(world: &World, ctx: &RapierContext<'_>, entity: Entity) -> V
             "terrain":world.get::<crate::environment::Terrain>(entity).is_some(),"obstacle":world.get::<crate::world::Obstacle>(entity).is_some(),
             "rideable_step":world.get::<crate::vehicle::RideableStep>(entity).is_some()}})
 }
+/// Current typed identity only. Full Entity generations are never replaced by
+/// an inferred index, name, allocation order or visual model.
+fn foreign_actor_identity(
+    world: &World,
+    entity: Entity,
+    collider: Entity,
+    body_root: Option<Entity>,
+) -> Value {
+    let live = world.get_entity(entity).is_ok();
+    let rider = world.get::<Rider>(entity);
+    let traffic = world.get::<crate::game::Traffic>(entity);
+    let npc = world.get::<Npc>(entity);
+    let owned = world.get::<OwnedBody>(entity);
+    let traffic_id = world.get::<crate::online::TrafficId>(entity).map(|id| id.0);
+    let typed = rider.is_some()
+        || traffic.is_some()
+        || npc.is_some()
+        || owned.is_some()
+        || traffic_id.is_some()
+        || world.get::<crate::environment::Cow>(entity).is_some()
+        || world.get::<wildlife::CrossingCow>(entity).is_some();
+    json!({"entity":entity.to_bits(),"entity_debug":format!("{entity:?}"),"exact_generation_live":live,
+        "identity_status":if !live {"absent/stale ECS generation"}else if typed {"actual current typed components"}else{"current entity has no listed actor identity components"},
+        "name":world.get::<Name>(entity).map(Name::as_str),
+        "traffic_id":traffic_id,
+        "traffic":traffic.map(|t|json!({"route":t.route,"progress":t.progress,"lane":t.lane,"signed_command_speed":t.speed})),
+        "rider":rider.map(|r|json!({"id":r.id,"police":r.police,"speed":r.speed,"motion_velocity":r.motion_velocity.to_array(),"motion_velocity_finite":r.motion_velocity.is_finite(),
+            "recovery_stage":world.get::<Recovery>(entity).map(|r|format!("{:?}",r.stage))})),
+        "cow_marker":live.then(||world.get::<crate::environment::Cow>(entity).is_some()),
+        "crossing_cow_marker":live.then(||world.get::<wildlife::CrossingCow>(entity).is_some()),
+        "npc":npc.map(|n|json!({"kind":format!("{:?}",n.kind),"active":n.active(),"elapsed":n.elapsed,"parts_count":n.parts.len(),
+            "retired_awaiting_clear":n.retired_awaiting_clear,"current_parts_contains_exact_collider":n.parts.contains(&collider),
+            "current_parts_contains_exact_body_root":body_root.is_some_and(|root|n.parts.contains(&root))})),
+        "owned_body":owned.map(|b|json!({"owner":b.owner.to_bits(),"owner_debug":format!("{:?}",b.owner),
+            "owner_generation_live":world.get_entity(b.owner).is_ok(),"kind":match b.kind{BodyKind::Ragdoll=>"Ragdoll",BodyKind::Wreck=>"Wreck",BodyKind::Runner=>"Runner"}})),
+        "collider_disabled":live.then(||world.get::<ColliderDisabled>(entity).is_some()),
+        "body_disabled":live.then(||world.get::<RigidBodyDisabled>(entity).is_some())})
+}
+
+/// FixedPostUpdate metadata for this event tick, not an invented event-substep
+/// witness or a pre-response velocity. Reads existing world/backend only.
+fn foreign_collider_observation(world: &World, ctx: &RapierContext<'_>, entity: Entity) -> Value {
+    let body_root = ctx.colliders.collider_parent(ctx.rigidbody_set, entity);
+    let root = body_root.unwrap_or(entity);
+    let resolved = world
+        .get::<OwnedBody>(root)
+        .map_or(root, |owned| owned.owner);
+    let handle = ctx.colliders.entity2collider().get(&entity);
+    let backend = handle.and_then(|h| ctx.colliders.colliders.get(*h));
+    let body = backend
+        .and_then(|c| c.parent())
+        .and_then(|h| ctx.rigidbody_set.bodies.get(h));
+    json!({"schema":1,"phase":"FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+        "collider":foreign_actor_identity(world,entity,entity,body_root),
+        "rigid_body_root":body_root.map(|root|foreign_actor_identity(world,root,entity,body_root)),
+        "resolved_owner_or_root":foreign_actor_identity(world,resolved,entity,body_root),
+        "backend_status":if handle.is_none(){"missing exact-generation collider mapping"}else if backend.is_none(){"mapped handle absent/stale"}else if world.get_entity(entity).is_err(){"backend still present; ECS generation absent/stale"}else{"current backend collider present"},
+        "collider_geometry":blocker_metadata(world,ctx,entity),
+        "backend_collider_enabled":backend.map(|c|c.is_enabled()),
+        "backend_body":body.map(|b|json!({"type":format!("{:?}",b.body_type()),"enabled":b.is_enabled(),"sleeping":b.is_sleeping(),
+            "position":b.position().translation.to_array(),"rotation":b.position().rotation.to_array(),
+            "position_finite":b.position().translation.is_finite(),"rotation_finite":b.position().rotation.is_finite(),
+            "linear_velocity":b.linvel().to_array(),"angular_velocity":b.angvel().to_array(),
+            "velocity_finite":b.linvel().is_finite()&&b.angvel().is_finite(),"ccd_enabled":b.is_ccd_enabled(),"soft_ccd_prediction":b.soft_ccd_prediction()})),
+        "velocity_limit":"position-based kinematic end-substep velocity can be zero despite authored motion; no stationary or pre-impact inference"})
+}
+
 fn failed_sweep_diagnostic(
     world: &World,
     ctx: &RapierContext<'_>,
@@ -1637,7 +1706,9 @@ fn observe(world: &mut World) {
                 let other = if ra == owner || ra == target { b } else { a };
                 let is_ground = world.get::<crate::world::Ground>(other).is_some();
                 if !is_ground && s.foreign.len() < 64 {
-                    s.foreign.push(json!({"tick":tick,"source":source,"collider1":a.to_bits(),"collider2":b.to_bits(),"root1":ra.to_bits(),"root2":rb.to_bits(),"other_name":world.get::<Name>(other).map(Name::as_str)}));
+                    s.foreign.push(json!({"tick":tick,"source":source,"collider1":a.to_bits(),"collider2":b.to_bits(),"root1":ra.to_bits(),"root2":rb.to_bits(),"other_name":world.get::<Name>(other).map(Name::as_str),
+                        "foreign_metadata_schema":1,"collider1_current_observation":foreign_collider_observation(world,&ctx,a),
+                        "collider2_current_observation":foreign_collider_observation(world,&ctx,b)}));
                 }
             }
         }
@@ -2322,6 +2393,9 @@ fn captured(event: On<ScreenshotCaptured>, mut s: ResMut<Trial>, clock: Res<Simu
 }
 
 fn capture_review(world: &mut World) {
+    if cow_gait::busy(world) {
+        return;
+    }
     let Some(mut s) = world.remove_resource::<Trial>() else {
         return;
     };
@@ -2574,6 +2648,9 @@ fn finish(world: &mut World, s: &mut Trial) {
         .as_object_mut()
         .expect("report is an object")
         .extend(extra);
+    if let Some(gait) = cow_gait::report(world) {
+        report["supplementary_cow_gait"] = gait;
+    }
     if let Some(motion) = cow_motion::report(world) {
         report["actual_cow_motion"] = motion;
     }
@@ -3463,3 +3540,160 @@ mod tests {
 
 #[cfg(test)]
 mod query_tests;
+
+#[cfg(test)]
+mod foreign_observation_tests {
+    use super::*;
+    use bevy::ecs::system::SystemState;
+
+    fn observation_app() -> App {
+        let mut app = App::new();
+        app.add_plugins((
+            MinimalPlugins,
+            TransformPlugin,
+            RapierPhysicsPlugin::<NoUserData>::default().in_fixed_schedule(),
+        ))
+        .insert_resource(Time::<Fixed>::from_hz(60.))
+        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+            std::time::Duration::from_secs_f64(1. / 60.),
+        ))
+        .add_systems(
+            FixedUpdate,
+            (|mut configs: Query<&mut RapierConfiguration>| {
+                for mut c in &mut configs {
+                    c.simulation_mode = SimulationMode::CollisionOnly;
+                }
+            })
+            .after(PhysicsSet::SyncBackend)
+            .before(PhysicsSet::StepSimulation),
+        );
+        app
+    }
+    #[test]
+    fn foreign_observation_records_actual_unnamed_traffic_and_current_owned_npc_part() {
+        let mut app = observation_app();
+        let traffic = app
+            .world_mut()
+            .spawn((
+                crate::online::TrafficId(17),
+                crate::game::Traffic {
+                    route: 1,
+                    progress: 8850.,
+                    lane: -2.,
+                    speed: -12.,
+                },
+                RigidBody::KinematicPositionBased,
+                Collider::cuboid(0.9, 0.9, 1.9),
+                Transform::from_xyz(10., 1., 20.),
+            ))
+            .id();
+        let owner = app
+            .world_mut()
+            .spawn((
+                Npc::new(crate::npc::NpcKind::Cow, Transform::IDENTITY),
+                crate::environment::Cow,
+                wildlife::CrossingCow,
+                Transform::IDENTITY,
+                ColliderDisabled,
+                RigidBodyDisabled,
+            ))
+            .id();
+        let part = app
+            .world_mut()
+            .spawn((
+                RigidBody::Dynamic,
+                Collider::cuboid(0.1, 0.2, 0.1),
+                Transform::from_xyz(11., 1., 20.),
+                Velocity::linear(Vec3::new(2., 0., 1.)),
+                OwnedBody {
+                    owner,
+                    kind: BodyKind::Ragdoll,
+                },
+            ))
+            .id();
+        app.world_mut().get_mut::<Npc>(owner).unwrap().parts = vec![part];
+        let rider = app
+            .world_mut()
+            .spawn((Rider::new(9), Transform::IDENTITY))
+            .id();
+        for _ in 0..3 {
+            app.update();
+        }
+        let world = app.world_mut();
+        let mut params = SystemState::<ReadRapierContext>::new(world);
+        let read = params.get(world).unwrap();
+        let ctx = read.single().unwrap();
+        let a = foreign_collider_observation(world, &ctx, traffic);
+        let b = foreign_collider_observation(world, &ctx, part);
+        let r = foreign_collider_observation(world, &ctx, rider);
+        assert_eq!(
+            a["collider"]["name"],
+            Value::Null,
+            "no name inference is necessary"
+        );
+        assert_eq!(a["resolved_owner_or_root"]["traffic_id"], 17);
+        assert_eq!(
+            a["resolved_owner_or_root"]["traffic"]["signed_command_speed"],
+            -12.
+        );
+        assert_eq!(a["backend_body"]["type"], "KinematicPositionBased");
+        assert_eq!(
+            a["backend_body"]["linear_velocity"],
+            json!([0., 0., 0.]),
+            "end-substep zero velocity is recorded, never replaced by component speed"
+        );
+        assert_eq!(b["collider"]["owned_body"]["kind"], "Ragdoll");
+        assert_eq!(b["rigid_body_root"]["entity"], part.to_bits());
+        assert_eq!(b["resolved_owner_or_root"]["entity"], owner.to_bits());
+        assert_eq!(
+            b["resolved_owner_or_root"]["npc"]["current_parts_contains_exact_collider"],
+            true
+        );
+        assert_eq!(b["resolved_owner_or_root"]["cow_marker"], true);
+        assert_eq!(b["resolved_owner_or_root"]["body_disabled"], true);
+        assert_eq!(b["backend_body"]["type"], "Dynamic");
+        assert_eq!(r["resolved_owner_or_root"]["rider"]["id"], 9);
+        assert_eq!(r["backend_body"], Value::Null);
+    }
+    #[test]
+    fn foreign_observation_keeps_unknown_and_stale_generations_explicit() {
+        let mut app = observation_app();
+        let entity = app
+            .world_mut()
+            .spawn((RigidBody::Fixed, Collider::ball(0.5), Transform::IDENTITY))
+            .id();
+        for _ in 0..3 {
+            app.update();
+        }
+        {
+            let world = app.world_mut();
+            let mut params = SystemState::<ReadRapierContext>::new(world);
+            let read = params.get(world).unwrap();
+            let ctx = read.single().unwrap();
+            let row = foreign_collider_observation(world, &ctx, entity);
+            assert_eq!(row["collider"]["exact_generation_live"], true);
+            assert_eq!(row["collider"]["traffic_id"], Value::Null);
+            assert_eq!(row["collider"]["rider"], Value::Null);
+            assert_eq!(
+                row["collider"]["identity_status"],
+                "current entity has no listed actor identity components"
+            );
+        }
+        app.world_mut().despawn(entity);
+        let replacement = app.world_mut().spawn(crate::online::TrafficId(999)).id();
+        assert_ne!(replacement, entity, "full-generation identity must differ");
+        let world = app.world_mut();
+        let mut params = SystemState::<ReadRapierContext>::new(world);
+        let read = params.get(world).unwrap();
+        let ctx = read.single().unwrap();
+        let row = foreign_collider_observation(world, &ctx, entity);
+        assert_eq!(row["collider"]["exact_generation_live"], false);
+        assert_eq!(
+            row["collider"]["identity_status"],
+            "absent/stale ECS generation"
+        );
+        assert_eq!(row["collider"]["traffic_id"], Value::Null);
+        assert_eq!(row["collider"]["cow_marker"], Value::Null);
+        assert_eq!(row["resolved_owner_or_root"]["entity"], entity.to_bits());
+    }
+}

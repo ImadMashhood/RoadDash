@@ -50,7 +50,7 @@ fn validate_role(slot: usize, role: Option<(usize, bool)>) -> Result<(), String>
     }
     Ok(())
 }
-fn sample(world: &World, owner: Entity) -> Result<(Value, Value, f32), String> {
+pub(super) fn sample(world: &World, owner: Entity) -> Result<(Value, Value, f32), String> {
     use crate::{environment::Patrol, npc::Npc, props::ActorBinding};
     if !world.get::<Npc>(owner).is_some_and(Npc::active) {
         return Err("original selected Cow inactive; no reset attempted".into());

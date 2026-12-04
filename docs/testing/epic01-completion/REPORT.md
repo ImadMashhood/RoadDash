@@ -1,11 +1,10 @@
 # Epic 01 implementation and acceptance
 
-The latest published software checkpoint is `56add853a746eaad26facf2e1f9d8a1316d09c8f`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215). Its [ten-job Linux/Windows CI](published-56-ci/receipt.json) completed successfully; [source equivalence](published-56-source-equivalence.json) binds that published commit to its own frozen0e41463a source and30c537f6 binary.
+The latest published software checkpoint is `f734bb15cf9750c40d1b2c07e02d70bc8a6b92d1`, pushed on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215). [Source equivalence](published-f734-source-equivalence.json) binds all1204 canonical files to the tested/frozen e07d178a source. Its [current ten-job Linux/Windows CI](published-f734-ci/receipt.json) completed successfully. Earlier published56's [ten successful jobs](published-56-ci/receipt.json) remain separate historical evidence.
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
-The newer local e07d178a source is a separate unpublished working-tree checkpoint
-based on56add853. All ten required commands pass across
+All ten required local commands pass across
 [phase1](completion-corrections-attempt06-phase1/checks.json) and
 [phase2](completion-corrections-attempt06-phase2/checks.json):786 application and
 753 offline tests (four ignored in each),235 core (one ignored),74 content and
@@ -16,20 +15,36 @@ binds1204 files to source manifest
 and binary SHA256
 `7296af0cd630eb6fae4a8f7b78539342ade8df8b088c3927c87ac96ad349844c`.
 Its HILLS-VERGE-ESCAPE-01 native reconstruction and original Cow near60 pass.
-Both distinct Cow impact protocols remain failed; [four-case evidence](crossing-actors-native-e07/README.md) preserves their independent outcomes. [Verge acceptance](HILLS-VERGE-ACCEPTANCE.md) preserves the exact
-synthetic-state and visual limitations. Published56 CI/local software checks
-alone imply no native acceptance.
+Both distinct Cow impact protocols remain failed; [four-case evidence](crossing-actors-native-e07/README.md) preserves their independent outcomes.
+[Verge acceptance](HILLS-VERGE-ACCEPTANCE.md) retains the exact synthetic-state and visual limitations. Neither CI nor local software passes alone establish native acceptance.
+
+The separate [first private camera attempt](camera-private-e07-attempt01/README.md)
+passes its four software commands but remains failed/partial natively: turn120
+and impact120 both drop capture9; turn also misses physical road support/progress.
+The runner exits143 before its impact wrapper receipt; the other four cases are
+unrun. Actual readiness records remain true. P04-004 stays open; no physical
+refresh-rate, no-jitter or human readability approval is inferred.
+
+ADR276's frozen1206-source5d18dc59/binary61389c94 passes all ten required commands in [attempt08 phase1](completion-corrections-attempt08-phase1/checks.json) and [phase2](completion-corrections-attempt08-phase2/checks.json):793 application/760 offline (four ignored each),235 core (one ignored),74 content/22 Python. The [exact fence](completion-corrections-observers-frozen-binary.json) remains separate from published f734 CI.
+
+Its original Cow near60 and strict selected-gait supplement pass:32 actual PNGs decode, span6.500042s across two measured3.245447s periods and preserve selected binding identity. Root and independent review inspected all32 leg crops; alternating four-leg motion is visible, with local head occlusion in frame21 and passing pickup in23–27. The original v1 motion census remains incomplete. Original arrival remains failed:600 numeric rows show six moving cars, but the unsteered test rider leaves the road and stops near4.383m, so no arrival images exist. Original Cow hit60 remains failed because standing restoration is blocked by the actual overlapping player chassis;32 full-shape probes report signed distance−0.594676m/intersection. Separate S/W yield restores at1260 but remains failed for actual typed Traffic17 contact at540; this does not retrospectively identify old unknown events. Physical retirement, safe refusal and whole-case verdicts are distinct.
+
+The scoped desert observer passes mount8 but fails mount9 on one of480 actual current rendered-hoof samples (0.000291329m deficit); mount10 is unrun under declared fail-fast behavior. No threshold is relaxed. A focused presentation correction is under investigation.
+
+Private camera v2 completes all six480-PNG captures without drops/readiness loss; turns and impacts at120/144 software clocks pass. Both full15s jump cases remain failed: clean landing75 is latched, but later Falling295 occurs outside both capture clips. Its cause is unrecorded. Physical refresh/no-jitter/human readability approval remains unverified. The actual-frame viewer is retained under output/testing/epic01-camera-v2-review; all original failures remain preserved.
+
+ADR277 adds a separately explicit fixed-opening-v2 traffic view at actual20/30s, never relabeled player arrival. All ten required commands pass on source1c55c139:797 application/764 offline (four ignored each),235 core (one ignored),74 content/22 Python,fmt/strictClippy/debug+release/offline/audit. [Attempt09 phase1](completion-corrections-attempt09-phase1/checks.json), [phase2](completion-corrections-attempt09-phase2/checks.json) and [frozen1c55/1312078b receipt](completion-corrections-fixed-opening-frozen-binary.json) bind the exact candidate. The distinct fixed-opening native supplement passes data validation and actual root review of both20/30s original PNGs; [literal RFU-HILLS-06 acceptance](hills-opening-1c55/ACCEPTANCE.md) is verified. Original player-arrival failure remains unchanged. No actor/input/physics writes, original verdict/threshold changes or new IDs; only RFU-HILLS-06 is additionally verified.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **31 are
+The five original workstreams partition all81 epic requirements. **32 are
 verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:
-293 complete/359 open globally, with50 original requirements retained in Part01.
-The31 are ARCH-001/002/003/007, P01-003/004/006/007/009/010/011/018,
+294 complete/358 open globally, with49 original requirements retained in Part01.
+The32 are ARCH-001/002/003/007, P01-003/004/006/007/009/010/011/018,
 AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01,
 HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02,
 RFU-RACE-HEALTH-01, RFU-RIVER-02, FOOT-SPAWN-01, RFU-RAIL-01/02,
-RFU-SURF-02, RACE-TIMING-LINES-01, RFU-HILLS-02/03 and HILLS-VERGE-ESCAPE-01.
+RFU-SURF-02, RACE-TIMING-LINES-01, RFU-HILLS-02/03/06 and HILLS-VERGE-ESCAPE-01.
 REG-RAGDOLL-01/#68 is a separate verified correction and does not itself
 increase original Epic01 completions. Current counts and ownership agree in
 README, generated PROGRESS/TODO, TASK_PLACEMENT and GITHUB_TRACKING. Historical

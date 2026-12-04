@@ -1,0 +1,70 @@
+{
+  "case": "animal-cow-near60",
+  "baseline": false,
+  "passed": true,
+  "legal_yield_study": false,
+  "respawn_diagnostics_requested": false,
+  "original_pilot_passed": true,
+  "supplementary_close_gait_view": {
+    "requested": true,
+    "native_report_present": true,
+    "completion": "unverified; requires separate identity, phase, PNG decoding and visual review",
+    "human_approval": false
+  },
+  "cow_motion_study": {
+    "requested": true,
+    "report_present": true,
+    "schema_valid": true,
+    "two_ready_periods_observed": false,
+    "rows_count": 265,
+    "errors": [
+      "original global readiness lost; not bypassed"
+    ],
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "supplementary close-camera Cow gait view, not original16-case refresh",
+  "extra_input_outcome": null,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/00-pre-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "b44f2fa085414ec9de7757a99299028d75b26e005e1c4db6564c4545b335c51b"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/01-closest-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "ec7d281dee2eeb725536c47283db6cb2890b365c04f15f895a7ec12bc70abbd8"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/02-clear-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "d4887fa46e3f78fc1193c15b73b95f8813df82f4ea8559a3169a0a5318e148c7"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/03-braked-and-stopped-after-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "ecc86a4dd7e39194d82bcd2c169a931ca1358df4b6d5eefbb9de7de1893ba724"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": true,
+  "mode": "near",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": false
+}

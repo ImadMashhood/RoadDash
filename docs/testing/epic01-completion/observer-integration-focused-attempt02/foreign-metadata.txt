@@ -1,0 +1,27 @@
+   Compiling bevy_render v0.20.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1)
+   Compiling cpal v0.17.3 (/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3)
+   Compiling parry3d v0.31.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1)
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rodio v0.22.2
+   Compiling bevy_audio v0.20.1
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1)
+   Compiling bevy_core_pipeline v0.20.1
+   Compiling bevy_sprite_render v0.20.1
+   Compiling bevy_pbr v0.20.1
+   Compiling bevy_post_process v0.20.1
+   Compiling bevy_ui_render v0.20.1
+   Compiling bevy_gizmos_render v0.20.1
+   Compiling bevy_internal v0.20.1
+   Compiling bevy v0.20.1
+   Compiling bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4m 23s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 2 tests
+test verification::animal_contacts::foreign_observation_tests::foreign_observation_records_actual_unnamed_traffic_and_current_owned_npc_part ... ok
+test verification::animal_contacts::foreign_observation_tests::foreign_observation_keeps_unknown_and_stale_generations_explicit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 795 filtered out; finished in 0.01s
+

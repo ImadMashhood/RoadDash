@@ -1,0 +1,1156 @@
+{
+  "data_integrity_passed": true,
+  "literal_acceptance_status": "pending root fixed opening image review; player-arrival replay NOT established",
+  "mode": "fixed-opening-v2",
+  "schema_version": 2,
+  "view_station_m": 500.0,
+  "row_closed": false,
+  "pixels_reviewed": false,
+  "errors": [],
+  "warnings": [],
+  "limits": "HOLD_W writes existing VehicleIntent buffer.held, not OS keyboard edges; no actor teleports. Raw root guides are not pixel identity. Ground-hit samples alone do not classify pavement. Contact-pair absence is not geometric overlap proof. Save/reset/model contracts use separate existing civilian13 tests. No performance, human approval, broad hardware or automatic row closure.",
+  "camera_target_source_guard": "attested capture code checks normalized active chase-camera target against unique primary window before Screenshot::window; raw normalized target value is not serialized",
+  "typed_all44_census": {
+    "raw_enumeration_available": false,
+    "source_guard": "attested observer requires exact typed TrafficId0..43 each fixed tick, errors stop it; trace enumerates only six cohort actors"
+  },
+  "cohort_stats": {
+    "38": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.0038794279098510742,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 101.06404876708984,
+      "station_max_m": 879.7833251953125
+    },
+    "39": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.02574443817138672,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 80.30000305175781,
+      "station_max_m": 1143.7366943359375
+    },
+    "40": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003876328468322754,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 141.0621795654297,
+      "station_max_m": 919.7833251953125
+    },
+    "41": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003885984420776367,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 181.05935668945312,
+      "station_max_m": 959.7833251953125
+    },
+    "42": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.025704622268676758,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 150.3000030517578,
+      "station_max_m": 1186.3375244140625
+    },
+    "43": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.035012006759643555,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 221.05654907226562,
+      "station_max_m": 999.7833251953125
+    }
+  },
+  "captures": [
+    {
+      "request": {
+        "actual_player": {
+          "entity": 4294951946,
+          "health": 100.0,
+          "position": [
+            7.177847862243652,
+            8.080425262451172,
+            6.116252422332764
+          ],
+          "route": 0,
+          "station": 4.370176315307617
+        },
+        "actual_race_elapsed": 20.01653289794922,
+        "camera_contract": {
+          "actual_expected_rotation_abs_dot": 1.0000001192092896,
+          "actual_minus_expected_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "camera_height_above_sample_m": 12.0,
+          "expected_global_position": [
+            -182.95941162109375,
+            16.989410400390625,
+            428.29296875
+          ],
+          "expected_global_rotation": [
+            -0.018697353079915047,
+            0.9596815705299377,
+            0.06581499427556992,
+            0.2726355493068695
+          ],
+          "road_aim_station_m": 560.0,
+          "road_camera_station_m": 468.0,
+          "unparented_nonphysical": true
+        },
+        "camera_entity": 4294951887,
+        "capture_wait": {
+          "actual_request_race_elapsed": 20.01653289794922,
+          "actual_request_station": 4.370176315307617,
+          "first_eligible_actual_station": 4.370176315307617,
+          "first_eligible_frame": 1506,
+          "first_eligible_race_elapsed": 20.01653289794922,
+          "first_eligible_tick": 1505,
+          "label_scope": "20/30s are declared race-time triggers; view station500m is NOT player station or player arrival",
+          "race_time_overshoot_from_target_seconds": 0.01653289794921875,
+          "station_advance_while_waiting_m": 0.0,
+          "wait_fixed_ticks": 0,
+          "wait_race_seconds": 0.0,
+          "wait_render_frames": 0
+        },
+        "cohort_same_request_frame": [
+          {
+            "authoritative_root_position": [
+              -260.30645751953125,
+              3.8583221435546875,
+              558.91552734375
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951893,
+            "id": 38,
+            "propagated_root_position": [
+              -260.30645751953125,
+              3.8583221435546875,
+              558.91552734375
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.015417713671922684,
+              0.06605884432792664,
+              0.0006572484271600842
+            ],
+            "route": 0,
+            "signed_controller_speed": -13.0,
+            "station": 619.7735595703125
+          },
+          {
+            "authoritative_root_position": [
+              -171.154052734375,
+              5.212532043457031,
+              401.8271484375
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951892,
+            "id": 39,
+            "propagated_root_position": [
+              -171.154052734375,
+              5.212532043457031,
+              401.8271484375
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.1174980029463768,
+              0.7567673921585083,
+              -0.0037253806367516518
+            ],
+            "route": 1,
+            "signed_controller_speed": 18.0,
+            "station": 439.15582275390625
+          },
+          {
+            "authoritative_root_position": [
+              -281.33648681640625,
+              3.5647659301757812,
+              592.94140625
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951891,
+            "id": 40,
+            "propagated_root_position": [
+              -281.33648681640625,
+              3.5647659301757812,
+              592.94140625
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.01222952175885439,
+              0.08752388507127762,
+              0.000521334819495678
+            ],
+            "route": 0,
+            "signed_controller_speed": -13.0,
+            "station": 659.7735595703125
+          },
+          {
+            "authoritative_root_position": [
+              -302.36572265625,
+              3.2744674682617188,
+              626.9658203125
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951890,
+            "id": 41,
+            "propagated_root_position": [
+              -302.36572265625,
+              3.2744674682617188,
+              626.9658203125
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.010133784264326096,
+              0.10165037959814072,
+              0.0004320043954066932
+            ],
+            "route": 1,
+            "signed_controller_speed": -13.0,
+            "station": 699.7735595703125
+          },
+          {
+            "authoritative_root_position": [
+              -207.05535888671875,
+              4.697113037109375,
+              461.8017578125
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951889,
+            "id": 42,
+            "propagated_root_position": [
+              -207.05535888671875,
+              4.697113037109375,
+              461.8017578125
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              0.05523724853992462,
+              -0.20121365785598755,
+              0.00235488242469728
+            ],
+            "route": 0,
+            "signed_controller_speed": 18.0,
+            "station": 509.1728515625
+          },
+          {
+            "authoritative_root_position": [
+              -323.3958435058594,
+              2.9886703491210938,
+              660.9912109375
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951888,
+            "id": 43,
+            "propagated_root_position": [
+              -323.3958435058594,
+              2.9886703491210938,
+              660.9912109375
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.008650442585349083,
+              0.11166594922542572,
+              0.000368808425264433
+            ],
+            "route": 1,
+            "signed_controller_speed": -13.0,
+            "station": 739.7735595703125
+          }
+        ],
+        "dimensions": [
+          1440,
+          900
+        ],
+        "final_propagated_camera_position": [
+          -182.95941162109375,
+          16.989410400390625,
+          428.29296875
+        ],
+        "final_propagated_camera_rotation": [
+          -0.018697353079915047,
+          0.9596815705299377,
+          0.06581499427556992,
+          0.2726355493068695
+        ],
+        "kind": "capture_request",
+        "limits": "request-frame root guide; no pixel classification or ACK-pose substitution; explicit still-image review and file/hash validation required",
+        "mode": "fixed-opening-v2",
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival-fixed-opening-20s.png",
+        "primary_window": 4294967224,
+        "readiness": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_details_omitted": 0,
+          "pending_first8": [],
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2819
+        },
+        "request_frame": 1506,
+        "request_tick": 1505,
+        "schema_version": 2,
+        "scope": "fixed-camera opening cohort observation; NOT player-arrival replay",
+        "screenshot_entity": 12884856587,
+        "target_race_seconds": 20.0,
+        "view_station_m": 500.0
+      },
+      "png": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival-fixed-opening-20s.png",
+        "bytes": 1847445,
+        "sha256": "21a9eb9821ba378c66070636b72f04b4fe80e65254c0515296a4fcb2e9708c1a"
+      },
+      "decoded_dimensions": [
+        1440,
+        900
+      ],
+      "pixel_review_status": "UNREVIEWED; source root projections are guides only"
+    },
+    {
+      "request": {
+        "actual_player": {
+          "entity": 4294951946,
+          "health": 100.0,
+          "position": [
+            7.177847862243652,
+            8.080425262451172,
+            6.1162519454956055
+          ],
+          "route": 0,
+          "station": 4.370175838470459
+        },
+        "actual_race_elapsed": 30.016380310058594,
+        "camera_contract": {
+          "actual_expected_rotation_abs_dot": 1.0000001192092896,
+          "actual_minus_expected_translation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "camera_height_above_sample_m": 12.0,
+          "expected_global_position": [
+            -182.95941162109375,
+            16.989410400390625,
+            428.29296875
+          ],
+          "expected_global_rotation": [
+            -0.018697353079915047,
+            0.9596815705299377,
+            0.06581499427556992,
+            0.2726355493068695
+          ],
+          "road_aim_station_m": 560.0,
+          "road_camera_station_m": 468.0,
+          "unparented_nonphysical": true
+        },
+        "camera_entity": 4294951887,
+        "capture_wait": {
+          "actual_request_race_elapsed": 30.016380310058594,
+          "actual_request_station": 4.370175838470459,
+          "first_eligible_actual_station": 4.370175838470459,
+          "first_eligible_frame": 2106,
+          "first_eligible_race_elapsed": 30.016380310058594,
+          "first_eligible_tick": 2105,
+          "label_scope": "20/30s are declared race-time triggers; view station500m is NOT player station or player arrival",
+          "race_time_overshoot_from_target_seconds": 0.01638031005859375,
+          "station_advance_while_waiting_m": 0.0,
+          "wait_fixed_ticks": 0,
+          "wait_race_seconds": 0.0,
+          "wait_render_frames": 0
+        },
+        "cohort_same_request_frame": [
+          {
+            "authoritative_root_position": [
+              -191.95355224609375,
+              4.819305419921875,
+              448.32275390625
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951893,
+            "id": 38,
+            "propagated_root_position": [
+              -191.95355224609375,
+              4.819305419921875,
+              448.32275390625
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.1010001078248024,
+              -0.5097765326499939,
+              0.004305806010961533
+            ],
+            "route": 0,
+            "signed_controller_speed": -13.0,
+            "station": 489.7686767578125
+          },
+          {
+            "authoritative_root_position": [
+              -264.8775329589844,
+              3.8835678100585938,
+              555.35498046875
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951892,
+            "id": 39,
+            "propagated_root_position": [
+              -264.8775329589844,
+              3.8835678100585938,
+              555.35498046875
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              0.015482917428016663,
+              0.06581106781959534,
+              0.0006599511834792793
+            ],
+            "route": 1,
+            "signed_controller_speed": 18.0,
+            "station": 619.1484985351562
+          },
+          {
+            "authoritative_root_position": [
+              -212.9844970703125,
+              4.5240936279296875,
+              482.3505859375
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951891,
+            "id": 40,
+            "propagated_root_position": [
+              -212.9844970703125,
+              4.5240936279296875,
+              482.3505859375
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.03730021417140961,
+              -0.08114512264728546,
+              0.0015900111757218838
+            ],
+            "route": 0,
+            "signed_controller_speed": -13.0,
+            "station": 529.7686767578125
+          },
+          {
+            "authoritative_root_position": [
+              -234.01589965820312,
+              4.2279205322265625,
+              516.37841796875
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951890,
+            "id": 41,
+            "propagated_root_position": [
+              -234.01589965820312,
+              4.2279205322265625,
+              516.37841796875
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.022872285917401314,
+              0.015904832631349564,
+              0.00097502744756639
+            ],
+            "route": 1,
+            "signed_controller_speed": -13.0,
+            "station": 569.7686767578125
+          },
+          {
+            "authoritative_root_position": [
+              -301.6888732910156,
+              3.37115478515625,
+              614.9150390625
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951889,
+            "id": 42,
+            "propagated_root_position": [
+              -301.6888732910156,
+              3.37115478515625,
+              614.9150390625
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              0.010616403073072433,
+              0.09851477295160294,
+              0.0004525737022049725
+            ],
+            "route": 0,
+            "signed_controller_speed": 18.0,
+            "station": 689.16552734375
+          },
+          {
+            "authoritative_root_position": [
+              -255.04632568359375,
+              3.932098388671875,
+              550.4052734375
+            ],
+            "collider_disabled": false,
+            "collider_present": true,
+            "entity": 4294951888,
+            "id": 43,
+            "propagated_root_position": [
+              -255.04632568359375,
+              3.932098388671875,
+              550.4052734375
+            ],
+            "reported_velocity": null,
+            "rigid_body_disabled": false,
+            "root_center_ndc_guide_only_not_pixel_identity": [
+              -0.0164943914860487,
+              0.058821503072977066,
+              0.0007030945271253586
+            ],
+            "route": 1,
+            "signed_controller_speed": -13.0,
+            "station": 609.7686767578125
+          }
+        ],
+        "dimensions": [
+          1440,
+          900
+        ],
+        "final_propagated_camera_position": [
+          -182.95941162109375,
+          16.989410400390625,
+          428.29296875
+        ],
+        "final_propagated_camera_rotation": [
+          -0.018697353079915047,
+          0.9596815705299377,
+          0.06581499427556992,
+          0.2726355493068695
+        ],
+        "kind": "capture_request",
+        "limits": "request-frame root guide; no pixel classification or ACK-pose substitution; explicit still-image review and file/hash validation required",
+        "mode": "fixed-opening-v2",
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival-fixed-opening-30s.png",
+        "primary_window": 4294967224,
+        "readiness": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_details_omitted": 0,
+          "pending_first8": [],
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2819
+        },
+        "request_frame": 2106,
+        "request_tick": 2105,
+        "schema_version": 2,
+        "scope": "fixed-camera opening cohort observation; NOT player-arrival replay",
+        "screenshot_entity": 12884855570,
+        "target_race_seconds": 30.0,
+        "view_station_m": 500.0
+      },
+      "png": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival-fixed-opening-30s.png",
+        "bytes": 1846872,
+        "sha256": "6d748f3f3dc5bb3ff97015b20a3072e690a2f2716a0791e47fd64b3cded10177"
+      },
+      "decoded_dimensions": [
+        1440,
+        900
+      ],
+      "pixel_review_status": "UNREVIEWED; source root projections are guides only"
+    }
+  ],
+  "both_actual_directions_observed_somewhere_in_declared_trace": true,
+  "capture_windows": [
+    {
+      "request_tick": 1505,
+      "actual_player": {
+        "entity": 4294951946,
+        "health": 100.0,
+        "position": [
+          7.177847862243652,
+          8.080425262451172,
+          6.116252422332764
+        ],
+        "route": 0,
+        "station": 4.370176315307617
+      },
+      "nearest_prior_numeric_sample_tick": 1505,
+      "numeric_support_motion_sample_age_fixed_ticks": 0,
+      "numeric_support_is_exact_request_frame": true,
+      "request_cohort_stations": [
+        {
+          "id": 38,
+          "station": 619.7735595703125,
+          "route": 0,
+          "signed_station_gap_from_player_m": 615.4033832550049,
+          "root_distance_to_player_m": 614.1276073699682
+        },
+        {
+          "id": 39,
+          "station": 439.15582275390625,
+          "route": 1,
+          "signed_station_gap_from_player_m": 434.78564643859863,
+          "root_distance_to_player_m": 434.04792915880194
+        },
+        {
+          "id": 40,
+          "station": 659.7735595703125,
+          "route": 0,
+          "signed_station_gap_from_player_m": 655.4033832550049,
+          "root_distance_to_player_m": 653.9301749110026
+        },
+        {
+          "id": 41,
+          "station": 699.7735595703125,
+          "route": 1,
+          "signed_station_gap_from_player_m": 695.4033832550049,
+          "root_distance_to_player_m": 693.7539226765241
+        },
+        {
+          "id": 42,
+          "station": 509.1728515625,
+          "route": 0,
+          "signed_station_gap_from_player_m": 504.8026752471924,
+          "root_distance_to_player_m": 503.5440333260339
+        },
+        {
+          "id": 43,
+          "station": 739.7735595703125,
+          "route": 1,
+          "signed_station_gap_from_player_m": 735.4033832550049,
+          "root_distance_to_player_m": 733.5980525349514
+        }
+      ],
+      "nearest_prior_measured_motion": [
+        {
+          "id": 38,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0956725999712944,
+              -11.074217796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 619.990234375,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.00159454345703125,
+              -0.1845703125
+            ]
+          }
+        },
+        {
+          "id": 39,
+          "motion": {
+            "actual_velocity": [
+              -8.924560546875,
+              -0.13275146484375,
+              15.673827171325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 438.8558349609375,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": 0.29998779296875,
+            "translation_delta": [
+              -0.14874267578125,
+              -0.0022125244140625,
+              0.26123046875
+            ]
+          }
+        },
+        {
+          "id": 40,
+          "motion": {
+            "actual_velocity": [
+              6.837157726287842,
+              0.0947570726275444,
+              -11.074217796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 659.990234375,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.11395263671875,
+              0.00157928466796875,
+              -0.1845703125
+            ]
+          }
+        },
+        {
+          "id": 41,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0933837816119194,
+              -11.044920921325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 699.990234375,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.001556396484375,
+              -0.18408203125
+            ]
+          }
+        },
+        {
+          "id": 42,
+          "motion": {
+            "actual_velocity": [
+              -9.459227561950684,
+              -0.13275146484375,
+              15.292967796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 508.87286376953125,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": 0.29998779296875,
+            "translation_delta": [
+              -0.15765380859375,
+              -0.0022125244140625,
+              0.2548828125
+            ]
+          }
+        },
+        {
+          "id": 43,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0924682542681694,
+              -11.074217796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 739.990234375,
+            "from_tick": 1504,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.0015411376953125,
+              -0.1845703125
+            ]
+          }
+        }
+      ],
+      "limits": "fixed camera supplement; actual player station retained, NOT a player-arrival replay; measured root distances are not pixel spacing proof",
+      "mode": "fixed-opening-v2",
+      "view_station_m": 500.0,
+      "actual_race_elapsed": 20.01653289794922,
+      "cohort_station_gaps_from_fixed_view_m": [
+        {
+          "id": 38,
+          "gap": 119.7735595703125
+        },
+        {
+          "id": 39,
+          "gap": -60.84417724609375
+        },
+        {
+          "id": 40,
+          "gap": 159.7735595703125
+        },
+        {
+          "id": 41,
+          "gap": 199.7735595703125
+        },
+        {
+          "id": 42,
+          "gap": 9.1728515625
+        },
+        {
+          "id": 43,
+          "gap": 239.7735595703125
+        }
+      ]
+    },
+    {
+      "request_tick": 2105,
+      "actual_player": {
+        "entity": 4294951946,
+        "health": 100.0,
+        "position": [
+          7.177847862243652,
+          8.080425262451172,
+          6.1162519454956055
+        ],
+        "route": 0,
+        "station": 4.370175838470459
+      },
+      "nearest_prior_numeric_sample_tick": 2105,
+      "numeric_support_motion_sample_age_fixed_ticks": 0,
+      "numeric_support_is_exact_request_frame": true,
+      "request_cohort_stations": [
+        {
+          "id": 38,
+          "station": 489.7686767578125,
+          "route": 0,
+          "signed_station_gap_from_player_m": 485.39850091934204,
+          "root_distance_to_player_m": 484.9850923359405
+        },
+        {
+          "id": 39,
+          "station": 619.1484985351562,
+          "route": 1,
+          "signed_station_gap_from_player_m": 614.7783226966858,
+          "root_distance_to_player_m": 612.9395767578565
+        },
+        {
+          "id": 40,
+          "station": 529.7686767578125,
+          "route": 0,
+          "signed_station_gap_from_player_m": 525.398500919342,
+          "root_distance_to_player_m": 524.6744195152882
+        },
+        {
+          "id": 41,
+          "station": 569.7686767578125,
+          "route": 1,
+          "signed_station_gap_from_player_m": 565.398500919342,
+          "root_distance_to_player_m": 564.4083129352337
+        },
+        {
+          "id": 42,
+          "station": 689.16552734375,
+          "route": 0,
+          "signed_station_gap_from_player_m": 684.7953515052795,
+          "root_distance_to_player_m": 682.68352247548
+        },
+        {
+          "id": 43,
+          "station": 609.7686767578125,
+          "route": 1,
+          "signed_station_gap_from_player_m": 605.398500919342,
+          "root_distance_to_player_m": 604.1765178525004
+        }
+      ],
+      "nearest_prior_measured_motion": [
+        {
+          "id": 38,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0961303636431694,
+              -11.103514671325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 489.9853515625,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.0016021728515625,
+              -0.18505859375
+            ]
+          }
+        },
+        {
+          "id": 39,
+          "motion": {
+            "actual_velocity": [
+              -9.457396507263184,
+              -0.13275146484375,
+              15.292967796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 618.8485107421875,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": 0.29998779296875,
+            "translation_delta": [
+              -0.157623291015625,
+              -0.0022125244140625,
+              0.2548828125
+            ]
+          }
+        },
+        {
+          "id": 40,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0965881273150444,
+              -11.074217796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 529.9853515625,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.00160980224609375,
+              -0.1845703125
+            ]
+          }
+        },
+        {
+          "id": 41,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0965881273150444,
+              -11.074217796325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 569.9853515625,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.00160980224609375,
+              -0.1845703125
+            ]
+          }
+        },
+        {
+          "id": 42,
+          "motion": {
+            "actual_velocity": [
+              -9.486693382263184,
+              -0.130462646484375,
+              15.380858421325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 688.8655395507812,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": 0.29998779296875,
+            "translation_delta": [
+              -0.158111572265625,
+              -0.00217437744140625,
+              0.25634765625
+            ]
+          }
+        },
+        {
+          "id": 43,
+          "motion": {
+            "actual_velocity": [
+              6.838988780975342,
+              0.0956725999712944,
+              -11.015624046325684
+            ],
+            "fixed_dt": {
+              "finite_positive": true,
+              "raw_bits": 1015580809,
+              "raw_debug": "0.016666668",
+              "seconds_if_finite": 0.01666666753590107
+            },
+            "from_station": 609.9853515625,
+            "from_tick": 2104,
+            "known": true,
+            "station_delta": -0.2166748046875,
+            "translation_delta": [
+              0.113983154296875,
+              0.00159454345703125,
+              -0.18359375
+            ]
+          }
+        }
+      ],
+      "limits": "fixed camera supplement; actual player station retained, NOT a player-arrival replay; measured root distances are not pixel spacing proof",
+      "mode": "fixed-opening-v2",
+      "view_station_m": 500.0,
+      "actual_race_elapsed": 30.016380310058594,
+      "cohort_station_gaps_from_fixed_view_m": [
+        {
+          "id": 38,
+          "gap": -10.2313232421875
+        },
+        {
+          "id": 39,
+          "gap": 119.14849853515625
+        },
+        {
+          "id": 40,
+          "gap": 29.7686767578125
+        },
+        {
+          "id": 41,
+          "gap": 69.7686767578125
+        },
+        {
+          "id": 42,
+          "gap": 189.16552734375
+        },
+        {
+          "id": 43,
+          "gap": 109.7686767578125
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival.jsonl",
+      "bytes": 13680143,
+      "sha256": "a6df121f6af11333e2df08a381515155329d859787a82ae93750a86ca82e37c5"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/screenshots/racer-ai.json",
+      "bytes": 281271,
+      "sha256": "faa6d67e793393901f42f3d8e3703a9a03649337027009054fca7c33bca8b33b"
+    }
+  ],
+  "fixed_sample_count": 600,
+  "native_trace_rows": 608
+}

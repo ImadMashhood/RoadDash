@@ -53,7 +53,15 @@ def main():
                         help='Explicit extra S2.5m/W/OFF Cow-hit diagnostic; not original E-only matrix coverage')
     parser.add_argument('--cow-motion-study', action='store_true',
                         help='Read-only actual Cow gait census in an original Cow near case; original verdict unchanged')
+    parser.add_argument('--cow-gait-view', action='store_true',
+                        help='Supplementary close-camera Cow near census; NOT original16-case refresh')
+    parser.add_argument('--respawn-diagnostics', action='store_true',
+                        help='Read-only selected NPC standing-blocker/contact observations in a hit case')
     args = parser.parse_args()
+    if args.respawn_diagnostics and args.mode != 'hit':
+        parser.error('--respawn-diagnostics requires --mode hit')
+    if args.cow_gait_view and (args.species != 'cow' or args.mode != 'near'):
+        parser.error('--cow-gait-view requires --species cow --mode near')
     if args.cow_motion_study and (args.species != 'cow' or args.mode != 'near'):
         parser.error('--cow-motion-study is valid only with --species cow --mode near')
     if args.legal_yield_study and (args.species != 'cow' or args.mode != 'hit'):
@@ -82,8 +90,12 @@ def main():
         'ROADDASH_SETTINGS': str(raw / 'settings.json'),
         'ROADDASH_LOG_DIR': str(raw / 'performance'),
     }
+    if args.respawn_diagnostics:
+        overrides['ROADDASH_CAPTURE_RECOVERY_CONTACTS'] = '1'
     if args.legal_yield_study:
         overrides['ROADDASH_ANIMAL_YIELD_STUDY'] = '1'
+    if args.cow_gait_view:
+        overrides['ROADDASH_ANIMAL_COW_GAIT_VIEW'] = '1'
     if args.cow_motion_study:
         overrides['ROADDASH_ANIMAL_COW_MOTION'] = '1'
     env = {k: v for k, v in os.environ.items() if not k.startswith('ROADDASH_')}
@@ -99,9 +111,13 @@ def main():
         'runner_sha256': digest(Path(__file__)), 'overrides': overrides,
         'measurement_wall_limit_seconds': 180, 'external_cleanup_bound_seconds': 200,
         'coverage': ('one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol'
-                     if args.legal_yield_study else 'one original actor case from the16-case matrix; not aggregate completion'),
+                     if args.legal_yield_study else 'supplementary close-camera Cow gait view, not original16-case refresh'
+                     if args.cow_gait_view else 'one original actor case from the16-case matrix; not aggregate completion'),
         'legal_yield_study': args.legal_yield_study,
+        'respawn_diagnostics_requested': args.respawn_diagnostics,
         'cow_motion_study_requested': args.cow_motion_study,
+        'supplementary_close_gait_view': args.cow_gait_view,
+        'original_16_case_protocol': not args.cow_gait_view and not args.legal_yield_study,
         'cow_motion_original_verdict_preserved': True,
         'mode': args.mode, 'speed_kmh': args.speed,
         'human_or_performance_claim': False, 'raw_folder': str(raw),
@@ -239,6 +255,13 @@ def main():
                           and not motion.get('errors'))
     summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
                'legal_yield_study': args.legal_yield_study,
+               'respawn_diagnostics_requested': args.respawn_diagnostics,
+               'original_pilot_passed': not failures,
+               'supplementary_close_gait_view': {
+                   'requested': args.cow_gait_view,
+                   'native_report_present': bool(report.get('supplementary_cow_gait')),
+                   'completion': 'unverified; requires separate identity, phase, PNG decoding and visual review',
+                   'human_approval': False},
                'cow_motion_study': {
                    'requested': args.cow_motion_study, 'report_present': bool(motion),
                    'schema_valid': motion_schema, 'two_ready_periods_observed': motion_outcome,

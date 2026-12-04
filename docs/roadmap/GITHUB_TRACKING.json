@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "canonical_source": "README.md",
   "repository": "ImadMashhood/RoadDash",
   "project": {
@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 293,
-    "open_requirements": 359,
+    "verified_complete": 294,
+    "open_requirements": 358,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 33
+    "completed_in_epic01_pass": 34
   },
   "work_packages": [
     {
@@ -48,7 +48,6 @@
         "RFU-HILLS-04",
         "RFU-HILLS-05",
         "RFU-TRAFFIC-03",
-        "RFU-HILLS-06",
         "RFU-AI-09",
         "RFU-AI-10",
         "RFU-AI-11",
@@ -154,7 +153,8 @@
         "RACE-TIMING-LINES-01",
         "RFU-HILLS-02",
         "RFU-HILLS-03",
-        "HILLS-VERGE-ESCAPE-01"
+        "HILLS-VERGE-ESCAPE-01",
+        "RFU-HILLS-06"
       ]
     },
     {
@@ -2062,11 +2062,6 @@
       "package_key": "epic/01"
     },
     "RFU-HILLS-05": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-HILLS-06": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6471,6 +6466,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-04",
       "evidence": "docs/testing/epic01-completion/HILLS-VERGE-ACCEPTANCE.md"
+    },
+    "RFU-HILLS-06": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/hills-opening-1c55/ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [

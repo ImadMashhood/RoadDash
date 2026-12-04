@@ -623,6 +623,11 @@ struct SceneStatus {
     optional_streaming_ready: bool,
     optional_catalog_ready: bool,
 }
+// Observation-only adapter: retains every existing readiness clause and detail.
+pub(super) fn arrival_capture_readiness(world: &mut World) -> (bool, Value) {
+    let status = scene_readiness(world);
+    (status.ready, json!(status))
+}
 fn scene_readiness(world: &mut World) -> SceneStatus {
     let mut roots = world.query::<(Entity, &WorldAssetRoot, Option<&WorldInstance>)>();
     let server = world.get_resource::<AssetServer>();

@@ -217,6 +217,9 @@ pub fn build_app(smoke: bool) -> App {
             app.add_systems(Update, verification::movement::review.after(ui::update_ui));
         } else if std::env::args().any(|a| a == "--racer-ai-survey") {
             game::racer_ai_survey::install(&mut app);
+            if std::env::var("ROADDASH_TRAFFIC_ARRIVAL_OBSERVE").as_deref() == Ok("1") {
+                verification::traffic_arrival::install(&mut app);
+            }
         } else if std::env::args().any(|a| a == "--civilian-survey") {
             game::civilian_survey::install(&mut app);
         } else if std::env::args().any(|a| a == "--traffic-stall-survey") {

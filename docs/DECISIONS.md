@@ -6836,3 +6836,25 @@ policies fail closed, optional clock dependencies for legacy nonCow callers.
 No actual physics target/parameter is altered. Sixteen tests and native outcomes
 remain pending at application. Dynamic current twist is an observation-based
 forecast, not a guarantee about future forces.
+
+
+## ADR276 — Observe native actor identity, traffic arrival and selected Cow gait separately
+
+Date:2026-12-04 UTC. Scope: existing CROSS-IMPACT-01, RFU-HILLS-06 and RFU-MOUNT-01 verification; no new requirement IDs. The e07 impact reports retain an unnamed foreign event and a standing restoration refusal without typed blocker data; old arrival images lack exact per-car identity; the Cow gait v1 census stops on global readiness before selected binding is sampled. These gaps do not establish actor identity, a safe rejected recovery route, absent traffic or selected-Cow readiness loss.
+
+Add bounded read-only event-side metadata and an explicit opt-in traffic-arrival observer. Record actual full Entity generations, typed IDs, actual backend and adjacent fixed-step movement; invalid dt or unsupported geometry is unknown. Pair screenshots with their request-frame camera/cohort data and retain ACK metadata separately. Do not replace actual geometry with empty aggregate corners or infer IDs from allocation arithmetic, names or pixels.
+
+A separately opted-in Cow-near supplement records global readiness reasons independently from selected live skin/driver/binding epochs. Original v1 census and original trial verdict stay unchanged. Only after all four original capture ACKs, an empty original queue and no pending capture may a unique active unparented nonphysical primary-window camera receive the supplementary presentation view. Eight stable selected-binding render frames and current global readiness precede the sole32-attempt/two-measured-period schedule. Record missed, late and lost-identity phases without restarting it. Camera movement cannot write actor/body transforms, clocks, inputs or meshes. This is supplementary capture, not a refreshed original16-case matrix.
+
+Physical specs, contact predicates, lifetime/standing admission, original40s/180s limits, existing world/controls/saves and roadmap acceptance remain unchanged. The existing capture-contact option must be explicitly added after environment sanitization to observe the selected standing blocker. Software and native checks remain unrun for these new observers at integration. Raw reports, PNG decoding and actual close-motion review are required before any closure; no new human, legal or performance approval is inferred.
+
+ADR276 ordering clarification before first native supplement: the close-view override also precedes the original atmosphere reset and wildlife animation consumers, as the original fixture camera does. Wildlife reads the camera Transform for visible/near herd selection; merely running before transform propagation and occlusion is insufficient to guarantee it observes the final view. This adds schedule edges only, with no actor writes. Exact3c phase1 passes are retained; final full checks run on the corrected source.
+
+
+## ADR277 — Separate fixed opening-traffic views from failed player arrival
+
+Date:2026-12-04 UTC. Existing requirement RFU-HILLS-06; no new task ID. The first5d held-throttle observer completes600 numeric rows with six real moving cars and stable source/assets/binary, but produces no400/550m screenshots. Actual player progress stops near4.383m; sampled lane−8.67m confirms the no-steering fixture left the road. This is failed arrival framing, not proof of absent traffic or a reason to add production auto-steering or relocate cars. Preserve that failed receipt and original mode/validator.
+
+Add a separately explicit fixed-opening-v2 observer mode. The existing nonphysical unparented active primary-window chase camera views the real opening near500m; actual road-centre samples place it at468m plus12m up and aim toward560m. Source does not prove unobstructed pixels, so native review remains required. Two new-schema capture triggers use actual racing20s/30s, retaining actual player position/state. These are fixed-camera traffic observations, never relabeled400/550m player arrivals. Traffic starts, identities, controllers, collision, player inputs/body, race clocks and old mode remain unchanged. Camera-dependent rendering may differ; identical full-world trajectories are not claimed.
+
+Keep4200 survey frames,3600 observed racing ticks,6-tick numeric cadence,600s external watchdog, exact source/binary/assets/helper fences, single in-flight capture and actual request-frame camera/cohort metadata. Validate active/primary/parent/body camera guards before any presentation transform write. Both independent validators reject the other schema. Native byte decoding, readable several/bidirectional car models, support/spacing and the existing civilian regressions precede any checklist closure; no new human, race-risk or matched-cost gate is invented.
