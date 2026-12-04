@@ -22,6 +22,7 @@ use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
 mod phase_bindings;
+mod yield_probe;
 
 const MAX_TICKS: u64 = 40 * 60;
 const WALL_SECONDS: f32 = 180.;
@@ -113,6 +114,7 @@ struct Trial {
     live_static_checks: usize,
     live_geometry: Vec<Value>,
     original_target_colliders: usize,
+    initial_target_visibility: Option<Visibility>,
     restored_root_valid: bool,
     last_active: bool,
     contact_tick: Option<u64>,
@@ -202,6 +204,7 @@ pub(crate) fn install(app: &mut App) {
             live_static_checks: 0,
             live_geometry: vec![],
             original_target_colliders: 0,
+            initial_target_visibility: None,
             restored_root_valid: false,
             last_active: true,
             contact_tick: None,
@@ -230,7 +233,14 @@ pub(crate) fn install(app: &mut App) {
             capture_wait: None,
         })
         .add_systems(Update, review.after(crate::ui::update_ui))
-        .add_systems(FixedPostUpdate, observe)
+        .add_systems(FixedPostUpdate, (observe, yield_probe::observe).chain())
+        .add_systems(
+            FixedUpdate,
+            observe_near_pre_force
+                .after(crate::game::DriveSet::Complete)
+                .after(crate::crash_behavior::stagger)
+                .before(crate::vehicle::forces),
+        )
         .add_systems(
             PostUpdate,
             camera
@@ -680,9 +690,27 @@ fn approach_paths(
     Ok((bike, animal, times))
 }
 
+fn near_visibility_preserved(world: &World, target: Entity, initial: Option<Visibility>) -> bool {
+    initial.is_some_and(|initial| {
+        initial != Visibility::Hidden
+            && world.get::<Visibility>(target) == Some(&initial)
+            && world
+                .get::<InheritedVisibility>(target)
+                .is_some_and(|visibility| visibility.get())
+    })
+}
+
 fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     let owner = s.owner.ok_or("player missing")?;
     let target = s.target.ok_or("original target missing")?;
+    if std::env::var_os("ROADDASH_CAPTURE_RECOVERY_CONTACTS").is_some()
+        && !world.contains_resource::<crate::npc::RespawnProbe>()
+    {
+        world.insert_resource(crate::npc::RespawnProbe::new(target));
+    }
+    if case.species == Species::Cow && !case.near {
+        yield_probe::arm(world, owner, target);
+    }
     let race = world.resource::<Race>();
     if !matches!(race.phase, Phase::Garage | Phase::Countdown) || race.elapsed != 0. {
         return Err("ordinary initial Countdown elapsed before global readiness; no clock/target reset attempted".into());
@@ -695,6 +723,12 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
         .is_none_or(|r| r.stage != RecoveryStage::Riding)
     {
         return Err("player not Riding at one-time setup".into());
+    }
+    if case.near {
+        s.initial_target_visibility = world.get::<Visibility>(target).copied();
+        if !near_visibility_preserved(world, target, s.initial_target_visibility) {
+            return Err("near initial actor visibility absent/hidden/inherited-hidden".into());
+        }
     }
     let expected = forecast(world, target, 5. / case.speed)?;
     let base = if case.species == Species::Mount {
@@ -739,7 +773,18 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
             target_lane - (animal_bounds.maxs.x - bike_bounds.mins.x + full_bike_width),
             target_lane - (animal_bounds.mins.x - bike_bounds.maxs.x - full_bike_width),
         ];
-        lanes.sort_by(|a, b| a.abs().total_cmp(&b.abs()));
+        if case.species == Species::Cow {
+            // Same two geometry-derived lanes; prefer the existing opposite
+            // side of the moving cohort. Exact original preflight still runs
+            // before any initial-state write; the other side remains fallback.
+            lanes.sort_by(|a, b| b.total_cmp(a));
+            s.preflight.push(json!({"initial_lane_preference":"existing positive Cow near lane first",
+                "reason":"nominal sampled all40 healthy-patrol/full-horizontal-box stopping screen rejects retained negative side near cows13/14; this is not actual3D or native proof",
+                "source_screen_sha256":"be0172926269c3765e19234c04719844bda1b57b20e811b4ad7b8364d280c697",
+                "native_scope":"original40s selected/foreign/fall/whole-volume checks remain decisive; old negative-lane failures retained"}));
+        } else {
+            lanes.sort_by(|a, b| a.abs().total_cmp(&b.abs()));
+        }
         s.preflight.push(json!({"near_bounded_initial_lane_candidates":lanes,"source":"actual full-phase animal envelope plus one actual full bike width clearance; no target writes",
             "nominal_arrival_animal_bounds":[animal_bounds.mins.to_array(),animal_bounds.maxs.to_array()],"actual_bike_bounds":[bike_bounds.mins.to_array(),bike_bounds.maxs.to_array()]}));
     }
@@ -867,6 +912,8 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
         "baseline":!world.resource::<crate::biomechanics::Settings>().enabled,
         "original_crossing_cow_roots":world.query_filtered::<Entity,With<wildlife::CrossingCow>>().iter(world).count(),
         "original_mounted_roots":world.query_filtered::<Entity,With<mounted::Mounted>>().iter(world).count(),
+        "initial_target_visibility":s.initial_target_visibility.map(|v|format!("{v:?}")),
+        "initial_target_inherited_visible":world.get::<InheritedVisibility>(target).map(|visibility|visibility.get()),
         "no_health_target_pose_or_control_changes":true});
     s.shot_queue
         .push(if case.near { "pre-pass" } else { "pre-contact" }.into());
@@ -1601,9 +1648,14 @@ fn observe(world: &mut World) {
             s.restored_root_valid = active
                 && world.get::<ColliderDisabled>(target).is_none()
                 && world.get::<RigidBodyDisabled>(target).is_none()
-                && world
-                    .get::<Visibility>(target)
-                    .is_some_and(|v| *v == Visibility::Visible)
+                && if s.case.as_ref().is_ok_and(|case| case.near) {
+                    near_visibility_preserved(world, target, s.initial_target_visibility)
+                } else {
+                    // Original hit restoration contract remains explicit Visible.
+                    world
+                        .get::<Visibility>(target)
+                        .is_some_and(|v| *v == Visibility::Visible)
+                }
                 && enabled == s.original_target_colliders;
             s.cleanup_clear = s.saved_animal.iter().chain(s.saved_cowboy.iter()).all(|e| {
                 world.get_entity(*e).is_err()
@@ -1618,7 +1670,9 @@ fn observe(world: &mut World) {
                 .get(&owner)
                 .and_then(|handle| ctx.rigidbody_set.bodies.get(*handle))
         {
-            let signed = body.linvel().dot(body.rotation() * Vec3::Z);
+            let signed = body
+                .linvel()
+                .dot((body.rotation() * Vec3::Z).with_y(0.).normalize_or_zero());
             let speed = body.linvel().length();
             let actual_brake = world
                 .get::<BikeState>(owner)
@@ -1632,15 +1686,8 @@ fn observe(world: &mut World) {
                     s.brake_policy.push(json!({"tick":tick,"actual_brake_intent":true,"actual_signed_forward_speed":signed,"actual_total_speed":speed,"existing_reverse_policy_eligible":reverse_eligible,
                     "actual_applied_tire_force":world.get::<BikeState>(owner).map(|bike|bike.applied_tire_force.to_array())}));
                 }
-                if reverse_eligible
-                    && !s
-                        .errors
-                        .iter()
-                        .any(|error| error == "near brake pulse reached reverse eligibility")
-                {
-                    s.errors
-                        .push("near brake pulse reached reverse eligibility".into());
-                }
+                // This is POST-solver velocity. Eligibility here controls the
+                // next input edge; it does not prove reverse force was applied.
             }
             if s.brake_released_tick.is_some()
                 && s.brake_actual_tick.is_some()
@@ -1817,6 +1864,7 @@ fn emit_key_code(world: &mut World, key: KeyCode, pressed: bool) {
         window,
     });
 }
+#[cfg(test)]
 fn near_brake_pulse_safe(signed_speed: f32, maximum_input_frame_s: f32, dt: f32) -> bool {
     signed_speed.is_finite()
         && maximum_input_frame_s.is_finite()
@@ -1829,6 +1877,124 @@ fn near_brake_pulse_safe(signed_speed: f32, maximum_input_frame_s: f32, dt: f32)
             dt,
         )
         .is_none()
+}
+/// Exact next-render-frame fixed-step count for the existing smoke clock.
+/// No wall FPS, max-delta service-force estimate, or new simulation clock.
+fn near_input_ticks(
+    manual: std::time::Duration,
+    overstep: std::time::Duration,
+    step: std::time::Duration,
+) -> Result<u128, String> {
+    if step.is_zero() {
+        return Err("near brake fixed timestep is zero".into());
+    }
+    overstep
+        .as_nanos()
+        .checked_add(manual.as_nanos())
+        .map(|sum| sum / step.as_nanos())
+        .ok_or_else(|| "near brake next-frame budget overflow".into())
+}
+fn near_input_budget(world: &World) -> Result<u128, String> {
+    let Some(bevy::time::TimeUpdateStrategy::ManualDuration(duration)) =
+        world.get_resource::<bevy::time::TimeUpdateStrategy>()
+    else {
+        return Err("held near brake requires actual ManualDuration smoke clock".into());
+    };
+    let virtual_time = world.resource::<Time<Virtual>>();
+    if virtual_time.is_paused()
+        || virtual_time.relative_speed_f64() != 1.
+        || *duration > virtual_time.max_delta()
+    {
+        return Err("held near brake unsupported paused/scaled/clamped clock".into());
+    }
+    let fixed = world.resource::<Time<Fixed>>();
+    let count = near_input_ticks(*duration, fixed.overstep(), fixed.timestep())?;
+    if count > 1 {
+        return Err("held near brake cannot guard multiple next-frame fixed evaluations".into());
+    }
+    Ok(count)
+}
+/// Read-only actual pre-force policy observation, after driving has consumed
+/// real input edges. No body/velocity/input writes, no contact mutation.
+fn observe_near_pre_force(world: &mut World) {
+    let Some(s) = world.get_resource::<Trial>() else {
+        return;
+    };
+    if s.done
+        || !s.case.as_ref().is_ok_and(|c| c.near)
+        || s.brake_pressed_tick.is_none()
+        || s.brake_released_tick.is_some()
+    {
+        return;
+    }
+    let Some(owner) = s.owner else {
+        return;
+    };
+    let Some(rider) = world.get::<Rider>(owner) else {
+        return;
+    };
+    let Some(transform) = world.get::<Transform>(owner) else {
+        return;
+    };
+    let Some(velocity) = world.get::<Velocity>(owner) else {
+        return;
+    };
+    let force_input_unchanged = world
+        .get::<BikeState>(owner)
+        .is_some_and(|bike| bike.was_riding)
+        && rider.human_controlled()
+        && rider.finished.is_none()
+        && rider.wasted.is_none()
+        && world
+            .get::<Recovery>(owner)
+            .is_some_and(|r| r.stage == RecoveryStage::Riding)
+        && world.resource::<Race>().phase == Phase::Racing;
+    let intent = rider.drive_intent;
+    let forward = (transform.rotation * Vec3::Z)
+        .with_y(0.)
+        .normalize_or_zero();
+    let actual_velocity = velocity.linear;
+    let signed = actual_velocity.dot(forward);
+    let dt = world.resource::<Time<Fixed>>().delta_secs();
+    let reverse = rr_core::reverse::acceleration(
+        signed,
+        intent.throttle,
+        intent.brake,
+        intent.brake_strength(),
+        dt,
+    );
+    let tick = world.resource::<SimulationClock>().ticks;
+    let observation = json!({"tick":tick,"phase":"FixedUpdate after final Cleanup::stagger before vehicle::forces",
+        "actual_signed_forward_speed":signed,"actual_velocity":velocity.linear.to_array(),
+        "actual_forward_axis":forward.to_array(),"actual_drive_intent":format!("{intent:?}"),
+        "actual_reverse_policy_acceleration":reverse,"fixed_dt":dt,
+        "actual_ordinary_riding_input_unmodified_by_mount_reset":force_input_unchanged,"authority_writes":false});
+    let mut s = world.resource_mut::<Trial>();
+    if !force_input_unchanged
+        || !signed.is_finite()
+        || !actual_velocity.is_finite()
+        || !forward.is_finite()
+        || forward == Vec3::ZERO
+    {
+        let error = "near pre-force ordinary Riding input/velocity/axis is invalid".to_string();
+        if !s.errors.contains(&error) {
+            s.errors.push(error);
+        }
+    }
+    // Keep terminal braking observations too, with a bounded rolling tail.
+    if s.brake_policy.len() >= 64 {
+        s.brake_policy.remove(1);
+    }
+    s.brake_policy.push(observation);
+    if reverse.is_some()
+        && !s
+            .errors
+            .iter()
+            .any(|e| e == "near held brake requested actual pre-force reverse")
+    {
+        s.errors
+            .push("near held brake requested actual pre-force reverse".into());
+    }
 }
 fn actual_backend_forward_speed(world: &mut World, owner: Entity) -> Result<f32, String> {
     let mut params = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
@@ -1844,18 +2010,66 @@ fn actual_backend_forward_speed(world: &mut World, owner: Entity) -> Result<f32,
         .get(&owner)
         .and_then(|h| ctx.rigidbody_set.bodies.get(*h))
         .ok_or("near brake actual body absent")?;
-    Ok(body.linvel().dot(body.rotation() * Vec3::Z))
+    let axis = (body.rotation() * Vec3::Z).with_y(0.).normalize_or_zero();
+    let signed = body.linvel().dot(axis);
+    if !body.linvel().is_finite() || !axis.is_finite() || axis == Vec3::ZERO || !signed.is_finite()
+    {
+        return Err("near brake actual forward speed/axis is invalid".into());
+    }
+    Ok(signed)
+}
+fn current_ecs_forward_speed(world: &World, owner: Entity) -> Result<f32, String> {
+    let transform = world
+        .get::<Transform>(owner)
+        .ok_or("near brake authoritative Transform missing")?;
+    let velocity = world
+        .get::<Velocity>(owner)
+        .ok_or("near brake authoritative Velocity missing")?;
+    let axis = (transform.rotation * Vec3::Z)
+        .with_y(0.)
+        .normalize_or_zero();
+    let signed = velocity.linear.dot(axis);
+    if !velocity.linear.is_finite()
+        || !axis.is_finite()
+        || axis == Vec3::ZERO
+        || !signed.is_finite()
+    {
+        return Err("near brake authoritative forward speed/axis is invalid".into());
+    }
+    Ok(signed)
+}
+fn release_near_brake(backend: f32, authoritative: f32, dt: f32) -> Result<bool, String> {
+    if !backend.is_finite() || !authoritative.is_finite() || !dt.is_finite() || dt <= 0. {
+        return Err("near brake dual-frame release observation is invalid".into());
+    }
+    Ok([backend, authoritative]
+        .into_iter()
+        .any(|speed| rr_core::reverse::acceleration(speed, false, true, 1., dt).is_some()))
 }
 fn maybe_near_brake(world: &mut World, s: &mut Trial) {
     let tick = world.resource::<SimulationClock>().ticks;
     let elapsed = tick - s.start.unwrap();
-    if s.near_pass_tick.is_some() && s.brake_pressed_tick.is_none() && elapsed < MAX_TICKS {
+    if s.near_pass_tick.is_some() && s.brake_released_tick.is_none() && elapsed < MAX_TICKS {
         let Some(owner) = s.owner else {
             return;
         };
-        let signed = match actual_backend_forward_speed(world, owner) {
-            Ok(speed) => speed,
+        let result = near_input_budget(world).and_then(|budget| {
+            let backend = actual_backend_forward_speed(world, owner)?;
+            let authoritative = current_ecs_forward_speed(world, owner)?;
+            let release = release_near_brake(
+                backend,
+                authoritative,
+                world.resource::<Time<Fixed>>().delta_secs(),
+            )?;
+            Ok((budget, backend, authoritative, release))
+        });
+        let (budget, signed, ecs_signed, next_reverse) = match result {
+            Ok(result) => result,
             Err(error) => {
+                if s.brake_pressed_tick.is_some() {
+                    emit_key_code(world, KeyCode::KeyS, false);
+                    s.brake_released_tick = Some(tick);
+                }
                 if !s.errors.contains(&error) {
                     s.errors.push(error);
                 }
@@ -1863,31 +2077,29 @@ fn maybe_near_brake(world: &mut World, s: &mut Trial) {
             }
         };
         let dt = world.resource::<Time<Fixed>>().delta_secs();
-        let maximum_input_frame = world.resource::<Time<Virtual>>().max_delta().as_secs_f32() + dt;
-        if !near_brake_pulse_safe(signed, maximum_input_frame, dt) {
-            let error="near initial brake pulse cannot precede reverse entry under existing service-brake frame budget".to_string();
-            if !s.errors.contains(&error) {
-                s.errors.push(error);
+        if s.brake_pressed_tick.is_none() {
+            if next_reverse {
+                let error = "near full-pass brake begins already reverse-eligible".to_string();
+                if !s.errors.contains(&error) {
+                    s.errors.push(error);
+                }
+                return;
             }
-            return;
+            emit_key_code(world, KeyCode::KeyS, true);
+            s.brake_pressed_tick = Some(tick);
+            s.brake_policy.push(json!({"tick":tick,"edge":"pressed",
+                "plan":"hold real S across guarded single-fixed-step input frames; release before next eligible reverse force",
+                "fixed_dt":dt,"actual_next_fixed_tick_budget":budget,
+                "actual_backend_signed_forward_speed":signed,"actual_authoritative_ecs_signed_forward_speed":ecs_signed,"authority_writes":false}));
+        } else if next_reverse {
+            emit_key_code(world, KeyCode::KeyS, false);
+            s.brake_released_tick = Some(tick);
+            s.brake_policy.push(json!({"tick":tick,"edge":"released",
+                "reason":"current post-step velocity would enter reverse on next force evaluation; actual key release is consumed first",
+                "actual_next_fixed_tick_budget":budget,"actual_backend_signed_forward_speed":signed,
+                "actual_authoritative_ecs_signed_forward_speed":ecs_signed,
+                "either_current_frame_reverse_eligible":true,"authority_writes":false}));
         }
-        // One real input-frame pulse, released immediately after the FIRST
-        // frame that advances physics. Never hold brake awaiting zero speed:
-        // production deliberately interprets held brake as parking reverse.
-        emit_key_code(world, KeyCode::KeyS, true);
-        s.brake_pressed_tick = Some(tick);
-        s.brake_policy.push(json!({"tick":tick,"edge":"pressed","plan":"release after first physics-advancing render frame; then ordinary brake-off coasting",
-            "fixed_dt":dt,"maximum_render_time_delta":world.resource::<Time<Virtual>>().max_delta().as_secs_f32(),
-            "actual_signed_forward_speed_at_press":signed,"maximum_fixed_input_frame_budget":maximum_input_frame,
-            "existing_service_brake_acceleration":crate::vehicle::FINISH_BRAKE_MPS2,"predicted_reverse_entry_under_service_brake_budget":false,
-            "additional_guard":"every actual held-brake fixed observation rejects reverse eligibility; no global force-bound claim",
-            "authority_writes":false}));
-    }
-    if s.brake_pressed_tick.is_some_and(|pressed| tick > pressed) && s.brake_released_tick.is_none()
-    {
-        emit_key_code(world, KeyCode::KeyS, false);
-        s.brake_released_tick = Some(tick);
-        s.brake_policy.push(json!({"tick":tick,"edge":"released","reason":"first physics-advancing input frame completed; stop is observed with brake OFF"}));
     }
     if s.near_stopped_tick.is_some()
         && !s
@@ -2304,7 +2516,7 @@ fn finish(world: &mut World, s: &mut Trial) {
         && s.foreign.is_empty()
         && s.captures.len() >= 4
         && captures_on_disk;
-    let mut report = json!({"verifier":"original-animal-contact-matrix/v3","native_case_completed":complete,
+    let mut report = json!({"verifier":"original-animal-contact-matrix/v4-held-brake","native_case_completed":complete,
         "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_supported(*case)),
         "coverage":"one requested case of16: mount/cow x default/baseline x hit/near x60/120; aggregate matrix completion needs16 separate matched receipts; no full-course/moving-car-carry claim",
         "requested_mode":if near{"near"}else{"hit"},"requested_speed_kmh":requested_speed,
@@ -2315,6 +2527,8 @@ fn finish(world: &mut World, s: &mut Trial) {
             "input_scope":"two real KeyS edges after full-volume pass; one physics-advancing input frame only, then brake-off coasting and actual near-zero stop witness; no authority writes/human claim",
             "geometry_scope":"all actual original backend colliders including animated children; rigid endpoint fixed-interval sweep/distance bound, not exact intrastep articulation"},
         "setup":s.setup,"preflight":s.preflight,"events":s.events,"samples":s.samples,"first_physical_batches":s.batches,"foreign_contacts":s.foreign,
+        "opt_in_respawn_diagnostics":world.get_resource::<crate::npc::RespawnProbe>().map(|probe|probe.rows()),
+        "opt_in_post_remount_yield_preflight":yield_probe::report(world),
         "real_pair_observed":s.contact_tick,"animal_knockdown":s.knockdown_tick,"natural_restoration":s.restored_tick,
         "expected_animal_physical_parts":10,"expected_cowboy_physical_parts":if mounted {expected_cowboy}else{0},
         "independent_continuous_probe_hits":s.independent_probe_hits,"postsolver_probe_intervals_evaluated":s.postsolver_probe_intervals,"independent_pre_response_solver_confirmed_probe_hits":s.pre_response_confirmed_probe_hits,"independent_pre_response_canonical_active_pair_probe_hits":s.canonical_active_pair_probe_hits,"postsolver_probe_scope":"actual endpoint zero-distance sweep; raw result retained even when speculative solver prevents interpenetration","actual_live_fullbody_static_checks":s.live_static_checks,"live_static_leaf_geometry":s.live_geometry,
@@ -3033,6 +3247,161 @@ mod tests {
             maximum_frame,
             dt
         ));
+    }
+
+    #[test]
+    fn held_near_brake_exact_frame_budget_and_reverse_boundary() {
+        use std::time::Duration;
+        let dt = Duration::from_secs_f64(1. / 60.);
+        assert_eq!(near_input_ticks(dt, Duration::ZERO, dt).unwrap(), 1);
+        assert_eq!(
+            near_input_ticks(Duration::ZERO, Duration::ZERO, dt).unwrap(),
+            0
+        );
+        assert_eq!(near_input_ticks(dt * 2, Duration::ZERO, dt).unwrap(), 2);
+        assert!(near_input_ticks(dt, Duration::ZERO, Duration::ZERO).is_err());
+        // A service-brake step may cross into the near-zero region. Its
+        // AFTER-step eligibility is not evidence reverse force was applied.
+        assert!(rr_core::reverse::acceleration(0.2, false, true, 1., dt.as_secs_f32()).is_none());
+        assert!(rr_core::reverse::acceleration(0.03, false, true, 1., dt.as_secs_f32()).is_some());
+        assert!(rr_core::reverse::acceleration(0.03, false, false, 1., dt.as_secs_f32()).is_none());
+    }
+
+    #[test]
+    fn held_near_brake_rejects_unsupported_real_clock_resources() {
+        use bevy::time::TimeUpdateStrategy;
+        use std::time::Duration;
+        let dt = Duration::from_secs_f64(1. / 60.);
+        let mut world = World::new();
+        world.insert_resource(Time::<Virtual>::default());
+        world.insert_resource(Time::<Fixed>::from_hz(60.));
+        world.insert_resource(TimeUpdateStrategy::ManualDuration(dt));
+        assert_eq!(near_input_budget(&world).unwrap(), 1);
+        world.insert_resource(TimeUpdateStrategy::ManualDuration(dt * 2));
+        assert!(near_input_budget(&world).is_err());
+        world.insert_resource(TimeUpdateStrategy::Automatic);
+        assert!(near_input_budget(&world).is_err());
+        world.insert_resource(TimeUpdateStrategy::ManualDuration(dt));
+        world.resource_mut::<Time<Virtual>>().pause();
+        assert!(near_input_budget(&world).is_err());
+        world.resource_mut::<Time<Virtual>>().unpause();
+        world.resource_mut::<Time<Virtual>>().set_relative_speed(2.);
+        assert!(near_input_budget(&world).is_err());
+    }
+
+    #[test]
+    fn held_near_brake_releases_for_either_authoritative_or_backend_axis() {
+        let mut world = World::new();
+        let owner = world
+            .spawn((Transform::default(), Velocity::linear(Vec3::X)))
+            .id();
+        let ecs = current_ecs_forward_speed(&world, owner).unwrap();
+        let backend_axis = Quat::from_rotation_y(std::f32::consts::FRAC_PI_2) * Vec3::Z;
+        let backend = Vec3::X.dot(backend_axis);
+        let dt = 1. / 60.;
+        assert!(backend > 0.9 && ecs == 0.);
+        assert!(release_near_brake(backend, ecs, dt).unwrap());
+        assert!(release_near_brake(ecs, backend, dt).unwrap());
+        assert!(rr_core::reverse::acceleration(ecs, false, false, 1., dt).is_none());
+        assert!(!release_near_brake(backend, backend, dt).unwrap());
+        world.entity_mut(owner).remove::<Velocity>();
+        assert!(current_ecs_forward_speed(&world, owner).is_err());
+        assert!(release_near_brake(f32::NAN, backend, dt).is_err());
+    }
+
+    #[test]
+    fn held_near_brake_real_key_release_survives_zero_fixed_frames() {
+        use crate::controls::{Bindings, Controls};
+        use bevy::input::{InputPlugin, InputSystems};
+        use bevy::time::TimeUpdateStrategy;
+        use std::time::Duration;
+        #[derive(Resource, Default)]
+        struct FixedBrakes(Vec<bool>);
+        let mut app = App::new();
+        app.add_plugins((MinimalPlugins, InputPlugin))
+            .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::ZERO))
+            .insert_resource(Time::<Fixed>::from_hz(60.))
+            .insert_resource(Bindings::parse(include_str!("../../content/input.json")).unwrap())
+            .init_resource::<Controls>()
+            .init_resource::<crate::settings::Preferences>()
+            .init_resource::<crate::settings::SettingsPanel>()
+            .init_resource::<Race>()
+            .init_resource::<FixedBrakes>()
+            .add_systems(PreUpdate, crate::controls::capture.after(InputSystems))
+            .add_systems(
+                FixedUpdate,
+                |controls: Res<Controls>, mut samples: ResMut<FixedBrakes>| {
+                    samples.0.push(controls.buffer.held.brake)
+                },
+            );
+        app.world_mut().spawn(PrimaryWindow);
+        app.world_mut().spawn((Rider::new(0), Recovery::default()));
+        app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+        app.update();
+        emit_key_code(app.world_mut(), KeyCode::KeyS, true);
+        app.update();
+        assert!(app.world().resource::<Controls>().buffer.held.brake);
+        app.update();
+        assert!(app.world().resource::<Controls>().buffer.held.brake);
+        assert!(app.world().resource::<FixedBrakes>().0.is_empty());
+        app.insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_secs_f64(
+            1. / 60.,
+        )));
+        app.update();
+        assert_eq!(app.world().resource::<FixedBrakes>().0, vec![true]);
+        app.insert_resource(TimeUpdateStrategy::ManualDuration(Duration::ZERO));
+        emit_key_code(app.world_mut(), KeyCode::KeyS, false);
+        app.update();
+        assert!(!app.world().resource::<Controls>().buffer.held.brake);
+        assert_eq!(app.world().resource::<FixedBrakes>().0, vec![true]);
+        app.insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_secs_f64(
+            1. / 60.,
+        )));
+        app.update();
+        assert_eq!(app.world().resource::<FixedBrakes>().0, vec![true, false]);
+        assert!(
+            rr_core::reverse::acceleration(
+                0.03,
+                false,
+                app.world().resource::<Controls>().buffer.held.brake,
+                1.,
+                1. / 60.
+            )
+            .is_none()
+        );
+    }
+
+    #[test]
+    fn near_visibility_requires_exact_initial_mode_and_actual_inherited_visibility() {
+        let mut world = World::new();
+        let target = world
+            .spawn((Visibility::Inherited, InheritedVisibility::VISIBLE))
+            .id();
+        let initial = world.get::<Visibility>(target).copied();
+        assert!(near_visibility_preserved(&world, target, initial));
+        world.entity_mut(target).insert(Visibility::Visible);
+        assert!(
+            !near_visibility_preserved(&world, target, initial),
+            "different local mode is not an unchanged actor"
+        );
+        world
+            .entity_mut(target)
+            .insert((Visibility::Inherited, InheritedVisibility::HIDDEN));
+        assert!(
+            !near_visibility_preserved(&world, target, initial),
+            "hidden ancestor remains a failure"
+        );
+        world
+            .entity_mut(target)
+            .insert((Visibility::Hidden, InheritedVisibility::VISIBLE));
+        assert!(!near_visibility_preserved(
+            &world,
+            target,
+            Some(Visibility::Hidden)
+        ));
+        assert!(!near_visibility_preserved(&world, target, None));
+        world.entity_mut(target).remove::<Visibility>();
+        assert!(!near_visibility_preserved(&world, target, initial));
     }
 
     #[test]

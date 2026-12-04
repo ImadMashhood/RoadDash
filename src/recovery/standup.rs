@@ -411,7 +411,7 @@ fn actual_sweep_clear(
 }
 
 /// A conservative capsule may overlap a wreck above a real flat prone rig.
-/// Validate its actual owned shapes: lateral egress first, then rise. This only
+/// Validate its actual owned shapes: support-relative egress, then raise. This only
 /// admits a route; it never edits a body pose, collider, force or wreck.
 #[allow(clippy::too_many_arguments)]
 fn actual_prone_escape(
@@ -424,6 +424,31 @@ fn actual_prone_escape(
     own_wreck: Option<Entity>,
     filter: QueryFilter<'_>,
 ) -> bool {
+    actual_prone_escape_clearance(
+        context,
+        torso,
+        center,
+        original_support,
+        destination_support,
+        own_ragdoll,
+        own_wreck,
+        0.,
+        filter,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn actual_prone_escape_clearance(
+    context: &RapierContext<'_>,
+    torso: Vec3,
+    center: Vec3,
+    original_support: (Vec3, Vec3),
+    destination_support: (Vec3, Vec3),
+    own_ragdoll: &impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+    clearance: f32,
+    filter: QueryFilter<'_>,
+) -> bool {
     let bodies: Vec<_> = context
         .colliders
         .entity2collider()
@@ -434,15 +459,27 @@ fn actual_prone_escape(
     if bodies.is_empty() || bodies.len() > 16 {
         return false;
     }
-    let lateral = (center - torso).with_y(0.);
-    let rise = Vec3::Y * (center.y - torso.y);
+    let Some([up, travel, raise]) = rr_core::recovery::support_relative_standup_clearance_route(
+        torso.to_array(),
+        center.to_array(),
+        original_support.0.y,
+        destination_support.0.y,
+        clearance,
+    ) else {
+        return false;
+    };
+    let up = Vec3::from_array(up);
+    let travel = Vec3::from_array(travel);
+    let raise = Vec3::from_array(raise);
     for body in bodies {
         let mut offset = Vec3::ZERO;
         for (leg, (movement, start_support, end_support)) in [
-            (lateral, original_support, destination_support),
-            (rise, destination_support, destination_support),
+            (up, original_support, original_support),
+            (travel, original_support, destination_support),
+            (raise, destination_support, destination_support),
         ]
         .into_iter()
+        .skip(usize::from(clearance == 0.))
         .enumerate()
         {
             if !actual_contacts_clear(
@@ -736,6 +773,26 @@ fn grounded_start(
     true
 }
 
+fn clearance_mode() -> Option<bool> {
+    match std::env::var("ROADDASH_PRONE_CLEARANCE").as_deref() {
+        Ok("query") => Some(false),
+        Ok("compare") => Some(true),
+        _ => None,
+    }
+}
+fn first_clearance_query(owner: Entity, wreck: Option<Entity>) -> bool {
+    static SEEN: std::sync::LazyLock<
+        std::sync::Mutex<std::collections::BTreeSet<(Entity, Entity)>>,
+    > = std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::BTreeSet::new()));
+    let Some(wreck) = wreck else {
+        return false;
+    };
+    let Ok(mut seen) = SEEN.lock() else {
+        return false;
+    };
+    seen.len() < 64 && seen.insert((owner, wreck))
+}
+
 /// Return the unchanged original centre if valid, otherwise the first nearby
 /// supported standing volume reachable by a swept prone-body envelope. Never
 /// return a point across a solid wall or relocate the wreck to manufacture reach.
@@ -780,6 +837,8 @@ pub(super) fn place(
     let standing = Collider::capsule_y(0.65, 0.28);
     let prone = Collider::capsule_y(0.65, 0.28);
     let prone_rotation = rotation * Quat::from_rotation_x(std::f32::consts::FRAC_PI_2);
+    let clearance_mode = clearance_mode();
+    let mut clearance_candidates = Vec::new();
     let mut original_support = None;
     let mut route_start = None;
     let mut grounded = None;
@@ -887,6 +946,13 @@ pub(super) fn place(
                     filter,
                 )
             {
+                if clearance_mode.is_some() && clearance_candidates.len() < 32 {
+                    clearance_candidates.push((
+                        center,
+                        support,
+                        (Vec3::new(point.x, floor, point.z), hit.normal),
+                    ));
+                }
                 continue;
             }
         }
@@ -895,6 +961,57 @@ pub(super) fn place(
         }
         finish_capture(owner, false);
         return Some(center);
+    }
+    if let Some(admit) = clearance_mode
+        && first_clearance_query(owner, own_wreck)
+    {
+        let actual_owned_shapes = context
+            .colliders
+            .entity2collider()
+            .keys()
+            .filter(|entity| own_ragdoll(**entity))
+            .count();
+        for (index, (center, support, destination)) in clearance_candidates.into_iter().enumerate()
+        {
+            let pose = bevy_rapier3d::rapier::math::Pose::from_parts(center, rotation);
+            let gap = if grounding_pose_valid(&pose) {
+                standing.raw.compute_aabb(&pose).mins.y - destination.0.y
+            } else {
+                f32::NAN
+            };
+            eprintln!(
+                "PRONE_CLEARANCE_QUERY phase=begin owner={owner:?} wreck={own_wreck:?} mode={} candidate={index} torso={torso:?} center={center:?} floor={} gap={gap} actual_owned_shapes={actual_owned_shapes}",
+                if admit { "compare" } else { "query" },
+                destination.0.y
+            );
+            let qualified = grounding_pose_valid(&pose)
+                && gap.is_finite()
+                && gap > 0.
+                && actual_prone_escape_clearance(
+                    context,
+                    torso,
+                    center,
+                    support,
+                    destination,
+                    &own_ragdoll,
+                    own_wreck,
+                    gap,
+                    filter,
+                );
+            let unix_ns = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .ok()
+                .map(|time| time.as_nanos());
+            eprintln!(
+                "PRONE_CLEARANCE_QUERY phase=result unix_ns={unix_ns:?} owner={owner:?} wreck={own_wreck:?} mode={} candidate={index} torso={torso:?} center={center:?} floor={} gap={gap} actual_owned_shapes={actual_owned_shapes} qualified={qualified} scope=once_per_full_owner_wreck_generation_original_search_failed",
+                if admit { "compare" } else { "query" },
+                destination.0.y
+            );
+            if qualified && admit {
+                finish_capture(owner, false);
+                return Some(center);
+            }
+        }
     }
     if trace {
         trace_line(format_args!("STANDUP rejected torso={torso:?}"));

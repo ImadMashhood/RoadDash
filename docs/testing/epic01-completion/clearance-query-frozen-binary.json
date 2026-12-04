@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-04T00:49:38.505274+00:00",
+  "base_source_commit": "3354d6e3ff06e6e341f77f4b354504ff1379c622",
+  "uncommitted_source": true,
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/clearance-query-source.tar.gz",
+  "source_archive_sha256": "51154f1c49b4a5098b8c763db02f3bbde102ea63788765d09e0f67617934e31d",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/clearance-query-frozen-road-dash",
+  "binary_sha256": "af87e18d8a393f2bdc40111b1983c45e7f5b5fded82e338484750120e679fedc",
+  "source_manifest_sha256": "b48d127ead027c38a9624f4eb4615d749bedb64ae48849d8156b3c2ef0d2fef7",
+  "source_file_count": 1191,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/clearance-query-integrated-checks-continuation/checks.json",
+  "prior_check_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/clearance-query-integrated-checks/checks.json",
+  "validation_scope": "Combined original plus continuation receipts; all required fmt/strictClippy/workspace/debug/offline/audit/Python/release checks passed; native acceptance for this source pending",
+  "frozen_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e",
+  "native_acceptance": "pending",
+  "physical_hardware_or_human_approval": false
+}

@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 289,
-    "open_requirements": 363,
+    "verified_complete": 290,
+    "open_requirements": 362,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 29
+    "completed_in_epic01_pass": 30
   },
   "work_packages": [
     {
@@ -28,7 +28,6 @@
       "task_ids": [
         "CROSS-IMPACT-01",
         "HILLS-VERGE-ESCAPE-01",
-        "RACE-TIMING-LINES-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
         "FEEL-DOWNED-01",
@@ -154,7 +153,8 @@
         "FOOT-SPAWN-01",
         "RFU-RAIL-01",
         "RFU-RAIL-02",
-        "RFU-SURF-02"
+        "RFU-SURF-02",
+        "RACE-TIMING-LINES-01"
       ]
     },
     {
@@ -1930,11 +1930,6 @@
       "issue_number": 212,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/212",
       "package_key": "epic/15"
-    },
-    "RACE-TIMING-LINES-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RAG-05": {
       "issue_number": 200,
@@ -6463,6 +6458,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-03",
       "evidence": "docs/testing/epic01-completion/SURFACE-CLASSIFICATION-ACCEPTANCE.md"
+    },
+    "RACE-TIMING-LINES-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/timing-acceptance/README.md"
     }
   },
   "completed_work_packages": [

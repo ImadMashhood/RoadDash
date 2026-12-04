@@ -7,6 +7,8 @@ use crate::{
 };
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
+mod respawn_diagnostic;
+pub(crate) use respawn_diagnostic::RespawnProbe;
 const MAX_ACTIVE_RAGDOLLS: usize = 32;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -224,6 +226,7 @@ pub fn knockdowns(
     ground: Query<(), With<crate::world::Ground>>,
     mut audio: MessageWriter<crate::sound::AudioCue>,
     appearances: Query<&crate::props::ActorAppearance>,
+    mut respawn_diagnostics: respawn_diagnostic::Diagnostics,
 ) {
     if race.phase == Phase::Paused {
         hits.clear();
@@ -389,6 +392,7 @@ pub fn knockdowns(
                         && !owned.get(other).is_ok_and(|body| body.owner == entity)
                 };
                 let mut occupied = false;
+                let mut first_blocker = None;
                 context.intersect_shape(
                     npc.spawn.translation
                         + Vec3::Y
@@ -403,11 +407,32 @@ pub fn knockdowns(
                         .exclude_rigid_body(entity)
                         .exclude_sensors()
                         .predicate(&predicate),
-                    |_, _| {
+                    |other, _| {
+                        first_blocker = Some(other);
                         occupied = true;
                         false
                     },
                 );
+                if let Some(probe) = respawn_diagnostics.probe.as_deref_mut() {
+                    respawn_diagnostic::record(
+                        probe,
+                        &context,
+                        &respawn_diagnostics.metadata,
+                        entity,
+                        &npc,
+                        race.elapsed,
+                        respawn_diagnostics.clock.as_ref().map(|c| c.ticks),
+                        &shape,
+                        npc.spawn.translation
+                            + Vec3::Y
+                                * if npc.kind == NpcKind::Cow {
+                                    0.95
+                                } else {
+                                    crate::human::HEIGHT * 0.5
+                                },
+                        first_blocker,
+                    );
+                }
                 if occupied {
                     npc.elapsed = 17.5;
                     continue;
@@ -707,6 +732,66 @@ mod tests {
             app.update();
         }
         assert!((phase(app.world()) - before).abs() < 0.0001);
+    }
+
+    #[test]
+    fn respawn_diagnostic_is_absent_by_default_through_a_real_gate_attempt() {
+        let (mut app, entity) = fixture(NpcKind::Pedestrian);
+        assert!(!app.world().contains_resource::<RespawnProbe>());
+        app.world_mut()
+            .resource_mut::<Messages<NpcHit>>()
+            .write(NpcHit(entity, Vec3::Z * 8.0, false));
+        for _ in 0..3 {
+            app.update();
+        }
+        app.world_mut().get_mut::<Npc>(entity).unwrap().elapsed = 19.0;
+        app.update();
+        assert!(!app.world().contains_resource::<RespawnProbe>());
+    }
+
+    #[test]
+    fn respawn_diagnostic_observes_the_original_blocker_without_overriding_it() {
+        let (mut app, entity) = fixture(NpcKind::Pedestrian);
+        let position = app.world().get::<Transform>(entity).unwrap().translation;
+        app.world_mut().insert_resource(RespawnProbe::new(entity));
+        app.world_mut()
+            .resource_mut::<Messages<NpcHit>>()
+            .write(NpcHit(entity, Vec3::Z * 8.0, false));
+        for _ in 0..3 {
+            app.update();
+        }
+        let blocker = app
+            .world_mut()
+            .spawn((
+                RigidBody::Fixed,
+                Collider::cuboid(1., 1.5, 1.),
+                Transform::from_translation(position + Vec3::Y),
+            ))
+            .id();
+        app.update();
+        app.world_mut().get_mut::<Npc>(entity).unwrap().elapsed = 19.;
+        app.update();
+        assert!(!app.world().get::<Npc>(entity).unwrap().active());
+        let rows = app.world().resource::<RespawnProbe>().rows();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0]["original_gate_occupied"], true);
+        assert_eq!(
+            rows[0]["original_first_blocker"]["entity"],
+            blocker.to_bits()
+        );
+        app.world_mut().entity_mut(blocker).despawn();
+        for _ in 0..40 {
+            app.update();
+        }
+        assert!(app.world().get::<Npc>(entity).unwrap().active());
+        assert_eq!(
+            app.world()
+                .resource::<RespawnProbe>()
+                .rows()
+                .last()
+                .unwrap()["original_gate_occupied"],
+            false
+        );
     }
 
     #[test]

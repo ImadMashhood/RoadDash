@@ -6358,3 +6358,236 @@ This extends verification of existing requirements, creates no task IDs and
 changes no production tuning. Formatting/Python parsing pass; integrated Rust
 checks and native cases are pending. No single case or parser support alone
 closes the matrix, full-course, art/feel or performance gates.
+
+## ADR265 — Keep articulated stand-up admission relative to actual support
+
+2026-12-03. The unchanged3354/c7 cow-hit60-default case failed RecoveryBlocked.
+A separately declared synchronous trace identifies all33 actual first-search
+rejections at tick262:14 standing capsules overlap original cow parts and19
+actual foot-box sweeps hit the original road. The first road ray passes both
+normal and height guards. Its anatomical torso is1.2735m above support, whereas
+the separately validated standing capsule centre is floor+.98m. Translating
+all captured parts down to that capsule centre drives already low feet into
+road; horizontal-only egress also omits the incline's elevation change.
+These are collisions on the requested rigid route, not proof of faulty GJK.
+
+The pure finite-checked rr_core route now first translates X/Z with Y equal to
+destination floor minus original floor, preserving captured support-relative
+height. A second leg only raises the captured pose if the standing centre is
+higher; it never lowers every original limb to that centre. Production retains
+all original-shape start/contact/sweep/end checks and independently validates
+the final standing capsule before this fallback. The chord is not assumed clear:
+intervening road, cow, wreck, wall and ceiling remain ordinary collision queries.
+Own-wreck and generic shallow-separating policies, search radius/margins,
+controller budgets/watch deadlines, accepted16/11body specs, joints, muscles,
+forces and authoritative body transforms remain unchanged. Route admission
+precedes replacement by the existing runner; this does not execute a new rigid
+body motion path or supply a fresh recovery attempt.
+
+Two pure tests cover tall torso up/down/flat support-relative clearance, low
+pose raising and nonfinite/overflow rejection. Two physical test groups use
+real inclined solid colliders with tall torso/ground-adjacent foot boxes,
+unchanged body poses, obstructing walls and independently blocked final standing
+volumes. Existing physical/model assertions are retained. Targeted rustfmt and
+diff whitespace checks pass; Cargo/Clippy/full tests/build and fresh whole-world
+cow recovery are pending the coordinator's shared execution window. No acceptance
+closure follows from this source correction or from a private incomplete captured
+query fixture (one cow part and exact road mesh/group data were not captured).
+
+
+Execution follow-up,2026-12-03 (source857/2914): all ten required commands pass
+with723 app/694 offline tests,220 core (one ignored),66 content and22Python checks.
+The source is an unpublished1191-file candidate based on3354, not a new published
+checkpoint. Its exact local archive `output/testing/epic01-completion/support-relative-source857.tar.gz`
+has SHA256 `37cf24bf6903e6ec802a28c318a0b8e10d8bed5b77f3fef33b4983312014cf3e`.
+[Completed checks](testing/epic01-completion/support-relative-integrated-checks/checks.json)
+and [binary/source receipt](testing/epic01-completion/support-relative-candidate-binary.json)
+retain the full manifests. Native cow default still terminates RecoveryBlocked;
+this route correction is not a universal recovery success or a reason to loosen
+shape queries. Mounted near60 separately passes after the visibility repair;
+verge stops before target setup on a legitimate Countdown Kinematic chassis.
+The next clearance-query/verge-preparation candidate has only partial current
+checks at this note and still requires completed full checks and fresh native.
+
+The frozen3354 animal matrix remains4PASS12FAIL with24/60 decoded images reviewed.
+It is not superseded into a pass by the narrow2914 outcomes. No rig/body/force,
+watch deadline, search count, margin, acceptance closure or new task ID follows.
+[Current matrix and native scope](testing/epic01-completion/REPORT.md#frozen3354-matrix-and-unpublished-source8572914-follow-up).
+
+## ADR266 — Observe the original NPC standing blocker before changing cleanup
+
+2026-12-03. The retained cow-hit60 baseline native receipt has ten bodies and
+no restoration at40seconds, but does not record the original standing query's
+blocker. The current ordinary-cow proxy exceeds the actual standing collider;
+that source difference alone does not establish a false positive. Earlier
+foreign contacts likewise do not identify the later occupancy blocker.
+
+Add an opt-in selected-owner diagnostic resource, absent from normal worlds.
+Capture the first entity returned by the SAME original first-hit occupancy
+query, then record actual backend identities/shapes/types/groups, signed proxy
+and actual-root contacts, and explicitly limited Ground support witnesses.
+At most32 real attempts are retained; unsupported/nonfinite observations stay
+unknown. Additional diagnostic queries never determine admission. Preserve the
+18-second threshold,17.5-second occupied retry, proxy/filter/query order,
+physical rigs, input and network lifecycle. No new lifecycle/retirement policy
+is authorized by this observer.
+
+The existing standing-respawn test asserts inactive while blocked and active
+after blocker removal; it does not independently require physical bodies to
+remain throughout that wait. Future retirement changes would need separate
+review of physical ownership, mounted pairing and replicated state. This
+observer creates no task IDs or acceptance closures. Focused controls are added
+for the absent resource, exact original blocker,32-row limit, transformed
+proxy-only versus actual overlap, and nonfinite unknown results. Formatting
+passes; Cargo checks and measured native diagnostic evidence await root's run.
+
+
+Execution follow-up,2026-12-03 (ADR266): the source857 full check above includes
+this observer. Native2914 baseline retains32 original failed occupancy attempts;
+EVERY first blocker is original Rider0 root4294951946. Independent supported
+intersection/contact queries show the actual standing cow root overlaps its parked
+chassis0.822246m and the original admission proxy0.922246m. The proxy difference
+therefore does not establish a false rejection. The original occupied gate is
+correct; do not relax its volume/filter/18s retry lifecycle or retire bodies to
+make the verifier pass. Rider default RecoveryBlocked remains a separate failure.
+[Exact diagnostic](testing/epic01-completion/animal-contact-pilot/support-cow-baseline-probe/animal-native-pilot.json).
+
+A private real-input yield-space proposal is not implemented or executed. It
+would need actual remount, full current/static/downed-body/cohort/traffic path
+checks, safe stopping and genuine input edges; it cannot erase earlier
+selected-ragdoll/other-cow interference from the failed3354 receipts. Historical
+failures remain unchanged, current query/native work remains pending, and no
+production NPC policy or requirement closure is authorized by these observations.
+
+## ADR267 — Query a support-clearance route before permitting recovery changes
+
+2026-12-03. The real default cow hit still fails recovery after ADR265. Its first
+failed search includes both cow obstructions and submillimetre foot/road contact;
+neither authorizes ignoring solids or granting another controller budget.
+An explicit `ROADDASH_PRONE_CLEARANCE=query|compare` experiment first executes
+the complete ordinary33-candidate search. After failure, at most32 independently
+standing-volume-clear candidates may query an initial upward leg derived exactly
+from that standing capsule's existing world-floor clearance, followed by the
+support-relative travel and remaining nonnegative raise. Every actual owned
+shape retains all original start/contact/sweep/end queries against the complete
+live world, including cow, wreck, road, walls and ceiling. No pose, force, work
+budget, margin, Ground exclusion or accepted rig specification changes.
+
+Absent/unrecognized flag follows the original zero-clearance path and own-wreck
+first-leg semantics. `query` never admits; `compare` can admit only a fully
+qualified alternate after ordinary failure. Extra work runs once per full
+owner/wreck Entity generation, bounded by64 keys without eviction. Explicit
+begin/result markers and Unix wall timestamps distinguish extra queries from
+ordinary fixed-time search. Physical plane/wall/low-ceiling and unchanged-pose
+controls plus finite/overflow rules pass;724 app/695 offline,221 core (one
+ignored) and66 content pass. The original combined runner was externally
+terminated during offline tests; the separate complete offline rerun passes.
+Release build and native query are pending. Keep the default unchanged until
+actual same-binary query evidence and paired controls justify any proposal;
+static route qualification alone proves neither active physical recovery nor
+whole-world acceptance. No task ID or checklist closure follows.
+
+ADR267 executed follow-up: exact archived sourceb48d127e / binaryaf87e18d passes
+all required commands across the original and explicit continuation receipts:
+724 app/695 offline,221 core (one ignored),66 content and22 Python tests.
+Native `query` evaluates22 alternates with16 owned shapes available; all fail
+at actual cow casts during travel after the derived~.051643m upward leg.
+Early failure stops subsequent body checks for that candidate. No compare run
+or default promotion follows. The original native case fails with recovery and
+restoration incomplete. All eight ordinary map/rig recovery smokes pass. Both
+18-scenario headless lab runs match each other and the previous3354 numeric
+fields excluding wall time; this does not establish observer passivity during
+actual cow recovery. [Native negative](testing/epic01-completion/clearance-query-native/README.md).
+
+## ADR268 — Relocate only five measured invalid imported Hills curb additions
+
+2026-12-03. The actual206-prop factory/backend export reproduces196 untouched
+source sites and10 Hills additions. Complete actual bases exceed the final
+sidewalk union at added IDs20/80/110/130/170 by approximately0.02583/0.08483/
+0.15101/0.08821/0.28885m². The original curb170 actual full shape also intersects
+`Metro solid -1 0 / role0`; this is a real resident-building conflict. Source GLB
+lowest-base bounds at all three LODs independently extend outside the sidewalk
+at those sites, including the curb170 building footprint. This is not a
+population-count or center-point inference. Original raw negatives remain in
+`output/testing/rfu-hills02-furnishing/actual-city-furnishing.json`.
+
+Use five explicit measured authoring coordinates, preserving all206 IDs, model
+selection/order, sizes/headings/physical shapes,196 source placements, buildings
+and Valley. Curb20 moves to[11.810353,-126.2512],80 to[-179.12466,407.94113],
+110 to[-284.68134,605.748],130 to[-385.69342,769.21045], and170 to
+[-31.828247,17.563086]. Four move0.25–0.50m;170 moves3.20m. The offline
+candidate study checks full physical bases plus the original0.12m sidewalk
+margin, source buffered-prop separation, all14 existing pedestrian capsule
+paths and a free1.5m landward walking strip aligned to each source anchor's
+road axis. This does not introduce a new rejection gate for unchanged source
+sites. Existing analytic height placement remains unchanged: original baseline
+signed floor/base differences span millimetres (maximum~7.94mm), so no global
+zero-deficit condition or arbitrary height lift is added.
+
+Pure authoring coverage/overlap validation and original measured negative→
+proposed positive controls live in rr_content, reusing the existing rr_core
+triangle support primitive for numerical measurements. The Hills factory
+regression compares all206 identities/model choices/shape specifications and
+unchanged201 poses against the retained original export, then checks all10
+added complete base projections against final resident sidewalk triangles and
+actual full-shape nonGround static intersections. It must pass after the repair;
+no raw failed receipt is rewritten. Second actual-factory output, focused/full
+software verification and new native observations remain pending. No checklist
+closure, performance, native-render/art approval or new requirement ID follows.
+
+
+## ADR269 — Correct near-pass braking inputs and measure post-remount yield space
+
+2026-12-03. The frozen3354 animal matrix remains4PASS12FAIL. Its Cow near
+cases completed the selected full-volume pass but later struck other herd
+members while the verifier's one-frame S pulse allowed a long coast. Correct
+this opt-in test driver through actual keyboard input, preserving the original
+40s/foreign-contact/no-fall/no-rescue/whole-geometry and four-capture gates.
+This is not permission to change player braking, reverse, tire, rig or solver
+parameters, retire actors, add lanes or waive genuine failures.
+
+Hold real S only across a verified upcoming0-or1 fixed-step input-frame budget,
+derived from the actual ManualDuration, Virtual pause/rate/clamp and Fixed
+step/overstep resources. Release before the next existing reverse-policy force
+can be requested, conservatively checking BOTH actual backend and authoritative
+ECS Velocity/Transform flattened forward frames; missing/invalid state or an
+unsupported clock fails closed and releases the key. A read-only observer after
+final Cleanup::stagger and before vehicle::forces records actual ordinary Riding
+intent and pre-force reverse eligibility. Post-solver low speed is separately
+labeled next-step eligibility, not evidence reverse force was applied. Stop
+requires actual total backend near-zero speed under the existing reverse entry
+policy with real brake intent OFF. No authoritative speed/pose writes occur.
+The old pulse-control test remains as historical control; new clock/frame/input
+handoff tests require execution before this method is accepted.
+
+For Cow near only, prefer the SAME existing positive initial lane, preserving
+the other original candidate as fallback only if its unchanged full-geometry
+preflight fails. A private sampled all40 healthy-patrol/full-horizontal-box
+screen predicts later Cow13/14 interference on the retained negative side and
+no sampled overlap on the existing opposite side. Its SHA is
+`be0172926269c3765e19234c04719844bda1b57b20e811b4ad7b8364d280c697`.
+This is a declared fixture lane-choice rationale, not exact3D/support/future
+safety proof or a new universal certification requirement. Actual40s native
+gates remain decisive; all old negative-lane failures stay retained.
+
+The existing CAPTURE_RECOVERY_CONTACTS opt-in flag also arms a one-shot Cow hit
+measurement ONLY after a real fall and ordinary remount. Full owner/target
+Entity generations, actual chassis/backend/ECS poses, complete current backend
+collider census and fullshape3m hypothetical reverse casts are recorded. All
+enabled external solids remain, including Ground and actual downed parts;
+conservative swept-AABB disjoint rejection does not skip potentially intersecting
+geometry. Bounded blocker/unsupported rows retain total counts, actual shape/
+identity/policy metadata and start/TOI/end contact witnesses.35 support rays
+and separate original standing root/admission-proxy endpoint tests are evidence,
+not a full supported-world or stopping certificate. The probe sends NO inputs,
+never decides NPC/recovery admission and never approves a yield. Resource is
+absent normally. Actual parked-player0.822m overlap remains a legitimate NPC
+restoration veto; moving the player would not erase earlier Cow-to-Cow contacts.
+
+The current1194-source candidate includes ADR268 planter repair, held-brake
+method and this probe. At this entry it is applied for focused typed verification
+but not yet compiled/tested successfully as a whole; full required software and
+fresh native outcomes remain pending. A newly added factory JSON assertion's
+premise was corrected to the retained exact f32 values rather than changing
+physical geometry; original failed receipts remain. No checklist closure,
+performance result, universal route safety or native success is claimed.

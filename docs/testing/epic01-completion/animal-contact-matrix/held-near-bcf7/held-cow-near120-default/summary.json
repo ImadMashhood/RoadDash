@@ -1,0 +1,47 @@
+{
+  "case": "animal-cow-near120",
+  "baseline": false,
+  "passed": true,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near120-default/captures/00-pre-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "8907f26577754ce60752682e8ac2c415581411333f1f6df973c8836d20d07e7f"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near120-default/captures/01-closest-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "81fd02586a96cb7ba2d8aedadcd760bdf7072334968d8afbf66ec8f361e2d6f4"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near120-default/captures/02-clear-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "c981e89866242f7f13c3c297a54ee41f56577b01349022594dded7436be8a9d9"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near120-default/captures/03-braked-and-stopped-after-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "77de6e48e926bbe9d5252163376998e136a8cd442c3a2376caaa9273d6a67f35"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": true,
+  "mode": "near",
+  "speed_kmh": 120,
+  "cleanup_outcome": false,
+  "recovery_outcome": false
+}

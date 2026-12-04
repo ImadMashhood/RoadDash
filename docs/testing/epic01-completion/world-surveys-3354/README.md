@@ -1,0 +1,3 @@
+# Frozen3354 world checks
+
+Three original headless inspections (Valley, default Metropolis, explicit City) and both1080-frame City/Valley LOD surveys pass exit0 and all runner assertions. Eleven PNGs per LOD case decoded and hash-bound; root actually reviewed four static images, listed separately. Raw images remain under output/testing/epic01-frozen-lod-surveys. These are functional checks during concurrent compilation, not measured performance, broad hardware, human art approval or zero-pop proof. Source/binary fences are in each execution receipt. No checklist closure follows. Metropolis14-view survey also passes all original assertions and14 PNG decodes. Two of its views were actually reviewed. Structural Valley survey remains pending.

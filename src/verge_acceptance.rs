@@ -25,6 +25,9 @@ struct Trial {
     start: Option<u64>,
     wall: Instant,
     setup: Value,
+    activation: Value,
+    activation_fixed: Option<f64>,
+    activation_tick: Option<u64>,
     errors: Vec<String>,
     rows: Vec<Value>,
     foreign: Vec<Value>,
@@ -66,6 +69,9 @@ impl Default for Trial {
             start: None,
             wall: Instant::now(),
             setup: Value::Null,
+            activation: Value::Null,
+            activation_fixed: None,
+            activation_tick: None,
             errors: vec![],
             rows: vec![],
             foreign: vec![],
@@ -104,6 +110,7 @@ impl Default for Trial {
 }
 
 pub(crate) fn install(app: &mut App) {
+    crate::verification::query_warmup::install(app);
     app.init_resource::<Trial>()
         .add_systems(PostUpdate, setup.before(super::camera))
         .add_systems(FixedPostUpdate, observe)
@@ -383,6 +390,108 @@ fn preflight(
     Ok(value)
 }
 
+fn original_flags(world: &World, owner: Entity) -> Value {
+    json!({"rigid_body":world.get::<RigidBody>(owner).map(|v|format!("{v:?}")),
+        "ccd_enabled":world.get::<Ccd>(owner).map(|v|v.enabled),"sensor":world.get::<Sensor>(owner).is_some(),
+        "collider_disabled":world.get::<ColliderDisabled>(owner).is_some(),"rigid_body_disabled":world.get::<RigidBodyDisabled>(owner).is_some()})
+}
+fn activate_ordinary_race(world: &mut World, s: &mut Trial) -> Result<bool, String> {
+    if s.wall.elapsed().as_secs() > 180 {
+        return Err("ordinary race activation exceeded180s wall bound".into());
+    }
+    let owners = world
+        .query::<(Entity, &Rider)>()
+        .iter(world)
+        .filter(|(_, r)| r.id == RIDER && r.roster_slot == RIDER)
+        .map(|(e, _)| e)
+        .collect::<Vec<_>>();
+    if owners.len() != 1 {
+        return Err("race activation requires exactly original Diamond4".into());
+    }
+    let owner = owners[0];
+    let tick = world.resource::<crate::runtime::SimulationClock>().ticks;
+    let fixed = world.resource::<Time<Fixed>>().elapsed_secs_f64();
+    if s.activation_fixed.is_none() {
+        let race = world.resource::<Race>();
+        if !matches!(race.phase, Phase::Garage | Phase::Countdown) || race.elapsed != 0. {
+            return Err("race activation requires original warmed Countdown elapsed0".into());
+        }
+        s.activation = json!({"requests":1,"reference_elapsed":46.5,"before_tick":tick,"before_fixed_elapsed":fixed,"before_race_elapsed":race.elapsed,"before_flags":original_flags(world,owner),"elapsed_assignment_count":1,"target_setup_written":false});
+        s.activation_fixed = Some(fixed);
+        s.activation_tick = Some(tick);
+        crate::authority::begin_race(world);
+        {
+            let mut race = world.resource_mut::<Race>();
+            race.phase = Phase::Racing;
+            race.elapsed = 46.5;
+            race.countdown = 0.;
+            race.race_in_progress = true;
+        }
+        world
+            .resource_mut::<NextState<crate::runtime::AppScreen>>()
+            .set(crate::runtime::AppScreen::Race);
+        return Ok(false);
+    }
+    if world.resource::<Race>().phase != Phase::Racing || world.resource::<Race>().elapsed < 46.5 {
+        return Err("ordinary race activation phase/elapsed regressed".into());
+    }
+    if fixed <= s.activation_fixed.unwrap() || tick <= s.activation_tick.unwrap() {
+        return Ok(false);
+    }
+    if fixed - s.activation_fixed.unwrap() > 2. {
+        return Err(
+            "ordinary dynamic race activation exceeded2fixed seconds; no chassis override/setup"
+                .into(),
+        );
+    }
+    let ecs = world.get::<RigidBody>(owner) == Some(&RigidBody::Dynamic)
+        && world.get::<ColliderDisabled>(owner).is_none()
+        && world.get::<RigidBodyDisabled>(owner).is_none()
+        && world.get::<Sensor>(owner).is_none()
+        && world.get::<Ccd>(owner).is_some_and(|v| v.enabled);
+    if !ecs {
+        return Ok(false);
+    }
+    let active_contexts = {
+        let mut query = world.query::<&RapierConfiguration>();
+        let contexts = query.iter(world).collect::<Vec<_>>();
+        if contexts.is_empty() || contexts.iter().any(|c| !c.physics_pipeline_active) {
+            return Ok(false);
+        }
+        contexts.len()
+    };
+    let backend = {
+        let mut params = SystemState::<ReadRapierContext>::new(world);
+        let read = params
+            .get(world)
+            .map_err(|e| format!("activation backend {e}"))?;
+        let ctx = read.single().map_err(|_| "activation backend absent")?;
+        let solid = ctx
+            .colliders
+            .entity2collider()
+            .get(&owner)
+            .and_then(|h| ctx.colliders.colliders.get(*h))
+            .is_some_and(|c| c.is_enabled() && !c.is_sensor());
+        solid
+            && ctx
+                .rigidbody_set
+                .entity2body()
+                .get(&owner)
+                .and_then(|h| ctx.rigidbody_set.bodies.get(*h))
+                .is_some_and(|b| b.is_dynamic() && b.is_enabled() && b.is_ccd_enabled())
+    };
+    if !backend {
+        return Ok(false);
+    }
+    s.activation["after_tick"] = json!(tick);
+    s.activation["after_fixed_elapsed"] = json!(fixed);
+    s.activation["after_race_elapsed"] = json!(world.resource::<Race>().elapsed);
+    s.activation["after_flags"] = original_flags(world, owner);
+    s.activation["backend_dynamic_enabled_ccd"] = json!(true);
+    s.activation["active_physics_contexts"] = json!(active_contexts);
+    Ok(true)
+}
+
 fn setup(world: &mut World) {
     let Some(mut s) = world.remove_resource::<Trial>() else {
         return;
@@ -402,6 +511,34 @@ fn setup(world: &mut World) {
         }
         world.insert_resource(s);
         return;
+    }
+    match crate::verification::query_warmup::ready(world) {
+        Ok(true) => {}
+        Ok(false) => {
+            world.insert_resource(s);
+            return;
+        }
+        Err(error) => {
+            s.errors
+                .push(format!("original Countdown query preparation: {error}"));
+            s.terminal = true;
+            world.insert_resource(s);
+            return;
+        }
+    }
+    match activate_ordinary_race(world, &mut s) {
+        Ok(true) => {}
+        Ok(false) => {
+            world.insert_resource(s);
+            return;
+        }
+        Err(error) => {
+            s.errors.push(error);
+            s.setup = json!({"setup_written":false,"ordinary_race_activation":s.activation});
+            s.terminal = true;
+            world.insert_resource(s);
+            return;
+        }
     }
     let result = (|| -> Result<(), String> {
         if !world.resource::<Track>().is_hills() {
@@ -452,6 +589,15 @@ fn setup(world: &mut World) {
         {
             return Err("initial actor must be healthy original mounted rider".into());
         }
+        let initial_component_flags = json!({
+            "rigid_body":world.get::<RigidBody>(owner).map(|body|format!("{body:?}")),
+            "collider_disabled":world.get::<ColliderDisabled>(owner).is_some(),
+            "rigid_body_disabled":world.get::<RigidBodyDisabled>(owner).is_some(),
+            "sensor":world.get::<Sensor>(owner).is_some(),
+            "ccd_enabled":world.get::<Ccd>(owner).map(|ccd|ccd.enabled)
+        });
+        s.setup = json!({"setup_written":false,"original_component_flags":initial_component_flags,
+            "preparation_query_warmup":world.get_resource::<crate::verification::query_warmup::QueryWarmup>()});
         if world.get::<RigidBody>(owner) != Some(&RigidBody::Dynamic)
             || world.get::<ColliderDisabled>(owner).is_some()
             || world.get::<Sensor>(owner).is_some()
@@ -491,8 +637,10 @@ fn setup(world: &mut World) {
             .map(Entity::to_bits)
             .collect();
         s.setup = json!({"setup_written":true,"racer_id":RIDER,"roster_slot":RIDER,"name":rr_core::cast::NAMES[RIDER],"stable_rider_id":stable_id,
-            "route":0,"station":STATION,"lane":LANE,"old_plan_lane":OLD_LANE,"initial_speed":0.,"initial_race_elapsed":46.5,
+            "route":0,"station":STATION,"lane":LANE,"old_plan_lane":OLD_LANE,"initial_speed":0.,"initial_race_elapsed":world.resource::<Race>().elapsed,"reference_race_elapsed":46.5,"ordinary_race_activation":s.activation,
             "preflight":support,"old_goal":old.to_array(),"paved_goal":paved.to_array(),"obstruction":pose_json(&obstruction),
+            "original_component_flags":initial_component_flags,
+            "preparation_query_warmup":world.get_resource::<crate::verification::query_warmup::QueryWarmup>(),
             "obstruction_radius":0.9,"escape_sweep_radius":1.1,"baseline":!world.resource::<crate::biomechanics::Settings>().enabled,
             "actual_body_validation":{"solid_dynamic":true,"original_ccd_enabled":true,"original_actual_collider":true,"original_mass_damping_joints_unwritten":true},
             "original_roster":s.original_roster,"original_traffic":s.original_traffic,
@@ -548,15 +696,6 @@ fn setup(world: &mut World) {
                 Collider::ball(0.9),
             ))
             .id();
-        crate::authority::begin_race(world);
-        {
-            let mut race = world.resource_mut::<Race>();
-            race.phase = Phase::Racing;
-            race.elapsed = 46.5;
-        }
-        world
-            .resource_mut::<NextState<crate::runtime::AppScreen>>()
-            .set(crate::runtime::AppScreen::Race);
         s.owner = Some(owner);
         s.obstruction = Some(obstacle);
         s.start = Some(tick);
@@ -983,7 +1122,7 @@ fn finish(world: &mut World, s: &mut Trial) {
         && s.paved_ticks >= SUSTAINED_TICKS
         && s.physical_distance >= 40.
         && captures_valid;
-    let report = json!({"requirement":"HILLS-VERGE-ESCAPE-01","fixture":"verge-escape","passed":passed,"setup":s.setup,"errors":s.errors,
+    let report = json!({"requirement":"HILLS-VERGE-ESCAPE-01","fixture":"verge-escape","passed":passed,"setup":s.setup,"ordinary_race_activation":s.activation,"errors":s.errors,
         "observed_fixed_ticks":s.observed_ticks,"required_bound_ticks":TICKS,"gaps":s.gaps,"body_present_ticks":s.body_present_ticks,
         "old_goal_unreachable":s.old_unreachable,"paved_goal_reachable":s.paved_reachable,"physical_distance":s.physical_distance,
         "paved_sustained_ticks":s.paved_ticks,"required_sustained_ticks":SUSTAINED_TICKS,"reentry_tick":s.reentry_tick,

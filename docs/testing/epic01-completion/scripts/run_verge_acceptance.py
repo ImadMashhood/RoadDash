@@ -86,6 +86,33 @@ def cleanup(child):
     child.wait(timeout=5)
 
 
+def ordinary_activation_valid(setup):
+    a = setup.get('ordinary_race_activation') or {}
+    def number(value):
+        return type(value) in (float, int) and math.isfinite(value)
+    before_tick, after_tick = a.get('before_tick'), a.get('after_tick')
+    before_fixed, after_fixed = a.get('before_fixed_elapsed'), a.get('after_fixed_elapsed')
+    elapsed, initial = a.get('after_race_elapsed'), setup.get('initial_race_elapsed')
+    flags = a.get('after_flags') or {}
+    warmup = setup.get('preparation_query_warmup') or {}
+    return (a.get('requests') == 1 and a.get('elapsed_assignment_count') == 1
+            and a.get('reference_elapsed') == 46.5 and setup.get('reference_race_elapsed') == 46.5
+            and type(before_tick) is int and type(after_tick) is int and after_tick > before_tick
+            and number(before_fixed) and number(after_fixed) and after_fixed > before_fixed
+            and number(elapsed) and number(initial) and initial >= elapsed >= 46.5
+            and a.get('before_race_elapsed') == 0
+            and warmup.get('ready') is True
+            and type(warmup.get('completed_sim_tick')) is int
+            and warmup['completed_sim_tick'] <= before_tick
+            and number(warmup.get('completed_fixed_elapsed'))
+            and warmup['completed_fixed_elapsed'] <= before_fixed
+            and a.get('backend_dynamic_enabled_ccd') is True
+            and type(a.get('active_physics_contexts')) is int and a['active_physics_contexts'] > 0
+            and flags.get('rigid_body') == 'Dynamic' and flags.get('ccd_enabled') is True
+            and flags.get('sensor') is False and flags.get('collider_disabled') is False
+            and flags.get('rigid_body_disabled') is False)
+
+
 def validate(report, baseline):
     failures = []
     if not finite(report):
@@ -126,6 +153,8 @@ def validate(report, baseline):
             or setup.get('initial_speed') != 0
             or setup.get('historical_exact_replay') is not False):
         failures.append('initial_target_or_rig_provenance_mismatch')
+    if not ordinary_activation_valid(setup):
+        failures.append('ordinary_race_activation_step_or_clock_provenance_rejected')
     preflight = setup.get('preflight') or {}
     if (preflight.get('resident_intersection_count') != 0
             or preflight.get('resident_intersections_max8') != []

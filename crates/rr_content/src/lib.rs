@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 pub mod animation;
 pub mod city;
+pub mod furnishing_audit;
 pub mod hand_contacts;
 pub mod identity;
 pub mod police;

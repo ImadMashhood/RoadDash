@@ -1,0 +1,983 @@
+{
+  "status": "actual agent visual review; not human approval",
+  "reviewed_images": 24,
+  "selection": "4mount hit \u00d72;4cow hit \u00d72;8near \u00d71",
+  "limits": [
+    "Only these24 original PNGs reviewed; no all-capture review claim.",
+    "Capture labels and backend body counts are separate from visible silhouette observations.",
+    "No art/feel, animated hoof/gait, continuous collision, whole-world cleanup, performance or hardware acceptance.",
+    "Original case outcomes/failures remain unchanged."
+  ],
+  "images": [
+    {
+      "index": 0,
+      "case": "mount-hit60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-default/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 153,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 151,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit60-default/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "HUD shows wipeout at0.25s. White rectangular animal torso with dark block head/legs is centered on the road; a red-headed humanoid sits immediately above it while the helmeted rider/bike overlap behind.",
+        "This early labeled separation frame still has closely grouped silhouettes; exact separate bodies/joints cannot be counted visually."
+      ],
+      "png_sha256": "66c1485e3a388a09cf7f24b88b199c4729a99072d9cd739e252b37f0ab30662d",
+      "png_bytes": 1277022,
+      "report_sha256": "cc4d8476f1452901d46ba0a9ef448e008b4f8bdb6d042ae6110bd3cd152772ba",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 26,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 1,
+      "case": "mount-hit60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-default/captures/03-natural-animal-restoration.png",
+      "label": "natural-animal-restoration",
+      "selection": "required natural-animal-restoration",
+      "capture": {
+        "ack_tick": 1234,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-default/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1232,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit60-default/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At18.27s the tan standing horse and blue-shirted, hat-wearing cowboy are visible again on the road. Helmeted rider is seated on a bike to the left.",
+        "No large white ragdoll torso is visible in this camera framing; complete backend cleanup is a separate report fact."
+      ],
+      "png_sha256": "fd53df5bdd094ea5ab4fa377db96fbe92e6cdc70c3cd522abad9d4b22ac2628f",
+      "png_bytes": 1279550,
+      "report_sha256": "cc4d8476f1452901d46ba0a9ef448e008b4f8bdb6d042ae6110bd3cd152772ba",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 26,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 2,
+      "case": "mount-hit60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 153,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 151,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "HUD shows wipeout at0.25s. Box-shaped white animal and red-headed humanoid remain grouped; the helmeted baseline rider stands/extends beside the bike at right.",
+        "The physical presentation is visibly coarse and differs from the restored horse/cowboy art; pixels do not establish10+11 bodies."
+      ],
+      "png_sha256": "dcda07c40048e361a23f75174c2a2d0d7c82f48efc14f97d311cc7e3e4a6d663",
+      "png_bytes": 1280366,
+      "report_sha256": "f752375996c9e30146c6a26a84e18b1a034cc4ab3efd6b6ad23cc0e1cb182fce",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 21,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 3,
+      "case": "mount-hit60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-baseline/captures/03-natural-animal-restoration.png",
+      "label": "natural-animal-restoration",
+      "selection": "required natural-animal-restoration",
+      "capture": {
+        "ack_tick": 1234,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit60-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1232,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At18.27s the tan horse/cowboy standing model is restored in the center; mounted rider/bike is farther left.",
+        "Road and feet/shadows are visible; this single view cannot certify animated hoof clearance."
+      ],
+      "png_sha256": "c478b04e1ce17ed842bebba9c034a045bf4e7eb57a5a508d64387cc9bea92193",
+      "png_bytes": 1281306,
+      "report_sha256": "f752375996c9e30146c6a26a84e18b1a034cc4ab3efd6b6ad23cc0e1cb182fce",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 21,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 4,
+      "case": "mount-hit120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 156,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 154,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit120-default/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout HUD at0.13s. The white block animal and red-headed humanoid are grouped in front of the helmeted rider and bike.",
+        "Distinct model silhouettes are present but their early overlap prevents a complete separation/part-count judgement."
+      ],
+      "png_sha256": "57aee97fbe8ebaf9962e76527ef3a1c47a3528a95a4fd14bc63f7653edd0be66",
+      "png_bytes": 1273911,
+      "report_sha256": "0d37fa2e5ec78e0f5c752fbc571e19c35c442b2b37906e6be5f7208b65b3dc13",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1235,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 26,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 5,
+      "case": "mount-hit120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/02-natural-animal-restoration.png",
+      "label": "natural-animal-restoration",
+      "selection": "required natural-animal-restoration",
+      "capture": {
+        "ack_tick": 1237,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/02-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1235,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit120-default/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At18.15s the standing tan horse and blue cowboy are visible. The HUD says BIKE LEFT /19M /ENTER MOUNT; player/bike is outside the central framing.",
+        "This image demonstrates the restored standing presentation, not a remounted player at that moment."
+      ],
+      "png_sha256": "8b086f608b05406e52d832fab0d4527b2e77672fe7347e22999eb312ff8f7c1e",
+      "png_bytes": 1270039,
+      "report_sha256": "0d37fa2e5ec78e0f5c752fbc571e19c35c442b2b37906e6be5f7208b65b3dc13",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1235,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 26,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 6,
+      "case": "mount-hit120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-baseline/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 153,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 151,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout at0.13s. White box animal and red-headed humanoid grouped together; the helmeted baseline rider is visible beside the bike at right.",
+        "Early pose is upright-looking despite wipeout; no assertion about physical joint state follows from that appearance."
+      ],
+      "png_sha256": "4579d306a663bdc5cfe9fdf8137c3ce317c8390fb5d64d32c075bb34052ce400",
+      "png_bytes": 1276191,
+      "report_sha256": "cd7fff3f2bc9f5c3e8cdbc72e40b1eab3e2bb9285f607986b7d1112ee42267e3",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 21,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 7,
+      "case": "mount-hit120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-baseline/captures/03-natural-animal-restoration.png",
+      "label": "natural-animal-restoration",
+      "selection": "required natural-animal-restoration",
+      "capture": {
+        "ack_tick": 1234,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1232,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-hit120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": true,
+      "report_cleanup": true,
+      "report_contact": true,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At18.15s the tan horse/cowboy standing model is visible centered on the road. The player/bike is absent from this framing.",
+        "The restored scene looks clear locally; exact retirement identities remain backend evidence."
+      ],
+      "png_sha256": "a6ad88139e95ac40a6abf201a2a22f7151354ccf30d88e015ddc678cca9b8630",
+      "png_bytes": 1263796,
+      "report_sha256": "cd7fff3f2bc9f5c3e8cdbc72e40b1eab3e2bb9285f607986b7d1112ee42267e3",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1232,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 21,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 8,
+      "case": "cow-hit60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-default/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 179,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 176,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit60-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": true,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout HUD at0.23s. A black-and-white cow is tightly grouped with bike/helmeted rider on the road; many other cows occupy both shoulders and roadway ahead.",
+        "The selected-body silhouettes are still close/upright; this early frame does not visually prove a fully fallen cow or independent body count."
+      ],
+      "png_sha256": "893fa7b31791671e2a43deefb1bf703223b41aa35c185bb511ebcedb5971938b",
+      "png_bytes": 1167586,
+      "report_sha256": "2aee444142d19e555c3b5bba138548c543acb5e5153a1720b5e62d9ac25b7a96",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 9,
+      "case": "cow-hit60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-default/captures/00-pre-contact.png",
+      "label": "pre-contact",
+      "selection": "latest distinct available; pre-contact substituted because latest equals separated",
+      "capture": {
+        "ack_tick": 164,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-default/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 162,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit60-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": true,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Pre-contact countdown3 at0.00s. Bike/rider is behind a standing cow; additional cows are on the lane and both shoulders.",
+        "Explicit fallback: no distinct late capture exists beyond the separation image for this case; this view is not restoration evidence."
+      ],
+      "png_sha256": "ffdf54c290130da4bd9c1b087d0dea0b6c72e108dd9d8dd6e2da1d07b63a15f8",
+      "png_bytes": 1160038,
+      "report_sha256": "2aee444142d19e555c3b5bba138548c543acb5e5153a1720b5e62d9ac25b7a96",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 10,
+      "case": "cow-hit60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-baseline/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 148,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 146,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout at0.25s. Cow and bike are grouped on the centerline; the helmeted baseline rider stands/extends alongside them.",
+        "Multiple foreground/background cattle remain; exact target ownership cannot be assigned to every silhouette from pixels."
+      ],
+      "png_sha256": "d4ebbdaad975ff4cab2e604cad54634c0788bf5f91c93b46a3aacb843afd6678",
+      "png_bytes": 1169149,
+      "report_sha256": "f7d895cc5fbaf36092b067fec95d1836bee4d7f01eb584e06b36494475cab6d9",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 3,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 11,
+      "case": "cow-hit60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-baseline/captures/02-rider-recovered.png",
+      "label": "rider-recovered",
+      "selection": "latest distinct available",
+      "capture": {
+        "ack_tick": 424,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit60-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 422,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At4.85s a cow is visibly overturned on the foreground road, with legs upward; the helmeted rider is seated on the bike behind it. Other standing cows remain across the road/shoulders.",
+        "The downed animal is visible above/against the road surface and casts a shadow; exact signed ground contact/penetration is not measurable from this image."
+      ],
+      "png_sha256": "cb4d07ec9fd957bb3219323ae600c2124141eaf6bd7aac677e467dfa7d95e484",
+      "png_bytes": 1156520,
+      "report_sha256": "f7d895cc5fbaf36092b067fec95d1836bee4d7f01eb584e06b36494475cab6d9",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 3,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 12,
+      "case": "cow-hit120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-default/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 135,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 133,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit120-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout at0.13s. Cow torso, motorcycle and helmeted rider are closely grouped near the centerline, with several standing cattle ahead.",
+        "This immediate frame cannot establish full articulated body separation or later cleanup."
+      ],
+      "png_sha256": "5271a57921fd91c9ce1d860d5928a35b6ba697d1909c2b1d98a3b1ef48ed6400",
+      "png_bytes": 1168059,
+      "report_sha256": "a85dc7856602c05f2c2db460e897b8bf8855394363f112805b291dd00065cb94",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 8,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 13,
+      "case": "cow-hit120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-default/captures/02-rider-recovered.png",
+      "label": "rider-recovered",
+      "selection": "latest distinct available",
+      "capture": {
+        "ack_tick": 555,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 553,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit120-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At7.13s the helmeted rider is seated on the bike. A red pickup is nearby to the right, and multiple cows remain on the roadway and shoulders.",
+        "No selected downed cow can be confidently identified in this framing; its absence from view does not prove cleanup."
+      ],
+      "png_sha256": "e0b81e801c7b8e0a86dd94fbdbc6bc3d0b8b0818eb00780a2e39fcdba242df92",
+      "png_bytes": 1156423,
+      "report_sha256": "a85dc7856602c05f2c2db460e897b8bf8855394363f112805b291dd00065cb94",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": false,
+        "foreign_contact_receipts": 8,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 14,
+      "case": "cow-hit120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-baseline/captures/01-separated-physical-bodies.png",
+      "label": "separated-physical-bodies",
+      "selection": "required separated-physical-bodies",
+      "capture": {
+        "ack_tick": 179,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 176,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": true,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "Wipeout at0.13s. Cow and bike are closely grouped; the helmeted baseline rider is beside them. Standing herd members fill the road and shoulders.",
+        "The target remains upright-looking in this early image; backend physical-state labels must be read separately."
+      ],
+      "png_sha256": "b64d8becabe1222e2894ffbb40f482ce852b294a0d246c438d789639f380c63b",
+      "png_bytes": 1170681,
+      "report_sha256": "33bd31a711e366e71b6843456d5ef68e3fb8d0493ddcedf4532aba9fcb2d75f4",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1257,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 64,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 15,
+      "case": "cow-hit120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-baseline/captures/03-natural-animal-restoration.png",
+      "label": "natural-animal-restoration",
+      "selection": "latest distinct available",
+      "capture": {
+        "ack_tick": 1260,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-hit120-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1257,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-hit120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": true,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At18.15s a standing cow is centered on the road and another cow is visibly down farther ahead. A very large foreground cow occludes the bike/rider at lower right; HUD shows4km/h and SLIDING /SIDE ANGLE68DEG.",
+        "The restoration-labeled image contains collateral/downed herd geometry; it cannot establish isolated contact, exact target identity by pixels, or whole-herd cleanup."
+      ],
+      "png_sha256": "8eb37144e83fe7a422de7ee65fbccb9e8340770a548539f03ca26ef85bfa5bee",
+      "png_bytes": 1167332,
+      "report_sha256": "33bd31a711e366e71b6843456d5ef68e3fb8d0493ddcedf4532aba9fcb2d75f4",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": true,
+        "natural_restoration_tick": 1257,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 64,
+        "first_physical_batch_body_count": 10,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 16,
+      "case": "mount-near60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near60-default/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 140,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near60-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 138,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-near60-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.20s the helmeted rider/bike passes to the image-right of the standing tan horse/cowboy with a visible gap. HUD58km/h and full rider/bike health.",
+        "No collision is visibly shown in this instant; continuous selected clearance and later recovery are report-level questions."
+      ],
+      "png_sha256": "ca42b9fdde10c3787e5d941455ce838d355f5a9e0a33714602f738770b0f36b6",
+      "png_bytes": 1272371,
+      "report_sha256": "37db1d0a294955f062787e20e5728479bc7ffd34e7b9ebba7f9756a9e556a716",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 17,
+      "case": "mount-near60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near60-baseline/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 150,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near60-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 148,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-near60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.20s the standing horse/cowboy is left of the bike/rider, with an apparent gap; HUD58km/h and full health.",
+        "This baseline closest view resembles the default view; it does not prove later no-fall success."
+      ],
+      "png_sha256": "401a45570c13db18f359eb044aec9849f1f80d0700b5bdd3873036c1117ce39c",
+      "png_bytes": 1272676,
+      "report_sha256": "d6cd4d1614626ab890c2e3cffa091b71dfd9d018cafc03e97344d5de5e191847",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 18,
+      "case": "mount-near120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near120-default/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 138,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near120-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 136,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-near120-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.10s the helmeted rider/bike is alongside and to the right of the standing horse/cowboy, with visible separation; HUD118km/h/full health.",
+        "The single frame is not a continuous no-contact or gait/hoof certificate."
+      ],
+      "png_sha256": "e5068888aaf5878ff42bc3767c6a4a0a6780c713e30b15222bbbd86834356401",
+      "png_bytes": 1264961,
+      "report_sha256": "be0c251613fe683a1dcefe168e0cc8ef1573d85abbda62ba34b548c8b1eb34d5",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 16,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 19,
+      "case": "mount-near120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near120-baseline/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 131,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-near120-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 129,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-mount-near120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": false,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.10s the horse/cowboy and passing bike/rider remain visibly separate; HUD118km/h/full health.",
+        "No later event or full40-second outcome is visible here."
+      ],
+      "png_sha256": "d42d69de3a60cc59fc0599ea1410078699e670d8a4e20e290cfdbdef35437ed0",
+      "png_bytes": 1264925,
+      "report_sha256": "0e2517cf4d18f722f6f83332aa698cc03dc54253b56aae47ea48a1a81cc80e58",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 11,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 0,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 20,
+      "case": "cow-near60-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near60-default/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 150,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near60-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 148,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-near60-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.18s the rider/bike passes to the right of a foreground standing cow with a visible gap; more cows stand on the lane ahead and both shoulders. HUD57km/h/full health.",
+        "The image shows a crowded future route but no visible impact at this instant; later member13 contact comes from retained event data, not this image alone."
+      ],
+      "png_sha256": "557de8f65f93eee626cfbaf3cfe9744b9a37665229c2438ef55d8062b5e8c2c1",
+      "png_bytes": 1157364,
+      "report_sha256": "1dbe7d943fe06a5df6fc644d5f8199e7ea91089ae371f42371880623e1a6d754",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 37,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 21,
+      "case": "cow-near60-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near60-baseline/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 142,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near60-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 140,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-near60-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.18s the rider/bike is right of the foreground cow with an apparent gap; several other cows occupy the road ahead. HUD57km/h/full health.",
+        "Selected-pair apparent clearance cannot certify no collision with the rest of the herd."
+      ],
+      "png_sha256": "f20a8ca366e072eb74991fe9a23f77c34a1d70cc59466fdecdfd0b6f70628d5b",
+      "png_bytes": 1157238,
+      "report_sha256": "1404771ab9a29fc4961eb7369e25053ecb618b20dec58a51f3f62501e750c9f5",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 64,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 22,
+      "case": "cow-near120-default",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 129,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 127,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-near120-default/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.10s bike/rider passes to the right of a standing foreground cow; more cattle are visibly ahead/on shoulders. HUD118km/h/full health.",
+        "No immediate impact is apparent; this single closest shot does not establish later stop/recovery or exact clearance distance."
+      ],
+      "png_sha256": "9b76765563c03ae63f0203defc80db0dbdad0636eb14bcbf9543be477728ba84",
+      "png_bytes": 1158566,
+      "report_sha256": "0f87fadbf3fbc3ec93f4a144fc7bd72dc05234a07262736dbc0a2e6ca4a02a59",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 31,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    },
+    {
+      "index": 23,
+      "case": "cow-near120-baseline",
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-baseline/captures/01-closest-pass.png",
+      "label": "closest-pass",
+      "selection": "required closest-pass",
+      "capture": {
+        "ack_tick": 134,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-cow-near120-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 132,
+        "width": 1440
+      },
+      "report": "output/testing/epic01-native-3354d6e3/docs/testing/epic01-completion/animal-contact-pilot/integrated-3354-cow-near120-baseline/animal-native-pilot.json",
+      "report_native_case_completed": false,
+      "report_cleanup": false,
+      "report_contact": false,
+      "report_recovery": true,
+      "reviewed_via": "tools.view_image, full original PNG",
+      "visual_observations": [
+        "At0.10s the rider/bike and foreground cow have a visible gap; road/shoulder cattle remain in the same crowded composition. HUD118km/h/full health.",
+        "No inference of whole-cohort clearance or a passed near case follows from this one frame."
+      ],
+      "png_sha256": "99f7f14d7e61f0eb1d472d73c95d0a99e268b92ca573a81097d0d074051ec653",
+      "png_bytes": 1158040,
+      "report_sha256": "98590eb7a3e7cba0538e901879e560bb2a5307ff2ec5a22bf04b3e929da1b140",
+      "backend_report_context": {
+        "expected_animal_parts": 10,
+        "expected_cowboy_parts": 0,
+        "separate_physical_batches": false,
+        "natural_restoration_tick": null,
+        "original_part_entities_retired": true,
+        "foreign_contact_receipts": 24,
+        "first_physical_batch_body_count": 0,
+        "scope": "reported backend facts, not inferred from pixels"
+      }
+    }
+  ],
+  "frozen_provenance": {
+    "checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3",
+    "source_commit": "3354d6e3ff06e6e341f77f4b354504ff1379c622",
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6",
+    "basis": "existing frozen build/native receipts; this task launched nothing"
+  },
+  "total_capture_receipts_in16_original_reports": 60,
+  "unique_reviewed_png_paths": 24,
+  "all24_reviewed_ack_ready": true
+}

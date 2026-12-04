@@ -1,0 +1,97 @@
+{
+  "case": {
+    "key": "preview",
+    "track": "city",
+    "flags": [],
+    "timeout": 300
+  },
+  "before": {
+    "source_manifest_sha256": "b48d127ead027c38a9624f4eb4615d749bedb64ae48849d8156b3c2ef0d2fef7",
+    "binary_sha256": "149f663ceabfb103be98f2772ef9e3c2e30cf4a1919f28848a8ab01d2d00bcfc"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/city_preview",
+    "--capture",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-city-preview-prepared/preview/screenshots",
+    "--scene",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-preview-preparation/generated/scene.json"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-city-preview-prepared/preview/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-city-preview-prepared/preview/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-city-preview-prepared/preview/performance"
+  },
+  "started_utc": "2026-12-04T01:21:29.288100+00:00",
+  "owned_group": 2919402,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "actual_glb_building_instances": 8904,
+      "available_glb_lods": 438,
+      "catalog_assets": 146,
+      "facade_cards_loaded": 0,
+      "frames": 540,
+      "limitation": "Bounded preview wall-frame sample with vsync and screenshot IO; not GPU timing, racing or production performance acceptance",
+      "median_wall_frame_ms": 16.019828,
+      "mesh_designs": 100,
+      "p95_wall_frame_ms": 23.001775,
+      "physics": "None; isolated visual study",
+      "requested_glb_lods": 279,
+      "resolution": [
+        1600,
+        971
+      ],
+      "sample_count": 479
+    },
+    "validated_pngs": [
+      "screenshots/01-avenue-overview.png",
+      "screenshots/02-street-height.png",
+      "screenshots/03-junction.png",
+      "screenshots/04-block-grid.png",
+      "screenshots/05-actual-glb-models.png"
+    ]
+  },
+  "passed": true,
+  "wall_seconds": 18.087628568988293,
+  "after": {
+    "source_manifest_sha256": "b48d127ead027c38a9624f4eb4615d749bedb64ae48849d8156b3c2ef0d2fef7",
+    "binary_sha256": "149f663ceabfb103be98f2772ef9e3c2e30cf4a1919f28848a8ab01d2d00bcfc"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 324,
+      "sha256": "28c7a510825028e253c827f15b9cea01ab4b4974cdd018718ca9642c09fe61d5"
+    },
+    "screenshots/01-avenue-overview.png": {
+      "bytes": 1256396,
+      "sha256": "fcc2382d0ec3235f0176c1877f8d10011f145df17065f6f887ec41e1c9990e89"
+    },
+    "screenshots/02-street-height.png": {
+      "bytes": 1359631,
+      "sha256": "716ad69e35471d2c33a3b8909597dffa8534c96b9837bc050abb5570c9896bdd"
+    },
+    "screenshots/03-junction.png": {
+      "bytes": 1123894,
+      "sha256": "9eff7b61a305f77595c86f077a53a2af7cbb34fe86b51547dbbea5b869103bcc"
+    },
+    "screenshots/04-block-grid.png": {
+      "bytes": 2389441,
+      "sha256": "fd0b20db19cac66ddb72a9bab7d71bf2db1e244ceb08cc5094b7573823593429"
+    },
+    "screenshots/05-actual-glb-models.png": {
+      "bytes": 673758,
+      "sha256": "e0cd1145652799f64a700afca2e27f5c7d10fba11b799cefd00154ed2993f9f3"
+    },
+    "screenshots/native-report.json": {
+      "bytes": 516,
+      "sha256": "c1e7255a23d7249f4fec923bbb730e40bf93df3ed4c06d72b78fc6b209beb4a9"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "requirement": "RACE-TIMING-LINES-01",
+  "coordinator_authorized_docs_closure": true,
+  "git_head_before_docs_commit": "3354d6e3ff06e6e341f77f4b354504ff1379c622",
+  "changed_task_count": 1,
+  "all_stable_ids": 652,
+  "global_complete": 290,
+  "global_open": 362,
+  "original_epic_complete": 28,
+  "original_epic_open": 53,
+  "original_epic_total": 81,
+  "separate_verified_corrections": 2,
+  "completion_ownership_history_including_corrections": 30,
+  "checks": [
+    {
+      "command": "python3 tools/sync_progress.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/sync_progress.py --check",
+      "exit_code": 0,
+      "result": "Canonical README / progress / TODO IDs and states match"
+    },
+    {
+      "command": "python3 tools/test_roadmap.py",
+      "exit_code": 0,
+      "passed_tests": 8
+    },
+    {
+      "command": "python3 tools/audit.py",
+      "exit_code": 0,
+      "dependency_declarations": 576,
+      "runtime_asset_records": 297,
+      "reference_observations": 30,
+      "scope": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "docs_sha256": {
+    "README.md": "a41e54d49e2c2fe525fee2b23962ef5273f99a5937222c38cf9471f2ab6845bb",
+    "TODO.md": "40e82cea8ff176c5b577cc80049b87c24abc2915a7ff26d07f5d84a1a22e0d09",
+    "docs/PROGRESS.md": "2476c7abce893e1a707cab6dc97fc1d7f86745099c8278c2d37ce745dd4e5db7",
+    "docs/roadmap/TASK_PLACEMENT.json": "ba653d3760b126f3b81a7d7b569a16861e40f5154982d65c00921af40172cf7f",
+    "docs/roadmap/GITHUB_TRACKING.json": "db0690cb9ae323e82a9cd51a71800b1ca2090782f4305a667be107ce11ccdcb8"
+  },
+  "runtime_source_ASSETS_racerAITool_git_status": "",
+  "GitHub_API_mutated": false,
+  "push_or_commit_performed": false,
+  "new_native_or_Cargo_execution": false,
+  "raw_failure_records_mutated": false
+}

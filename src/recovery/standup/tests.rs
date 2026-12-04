@@ -930,3 +930,197 @@ fn captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue() {
 // Preserve the archived five-control source byte-for-byte as review evidence.
 #[rustfmt::skip]
 mod support_order_tests;
+
+/// Query the real backend boxes against an actual inclined solid. The tall
+/// torso and grounded foot deliberately differ from a standing-capsule centre.
+fn support_relative_fixture(slope: f32) -> (App, Vec3, Entity, Vec<Entity>) {
+    let mut app = scene(Track::default());
+    let owner = owner(&mut app);
+    let rotation = Quat::from_rotation_z(slope.atan());
+    let surface = Vec3::new(20., 20., 0.);
+    app.world_mut().spawn((
+        RigidBody::Fixed,
+        Collider::cuboid(8., 0.5, 8.),
+        Transform::from_translation(surface - rotation * Vec3::Y * 0.5).with_rotation(rotation),
+    ));
+    let torso = surface + Vec3::Y * 1.3;
+    let parts = [
+        (
+            surface + rotation * Vec3::Y * 0.09,
+            Vec3::new(0.1, 0.06, 0.16),
+        ),
+        (torso, Vec3::new(0.25, 0.29, 0.16)),
+    ]
+    .into_iter()
+    .map(|(position, half)| {
+        app.world_mut()
+            .spawn((
+                RigidBody::KinematicPositionBased,
+                Collider::cuboid(half.x, half.y, half.z),
+                Transform::from_translation(position).with_rotation(rotation),
+                OwnedBody {
+                    owner,
+                    kind: BodyKind::Ragdoll,
+                },
+            ))
+            .id()
+    })
+    .collect();
+    (app, torso, owner, parts)
+}
+
+fn support_relative_route_query(app: &mut App, torso: Vec3, owner: Entity, slope: f32) -> bool {
+    app.world_mut()
+        .run_system_once(move |ctx: ReadRapierContext, owned: Query<&OwnedBody>| {
+            let own = |entity| {
+                owned
+                    .get(entity)
+                    .is_ok_and(|body| body.owner == owner && body.kind == BodyKind::Ragdoll)
+            };
+            let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
+                entity != owner && !own(entity)
+            };
+            let destination = Vec3::new(22., 20. + 2. * slope, 0.);
+            let normal = Vec3::new(-slope, 1., 0.).normalize();
+            actual_prone_escape(
+                &ctx.single().unwrap(),
+                torso,
+                destination + Vec3::Y * 0.98,
+                (Vec3::new(20., 20., 0.), normal),
+                (destination, normal),
+                &own,
+                None,
+                QueryFilter::default()
+                    .exclude_sensors()
+                    .predicate(&predicate),
+            )
+        })
+        .unwrap()
+}
+
+#[test]
+fn actual_support_relative_route_preserves_tall_pose_on_real_up_and_down_slopes() {
+    for slope in [-0.1, 0., 0.1] {
+        let (mut app, torso, owner, parts) = support_relative_fixture(slope);
+        sync(&mut app);
+        let before: Vec<_> = parts
+            .iter()
+            .map(|entity| *app.world().get::<Transform>(*entity).unwrap())
+            .collect();
+        assert!(
+            support_relative_route_query(&mut app, torso, owner, slope),
+            "support-relative travel must keep the grounded foot above the solid incline"
+        );
+        for (entity, pose) in parts.iter().zip(before) {
+            assert_eq!(
+                *app.world().get::<Transform>(*entity).unwrap(),
+                pose,
+                "route admission must not move an authoritative body"
+            );
+        }
+    }
+}
+
+#[test]
+fn actual_support_relative_route_keeps_solid_wall_and_final_standing_volume_checks() {
+    for slope in [-0.1, 0., 0.1] {
+        let (mut app, torso, owner, _) = support_relative_fixture(slope);
+        app.world_mut().spawn((
+            RigidBody::Fixed,
+            Collider::cuboid(0.1, 2., 2.),
+            Transform::from_xyz(21., 21., 0.),
+        ));
+        sync(&mut app);
+        assert!(
+            !support_relative_route_query(&mut app, torso, owner, slope),
+            "terrain-relative travel must still sweep the original shapes into the wall"
+        );
+    }
+    let (mut app, torso, owner, _) = support_relative_fixture(0.);
+    app.world_mut().spawn((
+        RigidBody::Fixed,
+        Collider::cuboid(4., 0.1, 4.),
+        Transform::from_xyz(20., 21.8, 0.),
+    ));
+    sync(&mut app);
+    assert!(
+        support_relative_route_query(&mut app, torso, owner, 0.),
+        "the captured tall pose fits under the ceiling without being lowered"
+    );
+    assert!(
+        actual_owned_placement(&mut app, torso).is_none(),
+        "a clear articulated route cannot bypass the independently blocked standing capsule"
+    );
+}
+
+fn clearance_route_query(
+    app: &mut App,
+    torso: Vec3,
+    owner: Entity,
+    slope: f32,
+    clearance: f32,
+) -> bool {
+    app.world_mut()
+        .run_system_once(move |ctx: ReadRapierContext, owned: Query<&OwnedBody>| {
+            let own = |entity| {
+                owned
+                    .get(entity)
+                    .is_ok_and(|body| body.owner == owner && body.kind == BodyKind::Ragdoll)
+            };
+            let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
+                entity != owner && !own(entity)
+            };
+            let destination = Vec3::new(22., 20. + 2. * slope, 0.);
+            let normal = Vec3::new(-slope, 1., 0.).normalize();
+            actual_prone_escape_clearance(
+                &ctx.single().unwrap(),
+                torso,
+                destination + Vec3::Y * 0.98,
+                (Vec3::new(20., 20., 0.), normal),
+                (destination, normal),
+                &own,
+                None,
+                clearance,
+                QueryFilter::default()
+                    .exclude_sensors()
+                    .predicate(&predicate),
+            )
+        })
+        .unwrap()
+}
+
+#[test]
+fn clearance_query_checks_real_planes_walls_and_low_ceiling_without_moving_parts() {
+    for slope in [-0.1, 0., 0.1] {
+        let (mut app, torso, owner, parts) = support_relative_fixture(slope);
+        sync(&mut app);
+        let before: Vec<_> = parts
+            .iter()
+            .map(|e| *app.world().get::<Transform>(*e).unwrap())
+            .collect();
+        assert!(clearance_route_query(&mut app, torso, owner, slope, 0.05));
+        for (entity, pose) in parts.iter().zip(before) {
+            assert_eq!(*app.world().get::<Transform>(*entity).unwrap(), pose);
+        }
+        app.world_mut().spawn((
+            RigidBody::Fixed,
+            Collider::cuboid(0.1, 2., 2.),
+            Transform::from_xyz(21., 21., 0.),
+        ));
+        sync(&mut app);
+        assert!(!clearance_route_query(&mut app, torso, owner, slope, 0.05));
+    }
+    let (mut app, torso, owner, _) = support_relative_fixture(0.);
+    app.world_mut().spawn((
+        RigidBody::Fixed,
+        Collider::cuboid(4., 0.1, 4.),
+        Transform::from_xyz(20., 21.71, 0.),
+    ));
+    sync(&mut app);
+    assert!(support_relative_route_query(&mut app, torso, owner, 0.));
+    assert!(!clearance_route_query(&mut app, torso, owner, 0., 0.05));
+    assert!(
+        support_relative_route_query(&mut app, torso, owner, 0.),
+        "failed alternative must not change the original query path or bodies"
+    );
+}

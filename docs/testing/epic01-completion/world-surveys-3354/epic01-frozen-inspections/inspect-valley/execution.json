@@ -1,0 +1,23 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "execution.json.gz",
+  "uncompressed_bytes": 3469487,
+  "uncompressed_sha256": "70332280d3dc62533093b204de56f5adff3a8b10c953c0007fbbe23ff8b47d58",
+  "gzip_sha256": "5fed48f0855d503b3866d17c667299b4f5892d7f4be05e56172520ab34f224af",
+  "summary_fields": {
+    "case": {
+      "key": "inspect-valley",
+      "track": "valley",
+      "flags": [
+        "--inspect-world",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/content/world/valley_world_v1.json",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/content/world/building_archetypes_v1.json",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/content/tracks/valley.json"
+      ],
+      "timeout": 120
+    },
+    "passed": true
+  },
+  "scope": "Full original JSON bytes retained losslessly in adjacent deterministic gzip; all results/failures/data unchanged. Frozen raw sources and execution receipts remain available."
+}

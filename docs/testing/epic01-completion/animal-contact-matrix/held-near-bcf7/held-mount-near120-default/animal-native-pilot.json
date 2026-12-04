@@ -1,0 +1,12 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "animal-native-pilot.json.gz",
+  "uncompressed_bytes": 2142770,
+  "uncompressed_sha256": "fc8c03c31d0c8dae0914f034797998fd80007cbbee580beac7b2a84273d0d323",
+  "gzip_sha256": "d9aedf9e69f329a4bad66dc7bf06c1d163cff8889821814357fb7ae7f56b680c",
+  "summary_fields": {
+    "case": "animal-mount-near120",
+    "native_case_completed": true
+  }
+}

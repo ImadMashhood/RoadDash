@@ -259,6 +259,8 @@ fn content() -> Metropolis {
         index += 1;
         index * keep / ordinary > (index - 1) * keep / ordinary
     });
+    // Actual-factory footprint corrections affect only five added curb sites.
+    rr_content::furnishing_audit::repair_imported_hills_curbs(&mut m.street_props);
     m.streets.clear();
     for section in &mut m.street_life.lane_sections {
         section.start -= 10500.;
@@ -915,6 +917,275 @@ mod tests {
         assert!(
             (area - 5.).abs() < 0.005,
             "source hole area changed: {area}"
+        );
+    }
+    /// Actual-factory regression: preserve source201 placements and all206 shapes/
+    /// models, and validate all10 additions against final sidewalk/static solids.
+    #[test]
+    fn inspection_exports_actual_city_furnishing_and_final_pavement() {
+        use bevy::ecs::system::{RunSystemOnce, SystemState};
+        use bevy_rapier3d::prelude::*;
+        let mut app = super::super::bridge::tests::scene();
+        app.world_mut()
+            .run_system_once(
+                |mut commands: Commands,
+                 mut meshes: ResMut<Assets<Mesh>>,
+                 mut materials: ResMut<Assets<StandardMaterial>>,
+                 track: Res<Track>| {
+                    let art = Art {
+                        props: Some(crate::props::PropArt {
+                            catalog: rr_content::props::Catalog::from_json(crate::props::JSON)
+                                .unwrap(),
+                            server: None,
+                        }),
+                        models: None,
+                        cube: Handle::default(),
+                        sphere: Handle::default(),
+                        wheel: Handle::default(),
+                        dark: Handle::default(),
+                        metal: Handle::default(),
+                        white: Handle::default(),
+                        colors: vec![],
+                        helmets: vec![],
+                        bike_colors: vec![],
+                    };
+                    super::spawn(
+                        &mut commands,
+                        &mut meshes,
+                        &mut materials,
+                        None,
+                        None,
+                        None,
+                        None,
+                        &art,
+                        &track,
+                    );
+                },
+            )
+            .unwrap();
+        for _ in 0..3 {
+            app.update();
+        }
+        let content = content();
+        assert_eq!(content.street_props.len(), 206);
+        let mut names = app.world_mut().query::<(Entity, &Name)>();
+        let entities: std::collections::BTreeMap<_, _> = names
+            .iter(app.world())
+            .map(|(e, n)| (n.as_str().to_owned(), e))
+            .collect();
+        let catalog = rr_content::props::Catalog::from_json(crate::props::JSON).unwrap();
+        let mut state = SystemState::<ReadRapierContext>::new(app.world_mut());
+        let read = state.get(app.world()).unwrap();
+        let ctx = read.single().unwrap();
+        let mut records = Vec::new();
+        for (seed, spec) in content.street_props.iter().enumerate() {
+            let entity = entities[&spec.id];
+            let handle = ctx.colliders.entity2collider()[&entity];
+            let body = ctx.colliders.colliders.get(handle).unwrap();
+            let compound = body
+                .shape()
+                .as_compound()
+                .expect("production furnishing compound");
+            assert_eq!(compound.shapes().len(), 1);
+            let (local, leaf) = &compound.shapes()[0];
+            let position = body.translation() + body.rotation() * local.translation;
+            let rotation = body.rotation() * local.rotation;
+            let foot = if let Some(c) = leaf.as_cuboid() {
+                let corners = [[-1., -1.], [-1., 1.], [1., 1.], [1., -1.]].map(|[x, z]| {
+                    position
+                        + rotation
+                            * Vec3::new(
+                                x * c.half_extents.x,
+                                -c.half_extents.y,
+                                z * c.half_extents.z,
+                            )
+                });
+                serde_json::json!({"kind":"actual_box_bottom","vertices":corners.map(|point|point.to_array()),"half_extents":c.half_extents.to_array()})
+            } else if let Some(c) = leaf.as_cylinder() {
+                serde_json::json!({"kind":"actual_circle_bottom","center":(position-rotation*Vec3::Y*c.half_height).to_array(),"radius":c.radius,"rotation":rotation.to_array(),"half_height":c.half_height})
+            } else {
+                panic!("unexpected actual furnishing leaf {:?}", leaf.shape_type())
+            };
+            let choices: Vec<_> = catalog
+                .records
+                .iter()
+                .filter(|p| p.builder == spec.kind)
+                .collect();
+            let model = choices[seed % choices.len()];
+            let part = app
+                .world()
+                .get::<crate::destruction::Breakable>(entity)
+                .unwrap();
+            let visual = app.world().get::<Transform>(part.visual).unwrap();
+            let ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| {
+                app.world().get::<crate::world::Ground>(e).is_some()
+            };
+            let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
+            let mut overlaps = Vec::new();
+            ctx.intersect_shape(body.translation(),body.rotation(),body.shape(),QueryFilter::only_fixed().exclude_rigid_body(entity).exclude_collider(entity).exclude_sensors().predicate(&not_ground),|other,_| {
+                overlaps.push(serde_json::json!({"entity":other.to_bits(),"name":app.world().get::<Name>(other).map(Name::as_str)}));true
+            });
+            records.push(serde_json::json!({"id":spec.id,"kind":spec.kind,"source_seed":seed,"entity":entity.to_bits(),
+                "backend_pose":{"position":body.translation().to_array(),"rotation":body.rotation().to_array()},"actual_bottom":foot,
+                "model":{"id":model.id,"name":model.name,"files":model.files,"authoring_size":model.size,"authoring_center":model.center},
+                "fitted_local_pose":{"position":visual.translation.to_array(),"rotation":visual.rotation.to_array(),"scale":visual.scale.to_array()},
+                "fixed_non_ground_full_shape_overlap":overlaps,"scope":"actual factory/backend physical shape; source-model identity/fitting, CPU GLB vertices not loaded in this headless fixture"}));
+        }
+        let mut pavement = Vec::new();
+        let mut building = Vec::new();
+        for (entity, handle) in ctx.colliders.entity2collider() {
+            let Some(name) = app.world().get::<Name>(*entity) else {
+                continue;
+            };
+            let sidewalk =
+                name.as_str().starts_with("Metro solid ") && name.as_str().ends_with("/ role 26");
+            let solid =
+                name.as_str().starts_with("Metro solid ") && name.as_str().ends_with("/ role 0");
+            if !sidewalk && !solid {
+                continue;
+            }
+            let c = ctx.colliders.colliders.get(*handle).unwrap();
+            let mesh = c.shape().as_trimesh().unwrap();
+            let triangles: Vec<_> = mesh
+                .indices()
+                .iter()
+                .map(|ix| {
+                    ix.map(|i| {
+                        (c.translation() + c.rotation() * mesh.vertices()[i as usize]).to_array()
+                    })
+                })
+                .collect();
+            let row = serde_json::json!({"entity":entity.to_bits(),"name":name.as_str(),"triangles":triangles});
+            if sidewalk {
+                pavement.push(row)
+            } else {
+                building.push(row)
+            }
+        }
+        assert!(!pavement.is_empty() && !building.is_empty());
+        let retained: serde_json::Value = serde_json::from_str(include_str!(
+            "../../../crates/rr_content/src/hills_furnishing_actual_fixture.json"
+        ))
+        .unwrap();
+        let baseline = retained["actual_baseline206"].as_array().unwrap();
+        assert_eq!(records.len(), baseline.len());
+        let floor_xz: Vec<[[f64; 2]; 3]> = pavement
+            .iter()
+            .flat_map(|source| source["triangles"].as_array().unwrap())
+            .map(|t| {
+                let points: [[f64; 3]; 3] = serde_json::from_value(t.clone()).unwrap();
+                points.map(|p| [p[0], p[2]])
+            })
+            .collect();
+        // JSON decimal parsing may choose an adjacent f64 representation; the
+        // physical values are f32. Compare exact f32 bits, never an epsilon.
+        let bits3 = |value: &serde_json::Value| {
+            let v: [f32; 3] = serde_json::from_value(value.clone()).unwrap();
+            v.map(f32::to_bits)
+        };
+        let bits4 = |value: &serde_json::Value| {
+            let v: [f32; 4] = serde_json::from_value(value.clone()).unwrap();
+            v.map(f32::to_bits)
+        };
+        let scalar_bits = |value: &serde_json::Value| {
+            let v: f32 = serde_json::from_value(value.clone()).unwrap();
+            v.to_bits()
+        };
+        let mut added = 0;
+        let mut retained_source = 0;
+        let mut repaired = 0;
+        for (actual, old) in records.iter().zip(baseline) {
+            assert_eq!(actual["id"], old[0], "all206 original identities/order");
+            assert_eq!(actual["model"]["id"], old[1], "unchanged model choice");
+            assert_eq!(
+                bits4(&actual["backend_pose"]["rotation"]),
+                bits4(&old[3]),
+                "unchanged heading/physical rotation"
+            );
+            assert_eq!(
+                bits3(&actual["fitted_local_pose"]["position"]),
+                bits3(&old[5]),
+                "unchanged visual bind"
+            );
+            assert_eq!(
+                bits3(&actual["fitted_local_pose"]["scale"]),
+                bits3(&old[6]),
+                "unchanged model fitting"
+            );
+            let bottom = &actual["actual_bottom"];
+            if bottom["kind"] == "actual_box_bottom" {
+                assert_eq!(old[4][0], "box");
+                assert_eq!(
+                    bits3(&bottom["half_extents"]),
+                    bits3(&old[4][1]),
+                    "unchanged physical box specification"
+                );
+            } else {
+                assert_eq!(bottom["kind"], "actual_circle_bottom");
+                assert_eq!(old[4][0], "cylinder");
+                assert_eq!(
+                    scalar_bits(&bottom["radius"]),
+                    scalar_bits(&old[4][1]),
+                    "unchanged physical radius"
+                );
+                assert_eq!(
+                    scalar_bits(&bottom["half_height"]),
+                    scalar_bits(&old[4][2]),
+                    "unchanged physical height"
+                );
+            }
+            let id = actual["id"].as_str().unwrap();
+            let target = rr_content::furnishing_audit::HILLS_CITY_CURB_REPAIRS
+                .iter()
+                .find(|(name, _)| *name == id);
+            if let Some((_, position)) = target {
+                let pose: [f32; 3] =
+                    serde_json::from_value(actual["backend_pose"]["position"].clone()).unwrap();
+                assert_eq!(
+                    [pose[0], pose[2]].map(f32::to_bits),
+                    position.map(f32::to_bits),
+                    "exact measured authored replacement"
+                );
+                repaired += 1;
+            } else {
+                assert_eq!(
+                    bits3(&actual["backend_pose"]["position"]),
+                    bits3(&old[2]),
+                    "unchanged original/valid added placement"
+                );
+            }
+            if !id.starts_with("hills-city-curb-") {
+                retained_source += 1;
+                continue;
+            }
+            added += 1;
+            assert_eq!(bottom["kind"], "actual_box_bottom");
+            let base: Vec<[f64; 3]> = serde_json::from_value(bottom["vertices"].clone()).unwrap();
+            let projected: Vec<_> = base.iter().map(|p| [p[0], p[2]]).collect();
+            let uncovered =
+                rr_content::furnishing_audit::uncovered_area(&projected, &floor_xz).unwrap();
+            assert_eq!(
+                uncovered, 0.,
+                "{id}: complete actual base must lie on final sidewalk union"
+            );
+            assert!(
+                actual["fixed_non_ground_full_shape_overlap"]
+                    .as_array()
+                    .unwrap()
+                    .is_empty(),
+                "{id}: actual full shape still overlaps fixed resident solid"
+            );
+        }
+        assert_eq!((retained_source, added, repaired), (196, 10, 5));
+
+        let report = serde_json::json!({"status":"measured Rust factory/backend geometry; added10 footprint/static-volume assertions passed","furnishing":records,
+            "final_sidewalk_collision_triangles":pavement,"final_building_collision_triangles":building,
+            "limits":["no GPU/native/loaded GLB-mesh proof","all206IDs/models/shapes and196source placements retained; five measured additions moved","signed millimetre heights remain baseline policy; native/render/access scopes stay explicit"]});
+        if let Some(path) = std::env::var_os("ROADDASH_CITY_FURNISHING_EXPORT") {
+            std::fs::write(path, serde_json::to_vec(&report).unwrap()).unwrap();
+        }
+        eprintln!(
+            "ACTUAL_CITY_FURNISHING_EXPORT:206identities/models/shapes preserved;196source placements exact; all10added full bases/actual static volumes clear"
         );
     }
 }

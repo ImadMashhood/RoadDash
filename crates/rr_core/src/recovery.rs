@@ -96,6 +96,62 @@ impl StandUpWatch {
     }
 }
 
+/// Translate the captured articulated pose relative to its support, then raise
+/// it only if needed. A standing capsule's centre is not an anatomical torso
+/// height: lowering every original limb to that centre can drive feet into the
+/// floor. This only describes a route; callers must query every original shape
+/// along both legs and independently validate the final standing volume.
+pub fn support_relative_standup_route(
+    torso: [f32; 3],
+    center: [f32; 3],
+    original_floor: f32,
+    destination_floor: f32,
+) -> Option<[[f32; 3]; 2]> {
+    if torso
+        .into_iter()
+        .chain(center)
+        .chain([original_floor, destination_floor])
+        .any(|value| !value.is_finite())
+    {
+        return None;
+    }
+    let ground_delta = destination_floor - original_floor;
+    let translated_height = torso[1] + ground_delta;
+    let remaining_raise = center[1] - translated_height;
+    let travel = [center[0] - torso[0], ground_delta, center[2] - torso[2]];
+    if travel
+        .into_iter()
+        .chain([translated_height, remaining_raise])
+        .any(|value| !value.is_finite())
+    {
+        return None;
+    }
+    Some([travel, [0., remaining_raise.max(0.), 0.]])
+}
+
+/// Optional query route bounded by the independently validated standing
+/// capsule's existing world-floor clearance. No body or budget is modified.
+pub fn support_relative_standup_clearance_route(
+    torso: [f32; 3],
+    center: [f32; 3],
+    original_floor: f32,
+    destination_floor: f32,
+    clearance: f32,
+) -> Option<[[f32; 3]; 3]> {
+    if !clearance.is_finite() || clearance < 0. {
+        return None;
+    }
+    if clearance == 0. {
+        let [travel, raise] =
+            support_relative_standup_route(torso, center, original_floor, destination_floor)?;
+        return Some([[0.; 3], travel, raise]);
+    }
+    let raised = [torso[0], torso[1] + clearance, torso[2]];
+    let [travel, raise] =
+        support_relative_standup_route(raised, center, original_floor, destination_floor)?;
+    Some([[0., clearance, 0.], travel, raise])
+}
+
 /// Deterministic, local standing search. Every alternative is within three
 /// metres, tested in increasing rings; the unchanged original is always first.
 pub fn standup_offsets() -> impl Iterator<Item = [f32; 2]> {
@@ -131,6 +187,35 @@ pub fn standup_offsets() -> impl Iterator<Item = [f32; 2]> {
 #[cfg(test)]
 mod standup_tests {
     use super::*;
+    #[test]
+    fn support_relative_route_preserves_tall_pose_clearance_on_both_slopes() {
+        for floor in [-0.3, 0., 0.3] {
+            let [travel, raise] =
+                support_relative_standup_route([0., 1.3, 0.], [2., floor + 0.98, 0.], 0., floor)
+                    .unwrap();
+            assert_eq!(travel, [2., floor, 0.]);
+            assert_eq!(raise, [0.; 3]);
+            assert!(((1.3 + travel[1]) - floor - 1.3).abs() < 1e-6);
+        }
+    }
+    #[test]
+    fn support_relative_route_raises_low_pose_and_rejects_nonfinite_arithmetic() {
+        let [travel, raise] =
+            support_relative_standup_route([0., 0.17, 0.], [2., 1.18, 0.], 0., 0.2).unwrap();
+        assert_eq!(travel, [2., 0.2, 0.]);
+        assert!((raise[1] - 0.81).abs() < 1e-6);
+        for invalid in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert!(support_relative_standup_route([invalid, 0., 0.], [0.; 3], 0., 0.).is_none());
+            assert!(support_relative_standup_route([0.; 3], [0., invalid, 0.], 0., 0.).is_none());
+            assert!(support_relative_standup_route([0.; 3], [0.; 3], invalid, 0.).is_none());
+            assert!(support_relative_standup_route([0.; 3], [0.; 3], 0., invalid).is_none());
+        }
+        assert!(support_relative_standup_route([0.; 3], [0.; 3], -f32::MAX, f32::MAX).is_none());
+        assert!(
+            support_relative_standup_route([-f32::MAX, 0., 0.], [f32::MAX, 0., 0.], 0., 0.)
+                .is_none()
+        );
+    }
     #[test]
     fn blocked_standup_has_a_bounded_grace_and_airborne_motion_releases_it() {
         for hz in [30, 60, 120] {
@@ -191,5 +276,35 @@ mod footprint_tests {
         assert!(inside_closed_footprint([2., 0.], &rings));
         assert!(!inside_closed_footprint([0., 0.], &rings));
         assert!(!inside_closed_footprint([5., 0.], &rings));
+    }
+}
+
+#[cfg(test)]
+mod clearance_route_tests {
+    use super::*;
+    #[test]
+    fn bounded_clearance_preserves_support_height_without_downward_final_leg() {
+        for floor in [-0.2, 0., 0.2] {
+            let [up, travel, raise] = support_relative_standup_clearance_route(
+                [0., 1.3, 0.],
+                [2., floor + 0.98, 0.],
+                0.,
+                floor,
+                0.05,
+            )
+            .unwrap();
+            assert_eq!(up, [0., 0.05, 0.]);
+            assert_eq!(travel, [2., floor, 0.]);
+            assert_eq!(raise, [0.; 3]);
+        }
+        for bad in [-0.01, f32::NAN, f32::INFINITY] {
+            assert!(
+                support_relative_standup_clearance_route([0.; 3], [0.; 3], 0., 0., bad).is_none()
+            );
+        }
+        assert!(
+            support_relative_standup_clearance_route([0., f32::MAX, 0.], [0.; 3], 0., 0., f32::MAX)
+                .is_none()
+        );
     }
 }

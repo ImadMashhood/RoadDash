@@ -1,16 +1,16 @@
 # Epic 01 implementation and acceptance
 
-The latest published software checkpoint is `1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
+The latest published software checkpoint is `3354d6e3ff06e6e341f77f4b354504ff1379c622`, published on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215).
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **27 are
-verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:289 complete/363 open globally,
-with54 original requirements retained in Part01. The27 are ARCH-001/002/003/007,
+The five original workstreams partition all81 epic requirements. **28 are
+verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:290 complete/362 open globally,
+with53 original requirements retained in Part01. The28 are ARCH-001/002/003/007,
 P01-003/004/006/007/009, AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01 and
-P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011, P01-018, FOOT-SPAWN-01, RFU-RAIL-01/02 and RFU-SURF-02. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
+P01-010, HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02, RFU-RACE-HEALTH-01 and RFU-RIVER-02, P01-011, P01-018, FOOT-SPAWN-01, RFU-RAIL-01/02, RFU-SURF-02 and RACE-TIMING-LINES-01. REG-RAGDOLL-01/#68 is verified by the current query checkpoint below; this separate correction does not itself increase original Epic01 completions.
 
 The user explicitly waived actual Windows hardware launch/input/audio and human
 gamepad playtests on2026-12-02 (“thats fine ignore that”). Original clauses remain
@@ -1019,3 +1019,177 @@ All652 stable IDs and original81 ownership/history remain. Counts289 verified/
 The companion seven-case guardrail recovery sequence remains4passed/1external
 SIGTERM interruption/2unrun; neither its whole plan nor world acceptance is
 relabelled passed. No new IDs or next major part.
+
+
+## Frozen3354 matrix and unpublished source857/2914 follow-up
+
+The exact independent animal matrix executed all16 predeclared cases once on
+published source3354/c7e0: **4PASS /12FAIL**, no missing/extra case/rig,
+no source/binary/runner mutation and all owned groups retired. All four mounted
+hit60/120 cases pass. Four mounted near cases prove clear full-collider passes,
+actual brake-off stops/no falls, but fail the then-current unchanged-target
+visibility predicate. Cow cases retain actual recovery/restoration and/or foreign
+interference failures; passing the selected animal does not waive later40-second
+collisions. The coordinator visually reviewed24 of60 decoded PNGs; the remaining36
+are not visually reviewed. Actual60/120 approach and post-physics carry data are
+observations, not a conservation ratio or moving-car gate. No failed case is
+retrospectively passed. [All16 receipts, failure table and scope](animal-contact-matrix/integrated-3354-native-evidence/README.md).
+
+Subsequent **unpublished** source857ec6d7…/binary2914e5dc… passes all ten required
+commands:723 app/694 offline tests (four existing ignored),220 core (one ignored),
+66 content and22Python checks; fmt, strict all-target workspace Clippy,
+debug/offline/release builds and audit all pass. Source ancestry is3354, not a
+published candidate claim. [Checks](support-relative-integrated-checks/checks.json),
+[binary/source fence](support-relative-candidate-binary.json). The exact1191-file
+source-manifest archive is local `output/testing/epic01-completion/support-relative-source857.tar.gz`,
+SHA256 `37cf24bf6903e6ec802a28c318a0b8e10d8bed5b77f3fef33b4983312014cf3e`.
+The reconstructed pre-activation verge file matches its recorded SHA256
+`97f49b22848d9f84e68695b7b0e2963de35aa2925d7839dca307afb6d2e8fd6f`;
+no main rewind or complete-art-archive claim is made.
+
+Four primary native2914 outcomes remain distinct:
+
+- [Cow default](animal-contact-pilot/support-cow-default/summary.json) fails after
+  real contact: rider remains RecoveryBlocked/Finished and cleanup is incomplete.
+- [Cow baseline diagnostic](animal-contact-pilot/support-cow-baseline-probe/summary.json)
+  recovers the rider but fails natural animal restoration. All32 original occupancy
+  attempts identify the SAME parked Rider0 root4294951946. Its real chassis
+  penetrates the actual standing cow volume0.822246m and the original proxy0.922246m.
+  The NPC gate correctly refuses restoration; there is no basis to relax its
+  filter/proxy/timers or retire bodies. The additional default live-search
+  diagnostic remains failed and is retained separately.
+- [Mounted near60 default](animal-contact-pilot/support-mount-near-default/summary.json)
+  passes the full40s/four-image case after initial-mode/inherited-visibility
+  validation; this verifies that narrow repair, not all16 cases.
+- [Verge reconstruction](verge-native/support-default/receipt.json) fails BEFORE
+  target setup: normal Countdown query warm-up completed a genuine step109, but
+  the original chassis is still KinematicPositionBased, with CCDtrue and no
+  sensor/disabled override. This is not evidence of a planner failure. The next
+  verifier activates Racing once, waits for production Dynamic/backend readiness
+  and stamps46.5 only before that ordinary step; actual setup time must not rewind.
+
+ADR265 retains all shape/contact/end/sweep/standing checks while requesting a
+support-relative lateral route followed only by a nonnegative rise; accepted
+body/force/rig/margins/watch bounds remain unchanged. ADR266 adds only opt-in
+observations and now has a definitive actual blocker. It does not authorize an
+NPC lifecycle change or claim the blocked default recovery is fixed.
+
+The later unpublished sourceb48d127e…/binaryaf87e18d… now completes all required
+software commands across the original and explicit continuation receipts:
+724 app/695 offline,221 core (one ignored),66 content and22 Python tests.
+The externally interrupted first offline command remains retained; its complete
+separate rerun and release build pass. [Original checks](clearance-query-integrated-checks/checks.json),
+[continuation](clearance-query-integrated-checks-continuation/checks.json).
+All eight fresh map/rig recovery smokes pass with original assertions.
+[Eight-case receipt](recovery-native/b48-controls/b48-matrix.json).
+Both18-row headless lab runs match each other and previous3354 numeric fields,
+excluding only headless_wall_ms; this does not prove observer passivity in the
+actual Cow recovery path. [Pair](physics/clearance-default-passivity/comparison.json),
+[previous-source comparison](physics/clearance-default-passivity/previous-source-comparison.json).
+
+Native query evaluates22 actual alternate routes; all are blocked by actual Cow
+geometry, zero qualify, and no compare run/default promotion occurs. The native
+case remains a failure. [Query evidence](clearance-query-native/README.md).
+The verge fixture now records valid ordinary Racing activation, genuine fixed
+step and original Dynamic/CCD readiness before its one setup; the actual native
+run still fails strict live retention/contact invariants after606 observed ticks.
+This is a retained failure, not a passed escape or permission to relax geometry.
+[Verge raw report](verge-native/activated-default/verge-escape.json).
+
+Published3354 CI completes all ten jobs successfully, including Linux/Windows
+software checks; it does not verify newer unpublished source or hardware play.
+[CI receipt](ci-source3354-final.json). Its five functional world cases (three
+inspections/two LOD surveys,22 decoded images) and Metro14-view survey pass.
+Four LOD and two Metro images were actually reviewed; concurrent compilation
+makes these functional evidence, not performance measurements.
+[3354 surveys](world-surveys-3354/README.md). Separately b48 Valley structural
+survey retains original exit1: warmed1080p p95=20.29ms exceeds16.7ms, despite
+15 completed sections/657 buildings/29 decoded images. None of those29 images
+has yet had visual review. Same-release city_preview initially panics on absent
+generated input; after the existing builder prepares hash-bound input separately,
+its five-view run passes and all five PNGs decode, with two actually reviewed.
+Preparation does not erase the original panic or imply broad art/performance
+approval. [Original failure and prepared preview](world-surveys-b48/README.md).
+
+## Current1194-source held-brake and measurement candidate: pending
+
+Historical source-ready checkpoint; the completed software and partial native
+results below supersede its pending status. Original failures remain retained.
+
+ADR268's five measured planter relocations, ADR269's actual held-S near-pass
+driver and one-shot post-real-remount Cow yield measurement are applied for
+focused verification. At this update their combined compilation/tests are not
+yet established; full required software checks and native reruns remain pending.
+The new factory JSON assertion originally compared an incorrect numeric premise;
+its fixture interpretation is corrected to retained exact f32 values, without
+changing geometry/physics, and the failed receipt stays preserved.
+
+Near braking uses the actual ManualDuration/Virtual/Fixed0-or1-tick input budget,
+conservative backend AND authoritative ECS reverse eligibility, and actual
+pre-force observations. Genuine S release precedes reverse; post-solver low
+speed is not mislabeled as an applied reverse force. Cow near prefers the same
+existing opposite lane based on an explicitly nominal all40 source screen;
+original full-geometry preflight/fallback and strict40s outcomes remain intact.
+The optional post-remount probe queries complete actual backend solids and
+3m hypothetical chassis sweeps, support witnesses and original target/proxy
+endpoint clearance. It sends no inputs, changes no physics/admission and never
+approves yield from rays or a static snapshot. No NPC policy relaxation follows
+from the actual parked-player blocker. Earlier Cow-to-Cow foreign contacts remain
+independent failures. See ADR269 for exact scope and unverified limitations.
+
+No new IDs/closures: counts stay290/362,28 original Epic01 requirements plus two
+separate corrections,53 remaining. Epic01 remains in progress.
+
+
+## Frozen1194 bcf7 software checkpoint and four Cow near passes
+
+Exact1194-file source manifest
+`bcf7b0c9c82b351b9bc12aa429c3fb6cdccc234b3eb3015bfd8c9a8527a98809`
+and release binary
+`b489f2029c4ff1e9e6c9ac12099a2fb43ab91a492e583459f9a22396128bfd94`
+complete all ten required commands across the original and continuation receipts:
+**731 app/702 offline** (four ignored each), **221 core** (one ignored),
+**74 content/22 Python**, fmt, strict all-target workspace Clippy, debug/release
+builds and audit. [Phase1](furnishing-final-integrated-checks-phase1/checks.json),
+[phase2](furnishing-final-integrated-checks-phase2/checks.json).
+This checkpoint is not yet published at this update. Its exact source archive,
+immutable1194-source overlay and binary are fenced by the [frozen receipt](furnishing-brake-frozen-binary.json);
+art/assets are shared read-only from the older b48 frozen input, not silently
+refreshed from live main.
+
+All four Cow near cases—60/120km/h, default/baseline—pass the original full40s
+native assertions on this exact binary, including actual whole-volume selected
+pass, no fall/rescue or foreign contact, real held/released brake observations
+and unchanged target checks. All16 acknowledged PNGs decode; two have been actually visually reviewed (closest60default and stopped120baseline), with static technical scope only. These are four independent cases, not a
+completed refreshed16-case matrix. All four mounted near cases now also pass; together these are eight fresh near passes with32decoded PNGs and two static technical reviews. Hit cases are not made passing by these results.
+[Four-case summary](animal-contact-matrix/held-near-bcf7/cow-summary.json).
+The original3354 matrix remains exactly4PASS12FAIL, with24/60 images reviewed;
+its genuine Cow-to-Cow contact and recovery/restoration failures stay unchanged.
+The actual0.822m parked-player restoration blocker remains legitimate.
+
+Hills furnishing correction compares the actual factory/backend before/after
+exports for all206 IDs/models/order/shapes and201 unchanged poses. Only the
+five approved additions move. All206 projected physical bases and618 source
+GLB base bounds have numerical coverage/static/access checks, alongside the
+original literal added10 full-shape test; source bounds/numerical access are
+not native loaded-mesh or controller traversal evidence. The new factory JSON
+assertion's incorrect numeric premise was corrected to retained exact f32 bits,
+not repaired through geometry/physics tuning; failed receipts remain.
+[Actual before/after and limitations](hills-furnishing-correction/REPORT.md).
+RFU-HILLS-02 still needs fresh current-source native street/walking observations
+and root review; no row closes here. Human/art and separate full-course/density/
+performance gates remain unverified.
+
+The one-shot post-real-remount Cow probe is compiled/tested as an optional
+read-only diagnostic, not a yield driver or admission rule. A future Cow lease/
+yield-controller proposal remains **private and uncompiled**. Controller study
+attempt02 is **INVALID setup**, with zero measured rows; its source was restored.
+It is neither a motion result nor a failed/successful physics conclusion, and
+its warm-up correction remains private. No S/W yield maneuver has been approved
+or executed by the diagnostic. Current primitive/static snapshots cannot erase
+full40s foreign-contact failures or certify future moving-world safety.
+
+No checklist closures/new IDs:290 complete/362 open,28 original Epic01 plus two
+separate corrections,53 original requirements remain. Epic01 is not complete.
+
+Large newly added raw-copy JSON reports are preserved byte-for-byte in adjacent deterministic `.json.gz` archives; explicit `.json` indexes retain original verdict fields and hashes. [Archive inventory](LOSSLESS_EVIDENCE_ARCHIVES.json). Frozen originals, failures and images remain unchanged.
