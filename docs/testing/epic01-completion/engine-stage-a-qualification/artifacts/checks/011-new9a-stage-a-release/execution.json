@@ -1,0 +1,39 @@
+{
+  "operation": "release",
+  "label": "new9a-stage-a-simplex",
+  "started_utc": "2026-12-04T10:58:37.625660+00:00",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-a-simplex",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex",
+  "build_jobs": 1,
+  "recorded_flags": {
+    "RUSTFLAGS": "-C target-cpu=x86-64",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "runner_sha256": "c2d1578013b32167ab85312d7a8832777ae7ce1704fce36afa46cbb282e0a5c8",
+  "archive_receipt_sha256": "adf225e59e745bc427559f78a95ec158a3998466c127d76baa36a97db8376a81",
+  "source_manifest_sha256_before": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "status": "passed",
+  "native_or_lab_launched": false,
+  "cargo_pid": 3268949,
+  "exit_code": 0,
+  "wall_seconds": 361.86000096192583,
+  "source_manifest_sha256_after": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T11:04:46.973313+00:00",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-a-simplex/road-dash",
+  "binary_sha256": "d21e18330099bd801ddeaa2abd0f3271cd17506a046c1b5a2806d29340939a22",
+  "binary_bytes": 249875288
+}

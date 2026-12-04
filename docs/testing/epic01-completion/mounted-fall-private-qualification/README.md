@@ -1,0 +1,9 @@
+# Private horse presentation qualification
+
+Exact1c baseline plus reviewed ADR279 candidate passes locked all-target checking, strict Clippy, formatting and38 focused controls: six new presentation/actual-physics checks,11NPC,eightmounted,13model controls. Initial check fails only because the minimal source overlay omitted four docs include_str fixtures; their exact clean8512 blobs are then pinned, a172-path preflight reports0missing and the qualified retry passes. No predicate or candidate source change makes a failed behavior pass.
+
+RESULT and command receipts retain compiler/flags/source/ELF/log hashes. The actual physical constructor loop remains byte-identical after extracting the unchanged spec getter. Controls cover neutral authored surface/current stride, cap weighting, identity/empty guards, real inactive producer locals, both accepted physical rigs and retired-generation cleanup. The old whitebox/source/native evidence remains intact.
+
+Root promotes this candidate together with independently qualified ADR278 grounding for integrated checks and native review. That combined source has not yet completed full checks or fresh native captures. No rendered appearance, extreme-pose, human/performance acceptance or task closure follows from private tests. CPU local vertex buffers/AABB are authoring/rest geometry; weighted skin world geometry requires actual joint/inverse-bind evaluation or native pixels.
+
+CURATION retains qualification logs, exact modified sources/build manifest and patch. SOURCE_REFERENCES.json.gz records original hashes/paths for unchanged baseline files without copying their media into Git. Complete private overlay remains in output/testing/epic01-mounted-fall-presentation-private/qualification/source; reconstruct the candidate from published8512 plus its pinned patch/build-manifest relocation. No original binary or assets are copied here.

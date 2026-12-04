@@ -1,0 +1,113 @@
+--- 5d/src/npc.rs
++++ D0/src/npc.rs
+@@ -49,13 +49,8 @@
+         self.parts.is_empty() && !self.retired_awaiting_clear
+     }
+ }
+-pub(crate) fn cow_ragdoll_physical(
+-    commands: &mut Commands,
+-    owner: Entity,
+-    t: &Transform,
+-    velocity: Vec3,
+-    appearance: Option<&str>,
+-) -> Vec<Entity> {
++pub(crate) type CowSpec = (Vec3, Vec3, Option<(usize, Vec3)>, f32);
++pub(crate) fn cow_specs() -> Vec<CowSpec> {
+     let mut specs = vec![
+         (Vec3::Y, Vec3::new(2.1, 1.0, 0.9), None, 220.0),
+         (
+@@ -82,6 +77,16 @@
+             ));
+         }
+     }
++    specs
++}
++pub(crate) fn cow_ragdoll_physical(
++    commands: &mut Commands,
++    owner: Entity,
++    t: &Transform,
++    velocity: Vec3,
++    appearance: Option<&str>,
++) -> Vec<Entity> {
++    let specs = cow_specs();
+     let mut bodies = vec![];
+     for (i, (p, size, parent, mass)) in specs.iter().enumerate() {
+         let e = commands
+@@ -194,15 +199,76 @@
+         crate::props::cow_skin_or_lease(commands, props, name, bodies, drivers);
+     }
+ }
++#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+ pub(crate) fn attach_pending(
+     mut commands: Commands,
+     art: Res<Art>,
+     pending: Query<(Entity, &PendingCow)>,
+     alive: Query<()>,
++    mounts: Query<(&crate::world_gen::hills::mounted::Mounted, &Npc)>,
++    skins: Query<(
++        Entity,
++        &crate::world_gen::hills::mounted::fall_presentation::HorseFallSkin,
++    )>,
++    owned: Query<&OwnedBody>,
++    limbs: crate::world_gen::hills::mounted::fall_presentation::LimbLocals,
++    library: Option<Res<crate::world_gen::hills::mounted::fall_presentation::Library>>,
++    mut binds: Option<ResMut<Assets<bevy::mesh::skinning::SkinnedMeshInverseBindposes>>>,
+ ) {
++    // Presentation-only stale-generation cleanup; never touches physical actors.
++    for (entity, skin) in &skins {
++        if !mounts
++            .get(skin.owner)
++            .is_ok_and(|(_, npc)| npc.parts == skin.bodies)
++            || skin.bodies.iter().any(|e| {
++                !alive.contains(*e)
++                    || !owned
++                        .get(*e)
++                        .is_ok_and(|b| b.owner == skin.owner && b.kind == BodyKind::Ragdoll)
++            })
++        {
++            commands.entity(entity).despawn();
++        }
++    }
+     for (root, cow) in &pending {
+         if cow.bodies.iter().all(|e| alive.contains(*e)) {
+-            attach_cow(&mut commands, &art, &cow.bodies, cow.appearance.as_deref());
++            let owner = cow
++                .bodies
++                .first()
++                .and_then(|e| owned.get(*e).ok())
++                .map(|b| b.owner);
++            let mounted = owner.and_then(|e| mounts.get(e).ok().map(|m| (e, m)));
++            let mut attached = false;
++            if cow.appearance.is_none()
++                && let Some((owner, (mount, npc))) = mounted
++                && npc.parts == cow.bodies
++                && cow.bodies.iter().all(|e| {
++                    owned
++                        .get(*e)
++                        .is_ok_and(|b| b.owner == owner && b.kind == BodyKind::Ragdoll)
++                })
++                && let (Some(library), Some(binds)) = (library.as_deref(), binds.as_deref_mut())
++                && let Some(actual_limbs) =
++                    crate::world_gen::hills::mounted::fall_presentation::current_bindings(
++                        owner,
++                        mount.index,
++                        &limbs,
++                    )
++            {
++                attached = crate::world_gen::hills::mounted::fall_presentation::attach(
++                    &mut commands,
++                    library,
++                    binds,
++                    owner,
++                    &cow.bodies,
++                    npc.spawn,
++                    mount.index,
++                    &actual_limbs,
++                );
++            }
++            if !attached {
++                attach_cow(&mut commands, &art, &cow.bodies, cow.appearance.as_deref());
++            }
+         }
+         commands.entity(root).remove::<PendingCow>();
+     }

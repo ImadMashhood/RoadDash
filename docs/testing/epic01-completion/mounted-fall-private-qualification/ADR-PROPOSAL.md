@@ -1,0 +1,21 @@
+# Proposed mounted fall presentation — PRIVATE, UNCOMPILED, UNRUN
+
+The reviewed8f white-box fall uses the current generic Cow10 fallback. Actual Cow GLB lease and nonmounted fallback must remain unchanged. Horse meshes/materials are prebuilt with the existing mounted startup factory, not created in PostUpdate. No assets are imported.
+
+Factor the original horse-only procedural prefix out of standing body generation; append the unchanged seated cowboy suffix for the original standing model. Existing rod endcaps and closed ellipsoid primitives are retained. Prebuild a horse-body skin and four upper/lower leg skins for each existing hide palette. Actual physical Cow10 stays untouched: share its exact existing spec definition between constructor and presentation bind calculation, without changing values/order.
+
+Bind neutral model world vertices to physical bodies using inverse bind `B_i(bind)^-1 * A_piece(bind)` and unchanged actual visual-interpolation joints. Current actual authored stride uses the same production leg_bind(index,leg,phase), not phase0 or a copied sine. Neutral skin positions therefore equal the standing horse-only body and current leg pieces despite Cow physical+X vs authored horse+Z. Do not rotate physical bodies. Exact semantic leg correspondence maps horse front/back and side onto Cow bind+X/±Z.
+
+Each upper leg is a capped original rod. Skin weights connect body at proximal cap, physical upper at midpoint and physical lower at distal cap; the lower leg/hoof uses its lower body rigidly. Shared distal points therefore receive the same world transform as the lower-piece origin even when physical and visual rest anchors differ. The neck similarly blends torso→head along the authored neck rod; head primitives are head-bound, tail/saddle remain torso-bound. This is an explicit rendering retarget, not a physical-anatomy correction. Extreme skin deformation/native appearance remain review gates.
+
+Client Update consumes pending description only for actual Mounted owner/current ten-part registry with prebuilt library. Extra meshes, skin assets and driver entities are presentation only, cleaned with physical parent generations. Existing generic fallback remains the fail-closed fallback when the presentation library/prerequisites are absent.
+
+Required controls: original standing vertex/color/index equality, neutral body/current-stride vertices, semantic driver mapping, cap/shared-joint equality under relative rotations, finite normalized skin weights, actual before/after physical body/joint snapshots both rider modes, retired-generation cleanup/restoration and current models differential tests. No tests have run; root decides integration/build/native.
+
+## Private review follow-up
+
+Do not recompute gait phase at attachment. Current source updates phase_delay while inactive; rather than infer contact/GPU phase equality, the candidate now reads the exact eight current MountedLimb local Transform components through validated owner→upper→lower links and roles. The inverse-bind A matrices use those actual producer outputs. A new actual mounted::update test freezes an inactive phase and verifies these locals remain identical. This proves authored producer continuity, not a historical GPU-presented contact frame. No actor phase/origin data writes were added. B creation rest is still original npc.spawn + unchanged shared Cow specs; never an already advanced physical pose.
+
+Nine bounded horse skins carry NoFrustumCulling explicitly: their world-weighted geometry can leave static local Mesh AABBs during a fall. This prevents false visual culls only, not collision or geometry suppression; at most11 mounted owners can use this path. The component is tested on all nine new meshes. Existing actor visibility and world lifecycle remain inherited from physical visual parents.
+
+The empty pending registry uses first().and_then before owner lookup and cannot index[0]; attach additionally rejects wrong count/duplicates/nonrigid locals. Actual owner/current-part membership is verified in pending attachment, and stale owner/body generations prune skins without touching physical actors. Actual typed wrong-owner binding and empty-registry controls are included.

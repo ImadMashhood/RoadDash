@@ -1,0 +1,146 @@
+{
+  "baseline": {
+    "actual_orders": {
+      "body": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "collider": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "joint": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "actual_ccd_policies": [
+      "Modern"
+    ],
+    "initial_numeric_component_differences_vs_C": [],
+    "integration_parameters_debug_equal_C": true,
+    "main_params": "IntegrationParameters { dt: 0.016666668, min_ccd_dt: 0.00016666668, contact_softness: SpringCoefficients { natural_frequency: 30.0, damping_ratio: 10.0 }, static_contact_softness: SpringCoefficients { natural_frequency: 60.0, damping_ratio: 10.0 }, warmstart_coefficient: 1.0, length_unit: 1.0, soft_bodies: SoftBodiesSettings { recovery: SoftRecoverySettings { authored_velocity_margin: true, edge_speculation: false, inverted_cell_detection: true, self_crossing_detection: true, detection_motion_gating: true, cross_body_detection: true, self_stand_down: true, cross_body_expel_gate: true, edge_stand_down: true, crossing_repulsion: false, crossing_repulsion_guide: false, crossing_repulsion_self_guide: false, recovery_pace: 0.5, overlap_constraints: true, overlap_rigid: true, overlap_skip_self_tangled: true, overlap_edge_stand_down: true, overlap_constraint_pace: 1.0, overlap_patch_constraints: AlongNormal, overlap_skin_volume: false, overlap_kept_depth: 0.0, overlap_self_regions: false, overlap_normal_push: true, overlap_multi_volume: false, overlap_split: 3, overlap_patience: 240, overlap_progress_margin: 0.02 }, resweep_strain: 0.75, max_extra_substeps: 4, contact_stiffening: 4.0 }, normalized_allowed_linear_error: 0.005, normalized_max_corrective_velocity: 3.0, normalized_prediction_distance: 0.02, normalized_max_linear_velocity: 400.0, num_solver_iterations: 4, num_internal_pgs_iterations: 1, num_internal_stabilization_iterations: 1, max_ccd_substeps: 1, contact_clustering: true, contact_recycling: true, normalized_contact_recycle_distance: 0.05, friction_in_bias_pass: false, warmstart_joints: false, friction_model: Simplified }",
+    "main_owned_entity_indices": [
+      "EntityIndex(29)",
+      "EntityIndex(30)",
+      "EntityIndex(31)",
+      "EntityIndex(32)",
+      "EntityIndex(33)",
+      "EntityIndex(34)",
+      "EntityIndex(35)",
+      "EntityIndex(36)",
+      "EntityIndex(37)",
+      "EntityIndex(38)",
+      "EntityIndex(39)"
+    ],
+    "main_physical_body_children": 0
+  },
+  "biomechanical": {
+    "actual_orders": {
+      "body": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "collider": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "joint": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "actual_ccd_policies": [
+      "CertifiedBufferSeparation"
+    ],
+    "initial_numeric_component_differences_vs_C": [],
+    "integration_parameters_debug_equal_C": true,
+    "main_params": "IntegrationParameters { dt: 0.016666668, min_ccd_dt: 0.00016666668, contact_softness: SpringCoefficients { natural_frequency: 30.0, damping_ratio: 10.0 }, static_contact_softness: SpringCoefficients { natural_frequency: 60.0, damping_ratio: 10.0 }, warmstart_coefficient: 1.0, length_unit: 1.0, soft_bodies: SoftBodiesSettings { recovery: SoftRecoverySettings { authored_velocity_margin: true, edge_speculation: false, inverted_cell_detection: true, self_crossing_detection: true, detection_motion_gating: true, cross_body_detection: true, self_stand_down: true, cross_body_expel_gate: true, edge_stand_down: true, crossing_repulsion: false, crossing_repulsion_guide: false, crossing_repulsion_self_guide: false, recovery_pace: 0.5, overlap_constraints: true, overlap_rigid: true, overlap_skip_self_tangled: true, overlap_edge_stand_down: true, overlap_constraint_pace: 1.0, overlap_patch_constraints: AlongNormal, overlap_skin_volume: false, overlap_kept_depth: 0.0, overlap_self_regions: false, overlap_normal_push: true, overlap_multi_volume: false, overlap_split: 3, overlap_patience: 240, overlap_progress_margin: 0.02 }, resweep_strain: 0.75, max_extra_substeps: 4, contact_stiffening: 4.0 }, normalized_allowed_linear_error: 0.005, normalized_max_corrective_velocity: 3.0, normalized_prediction_distance: 0.02, normalized_max_linear_velocity: 400.0, num_solver_iterations: 4, num_internal_pgs_iterations: 1, num_internal_stabilization_iterations: 1, max_ccd_substeps: 1, contact_clustering: true, contact_recycling: true, normalized_contact_recycle_distance: 0.05, friction_in_bias_pass: false, warmstart_joints: false, friction_model: Simplified }",
+    "main_owned_entity_indices": [
+      "EntityIndex(29)",
+      "EntityIndex(30)",
+      "EntityIndex(31)",
+      "EntityIndex(32)",
+      "EntityIndex(33)",
+      "EntityIndex(34)",
+      "EntityIndex(35)",
+      "EntityIndex(36)",
+      "EntityIndex(37)",
+      "EntityIndex(38)",
+      "EntityIndex(39)",
+      "EntityIndex(63)",
+      "EntityIndex(64)",
+      "EntityIndex(65)",
+      "EntityIndex(66)",
+      "EntityIndex(67)"
+    ],
+    "main_physical_body_children": 0
+  }
+}

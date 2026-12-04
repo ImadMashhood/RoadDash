@@ -1,6 +1,12 @@
 # Epic 01 implementation and acceptance
 
-The latest published software checkpoint is `f734bb15cf9750c40d1b2c07e02d70bc8a6b92d1`, pushed on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215). [Source equivalence](published-f734-source-equivalence.json) binds all1204 canonical files to the tested/frozen e07d178a source. Its [current ten-job Linux/Windows CI](published-f734-ci/receipt.json) completed successfully. Earlier published56's [ten successful jobs](published-56-ci/receipt.json) remain separate historical evidence.
+Current native follow-up: four selected D0 mounted60km/h hit/near cases pass in both rider modes, but both first separated-body PNGs omit the horse; MOUNT02 remains open. Independent crossing7 passes1500rows/fivecaptures while crossing6 and the original six-case matrix remain failed. [Actual image/lifecycle review](mounted-fall-native-d0/REVIEW.md). Both private V3jump120/144 cases now pass whole15s/900ticks/480PNGs each, preserving observed flight/input through first landing. They supplement four earlier V2turn/impact passes, not a same-final-source six-case certificate; human/physical-refresh approval remains open. [Source, receipts and limits](camera-jump-v3/README.md).
+
+CI completion update: published8512 run47320043937 finishes9/10 jobs. Windows full-workspace isolated-DHT endpoint assertion fails (796passed/1failed/4ignored); its offline suite/allothersteps and nine other jobs pass. The pending text below records its earlier checkpoint; controlled diagnosis is now pending, not waived by the Windows hardware exception. [Original CI receipt](ci-8512/RESULT.json).
+
+Current live checklist: **35/81 original Epic01 requirements verified,46 remaining**, plus REG-STATIC-01/REG-RAGDOLL-01 (37 total this pass);297 verified/355 open globally. Root accepted [V2-01-007 scoped reference evaluation](reference-comparison/ROOT_ACCEPTANCE.md) , [RFU-MOUNT-03 desert patrols](desert-mounted-d0/ROOT_ACCEPTANCE.md) and [RFU-MOUNT-01 support/cow motion](desert-mounted-d0/ROOT_MOUNT01_ACCEPTANCE.md). Frozen D0/0b949b49 passes all ten [phase1](completion-corrections-attempt12-phase1/checks.json)/[phase2](completion-corrections-attempt12-phase2/checks.json) commands:804app/771offline (fourignored each),235core (oneignored),74content/22Python. [Paired18 passive outcomes](physics/mounted-presentation-default-passivity/comparison.json) are finite/exact excluding timing. Three scenic stages pass480each with six reviewed frames, while the [six-case matrix](desert-mounted-d0/RESULT.json) staysFAILED at crossing6 inactivity (439clear/1500);7UNRUN in that matrix. The separate original7 continuation passes1500 rows/five reviewed captures. Full25/full-course human art and MOUNT02 remains open: both current impact01 images lack a visible horse despite numerical passes. Subsequent animal native outcomes are not inferred here.
+
+The latest published software checkpoint is `8512ca2244d57617b7a69a697a3ace4701962401`, pushed on `codex/epic-01-corrections` in [draft PR215](https://github.com/ImadMashhood/RoadDash/pull/215). [Source equivalence](published-8512-source-equivalence.json) binds all1206 canonical files to tested/frozen1c55c139/release1312078b. [Current Linux/Windows CI run47320043937](https://github.com/ImadMashhood/RoadDash/actions/runs/47320043937) is pending/in progress, not a successful claim. At that published checkpoint Epic198 preserved all81 rows with32 verified/49remaining; the newer live counts are stated above. Project stays In Progress and PR draft. The prior f734/e07 checkpoint's [ten successful CI jobs](published-f734-ci/receipt.json) and [source equivalence](published-f734-source-equivalence.json) remain historical evidence; earlier56's [ten successful jobs](published-56-ci/receipt.json) are separate.
 **Epic01 is not complete.** README is the only live checklist. All652 stable IDs
 and their ownership/history remain; no future major part has started.
 
@@ -35,16 +41,20 @@ Private camera v2 completes all six480-PNG captures without drops/readiness loss
 
 ADR277 adds a separately explicit fixed-opening-v2 traffic view at actual20/30s, never relabeled player arrival. All ten required commands pass on source1c55c139:797 application/764 offline (four ignored each),235 core (one ignored),74 content/22 Python,fmt/strictClippy/debug+release/offline/audit. [Attempt09 phase1](completion-corrections-attempt09-phase1/checks.json), [phase2](completion-corrections-attempt09-phase2/checks.json) and [frozen1c55/1312078b receipt](completion-corrections-fixed-opening-frozen-binary.json) bind the exact candidate. The distinct fixed-opening native supplement passes data validation and actual root review of both20/30s original PNGs; [literal RFU-HILLS-06 acceptance](hills-opening-1c55/ACCEPTANCE.md) is verified. Original player-arrival failure remains unchanged. No actor/input/physics writes, original verdict/threshold changes or new IDs; only RFU-HILLS-06 is additionally verified.
 
+Unpublished ADR278/279 integration now combines the exact adapter-projected rootY correction and original horse-only weighted fall skins. Private qualification passes old-RED/new-GREEN plus16mounted/support checks for grounding, and lockedalltargets/strictClippy/fmt plus38horse/NPC/mounted/model controls for presentation. Original physical specs/rigs/gait/standing policy remain unchanged; registered source hashes/audit are current. [Grounding qualification](mounted-projection-private-qualification/RESULT.md), [horse qualification](mounted-fall-private-qualification/README.md). Combined main source d0f37ada now passes [attempt12 phase1](completion-corrections-attempt12-phase1/checks.json):804 application (four ignored),235 core (one ignored),74 content,fmt/strictClippy/debug/offlinealltargets. Six auxiliary compiler inputs are separately archived/fenced. Earlier10/11 formatting-only failures remain retained; phase2 and fresh native close views are pending. Neither private packet closes a task.
+
+The [actual original historical engine pair](engine-original-pair-qualification/README.md) builds and retains old4physicalpasses/new3passes1highspeedfailure (0.1662408m vs unchanged0.05m),18finite lab rows each and exact initial physical properties. Read-only probes reproduce original peaks by f32bits. The simplex-only compatibility experiment is separate/private/pending; no matched native/GPU/performance gain is established.
+
 ## Scope and checklist
 
-The five original workstreams partition all81 epic requirements. **32 are
+The five original workstreams partition all81 epic requirements. **35 are
 verified**, plus the separate REG-STATIC-01 and REG-RAGDOLL-01 corrections:
-294 complete/358 open globally, with49 original requirements retained in Part01.
-The32 are ARCH-001/002/003/007, P01-003/004/006/007/009/010/011/018,
+297 complete/355 open globally, with46 original requirements retained in Part01.
+The35 are ARCH-001/002/003/007, P01-003/004/006/007/009/010/011/018,
 AI-ENGAGE-01, P06-006, RFU-ENGINE-01, RFU-RENDER-01,
 HILLS-ESCAPE-RETRY-01, RIGHTS-006/008/009, RFU-NPC-02,
 RFU-RACE-HEALTH-01, RFU-RIVER-02, FOOT-SPAWN-01, RFU-RAIL-01/02,
-RFU-SURF-02, RACE-TIMING-LINES-01, RFU-HILLS-02/03/06 and HILLS-VERGE-ESCAPE-01.
+RFU-SURF-02, RACE-TIMING-LINES-01, RFU-HILLS-02/03/06, HILLS-VERGE-ESCAPE-01, V2-01-007 and RFU-MOUNT-01/03.
 REG-RAGDOLL-01/#68 is a separate verified correction and does not itself
 increase original Epic01 completions. Current counts and ownership agree in
 README, generated PROGRESS/TODO, TASK_PLACEMENT and GITHUB_TRACKING. Historical

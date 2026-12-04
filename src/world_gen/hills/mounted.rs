@@ -6,6 +6,7 @@ use crate::{game::Race, world::Obstacle};
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
 
+pub(crate) mod fall_presentation;
 pub const COUNT: usize = 11;
 const CROSSING_START: usize = 5;
 const CROSSING_END: usize = 8;
@@ -254,7 +255,8 @@ fn grounded_height(track: &Track, position: Vec3, rotation: Quat, index: usize) 
         })
         .fold(f32::NEG_INFINITY, f32::max)
 }
-fn body(index: usize) -> Model {
+fn horse_surface(index: usize) -> (Model, Vec<f32>) {
+    let mut weights = Vec::new();
     let mut m = Model::default();
     let hide = if index.is_multiple_of(2) {
         [0.35, 0.16, 0.075]
@@ -264,12 +266,18 @@ fn body(index: usize) -> Model {
     let dark = [0.085, 0.055, 0.035];
     let leather = [0.20, 0.095, 0.04];
     m.ellipsoid(Vec3::new(0., 1.35, 0.), Vec3::new(0.42, 0.46, 1.), hide, 0.);
+    weights.resize(m.positions().len(), 0.);
     m.rod(
         Vec3::new(0., 1.45, 0.55),
         Vec3::new(0., 2.08, 0.85),
         0.27,
         hide,
     );
+    weights.extend(m.positions()[weights.len()..].iter().map(|p| {
+        (((*p - Vec3::new(0., 1.45, 0.55)).dot(Vec3::new(0., 2.08 - 1.45, 0.85 - 0.55)))
+            / Vec3::new(0., 2.08 - 1.45, 0.85 - 0.55).length_squared())
+        .clamp(0., 1.)
+    }));
     m.ellipsoid(
         Vec3::new(0., 2.1, 1.08),
         Vec3::new(0.23, 0.24, 0.48),
@@ -296,12 +304,18 @@ fn body(index: usize) -> Model {
             0.,
         );
     }
+    weights.resize(m.positions().len(), 1.);
     m.rod(
         Vec3::new(0., 1.95, 0.67),
         Vec3::new(0., 1.45, 0.30),
         0.12,
         dark,
     );
+    weights.extend(m.positions()[weights.len()..].iter().map(|p| {
+        (((*p - Vec3::new(0., 1.45, 0.30)).dot(Vec3::new(0., 1.95 - 1.45, 0.67 - 0.30)))
+            / Vec3::new(0., 1.95 - 1.45, 0.67 - 0.30).length_squared())
+        .clamp(0., 1.)
+    }));
     m.rod(
         Vec3::new(0., 1.55, -0.95),
         Vec3::new(0., 0.55, -1.2),
@@ -314,6 +328,13 @@ fn body(index: usize) -> Model {
         leather,
         0.,
     );
+    weights.resize(m.positions().len(), 0.);
+    (m, weights)
+}
+fn body(index: usize) -> Model {
+    let mut m = horse_surface(index).0;
+    let dark = [0.085, 0.055, 0.035];
+    let leather = [0.20, 0.095, 0.04];
     // Seated cowboy silhouette: bent thighs around saddle, boots in stirrups,
     // upright shirt, bent elbows to reins, head and unmistakable broad brim.
     let shirt = if index.is_multiple_of(2) {
@@ -401,6 +422,7 @@ pub fn spawn(
         perceptual_roughness: 0.88,
         ..default()
     });
+    commands.insert_resource(fall_presentation::prebuild(meshes, material.clone()));
     let rider_legs = [-1., 1.].map(|side| {
         let hip = Vec3::new(side * 0.16, 1.85, -0.1);
         let knee = Vec3::new(side * 0.48, 1.52, 0.23);
@@ -737,6 +759,43 @@ mod tests {
         let crossing = CROSSING_START;
         let wait = (1.1 - crossing as f32 * 0.17) / 0.04;
         assert_eq!(rider_leg_rotation(crossing, 1., true, wait), Quat::IDENTITY);
+    }
+
+    #[test]
+    fn captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection() {
+        let track = Track::hills().unwrap();
+        let support = support_for_tests();
+        // Actual native mount9 row2/tick158, not an easier replacement scene.
+        let elapsed = f32::from_bits(0x3ea22224);
+        assert_eq!(elapsed, 0.316_666_72_f32);
+        let base = pose(&track, 9, elapsed);
+        let placed = pose_with_support(&track, 9, elapsed, &support).unwrap();
+        assert_eq!(placed.translation.x, base.translation.x);
+        assert_eq!(placed.translation.z, base.translation.z);
+        assert_eq!(
+            placed.rotation, base.rotation,
+            "support must not change yaw"
+        );
+        // This is the exact conversion in the installed adapter's
+        // KinematicPositionBased sync, not a fresh quaternion normalization.
+        let target = GlobalTransform::from(placed).compute_transform();
+        let written_back = Transform {
+            translation: target.translation,
+            rotation: target.rotation,
+            // Rapier writeback preserves the original ECS Transform scale.
+            scale: placed.scale,
+        };
+        assert!(
+            support.rendered_foot_deficit(9, elapsed, placed).unwrap() <= 0.,
+            "the requested actual four-foot graph must remain clear"
+        );
+        assert!(
+            support
+                .rendered_foot_deficit(9, elapsed, written_back)
+                .unwrap()
+                <= 0.,
+            "the actual adapter-projected four-foot graph penetrates terrain"
+        );
     }
 
     #[test]

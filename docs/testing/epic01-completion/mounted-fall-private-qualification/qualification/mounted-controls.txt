@@ -1,0 +1,15 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.34s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 8 tests
+test world_gen::hills::mounted::tests::anatomical_and_baseline_mounted_batches_register_and_retire_separately ... ok
+test world_gen::hills::mounted::tests::blocked_standing_retires_both_real_rigs_once_and_does_not_recreate_cowboy ... ok
+test world_gen::hills::mounted::tests::changed_track_mismatch_stays_latched_after_change_flag_clears ... ok
+test world_gen::hills::mounted::tests::clock_driven_mounts_pause_restart_and_match_late_guest_snapshots ... ok
+test world_gen::hills::mounted::tests::mounted_hit_creates_quadruped_and_cowboy_bodies_then_cleans_up ... ok
+test world_gen::hills::mounted::tests::mounted_patrols_stay_grounded_clear_of_both_roads_and_inside_reserved_envelopes ... ok
+test world_gen::hills::mounted::tests::offline_knockdown_pauses_mount_path_and_online_keeps_shared_clock ... ok
+test world_gen::hills::mounted::tests::rider_legs_flex_in_opposition_and_stop_during_crossing_waits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 799 filtered out; finished in 92.22s
+

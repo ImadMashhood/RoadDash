@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-04T11:14:52.494409+00:00",
+  "authorization": "Parent explicitly approved StageB exactly as reviewed before preparation",
+  "scope": "Only4ADR236compatibilityfiles+2lineanatomyselector+same-version pathlock source",
+  "candidate": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-b-chart",
+  "base_profile": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-a-simplex",
+  "base_source_sha256": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "base_binary_sha256": "d21e18330099bd801ddeaa2abd0f3271cd17506a046c1b5a2806d29340939a22",
+  "patch_sha256": "7acb808e60299451602b11a22db238c9efb4b86921711e396968d5135eb13622",
+  "runner_sha256": "6dad658ae1aa80f45c4ed2d00dca1cbcf7a2fa8a74b05cefba5d34f520dc9236",
+  "legacy_behavior": "Restore old sine-half/Jacobian/UNCAPPED old Legacy limit bias; explicit semantic compatibility",
+  "baseline_and_default": "Modern unchanged, all9baseline non-timing fields must be explicitly compared",
+  "no_numeric_tuning_solver_substep_ccd_adapter_controller_content_changes": true,
+  "native_gpu_performance_allowed": false
+}

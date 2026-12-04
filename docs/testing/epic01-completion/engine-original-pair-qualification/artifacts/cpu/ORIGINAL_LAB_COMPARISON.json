@@ -1,0 +1,895 @@
+{
+  "scope": "original uncorrected historical physical fixture comparison; NOT engine timing/performance or full-regression acceptance",
+  "excluded_only_from_comparison": [
+    "headless_wall_ms"
+  ],
+  "same_row_keys": true,
+  "raw_sha256": {
+    "old": "cce2db9006d9889d4b21314439ff9e61f5351951e8042a8ae976f952412e4282",
+    "new": "6aafcc0173bd929add813485126b3b52afa9588bf6225591b0bc827b5bdf6336"
+  },
+  "rows": [
+    {
+      "scenario": "drop",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.00011878795,
+          "new": 4.1458232e-05
+        },
+        "final_max_angular_radps": {
+          "old": 0.042389978,
+          "new": 0.0
+        },
+        "final_max_speed_mps": {
+          "old": 0.008336504,
+          "new": 0.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0018176064,
+          "new": 0.0024849041
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.203087,
+          "new": 0.6837979
+        },
+        "max_knee_flex_rad": {
+          "old": 1.0046502,
+          "new": 0.7302655
+        },
+        "max_limit_excess_rad": {
+          "old": 0.010036647,
+          "new": 0.043410957
+        },
+        "max_speed_mps": {
+          "old": 6.6882243,
+          "new": 6.6882067
+        },
+        "peak_angular_part": {
+          "old": 4,
+          "new": 1
+        },
+        "peak_angular_radps": {
+          "old": 11.190171,
+          "new": 8.456601
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 11
+        }
+      }
+    },
+    {
+      "scenario": "drop",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 2.3421184e-05,
+          "new": 3.1871768e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.99999,
+          "new": 70.0
+        },
+        "initial_mechanical_energy_j": {
+          "old": 2497.743913598972,
+          "new": 2497.743913598973
+        },
+        "max_anchor_error_m": {
+          "old": 0.0011986467,
+          "new": 0.0023807732
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.7699223,
+          "new": 1.6359035
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4414864,
+          "new": 2.462481
+        },
+        "max_limit_excess_rad": {
+          "old": 0.002849996,
+          "new": 0.58077765
+        },
+        "max_speed_mps": {
+          "old": 6.7274356,
+          "new": 6.8161826
+        },
+        "peak_angular_part": {
+          "old": 12,
+          "new": 13
+        },
+        "peak_angular_radps": {
+          "old": 54.007698,
+          "new": 52.21894
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2497.743913598972,
+          "new": 2497.7439141899386
+        },
+        "peak_speed_part": {
+          "old": 12,
+          "new": 9
+        }
+      }
+    },
+    {
+      "scenario": "limb_force",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.0003424556,
+          "new": 1.9504796e-05
+        },
+        "initial_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        },
+        "max_anchor_error_m": {
+          "old": 0.001547114,
+          "new": 0.0031087864
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.86113846,
+          "new": 0.22578208
+        },
+        "max_knee_flex_rad": {
+          "old": 1.0498471,
+          "new": 0.30011275
+        },
+        "max_limit_excess_rad": {
+          "old": 0.0080471635,
+          "new": 0.14824289
+        },
+        "max_speed_mps": {
+          "old": 6.6965714,
+          "new": 6.696448
+        },
+        "peak_angular_part": {
+          "old": 4,
+          "new": 1
+        },
+        "peak_angular_radps": {
+          "old": 13.044586,
+          "new": 14.084525
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        }
+      }
+    },
+    {
+      "scenario": "limb_force",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 5.1006614e-06,
+          "new": 3.916058e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.999985,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0017582438,
+          "new": 0.0018438946
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.38908926,
+          "new": 0.31634122
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4400885,
+          "new": 2.4422755
+        },
+        "max_limit_excess_rad": {
+          "old": 0.0024941862,
+          "new": 0.042666286
+        },
+        "max_speed_mps": {
+          "old": 6.97547,
+          "new": 7.392412
+        },
+        "peak_angular_part": {
+          "old": 12,
+          "new": 14
+        },
+        "peak_angular_radps": {
+          "old": 40.53854,
+          "new": 35.220024
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2497.9027035766503,
+          "new": 2498.234138251782
+        },
+        "peak_speed_part": {
+          "old": 12,
+          "new": 13
+        }
+      }
+    },
+    {
+      "scenario": "torso_push",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 3.3636185e-05,
+          "new": 2.7310767e-05
+        },
+        "initial_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        },
+        "max_anchor_error_m": {
+          "old": 0.0076285703,
+          "new": 0.006780402
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.3475362,
+          "new": 0.77941227
+        },
+        "max_knee_flex_rad": {
+          "old": 0.10818835,
+          "new": 0.23368044
+        },
+        "max_limit_excess_rad": {
+          "old": 0.028561473,
+          "new": 0.054203033
+        },
+        "max_speed_mps": {
+          "old": 7.0181427,
+          "new": 7.0343623
+        },
+        "peak_angular_radps": {
+          "old": 15.740004,
+          "new": 19.41989
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        }
+      }
+    },
+    {
+      "scenario": "torso_push",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 2.9211217e-06,
+          "new": 3.267706e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.999985,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0015630109,
+          "new": 0.0033983102
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.2548053,
+          "new": 0.50889367
+        },
+        "max_knee_flex_rad": {
+          "old": 0.7322592,
+          "new": 1.5920095
+        },
+        "max_limit_excess_rad": {
+          "old": 0.008569166,
+          "new": 0.017416537
+        },
+        "max_speed_mps": {
+          "old": 8.740869,
+          "new": 8.401012
+        },
+        "peak_angular_part": {
+          "old": 15,
+          "new": 13
+        },
+        "peak_angular_radps": {
+          "old": 63.685287,
+          "new": 50.330532
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2502.9204659566676,
+          "new": 2501.5290614457695
+        },
+        "peak_speed_part": {
+          "old": 12,
+          "new": 13
+        }
+      }
+    },
+    {
+      "scenario": "hinge_stress",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.0003333212,
+          "new": 2.0598154e-05
+        },
+        "initial_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        },
+        "max_anchor_error_m": {
+          "old": 0.0044690985,
+          "new": 0.0035716114
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.9007502,
+          "new": 0.16681494
+        },
+        "max_knee_flex_rad": {
+          "old": 2.344156,
+          "new": 2.238151
+        },
+        "max_limit_excess_rad": {
+          "old": 0.017260313,
+          "new": 0.024118423
+        },
+        "max_speed_mps": {
+          "old": 6.71693,
+          "new": 6.714636
+        },
+        "peak_angular_radps": {
+          "old": 22.620358,
+          "new": 22.005514
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2002.6134197402005,
+          "new": 2002.6134197402002
+        }
+      }
+    },
+    {
+      "scenario": "hinge_stress",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 4.0140862e-06,
+          "new": 4.018592e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.999985,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.00178426,
+          "new": 0.007670259
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.42237052,
+          "new": 0.8124388
+        },
+        "max_knee_flex_rad": {
+          "old": 2.440128,
+          "new": 2.4495502
+        },
+        "max_limit_excess_rad": {
+          "old": 0.012546718,
+          "new": 0.009550095
+        },
+        "max_speed_mps": {
+          "old": 7.1946745,
+          "new": 7.5856013
+        },
+        "peak_angular_radps": {
+          "old": 31.54324,
+          "new": 38.916027
+        },
+        "peak_mechanical_energy_j": {
+          "old": 2497.9027035766503,
+          "new": 2498.234138251782
+        },
+        "peak_speed_part": {
+          "old": 12,
+          "new": 8
+        }
+      }
+    },
+    {
+      "scenario": "ejection_low",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 7.653944e-05,
+          "new": 0.00015114031
+        },
+        "final_max_angular_radps": {
+          "old": 0.037893653,
+          "new": 0.0
+        },
+        "final_max_speed_mps": {
+          "old": 0.0050457586,
+          "new": 0.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0059171147,
+          "new": 0.0046870233
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.43596733,
+          "new": 1.0189024
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4508312,
+          "new": 2.4516644
+        },
+        "max_limit_excess_rad": {
+          "old": 0.005487561,
+          "new": 0.029133873
+        },
+        "max_speed_mps": {
+          "old": 9.631796,
+          "new": 9.631787
+        },
+        "peak_angular_part": {
+          "old": 5,
+          "new": 3
+        },
+        "peak_angular_radps": {
+          "old": 25.230198,
+          "new": 27.50734
+        },
+        "peak_speed_part": {
+          "old": 4,
+          "new": 6
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 11
+        }
+      }
+    },
+    {
+      "scenario": "ejection_low",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 3.503136e-06,
+          "new": 3.2831285e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.99999,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.001662048,
+          "new": 0.0013202885
+        },
+        "max_elbow_flex_rad": {
+          "old": 0.4917741,
+          "new": 0.9594643
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4400005,
+          "new": 2.4418128
+        },
+        "max_limit_excess_rad": {
+          "old": 0.001742363,
+          "new": 0.037644506
+        },
+        "max_speed_mps": {
+          "old": 11.541903,
+          "new": 11.404836
+        },
+        "peak_angular_part": {
+          "old": 14,
+          "new": 15
+        },
+        "peak_angular_radps": {
+          "old": 36.38813,
+          "new": 45.606403
+        }
+      }
+    },
+    {
+      "scenario": "ejection_high",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 3.487026e-05,
+          "new": 0.00021445262
+        },
+        "final_max_angular_radps": {
+          "old": 0.010663497,
+          "new": 0.0
+        },
+        "final_max_speed_mps": {
+          "old": 0.0024040672,
+          "new": 0.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.046063438,
+          "new": 0.065090716
+        },
+        "max_elbow_flex_rad": {
+          "old": 2.2718277,
+          "new": 2.0462687
+        },
+        "max_knee_flex_rad": {
+          "old": 2.506274,
+          "new": 2.2032259
+        },
+        "max_limit_excess_rad": {
+          "old": 0.21973735,
+          "new": 0.3123844
+        },
+        "max_speed_mps": {
+          "old": 77.09819,
+          "new": 75.0
+        },
+        "peak_angular_part": {
+          "old": 1,
+          "new": 4
+        },
+        "peak_angular_radps": {
+          "old": 157.66464,
+          "new": 122.071815
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 11
+        }
+      }
+    },
+    {
+      "scenario": "ejection_high",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 3.4940283e-06,
+          "new": 1.5262165e-05
+        },
+        "initial_mass_kg": {
+          "old": 69.99999,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0039207176,
+          "new": 0.1662408
+        },
+        "max_elbow_flex_rad": {
+          "old": 2.1873538,
+          "new": 2.531398
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4303758,
+          "new": 2.4404807
+        },
+        "max_limit_excess_rad": {
+          "old": 0.009397507,
+          "new": 0.19046322
+        },
+        "max_speed_mps": {
+          "old": 75.19065,
+          "new": 75.89174
+        },
+        "peak_angular_part": {
+          "old": 14,
+          "new": 12
+        },
+        "peak_angular_radps": {
+          "old": 119.07739,
+          "new": 158.09372
+        }
+      }
+    },
+    {
+      "scenario": "road_tumble",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.00033507368,
+          "new": 9.336078e-05
+        },
+        "final_max_angular_radps": {
+          "old": 0.030370306,
+          "new": 0.0
+        },
+        "final_max_speed_mps": {
+          "old": 0.013637808,
+          "new": 0.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.008842614,
+          "new": 0.037375383
+        },
+        "max_elbow_flex_rad": {
+          "old": 2.0111413,
+          "new": 1.1006193
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4506314,
+          "new": 1.5308247
+        },
+        "max_limit_excess_rad": {
+          "old": 0.051199436,
+          "new": 0.24251533
+        },
+        "max_speed_mps": {
+          "old": 21.039806,
+          "new": 20.9021
+        },
+        "peak_angular_radps": {
+          "old": 59.063972,
+          "new": 46.654346
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 11
+        }
+      }
+    },
+    {
+      "scenario": "road_tumble",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 1.085803e-05,
+          "new": 3.463366e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.99999,
+          "new": 70.0
+        },
+        "initial_mechanical_energy_j": {
+          "old": 13877.498941824773,
+          "new": 13877.498941824775
+        },
+        "initial_momentum_error": {
+          "old": 0.00012207031,
+          "new": 1.4901161e-08
+        },
+        "max_anchor_error_m": {
+          "old": 0.0017749787,
+          "new": 0.0041974816
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.1786116,
+          "new": 0.90155804
+        },
+        "max_knee_flex_rad": {
+          "old": 1.0111712,
+          "new": 2.0072353
+        },
+        "max_limit_excess_rad": {
+          "old": 0.012491763,
+          "new": 0.27074516
+        },
+        "max_speed_mps": {
+          "old": 20.331173,
+          "new": 19.925371
+        },
+        "peak_angular_part": {
+          "old": 12,
+          "new": 13
+        },
+        "peak_angular_radps": {
+          "old": 89.33807,
+          "new": 153.39084
+        },
+        "peak_mechanical_energy_j": {
+          "old": 13877.498941824773,
+          "new": 13877.498941824775
+        },
+        "peak_speed_part": {
+          "old": 13,
+          "new": 1
+        }
+      }
+    },
+    {
+      "scenario": "static_wall",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.00033507368,
+          "new": 9.336078e-05
+        },
+        "final_max_angular_radps": {
+          "old": 0.030370306,
+          "new": 0.0
+        },
+        "final_max_speed_mps": {
+          "old": 0.013637808,
+          "new": 0.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.008842614,
+          "new": 0.037375383
+        },
+        "max_elbow_flex_rad": {
+          "old": 2.0111413,
+          "new": 1.1006193
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4506314,
+          "new": 1.5308247
+        },
+        "max_limit_excess_rad": {
+          "old": 0.051199436,
+          "new": 0.24251533
+        },
+        "max_speed_mps": {
+          "old": 21.039806,
+          "new": 20.9021
+        },
+        "peak_angular_radps": {
+          "old": 59.063972,
+          "new": 46.654346
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 11
+        }
+      }
+    },
+    {
+      "scenario": "static_wall",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 9.633107e-06,
+          "new": 5.722866e-06
+        },
+        "initial_mass_kg": {
+          "old": 69.99999,
+          "new": 70.0
+        },
+        "max_anchor_error_m": {
+          "old": 0.0016762983,
+          "new": 0.0080888765
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.1734124,
+          "new": 2.5556407
+        },
+        "max_knee_flex_rad": {
+          "old": 0.88023895,
+          "new": 2.2781847
+        },
+        "max_limit_excess_rad": {
+          "old": 0.02004695,
+          "new": 0.04515809
+        },
+        "max_speed_mps": {
+          "old": 22.37718,
+          "new": 22.56653
+        },
+        "peak_angular_part": {
+          "old": 15,
+          "new": 12
+        },
+        "peak_angular_radps": {
+          "old": 67.04348,
+          "new": 145.18872
+        }
+      }
+    },
+    {
+      "scenario": "fifteen_crashes",
+      "mode": "baseline",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 0.0006734049,
+          "new": 0.0005404311
+        },
+        "final_max_angular_radps": {
+          "old": 0.65566015,
+          "new": 0.24969943
+        },
+        "final_max_speed_mps": {
+          "old": 0.2771159,
+          "new": 0.048877604
+        },
+        "max_anchor_error_m": {
+          "old": 0.0021164527,
+          "new": 0.0048591155
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.2886443,
+          "new": 1.8709327
+        },
+        "max_knee_flex_rad": {
+          "old": 1.0165293,
+          "new": 1.6204342
+        },
+        "max_limit_excess_rad": {
+          "old": 0.011861205,
+          "new": 0.106022835
+        },
+        "max_speed_mps": {
+          "old": 6.688242,
+          "new": 6.6882353
+        },
+        "peak_angular_radps": {
+          "old": 11.649803,
+          "new": 11.144254
+        },
+        "peak_speed_part": {
+          "old": 3,
+          "new": 5
+        },
+        "sleeping_bodies": {
+          "old": 0,
+          "new": 88
+        }
+      }
+    },
+    {
+      "scenario": "fifteen_crashes",
+      "mode": "biomechanical",
+      "non_timing_equal": false,
+      "differences": {
+        "final_anchor_error_m": {
+          "old": 7.81268e-05,
+          "new": 4.870746e-05
+        },
+        "initial_mass_kg": {
+          "old": 1049.9993,
+          "new": 1049.9995
+        },
+        "initial_mechanical_energy_j": {
+          "old": 37466.158703984525,
+          "new": 37466.15870398463
+        },
+        "max_anchor_error_m": {
+          "old": 0.0021087688,
+          "new": 0.0023807732
+        },
+        "max_elbow_flex_rad": {
+          "old": 1.0922562,
+          "new": 1.6359035
+        },
+        "max_knee_flex_rad": {
+          "old": 2.4465969,
+          "new": 2.4632359
+        },
+        "max_limit_excess_rad": {
+          "old": 0.012380928,
+          "new": 0.8921564
+        },
+        "max_speed_mps": {
+          "old": 7.4428897,
+          "new": 7.5773554
+        },
+        "peak_angular_part": {
+          "old": 14,
+          "new": 13
+        },
+        "peak_angular_radps": {
+          "old": 70.91016,
+          "new": 54.775024
+        },
+        "peak_mechanical_energy_j": {
+          "old": 37466.15870438267,
+          "new": 37466.15870398463
+        },
+        "peak_speed_part": {
+          "old": 12,
+          "new": 13
+        }
+      }
+    }
+  ]
+}

@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 294,
-    "open_requirements": 358,
+    "verified_complete": 297,
+    "open_requirements": 355,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 34
+    "completed_in_epic01_pass": 37
   },
   "work_packages": [
     {
@@ -38,9 +38,7 @@
         "RFU-RACE-04",
         "RFU-COMBAT-02",
         "RFU-SKY-05",
-        "RFU-MOUNT-01",
         "RFU-MOUNT-02",
-        "RFU-MOUNT-03",
         "RFU-WILD-06",
         "RFU-GROUND-01",
         "RFU-GROUND-02",
@@ -66,7 +64,6 @@
         "CRASHREF-004",
         "V2-01-005",
         "V2-01-006",
-        "V2-01-007",
         "V2-01-008",
         "P03-010",
         "P03-011",
@@ -154,7 +151,10 @@
         "RFU-HILLS-02",
         "RFU-HILLS-03",
         "HILLS-VERGE-ESCAPE-01",
-        "RFU-HILLS-06"
+        "RFU-HILLS-06",
+        "V2-01-007",
+        "RFU-MOUNT-03",
+        "RFU-MOUNT-01"
       ]
     },
     {
@@ -2071,17 +2071,7 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
     },
-    "RFU-MOUNT-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-MOUNT-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-MOUNT-03": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -2402,11 +2392,6 @@
       "package_key": "epic/01"
     },
     "V2-01-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "V2-01-007": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6473,6 +6458,27 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-04",
       "evidence": "docs/testing/epic01-completion/hills-opening-1c55/ACCEPTANCE.md"
+    },
+    "V2-01-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/reference-comparison/ROOT_ACCEPTANCE.md"
+    },
+    "RFU-MOUNT-03": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/desert-mounted-d0/ROOT_ACCEPTANCE.md"
+    },
+    "RFU-MOUNT-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/desert-mounted-d0/ROOT_MOUNT01_ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [

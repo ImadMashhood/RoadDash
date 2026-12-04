@@ -1,0 +1,13 @@
+{
+  "original_reviewed_V2_helper_chain": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/runner-provenance.json",
+  "base_runner": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/run_jump120.py",
+  "base_runner_sha256": "fd302c5185129c7533a8e5e6cffa0e666f9be157bb70af5cf096f990a0f32a3d",
+  "deltas": "120then144 only; explicitnewprofileflag aftersanitization; verifyprofile+phase2 from actualcase; failfirstcase leavessecondUNRUN; no spawn/ownership/masking/cleanup/originalvalidator/gate changes",
+  "runner_sha256": "939d9f5a36078d534564c371d21d02e49d087322d9dcd2ebe466e5e27ebe2061",
+  "copied_original_helpers": {
+    "validate_run.py": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1",
+    "focus_audit.py": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+    "review_frames.py": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63"
+  },
+  "status": "PREPARED only; no Cargo/native"
+}

@@ -1,0 +1,217 @@
+{
+  "index": 6,
+  "route": 1,
+  "station": 6820,
+  "label": "mount-6-route1-6820",
+  "ticks": 1500,
+  "shots": [
+    0,
+    375,
+    750,
+    1125,
+    1500
+  ],
+  "crossing": true,
+  "status": "FAILED",
+  "errors": [
+    "native did not exit0",
+    "independent native validation: native observer errors"
+  ],
+  "received_signals": [],
+  "native_invoked": true,
+  "original_native_timeout_seconds": 240,
+  "pixels_review": "PENDING",
+  "closure": false,
+  "before": {
+    "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+    "source_file_count": 1208,
+    "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+    "assets_sha256": "5c6825a0ee1132e9da843a639109d59bda733a7a05a1d0c881ef6743336e6f94",
+    "receipt_sha256": "e76dec47d6da7e297a9031ea5dc61e0a56230d56dbd0e7b9124161855893804d",
+    "helpers": {
+      "run_mounted_six.py": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a",
+      "validate_mounted_six.py": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be",
+      "owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "build_auxiliary_files": {
+      "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "docs/testing/part02-authoring/fold-fixtures.json": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276"
+    },
+    "build_auxiliary_paths": {
+      "rust-toolchain.toml": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/rust-toolchain.toml",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/polish-12/pass07/roughness-fixture.json",
+      "docs/testing/part02-authoring/fold-fixtures.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/part02-authoring/fold-fixtures.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/vendor/cpal-0.17.3/src/host/audioworklet/worklet.js"
+    },
+    "auxiliary_receipt_sha256": null
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/road-dash",
+    "--hills",
+    "--smoke-test"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820",
+  "environment_overrides": {
+    "ROADDASH_ENCOUNTER_SURVEY": "1",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_ENCOUNTER_STAGE": "mount-6-route1-6820",
+    "ROADDASH_ENCOUNTER_SURVEY_OUT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/performance"
+  },
+  "inherited_roaddash": "cleared",
+  "pid": 3304093,
+  "owned_PGID": 3304093,
+  "owned_process_start_tick": 59816256,
+  "cleanup": {
+    "reason": "normal finalization",
+    "actions": [],
+    "native_exit_code": 1,
+    "live_owned_group_after": false
+  },
+  "native_exit_code": 1,
+  "after": {
+    "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+    "source_file_count": 1208,
+    "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+    "assets_sha256": "5c6825a0ee1132e9da843a639109d59bda733a7a05a1d0c881ef6743336e6f94",
+    "receipt_sha256": "e76dec47d6da7e297a9031ea5dc61e0a56230d56dbd0e7b9124161855893804d",
+    "helpers": {
+      "run_mounted_six.py": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a",
+      "validate_mounted_six.py": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be",
+      "owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "build_auxiliary_files": {
+      "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "docs/testing/part02-authoring/fold-fixtures.json": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276"
+    },
+    "build_auxiliary_paths": {
+      "rust-toolchain.toml": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/rust-toolchain.toml",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/polish-12/pass07/roughness-fixture.json",
+      "docs/testing/part02-authoring/fold-fixtures.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/part02-authoring/fold-fixtures.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/vendor/cpal-0.17.3/src/host/audioworklet/worklet.js"
+    },
+    "auxiliary_receipt_sha256": null
+  },
+  "runtime_error_lines": [],
+  "native_log": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/native.txt",
+    "bytes": 546,
+    "sha256": "afa918ad64d9de64d9314cc812d7c7e4bb47a57cca626b0861aed0e7e32bccbc"
+  },
+  "semantic_passed": false,
+  "raw_manifest": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-00.png",
+      "bytes": 990679,
+      "sha256": "4fa628eceac89fde249c1b8402bfee1b9dd283f7195605b4b578b3a072353b3b"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-01.png",
+      "bytes": 1096075,
+      "sha256": "23ed4c97e30c74c75298c5eaad2aea8d6e3717f9cc702057de349aaea29193b5"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-02.png",
+      "bytes": 1096245,
+      "sha256": "dee6e93d3d584c2bc4c42c04d5ae4d3434c18c9f68d151f588c0e5923da6bb21"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-03.png",
+      "bytes": 1093334,
+      "sha256": "311f5df0188c2876e4f7a7427a4aaceb54fc66750a427e16580fffa65d1c6673"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-04.png",
+      "bytes": 1090683,
+      "sha256": "eab141ac03988c4a5bef3d01d210df4a412c2a8037d82e3e37c0536ef60ba8e0"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/census-observations.json",
+      "bytes": 1082161,
+      "sha256": "49631502ba4c42599af99d4399b820235c4359113b062ed31df61d5e9a531a96"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/fixed-crossing-observations.json",
+      "bytes": 365386,
+      "sha256": "3506c4c3127d9c0cee7d96b03d43eefe6ebe10f6457bdb1ddedd165be1293460"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/geometry-00-00.json",
+      "bytes": 5732443,
+      "sha256": "49722a765a6d2122c6207d0294949b908342836b8e9f6c95a048b1afcd44b9d1"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/geometry-00-01.json",
+      "bytes": 3367767,
+      "sha256": "6302938fba1eae5dd48eb5c0bea0a9f6e9a6ea49349591f13e6ce8bed77a2ba3"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/geometry-00-02.json",
+      "bytes": 3360775,
+      "sha256": "c63cb4474fb31150b6bc4fb1741295d577b8b807a50a3d6d4a19dcf1ab1fac4d"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/geometry-00-03.json",
+      "bytes": 3359470,
+      "sha256": "d712b0ce0b28eea388c833636ee7a86a3d1fa59b5bf6fb05d8fac02eb08db9d8"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/geometry-00-04.json",
+      "bytes": 3361111,
+      "sha256": "c2f250a0b831a5c0b8565524f706a99afcd9f40ad6180241ce38f266415cd804"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/native-hoof-mesh-identities.json",
+      "bytes": 32057,
+      "sha256": "da1d687021001b402a6b533ff35e8e987b19f1bbd6b611e973f48ca3c57a0018"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/native-hoof-observations.json",
+      "bytes": 1178808,
+      "sha256": "64a13c8aea217b46f3f24cca0b7d9b480fe5bfc241e0fad87caca6bb069dfe32"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/observer-report.json",
+      "bytes": 45268,
+      "sha256": "02f0177a84027532f232a069cf6919f6dcdafdf3117496f7f039f05a43c6b018"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/docs/testing/props-in-game/native-hills-01.json",
+      "bytes": 3327,
+      "sha256": "21b6d3e4ef97a68ec63673484d168045e84185bed2704a996dce182a900bdab0"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/native.txt",
+      "bytes": 546,
+      "sha256": "afa918ad64d9de64d9314cc812d7c7e4bb47a57cca626b0861aed0e7e32bccbc"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/performance/performance-3304093.jsonl",
+      "bytes": 423229,
+      "sha256": "1f1d4401d5d8cbf7115aa6f6cdf6275cfbeaea37fec202e0fd22421249614921"
+    }
+  ],
+  "passed": false,
+  "functional_wall_seconds": 83.0463008589577
+}

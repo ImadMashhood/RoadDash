@@ -18,6 +18,13 @@ docs/testing/epic01-completion/**/*.log -whitespace
 docs/testing/epic01-completion/**/*.txt -whitespace
 docs/testing/epic01-completion/**/*.patch -whitespace
 
+# Preserve exact hashed protocol helpers/diffs and CRLF research CSV evidence.
+# These apply to archived copies only; live tools/runtime sources remain checked.
+docs/testing/epic01-completion/desert-mounted-d0/*/fences.py whitespace=-blank-at-eof
+docs/testing/epic01-completion/desert-mounted-d0/*/owned_process.py whitespace=-blank-at-eof
+docs/testing/epic01-completion/desert-mounted-d0/*.diff -whitespace
+docs/testing/epic01-completion/reference-comparison/caller-behavior-index.csv whitespace=cr-at-eol
+
 # These two unmodified upstream files contain trailing spaces in documentation.
 # Retain their exact archive bytes; RoadDash's patched source remains checked.
 vendor/bevy_rapier3d-0.37.0/src/dynamics/rope_joint.rs whitespace=-blank-at-eol

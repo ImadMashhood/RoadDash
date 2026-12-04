@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "old3732",
+    "source_manifest_sha256": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+    "typecheck_attempt": "003-old3732-clean-interface",
+    "source_frozen_after_typecheck": true,
+    "registered_changes": [
+      "common visibility-only two files",
+      "diagnostic overlay proposal-v5, no original physics/content changes"
+    ],
+    "lock_sha256": "f7f3a4d92b0e1c4fb9970396faf7cd25e4e79cde006c74deff1c7cdc27830393"
+  },
+  {
+    "profile": "new9a",
+    "source_manifest_sha256": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+    "typecheck_attempt": "004-new9a-instrumented",
+    "source_frozen_after_typecheck": true,
+    "registered_changes": [
+      "common visibility-only two files",
+      "diagnostic overlay proposal-v5, no original physics/content changes"
+    ],
+    "lock_sha256": "12991d24a4eb8fae835912309ed0d8849accc49db40364747f9c64b02aeeb47c"
+  }
+]

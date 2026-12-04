@@ -1,0 +1,37 @@
+{
+  "operation": "pure-tests",
+  "label": "old3732",
+  "started_utc": "2026-12-04T09:28:53.327641+00:00",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "test",
+    "--locked",
+    "-p",
+    "rr_core",
+    "-p",
+    "rr_content",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732",
+  "build_jobs": 1,
+  "recorded_flags": {
+    "RUSTFLAGS": "-C target-cpu=x86-64",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "runner_sha256": "f451a5c8620730f34150b5036dc42e5c7ef242afe54bebbb57b4872f3802699d",
+  "archive_receipt_sha256": "adf225e59e745bc427559f78a95ec158a3998466c127d76baa36a97db8376a81",
+  "source_manifest_sha256_before": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+  "status": "passed",
+  "native_or_lab_launched": false,
+  "cargo_pid": 3203309,
+  "exit_code": 0,
+  "wall_seconds": 96.82051578501705,
+  "source_manifest_sha256_after": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T09:30:39.187380+00:00"
+}

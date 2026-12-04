@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-04T11:57:21.053898+00:00",
+  "authorization": "Parent approved exact pending-body sort patch6c6858 before candidate preparation",
+  "scope": "Only collect/sort actual Entity.index_u32()/iterate pending body registrations",
+  "base_profile": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart",
+  "base_source_sha256": "47b8c75691c80078a4769c5c1691532a3576d310435dce9840c7822e9ce99007",
+  "base_binary_sha256": "670445c69b07c6496166b542395e499c50024a13bcac380b5186b974c8e828a6",
+  "candidate": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-c-body-order",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-c-body-order",
+  "patch_sha256": "6c6858c8a2f4d81e7d1bd4ad437a361e24e1fac61f4dea033d723bc3e75b8655",
+  "runner_sha256": "c631e3f1a9d8126dfcebf71be45401cdd44901218dcdf1674747348d30103604",
+  "baseline_effects": "Global canonical order may change BOTH rigs; report all baseline/awake/angular metrics, no bitidentity promise",
+  "old_archetype_order_identity_claim": false,
+  "no_ccd_dirty_tree_collider_joint_sort_numeric_settings_change": true,
+  "native_gpu_or_performance_allowed": false
+}

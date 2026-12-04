@@ -1,0 +1,276 @@
+{
+  "status": "QUALIFIED_SELECTED_LAB_SDK_REFERENCE_ONLY",
+  "compile_command": [
+    "rustup",
+    "run",
+    "1.97.1",
+    "rustc",
+    "--edition=2021",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current_main_lab_probe.rs",
+    "--crate-name",
+    "actual_main_sdk_lab",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=1",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps",
+    "--extern",
+    "road_dash=/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libroad_dash-98347b213f2ad722.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/lab-calibration/probe"
+  ],
+  "root_rlib_sha256": "bfd2e3fbdc85391dd0473d9ffe8430561b19b5ab3465232022c2cdf3c3b72bfb",
+  "probe_source_sha256": "522a3d09a56e7504126425f84448e69b608e9ea865f8b23e8934cbc4cf3c88fe",
+  "root_target_writes": false,
+  "root_Cargo": false,
+  "transitive_dependencies": "resolved by rustc from the actual root rlib metadata, not guessed external crate versions",
+  "compile_exit_code": 0,
+  "compile_wall_seconds": 1.4696387829026207,
+  "probe_binary_sha256": "4710a4107ab27c6ae439f560f38d0caae44eeb7270b614ca35778fe721a4d59b",
+  "run": {
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/lab-calibration/probe",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/current-main-sdk-reference/lab-calibration/actual-current-sdk-lab.json"
+    ],
+    "pid": 3319251,
+    "exit_code": 0,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "wall_seconds": 13.840131374890916,
+    "log_sha256": "3b70172d35274d626bbc8cba91f37dacacec29cfd37d6cc7df4b13d78651321e"
+  },
+  "root_rlib_unchanged": true,
+  "actual_report_sha256": "6f8aecf623ffd91e23936d07af449c3ad76f22f73b2fee9674b737c41b1f2ac1",
+  "comparisons": {
+    "ungated": {
+      "D0_report_sha256": "160daa8db8923f5528148156ae32f3bce3f683a554b4783dea958f981a8aa6ec",
+      "same18row_keys": true,
+      "rows": [
+        {
+          "scenario": "drop",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "drop",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "limb_force",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "limb_force",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "torso_push",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "torso_push",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "hinge_stress",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "hinge_stress",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_low",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_low",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "road_tumble",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "road_tumble",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "static_wall",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "static_wall",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "fifteen_crashes",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "fifteen_crashes",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        }
+      ]
+    },
+    "gated": {
+      "D0_report_sha256": "87fef9fc4eb9b38fe4115a6ba4542bdfc5b04d13bf989524a3ec94ad7c1597c9",
+      "same18row_keys": true,
+      "rows": [
+        {
+          "scenario": "drop",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "drop",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "limb_force",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "limb_force",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "torso_push",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "torso_push",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "hinge_stress",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "hinge_stress",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_low",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_low",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "road_tumble",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "road_tumble",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "static_wall",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "static_wall",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "fifteen_crashes",
+          "mode": "baseline",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        },
+        {
+          "scenario": "fifteen_crashes",
+          "mode": "biomechanical",
+          "all_non_timing_fields_exact": true,
+          "differences": {}
+        }
+      ]
+    }
+  },
+  "whole_game_native_gpu_or_performance_equivalence_claim": false
+}

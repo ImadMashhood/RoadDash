@@ -1,0 +1,5569 @@
+{
+  "scope": "derived unchanged original failed cases, never a new baseline native run; only original recorded fields, exclude absolute tick only",
+  "cases": {
+    "120": {
+      "original_raw_case": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.case.json",
+      "original_raw_case_sha256": "ece7aa0c62dd9031c6022858ffb666a6ebc7337ab9a8d79e70ed40f6a4b7927c",
+      "first_genuine_landing_active_tick": 75,
+      "original_fixed_rows_1through75": [
+        {
+          "active_tick": 1,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": false,
+            "throttle_amount": 0.0
+          },
+          "elapsed_ticks": 1,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0003860187716782093,
+          "position": [
+            -542.833740234375,
+            3.9632153511047363,
+            1064.4981689453125
+          ],
+          "progress": 1200.3001708984375,
+          "recovery": "Riding",
+          "speed": 17.98512077331543,
+          "tick": 55,
+          "velocity": [
+            -5.640695571899414,
+            6.186700820922852,
+            17.077678680419922
+          ]
+        },
+        {
+          "active_tick": 2,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 2,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0008299931650981307,
+          "position": [
+            -542.927490234375,
+            4.064849853515625,
+            1064.7833251953125
+          ],
+          "progress": 1200.6004638671875,
+          "recovery": "Riding",
+          "speed": 17.97372817993164,
+          "tick": 56,
+          "velocity": [
+            -5.637122631072998,
+            6.019321441650391,
+            17.06686019897461
+          ]
+        },
+        {
+          "active_tick": 3,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 3,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.001273967558518052,
+          "position": [
+            -543.021240234375,
+            4.163695812225342,
+            1065.0684814453125
+          ],
+          "progress": 1200.900634765625,
+          "recovery": "Riding",
+          "speed": 17.96234130859375,
+          "tick": 57,
+          "velocity": [
+            -5.6335577964782715,
+            5.852043628692627,
+            17.056047439575195
+          ]
+        },
+        {
+          "active_tick": 4,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 4,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0013319231802597642,
+          "position": [
+            -543.114990234375,
+            4.259754657745361,
+            1065.3526611328125
+          ],
+          "progress": 1201.199951171875,
+          "recovery": "Riding",
+          "speed": 17.95098876953125,
+          "tick": 58,
+          "velocity": [
+            -5.629994869232178,
+            5.684875011444092,
+            17.04526710510254
+          ]
+        },
+        {
+          "active_tick": 5,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 5,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0007720328867435455,
+          "position": [
+            -543.208740234375,
+            4.353028297424316,
+            1065.6358642578125
+          ],
+          "progress": 1201.4984130859375,
+          "recovery": "Riding",
+          "speed": 17.939640045166016,
+          "tick": 59,
+          "velocity": [
+            -5.6264328956604,
+            5.517815589904785,
+            17.03449249267578
+          ]
+        },
+        {
+          "active_tick": 6,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 6,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.0,
+          "position": [
+            -543.302490234375,
+            4.443518161773682,
+            1065.9190673828125
+          ],
+          "progress": 1201.7967529296875,
+          "recovery": "Riding",
+          "speed": 17.928295135498047,
+          "tick": 60,
+          "velocity": [
+            -5.622879505157471,
+            5.350857734680176,
+            17.023719787597656
+          ]
+        },
+        {
+          "active_tick": 7,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 7,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.000656057964079082,
+          "position": [
+            -543.396240234375,
+            4.531226634979248,
+            1066.2022705078125
+          ],
+          "progress": 1202.0950927734375,
+          "recovery": "Riding",
+          "speed": 17.916955947875977,
+          "tick": 61,
+          "velocity": [
+            -5.619327545166016,
+            5.184008598327637,
+            17.012950897216797
+          ]
+        },
+        {
+          "active_tick": 8,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 8,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.0013320117723196745,
+          "position": [
+            -543.489990234375,
+            4.616154193878174,
+            1066.4854736328125
+          ],
+          "progress": 1202.3934326171875,
+          "recovery": "Riding",
+          "speed": 17.905649185180664,
+          "tick": 62,
+          "velocity": [
+            -5.615776538848877,
+            5.017268657684326,
+            17.002216339111328
+          ]
+        },
+        {
+          "active_tick": 9,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 9,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.0023740981705486774,
+          "position": [
+            -543.583740234375,
+            4.698303699493408,
+            1066.7686767578125
+          ],
+          "progress": 1202.69189453125,
+          "recovery": "Riding",
+          "speed": 17.89434814453125,
+          "tick": 63,
+          "velocity": [
+            -5.612226963043213,
+            4.850629806518555,
+            16.991485595703125
+          ]
+        },
+        {
+          "active_tick": 10,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 10,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.003648179117590189,
+          "position": [
+            -543.677490234375,
+            4.777676105499268,
+            1067.0518798828125
+          ],
+          "progress": 1202.990234375,
+          "recovery": "Riding",
+          "speed": 17.8830509185791,
+          "tick": 64,
+          "velocity": [
+            -5.6086859703063965,
+            4.684100151062012,
+            16.980758666992188
+          ]
+        },
+        {
+          "active_tick": 11,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 11,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.0048441034741699696,
+          "position": [
+            -543.771240234375,
+            4.854275226593018,
+            1067.3350830078125
+          ],
+          "progress": 1203.28857421875,
+          "recovery": "Riding",
+          "speed": 17.87175750732422,
+          "tick": 65,
+          "velocity": [
+            -5.6051459312438965,
+            4.517679214477539,
+            16.970033645629883
+          ]
+        },
+        {
+          "active_tick": 12,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 12,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.006022277288138866,
+          "position": [
+            -543.864990234375,
+            4.9281005859375,
+            1067.6182861328125
+          ],
+          "progress": 1203.5869140625,
+          "recovery": "Riding",
+          "speed": 17.860469818115234,
+          "tick": 66,
+          "velocity": [
+            -5.601607799530029,
+            4.351359844207764,
+            16.959314346313477
+          ]
+        },
+        {
+          "active_tick": 13,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 13,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.007566369138658047,
+          "position": [
+            -543.958740234375,
+            4.999155044555664,
+            1067.9014892578125
+          ],
+          "progress": 1203.8853759765625,
+          "recovery": "Riding",
+          "speed": 17.849210739135742,
+          "tick": 67,
+          "velocity": [
+            -5.5980706214904785,
+            4.185149192810059,
+            16.948625564575195
+          ]
+        },
+        {
+          "active_tick": 14,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 14,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.00905235018581152,
+          "position": [
+            -544.05224609375,
+            5.067440509796143,
+            1068.1846923828125
+          ],
+          "progress": 1204.18359375,
+          "recovery": "Riding",
+          "speed": 17.837961196899414,
+          "tick": 68,
+          "velocity": [
+            -5.594542026519775,
+            4.019047260284424,
+            16.937944412231445
+          ]
+        },
+        {
+          "active_tick": 15,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 15,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.01009426824748516,
+          "position": [
+            -544.14501953125,
+            5.132957935333252,
+            1068.467041015625
+          ],
+          "progress": 1204.48095703125,
+          "recovery": "Riding",
+          "speed": 17.82671356201172,
+          "tick": 69,
+          "velocity": [
+            -5.591014862060547,
+            3.853046417236328,
+            16.927263259887695
+          ]
+        },
+        {
+          "active_tick": 16,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 16,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.011426452547311783,
+          "position": [
+            -544.2377319335938,
+            5.195709705352783,
+            1068.748291015625
+          ],
+          "progress": 1204.777099609375,
+          "recovery": "Riding",
+          "speed": 17.815471649169922,
+          "tick": 70,
+          "velocity": [
+            -5.587488651275635,
+            3.687150478363037,
+            16.916589736938477
+          ]
+        },
+        {
+          "active_tick": 17,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 17,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.012932932004332542,
+          "position": [
+            -544.3305053710938,
+            5.255698204040527,
+            1069.029541015625
+          ],
+          "progress": 1205.0733642578125,
+          "recovery": "Riding",
+          "speed": 17.80423355102539,
+          "tick": 71,
+          "velocity": [
+            -5.5839715003967285,
+            3.521359443664551,
+            16.905916213989258
+          ]
+        },
+        {
+          "active_tick": 18,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 18,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.014862945303320885,
+          "position": [
+            -544.4232788085938,
+            5.312924385070801,
+            1069.310791015625
+          ],
+          "progress": 1205.36962890625,
+          "recovery": "Riding",
+          "speed": 17.79302978515625,
+          "tick": 72,
+          "velocity": [
+            -5.580455303192139,
+            3.3556771278381348,
+            16.895278930664062
+          ]
+        },
+        {
+          "active_tick": 19,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 19,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.01673487201333046,
+          "position": [
+            -544.5160522460938,
+            5.367388725280762,
+            1069.592041015625
+          ],
+          "progress": 1205.665771484375,
+          "recovery": "Riding",
+          "speed": 17.781829833984375,
+          "tick": 73,
+          "velocity": [
+            -5.576940059661865,
+            3.1900997161865234,
+            16.8846435546875
+          ]
+        },
+        {
+          "active_tick": 20,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 20,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.018664885312318802,
+          "position": [
+            -544.6088256835938,
+            5.419094562530518,
+            1069.873291015625
+          ],
+          "progress": 1205.9620361328125,
+          "recovery": "Riding",
+          "speed": 17.770633697509766,
+          "tick": 74,
+          "velocity": [
+            -5.573426723480225,
+            3.0246267318725586,
+            16.874013900756836
+          ]
+        },
+        {
+          "active_tick": 21,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 21,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.020615655928850174,
+          "position": [
+            -544.7015991210938,
+            5.468043804168701,
+            1070.154541015625
+          ],
+          "progress": 1206.2581787109375,
+          "recovery": "Riding",
+          "speed": 17.759443283081055,
+          "tick": 75,
+          "velocity": [
+            -5.569921493530273,
+            2.8592586517333984,
+            16.863386154174805
+          ]
+        },
+        {
+          "active_tick": 22,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 22,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363147497177124,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.023085150867700577,
+          "position": [
+            -544.7943725585938,
+            5.514236927032471,
+            1070.435791015625
+          ],
+          "progress": 1206.554443359375,
+          "recovery": "Riding",
+          "speed": 17.74825668334961,
+          "tick": 76,
+          "velocity": [
+            -5.566417694091797,
+            2.6939949989318848,
+            16.85276222229004
+          ]
+        },
+        {
+          "active_tick": 23,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 23,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363147497177124,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.02545924112200737,
+          "position": [
+            -544.8871459960938,
+            5.557676315307617,
+            1070.717041015625
+          ],
+          "progress": 1206.8505859375,
+          "recovery": "Riding",
+          "speed": 17.737102508544922,
+          "tick": 77,
+          "velocity": [
+            -5.562914848327637,
+            2.528836250305176,
+            16.842172622680664
+          ]
+        },
+        {
+          "active_tick": 24,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 24,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.027891449630260468,
+          "position": [
+            -544.9799194335938,
+            5.598364353179932,
+            1070.998291015625
+          ],
+          "progress": 1207.146728515625,
+          "recovery": "Riding",
+          "speed": 17.725950241088867,
+          "tick": 78,
+          "velocity": [
+            -5.559412956237793,
+            2.3637783527374268,
+            16.831584930419922
+          ]
+        },
+        {
+          "active_tick": 25,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 25,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.030323658138513565,
+          "position": [
+            -545.0726928710938,
+            5.636301517486572,
+            1071.279541015625
+          ],
+          "progress": 1207.4429931640625,
+          "recovery": "Riding",
+          "speed": 17.714807510375977,
+          "tick": 79,
+          "velocity": [
+            -5.555920600891113,
+            2.198824882507324,
+            16.821002960205078
+          ]
+        },
+        {
+          "active_tick": 26,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 26,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.033432550728321075,
+          "position": [
+            -545.1654663085938,
+            5.671492099761963,
+            1071.559814453125
+          ],
+          "progress": 1207.7381591796875,
+          "recovery": "Riding",
+          "speed": 17.70366668701172,
+          "tick": 80,
+          "velocity": [
+            -5.552428722381592,
+            2.0339760780334473,
+            16.810422897338867
+          ]
+        },
+        {
+          "active_tick": 27,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 27,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.03696458786725998,
+          "position": [
+            -545.2582397460938,
+            5.703935146331787,
+            1071.8392333984375
+          ],
+          "progress": 1208.0325927734375,
+          "recovery": "Riding",
+          "speed": 17.692529678344727,
+          "tick": 81,
+          "velocity": [
+            -5.548938274383545,
+            1.8692318201065063,
+            16.799848556518555
+          ]
+        },
+        {
+          "active_tick": 28,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 28,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.04043847694993019,
+          "position": [
+            -545.3510131835938,
+            5.733633518218994,
+            1072.1185302734375
+          ],
+          "progress": 1208.3270263671875,
+          "recovery": "Riding",
+          "speed": 17.681427001953125,
+          "tick": 82,
+          "velocity": [
+            -5.545456886291504,
+            1.704591989517212,
+            16.789304733276367
+          ]
+        },
+        {
+          "active_tick": 29,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 29,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.04397051781415939,
+          "position": [
+            -545.4437866210938,
+            5.760587692260742,
+            1072.3978271484375
+          ],
+          "progress": 1208.621337890625,
+          "recovery": "Riding",
+          "speed": 17.670330047607422,
+          "tick": 83,
+          "velocity": [
+            -5.541975975036621,
+            1.540056586265564,
+            16.77876853942871
+          ]
+        },
+        {
+          "active_tick": 30,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 30,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.04775632545351982,
+          "position": [
+            -545.5365600585938,
+            5.784801006317139,
+            1072.6771240234375
+          ],
+          "progress": 1208.91552734375,
+          "recovery": "Riding",
+          "speed": 17.65923500061035,
+          "tick": 84,
+          "velocity": [
+            -5.538496971130371,
+            1.3756237030029297,
+            16.768232345581055
+          ]
+        },
+        {
+          "active_tick": 31,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 31,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.051346492022275925,
+          "position": [
+            -545.6288452148438,
+            5.806273937225342,
+            1072.9564208984375
+          ],
+          "progress": 1209.209716796875,
+          "recovery": "Riding",
+          "speed": 17.64814567565918,
+          "tick": 85,
+          "velocity": [
+            -5.5350189208984375,
+            1.211295247077942,
+            16.757701873779297
+          ]
+        },
+        {
+          "active_tick": 32,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 32,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.05449249967932701,
+          "position": [
+            -545.7206420898438,
+            5.825009346008301,
+            1073.2357177734375
+          ],
+          "progress": 1209.5037841796875,
+          "recovery": "Riding",
+          "speed": 17.63705825805664,
+          "tick": 86,
+          "velocity": [
+            -5.531549453735352,
+            1.0470691919326782,
+            16.747173309326172
+          ]
+        },
+        {
+          "active_tick": 33,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 33,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.05754344165325165,
+          "position": [
+            -545.8124389648438,
+            5.841008186340332,
+            1073.5150146484375
+          ],
+          "progress": 1209.7978515625,
+          "recovery": "Riding",
+          "speed": 17.626008987426758,
+          "tick": 87,
+          "velocity": [
+            -5.52808141708374,
+            0.882946789264679,
+            16.73668098449707
+          ]
+        },
+        {
+          "active_tick": 34,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 34,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06092225760221481,
+          "position": [
+            -545.9042358398438,
+            5.854272842407227,
+            1073.7943115234375
+          ],
+          "progress": 1210.091796875,
+          "recovery": "Riding",
+          "speed": 17.614959716796875,
+          "tick": 88,
+          "velocity": [
+            -5.524613857269287,
+            0.7189274430274963,
+            16.7261905670166
+          ]
+        },
+        {
+          "active_tick": 35,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 35,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06451239436864853,
+          "position": [
+            -545.9960327148438,
+            5.864804267883301,
+            1074.0736083984375
+          ],
+          "progress": 1210.3858642578125,
+          "recovery": "Riding",
+          "speed": 17.603914260864258,
+          "tick": 89,
+          "velocity": [
+            -5.521148204803467,
+            0.5550103783607483,
+            16.7157039642334
+          ]
+        },
+        {
+          "active_tick": 36,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 36,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06810253113508224,
+          "position": [
+            -546.0878295898438,
+            5.872604846954346,
+            1074.35302734375
+          ],
+          "progress": 1210.679931640625,
+          "recovery": "Riding",
+          "speed": 17.592878341674805,
+          "tick": 90,
+          "velocity": [
+            -5.517691135406494,
+            0.3911965787410736,
+            16.70522117614746
+          ]
+        },
+        {
+          "active_tick": 37,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 37,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.07192552089691162,
+          "position": [
+            -546.1796264648438,
+            5.8776750564575195,
+            1074.631591796875
+          ],
+          "progress": 1210.9732666015625,
+          "recovery": "Riding",
+          "speed": 17.58184242248535,
+          "tick": 91,
+          "velocity": [
+            -5.514235019683838,
+            0.2274855375289917,
+            16.694740295410156
+          ]
+        },
+        {
+          "active_tick": 38,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 38,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.07621447741985321,
+          "position": [
+            -546.2714233398438,
+            5.880019187927246,
+            1074.908935546875
+          ],
+          "progress": 1211.265380859375,
+          "recovery": "Riding",
+          "speed": 17.57084083557129,
+          "tick": 92,
+          "velocity": [
+            -5.510780334472656,
+            0.0638771653175354,
+            16.684295654296875
+          ]
+        },
+        {
+          "active_tick": 39,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 39,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.08090418577194214,
+          "position": [
+            -546.3632202148438,
+            5.879636287689209,
+            1075.186279296875
+          ],
+          "progress": 1211.5574951171875,
+          "recovery": "Riding",
+          "speed": 17.55984115600586,
+          "tick": 93,
+          "velocity": [
+            -5.507326602935791,
+            -0.09962877631187439,
+            16.673852920532227
+          ]
+        },
+        {
+          "active_tick": 40,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 40,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.08565215021371841,
+          "position": [
+            -546.4550170898438,
+            5.876529216766357,
+            1075.463623046875
+          ],
+          "progress": 1211.8497314453125,
+          "recovery": "Riding",
+          "speed": 17.548851013183594,
+          "tick": 94,
+          "velocity": [
+            -5.503881931304932,
+            -0.26303231716156006,
+            16.663415908813477
+          ]
+        },
+        {
+          "active_tick": 41,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 41,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.09036363661289215,
+          "position": [
+            -546.5468139648438,
+            5.870699405670166,
+            1075.740966796875
+          ],
+          "progress": 1212.141845703125,
+          "recovery": "Riding",
+          "speed": 17.537860870361328,
+          "tick": 95,
+          "velocity": [
+            -5.500438213348389,
+            -0.4263336658477783,
+            16.652978897094727
+          ]
+        },
+        {
+          "active_tick": 42,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 42,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.09511159360408783,
+          "position": [
+            -546.6386108398438,
+            5.862147808074951,
+            1076.018310546875
+          ],
+          "progress": 1212.4339599609375,
+          "recovery": "Riding",
+          "speed": 17.52687644958496,
+          "tick": 96,
+          "velocity": [
+            -5.496995449066162,
+            -0.5895332098007202,
+            16.642549514770508
+          ]
+        },
+        {
+          "active_tick": 43,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 43,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.10017266124486923,
+          "position": [
+            -546.7304077148438,
+            5.85087776184082,
+            1076.295654296875
+          ],
+          "progress": 1212.7259521484375,
+          "recovery": "Riding",
+          "speed": 17.515926361083984,
+          "tick": 97,
+          "velocity": [
+            -5.493561744689941,
+            -0.7526309490203857,
+            16.632150650024414
+          ]
+        },
+        {
+          "active_tick": 44,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 44,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.10538674890995026,
+          "position": [
+            -546.8222045898438,
+            5.8368916511535645,
+            1076.572998046875
+          ],
+          "progress": 1213.0181884765625,
+          "recovery": "Riding",
+          "speed": 17.504980087280273,
+          "tick": 98,
+          "velocity": [
+            -5.490128993988037,
+            -0.9156266450881958,
+            16.62175750732422
+          ]
+        },
+        {
+          "active_tick": 45,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 45,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.11061513423919678,
+          "position": [
+            -546.9140014648438,
+            5.820188522338867,
+            1076.850341796875
+          ],
+          "progress": 1213.310302734375,
+          "recovery": "Riding",
+          "speed": 17.494037628173828,
+          "tick": 99,
+          "velocity": [
+            -5.486697673797607,
+            -1.07852041721344,
+            16.611366271972656
+          ]
+        },
+        {
+          "active_tick": 46,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.03333333507180214,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 46,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.11577094346284866,
+          "position": [
+            -547.0057983398438,
+            5.800771236419678,
+            1077.1278076171875
+          ],
+          "progress": 1213.6025390625,
+          "recovery": "Riding",
+          "speed": 17.48309898376465,
+          "tick": 100,
+          "velocity": [
+            -5.483267307281494,
+            -1.2413121461868286,
+            16.60097885131836
+          ]
+        },
+        {
+          "active_tick": 47,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.06666667014360428,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 47,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.12127652764320374,
+          "position": [
+            -547.0975952148438,
+            5.7786407470703125,
+            1077.4051513671875
+          ],
+          "progress": 1213.89453125,
+          "recovery": "Riding",
+          "speed": 17.472166061401367,
+          "tick": 101,
+          "velocity": [
+            -5.4798455238342285,
+            -1.4040019512176514,
+            16.590595245361328
+          ]
+        },
+        {
+          "active_tick": 48,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.10000000894069672,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 48,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.12660738825798035,
+          "position": [
+            -547.1889038085938,
+            5.753801345825195,
+            1077.6822509765625
+          ],
+          "progress": 1214.186279296875,
+          "recovery": "Riding",
+          "speed": 17.46126365661621,
+          "tick": 102,
+          "velocity": [
+            -5.4764251708984375,
+            -1.566591739654541,
+            16.580244064331055
+          ]
+        },
+        {
+          "active_tick": 49,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.13333334028720856,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 49,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.13201038539409637,
+          "position": [
+            -547.2797241210938,
+            5.726250648498535,
+            1077.9576416015625
+          ],
+          "progress": 1214.476318359375,
+          "recovery": "Riding",
+          "speed": 17.450368881225586,
+          "tick": 103,
+          "velocity": [
+            -5.473005771636963,
+            -1.7290796041488647,
+            16.56989860534668
+          ]
+        },
+        {
+          "active_tick": 50,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.1666666716337204,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 50,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.13734124600887299,
+          "position": [
+            -547.3705444335938,
+            5.695993900299072,
+            1078.2330322265625
+          ],
+          "progress": 1214.766357421875,
+          "recovery": "Riding",
+          "speed": 17.439472198486328,
+          "tick": 104,
+          "velocity": [
+            -5.469587802886963,
+            -1.8914657831192017,
+            16.559553146362305
+          ]
+        },
+        {
+          "active_tick": 51,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.20000000298023224,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 51,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.1428471952676773,
+          "position": [
+            -547.4613647460938,
+            5.663031101226807,
+            1078.5084228515625
+          ],
+          "progress": 1215.0560302734375,
+          "recovery": "Riding",
+          "speed": 17.428586959838867,
+          "tick": 105,
+          "velocity": [
+            -5.4661784172058105,
+            -2.053751230239868,
+            16.54921531677246
+          ]
+        },
+        {
+          "active_tick": 52,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.23333333432674408,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 52,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.14877507090568542,
+          "position": [
+            -547.5521850585938,
+            5.627364158630371,
+            1078.7838134765625
+          ],
+          "progress": 1215.3460693359375,
+          "recovery": "Riding",
+          "speed": 17.417701721191406,
+          "tick": 106,
+          "velocity": [
+            -5.462769985198975,
+            -2.215935707092285,
+            16.538877487182617
+          ]
+        },
+        {
+          "active_tick": 53,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.2666666805744171,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 53,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.15470291674137115,
+          "position": [
+            -547.6430053710938,
+            5.588995456695557,
+            1079.0592041015625
+          ],
+          "progress": 1215.635986328125,
+          "recovery": "Riding",
+          "speed": 17.40685272216797,
+          "tick": 107,
+          "velocity": [
+            -5.459362983703613,
+            -2.3780202865600586,
+            16.52857780456543
+          ]
+        },
+        {
+          "active_tick": 54,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.30000001192092896,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 54,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.16057243943214417,
+          "position": [
+            -547.7338256835938,
+            5.547924995422363,
+            1079.3345947265625
+          ],
+          "progress": 1215.926025390625,
+          "recovery": "Riding",
+          "speed": 17.39600372314453,
+          "tick": 108,
+          "velocity": [
+            -5.45595645904541,
+            -2.5400052070617676,
+            16.518278121948242
+          ]
+        },
+        {
+          "active_tick": 55,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.3333333432674408,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 55,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.1665002852678299,
+          "position": [
+            -547.8246459960938,
+            5.504156112670898,
+            1079.6099853515625
+          ],
+          "progress": 1216.2159423828125,
+          "recovery": "Riding",
+          "speed": 17.385164260864258,
+          "tick": 109,
+          "velocity": [
+            -5.452559471130371,
+            -2.7018866539001465,
+            16.507984161376953
+          ]
+        },
+        {
+          "active_tick": 56,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.36666667461395264,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 56,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.17289510369300842,
+          "position": [
+            -547.9154663085938,
+            5.45768928527832,
+            1079.8853759765625
+          ],
+          "progress": 1216.505615234375,
+          "recovery": "Riding",
+          "speed": 17.374326705932617,
+          "tick": 110,
+          "velocity": [
+            -5.449163436889648,
+            -2.8636679649353027,
+            16.497692108154297
+          ]
+        },
+        {
+          "active_tick": 57,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.4000000059604645,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 57,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.17923162877559662,
+          "position": [
+            -548.0062866210938,
+            5.40852689743042,
+            1080.160888671875
+          ],
+          "progress": 1216.7957763671875,
+          "recovery": "Riding",
+          "speed": 17.363492965698242,
+          "tick": 111,
+          "velocity": [
+            -5.445768356323242,
+            -3.0253500938415527,
+            16.487403869628906
+          ]
+        },
+        {
+          "active_tick": 58,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.4333333373069763,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 58,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.18563945591449738,
+          "position": [
+            -548.0971069335938,
+            5.35667085647583,
+            1080.436279296875
+          ],
+          "progress": 1217.085693359375,
+          "recovery": "Riding",
+          "speed": 17.352691650390625,
+          "tick": 112,
+          "velocity": [
+            -5.4423747062683105,
+            -3.18693208694458,
+            16.477149963378906
+          ]
+        },
+        {
+          "active_tick": 59,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.46666666865348816,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 59,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.19210566580295563,
+          "position": [
+            -548.1879272460938,
+            5.302122116088867,
+            1080.711669921875
+          ],
+          "progress": 1217.375732421875,
+          "recovery": "Riding",
+          "speed": 17.341896057128906,
+          "tick": 113,
+          "velocity": [
+            -5.438989162445068,
+            -3.348414897918701,
+            16.46689796447754
+          ]
+        },
+        {
+          "active_tick": 60,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 60,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.1992013305425644,
+          "position": [
+            -548.2787475585938,
+            5.244884014129639,
+            1080.985595703125
+          ],
+          "progress": 1217.6639404296875,
+          "recovery": "Riding",
+          "speed": 17.331104278564453,
+          "tick": 114,
+          "velocity": [
+            -5.435605525970459,
+            -3.5097978115081787,
+            16.45665168762207
+          ]
+        },
+        {
+          "active_tick": 61,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5333333611488342,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 61,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2066727876663208,
+          "position": [
+            -548.3695678710938,
+            5.184955596923828,
+            1081.259033203125
+          ],
+          "progress": 1217.9520263671875,
+          "recovery": "Riding",
+          "speed": 17.320314407348633,
+          "tick": 115,
+          "velocity": [
+            -5.432222366333008,
+            -3.671081304550171,
+            16.4464054107666
+          ]
+        },
+        {
+          "active_tick": 62,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5666667222976685,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 62,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.2141442447900772,
+          "position": [
+            -548.4603881835938,
+            5.122341156005859,
+            1081.532470703125
+          ],
+          "progress": 1218.2401123046875,
+          "recovery": "Riding",
+          "speed": 17.309532165527344,
+          "tick": 116,
+          "velocity": [
+            -5.428840637207031,
+            -3.832265615463257,
+            16.436166763305664
+          ]
+        },
+        {
+          "active_tick": 63,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6000000834465027,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 63,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.2216740995645523,
+          "position": [
+            -548.5512084960938,
+            5.057041645050049,
+            1081.805908203125
+          ],
+          "progress": 1218.5281982421875,
+          "recovery": "Riding",
+          "speed": 17.29878044128418,
+          "tick": 117,
+          "velocity": [
+            -5.4254679679870605,
+            -3.99334979057312,
+            16.42595863342285
+          ]
+        },
+        {
+          "active_tick": 64,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6333334445953369,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 64,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.22917933762073517,
+          "position": [
+            -548.6420288085938,
+            4.98905611038208,
+            1082.079345703125
+          ],
+          "progress": 1218.81591796875,
+          "recovery": "Riding",
+          "speed": 17.288034439086914,
+          "tick": 118,
+          "velocity": [
+            -5.422095775604248,
+            -4.154331207275391,
+            16.415756225585938
+          ]
+        },
+        {
+          "active_tick": 65,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6666668057441711,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 65,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.23697814345359802,
+          "position": [
+            -548.7326049804688,
+            4.918389320373535,
+            1082.352783203125
+          ],
+          "progress": 1219.1038818359375,
+          "recovery": "Riding",
+          "speed": 17.277292251586914,
+          "tick": 119,
+          "velocity": [
+            -5.418725490570068,
+            -4.315213203430176,
+            16.405555725097656
+          ]
+        },
+        {
+          "active_tick": 66,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7000001668930054,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 66,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.24412211775779724,
+          "position": [
+            -548.8224487304688,
+            4.845041275024414,
+            1082.626220703125
+          ],
+          "progress": 1219.3917236328125,
+          "recovery": "Riding",
+          "speed": 17.26655387878418,
+          "tick": 120,
+          "velocity": [
+            -5.415355682373047,
+            -4.475996017456055,
+            16.39535903930664
+          ]
+        },
+        {
+          "active_tick": 67,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7333335280418396,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 67,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.25117242336273193,
+          "position": [
+            -548.9122924804688,
+            4.769014358520508,
+            1082.899658203125
+          ],
+          "progress": 1219.679443359375,
+          "recovery": "Riding",
+          "speed": 17.255821228027344,
+          "tick": 121,
+          "velocity": [
+            -5.411994934082031,
+            -4.636679649353027,
+            16.38516616821289
+          ]
+        },
+        {
+          "active_tick": 68,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7666668891906738,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 68,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.25816425681114197,
+          "position": [
+            -549.0021362304688,
+            4.690310955047607,
+            1083.173095703125
+          ],
+          "progress": 1219.96728515625,
+          "recovery": "Riding",
+          "speed": 17.245119094848633,
+          "tick": 122,
+          "velocity": [
+            -5.408635139465332,
+            -4.797264099121094,
+            16.3750057220459
+          ]
+        },
+        {
+          "active_tick": 69,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8000002503395081,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 69,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.265764057636261,
+          "position": [
+            -549.0919799804688,
+            4.608931064605713,
+            1083.446533203125
+          ],
+          "progress": 1220.2545166015625,
+          "recovery": "Riding",
+          "speed": 17.234424591064453,
+          "tick": 123,
+          "velocity": [
+            -5.405276298522949,
+            -4.957756996154785,
+            16.364850997924805
+          ]
+        },
+        {
+          "active_tick": 70,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8333336114883423,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 70,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2732938230037689,
+          "position": [
+            -549.1818237304688,
+            4.524876594543457,
+            1083.7200927734375
+          ],
+          "progress": 1220.54248046875,
+          "recovery": "Riding",
+          "speed": 17.22372817993164,
+          "tick": 124,
+          "velocity": [
+            -5.401918888092041,
+            -5.11815071105957,
+            16.35469627380371
+          ]
+        },
+        {
+          "active_tick": 71,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8666669726371765,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 71,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2810575067996979,
+          "position": [
+            -549.2716674804688,
+            4.438150405883789,
+            1083.9930419921875
+          ],
+          "progress": 1220.829833984375,
+          "recovery": "Riding",
+          "speed": 17.213043212890625,
+          "tick": 125,
+          "velocity": [
+            -5.3985700607299805,
+            -5.278445243835449,
+            16.34454917907715
+          ]
+        },
+        {
+          "active_tick": 72,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.9000003337860107,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 72,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.28920695185661316,
+          "position": [
+            -549.3615112304688,
+            4.348752975463867,
+            1084.2645263671875
+          ],
+          "progress": 1221.11572265625,
+          "recovery": "Riding",
+          "speed": 17.20235824584961,
+          "tick": 126,
+          "velocity": [
+            -5.3952226638793945,
+            -5.438640594482422,
+            16.334402084350586
+          ]
+        },
+        {
+          "active_tick": 73,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.933333694934845,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 73,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2975676655769348,
+          "position": [
+            -549.4513549804688,
+            4.256686687469482,
+            1084.5360107421875
+          ],
+          "progress": 1221.401123046875,
+          "recovery": "Riding",
+          "speed": 17.191707611083984,
+          "tick": 127,
+          "velocity": [
+            -5.391876220703125,
+            -5.598736763000488,
+            16.324291229248047
+          ]
+        },
+        {
+          "active_tick": 74,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.9666670560836792,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 74,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.30621999502182007,
+          "position": [
+            -549.5411376953125,
+            4.161952972412109,
+            1084.8074951171875
+          ],
+          "progress": 1221.68701171875,
+          "recovery": "Riding",
+          "speed": 17.181062698364258,
+          "tick": 128,
+          "velocity": [
+            -5.388538360595703,
+            -5.758733749389648,
+            16.31418228149414
+          ]
+        },
+        {
+          "active_tick": 75,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -1.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 75,
+          "grounded": true,
+          "grounded_pair": [
+            true,
+            true
+          ],
+          "heading": [
+            -0.31233811378479004,
+            0.0,
+            0.9499709010124207
+          ],
+          "lane": 0.311972439289093,
+          "position": [
+            -549.6286010742188,
+            4.071786880493164,
+            1085.0809326171875
+          ],
+          "progress": 1221.9739990234375,
+          "recovery": "Riding",
+          "speed": 17.284908294677734,
+          "tick": 129,
+          "velocity": [
+            -5.130402565002441,
+            -5.101288318634033,
+            16.505970001220703
+          ]
+        }
+      ]
+    },
+    "144": {
+      "original_raw_case": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json.case.json",
+      "original_raw_case_sha256": "7c0d04392f0d2b080d8d6455c722e0e675f4d07b9c4f457c5229b83e187637b1",
+      "first_genuine_landing_active_tick": 75,
+      "original_fixed_rows_1through75": [
+        {
+          "active_tick": 1,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": false,
+            "throttle_amount": 0.0
+          },
+          "elapsed_ticks": 1,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0003860187716782093,
+          "position": [
+            -542.833740234375,
+            3.9632153511047363,
+            1064.4981689453125
+          ],
+          "progress": 1200.3001708984375,
+          "recovery": "Riding",
+          "speed": 17.98512077331543,
+          "tick": 44,
+          "velocity": [
+            -5.640695571899414,
+            6.186700820922852,
+            17.077678680419922
+          ]
+        },
+        {
+          "active_tick": 2,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 2,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0008299931650981307,
+          "position": [
+            -542.927490234375,
+            4.064849853515625,
+            1064.7833251953125
+          ],
+          "progress": 1200.6004638671875,
+          "recovery": "Riding",
+          "speed": 17.97372817993164,
+          "tick": 45,
+          "velocity": [
+            -5.637122631072998,
+            6.019321441650391,
+            17.06686019897461
+          ]
+        },
+        {
+          "active_tick": 3,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 3,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.001273967558518052,
+          "position": [
+            -543.021240234375,
+            4.163695812225342,
+            1065.0684814453125
+          ],
+          "progress": 1200.900634765625,
+          "recovery": "Riding",
+          "speed": 17.96234130859375,
+          "tick": 46,
+          "velocity": [
+            -5.6335577964782715,
+            5.852043628692627,
+            17.056047439575195
+          ]
+        },
+        {
+          "active_tick": 4,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 4,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0013319231802597642,
+          "position": [
+            -543.114990234375,
+            4.259754657745361,
+            1065.3526611328125
+          ],
+          "progress": 1201.199951171875,
+          "recovery": "Riding",
+          "speed": 17.95098876953125,
+          "tick": 47,
+          "velocity": [
+            -5.629994869232178,
+            5.684875011444092,
+            17.04526710510254
+          ]
+        },
+        {
+          "active_tick": 5,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 5,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": -0.0007720328867435455,
+          "position": [
+            -543.208740234375,
+            4.353028297424316,
+            1065.6358642578125
+          ],
+          "progress": 1201.4984130859375,
+          "recovery": "Riding",
+          "speed": 17.939640045166016,
+          "tick": 48,
+          "velocity": [
+            -5.6264328956604,
+            5.517815589904785,
+            17.03449249267578
+          ]
+        },
+        {
+          "active_tick": 6,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 6,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.0,
+          "position": [
+            -543.302490234375,
+            4.443518161773682,
+            1065.9190673828125
+          ],
+          "progress": 1201.7967529296875,
+          "recovery": "Riding",
+          "speed": 17.928295135498047,
+          "tick": 49,
+          "velocity": [
+            -5.622879505157471,
+            5.350857734680176,
+            17.023719787597656
+          ]
+        },
+        {
+          "active_tick": 7,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 7,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.000656057964079082,
+          "position": [
+            -543.396240234375,
+            4.531226634979248,
+            1066.2022705078125
+          ],
+          "progress": 1202.0950927734375,
+          "recovery": "Riding",
+          "speed": 17.916955947875977,
+          "tick": 50,
+          "velocity": [
+            -5.619327545166016,
+            5.184008598327637,
+            17.012950897216797
+          ]
+        },
+        {
+          "active_tick": 8,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 8,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.0013320117723196745,
+          "position": [
+            -543.489990234375,
+            4.616154193878174,
+            1066.4854736328125
+          ],
+          "progress": 1202.3934326171875,
+          "recovery": "Riding",
+          "speed": 17.905649185180664,
+          "tick": 51,
+          "velocity": [
+            -5.615776538848877,
+            5.017268657684326,
+            17.002216339111328
+          ]
+        },
+        {
+          "active_tick": 9,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 9,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136312961578369,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.0023740981705486774,
+          "position": [
+            -543.583740234375,
+            4.698303699493408,
+            1066.7686767578125
+          ],
+          "progress": 1202.69189453125,
+          "recovery": "Riding",
+          "speed": 17.89434814453125,
+          "tick": 52,
+          "velocity": [
+            -5.612226963043213,
+            4.850629806518555,
+            16.991485595703125
+          ]
+        },
+        {
+          "active_tick": 10,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 10,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.003648179117590189,
+          "position": [
+            -543.677490234375,
+            4.777676105499268,
+            1067.0518798828125
+          ],
+          "progress": 1202.990234375,
+          "recovery": "Riding",
+          "speed": 17.8830509185791,
+          "tick": 53,
+          "velocity": [
+            -5.6086859703063965,
+            4.684100151062012,
+            16.980758666992188
+          ]
+        },
+        {
+          "active_tick": 11,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 11,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.0048441034741699696,
+          "position": [
+            -543.771240234375,
+            4.854275226593018,
+            1067.3350830078125
+          ],
+          "progress": 1203.28857421875,
+          "recovery": "Riding",
+          "speed": 17.87175750732422,
+          "tick": 54,
+          "velocity": [
+            -5.6051459312438965,
+            4.517679214477539,
+            16.970033645629883
+          ]
+        },
+        {
+          "active_tick": 12,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 12,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.006022277288138866,
+          "position": [
+            -543.864990234375,
+            4.9281005859375,
+            1067.6182861328125
+          ],
+          "progress": 1203.5869140625,
+          "recovery": "Riding",
+          "speed": 17.860469818115234,
+          "tick": 55,
+          "velocity": [
+            -5.601607799530029,
+            4.351359844207764,
+            16.959314346313477
+          ]
+        },
+        {
+          "active_tick": 13,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 13,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.007566369138658047,
+          "position": [
+            -543.958740234375,
+            4.999155044555664,
+            1067.9014892578125
+          ],
+          "progress": 1203.8853759765625,
+          "recovery": "Riding",
+          "speed": 17.849210739135742,
+          "tick": 56,
+          "velocity": [
+            -5.5980706214904785,
+            4.185149192810059,
+            16.948625564575195
+          ]
+        },
+        {
+          "active_tick": 14,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 14,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.00905235018581152,
+          "position": [
+            -544.05224609375,
+            5.067440509796143,
+            1068.1846923828125
+          ],
+          "progress": 1204.18359375,
+          "recovery": "Riding",
+          "speed": 17.837961196899414,
+          "tick": 57,
+          "velocity": [
+            -5.594542026519775,
+            4.019047260284424,
+            16.937944412231445
+          ]
+        },
+        {
+          "active_tick": 15,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 15,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.01009426824748516,
+          "position": [
+            -544.14501953125,
+            5.132957935333252,
+            1068.467041015625
+          ],
+          "progress": 1204.48095703125,
+          "recovery": "Riding",
+          "speed": 17.82671356201172,
+          "tick": 58,
+          "velocity": [
+            -5.591014862060547,
+            3.853046417236328,
+            16.927263259887695
+          ]
+        },
+        {
+          "active_tick": 16,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 16,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.011426452547311783,
+          "position": [
+            -544.2377319335938,
+            5.195709705352783,
+            1068.748291015625
+          ],
+          "progress": 1204.777099609375,
+          "recovery": "Riding",
+          "speed": 17.815471649169922,
+          "tick": 59,
+          "velocity": [
+            -5.587488651275635,
+            3.687150478363037,
+            16.916589736938477
+          ]
+        },
+        {
+          "active_tick": 17,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 17,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.012932932004332542,
+          "position": [
+            -544.3305053710938,
+            5.255698204040527,
+            1069.029541015625
+          ],
+          "progress": 1205.0733642578125,
+          "recovery": "Riding",
+          "speed": 17.80423355102539,
+          "tick": 60,
+          "velocity": [
+            -5.5839715003967285,
+            3.521359443664551,
+            16.905916213989258
+          ]
+        },
+        {
+          "active_tick": 18,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 18,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.014862945303320885,
+          "position": [
+            -544.4232788085938,
+            5.312924385070801,
+            1069.310791015625
+          ],
+          "progress": 1205.36962890625,
+          "recovery": "Riding",
+          "speed": 17.79302978515625,
+          "tick": 61,
+          "velocity": [
+            -5.580455303192139,
+            3.3556771278381348,
+            16.895278930664062
+          ]
+        },
+        {
+          "active_tick": 19,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 19,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.01673487201333046,
+          "position": [
+            -544.5160522460938,
+            5.367388725280762,
+            1069.592041015625
+          ],
+          "progress": 1205.665771484375,
+          "recovery": "Riding",
+          "speed": 17.781829833984375,
+          "tick": 62,
+          "velocity": [
+            -5.576940059661865,
+            3.1900997161865234,
+            16.8846435546875
+          ]
+        },
+        {
+          "active_tick": 20,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 20,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.018664885312318802,
+          "position": [
+            -544.6088256835938,
+            5.419094562530518,
+            1069.873291015625
+          ],
+          "progress": 1205.9620361328125,
+          "recovery": "Riding",
+          "speed": 17.770633697509766,
+          "tick": 63,
+          "velocity": [
+            -5.573426723480225,
+            3.0246267318725586,
+            16.874013900756836
+          ]
+        },
+        {
+          "active_tick": 21,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 21,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.020615655928850174,
+          "position": [
+            -544.7015991210938,
+            5.468043804168701,
+            1070.154541015625
+          ],
+          "progress": 1206.2581787109375,
+          "recovery": "Riding",
+          "speed": 17.759443283081055,
+          "tick": 64,
+          "velocity": [
+            -5.569921493530273,
+            2.8592586517333984,
+            16.863386154174805
+          ]
+        },
+        {
+          "active_tick": 22,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 22,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363147497177124,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.023085150867700577,
+          "position": [
+            -544.7943725585938,
+            5.514236927032471,
+            1070.435791015625
+          ],
+          "progress": 1206.554443359375,
+          "recovery": "Riding",
+          "speed": 17.74825668334961,
+          "tick": 65,
+          "velocity": [
+            -5.566417694091797,
+            2.6939949989318848,
+            16.85276222229004
+          ]
+        },
+        {
+          "active_tick": 23,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 23,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363147497177124,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.02545924112200737,
+          "position": [
+            -544.8871459960938,
+            5.557676315307617,
+            1070.717041015625
+          ],
+          "progress": 1206.8505859375,
+          "recovery": "Riding",
+          "speed": 17.737102508544922,
+          "tick": 66,
+          "velocity": [
+            -5.562914848327637,
+            2.528836250305176,
+            16.842172622680664
+          ]
+        },
+        {
+          "active_tick": 24,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 24,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.027891449630260468,
+          "position": [
+            -544.9799194335938,
+            5.598364353179932,
+            1070.998291015625
+          ],
+          "progress": 1207.146728515625,
+          "recovery": "Riding",
+          "speed": 17.725950241088867,
+          "tick": 67,
+          "velocity": [
+            -5.559412956237793,
+            2.3637783527374268,
+            16.831584930419922
+          ]
+        },
+        {
+          "active_tick": 25,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 25,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.030323658138513565,
+          "position": [
+            -545.0726928710938,
+            5.636301517486572,
+            1071.279541015625
+          ],
+          "progress": 1207.4429931640625,
+          "recovery": "Riding",
+          "speed": 17.714807510375977,
+          "tick": 68,
+          "velocity": [
+            -5.555920600891113,
+            2.198824882507324,
+            16.821002960205078
+          ]
+        },
+        {
+          "active_tick": 26,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 26,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.033432550728321075,
+          "position": [
+            -545.1654663085938,
+            5.671492099761963,
+            1071.559814453125
+          ],
+          "progress": 1207.7381591796875,
+          "recovery": "Riding",
+          "speed": 17.70366668701172,
+          "tick": 69,
+          "velocity": [
+            -5.552428722381592,
+            2.0339760780334473,
+            16.810422897338867
+          ]
+        },
+        {
+          "active_tick": 27,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 27,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.03696458786725998,
+          "position": [
+            -545.2582397460938,
+            5.703935146331787,
+            1071.8392333984375
+          ],
+          "progress": 1208.0325927734375,
+          "recovery": "Riding",
+          "speed": 17.692529678344727,
+          "tick": 70,
+          "velocity": [
+            -5.548938274383545,
+            1.8692318201065063,
+            16.799848556518555
+          ]
+        },
+        {
+          "active_tick": 28,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 28,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.04043847694993019,
+          "position": [
+            -545.3510131835938,
+            5.733633518218994,
+            1072.1185302734375
+          ],
+          "progress": 1208.3270263671875,
+          "recovery": "Riding",
+          "speed": 17.681427001953125,
+          "tick": 71,
+          "velocity": [
+            -5.545456886291504,
+            1.704591989517212,
+            16.789304733276367
+          ]
+        },
+        {
+          "active_tick": 29,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 29,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.04397051781415939,
+          "position": [
+            -545.4437866210938,
+            5.760587692260742,
+            1072.3978271484375
+          ],
+          "progress": 1208.621337890625,
+          "recovery": "Riding",
+          "speed": 17.670330047607422,
+          "tick": 72,
+          "velocity": [
+            -5.541975975036621,
+            1.540056586265564,
+            16.77876853942871
+          ]
+        },
+        {
+          "active_tick": 30,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 30,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.04775632545351982,
+          "position": [
+            -545.5365600585938,
+            5.784801006317139,
+            1072.6771240234375
+          ],
+          "progress": 1208.91552734375,
+          "recovery": "Riding",
+          "speed": 17.65923500061035,
+          "tick": 73,
+          "velocity": [
+            -5.538496971130371,
+            1.3756237030029297,
+            16.768232345581055
+          ]
+        },
+        {
+          "active_tick": 31,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 31,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.051346492022275925,
+          "position": [
+            -545.6288452148438,
+            5.806273937225342,
+            1072.9564208984375
+          ],
+          "progress": 1209.209716796875,
+          "recovery": "Riding",
+          "speed": 17.64814567565918,
+          "tick": 74,
+          "velocity": [
+            -5.5350189208984375,
+            1.211295247077942,
+            16.757701873779297
+          ]
+        },
+        {
+          "active_tick": 32,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 32,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.05449249967932701,
+          "position": [
+            -545.7206420898438,
+            5.825009346008301,
+            1073.2357177734375
+          ],
+          "progress": 1209.5037841796875,
+          "recovery": "Riding",
+          "speed": 17.63705825805664,
+          "tick": 75,
+          "velocity": [
+            -5.531549453735352,
+            1.0470691919326782,
+            16.747173309326172
+          ]
+        },
+        {
+          "active_tick": 33,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 33,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.05754344165325165,
+          "position": [
+            -545.8124389648438,
+            5.841008186340332,
+            1073.5150146484375
+          ],
+          "progress": 1209.7978515625,
+          "recovery": "Riding",
+          "speed": 17.626008987426758,
+          "tick": 76,
+          "velocity": [
+            -5.52808141708374,
+            0.882946789264679,
+            16.73668098449707
+          ]
+        },
+        {
+          "active_tick": 34,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 34,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06092225760221481,
+          "position": [
+            -545.9042358398438,
+            5.854272842407227,
+            1073.7943115234375
+          ],
+          "progress": 1210.091796875,
+          "recovery": "Riding",
+          "speed": 17.614959716796875,
+          "tick": 77,
+          "velocity": [
+            -5.524613857269287,
+            0.7189274430274963,
+            16.7261905670166
+          ]
+        },
+        {
+          "active_tick": 35,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 35,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06451239436864853,
+          "position": [
+            -545.9960327148438,
+            5.864804267883301,
+            1074.0736083984375
+          ],
+          "progress": 1210.3858642578125,
+          "recovery": "Riding",
+          "speed": 17.603914260864258,
+          "tick": 78,
+          "velocity": [
+            -5.521148204803467,
+            0.5550103783607483,
+            16.7157039642334
+          ]
+        },
+        {
+          "active_tick": 36,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 36,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.06810253113508224,
+          "position": [
+            -546.0878295898438,
+            5.872604846954346,
+            1074.35302734375
+          ],
+          "progress": 1210.679931640625,
+          "recovery": "Riding",
+          "speed": 17.592878341674805,
+          "tick": 79,
+          "velocity": [
+            -5.517691135406494,
+            0.3911965787410736,
+            16.70522117614746
+          ]
+        },
+        {
+          "active_tick": 37,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 37,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.07192552089691162,
+          "position": [
+            -546.1796264648438,
+            5.8776750564575195,
+            1074.631591796875
+          ],
+          "progress": 1210.9732666015625,
+          "recovery": "Riding",
+          "speed": 17.58184242248535,
+          "tick": 80,
+          "velocity": [
+            -5.514235019683838,
+            0.2274855375289917,
+            16.694740295410156
+          ]
+        },
+        {
+          "active_tick": 38,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 38,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.07621447741985321,
+          "position": [
+            -546.2714233398438,
+            5.880019187927246,
+            1074.908935546875
+          ],
+          "progress": 1211.265380859375,
+          "recovery": "Riding",
+          "speed": 17.57084083557129,
+          "tick": 81,
+          "velocity": [
+            -5.510780334472656,
+            0.0638771653175354,
+            16.684295654296875
+          ]
+        },
+        {
+          "active_tick": 39,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 39,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.08090418577194214,
+          "position": [
+            -546.3632202148438,
+            5.879636287689209,
+            1075.186279296875
+          ],
+          "progress": 1211.5574951171875,
+          "recovery": "Riding",
+          "speed": 17.55984115600586,
+          "tick": 82,
+          "velocity": [
+            -5.507326602935791,
+            -0.09962877631187439,
+            16.673852920532227
+          ]
+        },
+        {
+          "active_tick": 40,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 40,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.08565215021371841,
+          "position": [
+            -546.4550170898438,
+            5.876529216766357,
+            1075.463623046875
+          ],
+          "progress": 1211.8497314453125,
+          "recovery": "Riding",
+          "speed": 17.548851013183594,
+          "tick": 83,
+          "velocity": [
+            -5.503881931304932,
+            -0.26303231716156006,
+            16.663415908813477
+          ]
+        },
+        {
+          "active_tick": 41,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 41,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.09036363661289215,
+          "position": [
+            -546.5468139648438,
+            5.870699405670166,
+            1075.740966796875
+          ],
+          "progress": 1212.141845703125,
+          "recovery": "Riding",
+          "speed": 17.537860870361328,
+          "tick": 84,
+          "velocity": [
+            -5.500438213348389,
+            -0.4263336658477783,
+            16.652978897094727
+          ]
+        },
+        {
+          "active_tick": 42,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 42,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.09511159360408783,
+          "position": [
+            -546.6386108398438,
+            5.862147808074951,
+            1076.018310546875
+          ],
+          "progress": 1212.4339599609375,
+          "recovery": "Riding",
+          "speed": 17.52687644958496,
+          "tick": 85,
+          "velocity": [
+            -5.496995449066162,
+            -0.5895332098007202,
+            16.642549514770508
+          ]
+        },
+        {
+          "active_tick": 43,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 43,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.10017266124486923,
+          "position": [
+            -546.7304077148438,
+            5.85087776184082,
+            1076.295654296875
+          ],
+          "progress": 1212.7259521484375,
+          "recovery": "Riding",
+          "speed": 17.515926361083984,
+          "tick": 86,
+          "velocity": [
+            -5.493561744689941,
+            -0.7526309490203857,
+            16.632150650024414
+          ]
+        },
+        {
+          "active_tick": 44,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 44,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.10538674890995026,
+          "position": [
+            -546.8222045898438,
+            5.8368916511535645,
+            1076.572998046875
+          ],
+          "progress": 1213.0181884765625,
+          "recovery": "Riding",
+          "speed": 17.504980087280273,
+          "tick": 87,
+          "velocity": [
+            -5.490128993988037,
+            -0.9156266450881958,
+            16.62175750732422
+          ]
+        },
+        {
+          "active_tick": 45,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": 0.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 45,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.11061513423919678,
+          "position": [
+            -546.9140014648438,
+            5.820188522338867,
+            1076.850341796875
+          ],
+          "progress": 1213.310302734375,
+          "recovery": "Riding",
+          "speed": 17.494037628173828,
+          "tick": 88,
+          "velocity": [
+            -5.486697673797607,
+            -1.07852041721344,
+            16.611366271972656
+          ]
+        },
+        {
+          "active_tick": 46,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.03333333507180214,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 46,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.11577094346284866,
+          "position": [
+            -547.0057983398438,
+            5.800771236419678,
+            1077.1278076171875
+          ],
+          "progress": 1213.6025390625,
+          "recovery": "Riding",
+          "speed": 17.48309898376465,
+          "tick": 89,
+          "velocity": [
+            -5.483267307281494,
+            -1.2413121461868286,
+            16.60097885131836
+          ]
+        },
+        {
+          "active_tick": 47,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.06666667014360428,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 47,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.12127652764320374,
+          "position": [
+            -547.0975952148438,
+            5.7786407470703125,
+            1077.4051513671875
+          ],
+          "progress": 1213.89453125,
+          "recovery": "Riding",
+          "speed": 17.472166061401367,
+          "tick": 90,
+          "velocity": [
+            -5.4798455238342285,
+            -1.4040019512176514,
+            16.590595245361328
+          ]
+        },
+        {
+          "active_tick": 48,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.10000000894069672,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 48,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.12660738825798035,
+          "position": [
+            -547.1889038085938,
+            5.753801345825195,
+            1077.6822509765625
+          ],
+          "progress": 1214.186279296875,
+          "recovery": "Riding",
+          "speed": 17.46126365661621,
+          "tick": 91,
+          "velocity": [
+            -5.4764251708984375,
+            -1.566591739654541,
+            16.580244064331055
+          ]
+        },
+        {
+          "active_tick": 49,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.13333334028720856,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 49,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.13201038539409637,
+          "position": [
+            -547.2797241210938,
+            5.726250648498535,
+            1077.9576416015625
+          ],
+          "progress": 1214.476318359375,
+          "recovery": "Riding",
+          "speed": 17.450368881225586,
+          "tick": 92,
+          "velocity": [
+            -5.473005771636963,
+            -1.7290796041488647,
+            16.56989860534668
+          ]
+        },
+        {
+          "active_tick": 50,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.1666666716337204,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 50,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.13734124600887299,
+          "position": [
+            -547.3705444335938,
+            5.695993900299072,
+            1078.2330322265625
+          ],
+          "progress": 1214.766357421875,
+          "recovery": "Riding",
+          "speed": 17.439472198486328,
+          "tick": 93,
+          "velocity": [
+            -5.469587802886963,
+            -1.8914657831192017,
+            16.559553146362305
+          ]
+        },
+        {
+          "active_tick": 51,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.20000000298023224,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 51,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.1428471952676773,
+          "position": [
+            -547.4613647460938,
+            5.663031101226807,
+            1078.5084228515625
+          ],
+          "progress": 1215.0560302734375,
+          "recovery": "Riding",
+          "speed": 17.428586959838867,
+          "tick": 94,
+          "velocity": [
+            -5.4661784172058105,
+            -2.053751230239868,
+            16.54921531677246
+          ]
+        },
+        {
+          "active_tick": 52,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.23333333432674408,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 52,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.14877507090568542,
+          "position": [
+            -547.5521850585938,
+            5.627364158630371,
+            1078.7838134765625
+          ],
+          "progress": 1215.3460693359375,
+          "recovery": "Riding",
+          "speed": 17.417701721191406,
+          "tick": 95,
+          "velocity": [
+            -5.462769985198975,
+            -2.215935707092285,
+            16.538877487182617
+          ]
+        },
+        {
+          "active_tick": 53,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.2666666805744171,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 53,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.15470291674137115,
+          "position": [
+            -547.6430053710938,
+            5.588995456695557,
+            1079.0592041015625
+          ],
+          "progress": 1215.635986328125,
+          "recovery": "Riding",
+          "speed": 17.40685272216797,
+          "tick": 96,
+          "velocity": [
+            -5.459362983703613,
+            -2.3780202865600586,
+            16.52857780456543
+          ]
+        },
+        {
+          "active_tick": 54,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.30000001192092896,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 54,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.16057243943214417,
+          "position": [
+            -547.7338256835938,
+            5.547924995422363,
+            1079.3345947265625
+          ],
+          "progress": 1215.926025390625,
+          "recovery": "Riding",
+          "speed": 17.39600372314453,
+          "tick": 97,
+          "velocity": [
+            -5.45595645904541,
+            -2.5400052070617676,
+            16.518278121948242
+          ]
+        },
+        {
+          "active_tick": 55,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.3333333432674408,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 55,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.1665002852678299,
+          "position": [
+            -547.8246459960938,
+            5.504156112670898,
+            1079.6099853515625
+          ],
+          "progress": 1216.2159423828125,
+          "recovery": "Riding",
+          "speed": 17.385164260864258,
+          "tick": 98,
+          "velocity": [
+            -5.452559471130371,
+            -2.7018866539001465,
+            16.507984161376953
+          ]
+        },
+        {
+          "active_tick": 56,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.36666667461395264,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 56,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.17289510369300842,
+          "position": [
+            -547.9154663085938,
+            5.45768928527832,
+            1079.8853759765625
+          ],
+          "progress": 1216.505615234375,
+          "recovery": "Riding",
+          "speed": 17.374326705932617,
+          "tick": 99,
+          "velocity": [
+            -5.449163436889648,
+            -2.8636679649353027,
+            16.497692108154297
+          ]
+        },
+        {
+          "active_tick": 57,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.4000000059604645,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 57,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.17923162877559662,
+          "position": [
+            -548.0062866210938,
+            5.40852689743042,
+            1080.160888671875
+          ],
+          "progress": 1216.7957763671875,
+          "recovery": "Riding",
+          "speed": 17.363492965698242,
+          "tick": 100,
+          "velocity": [
+            -5.445768356323242,
+            -3.0253500938415527,
+            16.487403869628906
+          ]
+        },
+        {
+          "active_tick": 58,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.4333333373069763,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 58,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313259601593,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.18563945591449738,
+          "position": [
+            -548.0971069335938,
+            5.35667085647583,
+            1080.436279296875
+          ],
+          "progress": 1217.085693359375,
+          "recovery": "Riding",
+          "speed": 17.352691650390625,
+          "tick": 101,
+          "velocity": [
+            -5.4423747062683105,
+            -3.18693208694458,
+            16.477149963378906
+          ]
+        },
+        {
+          "active_tick": 59,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.46666666865348816,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 59,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.19210566580295563,
+          "position": [
+            -548.1879272460938,
+            5.302122116088867,
+            1080.711669921875
+          ],
+          "progress": 1217.375732421875,
+          "recovery": "Riding",
+          "speed": 17.341896057128906,
+          "tick": 102,
+          "velocity": [
+            -5.438989162445068,
+            -3.348414897918701,
+            16.46689796447754
+          ]
+        },
+        {
+          "active_tick": 60,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 60,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.1992013305425644,
+          "position": [
+            -548.2787475585938,
+            5.244884014129639,
+            1080.985595703125
+          ],
+          "progress": 1217.6639404296875,
+          "recovery": "Riding",
+          "speed": 17.331104278564453,
+          "tick": 103,
+          "velocity": [
+            -5.435605525970459,
+            -3.5097978115081787,
+            16.45665168762207
+          ]
+        },
+        {
+          "active_tick": 61,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5333333611488342,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 61,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2066727876663208,
+          "position": [
+            -548.3695678710938,
+            5.184955596923828,
+            1081.259033203125
+          ],
+          "progress": 1217.9520263671875,
+          "recovery": "Riding",
+          "speed": 17.320314407348633,
+          "tick": 104,
+          "velocity": [
+            -5.432222366333008,
+            -3.671081304550171,
+            16.4464054107666
+          ]
+        },
+        {
+          "active_tick": 62,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.5666667222976685,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 62,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.2141442447900772,
+          "position": [
+            -548.4603881835938,
+            5.122341156005859,
+            1081.532470703125
+          ],
+          "progress": 1218.2401123046875,
+          "recovery": "Riding",
+          "speed": 17.309532165527344,
+          "tick": 105,
+          "velocity": [
+            -5.428840637207031,
+            -3.832265615463257,
+            16.436166763305664
+          ]
+        },
+        {
+          "active_tick": 63,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6000000834465027,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 63,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.2216740995645523,
+          "position": [
+            -548.5512084960938,
+            5.057041645050049,
+            1081.805908203125
+          ],
+          "progress": 1218.5281982421875,
+          "recovery": "Riding",
+          "speed": 17.29878044128418,
+          "tick": 106,
+          "velocity": [
+            -5.4254679679870605,
+            -3.99334979057312,
+            16.42595863342285
+          ]
+        },
+        {
+          "active_tick": 64,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6333334445953369,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 64,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313855648041,
+            0.0,
+            0.9495447278022766
+          ],
+          "lane": 0.22917933762073517,
+          "position": [
+            -548.6420288085938,
+            4.98905611038208,
+            1082.079345703125
+          ],
+          "progress": 1218.81591796875,
+          "recovery": "Riding",
+          "speed": 17.288034439086914,
+          "tick": 107,
+          "velocity": [
+            -5.422095775604248,
+            -4.154331207275391,
+            16.415756225585938
+          ]
+        },
+        {
+          "active_tick": 65,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.6666668057441711,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 65,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.23697814345359802,
+          "position": [
+            -548.7326049804688,
+            4.918389320373535,
+            1082.352783203125
+          ],
+          "progress": 1219.1038818359375,
+          "recovery": "Riding",
+          "speed": 17.277292251586914,
+          "tick": 108,
+          "velocity": [
+            -5.418725490570068,
+            -4.315213203430176,
+            16.405555725097656
+          ]
+        },
+        {
+          "active_tick": 66,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7000001668930054,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 66,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.24412211775779724,
+          "position": [
+            -548.8224487304688,
+            4.845041275024414,
+            1082.626220703125
+          ],
+          "progress": 1219.3917236328125,
+          "recovery": "Riding",
+          "speed": 17.26655387878418,
+          "tick": 109,
+          "velocity": [
+            -5.415355682373047,
+            -4.475996017456055,
+            16.39535903930664
+          ]
+        },
+        {
+          "active_tick": 67,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7333335280418396,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 67,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.25117242336273193,
+          "position": [
+            -548.9122924804688,
+            4.769014358520508,
+            1082.899658203125
+          ],
+          "progress": 1219.679443359375,
+          "recovery": "Riding",
+          "speed": 17.255821228027344,
+          "tick": 110,
+          "velocity": [
+            -5.411994934082031,
+            -4.636679649353027,
+            16.38516616821289
+          ]
+        },
+        {
+          "active_tick": 68,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.7666668891906738,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 68,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.25816425681114197,
+          "position": [
+            -549.0021362304688,
+            4.690310955047607,
+            1083.173095703125
+          ],
+          "progress": 1219.96728515625,
+          "recovery": "Riding",
+          "speed": 17.245119094848633,
+          "tick": 111,
+          "velocity": [
+            -5.408635139465332,
+            -4.797264099121094,
+            16.3750057220459
+          ]
+        },
+        {
+          "active_tick": 69,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8000002503395081,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 69,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363144516944885,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.265764057636261,
+          "position": [
+            -549.0919799804688,
+            4.608931064605713,
+            1083.446533203125
+          ],
+          "progress": 1220.2545166015625,
+          "recovery": "Riding",
+          "speed": 17.234424591064453,
+          "tick": 112,
+          "velocity": [
+            -5.405276298522949,
+            -4.957756996154785,
+            16.364850997924805
+          ]
+        },
+        {
+          "active_tick": 70,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8333336114883423,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 70,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.31363141536712646,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2732938230037689,
+          "position": [
+            -549.1818237304688,
+            4.524876594543457,
+            1083.7200927734375
+          ],
+          "progress": 1220.54248046875,
+          "recovery": "Riding",
+          "speed": 17.22372817993164,
+          "tick": 113,
+          "velocity": [
+            -5.401918888092041,
+            -5.11815071105957,
+            16.35469627380371
+          ]
+        },
+        {
+          "active_tick": 71,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.8666669726371765,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 71,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2810575067996979,
+          "position": [
+            -549.2716674804688,
+            4.438150405883789,
+            1083.9930419921875
+          ],
+          "progress": 1220.829833984375,
+          "recovery": "Riding",
+          "speed": 17.213043212890625,
+          "tick": 114,
+          "velocity": [
+            -5.3985700607299805,
+            -5.278445243835449,
+            16.34454917907715
+          ]
+        },
+        {
+          "active_tick": 72,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.9000003337860107,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 72,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495447874069214
+          ],
+          "lane": 0.28920695185661316,
+          "position": [
+            -549.3615112304688,
+            4.348752975463867,
+            1084.2645263671875
+          ],
+          "progress": 1221.11572265625,
+          "recovery": "Riding",
+          "speed": 17.20235824584961,
+          "tick": 115,
+          "velocity": [
+            -5.3952226638793945,
+            -5.438640594482422,
+            16.334402084350586
+          ]
+        },
+        {
+          "active_tick": 73,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.933333694934845,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 73,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.2975676655769348,
+          "position": [
+            -549.4513549804688,
+            4.256686687469482,
+            1084.5360107421875
+          ],
+          "progress": 1221.401123046875,
+          "recovery": "Riding",
+          "speed": 17.191707611083984,
+          "tick": 116,
+          "velocity": [
+            -5.391876220703125,
+            -5.598736763000488,
+            16.324291229248047
+          ]
+        },
+        {
+          "active_tick": 74,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -0.9666670560836792,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 74,
+          "grounded": false,
+          "grounded_pair": [
+            false,
+            false
+          ],
+          "heading": [
+            -0.3136313557624817,
+            0.0,
+            0.9495448470115662
+          ],
+          "lane": 0.30621999502182007,
+          "position": [
+            -549.5411376953125,
+            4.161952972412109,
+            1084.8074951171875
+          ],
+          "progress": 1221.68701171875,
+          "recovery": "Riding",
+          "speed": 17.181062698364258,
+          "tick": 117,
+          "velocity": [
+            -5.388538360595703,
+            -5.758733749389648,
+            16.31418228149414
+          ]
+        },
+        {
+          "active_tick": 75,
+          "actual_drive_intent": {
+            "brake": false,
+            "brake_amount": 0.0,
+            "nitro": false,
+            "steer": -1.0,
+            "throttle": true,
+            "throttle_amount": 1.0
+          },
+          "elapsed_ticks": 75,
+          "grounded": true,
+          "grounded_pair": [
+            true,
+            true
+          ],
+          "heading": [
+            -0.31233811378479004,
+            0.0,
+            0.9499709010124207
+          ],
+          "lane": 0.311972439289093,
+          "position": [
+            -549.6286010742188,
+            4.071786880493164,
+            1085.0809326171875
+          ],
+          "progress": 1221.9739990234375,
+          "recovery": "Riding",
+          "speed": 17.284908294677734,
+          "tick": 118,
+          "velocity": [
+            -5.130402565002441,
+            -5.101288318634033,
+            16.505970001220703
+          ]
+        }
+      ]
+    }
+  }
+}
