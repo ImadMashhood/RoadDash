@@ -1,0 +1,44 @@
+{
+  "versions": {
+    "parry3d": "0.31.1",
+    "bevy_rapier3d": "0.37.0"
+  },
+  "primary_installed_sources": [
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/query/nonlinear_shape_cast/nonlinear_shape_cast_support_map_support_map.rs",
+      "sha256": "f10f4714200f43785ce7ae2d6613a3649d1fe95bc25ded9147eaa0eae95defaf",
+      "relevant_lines": [
+        12,
+        43,
+        211,
+        242
+      ]
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/query/default_query_dispatcher.rs",
+      "sha256": "b7608f6a294ddb0b1478773512579017c00a5f5c4a551bccb28de3dd2e8e3e8d",
+      "relevant_lines": [
+        535,
+        551
+      ]
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/context/mod.rs",
+      "sha256": "aebbb6c2bebd7b2d8752ef9c2420bcce041d661f08d5a41f0b5e3b23c2b9f94b",
+      "relevant_lines": [
+        1067,
+        1106
+      ]
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/query/shape_cast/shape_cast.rs",
+      "sha256": "70fc4ba61da4f1024de7c21b7242b910f3cddee66a19fb8175d36533a00fcc33",
+      "relevant_lines": [
+        129,
+        171
+      ]
+    }
+  ],
+  "contract": "false movement mode uses directional initial-contact handling and continues checking later deeper/tunneling motion. true placement casts stop at the first support. No Ground-filter/shape/geometry/math/tolerance change. This does not establish candidate01 hit as falsepositive.",
+  "existing_production_precedent": "c801 driving.rs ordinary world movement options stop_at_penetration:false"
+}

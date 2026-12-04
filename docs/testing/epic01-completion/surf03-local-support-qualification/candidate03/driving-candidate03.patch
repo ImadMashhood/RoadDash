@@ -1,0 +1,34 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/frozen-source/src/game/driving.rs	2026-12-04 10:01:09.180548313 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/src/game/driving.rs	2026-12-04 10:25:38.780110069 -0600
+@@ -1956,7 +1956,8 @@
+         .exclude_rigid_body(owner)
+         .exclude_sensors();
+     // Current body must already be legitimately clear. No deep-interlock rescue.
+-    if support_pose_overlap(ctx, owner, from, shape) {
++    let current_body_clear = !support_pose_overlap(ctx, owner, from, shape);
++    if !current_body_clear {
+         return LocalGroundStep::Existing;
+     }
+     // Preserve the existing intentional-contact path before a new guard can hold
+@@ -1994,12 +1995,17 @@
+         }
+         Some(f64::from(start.y) - f64::from(hit.time_of_impact))
+     };
+-    let Some(current_support) = support(from) else {
++    let observed_current_support = support(from);
++    let current_ground_qualified = observed_current_support.is_some();
++    let Some(current_support) = observed_current_support else {
+         return LocalGroundStep::Existing;
+     };
+-    let Some(clearance) =
+-        rr_core::contact::assisted_existing_clearance(from.translation.y, current_support)
+-    else {
++    let Some(clearance) = rr_core::contact::assisted_existing_clearance(
++        from.translation.y,
++        current_support,
++        current_body_clear,
++        current_ground_qualified,
++    ) else {
+         return LocalGroundStep::Existing;
+     };
+     let probe = Transform {

@@ -1,0 +1,18 @@
+{
+  "status": "CANDIDATE01_FROZEN_BEFORE_FIRST_COMPILER",
+  "base_source": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_vendor_crates_all_915_stable": true,
+  "root_rr_core_sha256": "6dd0c359d3e86eca4962f6e2cc985c825a7090ad424bf15b3ec1dd41601a819c",
+  "isolated_rr_core_sha256": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+  "isolated_rr_core_manifest_routing": "relative crates/rr_core; independent CoW copied source, not ROOT symlink",
+  "source_delta": {
+    "src/game/driving.rs": "d6d63f339ee90af8f10b1b73ed480e57eb14acb9da27807cc9c32b0278a71281",
+    "crates/rr_core/src/contact.rs": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+    "src/vehicle_tests.rs": "1599977bd36eb9576f64911e4463a9acf7fb91160fb962538aa1a39cda550c7e"
+  },
+  "vendor_patch_paths_only": "exact unchanged absolute ROOT/vendor; read-only",
+  "cargo_lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "first_test": "unchanged vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick ONCE; no other tests before reviewed actual outcome",
+  "no_native_gpu": true,
+  "no_main_changes": true
+}

@@ -1,0 +1,18 @@
+{
+  "status": "DIAGNOSTIC_SOURCE_FROZEN_BEFORE_COMPILER",
+  "scope": "ONE separate diagnostic of existing360 case, NOT acceptance rerun/correction",
+  "candidate01_driving_sha256": "d6d63f339ee90af8f10b1b73ed480e57eb14acb9da27807cc9c32b0278a71281",
+  "observed_driving_sha256": "992ae2245cdfd553e6dbf580a81fd0cd3d742c51dfd5435ad674d2c93cc97962",
+  "observer_patch_sha256": "cb2bf161b447ca482edf4de176216dc6fd65223c13a225a300448a0512761913",
+  "unchanged_test_source_sha256": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+  "unchanged_pure_core_sha256": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+  "maximum_logged_helper_calls": 12,
+  "extra_geometry_query_calls": 0,
+  "shortcircuit": "original pose_overlap OR motion retains exact call order; motion uncalled if pose_overlap true",
+  "source_index_limit": "runtime helper has no source map; join same-run actual hit Entity with existing report provenance where available; unknown remains unknown",
+  "command_filter": "vehicle::tests::surf03_stage_a_assisted_same_10740",
+  "env_observer_only": "ROADDASH_SURF03_REASON_ONLY=1",
+  "all_915_root_vendor_crates_unchanged": true,
+  "rustc_vV": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "api_repairs": []
+}

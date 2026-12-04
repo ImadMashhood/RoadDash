@@ -1,0 +1,29 @@
+{
+  "status": "CANDIDATE02_CURRENT_CACHE_FINGERPRINT_CAPTURED_BEFORE_NEXT_BUILD",
+  "target_test_binary_sha256_before_after": "09c923292f155f99bea493eea7eb8980529e2d89b32fbcc2ca329c193edc26b2",
+  "matches_copied_candidate02_binary": true,
+  "files": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/.fingerprint/road-dash-e268aaf9a1dc226e/test-lib-road_dash.json",
+      "copied": "test-lib-road_dash.json",
+      "sha256": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4",
+      "bytes": 1331,
+      "mtime": 1796400282.1248517
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/.fingerprint/road-dash-e268aaf9a1dc226e/test-lib-road_dash",
+      "copied": "test-lib-road_dash",
+      "sha256": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623",
+      "bytes": 16,
+      "mtime": 1796400282.1248517
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e.d",
+      "copied": "test-lib-road_dash.d",
+      "sha256": "a3a9c4f473f431081f3d8aea56f0fbd0b406d9c4ae41ebfa9fac4a5f4710bb39",
+      "bytes": 40205,
+      "mtime": 1796400155.9494362
+    }
+  ],
+  "historical_candidate01_and_reason_cache_fingerprint_limit": "Same shared road-dash-e268aaf9a1dc226e namespace was overwritten by later private builds. Historical Cargo-generated JSON not separately captured at time; exact actual compiler-artifact feature/profile/package/path records and binary/source hashes ARE preserved. No retrospective reconstruction claimed."
+}

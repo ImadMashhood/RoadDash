@@ -1,0 +1,30 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/revision03-preserved/crates/rr_core/src/contact.rs	1969-12-31 18:00:00.000000000 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/source/crates/rr_core/src/contact.rs	2026-12-04 09:33:57.263573196 -0600
+@@ -257,3 +257,27 @@
+         assert_eq!(rider_landing(0.9, 3., 0.), None);
+     }
+ }
++
++/// Preserve an already clear Assisted body's measured vertical support gap.
++/// This is observed local geometry, not a constant skin or suspension tuning.
++pub fn assisted_existing_clearance(root: f32, support: f64) -> Option<f64> {
++    let gap = f64::from(root) - support;
++    (root.is_finite() && support.is_finite() && gap >= 0.).then_some(gap)
++}
++/// Existing local +0.7/1.2 envelope and unchanged0.35 climb, measured from
++/// actual physical support. Outward rounding is at most one representable step.
++pub fn assisted_local_supported_height(root: f32, gap: f64, support: f64) -> Option<f32> {
++    let desired = support + gap;
++    if !root.is_finite() || !gap.is_finite() || gap < 0. || !desired.is_finite() {
++        return None;
++    }
++    let mut height = desired as f32;
++    if f64::from(height) < desired {
++        height = height.next_up();
++    }
++    let rise = f64::from(height) - f64::from(root);
++    (height.is_finite()
++        && rise <= f64::from(0.35f32)
++        && rise >= f64::from(0.7f32) - f64::from(1.2f32))
++    .then_some(height)
++}

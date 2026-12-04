@@ -1,0 +1,20 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/frozen-source/src/game/driving.rs	2026-12-04 09:33:57.259573216 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/source/src/game/driving.rs	2026-12-04 10:01:09.175814329 -0600
+@@ -1921,7 +1921,7 @@
+             ShapeCastOptions {
+                 max_time_of_impact: 1.,
+                 target_distance: 0.,
+-                stop_at_penetration: true,
++                stop_at_penetration: false,
+                 ..default()
+             },
+             filter,
+@@ -1939,7 +1939,7 @@
+             linear_velocity: to.translation - from.translation,
+             angular_velocity: relative.to_scaled_axis(),
+         };
+-        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter)
++        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., false, filter)
+             .map(|v| v.0)
+     }
+ }

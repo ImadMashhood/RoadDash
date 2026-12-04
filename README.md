@@ -1,6 +1,6 @@
 # ROAD / DASH
 
-Epic01 checkpoint:37/81 original requirements verified,44 remain. Published d051 and runtime bad3 each pass all ten Linux/Windows automated CI jobs; human, performance and unfinished functional gates remain open. [Evidence and remaining work](docs/testing/epic01-completion/REPORT.md). The current animal matrix is12/16 passing, with all four failed cattle cases retained; successful City/Valley LOD checks do not close art/performance gates.
+Epic01 checkpoint:37/81 original requirements verified,44 remain. Published d051 and runtime bad3 each pass all ten Linux/Windows automated CI jobs; human, performance and unfinished functional gates remain open. [Evidence and remaining work](docs/testing/epic01-completion/REPORT.md). The current animal matrix is12/16 passing, with all four failed cattle cases retained; successful City/Valley LOD checks do not close art/performance gates. Structural reports retain both missed p95 targets and Valley’s failed whole-case result.
 
 A native Rust + Bevy motorcycle combat racer. Race a 10 km interval of the preserved 12 km farm-to-city Metropolis map, with one split and rejoin against fourteen rivals, dodge two-way traffic, throw punches and kicks, and fight for a clean pass. Player nitrous and default police deployment are temporarily disabled. Crashes separate the rider into a jointed Rapier ragdoll and a tumbling motorcycle, using measured approach velocity and gravity.
 
