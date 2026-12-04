@@ -1,0 +1,32 @@
+[
+  {
+    "path": "PINS.json",
+    "sha256": "6647e2ada3107b43a23229fdc8d80722d376f44a5445e55d7d51174315176370",
+    "bytes": 2155
+  },
+  {
+    "path": "REVIEW.md",
+    "sha256": "b600bbf0a0810c8e777e60ac0d5c902222a2bfe24b175596d0cf5adbbe0b327d",
+    "bytes": 7678
+  },
+  {
+    "path": "context-followup/PINS.json",
+    "sha256": "dba4752c544e3182d01d67b4662955e801c10d82339d9df0abf640df01a4214a",
+    "bytes": 390
+  },
+  {
+    "path": "context-followup/npc-context-followup.patch",
+    "sha256": "01386f82acfb48040b00e366df5b3039a22a12638641b580ab98d71ffa4b9e91",
+    "bytes": 3948
+  },
+  {
+    "path": "context-followup/src/npc.rs",
+    "sha256": "6ded5c3669a968c1be7f0393cd11b47453dbdb7e1864fd46579d31cc514177ad",
+    "bytes": 40521
+  },
+  {
+    "path": "retirement-protocol5.patch",
+    "sha256": "f30b8d090863bf32a062f054e4db1da87f8489e21667cd15324c8c858fb4adf7",
+    "bytes": 41703
+  }
+]

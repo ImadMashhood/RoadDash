@@ -1258,3 +1258,109 @@ this closure. The later density/full-course review belongs to RFU-HILLS-05.
 All652 IDs retained:291 verified/361 open globally;29 original Epic01 plus two
 separate corrections,52 original requirements remain. Full-world failure, all
 other hit/hoof/AI/human/performance gates and original failed evidence remain.
+
+
+2026-12-03 RFU-HILLS-03 technical mounted-street-crossing acceptance is verified.
+Frozen8f12 independent original mount5 passes1500 active/visible/current-hoof
+samples with zero gaps/maxdeficit0; original full-world6/7 each pass1500,
+while the full25plan stays FAILED on mount5's genuine knockdown. Root views
+three independent5 shots and full6/7shot02. Two fresh original mounted-hit60
+default/baseline cases pass full40s impact/cleanup/recovery/restoration gates;
+eight PNGs decode, none of that pair reviewed.18 paired lab numeric fields
+match off/on and priorb48 excluding wall time. Earlier claim that checking
+only top-level recovery.rs transfers all old recovery behavior is explicitly
+rejected: standup.rs changed, so fresh tests supply the evidence. No physics
+tuning, universal continuous-gait/contact guarantee or human/performance pass.
+All652 IDs retained:292verified/360open globally;30 original Epic01 plus two
+corrections,51 original remain. Broader cow gait/cleanup/hoof/art, AI, reference
+and performance/human gates stay open. See
+[acceptance](MOUNTED-CROSSING-ACCEPTANCE.md).
+
+
+## Combined corrections under verification — unpublished
+
+The exact1198-source candidate integrates ADR271 bounded physical NPC
+retirement/explicit inactive wait, immutable authored identity/protocol5,
+ADR272 narrow blocked-turn departure, and an opt-in genuine S/W input study
+that is explicitly outside the original E-only animal protocol. No accepted
+physical specs/forces/gait/save-schema or stand-up geometry gate changes.
+Missing/ambiguous context now keeps retired actors waiting.
+
+Attempt01 stops at two strict style lints (range idiom and collapsible if);
+original receipt/source archive retained. Attempt02 passes fmt/strict Clippy
+and749 app tests; its sole failure is the stale content identity expectation
+PROTOCOL4 versus the deliberately versioned5. All new real backend blocked
+retirement, both-rig paired lifecycle, current host/guest/interest/moving-origin,
+missing/ambiguous context, actual scene restoration, query-loss and real-input
+controls pass in that run. The version pin is corrected to explicit5 plus
+legacy4 rejection while original cosmetic aliases/save1/content1 assertions
+remain. Attempt03 is running; no whole-software/native pass or closure follows
+from the partial results. Earlier failures remain unchanged.
+
+## Direction feedback and bounded NPC grace: focused qualification
+
+The combined1199-source1353c8ad checkpoint passes formatting, strict workspace
+Clippy,234 core tests (one ignored),7 oriented-adapter tests and all26 original
+racer controls. [Exact focused receipt](direction-feedback-focused-attempt01/checks.json).
+This adds action-direction feedback to the retained checked departure; the
+[failed trace and preparation](ai/direction-feedback-investigation/README.md)
+preserve both earlier native failures and the exact proxy/action discrepancy.
+The captured-brake physical qualification and unchanged2400-tick final native
+replay remain pending. No AI closure or measured performance gain follows.
+
+The temporary-NPC grace focused checks pass all44 stand-up and13 differential
+model controls,2 pure deadline and6 real-backend witness/lifetime controls; see
+[focused receipt](temporary-grace-shared-focused-attempt01/checks.json). The
+a556 read-only sample-field release build is separate and is not a full
+integrated-check receipt. Its [two native cases](temporary-npc-grace-native-a556/README.md)
+retain both overall failures: default E-only Cowhit60 recovers the player but
+has44 foreign rows/no NPC restoration; extra real-input baseline completes
+natural restoration and cleanup but has29 foreign rows and is not an original
+E-only matrix case. Observed default wait ends before the original blocked
+watch would expire, so the native run does not prove a causal extended wait.
+
+The earlier1e8 combined required software checkpoint passes all ten commands
+(750 application/717 offline,225 core/74 content/22 Python);
+[phase1](completion-corrections-attempt03-phase1/checks.json),
+[phase2](completion-corrections-attempt03-phase2/checks.json). Actual
+[protocol5 socket/admission plus native Valley host/guest reset](protocol5-runtime-1e8/README.md)
+passes on that exact binary, while its original native verge run remains
+[failed](verge-native/straight-departure-1e8/). Current later source needs a new
+complete verification cycle and native controls. Counts remain30/81 original
+verified plus two separate corrections,51 original remaining; no new IDs or
+next major part. No Windows hardware, controller/human, external-network or
+performance claim is made.
+
+## Frozen0e41463a integrated software checkpoint
+
+Exact1199-source0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893
+and release binary30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234
+pass all ten required commands across [phase1](completion-corrections-attempt04-phase1/checks.json)
+and [phase2](completion-corrections-attempt04-phase2/checks.json): formatting,
+strict workspace Clippy/all-targets, workspace tests, domain/content tests,
+debug build, offline all-target check/test, audit,22 Python tests and release.
+Counts760 application/727 offline (four ignored each),234 core (one ignored),
+74 content. [Frozen source/binary receipt](completion-corrections-direction-feedback-frozen-binary.json).
+No dependency/media intake or physical-parameter retuning.
+
+The separate captured-brake [physical qualification](ai/direction-feedback-investigation/physical-study/README.md)
+passes both controls on1353 runtime: owned333 rows/21.518539m to the original goal,
+healthy100/finite/both-support/norescue/zero contact and overlap; unowned900 rows
+never acquires departure and keeps braking. This later0e source differs only by
+the reviewed Windows test/registered-source-hash correction, explicitly pinned
+in the authorized main-delta receipt; it is not an exact identical source claim.
+Original2400-tick native acceptance on the exact0e binary is pending at this
+checkpoint, as are fresh all-map/paired controls. Counts remain30/81 plus two
+corrections; no new IDs or next major part. Published9d CI failure remains failed;
+new committed Windows CI and unwaived human/performance gates remain required.
+
+Frozen0e original native verge replay result: overall **FAIL**, native exit1.
+The opening rival now physically travels430.442810m, reenters pavement at
+tick1094 and sustains701 paved ticks;1686 observations retain both wheel
+supports, health100/finite/original actors and zero foreign overlaps. One actual
+non-support contact with a Roadside crossing pedestrian occurs at tick1794
+near[-560,1121], well beyond the original escape goal. The invariant aborts
+before2400 observations/final capture; no gate is relaxed or failed run promoted.
+Root reviewed the actual paved-reentry PNG (one image), showing the rival on
+the carriageway. Literal requirement/prefix versus later-contact attribution is
+under independent audit; checklist remains open at this checkpoint.

@@ -3,6 +3,50 @@
 //! is checked independently of detail visibility and collision representation.
 use super::*;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum RejectedShapeKind {
+    StandingIntersection,
+    ActualContact,
+    ActualSweep,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct RejectedShapeQuery {
+    pub entity: Entity,
+    pub kind: RejectedShapeKind,
+}
+#[derive(Default)]
+struct RejectionCollector {
+    enabled: bool,
+    failed: bool,
+    queries: Vec<RejectedShapeQuery>,
+}
+impl RejectionCollector {
+    fn record(&mut self, entity: Entity, kind: RejectedShapeKind) {
+        if !self.enabled {
+            return;
+        }
+        let query = RejectedShapeQuery { entity, kind };
+        if self.queries.contains(&query) {
+            return;
+        }
+        if self.queries.len() >= 128 {
+            self.failed = true;
+        } else {
+            self.queries.push(query);
+        }
+    }
+    fn unsupported(&mut self) {
+        if self.enabled {
+            self.failed = true;
+        }
+    }
+}
+pub(super) struct PlacementObservation {
+    pub center: Option<Vec3>,
+    pub rejected: Vec<RejectedShapeQuery>,
+    pub reliable: bool,
+}
+
 thread_local! {
     static FAILURE_TRACE: std::cell::RefCell<Option<Vec<String>>> = const { std::cell::RefCell::new(None) };
 }
@@ -269,6 +313,7 @@ fn actual_contacts_clear(
     own_wreck: Option<Entity>,
     first_leg: bool,
     filter: QueryFilter<'_>,
+    collector: &mut RejectionCollector,
 ) -> bool {
     let mut pose = *body.position();
     pose.translation += offset;
@@ -290,6 +335,7 @@ fn actual_contacts_clear(
             .get(&entity)
             .and_then(|handle| context.colliders.colliders.get(*handle))
         else {
+            collector.unsupported();
             return false;
         };
         if Some(entity) != own_wreck
@@ -310,6 +356,7 @@ fn actual_contacts_clear(
             0.03,
         );
         let Ok(Some(contact)) = contact_result else {
+            collector.unsupported();
             if trace_at(body.position().translation.y) {
                 trace_blocker(context, entity);
                 trace_line(format_args!(
@@ -333,6 +380,15 @@ fn actual_contacts_clear(
             && offset == Vec3::ZERO
             && movement.is_some_and(|delta| contact.normal2.dot(delta) > f32::EPSILON);
         if !floor && !separating && !initial_own_wreck_exit {
+            if contact.dist.is_finite()
+                && contact.normal2.is_finite()
+                && contact.point1.is_finite()
+                && contact.point2.is_finite()
+            {
+                collector.record(entity, RejectedShapeKind::ActualContact);
+            } else {
+                collector.unsupported();
+            }
             if trace_at(body.position().translation.y) {
                 trace_blocker(context, entity);
                 trace_line(format_args!(
@@ -349,6 +405,7 @@ fn actual_contacts_clear(
 /// GJK can report a time-zero floor approach for a tangential contact. Prove
 /// that whole collider/whole swept shape analytically instead of trusting that
 /// noisy normal. A shared floor/wall compound cannot satisfy this half-space proof.
+#[allow(clippy::too_many_arguments)]
 fn actual_sweep_clear(
     context: &RapierContext<'_>,
     body: &bevy_rapier3d::rapier::geometry::Collider,
@@ -357,6 +414,7 @@ fn actual_sweep_clear(
     support: (Vec3, Vec3),
     own_wreck: Option<Entity>,
     filter: QueryFilter<'_>,
+    collector: &mut RejectionCollector,
 ) -> bool {
     let pose = body.position();
     let start = pose.translation + offset;
@@ -399,6 +457,18 @@ fn actual_sweep_clear(
         },
         checked_filter,
     );
+    if let Some((entity, hit)) = &hit {
+        if matches!(
+            hit.status,
+            bevy_rapier3d::parry::query::ShapeCastStatus::Converged
+                | bevy_rapier3d::parry::query::ShapeCastStatus::PenetratingOrWithinTargetDist
+        ) && hit.time_of_impact.is_finite()
+        {
+            collector.record(*entity, RejectedShapeKind::ActualSweep);
+        } else {
+            collector.unsupported();
+        }
+    }
     if trace_at(pose.translation.y)
         && let Some((entity, hit)) = &hit
     {
@@ -414,6 +484,7 @@ fn actual_sweep_clear(
 /// Validate its actual owned shapes: support-relative egress, then raise. This only
 /// admits a route; it never edits a body pose, collider, force or wreck.
 #[allow(clippy::too_many_arguments)]
+#[cfg(test)]
 fn actual_prone_escape(
     context: &RapierContext<'_>,
     torso: Vec3,
@@ -449,6 +520,32 @@ fn actual_prone_escape_clearance(
     clearance: f32,
     filter: QueryFilter<'_>,
 ) -> bool {
+    actual_prone_escape_clearance_observed(
+        context,
+        torso,
+        center,
+        original_support,
+        destination_support,
+        own_ragdoll,
+        own_wreck,
+        clearance,
+        filter,
+        &mut RejectionCollector::default(),
+    )
+}
+#[allow(clippy::too_many_arguments)]
+fn actual_prone_escape_clearance_observed(
+    context: &RapierContext<'_>,
+    torso: Vec3,
+    center: Vec3,
+    original_support: (Vec3, Vec3),
+    destination_support: (Vec3, Vec3),
+    own_ragdoll: &impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+    clearance: f32,
+    filter: QueryFilter<'_>,
+    collector: &mut RejectionCollector,
+) -> bool {
     let bodies: Vec<_> = context
         .colliders
         .entity2collider()
@@ -457,6 +554,7 @@ fn actual_prone_escape_clearance(
         .filter_map(|(_, handle)| context.colliders.colliders.get(*handle))
         .collect();
     if bodies.is_empty() || bodies.len() > 16 {
+        collector.unsupported();
         return false;
     }
     let Some([up, travel, raise]) = rr_core::recovery::support_relative_standup_clearance_route(
@@ -491,6 +589,7 @@ fn actual_prone_escape_clearance(
                 own_wreck,
                 leg == 0,
                 filter,
+                collector,
             ) {
                 return false;
             }
@@ -503,6 +602,7 @@ fn actual_prone_escape_clearance(
                     start_support,
                     own_wreck,
                     filter,
+                    collector,
                 )
             {
                 return false;
@@ -517,12 +617,39 @@ fn actual_prone_escape_clearance(
                 own_wreck,
                 false,
                 filter,
+                collector,
             ) {
                 return false;
             }
         }
     }
     true
+}
+
+#[allow(clippy::too_many_arguments)]
+fn actual_prone_escape_observed(
+    context: &RapierContext<'_>,
+    torso: Vec3,
+    center: Vec3,
+    original_support: (Vec3, Vec3),
+    destination_support: (Vec3, Vec3),
+    own_ragdoll: &impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+    filter: QueryFilter<'_>,
+    collector: &mut RejectionCollector,
+) -> bool {
+    actual_prone_escape_clearance_observed(
+        context,
+        torso,
+        center,
+        original_support,
+        destination_support,
+        own_ragdoll,
+        own_wreck,
+        0.,
+        filter,
+        collector,
+    )
 }
 
 /// A malformed backend rotation cannot supply meaningful contact normals. Use
@@ -797,6 +924,7 @@ fn first_clearance_query(owner: Entity, wreck: Option<Entity>) -> bool {
 /// supported standing volume reachable by a swept prone-body envelope. Never
 /// return a point across a solid wall or relocate the wreck to manufacture reach.
 #[allow(clippy::too_many_arguments)]
+#[cfg_attr(not(test), allow(dead_code))]
 pub(super) fn place(
     context: &RapierContext<'_>,
     track: &Track,
@@ -806,6 +934,62 @@ pub(super) fn place(
     slice: Option<&crate::world_gen::hills::city_slice::CitySlice>,
     own_ragdoll: impl Fn(Entity) -> bool,
     own_wreck: Option<Entity>,
+) -> Option<Vec3> {
+    place_inner(
+        context,
+        track,
+        torso,
+        rotation,
+        owner,
+        slice,
+        own_ragdoll,
+        own_wreck,
+        &mut RejectionCollector::default(),
+    )
+}
+#[allow(clippy::too_many_arguments)]
+pub(super) fn place_observed(
+    context: &RapierContext<'_>,
+    track: &Track,
+    torso: Vec3,
+    rotation: Quat,
+    owner: Entity,
+    slice: Option<&crate::world_gen::hills::city_slice::CitySlice>,
+    own_ragdoll: impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+) -> PlacementObservation {
+    let mut collector = RejectionCollector {
+        enabled: true,
+        ..default()
+    };
+    let center = place_inner(
+        context,
+        track,
+        torso,
+        rotation,
+        owner,
+        slice,
+        own_ragdoll,
+        own_wreck,
+        &mut collector,
+    );
+    PlacementObservation {
+        center,
+        rejected: collector.queries,
+        reliable: !collector.failed,
+    }
+}
+#[allow(clippy::too_many_arguments)]
+fn place_inner(
+    context: &RapierContext<'_>,
+    track: &Track,
+    torso: Vec3,
+    rotation: Quat,
+    owner: Entity,
+    slice: Option<&crate::world_gen::hills::city_slice::CitySlice>,
+    own_ragdoll: impl Fn(Entity) -> bool,
+    own_wreck: Option<Entity>,
+    collector: &mut RejectionCollector,
 ) -> Option<Vec3> {
     begin_capture();
     let trace = trace_at(torso.y);
@@ -899,6 +1083,7 @@ pub(super) fn place(
                     trace_blocker(context, entity);
                     trace_line(format_args!("STANDUP standing_hit entity={entity:?}"));
                 }
+                collector.record(entity, RejectedShapeKind::StandingIntersection);
                 blocked = true;
                 false
             },
@@ -935,7 +1120,7 @@ pub(super) fn place(
                         .is_none()
                 });
             if !capsule_clear
-                && !actual_prone_escape(
+                && !actual_prone_escape_observed(
                     context,
                     torso,
                     center,
@@ -944,6 +1129,7 @@ pub(super) fn place(
                     &own_ragdoll,
                     own_wreck,
                     filter,
+                    collector,
                 )
             {
                 if clearance_mode.is_some() && clearance_candidates.len() < 32 {

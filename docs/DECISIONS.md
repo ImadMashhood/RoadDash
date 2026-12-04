@@ -6622,3 +6622,135 @@ The original25-stage plan remains FAILED solely on mount5 inactive/cycle gates;
 no full-world, universal cleanup, performance or human approval follows.
 [Native receipt](testing/epic01-completion/world/cow-lease-full-plan/lease-lifecycle-summary.json).
 No new task ID follows from this presentation correction.
+
+## ADR271 — Separate physical NPC expiry from safe standing restoration
+
+2026-12-03. Original CROSS-IMPACT-01/RFU-MOUNT-02 bounded cleanup remains
+unmet when an actual solid occupies the original spawn. The current18s retry
+correctly refuses standing, but retains both animal and cowboy physical parts
+indefinitely. Preserve that unchanged occupancy shape/filter and reject fake
+Entity tombstones, forced restoration or collision exclusions.
+
+The selected implementation, currently PRIVATE/pending verification, gives
+NPCs an explicit retired-awaiting-clear state. At the original physical deadline
+retire genuine owned bodies/joints once; keep the actor hidden, inactive and
+collision-disabled while the ordinary half-second standing retry continues.
+Mounted cowboys must retire with their animal without recreating a physical
+batch during this state. Clear/reset/leave and a genuine later second impact
+must preserve the original lifecycle and body specs. Return the cosmetic Cow
+lease to its original hidden owner binding during ordinary retirement rather
+than reporting its deliberately removed physical drivers as corruption.
+
+Empty replicated parts cannot represent both standing and retired under the
+old protocol4 interpretation. Choose explicit protocol5 state and deliberate
+legacy-peer rejection through the existing equality handshake; an additive
+JSON default alone cannot make old readers semantically safe. Preserve save
+schema1 and existing stable identities. This is an ephemeral-match protocol
+change, not permission to migrate saves or physical settings. Tests must cover
+current host/guest retirement/restoration, legacy rejection, interest reentry,
+reset/leave and both accepted rigs before integration. No implementation,
+cleanup closure, network compatibility or native pass is claimed by this
+recorded decision; required checks and actual blocker/removal witnesses remain.
+
+Private implementation review additionally finds that old Actor keys derive
+from npc.spawn, which knockdown overwrites with the current impact pose. A
+moving host NPC can therefore stop matching its guest factory actor. Within
+protocol5, keep one immutable authored origin initialized by Npc::new and use
+it only for existing actor-key derivation. Mutable safe-restoration spawn,
+current movement/poses and collision admission retain their meanings. Add
+actual moving-impact host/guest, interest/reentry/reset tests; a static fixture
+cannot verify this correction. No save-schema or physical-state migration.
+
+## ADR272 — Advance before turning when the actual escape turn is blocked
+
+2026-12-03. The Hills verge reconstruction reproduces a real building contact
+from an in-place desired turn even when forward translation is clear. Private
+actual-controller studies preserve the direct/R8 contact negatives. Retained
+R16/R32 arcs can travel22m, but their broad admission policy regresses the
+existing stopped-semitrailer queue and is rejected.
+
+Select the smaller tested behavior: only a positively observed full-chassis
+turn obstruction can start a bounded straight departure along the current
+actual heading. Retain existing drive/steering/physics and original path/goal;
+require both wheel supports, all-solid raw and actual prediction/contact-skin
+queries, original distance/progress limits, and fresh complete turn plus
+translation checks before returning to the live waypoint. Unsupported/truncated
+queries cannot admit a new departure; query loss during an active departure
+brakes and holds heading. Existing clear-turn actions remain unchanged.
+Owner/goal/reverse/reset lifecycle lives in pure rr_core. No fixture coordinate,
+new route, pose/velocity/force write, collider exclusion, radius tuning or
+engine/rig change. Global contact-skin parameter discovery cost remains a
+known bounded-work/performance review item, not a measured improvement.
+
+Private narrow motion reaches22m healthy, supported, finite, no contact/overlap
+or rescue, and all26 original racer controls plus actual positive-gap guard
+pass. Packaging removes the rejected arc/test-only driver machinery; its added
+query-loss negatives are still unrun. Main integration, full required software
+and fresh unchanged native verge replay remain required before any closure.
+
+ADR272 bounded-work follow-up: share only immutable prediction/max-contact-skin
+parameters lazily inside one drive-system call; own-skin checks and arithmetic
+order remain per owner. This is not a cross-tick cache or measured speedup.
+Private tests for once-per-call reads, invalid data and next-call refresh are
+unrun. The first exact native1e8 replay stays FAILED: healthy/no overlaps or
+contacts, but only2.999m displacement and no paved reentry. Its generic capture
+error comes from an unmet phase predicate at request, not proven scene loss.
+Trace identifies a goal-directed proxy rejection stopping a different actual
+heading departure; correcting action/route feedback remains pending.
+
+## ADR273 — Wait only for query-witnessed bounded NPC debris
+
+2026-12-03. Default Cowhit60 currently becomes RecoveryBlocked/WASTED around
+race5s after the original3s stand-up watch, before the NPC's18s physical expiry.
+Retirement alone cannot revive an already terminal rider. Permit a one-shot
+bounded wait only when an actual rejected standing/contact/full-shape sweep
+identifies a current full-generation OwnedBody Ragdoll in a downed NPC's real
+part registry with a finite remaining physical lifetime. A per-call bounded
+collector invalidates on unsupported results/overflow; nearby presence, names,
+logs and unknown owners are not evidence.
+
+Latch the longest remaining lifetime among already witnessed blockers in the
+FIRST report plus the existing.25s retry interval. Later actors/reports cannot
+refresh the deadline. Paused recovery time does not age it. Every retry and
+one final query at expiry use unchanged complete placement geometry; a wall
+still blocks and terminates. Pure building/wreck/unknown3s controls remain.
+No health/force/pose/collider/search/tolerance change or revival of Wasted riders.
+Share the existing exact18s NPC constant without changing strict greater-than.
+The private geometry/lifetime tests explicitly use CollisionOnly and do not
+claim force-supported rest, native recovery or a passing original animal case.
+Integration/full regressions and actual Cow hit remain required. No new task ID.
+
+ADR272 action-feedback follow-up: the retained trace proves the first false
+stop is the planner's goal-directed proxy sweep (resident triangle210), while
+the already owned departure travels along a different, still checked heading.
+Use a transient, single-consumption command carrying original go/reverse and
+full owner/current-waypoint identity. Only an existing checked forward departure
+may reach fresh actual-shape admission when the original proxy rejects; new
+starts keep original go plus positive full-turn obstruction. Feed the actual
+admission back into the unchanged1.5s abandonment/.5s retry/11s stalled policy;
+missing/rejected certification cannot be cleared by an unrelated clear proxy.
+Do not change shape/support/filter/band/bounds, physical control or goal.
+Exact integrated1199-source1353c8ad focused formatting, strict workspace Clippy,
+234 core,7 adapter and26 original racer tests pass. Captured-brake physical
+qualification and the original2400-tick native replay remain pending; earlier
+1e8 and trace-only failures remain failed. No checklist closure.
+
+ADR273 verification follow-up: e1f exact focused checks pass2 pure grace,
+6 backend grace, all44 stand-up and13 model differential tests, plus strict
+Clippy. a556 adds only read-only native sample fields and passes release build.
+Original default Cowhit60 now recovers the rider in that run, but remains an
+overall failed original40s case with44 foreign contacts and no standing NPC
+restoration. Its wait ends before the original3s watch would have expired, so
+it does not independently establish a long-wait causal effect. The separate
+real-input baseline S/W/OFF study completes natural restoration and cleanup
+but remains an overall failure with29 foreign contacts; it is not an E-only
+matrix pass. Full final integrated regressions remain required.
+
+Platform verification correction: published9d Actions run47259694012 is FAILED
+only on the frozen furnishing test in both Windows configurations; Linux and
+all eight feature jobs pass. The backend quaternion differs by1–2 f32 ULP after
+affine decomposition. Preserve frozen Linux measurements, exact source headings
+and factory pre-decomposition rotation; compare the actual physical quaternion
+with the exact same-platform GlobalTransform conversion instead of Linux bits.
+No epsilon or placement/shape/support/access relaxation, runtime edit, external
+code intake or Windows hardware claim. Exact regression/CI retest is required.

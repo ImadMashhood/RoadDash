@@ -574,7 +574,7 @@ fn reconcile_cow_skin_leases(
             commands.entity(root).insert(Visibility::Hidden);
             continue;
         }
-        if npc.active() {
+        if npc.active() || npc.retired_awaiting_clear {
             if lease.original_drivers.iter().any(|&e| !alive.contains(e)) {
                 if let Some(index) = index.as_deref_mut() {
                     index.0.remove(&lease.owner);
@@ -585,7 +585,8 @@ fn reconcile_cow_skin_leases(
             binding.drivers.clone_from(&lease.original_drivers);
             debug!(owner = ?lease.owner, ?root, scene = ?lease.scene, instance = ?lease.instance,
                 lod = binding.lod, original_parent = ?lease.original_parent,
-                drivers = ?binding.drivers, "Cow ready skin restore queued before standing render");
+                retired_awaiting_clear = npc.retired_awaiting_clear,
+                drivers = ?binding.drivers, "Cow ready skin return queued (standing or retired hidden owner)");
             if let Some(index) = index.as_deref_mut() {
                 index.0.remove(&lease.owner);
             }
@@ -594,7 +595,14 @@ fn reconcile_cow_skin_leases(
                 .insert((
                     ChildOf(lease.original_parent),
                     lease.original_local,
-                    lease.original_visibility,
+                    // Retired is a normal hidden wait stage. An explicit Visible
+                    // child must not bypass the still-hidden original NPC owner.
+                    if npc.retired_awaiting_clear && lease.original_visibility != Visibility::Hidden
+                    {
+                        Visibility::Inherited
+                    } else {
+                        lease.original_visibility
+                    },
                 ))
                 .remove::<CowSkinLease>();
         } else if npc.parts != lease.bodies
@@ -1510,5 +1518,98 @@ mod cow_lease_tests {
         f.app.update();
         assert!(f.app.world().get_entity(f.root).is_err());
         assert!(f.app.world().get_entity(replacement).is_ok());
+    }
+    #[test]
+    fn normal_retired_stage_returns_ready_skin_hidden_without_missing_driver_fault() {
+        let mut f = fixture(1, true);
+        let original = f
+            .app
+            .world()
+            .get::<ActorBinding>(f.root)
+            .unwrap()
+            .drivers
+            .clone();
+        let instance = **f.app.world().get::<WorldInstance>(f.root).unwrap();
+        assert!(lease(&mut f).is_ok());
+        for &body in &f.bodies {
+            f.app.world_mut().despawn(body);
+        }
+        {
+            let mut npc = f
+                .app
+                .world_mut()
+                .get_mut::<crate::npc::Npc>(f.owner)
+                .unwrap();
+            npc.parts.clear();
+            npc.retired_awaiting_clear = true;
+        }
+        f.app.update();
+        assert!(
+            !f.app
+                .world()
+                .get::<crate::npc::Npc>(f.owner)
+                .unwrap()
+                .active()
+        );
+        assert!(f.app.world().get::<CowSkinLease>(f.root).is_none());
+        assert_eq!(
+            f.app.world().get::<ChildOf>(f.root).unwrap().parent(),
+            f.original_parent
+        );
+        assert_eq!(
+            f.app.world().get::<ActorBinding>(f.root).unwrap().drivers,
+            original
+        );
+        assert_ne!(
+            *f.app.world().get::<Visibility>(f.root).unwrap(),
+            Visibility::Visible
+        );
+        assert_eq!(
+            *f.app.world().get::<Visibility>(f.owner).unwrap(),
+            Visibility::Hidden
+        );
+        assert_eq!(
+            **f.app.world().get::<WorldInstance>(f.root).unwrap(),
+            instance
+        );
+        assert!(
+            !f.app
+                .world()
+                .resource::<CowSkinLeaseIndex>()
+                .0
+                .contains_key(&f.owner)
+        );
+        for _ in 0..3 {
+            f.app.update();
+            assert!(f.app.world().get::<CowSkinLease>(f.root).is_none());
+        }
+        f.app
+            .world_mut()
+            .get_mut::<crate::npc::Npc>(f.owner)
+            .unwrap()
+            .retired_awaiting_clear = false;
+        f.app
+            .world_mut()
+            .entity_mut(f.owner)
+            .insert((Transform::from_xyz(3., 4., 5.), Visibility::Visible));
+        f.app.update();
+        let mut query = f.app.world_mut().query::<&SkinnedMesh>();
+        let joints = query.iter(f.app.world()).next().unwrap().joints.clone();
+        for (&joint, &driver) in joints.iter().zip(&original) {
+            assert!(
+                (f.app
+                    .world()
+                    .get::<GlobalTransform>(joint)
+                    .unwrap()
+                    .translation()
+                    - f.app
+                        .world()
+                        .get::<GlobalTransform>(driver)
+                        .unwrap()
+                        .translation())
+                .length()
+                    < 1e-5
+            );
+        }
     }
 }

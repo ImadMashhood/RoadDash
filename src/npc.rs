@@ -19,25 +19,34 @@ pub enum NpcKind {
 #[derive(Component)]
 pub struct Npc {
     pub kind: NpcKind,
+    // Immutable factory identity; the respawn pose below follows actual impacts.
+    authored_origin: Vec3,
     pub hits: rr_core::HitChain,
     pub parts: Vec<Entity>,
     pub spawn: Transform,
     pub elapsed: f32,
     pub fresh: bool,
+    /// Physical parts have retired; standing still awaits the unchanged clear-spot gate.
+    pub retired_awaiting_clear: bool,
 }
 impl Npc {
     pub fn new(kind: NpcKind, spawn: Transform) -> Self {
         Self {
             kind,
+            authored_origin: spawn.translation,
             hits: default(),
             parts: vec![],
             spawn,
             elapsed: 0.0,
             fresh: false,
+            retired_awaiting_clear: false,
         }
     }
+    pub fn authored_origin(&self) -> Vec3 {
+        self.authored_origin
+    }
     pub fn active(&self) -> bool {
-        self.parts.is_empty()
+        self.parts.is_empty() && !self.retired_awaiting_clear
     }
 }
 pub(crate) fn cow_ragdoll_physical(
@@ -313,6 +322,7 @@ pub fn knockdowns(
             npc.spawn = *t;
             npc.elapsed = 0.0;
             npc.fresh = true;
+            npc.retired_awaiting_clear = false;
             let velocity = if direct {
                 velocity * if npc.kind == NpcKind::Cow { 0.55 } else { 0.7 }
             } else {
@@ -368,15 +378,34 @@ pub fn knockdowns(
             continue;
         }
         npc.elapsed += dt;
-        if let Some(torso) = npc.parts.first().and_then(|e| bodies.get(*e).ok()) {
-            t.translation = torso.translation;
-        } else {
-            npc.elapsed = 20.0;
+        if !npc.retired_awaiting_clear {
+            if let Some(torso) = npc.parts.first().and_then(|e| bodies.get(*e).ok()) {
+                t.translation = torso.translation;
+            } else {
+                npc.elapsed = 20.0;
+            }
         }
-        if npc.elapsed > 18.0 || matches!(race.phase, Phase::Countdown | Phase::Garage) {
-            if race.phase == Phase::Racing
-                && let Ok(context) = context.single()
-            {
+        if npc.elapsed > rr_core::recovery::NPC_PHYSICAL_LIFETIME_SECONDS
+            || matches!(race.phase, Phase::Countdown | Phase::Garage)
+        {
+            // Real physical lifetime ends before the standing occupancy query.
+            // Elapsed becomes only the retry timer after this transition.
+            if !npc.retired_awaiting_clear {
+                for part in npc.parts.drain(..) {
+                    commands.entity(part).despawn();
+                }
+                npc.retired_awaiting_clear = true;
+                commands
+                    .entity(entity)
+                    .remove::<crate::biomechanics::PhysicalRig>();
+            }
+            if race.phase == Phase::Racing {
+                let Ok(context) = context.single() else {
+                    // Unknown standing clearance is not permission to stand.
+                    // Physical retirement has already completed above.
+                    npc.elapsed = 17.5;
+                    continue;
+                };
                 let shape = Collider::cuboid(
                     if npc.kind == NpcKind::Cow { 1.2 } else { 0.3 },
                     if npc.kind == NpcKind::Cow {
@@ -437,9 +466,9 @@ pub fn knockdowns(
                     continue;
                 }
             }
-            for part in npc.parts.drain(..) {
-                commands.entity(part).despawn();
-            }
+            npc.retired_awaiting_clear = false;
+            npc.elapsed = 0.;
+            npc.fresh = false;
             *t = npc.spawn;
             crate::environment::teleport_kinematic(&mut commands, entity, npc.spawn);
             *visible = Visibility::Visible;
@@ -820,5 +849,216 @@ mod tests {
             app.update();
         }
         assert!(app.world().get::<Npc>(e).unwrap().active());
+    }
+    #[test]
+    fn original_cow_and_pedestrian_retire_physics_while_spawn_remains_blocked() {
+        use bevy::ecs::system::RunSystemOnce;
+        for kind in [NpcKind::Cow, NpcKind::Pedestrian] {
+            let mut app = crate::game::tests::simulation();
+            app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+            let (p, q) = app
+                .world()
+                .resource::<crate::track::Track>()
+                .sample(180., 20.);
+            let owner = app
+                .world_mut()
+                .run_system_once(move |mut commands: Commands, art: Res<Art>| match kind {
+                    NpcKind::Cow => crate::environment::spawn_cow(&mut commands, &art, p, q),
+                    NpcKind::Pedestrian => crate::environment::spawn_pedestrian_patrol(
+                        &mut commands,
+                        &art,
+                        p,
+                        q,
+                        1.,
+                        6.,
+                    ),
+                })
+                .unwrap();
+            app.world_mut()
+                .write_message(NpcHit(owner, Vec3::Z * 8., false));
+            app.update();
+            app.update();
+            let original = app.world().get::<Npc>(owner).unwrap().parts.clone();
+            assert!(!original.is_empty());
+            let blocker = app
+                .world_mut()
+                .spawn((
+                    RigidBody::Fixed,
+                    Collider::cuboid(1.4, 1.5, 1.4),
+                    Transform::from_translation(p + Vec3::Y),
+                ))
+                .id();
+            let blocker_pose = *app.world().get::<Transform>(blocker).unwrap();
+            for _ in 0..900 {
+                app.update();
+            }
+            assert!(
+                !app.world()
+                    .get::<crate::npc::Npc>(owner)
+                    .unwrap()
+                    .retired_awaiting_clear
+            );
+            assert!(
+                !app.world()
+                    .get::<crate::npc::Npc>(owner)
+                    .unwrap()
+                    .parts
+                    .is_empty()
+            );
+            for _ in 0..300 {
+                app.update();
+            }
+            let npc = app.world().get::<Npc>(owner).unwrap();
+            assert!(npc.retired_awaiting_clear && npc.parts.is_empty() && !npc.active());
+            assert!(original.iter().all(|&e| app.world().get_entity(e).is_err()));
+            assert!(app.world().get::<ColliderDisabled>(owner).is_some());
+            assert!(app.world().get::<RigidBodyDisabled>(owner).is_some());
+            assert_eq!(
+                *app.world().get::<Visibility>(owner).unwrap(),
+                Visibility::Hidden
+            );
+            assert_eq!(
+                *app.world().get::<Transform>(blocker).unwrap(),
+                blocker_pose
+            );
+            let mut maximum_retry_age = 0.0_f32;
+            for _ in 0..90 {
+                app.update();
+                let n = app.world().get::<Npc>(owner).unwrap();
+                assert!(n.retired_awaiting_clear && !n.active() && n.parts.is_empty());
+                maximum_retry_age = maximum_retry_age.max(n.elapsed);
+            }
+            assert!(
+                maximum_retry_age > 17.6,
+                "retired actor must not take missing-torso fastpath/query every tick"
+            );
+            app.world_mut().entity_mut(blocker).despawn();
+            for _ in 0..60 {
+                app.update();
+                if app.world().get::<Npc>(owner).unwrap().active() {
+                    break;
+                }
+            }
+            let npc = app.world().get::<Npc>(owner).unwrap();
+            assert!(npc.active() && !npc.retired_awaiting_clear && npc.parts.is_empty());
+            assert!(app.world().get::<ColliderDisabled>(owner).is_none());
+            assert!(app.world().get::<RigidBodyDisabled>(owner).is_none());
+            assert_eq!(
+                app.world_mut()
+                    .query::<&OwnedBody>()
+                    .iter(app.world())
+                    .filter(|b| b.owner == owner)
+                    .count(),
+                0
+            );
+        }
+    }
+    #[test]
+    fn paused_clock_preserves_deadline_and_countdown_clears_retired_wait() {
+        let (mut app, owner) = fixture(NpcKind::Cow);
+        app.world_mut()
+            .write_message(NpcHit(owner, Vec3::Z * 8., false));
+        app.update();
+        app.update();
+        let parts = app.world().get::<Npc>(owner).unwrap().parts.clone();
+        let elapsed = app.world().get::<Npc>(owner).unwrap().elapsed;
+        app.world_mut().resource_mut::<Race>().phase = Phase::Paused;
+        for _ in 0..1200 {
+            app.update();
+        }
+        let npc = app.world().get::<Npc>(owner).unwrap();
+        assert_eq!(npc.elapsed.to_bits(), elapsed.to_bits());
+        assert_eq!(npc.parts, parts);
+        assert!(!npc.retired_awaiting_clear);
+        app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+        let p = app.world().get::<Npc>(owner).unwrap().spawn.translation;
+        app.world_mut().spawn((
+            RigidBody::Fixed,
+            Collider::cuboid(1.5, 1.5, 1.5),
+            Transform::from_translation(p + Vec3::Y),
+        ));
+        for _ in 0..1200 {
+            app.update();
+        }
+        assert!(
+            app.world()
+                .get::<Npc>(owner)
+                .unwrap()
+                .retired_awaiting_clear
+        );
+        app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
+        app.update();
+        let npc = app.world().get::<Npc>(owner).unwrap();
+        assert!(npc.active() && !npc.retired_awaiting_clear);
+        assert_eq!(npc.elapsed, 0.);
+    }
+    #[test]
+    fn retired_standing_waits_for_missing_or_ambiguous_real_context_then_retries() {
+        use bevy::ecs::system::RunSystemOnce;
+        for ambiguous in [false, true] {
+            let (mut app, owner) = fixture(NpcKind::Cow);
+            app.update();
+            let context = app
+                .world_mut()
+                .query_filtered::<Entity, With<DefaultRapierContext>>()
+                .single(app.world())
+                .unwrap();
+            let held = Transform::from_xyz(150., 3., 150.);
+            {
+                let mut npc = app.world_mut().get_mut::<Npc>(owner).unwrap();
+                npc.retired_awaiting_clear = true;
+                npc.elapsed = 19.;
+            }
+            app.world_mut().entity_mut(owner).insert((
+                held,
+                Visibility::Hidden,
+                ColliderDisabled,
+                RigidBodyDisabled,
+            ));
+            let duplicate = if ambiguous {
+                Some(
+                    app.world_mut()
+                        .spawn((DefaultRapierContext, RapierContextSimulation::default()))
+                        .id(),
+                )
+            } else {
+                app.world_mut()
+                    .entity_mut(context)
+                    .remove::<DefaultRapierContext>();
+                None
+            };
+            app.world_mut().run_system_once(knockdowns).unwrap();
+            let npc = app.world().get::<Npc>(owner).unwrap();
+            assert!(npc.retired_awaiting_clear && !npc.active() && npc.parts.is_empty());
+            assert_eq!(npc.elapsed.to_bits(), 17.5_f32.to_bits());
+            assert_eq!(*app.world().get::<Transform>(owner).unwrap(), held);
+            assert_eq!(
+                *app.world().get::<Visibility>(owner).unwrap(),
+                Visibility::Hidden
+            );
+            assert!(app.world().get::<ColliderDisabled>(owner).is_some());
+            assert!(app.world().get::<RigidBodyDisabled>(owner).is_some());
+            if let Some(duplicate) = duplicate {
+                app.world_mut().despawn(duplicate);
+            } else {
+                app.world_mut()
+                    .entity_mut(context)
+                    .insert(DefaultRapierContext);
+            }
+            // Restore genuine backend availability and use the normal retry age,
+            // never force the actor active or overwrite the retry timer again.
+            for _ in 0..40 {
+                app.world_mut().run_system_once(knockdowns).unwrap();
+            }
+            assert!(app.world().get::<Npc>(owner).unwrap().active());
+            assert!(
+                !app.world()
+                    .get::<Npc>(owner)
+                    .unwrap()
+                    .retired_awaiting_clear
+            );
+            assert!(app.world().get::<ColliderDisabled>(owner).is_none());
+            assert!(app.world().get::<RigidBodyDisabled>(owner).is_none());
+        }
     }
 }

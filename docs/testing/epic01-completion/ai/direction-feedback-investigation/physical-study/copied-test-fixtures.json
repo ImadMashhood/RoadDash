@@ -1,0 +1,25 @@
+{
+  "reason": "attempt01 compile-time include_str fixture files absent; exact source bytes copied, no code/assertion changes",
+  "files": {
+    "docs/testing/polish-12/pass07/roughness-fixture.json": {
+      "main_sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "private_sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "bytes": 324
+    },
+    "docs/testing/part02-authoring/fold-fixtures.json": {
+      "main_sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "private_sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "bytes": 5960
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": {
+      "main_sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "private_sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "bytes": 1121
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": {
+      "main_sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "private_sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "bytes": 6146
+    }
+  }
+}

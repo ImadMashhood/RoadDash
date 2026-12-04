@@ -452,7 +452,10 @@ mod identity_tests {
             "\"Club\""
         );
         assert_eq!(rr_core::PROTOCOL_SCHEMA_VERSION, rr_core::online::PROTOCOL);
-        assert_eq!(rr_core::online::PROTOCOL, 4);
+        // ADR271 deliberately versions the explicit retired-NPC wire state.
+        // Cosmetic aliases and persistent save/content schemas remain stable.
+        assert_eq!(rr_core::online::PROTOCOL, 5);
+        assert!(!rr_core::online::compatible_protocol(4));
         assert_eq!(rr_core::SAVE_SCHEMA_VERSION, 1);
         assert_eq!(crate::content::GameContent::default().0.schema_version, 1);
     }

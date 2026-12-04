@@ -637,6 +637,7 @@ pub(super) fn clear_remote(world: &mut World) {
         .iter_mut(world)
         .map(|(entity, mut npc, mut transform)| {
             npc.parts.clear();
+            npc.retired_awaiting_clear = false;
             npc.elapsed = 0.;
             npc.fresh = false;
             npc.hits = default();
@@ -645,6 +646,15 @@ pub(super) fn clear_remote(world: &mut World) {
         })
         .collect();
     for entity in npcs {
+        if let Some(mut mounted) =
+            world.get_mut::<crate::world_gen::hills::mounted::Mounted>(entity)
+        {
+            // All real OwnedBody entities were retired by the loop above.
+            let _ = mounted.take_cowboy_parts();
+        }
+        world
+            .entity_mut(entity)
+            .remove::<crate::biomechanics::PhysicalRig>();
         world
             .entity_mut(entity)
             .remove::<(ColliderDisabled, RigidBodyDisabled)>();

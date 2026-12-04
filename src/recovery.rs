@@ -49,6 +49,9 @@ pub struct Recovery {
     pub walk_velocity: Vec3,
     pub landing: Option<Vec<Transform>>,
     pub standup_watch: rr_core::recovery::StandUpWatch,
+    /// One-shot, shape-witness-qualified wait for a known temporary NPC body.
+    pub temporary_standup: rr_core::recovery::TemporaryStandUpGrace,
+    pub temporary_standup_npc: Option<Entity>,
 }
 #[derive(Resource)]
 pub struct RecoveryTuning(pub rr_content::recovery::Config);
@@ -523,6 +526,8 @@ fn crash_with_response(
     recovery.walk_watch = default();
     recovery.walk_live_retry = 0.;
     recovery.standup_watch = default();
+    recovery.temporary_standup = default();
+    recovery.temporary_standup_npc = None;
     let forward = (rotation * Vec3::Z).with_y(0.0).normalize_or_zero();
     let rotation = Quat::from_rotation_y(forward.x.atan2(forward.z));
     let momentum = original.map_or_else(
@@ -768,6 +773,53 @@ pub(crate) fn race_outcomes(
     }
 }
 
+/// Only a collider actually rejecting this placement may extend the wait. A
+/// nearby NPC, stale body generation, failed query or unknown lifetime cannot.
+fn temporary_standup_witness(
+    context: &RapierContext<'_>,
+    result: &standup::PlacementObservation,
+    owned: &Query<&OwnedBody>,
+    npcs: &Query<&crate::npc::Npc>,
+) -> Option<(Entity, f32)> {
+    if !result.reliable || result.center.is_some() {
+        return None;
+    }
+    result
+        .rejected
+        .iter()
+        .filter_map(|query| {
+            let body = owned.get(query.entity).ok()?;
+            if body.kind != BodyKind::Ragdoll {
+                return None;
+            }
+            let npc = npcs.get(body.owner).ok()?;
+            if npc.active()
+                || npc.retired_awaiting_clear
+                || !npc.parts.contains(&query.entity)
+                || !npc.elapsed.is_finite()
+                || npc.elapsed < 0.
+                || npc.elapsed > rr_core::recovery::NPC_PHYSICAL_LIFETIME_SECONDS
+            {
+                return None;
+            }
+            let handle = context.colliders.entity2collider().get(&query.entity)?;
+            let collider = context.colliders.colliders.get(*handle)?;
+            if !collider.is_enabled()
+                || collider.is_sensor()
+                || !collider.position().translation.is_finite()
+                || !collider.position().rotation.is_finite()
+                || !collider.position().rotation.is_normalized()
+            {
+                return None;
+            }
+            Some((
+                body.owner,
+                rr_core::recovery::NPC_PHYSICAL_LIFETIME_SECONDS - npc.elapsed,
+            ))
+        })
+        .max_by(|(a, x), (b, y)| x.total_cmp(y).then_with(|| a.to_bits().cmp(&b.to_bits())))
+}
+
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn recover(
     mut commands: Commands,
@@ -801,11 +853,12 @@ pub fn recover(
         ),
         Without<Rider>,
     >,
-    (context, controller_outputs, nav_ground, nav_owned, mut first_failure_capture): (
+    (context, controller_outputs, nav_ground, nav_owned, downed_npcs, mut first_failure_capture): (
         ReadRapierContext,
         Query<&KinematicCharacterControllerOutput>,
         Query<(), With<crate::world::Ground>>,
         Query<&OwnedBody>,
+        Query<&crate::npc::Npc>,
         first_failure_capture::Capture,
     ),
     mut audio: MessageWriter<AudioCue>,
@@ -878,13 +931,16 @@ pub fn recover(
                 }
                 let below_world = torso_pos.y < track.terrain_height(torso_pos.x, torso_pos.z) - 8.;
                 recovery.standup_watch.tick(dt, settled || below_world);
-                if recovery.standup_watch.exhausted() {
+                let mark_blocked = |commands: &mut Commands,
+                                    rider: &mut Rider,
+                                    recovery: &Recovery,
+                                    race: &mut Race| {
                     standup::emit_failure(owner);
                     if terminal_snapshot::enabled() {
                         terminal_snapshot::emit(
                             context.single().ok().as_ref(),
                             owner,
-                            &recovery,
+                            recovery,
                             &nav_owned,
                             terminal_snapshot::Observation {
                                 race_elapsed: race.elapsed,
@@ -906,13 +962,22 @@ pub fn recover(
                         race.message = "RECOVERY BLOCKED — RETRY".into();
                         race.message_time = 3.;
                     }
+                };
+                let exhausted = recovery.standup_watch.exhausted();
+                let now = recovery.elapsed;
+                let final_query = exhausted && recovery.temporary_standup.take_final_query(now);
+                if exhausted
+                    && !recovery.temporary_standup.waiting(recovery.elapsed)
+                    && !final_query
+                {
+                    mark_blocked(&mut commands, &mut rider, &recovery, &mut race);
                     continue;
                 }
-                if !recovery.standup_watch.ready() {
+                if !recovery.standup_watch.ready() && !final_query {
                     continue;
                 }
-                let center = context.single().ok().and_then(|context| {
-                    standup::place(
+                let observation = context.single().ok().map(|context| {
+                    standup::place_observed(
                         &context,
                         &track,
                         torso_pos,
@@ -932,7 +997,22 @@ pub fn recover(
                         }),
                     )
                 });
-                let Some(center) = center else {
+                let Some(center) = observation.as_ref().and_then(|result| result.center) else {
+                    if final_query {
+                        mark_blocked(&mut commands, &mut rider, &recovery, &mut race);
+                        continue;
+                    }
+                    if let Some(result) = observation.as_ref()
+                        && result.reliable
+                        && let Ok(context) = context.single()
+                        && let Some((npc, remaining)) =
+                            temporary_standup_witness(&context, result, &nav_owned, &downed_npcs)
+                    {
+                        let now = recovery.elapsed;
+                        if recovery.temporary_standup.witness(now, remaining) {
+                            recovery.temporary_standup_npc = Some(npc);
+                        }
+                    }
                     first_failure_capture.observe(
                         context.single().ok().as_ref(),
                         owner,
@@ -954,6 +1034,8 @@ pub fn recover(
                     continue;
                 };
                 recovery.standup_watch = default();
+                recovery.temporary_standup = default();
+                recovery.temporary_standup_npc = None;
                 let (runner, pose) = crate::actors::runner(&mut commands, rider.palette_index);
                 commands.entity(runner).insert((
                     Transform::from_translation(center).with_rotation(road_rotation),

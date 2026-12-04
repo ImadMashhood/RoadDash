@@ -1,0 +1,38 @@
+{
+  "actual_main_base": "a55678db60032ea7488319a0ac61e184d75385b91468ecdc399b4575fefd2e86",
+  "main_count": 1199,
+  "files": {
+    "crates/rr_core/src/escape.rs": {
+      "base_sha256": "681e939025331b4e562bca2181939d4acbc798d5047ccbc8d37e5c2bbec24202",
+      "candidate_sha256": "39875cee1d5a2bc51ae0d069d604e73ed989973a4053fbc28bd9137c08f55b8a"
+    },
+    "crates/rr_core/src/escape/oriented.rs": {
+      "base_sha256": "3fdf7633b0104cc7105dd957551b25855b2d1805d42e657ee7e94f3e174562e5",
+      "candidate_sha256": "adcd20d593d9ce60eb1a5259c264990ff54904eebee703de19914cded058412d"
+    },
+    "src/game/driving.rs": {
+      "base_sha256": "ec6c59a6eefefcc75071467dc47e3298fedc202cf093ed0b440824c4de86307d",
+      "candidate_sha256": "d5fb4fc2d182258b387dc26d3232cdc7b8b1b5d5c83a6beb61512748a6165ae5"
+    },
+    "src/game/oriented_escape.rs": {
+      "base_sha256": "2bd0bcd97271cb49942ff4ea0ee867d7d0c21a982e4fc54ecf8f03810e5a1a82",
+      "candidate_sha256": "b60e4e403354b8aaca1ace8ffa8b1e865719cf5b32123d37b92b62156d2ab970"
+    }
+  },
+  "unchanged_geometry_support_queryloss_and_shared_budget_functions": {
+    "guard_shape": true,
+    "motion_clear": true,
+    "positive_obstruction": true,
+    "angle": true,
+    "supports": true,
+    "unresolved_query": true,
+    "for_owner": true
+  },
+  "patch_sha256": "253f6a4959a3993055d3252ebda58c5070c73eef2f488e98e884012cfb38e33d",
+  "status": "PRIVATE source+test preparation only; no Cargo/native execution/main edits",
+  "excluded_test_overlays": [
+    "physical_feedback_private.rs",
+    "verification_helper.rs"
+  ],
+  "timers": "Existing >1.5seconds /0.5retry /11stalled, originaldt per nonClone consumedCommand; no new time/write or tuning"
+}

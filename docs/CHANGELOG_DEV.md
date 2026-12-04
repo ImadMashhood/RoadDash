@@ -1,5 +1,7 @@
 # Development history
 
+2026-12-04 UTC — Epic01 combined correction checkpoint: bounded NPC physical retirement with safe standing retry, protocol5 required retired-state/authored identity, query-witnessed temporary NPC recovery grace and action-direction escape feedback. Exact1199-source0e software passes760 application/727 offline,234 core/74 content/22 Python plus all required lint/checks/debug/release. Reviewed test-only Windows quaternion portability correction preserves source heading and exact same-platform conversion. Captured-brake physical control passes; original native stall/current-map and committed CI remain pending. a556 cattle cases remain overallFAIL despite player recovery and extra-input restoration. No new IDs, external intake, physics-spec tuning or major-part advance;30/81 original Epic01 verified,51 remaining.
+
 ## 2026-12-03 — Native fixture readiness, pavement support and CCD provenance (ADR250–252)
 
 - Warm native preflight through one ordinary Countdown physics step; retire isolated actors before backend sync and preserve genuinely live obstacles. Keep the original cold-Garage rejection receipt.
@@ -2774,3 +2776,20 @@ The valid private controller study preserves direct/R8 contact negatives and
 R16/R32 constant-heading positives without claiming production handoff.
 Actual Cow post-remount diagnostic remains read-only, not a yield approval.
 [Exact receipts and limitations](testing/epic01-completion/REPORT.md#frozen8f12-ready-cow-skin-and-complete-world-observations).
+
+
+2026-12-03 RFU-HILLS-03 technical mounted-street-crossing acceptance is verified.
+Frozen8f12 independent original mount5 passes1500 active/visible/current-hoof
+samples with zero gaps/maxdeficit0; original full-world6/7 each pass1500,
+while the full25plan stays FAILED on mount5's genuine knockdown. Root views
+three independent5 shots and full6/7shot02. Two fresh original mounted-hit60
+default/baseline cases pass full40s impact/cleanup/recovery/restoration gates;
+eight PNGs decode, none of that pair reviewed.18 paired lab numeric fields
+match off/on and priorb48 excluding wall time. Earlier claim that checking
+only top-level recovery.rs transfers all old recovery behavior is explicitly
+rejected: standup.rs changed, so fresh tests supply the evidence. No physics
+tuning, universal continuous-gait/contact guarantee or human/performance pass.
+All652 IDs retained:292verified/360open globally;30 original Epic01 plus two
+corrections,51 original remain. Broader cow gait/cleanup/hoof/art, AI, reference
+and performance/human gates stay open. See
+[acceptance](testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md).

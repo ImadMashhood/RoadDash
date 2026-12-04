@@ -278,6 +278,7 @@ pub fn drive(
     };
 
     let mut escape_budget = 1usize;
+    let mut escape_parameters = super::oriented_escape::ContactParameters::default();
     let mut crossings = Vec::new();
     for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
         if !r.racing() {
@@ -1265,7 +1266,8 @@ pub fn drive(
                     free
                 };
                 let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
-                if let Some((go, reverse)) = r.ai_escape.tick_with_goals(
+                if let Some(command) = r.ai_escape.command_with_goals(
+                    entity.to_bits(),
                     dt,
                     position.to_array(),
                     progress,
@@ -1279,6 +1281,34 @@ pub fn drive(
                     endpoint_clear,
                     |a, b| clear(Vec2::from_array(a), Vec2::from_array(b)),
                 ) {
+                    let waypoint = r.ai_escape.current_waypoint();
+                    let both_grounded = bike_states
+                        .get(entity)
+                        .is_ok_and(|state| state.grounded.iter().all(|supported| *supported));
+                    let actual_solid = |other, _: &bevy_rapier3d::rapier::geometry::Collider| {
+                        owned.get(other).map_or(true, |part| part.owner != entity)
+                    };
+                    let admission = super::oriented_escape::admit(
+                        &ctx,
+                        &mut escape_parameters,
+                        &track,
+                        entity,
+                        route,
+                        progress,
+                        both_grounded,
+                        body_heading.to_array(),
+                        waypoint,
+                        &mut r.ai_escape,
+                        &command,
+                        QueryFilter::default()
+                            .exclude_rigid_body(entity)
+                            .exclude_sensors()
+                            .predicate(&actual_solid),
+                        |other| ground.contains(other),
+                    );
+                    let go = admission.go;
+                    let reverse = command.reverse;
+                    r.ai_escape.record_action(command, admission.feedback);
                     r.ai_drive.cancel_reverse();
                     r.ai_escape.reverse = reverse && go;
                     r.drive_intent.throttle = go && !reverse;
@@ -1299,6 +1329,8 @@ pub fn drive(
                         r.drive_intent.throttle = false;
                         r.drive_intent.brake = true;
                     }
+                } else {
+                    r.ai_escape.oriented.clear();
                 }
             }
             if trace_ai {

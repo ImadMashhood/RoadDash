@@ -73,6 +73,7 @@ pub struct StandUpWatch {
 }
 impl StandUpWatch {
     pub const GRACE_SECONDS: f32 = 3.;
+    pub const RETRY_SECONDS: f32 = 0.25;
     pub fn tick(&mut self, dt: f32, settled: bool) {
         self.retry = (self.retry - dt.max(0.)).max(0.);
         if let Some(age) = &mut self.blocked {
@@ -88,11 +89,61 @@ impl StandUpWatch {
     }
     pub fn failed(&mut self) {
         self.blocked.get_or_insert(0.);
-        self.retry = 0.25;
+        self.retry = Self::RETRY_SECONDS;
     }
     pub fn exhausted(self) -> bool {
         self.blocked
             .is_some_and(|age| age + 1e-5 >= Self::GRACE_SECONDS)
+    }
+}
+
+/// Existing physical NPC lifetime; equality still belongs to the active side.
+/// The adapter retains its original strict `elapsed > lifetime` transition.
+pub const NPC_PHYSICAL_LIFETIME_SECONDS: f32 = 18.;
+
+/// One temporary obstruction may defer a terminal decision, never admission.
+/// `now` is the existing Racing-only recovery elapsed clock, so pause cannot
+/// age this rule. Later NPCs cannot refresh the first fixed deadline.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct TemporaryStandUpGrace {
+    deadline: Option<f32>,
+    final_query_taken: bool,
+}
+impl TemporaryStandUpGrace {
+    pub fn witness(&mut self, now: f32, remaining_physical_lifetime: f32) -> bool {
+        if self.deadline.is_some()
+            || !now.is_finite()
+            || now < 0.
+            || !remaining_physical_lifetime.is_finite()
+            || !(0. ..=NPC_PHYSICAL_LIFETIME_SECONDS).contains(&remaining_physical_lifetime)
+        {
+            return false;
+        }
+        let deadline = now + remaining_physical_lifetime + StandUpWatch::RETRY_SECONDS;
+        if !deadline.is_finite() || deadline <= now {
+            return false;
+        }
+        self.deadline = Some(deadline);
+        true
+    }
+    pub fn waiting(self, now: f32) -> bool {
+        now.is_finite() && now >= 0. && self.deadline.is_some_and(|deadline| now < deadline)
+    }
+    /// Exactly one last full geometry query, even if ordinary retry cadence
+    /// would not be ready at expiry. A negative result remains terminal.
+    pub fn take_final_query(&mut self, now: f32) -> bool {
+        if !self.final_query_taken
+            && now.is_finite()
+            && self.deadline.is_some_and(|deadline| now >= deadline)
+        {
+            self.final_query_taken = true;
+            true
+        } else {
+            false
+        }
+    }
+    pub fn deadline(self) -> Option<f32> {
+        self.deadline
     }
 }
 
@@ -306,5 +357,42 @@ mod clearance_route_tests {
             support_relative_standup_clearance_route([0., f32::MAX, 0.], [0.; 3], 0., 0., f32::MAX)
                 .is_none()
         );
+    }
+}
+
+#[cfg(test)]
+mod temporary_standup_grace_tests {
+    use super::*;
+    #[test]
+    fn only_first_observed_lifetime_can_extend_grace_and_final_query_is_once() {
+        let mut wait = TemporaryStandUpGrace::default();
+        assert!(wait.witness(2., 16.));
+        assert_eq!(wait.deadline(), Some(18.25));
+        assert!(!wait.witness(4., 18.));
+        assert_eq!(wait.deadline(), Some(18.25));
+        for _ in 0..1000 {
+            assert!(wait.waiting(2.));
+        } // paused recovery clock
+        assert!(wait.waiting(18.));
+        assert!(!wait.waiting(18.25));
+        assert!(wait.take_final_query(18.25));
+        assert!(!wait.take_final_query(19.));
+        assert!(!wait.witness(19., 18.));
+    }
+    #[test]
+    fn invalid_or_unknown_witness_never_changes_original_three_second_watch() {
+        for remaining in [-1., 18.01, f32::NAN, f32::INFINITY] {
+            let mut wait = TemporaryStandUpGrace::default();
+            assert!(!wait.witness(2., remaining));
+            assert!(!wait.waiting(3.));
+            assert!(!wait.take_final_query(3.));
+        }
+        let mut watch = StandUpWatch::default();
+        watch.failed();
+        for _ in 0..180 {
+            watch.tick(1. / 60., true);
+        }
+        assert!(watch.exhausted());
+        assert_eq!(NPC_PHYSICAL_LIFETIME_SECONDS, 18.);
     }
 }

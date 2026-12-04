@@ -1,0 +1,264 @@
+{
+  "schema": "roaddash-a556-grace-case-facts/v1",
+  "raw_json_sha256": "881aaecc7aac6694de2d2404794aa517de2de7bdb9e4573290c1b0aacce3db54",
+  "baseline": true,
+  "protocol": "extra-real-input-cow-yield-diagnostic/v1",
+  "original_e_only_16_case_protocol": false,
+  "native_exit_code": 1,
+  "overall_passed": false,
+  "failures_unchanged": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_contact_outcome",
+    "runtime errors or foreign interference"
+  ],
+  "typed_wait_samples": [],
+  "native_wait_causally_required_proven": false,
+  "stage_transitions_sampled_not_exact_transition_ticks": [
+    {
+      "stage": "Riding",
+      "first_sample_tick": 162,
+      "first_sample_race_elapsed": 0.01666666753590107
+    },
+    {
+      "stage": "Falling",
+      "first_sample_tick": 176,
+      "first_sample_race_elapsed": 0.25
+    },
+    {
+      "stage": "GettingUp",
+      "first_sample_tick": 285,
+      "first_sample_race_elapsed": 2.0666654109954834
+    },
+    {
+      "stage": "Running",
+      "first_sample_tick": 345,
+      "first_sample_race_elapsed": 3.066664457321167
+    },
+    {
+      "stage": "Mounting",
+      "first_sample_tick": 420,
+      "first_sample_race_elapsed": 4.316667556762695
+    },
+    {
+      "stage": "Riding",
+      "first_sample_tick": 465,
+      "first_sample_race_elapsed": 5.066677570343018
+    }
+  ],
+  "foreign_contacts": {
+    "total_rows": 29,
+    "grouped": [
+      {
+        "root1": 4294953766,
+        "root2": 4294951946,
+        "other_name": "Hills crossing cattle herd 0 member 6",
+        "source": "CollisionEvent",
+        "count": 26,
+        "first_tick": 818,
+        "last_tick": 2107
+      },
+      {
+        "root1": 4294953753,
+        "root2": 4294953688,
+        "other_name": "Hills crossing cattle herd 0 member 7",
+        "source": "CollisionEvent",
+        "count": 3,
+        "first_tick": 882,
+        "last_tick": 902
+      }
+    ]
+  },
+  "extra_real_input_variant": {
+    "authority_writes": false,
+    "completed": true,
+    "declared_reverse_m": 2.5,
+    "future_safety_certificate": false,
+    "last_actual_drive_intent": "VehicleIntent { throttle: false, brake: false, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 0.0 }",
+    "original40s_and_foreign_criteria_unchanged": true,
+    "original_E_only_16_case_protocol": false,
+    "owned_keys_requested_OFF": true,
+    "protocol": "extra-real-input-cow-yield-diagnostic/v1",
+    "remount_observed_tick": 452,
+    "stage": "Done",
+    "transition_overflow_count": 0,
+    "transition_records": [
+      {
+        "actual_next_frame_fixed_budget": 1,
+        "actual_remount_observed_tick": 452,
+        "axis": [
+          -0.21830734610557556,
+          -0.0,
+          -0.9758801460266113
+        ],
+        "continuing_diagnostic_does_not_clear_prior_overall_failures": true,
+        "edge": "S pressed",
+        "initial_backend_position": [
+          -486.1178283691406,
+          94.2733383178711,
+          7735.73876953125
+        ],
+        "prior_foreign_failures_retained": 0,
+        "profile_reverse_m": 2.5,
+        "tick": 452
+      },
+      {
+        "actual_reverse_displacement_m": 2.537653923034668,
+        "authority_writes": false,
+        "backend_signed_speed": -2.510683059692383,
+        "ecs_signed_speed": -2.510683059692383,
+        "edge": "S released/W pressed",
+        "tick": 542
+      },
+      {
+        "actual_reverse_displacement_m": 3.088923931121826,
+        "backend_signed_speed": -0.13875645399093628,
+        "ecs_signed_speed": -0.13875645399093628,
+        "edge": "W released/both OFF",
+        "tick": 567
+      },
+      {
+        "actual_reverse_displacement_m": 3.089003801345825,
+        "actual_stop_with_inputs_OFF": true,
+        "actual_total_speed": 0.12089234590530396,
+        "goal": "measure natural NPC occupancy/restoration; no admission write",
+        "tick": 568
+      }
+    ],
+    "bounded_force_ring_facts": {
+      "retained_rows": 96,
+      "first_tick": 472,
+      "last_tick": 567,
+      "stage_counts": {
+        "Reverse": 70,
+        "WStop": 25,
+        "Off": 1
+      },
+      "all_retained_actual_expected_edges_consumed": true,
+      "all_retained_actual_force_branches_eligible": true,
+      "ring_is_not_complete_force_history": true
+    }
+  },
+  "last_sample": {
+    "bike": {
+      "position": [
+        -467.92578125,
+        93.5989761352539,
+        7728.68994140625
+      ],
+      "rotation": [
+        -0.03623330220580101,
+        0.1095166876912117,
+        -0.0024800249375402927,
+        0.9933212399482727
+      ]
+    },
+    "disabled_body": false,
+    "disabled_root": false,
+    "grounded": true,
+    "incoming_velocity": [
+      0.05415531247854233,
+      0.0009349732426926494,
+      -0.025008223950862885
+    ],
+    "npc_active": true,
+    "npc_lifecycle_elapsed": 0.0,
+    "npc_parts": 0,
+    "npc_retired_awaiting_clear": false,
+    "physical_animal_count": 0,
+    "physical_cowboy_count": 0,
+    "race_elapsed": 39.81623077392578,
+    "rider_parts": 0,
+    "rider_rescues": 0,
+    "rider_stage": "Riding",
+    "target": {
+      "position": [
+        -468.0845642089844,
+        93.78901672363281,
+        7730.8720703125
+      ],
+      "rotation": [
+        0.0,
+        0.11126664280891418,
+        0.0,
+        0.9937905073165894
+      ]
+    },
+    "target_derivative": [
+      0.8587646484375,
+      -0.015106201171875,
+      -0.205078125
+    ],
+    "temporary_npc_wait": {
+      "deadline": null,
+      "owner": null,
+      "recovery_elapsed": 0.0
+    },
+    "tick": 2550,
+    "wreck": null,
+    "wreck_velocity": null
+  },
+  "decoded_png_count": 4,
+  "curation_visual_review_count": 0,
+  "pngs_not_copied_raw_hashes_retained_in_execution": true,
+  "performance_full_matrix_moving_car_claim": false,
+  "real_pair_observed": 175,
+  "animal_knockdown": 176,
+  "rider_recovered": true,
+  "natural_restoration": 1257,
+  "original_part_entities_retired": true,
+  "restored_root_and_child_colliders_valid": true,
+  "independent_contact_outcome": false,
+  "independent_cleanup_outcome": true,
+  "independent_recovery_outcome": true,
+  "capture_request_facts": [
+    {
+      "tick": 161,
+      "label": "pre-contact",
+      "animal_active": true,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    },
+    {
+      "tick": 176,
+      "label": "separated-physical-bodies",
+      "animal_active": false,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    },
+    {
+      "tick": 452,
+      "label": "rider-recovered",
+      "animal_active": false,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    },
+    {
+      "tick": 1257,
+      "label": "natural-animal-restoration",
+      "animal_active": true,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    }
+  ]
+}

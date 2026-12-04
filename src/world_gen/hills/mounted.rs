@@ -184,6 +184,9 @@ impl Mounted {
         self.cowboy_parts.extend_from_slice(extra);
         true
     }
+    pub(crate) fn take_cowboy_parts(&mut self) -> Vec<Entity> {
+        std::mem::take(&mut self.cowboy_parts)
+    }
     pub fn support(&self) -> &super::mounted_support::MountedSupport {
         &self.support
     }
@@ -652,16 +655,16 @@ pub fn sync_cowboy_ragdolls(
     velocities: Query<&Velocity>,
 ) {
     for (entity, mut mounted, npc, transform) in &mut mounts {
-        if npc.active() {
+        if npc.active() || npc.retired_awaiting_clear {
             if !mounted.cowboy_parts.is_empty() {
                 commands
                     .entity(entity)
                     .remove::<crate::biomechanics::PhysicalRig>();
             }
-            for part in mounted.cowboy_parts.drain(..) {
+            for part in mounted.take_cowboy_parts() {
                 commands.entity(part).despawn();
             }
-        } else if mounted.cowboy_parts.is_empty() {
+        } else if !npc.parts.is_empty() && mounted.cowboy_parts.is_empty() {
             let velocity = npc
                 .parts
                 .first()
@@ -679,10 +682,21 @@ pub fn sync_cowboy_ragdolls(
         }
     }
 }
+#[cfg(all(test, feature = "netplay"))]
+pub(crate) fn install_retirement_test_fixture(world: &mut World, owner: Entity) {
+    world.entity_mut(owner).insert(Mounted {
+        index: 5,
+        last_elapsed: 0.,
+        phase_delay: 0.,
+        cowboy_parts: Vec::new(),
+        support: tests::support_for_tests(),
+    });
+}
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn support_for_tests() -> std::sync::Arc<super::super::mounted_support::MountedSupport> {
+    pub(super) fn support_for_tests()
+    -> std::sync::Arc<super::super::mounted_support::MountedSupport> {
         let track = Track::hills().unwrap();
         let world = World::new();
         let mut queue = bevy::ecs::world::CommandQueue::default();
@@ -1179,6 +1193,150 @@ mod tests {
                     app.world().get::<Mounted>(mount).unwrap().support()
                 )
                 .unwrap()
+            );
+        }
+    }
+    #[test]
+    fn blocked_standing_retires_both_real_rigs_once_and_does_not_recreate_cowboy() {
+        use crate::recovery::OwnedBody;
+        for anatomical in [false, true] {
+            let mut app = crate::game::tests::simulation();
+            app.world_mut()
+                .resource_mut::<crate::biomechanics::Settings>()
+                .enabled = anatomical;
+            app.insert_resource(Track::hills().unwrap());
+            app.world_mut().resource_mut::<Race>().phase = crate::game::Phase::Racing;
+            let support = support_for_tests();
+            let transform =
+                pose_with_support(app.world().resource::<Track>(), 5, 0., &support).unwrap();
+            let owner = app
+                .world_mut()
+                .spawn((
+                    Mounted {
+                        index: 5,
+                        last_elapsed: 0.,
+                        phase_delay: 0.,
+                        cowboy_parts: Vec::new(),
+                        support,
+                    },
+                    crate::npc::Npc::new(crate::npc::NpcKind::Cow, transform),
+                    transform,
+                    Visibility::Visible,
+                    RigidBody::KinematicPositionBased,
+                    Collider::cuboid(0.5, 1., 1.),
+                ))
+                .id();
+            app.world_mut()
+                .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
+            app.update();
+            app.update();
+            let horse = app
+                .world()
+                .get::<crate::npc::Npc>(owner)
+                .unwrap()
+                .parts
+                .clone();
+            let cowboy = app
+                .world()
+                .get::<Mounted>(owner)
+                .unwrap()
+                .cowboy_parts
+                .clone();
+            assert_eq!(horse.len(), 10);
+            assert_eq!(cowboy.len(), if anatomical { 16 } else { 11 });
+            let spawn = app.world().get::<crate::npc::Npc>(owner).unwrap().spawn;
+            let blocker = app
+                .world_mut()
+                .spawn((
+                    RigidBody::Fixed,
+                    Collider::cuboid(1.5, 1.5, 1.5),
+                    Transform::from_translation(spawn.translation + Vec3::Y),
+                ))
+                .id();
+            for _ in 0..900 {
+                app.update();
+            }
+            assert!(
+                !app.world()
+                    .get::<crate::npc::Npc>(owner)
+                    .unwrap()
+                    .retired_awaiting_clear
+            );
+            assert!(
+                !app.world()
+                    .get::<crate::npc::Npc>(owner)
+                    .unwrap()
+                    .parts
+                    .is_empty()
+            );
+            for _ in 0..300 {
+                app.update();
+            }
+            let npc = app.world().get::<crate::npc::Npc>(owner).unwrap();
+            assert!(npc.retired_awaiting_clear && !npc.active() && npc.parts.is_empty());
+            assert!(
+                horse
+                    .iter()
+                    .chain(&cowboy)
+                    .all(|&e| app.world().get_entity(e).is_err())
+            );
+            assert!(
+                app.world()
+                    .get::<Mounted>(owner)
+                    .unwrap()
+                    .cowboy_parts
+                    .is_empty()
+            );
+            assert!(
+                app.world()
+                    .get::<crate::biomechanics::PhysicalRig>(owner)
+                    .is_none()
+            );
+            for _ in 0..90 {
+                app.update();
+                assert!(
+                    app.world()
+                        .get::<Mounted>(owner)
+                        .unwrap()
+                        .cowboy_parts
+                        .is_empty()
+                );
+                assert_eq!(
+                    app.world_mut()
+                        .query::<&OwnedBody>()
+                        .iter(app.world())
+                        .filter(|b| b.owner == owner)
+                        .count(),
+                    0
+                );
+            }
+            app.world_mut().despawn(blocker);
+            for _ in 0..60 {
+                app.update();
+                if app.world().get::<crate::npc::Npc>(owner).unwrap().active() {
+                    break;
+                }
+            }
+            assert!(app.world().get::<crate::npc::Npc>(owner).unwrap().active());
+            app.world_mut()
+                .write_message(crate::combat::NpcHit(owner, Vec3::X * 12., false));
+            app.update();
+            app.update();
+            assert_eq!(
+                app.world()
+                    .get::<crate::npc::Npc>(owner)
+                    .unwrap()
+                    .parts
+                    .len(),
+                10
+            );
+            assert_eq!(
+                app.world()
+                    .get::<Mounted>(owner)
+                    .unwrap()
+                    .cowboy_parts
+                    .len(),
+                if anatomical { 16 } else { 11 }
             );
         }
     }

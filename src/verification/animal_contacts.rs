@@ -21,6 +21,7 @@ use bevy_rapier3d::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+mod legal_yield;
 mod phase_bindings;
 mod yield_probe;
 
@@ -234,6 +235,12 @@ pub(crate) fn install(app: &mut App) {
         })
         .add_systems(Update, review.after(crate::ui::update_ui))
         .add_systems(FixedPostUpdate, (observe, yield_probe::observe).chain())
+        .add_systems(
+            FixedUpdate,
+            legal_yield::pre_force
+                .after(crate::crash_behavior::stagger)
+                .before(crate::vehicle::forces),
+        )
         .add_systems(
             FixedUpdate,
             observe_near_pre_force
@@ -713,6 +720,7 @@ fn setup(world: &mut World, s: &mut Trial, case: Case) -> Result<(), String> {
     }
     if case.species == Species::Cow && !case.near {
         yield_probe::arm(world, owner, target);
+        legal_yield::arm(world, owner, target);
     }
     let race = world.resource::<Race>();
     if !matches!(race.phase, Phase::Garage | Phase::Countdown) || race.elapsed != 0. {
@@ -1781,8 +1789,10 @@ fn observe(world: &mut World) {
     if s.samples.len() < 512 && (tick - start < 120 || tick.is_multiple_of(15)) {
         s.samples.push(json!({"tick":tick,"race_elapsed":world.resource::<Race>().elapsed,"bike":pose_json(&bike_pose),"target":pose_json(&target_pose),
             "incoming_velocity":incoming.to_array(),"target_derivative":target_v.to_array(),"grounded":grounded,"rider_stage":format!("{stage:?}"),"rider_rescues":rescues,"rider_parts":parts,
+            "temporary_npc_wait":world.get::<Recovery>(owner).map(|r|json!({"owner":r.temporary_standup_npc.map(Entity::to_bits),"deadline":r.temporary_standup.deadline(),"recovery_elapsed":r.elapsed})),
             "wreck":wreck.map(Entity::to_bits),"wreck_velocity":wreck.and_then(|e|world.get::<Velocity>(e)).map(|v|v.linear.to_array()),
             "npc_active":active,"npc_parts":animal_parts.len(),"physical_animal_count":animal.len(),"physical_cowboy_count":cowboy.len(),
+            "npc_retired_awaiting_clear":world.get::<Npc>(target).is_some_and(|n|n.retired_awaiting_clear),"npc_lifecycle_elapsed":world.get::<Npc>(target).map(|n|n.elapsed),
             "disabled_root":world.get::<ColliderDisabled>(target).is_some(),"disabled_body":world.get::<RigidBodyDisabled>(target).is_some()}));
     }
     s.previous = Some((bike_pose, target_pose, incoming, target_v));
@@ -1855,7 +1865,12 @@ fn emit_key_code(world: &mut World, key: KeyCode, pressed: bool) {
     world.write_message(bevy::input::keyboard::KeyboardInput {
         key_code: key,
         logical_key: bevy::input::keyboard::Key::Character(
-            if key == KeyCode::KeyS { "s" } else { "e" }.into(),
+            match key {
+                KeyCode::KeyS => "s",
+                KeyCode::KeyW => "w",
+                _ => "e",
+            }
+            .into(),
         ),
         state: if pressed {
             bevy::input::ButtonState::Pressed
@@ -2230,6 +2245,7 @@ fn review(world: &mut World) {
             maybe_near_brake(world, &mut s);
         } else {
             maybe_interact(world, &mut s);
+            legal_yield::update(world, &mut s);
         }
         let elapsed = world.resource::<SimulationClock>().ticks - s.start.unwrap();
         if s.rider_recovered
@@ -2433,6 +2449,7 @@ fn capture_review(world: &mut World) {
     world.insert_resource(s);
 }
 fn finish(world: &mut World, s: &mut Trial) {
+    legal_yield::release(world);
     if s.done {
         return;
     }
@@ -2505,7 +2522,7 @@ fn finish(world: &mut World, s: &mut Trial) {
     let actual_speed_and_carry_recorded =
         !s.backend_approach.is_empty() && (near || !s.carry_samples.is_empty());
     let original_hit_contract = contact && separate && lifecycle && recovery;
-    let complete = (if near {
+    let original_complete = (if near {
         near_pass
     } else {
         original_hit_contract
@@ -2519,6 +2536,7 @@ fn finish(world: &mut World, s: &mut Trial) {
         && s.foreign.is_empty()
         && s.captures.len() >= 4
         && captures_on_disk;
+    let complete = original_complete && legal_yield::completed_or_disabled(world);
     let mut report = json!({"verifier":"original-animal-contact-matrix/v4-held-brake","native_case_completed":complete,
         "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_supported(*case)),
         "coverage":"one requested case of16: mount/cow x default/baseline x hit/near x60/120; aggregate matrix completion needs16 separate matched receipts; no full-course/moving-car-carry claim",
@@ -2554,6 +2572,13 @@ fn finish(world: &mut World, s: &mut Trial) {
         .as_object_mut()
         .expect("report is an object")
         .extend(extra);
+    if let Some(study) = legal_yield::report(world) {
+        report["verifier"] = json!("extra-real-input-cow-yield-diagnostic/v1");
+        report["original_e_only_16_case_protocol"] = json!(false);
+        report["extra_real_input_variant"] = study;
+        report["unmodified_acceptance_expression"] = json!(original_complete);
+        report["limits"].as_array_mut().unwrap().push(json!("EXTRA real S2.5m reverse/W stop/OFF diagnostic; not the original E-only16-case protocol; original40s/foreign/fall/cleanup/capture assertions unchanged"));
+    }
     std::fs::write(
         s.out.join("animal-native-pilot.json"),
         serde_json::to_vec_pretty(&report).unwrap(),

@@ -79,6 +79,10 @@ enum VoiceRelay<'a> {
     },
 }
 
+fn compatible_hello(protocol: u32, name: &str, secret: &str, expected_secret: &str) -> bool {
+    rr_core::online::compatible_protocol(protocol) && secret == expected_secret && name.len() <= 96
+}
+
 fn voice_gain(positions: &[Option<Vec3>; RACERS], speaker: usize, listener: usize) -> u8 {
     if speaker == listener {
         return 0;
@@ -999,7 +1003,8 @@ fn pump(
                     guest.seen = Instant::now();
                     match message {
                         ClientMessage::Probe { protocol, nonce }
-                            if protocol == PROTOCOL && guest.slot.is_none() =>
+                            if rr_core::online::compatible_protocol(protocol)
+                                && guest.slot.is_none() =>
                         {
                             let _ = guest.peer.send(&ServerMessage::Offer {
                                 protocol: PROTOCOL,
@@ -1020,9 +1025,7 @@ fn pump(
                             name,
                             secret,
                         } if guest.slot.is_none()
-                            && protocol == PROTOCOL
-                            && secret == host.secret
-                            && name.len() <= 96 =>
+                            && compatible_hello(protocol, &name, &secret, &host.secret) =>
                         {
                             let available = (1..RACERS).find(|s| {
                                 !occupied.contains(s)
@@ -1218,6 +1221,31 @@ fn prepare_host(state: &mut NetState, online: &mut Online) {
 #[cfg(test)]
 mod admission_tests {
     use super::*;
+    #[test]
+    fn protocol4_hello_cannot_enter_protocol5_retired_actor_session() {
+        for (protocol, accepted) in [(4, false), (5, true), (6, false)] {
+            let bytes = serde_json::to_vec(&ClientMessage::Hello {
+                protocol,
+                name: "guest".into(),
+                secret: "session".into(),
+            })
+            .unwrap();
+            let hello: ClientMessage = serde_json::from_slice(&bytes).unwrap();
+            let ClientMessage::Hello {
+                protocol,
+                name,
+                secret,
+            } = hello
+            else {
+                panic!("actual hello wire variant")
+            };
+            assert_eq!(
+                compatible_hello(protocol, &name, &secret, "session"),
+                accepted
+            );
+        }
+        assert!(!compatible_hello(5, "guest", "wrong", "session"));
+    }
     #[test]
     fn proximity_voice_reaches_only_a_nearby_admitted_peer_over_the_race_wire() {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();

@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 291,
-    "open_requirements": 361,
+    "verified_complete": 292,
+    "open_requirements": 360,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 31
+    "completed_in_epic01_pass": 32
   },
   "work_packages": [
     {
@@ -39,7 +39,6 @@
         "RFU-RACE-04",
         "RFU-COMBAT-02",
         "RFU-SKY-05",
-        "RFU-HILLS-03",
         "RFU-MOUNT-01",
         "RFU-MOUNT-02",
         "RFU-MOUNT-03",
@@ -154,7 +153,8 @@
         "RFU-RAIL-02",
         "RFU-SURF-02",
         "RACE-TIMING-LINES-01",
-        "RFU-HILLS-02"
+        "RFU-HILLS-02",
+        "RFU-HILLS-03"
       ]
     },
     {
@@ -2057,11 +2057,6 @@
       "package_key": "epic/01"
     },
     "RFU-GROUND-03": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-HILLS-03": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6467,6 +6462,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-03",
       "evidence": "docs/testing/epic01-completion/hills-furnishing-correction/ACCEPTANCE.md"
+    },
+    "RFU-HILLS-03": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [

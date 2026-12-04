@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "both_supported_all": true,
+      "bounded": true,
+      "contact": false,
+      "driver_contract": true,
+      "finite": true,
+      "healthy_norescue": true,
+      "initial_owned_departure": false,
+      "overlap": false,
+      "physical_forward_distance": 0.34780630469322205,
+      "reached_original_goal_station": false,
+      "rows": 900,
+      "first_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "last_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "initial_station": 833.733154296875,
+      "final_station": 834.03857421875,
+      "first_memory": "State { owner: Some(4294952692), goal: Some([-385.47693, 755.9576]), departing: false }",
+      "last_memory": "State { owner: Some(4294952692), goal: Some([-379.7314, 738.1389]), departing: false }",
+      "owned_rows": 0
+    },
+    {
+      "both_supported_all": true,
+      "bounded": true,
+      "contact": false,
+      "driver_contract": true,
+      "finite": true,
+      "healthy_norescue": true,
+      "initial_owned_departure": true,
+      "overlap": false,
+      "physical_forward_distance": 21.518539428710938,
+      "reached_original_goal_station": true,
+      "rows": 333,
+      "first_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "last_intent": "VehicleIntent { throttle: true, brake: false, steer: 0.31970185, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+      "initial_station": 833.733154296875,
+      "final_station": 853.1931762695312,
+      "first_memory": "State { owner: Some(4294952692), goal: Some([-385.47693, 755.9576]), departing: true }",
+      "last_memory": "State { owner: None, goal: None, departing: false }",
+      "owned_rows": 43
+    }
+  ],
+  "raw_sha256": "3355b9857d92947c515985f42ed723b9fc51c3b0a2e75ecdf5180408f20c175a",
+  "executed_private_candidate": "d95b5a2cba1cc0c28dfec0c7f52855291e5cbb4f735294ec8c2ea169bf5956c2",
+  "main_before": "1353c8adfc45adda3881bf2d43ad265d1af4d874c2e55c7fcef5599766844b2a",
+  "main_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "candidate_unchanged": true,
+  "main_unchanged": false,
+  "authorized_main_changes": {
+    "src/world_gen/hills/city_slice.rs": {
+      "before": "e7208c52320f979b9e61ec70645a33136d4167a4109a4d433d91a2694f03f9ae",
+      "after": "0fe725b0cdc4979668a0546e02ea2bbe744a461ba6ec4bd1a50264651959f2da"
+    },
+    "docs/third_party/ASSETS.csv": {
+      "before": "4c441c43c07c36363ed27f46d30bc85e06f70d00116d2041633d39523ec01e2a",
+      "after": "8810e4eae09ce05767c5ccd757b882ff399fa2eb95af5ef21ce8bdbc63fdb622"
+    }
+  },
+  "scope": "Actual fixed-step production planner/controller on real authored factory with one captured initial-state reconstruction; not complete native world/replay/performance proof"
+}

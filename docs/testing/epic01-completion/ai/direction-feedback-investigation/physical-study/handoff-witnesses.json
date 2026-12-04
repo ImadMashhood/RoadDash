@@ -1,0 +1,157 @@
+{
+  "first_original_point_goal_handoff": {
+    "row": 43,
+    "data": {
+      "actual_collider_kind": "Compound",
+      "actual_shape_overlaps": [],
+      "angular_velocity": [
+        -5.0342987378826365e-05,
+        2.1529592345026494e-12,
+        -2.6280416932422668e-05
+      ],
+      "both_wheels": [
+        true,
+        true
+      ],
+      "contacts": [],
+      "fixed_elapsed": 0.750000015,
+      "forward_travelled_m": 2.433412551879883,
+      "heading": [
+        -0.08820531517267227,
+        0.9961023330688477
+      ],
+      "health": 100.0,
+      "integration_parameters": "IntegrationParameters { dt: 0.016666668, min_ccd_dt: 0.00016666668, contact_softness: SpringCoefficients { natural_frequency: 30.0, damping_ratio: 10.0 }, static_contact_softness: SpringCoefficients { natural_frequency: 60.0, damping_ratio: 10.0 }, warmstart_coefficient: 1.0, length_unit: 1.0, soft_bodies: SoftBodiesSettings { recovery: SoftRecoverySettings { authored_velocity_margin: true, edge_speculation: false, inverted_cell_detection: true, self_crossing_detection: true, detection_motion_gating: true, cross_body_detection: true, self_stand_down: true, cross_body_expel_gate: true, edge_stand_down: true, crossing_repulsion: false, crossing_repulsion_guide: false, crossing_repulsion_self_guide: false, recovery_pace: 0.5, overlap_constraints: true, overlap_rigid: true, overlap_skip_self_tangled: true, overlap_edge_stand_down: true, overlap_constraint_pace: 1.0, overlap_patch_constraints: AlongNormal, overlap_skin_volume: false, overlap_kept_depth: 0.0, overlap_self_regions: false, overlap_normal_push: true, overlap_multi_volume: false, overlap_split: 3, overlap_patience: 240, overlap_progress_margin: 0.02 }, resweep_strain: 0.75, max_extra_substeps: 4, contact_stiffening: 4.0 }, normalized_allowed_linear_error: 0.005, normalized_max_corrective_velocity: 3.0, normalized_prediction_distance: 0.02, normalized_max_linear_velocity: 400.0, num_solver_iterations: 4, num_internal_pgs_iterations: 1, num_internal_stabilization_iterations: 1, max_ccd_substeps: 1, contact_clustering: true, contact_recycling: true, normalized_contact_recycle_distance: 0.05, friction_in_bias_pass: false, warmstart_joints: false, friction_model: Simplified }",
+      "intent": "VehicleIntent { throttle: true, brake: false, steer: 0.0, nitro: false, throttle_amount: 0.08960028, brake_amount: 0.0 }",
+      "lane": 8.599974632263184,
+      "oriented_memory": "State { owner: Some(4294952692), goal: Some([-385.47693, 755.9576]), departing: false }",
+      "position": [
+        -383.8192138671875,
+        2.4766788482666016,
+        736.9182739257812
+      ],
+      "rescues": 0,
+      "rotation": [
+        0.0032911975868046284,
+        -0.2702973783016205,
+        -0.00022870255634188652,
+        0.9627712368965149
+      ],
+      "speed": 3.7857227325439453,
+      "stage": "Riding",
+      "station": 836.1239013671875,
+      "suspension": [
+        0.0003331303596496582,
+        -0.00040841102600097656
+      ],
+      "tick_since_setup": 43,
+      "unexpected_reverse": false,
+      "velocity": [
+        -1.9794034957885742,
+        -0.02549813874065876,
+        3.227020025253296
+      ]
+    }
+  },
+  "first_ordinary_racing_after_path_completion": {
+    "row": 319,
+    "data": {
+      "actual_collider_kind": "Compound",
+      "actual_shape_overlaps": [],
+      "angular_velocity": [
+        -1.0725152606028132e-06,
+        -7.794319118077653e-13,
+        -3.080781243625097e-05
+      ],
+      "both_wheels": [
+        true,
+        true
+      ],
+      "contacts": [],
+      "fixed_elapsed": 5.350000107,
+      "forward_travelled_m": 20.57707405090332,
+      "heading": null,
+      "health": 100.0,
+      "integration_parameters": "IntegrationParameters { dt: 0.016666668, min_ccd_dt: 0.00016666668, contact_softness: SpringCoefficients { natural_frequency: 30.0, damping_ratio: 10.0 }, static_contact_softness: SpringCoefficients { natural_frequency: 60.0, damping_ratio: 10.0 }, warmstart_coefficient: 1.0, length_unit: 1.0, soft_bodies: SoftBodiesSettings { recovery: SoftRecoverySettings { authored_velocity_margin: true, edge_speculation: false, inverted_cell_detection: true, self_crossing_detection: true, detection_motion_gating: true, cross_body_detection: true, self_stand_down: true, cross_body_expel_gate: true, edge_stand_down: true, crossing_repulsion: false, crossing_repulsion_guide: false, crossing_repulsion_self_guide: false, recovery_pace: 0.5, overlap_constraints: true, overlap_rigid: true, overlap_skip_self_tangled: true, overlap_edge_stand_down: true, overlap_constraint_pace: 1.0, overlap_patch_constraints: AlongNormal, overlap_skin_volume: false, overlap_kept_depth: 0.0, overlap_self_regions: false, overlap_normal_push: true, overlap_multi_volume: false, overlap_split: 3, overlap_patience: 240, overlap_progress_margin: 0.02 }, resweep_strain: 0.75, max_extra_substeps: 4, contact_stiffening: 4.0 }, normalized_allowed_linear_error: 0.005, normalized_max_corrective_velocity: 3.0, normalized_prediction_distance: 0.02, normalized_max_linear_velocity: 400.0, num_solver_iterations: 4, num_internal_pgs_iterations: 1, num_internal_stabilization_iterations: 1, max_ccd_substeps: 1, contact_clustering: true, contact_recycling: true, normalized_contact_recycle_distance: 0.05, friction_in_bias_pass: false, warmstart_joints: false, friction_model: Simplified }",
+      "intent": "VehicleIntent { throttle: true, brake: false, steer: 0.43540743, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+      "lane": 0.537083625793457,
+      "oriented_memory": "State { owner: None, goal: None, departing: false }",
+      "position": [
+        -385.4443664550781,
+        2.2304635047912598,
+        754.8837890625
+      ],
+      "rescues": 0,
+      "rotation": [
+        0.003318983828648925,
+        -0.01851499453186989,
+        0.0002856255741789937,
+        0.9998230338096619
+      ],
+      "speed": 4.001328468322754,
+      "stage": "Riding",
+      "station": 852.2597045898438,
+      "suspension": [
+        0.0003917217254638672,
+        -0.0004044771194458008
+      ],
+      "tick_since_setup": 319,
+      "unexpected_reverse": false,
+      "velocity": [
+        -0.3395206928253174,
+        -0.02933642454445362,
+        3.9868977069854736
+      ]
+    }
+  },
+  "longest_consecutive_brake_rows_after_point_goal_handoff": 0,
+  "last": {
+    "actual_collider_kind": "Compound",
+    "actual_shape_overlaps": [],
+    "angular_velocity": [
+      0.0010001297341659665,
+      -2.793483844243383e-08,
+      -0.004955189768224955
+    ],
+    "both_wheels": [
+      true,
+      true
+    ],
+    "contacts": [],
+    "fixed_elapsed": 5.566666778,
+    "forward_travelled_m": 21.518539428710938,
+    "heading": null,
+    "health": 100.0,
+    "integration_parameters": "IntegrationParameters { dt: 0.016666668, min_ccd_dt: 0.00016666668, contact_softness: SpringCoefficients { natural_frequency: 30.0, damping_ratio: 10.0 }, static_contact_softness: SpringCoefficients { natural_frequency: 60.0, damping_ratio: 10.0 }, warmstart_coefficient: 1.0, length_unit: 1.0, soft_bodies: SoftBodiesSettings { recovery: SoftRecoverySettings { authored_velocity_margin: true, edge_speculation: false, inverted_cell_detection: true, self_crossing_detection: true, detection_motion_gating: true, cross_body_detection: true, self_stand_down: true, cross_body_expel_gate: true, edge_stand_down: true, crossing_repulsion: false, crossing_repulsion_guide: false, crossing_repulsion_self_guide: false, recovery_pace: 0.5, overlap_constraints: true, overlap_rigid: true, overlap_skip_self_tangled: true, overlap_edge_stand_down: true, overlap_constraint_pace: 1.0, overlap_patch_constraints: AlongNormal, overlap_skin_volume: false, overlap_kept_depth: 0.0, overlap_self_regions: false, overlap_normal_push: true, overlap_multi_volume: false, overlap_split: 3, overlap_patience: 240, overlap_progress_margin: 0.02 }, resweep_strain: 0.75, max_extra_substeps: 4, contact_stiffening: 4.0 }, normalized_allowed_linear_error: 0.005, normalized_max_corrective_velocity: 3.0, normalized_prediction_distance: 0.02, normalized_max_linear_velocity: 400.0, num_solver_iterations: 4, num_internal_pgs_iterations: 1, num_internal_stabilization_iterations: 1, max_ccd_substeps: 1, contact_clustering: true, contact_recycling: true, normalized_contact_recycle_distance: 0.05, friction_in_bias_pass: false, warmstart_joints: false, friction_model: Simplified }",
+    "intent": "VehicleIntent { throttle: true, brake: false, steer: 0.31970185, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+    "lane": 0.34373366832733154,
+    "oriented_memory": "State { owner: None, goal: None, departing: false }",
+    "position": [
+      -385.7706604003906,
+      2.223656177520752,
+      755.7794799804688
+    ],
+    "rescues": 0,
+    "rotation": [
+      0.0032723848707973957,
+      -0.1613745093345642,
+      0.0005175406695343554,
+      0.9868876338005066
+    ],
+    "speed": 5.036576747894287,
+    "stage": "Riding",
+    "station": 853.1931762695312,
+    "suspension": [
+      0.00048094987869262695,
+      -0.0001938939094543457
+    ],
+    "tick_since_setup": 332,
+    "unexpected_reverse": false,
+    "velocity": [
+      -2.4688663482666016,
+      -0.033261265605688095,
+      4.3899664878845215
+    ]
+  },
+  "scope": "observed physical/intent/state rows, not additional queries or authoritative writes"
+}

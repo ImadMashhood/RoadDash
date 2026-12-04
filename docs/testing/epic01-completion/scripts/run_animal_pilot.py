@@ -24,6 +24,23 @@ def digest(path):
     return h.hexdigest()
 
 
+def legal_study_failures(report):
+    """Independent opt-in protocol checks; original outcome checks still run."""
+    failures = []
+    study = report.get('extra_real_input_variant') or {}
+    if (report.get('verifier') != 'extra-real-input-cow-yield-diagnostic/v1'
+            or report.get('original_e_only_16_case_protocol') is not False
+            or study.get('protocol') != 'extra-real-input-cow-yield-diagnostic/v1'):
+        failures.append('requested extra-real-input protocol missing/mismatched')
+    if (study.get('completed') is not True or study.get('stage') != 'Done'
+            or study.get('owned_keys_requested_OFF') is not True):
+        failures.append('requested legal-yield study incomplete or keys not OFF')
+    if (study.get('declared_reverse_m') != 2.5
+            or study.get('transition_overflow_count') != 0):
+        failures.append('legal-yield profile/evidence bounds mismatch')
+    return failures
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--receipt', type=Path, required=True)
@@ -32,7 +49,11 @@ def main():
     parser.add_argument('--mode', choices=['hit', 'near'], default='hit')
     parser.add_argument('--speed', type=int, choices=[60, 120], default=60)
     parser.add_argument('--tag', required=True)
+    parser.add_argument('--legal-yield-study', action='store_true',
+                        help='Explicit extra S2.5m/W/OFF Cow-hit diagnostic; not original E-only matrix coverage')
     args = parser.parse_args()
+    if args.legal_yield_study and (args.species != 'cow' or args.mode != 'hit'):
+        parser.error('--legal-yield-study is valid only with --species cow --mode hit')
     if not args.tag or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.' for c in args.tag):
         parser.error('tag must be a simple unique label')
     receipt = json.loads(args.receipt.read_text())
@@ -57,6 +78,8 @@ def main():
         'ROADDASH_SETTINGS': str(raw / 'settings.json'),
         'ROADDASH_LOG_DIR': str(raw / 'performance'),
     }
+    if args.legal_yield_study:
+        overrides['ROADDASH_ANIMAL_YIELD_STUDY'] = '1'
     env = {k: v for k, v in os.environ.items() if not k.startswith('ROADDASH_')}
     env.update(overrides)
     command = [str(binary), '--hills', '--smoke-test']
@@ -69,7 +92,9 @@ def main():
         'source_manifest_sha256_before': source, 'source_files': files,
         'runner_sha256': digest(Path(__file__)), 'overrides': overrides,
         'measurement_wall_limit_seconds': 180, 'external_cleanup_bound_seconds': 200,
-        'coverage': 'one original actor case from the16-case matrix; not aggregate completion',
+        'coverage': ('one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol'
+                     if args.legal_yield_study else 'one original actor case from the16-case matrix; not aggregate completion'),
+        'legal_yield_study': args.legal_yield_study,
         'mode': args.mode, 'speed_kmh': args.speed,
         'human_or_performance_claim': False, 'raw_folder': str(raw),
     }
@@ -133,6 +158,10 @@ def main():
         failures.append('native exit is not zero')
     if not report or report.get('case') != case or not report.get('native_case_completed'):
         failures.append('requested original native case incomplete')
+    if args.legal_yield_study:
+        failures.extend(legal_study_failures(report))
+    elif report.get('extra_real_input_variant'):
+        failures.append('unrequested extra-real-input variant')
     common_fields = ['finite', 'acknowledged_pngs_nonempty_on_disk']
     hit_fields = ['observed_contact_and_separation', 'independent_contact_outcome',
                   'independent_cleanup_outcome', 'independent_recovery_outcome',
@@ -194,6 +223,9 @@ def main():
     if record['source_manifest_sha256_before'] != record['source_manifest_sha256_after'] or record['binary_sha256_before'] != record['binary_sha256_after']:
         failures.append('source/binary changed during native run')
     summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
+               'legal_yield_study': args.legal_yield_study,
+               'coverage': record['coverage'],
+               'extra_input_outcome': (report.get('extra_real_input_variant') or {}).get('completed'),
                'failures': failures, 'decoded_images': decoded, 'full_matrix_claim': False,
                'contact_outcome': report.get('independent_contact_outcome'),
                'near_pass_outcome': (report.get('near_pass') or {}).get('completed'),

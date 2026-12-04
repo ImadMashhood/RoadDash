@@ -1,0 +1,29 @@
+{
+  "schema": "roaddash-a556-image-observation/v1",
+  "record_created_utc": "2026-12-04T05:11:01.416017+00:00",
+  "reviewed_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-default/captures/01-separated-physical-bodies.png",
+      "bytes": 1167689,
+      "sha256": "6fecc2040695e4a22c67df1d6ba2aa79812dae88eeeaa54adabc8f40a39c82bf",
+      "observer": "root agent actual image review, reported to recovery_completion",
+      "observation": "Camera sees impacted selected cow/player obscured by upright-looking skin at the initial frame.",
+      "visual_approval": false,
+      "causation_or_contact_attribution_from_image": false
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-default/captures/02-rider-recovered.png",
+      "bytes": 1154324,
+      "sha256": "77c35d4996154ce68fd57d8a99ebf69e8899842bc6f64816c65ba0a65c3da1ca",
+      "observer": "root agent actual image review, reported to recovery_completion",
+      "observation": "Rider remounted; multiple cows airborne on the right, pickup truck foreground, another bike Cindy visible.",
+      "visual_approval": false,
+      "causation_or_contact_attribution_from_image": false
+    }
+  ],
+  "reviewed_count": 2,
+  "decoded_count_for_default": 3,
+  "baseline_reviewed_count": 0,
+  "prior_facts_zero_reviews_means_curation_creation_checkpoint": true,
+  "limits": "Visual observations do not prove contact identity, solver penetration, safety, restoration admission or a passed case. Truck/Cindy visibility alone does not attribute any retained foreign event."
+}

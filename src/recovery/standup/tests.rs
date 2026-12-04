@@ -1124,3 +1124,5 @@ fn clearance_query_checks_real_planes_walls_and_low_ceiling_without_moving_parts
         "failed alternative must not change the original query path or bodies"
     );
 }
+
+mod temporary_npc_tests;

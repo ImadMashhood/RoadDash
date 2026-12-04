@@ -128,7 +128,10 @@ pub(super) fn probe(code: &str) -> Result<(String, Duration), String> {
             protocol,
             nonce: echo,
             available: true,
-        } if protocol == PROTOCOL && echo == nonce && rr_core::online::eligible_rtt(rtt) => {
+        } if rr_core::online::compatible_protocol(protocol)
+            && echo == nonce
+            && rr_core::online::eligible_rtt(rtt) =>
+        {
             Ok((code.to_string(), rtt))
         }
         _ => Err("host unavailable or RTT exceeds 250 ms".into()),

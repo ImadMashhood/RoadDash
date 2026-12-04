@@ -266,6 +266,55 @@
       "uncompressed_bytes": 36278,
       "uncompressed_sha256": "89dc0760a88cb60cb34dd2e02a6d6be57939eab945abd5649b46ad77360a2c5c",
       "gzip_sha256": "18f6dfce8e7b8cf849e070d39bd1759cc651ed9af3b87cf28807feee91219b60"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/census-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/census-observations.json.gz",
+      "uncompressed_bytes": 1082426,
+      "uncompressed_sha256": "69b5fc01af516f51b5c76b2e15bec34827e804bd74a6245da1d40b0fce92f853",
+      "gzip_sha256": "a4cef52871feea7932717d0654559f29de390cff0e21a60afe95b7990f4abdbb"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/fixed-crossing-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/fixed-crossing-observations.json.gz",
+      "uncompressed_bytes": 366537,
+      "uncompressed_sha256": "c219cf1eafc59a3e74a835d9f5e09dd3984d5bd0193d5d67c7e946ff219e8c39",
+      "gzip_sha256": "d24d6ecdec7bc4a8aef91169dac253b3028cf445cebd0a8de3715f12e5c59dff"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-observations.json.gz",
+      "uncompressed_bytes": 2833579,
+      "uncompressed_sha256": "ae2453938156b1f2c10d99a632bda0b284d8412ab4980426a61bdb3049b7b7eb",
+      "gzip_sha256": "d0d29672ae3ba17ea3c5cb65f54b77f22dd722d4101c84e7dd192680fa7fc970"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-mesh-identities.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-mesh-identities.json.gz",
+      "uncompressed_bytes": 32057,
+      "uncompressed_sha256": "3ca77cbf0ce8ed260727f438b158c7b779bbbf1ac30a1f24b167feafb62b37a0",
+      "gzip_sha256": "8e08e581b0282542e95eaccc3e06545795b6604b16b685ac75604077fbfba474"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2122130,
+      "uncompressed_sha256": "1e0be2457ca97c5e48b6375ceaf00a7bbf9b2615d3925c519b48b4eeba0dec54",
+      "gzip_sha256": "449bd7452bcf201a05f302af43439bce4598e4b8250f462aa397d8f9ae86b58d"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2062488,
+      "uncompressed_sha256": "a24b6828be5e6105567a292214c981db3bc206a97d6dd02e100515b361666e87",
+      "gzip_sha256": "0666c7fd2fb5c336834c62e6721b0000e56650783146d49deafe972f22aa1583"
+    },
+    {
+      "index": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json",
+      "archive": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json.gz",
+      "uncompressed_bytes": 323630,
+      "uncompressed_sha256": "9fcaf5132f581cc041670203464d2c878a44d33fad9647710493c9130fd2037a",
+      "gzip_sha256": "f1cb5abb9cd1aa5857fd6b148362eb59908340c082724a5a9e15990f3e5bfd25"
     }
   ]
 }
