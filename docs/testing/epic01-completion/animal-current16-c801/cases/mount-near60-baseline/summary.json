@@ -1,0 +1,68 @@
+{
+  "case": "animal-mount-near60",
+  "baseline": true,
+  "passed": true,
+  "legal_yield_study": false,
+  "respawn_diagnostics_requested": false,
+  "original_pilot_passed": true,
+  "supplementary_close_gait_view": {
+    "requested": false,
+    "native_report_present": false,
+    "completion": "unverified; requires separate identity, phase, PNG decoding and visual review",
+    "human_approval": false
+  },
+  "cow_motion_study": {
+    "requested": false,
+    "report_present": false,
+    "schema_valid": false,
+    "two_ready_periods_observed": false,
+    "rows_count": null,
+    "errors": null,
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/00-pre-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "19493d424bf957157a4c910a8753708d957b3743ed8af35d168da011abe42cba"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/01-closest-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "998524e5164cc53f225f41d6d5dcff050fbcfdf6978a3b3f88c6358ddc3d2308"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/02-clear-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "77c3b30d786985f5137892c3a9747a84204af4f15cb3189f00eb558c1d8b6ca5"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/03-braked-and-stopped-after-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "aad4c3ac0e8b53e519f8ebfa127569bce84f1e49a53a31c9045c0089d301b9c2"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": true,
+  "mode": "near",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": false
+}

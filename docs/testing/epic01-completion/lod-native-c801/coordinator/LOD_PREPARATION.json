@@ -1,0 +1,80 @@
+{
+  "preparation_only": true,
+  "initial_fence": {
+    "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "source_file_count": 1209,
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+    "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+    "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+  },
+  "attestation_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+  "build_receipt_sha256": "d3d18780a18a288bfe72e1e22fc5f2e5666bfcfe09ab55f176b0082766f16c86",
+  "cases": [
+    {
+      "track": "city",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--lod-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "city",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/performance"
+      },
+      "status": "UNRUN",
+      "watchdog_seconds": 600
+    },
+    {
+      "track": "valley",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--lod-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/performance"
+      },
+      "status": "UNRUN",
+      "watchdog_seconds": 600
+    }
+  ],
+  "order": [
+    "city",
+    "valley"
+  ],
+  "no_source_Cargo_or_assertion_changes": true,
+  "no_quiet_performance_or_visual_hardware_approval": true,
+  "original_frame_target": 1080,
+  "expected_png_frames": [
+    90,
+    180,
+    270,
+    360,
+    450,
+    540,
+    630,
+    720,
+    810,
+    900,
+    990
+  ],
+  "scope": "Only original City/Valley LOD source/geometry functional controls. Failfast no retry. No structural survey authorization."
+}

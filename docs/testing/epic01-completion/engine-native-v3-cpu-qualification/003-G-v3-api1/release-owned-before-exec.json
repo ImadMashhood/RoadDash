@@ -1,0 +1,17 @@
+{
+  "pid": 3400392,
+  "pgrp": 3400392,
+  "session": 3400392,
+  "start_ticks": 61124033,
+  "uid": 1000,
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash"
+  ],
+  "recorded_utc": "2026-12-04T15:39:19.681566+00:00"
+}

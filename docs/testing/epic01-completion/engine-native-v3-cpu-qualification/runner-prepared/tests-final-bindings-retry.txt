@@ -1,0 +1,22 @@
+test_ansi_error_is_not_hidden (test_preflight_runner.PreflightControls.test_ansi_error_is_not_hidden) ... ok
+test_empty_git_inventory_fails (test_preflight_runner.PreflightControls.test_empty_git_inventory_fails) ... ok
+test_env_preflight_measurement_and_inherited_flags (test_preflight_runner.PreflightControls.test_env_preflight_measurement_and_inherited_flags) ... ok
+test_failed_first_case_is_fail_fast (test_preflight_runner.PreflightControls.test_failed_first_case_is_fail_fast) ... {"case": "old3732-hills", "passed": false, "native_exit": 101, "validation_errors": ["synthetic original failure"], "pair_pass": false}
+ok
+test_fence_binary_tamper_fails (test_preflight_runner.PreflightControls.test_fence_binary_tamper_fails) ... ok
+test_fence_positive_then_source_tamper (test_preflight_runner.PreflightControls.test_fence_positive_then_source_tamper) ... ok
+test_fence_unsealed_runtime_file_fails (test_preflight_runner.PreflightControls.test_fence_unsealed_runtime_file_fails) ... ok
+test_git_inventory_anchored_at_repo_root_and_full_tree (test_preflight_runner.PreflightControls.test_git_inventory_anchored_at_repo_root_and_full_tree) ... ok
+test_gpu_unavailable_is_not_functional_CPU_as_GPU (test_preflight_runner.PreflightControls.test_gpu_unavailable_is_not_functional_CPU_as_GPU) ... ok
+test_missing_summary_fails (test_preflight_runner.PreflightControls.test_missing_summary_fails) ... ok
+test_original_reports_and_all_png_decode_positive (test_preflight_runner.PreflightControls.test_original_reports_and_all_png_decode_positive) ... ok
+test_readiness_loss_fails_and_is_retained (test_preflight_runner.PreflightControls.test_readiness_loss_fails_and_is_retained) ... ok
+test_scenic_vs_late_fall_comparator_scope (test_preflight_runner.PreflightControls.test_scenic_vs_late_fall_comparator_scope) ... ok
+test_unknown_group_never_signaled (test_preflight_runner.PreflightControls.test_unknown_group_never_signaled) ... ok
+test_wrong_dimensions_fail (test_preflight_runner.PreflightControls.test_wrong_dimensions_fail) ... ok
+test_wrong_repository_root_fails (test_preflight_runner.PreflightControls.test_wrong_repository_root_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.048s
+
+OK

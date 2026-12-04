@@ -1,0 +1,68 @@
+{
+  "case": "animal-mount-hit60",
+  "baseline": false,
+  "passed": true,
+  "legal_yield_study": false,
+  "respawn_diagnostics_requested": false,
+  "original_pilot_passed": true,
+  "supplementary_close_gait_view": {
+    "requested": false,
+    "native_report_present": false,
+    "completion": "unverified; requires separate identity, phase, PNG decoding and visual review",
+    "human_approval": false
+  },
+  "cow_motion_study": {
+    "requested": false,
+    "report_present": false,
+    "schema_valid": false,
+    "two_ready_periods_observed": false,
+    "rows_count": null,
+    "errors": null,
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "9326fa1c9240c6851c2b0b3a154e953668122fc98d4e335275b45c23132ef7d0"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "ac3ad9b2341f59abf7920b7156f4b917a6b5ee4f46b69659c2a0d2a48a2830fc"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7b303219248a3377d94fbd5647b4ebb03d6dc9b1feb20aea3f8036922c2ce9b9"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/03-natural-animal-restoration.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "c5174899ae99cc7672ce915cf8b7b0797a2350729f44729147070ba01c2bc08f"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": true,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": true,
+  "recovery_outcome": true
+}

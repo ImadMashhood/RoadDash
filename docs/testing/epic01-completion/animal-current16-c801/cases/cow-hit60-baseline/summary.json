@@ -1,0 +1,68 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": true,
+  "passed": false,
+  "legal_yield_study": false,
+  "respawn_diagnostics_requested": false,
+  "original_pilot_passed": false,
+  "supplementary_close_gait_view": {
+    "requested": false,
+    "native_report_present": false,
+    "completion": "unverified; requires separate identity, phase, PNG decoding and visual review",
+    "human_approval": false
+  },
+  "cow_motion_study": {
+    "requested": false,
+    "report_present": false,
+    "schema_valid": false,
+    "two_ready_periods_observed": false,
+    "rows_count": null,
+    "errors": null,
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_cleanup_outcome",
+    "original_part_entities_retired",
+    "restored_root_and_child_colliders_valid",
+    "natural_restoration missing real fixed tick",
+    "four distinct expected capture stages"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "530859bc4dd6c8184b0d19411a7db88fbab9d4f528ee15ebf7b11c04087883c3"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "4b951dd62cdd507fd49c19380b6c63fc5bd469274b04a05615047a137cb8f507"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "9b191692920b46f48074a63c518c21c96e63718e64fbbddd55be9322c2d594ec"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": true,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": true
+}

@@ -1,0 +1,205 @@
+{
+  "scope": "Fresh8 focused CPU controls and locked release per profile only; no native/performance/closure",
+  "patch_sha256": "0b377c58d98b2c52ceaf6310ccc9ba77c04653c6207c3876f84bbfe92c90a599",
+  "original_failed_patch_sha256": "77c3bd660a3d78d935023ae186764550d48811d51d96f25daa84d5a886e45f43",
+  "profiles": {
+    "old": {
+      "profile": "old3732-native-v3-api1",
+      "status": "passed",
+      "source_sha256": "ec003d1509938185624c7eb3b0d4d54de467569a36e098892076dfa70d9030d7",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v3-api1/road-dash",
+      "binary_sha256": "7681be861fc0e6597676adbb896b5366a48b315cf4c15a5610f8fa2bf6c69d0b",
+      "source_unchanged": true,
+      "base_unchanged": true,
+      "original_binary_unchanged": true,
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+      "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+      "flags": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTFLAGS": "-C target-cpu=x86-64"
+      },
+      "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v3-api1",
+      "received_signals": [],
+      "commands": [
+        {
+          "name": "pair-controls",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "test",
+            "--locked",
+            "--release",
+            "--lib",
+            "--features",
+            "engine_pair_17",
+            "pair_diagnostic_tests"
+          ],
+          "started_utc": "2026-12-04T15:25:35.455156+00:00",
+          "identity": {
+            "pid": 3394474,
+            "pgrp": 3394474,
+            "session": 3394474,
+            "start_ticks": 61041615,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 245.00864804303274,
+          "finished_utc": "2026-12-04T15:29:40.463804+00:00",
+          "log_sha256": "fdd0faefb03544945f7e05726c165bfc6ef846b218c6d4bdfa851dc56fedc834"
+        },
+        {
+          "name": "material-control",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "test",
+            "--locked",
+            "--release",
+            "--lib",
+            "--features",
+            "engine_pair_17",
+            "material_detail::tests::pair_pending_identity_snapshot_is_bounded_and_read_only"
+          ],
+          "started_utc": "2026-12-04T15:29:40.464452+00:00",
+          "identity": {
+            "pid": 3395750,
+            "pgrp": 3395750,
+            "session": 3395750,
+            "start_ticks": 61066116,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 5.001126809045672,
+          "finished_utc": "2026-12-04T15:29:45.465587+00:00",
+          "log_sha256": "7458e0f874b0ddbddab12ee1c3d22c1c5be9d51ad2bb9b3113bd4a34c472298b"
+        },
+        {
+          "name": "release",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "build",
+            "--locked",
+            "--release",
+            "--bin",
+            "road-dash",
+            "--features",
+            "engine_pair_17"
+          ],
+          "started_utc": "2026-12-04T15:29:45.466684+00:00",
+          "identity": {
+            "pid": 3395789,
+            "pgrp": 3395789,
+            "session": 3395789,
+            "start_ticks": 61066616,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 250.00704120995943,
+          "finished_utc": "2026-12-04T15:33:55.473727+00:00",
+          "log_sha256": "c3897081097ad3dd29e30aa6fcbf7f5d812fea7b6ff3f91bc9ec13ee6add57c4"
+        }
+      ]
+    },
+    "G": {
+      "profile": "new9a-stage-g-main-policy-native-v3-api1",
+      "status": "passed",
+      "source_sha256": "8189f60be21f89e02026c35744826c0e871ea879bcc1b1cd18f9fcc92e13d52c",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v3-api1/road-dash",
+      "binary_sha256": "fa63207f6a45f46fc2cbf40fe37c98cff988448700e8cd79aeb2051efae1915d",
+      "source_unchanged": true,
+      "base_unchanged": true,
+      "original_binary_unchanged": true,
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+      "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+      "flags": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTFLAGS": "-C target-cpu=x86-64"
+      },
+      "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy-native-v3-api1",
+      "received_signals": [],
+      "commands": [
+        {
+          "name": "pair-controls",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "test",
+            "--locked",
+            "--release",
+            "--lib",
+            "pair_diagnostic_tests"
+          ],
+          "started_utc": "2026-12-04T15:34:49.625541+00:00",
+          "identity": {
+            "pid": 3397578,
+            "pgrp": 3397578,
+            "session": 3397578,
+            "start_ticks": 61097032,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 265.0126959349727,
+          "finished_utc": "2026-12-04T15:39:14.638239+00:00",
+          "log_sha256": "c11ad609c6cce24a393eca27f1d5d3fe6c3ba4724c4ed0f5dfdd86277df0ac88"
+        },
+        {
+          "name": "material-control",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "test",
+            "--locked",
+            "--release",
+            "--lib",
+            "material_detail::tests::pair_pending_identity_snapshot_is_bounded_and_read_only"
+          ],
+          "started_utc": "2026-12-04T15:39:14.638917+00:00",
+          "identity": {
+            "pid": 3400340,
+            "pgrp": 3400340,
+            "session": 3400340,
+            "start_ticks": 61123533,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 5.001561103970744,
+          "finished_utc": "2026-12-04T15:39:19.640484+00:00",
+          "log_sha256": "6b6b31289e1d0d1214005008ddf946f05e36a23782c487c28ac18558c06e265e"
+        },
+        {
+          "name": "release",
+          "command": [
+            "cargo",
+            "+1.97.1",
+            "build",
+            "--locked",
+            "--release",
+            "--bin",
+            "road-dash"
+          ],
+          "started_utc": "2026-12-04T15:39:19.641220+00:00",
+          "identity": {
+            "pid": 3400392,
+            "pgrp": 3400392,
+            "session": 3400392,
+            "start_ticks": 61124033,
+            "uid": 1000
+          },
+          "exit_code": 0,
+          "wall_seconds": 320.01989814499393,
+          "finished_utc": "2026-12-04T15:44:39.661121+00:00",
+          "log_sha256": "ea41e20df917f42cbf42b61977fc3dc3347f472b664d1cf321b24092a5e94861"
+        }
+      ]
+    }
+  },
+  "native_run": false,
+  "engine03_complete": false,
+  "compiler_executable": {
+    "path": "/home/imad/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea"
+  }
+}
