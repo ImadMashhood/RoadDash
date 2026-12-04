@@ -1,0 +1,37 @@
+{
+  "scope": "recordedfreshGround+anchormetadata only, noallgamework/FPSclaim",
+  "cases": {
+    "one-tick": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 2,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 1,
+      "reasons": []
+    },
+    "assisted360": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 720,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 360,
+      "reasons": []
+    },
+    "dynamic360": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 0,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 0,
+      "reasons": []
+    },
+    "stationary1800": {
+      "anchor_records": 3,
+      "ground_queries_recorded": 8,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 4,
+      "reasons": [
+        "new_or_key_invalidation",
+        "window_invalidated_fresh_original_query",
+        "window_invalidated_fresh_original_query"
+      ]
+    }
+  }
+}

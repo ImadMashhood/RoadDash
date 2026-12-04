@@ -1,0 +1,295 @@
+--- candidate05
++++ candidate06
+@@ -1631,12 +1631,6 @@
+         };
+         // PRIVATE C5: observe prospective resident floor BEFORE the original
+         // delta/foreign sweep. This is not an all-solid movement veto.
+-        let intended_ground_rotation =
+-            q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
+-                r.drive_intent.steer,
+-                r.speed,
+-            )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
+-                * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+         let local_ground_plan = if !dynamic
+             && active
+             && suspended_bridge_pose.is_none()
+@@ -1645,6 +1639,12 @@
+             && r.hop_velocity == 0.
+         {
+             if let (Ok(ctx), Ok(shape)) = (context.single(), shapes.get(entity)) {
++                let intended_ground_rotation =
++                    q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
++                        r.drive_intent.steer,
++                        r.speed,
++                    )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
++                        * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+                 let is_ground =
+                     |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
+                 let requested = Transform {
+@@ -1769,7 +1769,7 @@
+             let legacy_soft = |e| soft_targets.contains(entity, e);
+             let requested = Transform {
+                 translation: destination,
+-                rotation: intended_ground_rotation,
++                rotation: plan.requested.rotation,
+                 ..*transform
+             };
+             local_ground_handled = true;
+@@ -1782,7 +1782,10 @@
+                 &is_ground,
+                 &legacy_soft,
+             ) {
+-                LocalGroundStep::Existing => {}
++                LocalGroundStep::Existing => {
++                    // Preserve original final Ground ray / intentional contact path.
++                    local_ground_handled = false;
++                }
+                 LocalGroundStep::Supported(pose) => {
+                     destination = pose.translation;
+                     local_ground_rotation = Some(pose.rotation);
+@@ -2009,15 +2012,97 @@
+     requested: Transform,
+     next: Option<f32>,
+ }
++// Local observed representation certificate, NOT exact real-arithmetic clearance.
++#[derive(Default)]
++struct GroundRepresentationCounts {
++    overlap_predicates: usize,
++    broad_candidates: usize,
++    narrow_pairs: usize,
++    unknown_pairs: usize,
++}
++fn assisted_virtual_ground_intersection(
++    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
++    owner: Entity,
++    root: Transform,
++    shape: &Collider,
++    minimum: f32,
++    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
++    counts: &mut GroundRepresentationCounts,
++) -> Option<bool> {
++    use bevy_rapier3d::parry::shape::TypedShape;
++    // The qualified factory is an actual compound of Cuboids. Unknown classes
++    // must not silently turn Unsupported dispatch into "clear".
++    let compound = shape.raw.as_compound()?;
++    if compound.shapes().is_empty()
++        || !compound
++            .shapes()
++            .iter()
++            .all(|(_, s)| s.as_cuboid().is_some())
++    {
++        return None;
++    }
++    counts.overlap_predicates += 1;
++    let translation = root.translation - root.rotation * Vec3::Y * minimum;
++    let pose = bevy_rapier3d::rapier::math::Pose::from_parts(translation, root.rotation);
++    let mut hit = false;
++    let mut known = true;
++    ctx.intersect_aabb_conservative(
++        shape.aabb(translation, root.rotation),
++        QueryFilter::default()
++            .exclude_rigid_body(owner)
++            .exclude_sensors()
++            .predicate(ground),
++        |_, other| {
++            counts.broad_candidates += 1;
++            if !matches!(
++                other.shape().as_typed_shape(),
++                TypedShape::TriMesh(_)
++                    | TypedShape::Cuboid(_)
++                    | TypedShape::HeightField(_)
++                    | TypedShape::HalfSpace(_)
++            ) {
++                counts.unknown_pairs += 1;
++                known = false;
++                return false;
++            }
++            counts.narrow_pairs += 1;
++            // Same installed dispatcher/relative pose as the SDK overlap path,
++            // but an Unsupported result remains explicitly unqualified.
++            match ctx.simulation.query_dispatcher().intersection_test(
++                &pose.inv_mul(other.position()),
++                shape.raw.as_ref(),
++                other.shape(),
++            ) {
++                Ok(result) => {
++                    if result.intersecting {
++                        hit = true;
++                        false
++                    } else {
++                        true
++                    }
++                }
++                Err(_) => {
++                    counts.unknown_pairs += 1;
++                    known = false;
++                    false
++                }
++            }
++        },
++    );
++    known.then_some(hit)
++}
+ fn assisted_ground_plane(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+     owner: Entity,
+     reference: Transform,
+     shape: &Collider,
+     ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
++    cast_qualified: &mut bool,
+ ) -> Option<f64> {
++    *cast_qualified = false;
+     let minimum = shape.raw.compute_local_aabb().mins.y;
+-    if !minimum.is_finite() {
++    if !minimum.is_finite() || !reference.translation.is_finite() || !reference.rotation.is_finite()
++    {
+         return None;
+     }
+     let root_start = reference.translation + Vec3::Y * 0.7;
+@@ -2047,7 +2132,77 @@
+     {
+         return None;
+     }
+-    Some(f64::from(root_start.y) - f64::from(hit.time_of_impact))
++    *cast_qualified = true;
++    let estimate = f64::from(root_start.y) - f64::from(hit.time_of_impact);
++    let seed =
++        rr_core::contact::assisted_local_supported_height(reference.translation.y, 0., estimate)?;
++    let mut heights = [seed; 17];
++    for index in (0..8).rev() {
++        heights[index] = heights[index + 1].next_down();
++    }
++    for index in 9..17 {
++        heights[index] = heights[index - 1].next_up();
++    }
++    let mut intersections = [None; 17];
++    let mut counts = GroundRepresentationCounts::default();
++    let mut previous_query_y = None;
++    let mut failed = None;
++    for (index, height) in heights.iter().copied().enumerate() {
++        if !height.is_finite()
++            || rr_core::contact::assisted_local_supported_height(
++                reference.translation.y,
++                0.,
++                f64::from(height),
++            ) != Some(height)
++        {
++            failed = Some("nonfinite_or_original_height_bound");
++            break;
++        }
++        let at = Transform {
++            translation: reference.translation.with_y(height),
++            ..reference
++        };
++        let query_y = (at.translation - at.rotation * Vec3::Y * minimum).y;
++        if previous_query_y.is_some_and(|old| query_y <= old) {
++            failed = Some("aliased_or_unordered_query_translation");
++            break;
++        }
++        previous_query_y = Some(query_y);
++        intersections[index] = assisted_virtual_ground_intersection(
++            ctx,
++            owner,
++            at,
++            shape,
++            minimum,
++            ground,
++            &mut counts,
++        );
++        if intersections[index].is_none() {
++            failed = Some("unknown_or_unsupported_pair");
++            break;
++        }
++    }
++    let selected = if failed.is_none() {
++        rr_core::contact::assisted_local_clear_boundary(intersections)
++    } else {
++        None
++    };
++    #[cfg(test)]
++    if std::env::var("ROADDASH_SURF03_REPRESENT_COUNTS").is_ok_and(|s| s == "1") {
++        eprintln!(
++            "SURF06_REPRESENT {}",
++            serde_json::json!({
++                "owner":owner.to_bits(),"reference":reference.translation.to_array(),
++                "q":reference.rotation.to_array(),"shape_minY":minimum,"seed":seed,
++                "heights":heights,"intersections":intersections,
++                "selected":selected,"failed":failed,
++                "overlap_predicates":counts.overlap_predicates,
++                "broad_candidates":counts.broad_candidates,
++                "narrow_pairs":counts.narrow_pairs,"unknown_pairs":counts.unknown_pairs,
++            })
++        );
++    }
++    selected.map(|index| f64::from(heights[index]))
+ }
+ fn assisted_ground_plan(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+@@ -2077,16 +2232,44 @@
+     {
+         return None;
+     }
+-    let current_support = assisted_ground_plane(ctx, owner, from, shape, ground)?;
+-    let current_plane =
+-        rr_core::contact::assisted_local_supported_height(from.translation.y, 0., current_support)?;
++    let mut current_cast_qualified = false;
++    let current_support =
++        assisted_ground_plane(ctx, owner, from, shape, ground, &mut current_cast_qualified);
++    // No certified local representation after a qualified Ground cast means
++    // pending Blocked, not a buried analytic destination fallback.
++    let Some(current_support) = current_support else {
++        return current_cast_qualified.then_some(AssistedGroundPlan {
++            from,
++            current_plane: from.translation.y,
++            requested,
++            next: None,
++        });
++    };
++    let Some(current_plane) =
++        rr_core::contact::assisted_local_supported_height(from.translation.y, 0., current_support)
++    else {
++        return Some(AssistedGroundPlan {
++            from,
++            current_plane: from.translation.y,
++            requested,
++            next: None,
++        });
++    };
+     let projected_target = GlobalTransform::from(requested).compute_transform();
+     let next_reference = Transform {
+         translation: projected_target.translation.with_y(from.translation.y),
+         ..projected_target
+     };
+-    let next = assisted_ground_plane(ctx, owner, next_reference, shape, ground)
+-        .and_then(|y| rr_core::contact::assisted_local_supported_height(from.translation.y, 0., y));
++    let mut next_cast_qualified = false;
++    let next = assisted_ground_plane(
++        ctx,
++        owner,
++        next_reference,
++        shape,
++        ground,
++        &mut next_cast_qualified,
++    )
++    .and_then(|y| rr_core::contact::assisted_local_supported_height(from.translation.y, 0., y));
+     Some(AssistedGroundPlan {
+         from,
+         current_plane,
+@@ -2134,7 +2317,16 @@
+             translation: projected.translation.with_y(plan.from.translation.y),
+             ..projected
+         };
+-        assisted_ground_plane(ctx, owner, reference, shape, ground).and_then(|y| {
++        let mut final_cast_qualified = false;
++        assisted_ground_plane(
++            ctx,
++            owner,
++            reference,
++            shape,
++            ground,
++            &mut final_cast_qualified,
++        )
++        .and_then(|y| {
+             rr_core::contact::assisted_local_supported_height(plan.from.translation.y, 0., y)
+         })
+     };

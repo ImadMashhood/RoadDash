@@ -1,5 +1,7 @@
 # Development history
 
+2026-12-04 UTC — Record positive usercamera visualreview without hardware/input inference; preserve privateGroundC6/C7 vetoes and oldv3Hills originalreadinessFAIL (native0,17captures, one setupcamera row/119globalunreadyrows). Reference audit confirms suppliedtables/prior840initializer comparisons but not fullhandling. No productionchange/newIDs/checklistclosure;37/81originals,44remaining.
+
 2026-12-04 UTC — Preserve once-only Metro metadata-v2 diagnostic (nativePASS, wrapper143unknown, historicalstopsunobserved) and Cow standing-blocker diagnostic (wholeFAIL, genuineplayer/wreckoverlap, twoTraffic17contacts, outerbookkeepingerror separately retained). No collision waiver or forced restoration. Ground C5 first3stages/pure3 pass but strictstationaryfails atindex3; unpromoted/vetoed. Mainc801/d49 and all originalfailures/IDs unchanged;37/81originals,44remaining.
 
 2026-12-04 UTC — Retain current Metro/Valley structural originals,31 source-pinned artifacts,43 decoded PNGs and10 actual delegated reviews (Root3 overlapping). Valley native1 wholeFAIL and both p95 misses remain; no quiet benchmark/gain claim. Preserve private Ground C1–4 vetoes, once-only reason observations and exact360-row passivity; C4 actual linearGroundhit prohibits endpoint-only safety claims. Root leavesENGINE02 open while Assisted defect remains. No main code/physics/requirements change;37/81 original complete,44remaining;299/353 globally.

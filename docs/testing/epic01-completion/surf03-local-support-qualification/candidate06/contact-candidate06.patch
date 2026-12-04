@@ -1,0 +1,47 @@
+--- candidate05/contact
++++ candidate06/contact
+@@ -347,3 +347,44 @@
+         assert_eq!(assisted_local_supported_height(0., 0., f64::NAN), None);
+     }
+ }
++
++/// Return the sole observed intersecting-to-clear boundary of a complete local
++/// 17-representation interval. This is a local Boolean certificate only, never
++/// global monotonicity, signed distance, or actual physical movement clearance.
++pub fn assisted_local_clear_boundary(samples: [Option<bool>; 17]) -> Option<usize> {
++    let first_clear = samples.iter().position(|value| *value == Some(false))?;
++    if first_clear == 0
++        || samples[..first_clear]
++            .iter()
++            .any(|value| *value != Some(true))
++        || samples[first_clear..]
++            .iter()
++            .any(|value| *value != Some(false))
++    {
++        return None;
++    }
++    Some(first_clear)
++}
++#[cfg(test)]
++mod surf06_representation_tests {
++    use super::*;
++    #[test]
++    fn only_single_local_hit_to_clear_boundary_is_certified() {
++        for boundary in 1..17 {
++            let mut values = [Some(false); 17];
++            values[..boundary].fill(Some(true));
++            assert_eq!(assisted_local_clear_boundary(values), Some(boundary));
++        }
++    }
++    #[test]
++    fn nonmonotone_unknown_and_unbracketed_samples_reject() {
++        assert_eq!(assisted_local_clear_boundary([Some(true); 17]), None);
++        assert_eq!(assisted_local_clear_boundary([Some(false); 17]), None);
++        let mut values = [Some(false); 17];
++        values[..8].fill(Some(true));
++        values[12] = Some(true);
++        assert_eq!(assisted_local_clear_boundary(values), None);
++        values[12] = None;
++        assert_eq!(assisted_local_clear_boundary(values), None);
++    }
++}
