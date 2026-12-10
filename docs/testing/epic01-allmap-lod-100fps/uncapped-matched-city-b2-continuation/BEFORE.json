@@ -1,0 +1,46 @@
+{
+  "command": [
+    "python3",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-city-b2-continuation/runner_bridge.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile02-baseline/uncapped-road-dash",
+    "--output",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-city-b2-continuation/native",
+    "--track",
+    "city",
+    "--scenario",
+    "race",
+    "--frames",
+    "1800",
+    "--runs",
+    "1",
+    "--fixed-executor",
+    "multi",
+    "--load-jobs",
+    "2"
+  ],
+  "pins": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile02-baseline/uncapped-road-dash": "7bf6d0dee50814e822e6a3fd6ae7f4c379bdafcdbf798ffcf93ad65de3b0a1fc",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-city-b2-continuation/run_once.py": "e417f4173e7688a5e819588acd295c84ff2043f48217602499055064322133dc",
+    "/home/imad/Documents/ChatGPT/RoadRash/tools/run_performance_profiles.py": "403582fe2291a4b3dfd818340c8bc861371ff935307bb849f2cb58733c8c41fd",
+    "/home/imad/Documents/ChatGPT/RoadRash/tools/summarize_performance.py": "f9b76cb29a5a7a71bd6a09e1f87397bee058678a077eb806b3d8c88da2bd0775"
+  },
+  "session": {
+    "identity": {
+      "pid": 2579,
+      "uid": 1000,
+      "executable": "/usr/libexec/kf6/baloo_file",
+      "comm": "baloo_file",
+      "start_ticks": "2285"
+    },
+    "reason": "Root-authorized pidfd SIGSTOP fallback after service-only suspension still yielded baloo_file R. Restore via pidfd SIGCONT and service API in finally.",
+    "status_before": "Baloo File Indexer is running\nIndexer state: Indexing file content\nTotal files indexed: 1648152\nFiles waiting for content indexing: 2\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "suspend": "File Indexer suspended\n",
+    "status_suspended": "Baloo File Indexer is running\nIndexer state: Suspended\nTotal files indexed: 1648152\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "stopped_state": "T"
+  },
+  "continuation_of": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03",
+  "original_coordinator_status": "FAILED",
+  "original_individually_completed_cases": 15,
+  "missing_case": "baseline city logical repeat2 ONLY"
+}

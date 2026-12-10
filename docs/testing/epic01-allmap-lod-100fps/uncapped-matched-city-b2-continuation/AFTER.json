@@ -1,0 +1,23 @@
+{
+  "status": "MISSING_CASE_CAPTURED",
+  "native_exit": 0,
+  "wall_seconds": 77.80153530700045,
+  "session": {
+    "identity": {
+      "pid": 2579,
+      "uid": 1000,
+      "executable": "/usr/libexec/kf6/baloo_file",
+      "comm": "baloo_file",
+      "start_ticks": "2285"
+    },
+    "reason": "Root-authorized pidfd SIGSTOP fallback after service-only suspension still yielded baloo_file R. Restore via pidfd SIGCONT and service API in finally.",
+    "status_before": "Baloo File Indexer is running\nIndexer state: Indexing file content\nTotal files indexed: 1648152\nFiles waiting for content indexing: 2\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "suspend": "File Indexer suspended\n",
+    "status_suspended": "Baloo File Indexer is running\nIndexer state: Suspended\nTotal files indexed: 1648152\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "stopped_state": "T",
+    "sigcont_sent": true,
+    "resume": "File Indexer resumed\n",
+    "status_after": "Baloo File Indexer is running\nIndexer state: Indexing new files\nTotal files indexed: 1648152\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "state_after": "S"
+  }
+}

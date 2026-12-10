@@ -1,0 +1,23 @@
+{
+  "status": "021 physical fixture source frozen; policy V2 has proven single-goal compatibility gap, NOT PROMOTABLE",
+  "canonical_source_sha256": "5d3f9d2d6a364b375502fe784daa92eddcdd3382e145c0e5f95b69fe4f798149",
+  "files": 1212,
+  "changed_paths": [
+    "crates/rr_core/src/escape.rs",
+    "crates/rr_core/src/escape/observation.rs",
+    "src/ai_work.rs",
+    "src/game.rs",
+    "src/game/driving.rs",
+    "src/game/endpoint_retry_backend_tests.rs",
+    "src/game/oriented_escape.rs",
+    "src/game/stop_observation.rs",
+    "src/racer_ai_survey.rs",
+    "src/racer_ai_survey/stop_observer.rs"
+  ],
+  "full_private_patch_sha256": "2792c1ac47f16cc598b97bba20a3f2253f899356830b768a8d8d5d545ab45662",
+  "clean_main_physical_fixture_patch_sha256": "2a9b45fe5b8cb5893a76bd9ac2781f2ad67251b1610ccccd4ccf1eb8bd66239b",
+  "pure_v2_patch_sha256": "73c5a9a372e6e939ea1736c144f309f60d9a33da2118b67368886a26ca098875",
+  "clean_core_checks": "242PASS/1ignored +fmt+strictcoreClippy",
+  "instrumented_physical_checks": "3PASS +fmt+strictworkspaceClippy +game131 +ai_work11",
+  "known_gap": "single_goal fourth retry route omitted; V3 proposal separate and unimplemented"
+}

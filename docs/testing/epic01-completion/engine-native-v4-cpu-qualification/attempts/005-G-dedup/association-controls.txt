@@ -1,0 +1,85 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association)
+error: ExtractResource requires #[extract_app(MyAppLabel)] to specify the target sub-app
+  --> src/engine_pair_association.rs:21:8
+   |
+21 | struct Frame {
+   |        ^^^^^
+
+error[E0277]: the trait bound `association::Frame: bevy::bevy_extract::extract_resource::ExtractResource<RenderApp>` is not satisfied
+  --> src/engine_pair_association.rs:31:22
+   |
+31 |         .add_plugins(ExtractResourcePlugin::<Frame>::default())
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `bevy::bevy_extract::extract_resource::ExtractResource<RenderApp>` is not implemented for `association::Frame`
+  --> src/engine_pair_association.rs:21:1
+   |
+21 | struct Frame {
+   | ^^^^^^^^^^^^
+   = help: the following other types implement trait `bevy::bevy_extract::extract_resource::ExtractResource<L, F>`:
+             DefaultOpaqueRendererMethod
+             GlobalsUniform
+             LineGizmoEntities
+             ManualTextureViews
+             TonemappingLuts
+             Wireframe2dConfig
+             WireframeConfig
+             bevy::bevy_camera::ClearColor
+note: required by a bound in `ExtractResourcePlugin`
+  --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_extract-0.20.1/src/extract_resource.rs:33:37
+   |
+33 | pub struct ExtractResourcePlugin<R: ExtractResource<L, F>, L: AppLabel, F = ()>(
+   |                                     ^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ExtractResourcePlugin`
+
+error[E0599]: the associated function or constant `default` exists for struct `ExtractResourcePlugin<association::Frame, RenderApp>`, but its trait bounds were not satisfied
+  --> src/engine_pair_association.rs:31:54
+   |
+21 | struct Frame {
+   | ------------ doesn't satisfy `_: ExtractResource<RenderApp>`
+...
+31 |         .add_plugins(ExtractResourcePlugin::<Frame>::default())
+   |                                                      ^^^^^^^ associated function or constant cannot be called due to unsatisfied trait bounds
+   |
+  ::: /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_extract-0.20.1/src/extract_resource.rs:33:1
+   |
+33 | pub struct ExtractResourcePlugin<R: ExtractResource<L, F>, L: AppLabel, F = ()>(
+   | ------------------------------------------------------------------------------- doesn't satisfy `_: Default`
+   |
+   = note: the following trait bounds were not satisfied:
+           `association::Frame: bevy::bevy_extract::extract_resource::ExtractResource<RenderApp>`
+           which is required by `ExtractResourcePlugin<association::Frame, RenderApp>: std::default::Default`
+note: the trait `bevy::bevy_extract::extract_resource::ExtractResource` must be implemented
+  --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_extract-0.20.1/src/extract_resource.rs:18:1
+   |
+18 | pub trait ExtractResource<L: AppLabel, F = ()>: Resource {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no associated function or constant named `extract_resource` found for struct `association::Frame` in the current scope
+   --> src/engine_pair_association.rs:410:32
+    |
+ 21 | struct Frame {
+    | ------------ associated function or constant `extract_resource` not found for this struct
+...
+410 |         let extracted = Frame::extract_resource(&source);
+    |                                ^^^^^^^^^^^^^^^^ associated function or constant not found in `association::Frame`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `extract_resource`, perhaps you need to implement it:
+            candidate #1: `bevy::bevy_extract::extract_resource::ExtractResource`
+
+error[E0599]: no associated function or constant named `extract_resource` found for struct `association::Frame` in the current scope
+   --> src/engine_pair_association.rs:447:32
+    |
+ 21 | struct Frame {
+    | ------------ associated function or constant `extract_resource` not found for this struct
+...
+447 |         let extracted = Frame::extract_resource(world.resource::<Frame>());
+    |                                ^^^^^^^^^^^^^^^^ associated function or constant not found in `association::Frame`
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+    = note: the following trait defines an item `extract_resource`, perhaps you need to implement it:
+            candidate #1: `bevy::bevy_extract::extract_resource::ExtractResource`
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `road-dash` (lib test) due to 5 previous errors

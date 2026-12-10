@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "date": "2026-12-04",
+  "date": "2026-12-10",
   "canonical_source": "README.md",
   "repository": "ImadMashhood/RoadDash",
   "project": {
@@ -14,7 +14,7 @@
   },
   "counts": {
     "verified_complete": 299,
-    "open_requirements": 353,
+    "open_requirements": 354,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
@@ -26,6 +26,7 @@
       "key": "epic/01",
       "part": "01",
       "task_ids": [
+        "PERF-LOD-100-01",
         "CROSS-IMPACT-01",
         "AI-SHARED-SCAN-01",
         "AI-HARD-01",
@@ -2630,6 +2631,11 @@
       "issue_number": 202,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/202",
       "package_key": "epic/05"
+    },
+    "PERF-LOD-100-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01"
     }
   },
   "previous_counts": {
@@ -6547,5 +6553,13 @@
       "status": "waived for current completion scope; not verified; original IDs/acceptance retained",
       "remaining_scope": "all other software, physics, native, performance and human acceptance gates"
     }
-  ]
+  ],
+  "post_consolidation_requirements": {
+    "PERF-LOD-100-01": {
+      "introduced_date": "2026-12-10",
+      "reason": "Explicit user request for all-map LOD rebuild and100FPS after the2026-12-02 ticket consolidation.",
+      "issue_number": 198,
+      "part": "01"
+    }
+  }
 }

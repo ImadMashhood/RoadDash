@@ -4,7 +4,13 @@
 use super::*;
 
 // The real-query regression and adapter consume the same pure prediction rule.
-pub(super) use rr_core::traffic_avoidance::static_lanes;
+pub(super) use rr_core::traffic_avoidance::{preliminary_forecast, static_lanes};
+
+// The reference schedule computes this before trying a held plan. Keep that
+// order selectable only in tests for full-controller trajectory comparison.
+#[cfg(test)]
+#[derive(Resource)]
+pub struct EagerPreliminary(pub bool);
 
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn drive(
@@ -64,6 +70,7 @@ pub fn drive(
     police: Res<crate::police::Police>,
     mut audio: MessageWriter<AudioCue>,
     context: ReadRapierContext,
+    #[cfg(test)] eager_preliminary: Option<Res<EagerPreliminary>>,
     (
         ground,
         owned,
@@ -75,6 +82,8 @@ pub fn drive(
         soft_targets,
         fixed_poses,
         bike_states,
+        rider_parents,
+        shape_versions,
     ): (
         Query<(), With<world::Ground>>,
         Query<&recovery::OwnedBody>,
@@ -119,6 +128,8 @@ pub fn drive(
         recovery::RideOverTargets,
         Query<&crate::animation::Animator>,
         Query<&crate::vehicle::BikeState>,
+        Query<&ChildOf>,
+        Query<(Ref<Collider>, &RapierContextEntityLink)>,
     ),
     (mut swept, mut attacks): (
         MessageWriter<recovery::SweptContact>,
@@ -319,6 +330,12 @@ pub fn drive(
     let mut escape_parameters = super::oriented_escape::ContactParameters::default();
     let mut crossings = Vec::new();
     for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
+        // Taking only in Assisted drops stale metadata on every early exit.
+        let previous_ground_anchor = if !dynamic {
+            r.assisted_query_anchor.take()
+        } else {
+            None
+        };
         if !r.racing() {
             if active && !dynamic && r.finished.is_some() && recovery.stage == RecoveryStage::Riding
             {
@@ -822,19 +839,14 @@ pub fn drive(
                     && old.route == r.route && (r.progress - old.station).abs() < 12.
                     && (desired - old.requested).abs() < 0.75
                 });
-                let preliminary = rr_core::traffic_avoidance::Memory::default()
-                    .plan_local(input, &cars, local_horizon, |_, _| true);
+                let preliminary_car_count = cars.len();
+                let rider_start = main_proxy_count + crossing_proxy_count;
                 let queue_pace = if launching { planning_pace } else { race_pace };
-                let rider_queue = riders.iter().any(|other| {
-                    rr_core::traffic_avoidance::slow_queue_ahead(lane, queue_pace, *other)
-                        || (!launching && rr_core::traffic_avoidance::leader_blocks_line(input, *other, local_horizon))
+                #[cfg(test)]
+                let early_preliminary = eager_preliminary.as_ref().filter(|mode| mode.0).map(|_| {
+                    work.record_preliminary();
+                    preliminary_forecast(input, &cars, &riders, local_horizon, queue_pace, launching)
                 });
-                // A finished encounter can leave an upright rider alongside or
-                // just behind us. Validate the clear-road return against the same
-                // complete motion forecast used by the full planner.
-                let rider_line_clear = rr_core::traffic_avoidance::retained_plan(
-                    input, preliminary, &riders, local_horizon,
-                ).is_some();
                 // Once passing, include every upright racer, including rear and
                 // fast alongside traffic, not just the slow queue's leaders.
                 if !launching { cars.extend(riders); }
@@ -901,8 +913,16 @@ pub fn drive(
                                 let paths = static_lanes(lane, goal, speed, observed_lateral_speed, t);
                                 let same = paths[0] == paths[1] && previous[0] == previous[1];
                                 for (path, predicted_lane) in paths.into_iter().enumerate() {
+                                // Exact duplicate paths have the same sampled point. Preserve
+                                // signed-zero distinctions before omitting a coordinate sample.
+                                if path == 1 && same && paths[0].to_bits() == paths[1].to_bits() {
+                                    previous[path] = previous[0];
+                                    continue;
+                                }
                                 let lateral = predicted_lane + track.street_offset(route, station);
-                                let (position, _) = track.sample_route(route, station, lateral);
+                                let position = work.forecast_position(route, station, lateral, || {
+                                    track.sample_route(route, station, lateral).0
+                                });
                                 let next = position + Vec3::Y * 0.85;
                                 if path == 1 && same { previous[path] = next; continue; }
                                 if !work.segment_clear(previous[path], next, trace_ai, || {
@@ -959,6 +979,18 @@ pub fn drive(
                     }
                 }
                 work.record_replan(false, held.is_some());
+                // A safe retained plan returned above. These three pure forecasts
+                // would have been discarded, so run them only for a real search.
+                // Preserve the original pre-rider car slice (including riders at
+                // launch) and the complete rider slice in their original order.
+                let compute_preliminary = || {
+                    work.record_preliminary();
+                    preliminary_forecast(input, &cars[..preliminary_car_count], &cars[rider_start..], local_horizon, queue_pace, launching)
+                };
+                #[cfg(test)]
+                let (preliminary, rider_queue, rider_line_clear) = early_preliminary.unwrap_or_else(compute_preliminary);
+                #[cfg(not(test))]
+                let (preliminary, rider_queue, rider_line_clear) = compute_preliminary();
                 if !preliminary.avoiding
                     && rider_line_clear
                     && drivable(preliminary.lane, preliminary.speed)
@@ -1627,6 +1659,66 @@ pub fn drive(
         } else {
             p + Vec3::Y * r.hop_height
         };
+        // Actual shape support: observe prospective resident floor BEFORE the original
+        // delta/foreign sweep. This is not an all-solid movement veto.
+        let local_ground_plan = if !dynamic
+            && active
+            && suspended_bridge_pose.is_none()
+            && recovery.stage == RecoveryStage::Riding
+            && r.hop_height == 0.
+            && r.hop_velocity == 0.
+        {
+            if let (Ok(ctx), Ok(shape)) = (context.single(), shapes.get(entity)) {
+                let intended_ground_rotation =
+                    q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
+                        r.drive_intent.steer,
+                        r.speed,
+                    )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
+                        * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+                let anchor_metadata =
+                    shape_versions
+                        .get(entity)
+                        .ok()
+                        .map(|(shape_version, link)| AssistedAnchorContext {
+                            racer: r.id,
+                            route: r.route,
+                            tick: clock.ticks,
+                            context: link.0.to_bits(),
+                            collider_version: shape_version.last_changed().get(),
+                            track_version: track.last_changed().get(),
+                            adapter_version: adapter.last_changed().get(),
+                        });
+                let is_ground =
+                    |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
+                let requested = Transform {
+                    translation: destination,
+                    rotation: intended_ground_rotation,
+                    ..*transform
+                };
+                assisted_ground_plan(
+                    &ctx,
+                    entity,
+                    *transform,
+                    requested,
+                    shape,
+                    &is_ground,
+                    rider_parents.contains(entity),
+                    previous_ground_anchor,
+                    anchor_metadata,
+                )
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        let resident_baseline =
+            local_ground_plan.map_or(p.y, |plan| plan.next.unwrap_or(plan.current_plane));
+        if let Some(plan) = local_ground_plan {
+            // Missing next support remains pending Blocked after original hop/
+            // contact ownership. Do not feed a buried analytic Y to its sweep.
+            destination.y = plan.next.unwrap_or(plan.from.translation.y);
+        }
         let delta = destination - transform.translation;
         if !dynamic {
             r.motion_velocity = if active && dt > 0.0 && delta.length() < 5.0 {
@@ -1637,6 +1729,9 @@ pub fn drive(
                 Vec3::ZERO
             };
         }
+        // Pose clipping must not erase the incoming velocity consumed by the
+        // existing real SweptContact impact/knockdown pipeline.
+        let mut legacy_swept_contact = None;
         if !dynamic
             && active
             && delta.length_squared() > 0.0000001
@@ -1675,14 +1770,15 @@ pub fn drive(
                     |(shape, global)| {
                         let pose = global.compute_transform();
                         let (lo, hi) = recovery::collider_bounds(&pose, shape);
-                        rr_core::contact::low_geometry(lo.y, hi.y, p.y).then_some(hi.y)
+                        rr_core::contact::low_geometry(lo.y, hi.y, resident_baseline)
+                            .then_some(hi.y)
                     },
                 );
                 if let Some(top) = low {
-                    let rise = (top - p.y + 0.08).max(0.0);
+                    let rise = (top - resident_baseline + 0.08).max(0.0);
                     // Assisted mode follows the original's low-object height stack.
                     // Re-sweep at that height; a wall behind the low object stays solid.
-                    let raised = transform.translation.with_y(p.y + rise);
+                    let raised = transform.translation.with_y(resident_baseline + rise);
                     let clear = context
                         .cast_shape(
                             raised + transform.rotation * Vec3::Y,
@@ -1705,10 +1801,90 @@ pub fn drive(
                     let (progress, lane, _) = track.project_route(r.route, destination, r.progress);
                     r.progress = progress;
                     r.lane = lane;
-                    r.hop_height = (destination.y - p.y).max(0.0);
+                    r.hop_height = (destination.y - resident_baseline).max(0.0);
                 }
+                legacy_swept_contact = Some((other, hit.time_of_impact));
                 swept.write(recovery::SweptContact(entity, other));
             }
+        }
+        let mut local_ground_handled = false;
+        let mut local_ground_rotation = None;
+        if r.hop_height == 0.
+            && r.hop_velocity == 0.
+            && let Some(plan) = local_ground_plan
+            && let (Ok(ctx), Ok(shape)) = (context.single(), shapes.get(entity))
+        {
+            let is_ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
+            let legacy_soft = |e| soft_targets.contains(entity, e);
+            let requested = Transform {
+                translation: destination,
+                rotation: plan.requested.rotation,
+                ..*transform
+            };
+            local_ground_handled = true;
+            match assisted_complete_ground_plan(
+                &ctx,
+                entity,
+                plan,
+                requested,
+                shape,
+                &is_ground,
+                &legacy_soft,
+            ) {
+                LocalGroundStep::Existing => {
+                    local_ground_handled = false;
+                }
+                LocalGroundStep::Supported(pose) => {
+                    destination = pose.translation;
+                    local_ground_rotation = Some(pose.rotation);
+                    // Commit metadata only after all fresh actual pose/path guards.
+                    let actual = GlobalTransform::from(pose).compute_transform();
+                    r.assisted_query_anchor = plan
+                        .anchor
+                        .filter(|_| {
+                            rr_core::contact::assisted_stationary_query_request(
+                                plan.from.translation.to_array(),
+                                plan.from.rotation.to_array(),
+                                actual.translation.to_array(),
+                                actual.rotation.to_array(),
+                            )
+                        })
+                        .map(|mut anchor| {
+                            anchor.expected_position =
+                                actual.translation.to_array().map(f32::to_bits);
+                            anchor.expected_q = actual.rotation.to_array().map(f32::to_bits);
+                            anchor
+                        });
+                    if legacy_swept_contact.is_none() {
+                        r.motion_velocity = (destination - transform.translation) / dt;
+                    }
+                }
+                LocalGroundStep::Blocked => {
+                    destination = transform.translation;
+                    local_ground_rotation = Some(transform.rotation);
+                    let (progress, lane, _) = track.project_route(r.route, destination, r.progress);
+                    r.progress = progress;
+                    r.lane = lane;
+                    if legacy_swept_contact.is_none() {
+                        r.motion_velocity = Vec3::ZERO;
+                    }
+                }
+            }
+        }
+        #[cfg(test)]
+        if let Some((other, toi)) = legacy_swept_contact
+            && std::env::var("ROADDASH_ASSISTED_CONTACT_DIAGNOSTIC").is_ok_and(|v| v == "1")
+        {
+            eprintln!(
+                "ASSISTED_ACTUAL_SWEPT_MOTION {}",
+                serde_json::json!({
+                    "owner":entity.to_bits(),"target":other.to_bits(),"toi":toi,
+                    "published_incoming_motion":r.motion_velocity.to_array(),
+                    "bounded_root_motion":((destination-transform.translation)/dt).to_array(),
+                    "ground_handled":local_ground_handled,"hop_height":r.hop_height,
+                    "source":"actual existing foreign cast emitted SweptContact; no added action cast/event"
+                })
+            );
         }
         if suspended_bridge_pose.is_some()
             && recovery.stage == RecoveryStage::Riding
@@ -1785,7 +1961,7 @@ pub fn drive(
             }
         }
         if !dynamic || !active {
-            if let Ok(ctx) = context.single() {
+            if !local_ground_handled && let Ok(ctx) = context.single() {
                 let predicate =
                     |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
                 if let Some((_, hit)) = ctx.cast_ray_and_get_normal(
@@ -1803,13 +1979,17 @@ pub fn drive(
                     }
                 }
             }
-            transform.translation = destination;
-            transform.rotation =
+            let mut final_rotation =
                 q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
                     r.drive_intent.steer,
                     r.speed,
                 )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
                     * Quat::from_rotation_x(-r.hop_velocity * 0.025);
+            if let Some(rotation) = local_ground_rotation {
+                final_rotation = rotation;
+            }
+            transform.translation = destination;
+            transform.rotation = final_rotation;
         }
     }
     frame.crossings = crossings;
@@ -1824,3 +2004,411 @@ pub fn drive(
         metrics.ai_work.merge(work.finish(drive_started));
     }
 }
+
+#[cfg(test)]
+#[path = "lazy_preliminary_tests.rs"]
+mod lazy_preliminary_tests;
+
+// Validate novel actual-Ground adjustments without replacing ordinary contacts.
+#[derive(Clone, Copy)]
+enum LocalGroundStep {
+    Existing,
+    Supported(Transform),
+    Blocked,
+}
+fn support_pose_overlap(
+    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+    owner: Entity,
+    pose: Transform,
+    shape: &Collider,
+) -> bool {
+    let mut blocked = false;
+    ctx.intersect_shape(
+        pose.translation,
+        pose.rotation,
+        shape.raw.as_ref(),
+        QueryFilter::default()
+            .exclude_rigid_body(owner)
+            .exclude_sensors(),
+        |_, _| {
+            blocked = true;
+            false
+        },
+    );
+    blocked
+}
+fn support_motion_hit(
+    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+    owner: Entity,
+    from: Transform,
+    to: Transform,
+    shape: &Collider,
+    filter: QueryFilter<'_>,
+) -> Option<Entity> {
+    if from.rotation == to.rotation {
+        let delta = to.translation - from.translation;
+        if delta == Vec3::ZERO {
+            return None;
+        }
+        ctx.cast_shape(
+            from.translation,
+            from.rotation,
+            delta,
+            shape.raw.as_ref(),
+            ShapeCastOptions {
+                max_time_of_impact: 1.,
+                target_distance: 0.,
+                stop_at_penetration: false,
+                ..default()
+            },
+            filter,
+        )
+        .map(|v| v.0)
+    } else {
+        let body = ctx
+            .rigidbody_set
+            .bodies
+            .get(*ctx.rigidbody_set.entity2body().get(&owner)?)?;
+        let local_center = body.local_center_of_mass();
+        let positions = bevy_rapier3d::rapier::dynamics::RigidBodyPosition {
+            position: bevy_rapier3d::rapier::math::Pose::from_parts(
+                from.translation,
+                from.rotation,
+            ),
+            next_position: bevy_rapier3d::rapier::math::Pose::from_parts(
+                to.translation,
+                to.rotation,
+            ),
+        };
+        let errors = positions.pose_errors(local_center);
+        let motion = bevy_rapier3d::geometry::NonlinearMotion {
+            translation: from.translation,
+            rotation: from.rotation,
+            local_center,
+            linear_velocity: errors.linear,
+            angular_velocity: errors.angular,
+        };
+        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., false, filter)
+            .map(|v| v.0)
+    }
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct AssistedAnchorKey {
+    owner: u64,
+    racer: usize,
+    route: usize,
+    context: u64,
+    body_index: u32,
+    body_generation: u32,
+    collider_version: u32,
+    track_version: u32,
+    adapter_version: u32,
+    requested_xz: [u32; 2],
+    nominal_q: [u32; 4],
+    sdk_q: [u32; 4],
+}
+/// Runtime validation metadata ONLY. Never a cached support/height/collision result.
+#[derive(Clone, Copy)]
+pub(super) struct AssistedQueryAnchor {
+    key: AssistedAnchorKey,
+    expected_position: [u32; 3],
+    expected_q: [u32; 4],
+    last_tick: u64,
+    root_start_y: f32,
+}
+#[derive(Clone, Copy)]
+struct AssistedAnchorContext {
+    racer: usize,
+    route: usize,
+    tick: u64,
+    context: u64,
+    collider_version: u32,
+    track_version: u32,
+    adapter_version: u32,
+}
+#[derive(Clone, Copy)]
+struct AssistedQueryWindow {
+    root_start_y: f32,
+    maximum: f32,
+}
+#[allow(clippy::too_many_arguments)]
+fn assisted_anchor_plan(
+    owner: Entity,
+    from: Transform,
+    requested: Transform,
+    projected: Transform,
+    synced: bool,
+    body_parts: (u32, u32),
+    metadata: Option<AssistedAnchorContext>,
+    previous: Option<AssistedQueryAnchor>,
+    minimum: f32,
+) -> (
+    Option<AssistedQueryWindow>,
+    Option<AssistedQueryAnchor>,
+    bool,
+) {
+    let Some(meta) = metadata else {
+        return (None, None, false);
+    };
+    let stationary = synced
+        && rr_core::contact::assisted_stationary_query_request(
+            from.translation.to_array(),
+            from.rotation.to_array(),
+            projected.translation.to_array(),
+            projected.rotation.to_array(),
+        );
+    if !stationary {
+        return (None, None, false);
+    }
+    let key = AssistedAnchorKey {
+        owner: owner.to_bits(),
+        racer: meta.racer,
+        route: meta.route,
+        context: meta.context,
+        body_index: body_parts.0,
+        body_generation: body_parts.1,
+        collider_version: meta.collider_version,
+        track_version: meta.track_version,
+        adapter_version: meta.adapter_version,
+        requested_xz: [
+            requested.translation.x.to_bits(),
+            requested.translation.z.to_bits(),
+        ],
+        nominal_q: requested.rotation.to_array().map(f32::to_bits),
+        sdk_q: projected.rotation.to_array().map(f32::to_bits),
+    };
+    // Stationary acquisition: inner acquisition uses the existing rise-bound constant,
+    // never a new skin or a widened observation interval.
+    let mut origin = from.translation.y + rr_core::contact::ASSISTED_LOCAL_MAX_RISE;
+    let Some(initial_maximum) = rr_core::contact::assisted_anchored_query_range(
+        from.translation.y,
+        origin,
+        (projected.rotation * Vec3::Y * minimum).y,
+    ) else {
+        return (None, None, true);
+    };
+    let mut window = Some(AssistedQueryWindow {
+        root_start_y: origin,
+        maximum: initial_maximum,
+    });
+    if let Some(old) = previous
+        && old.key == key
+        && old.last_tick.checked_add(1) == Some(meta.tick)
+        && old.expected_position == from.translation.to_array().map(f32::to_bits)
+        && old.expected_q == from.rotation.to_array().map(f32::to_bits)
+        && let Some(maximum) = rr_core::contact::assisted_anchored_query_range(
+            from.translation.y,
+            old.root_start_y,
+            (projected.rotation * Vec3::Y * minimum).y,
+        )
+    {
+        origin = old.root_start_y;
+        window = Some(AssistedQueryWindow {
+            root_start_y: origin,
+            maximum,
+        });
+    }
+    (
+        window,
+        Some(AssistedQueryAnchor {
+            key,
+            expected_position: from.translation.to_array().map(f32::to_bits),
+            expected_q: from.rotation.to_array().map(f32::to_bits),
+            last_tick: meta.tick,
+            root_start_y: origin,
+        }),
+        false,
+    )
+}
+// Actual shape support: the same physical shape observes its authored root support plane.
+// Ground observation does not certify an actual body endpoint or motion.
+#[derive(Clone, Copy)]
+struct AssistedGroundPlan {
+    from: Transform,
+    current_plane: f32,
+    requested: Transform,
+    next: Option<f32>,
+    anchor: Option<AssistedQueryAnchor>,
+}
+fn assisted_ground_plane(
+    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+    owner: Entity,
+    reference: Transform,
+    shape: &Collider,
+    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+    window: Option<AssistedQueryWindow>,
+    _stage: &str,
+) -> Option<f64> {
+    let minimum = shape.raw.compute_local_aabb().mins.y;
+    if !minimum.is_finite() {
+        return None;
+    }
+    let mut root_start = reference.translation + Vec3::Y * 0.7;
+    if let Some(window) = window {
+        root_start.y = window.root_start_y;
+    }
+    let maximum = window.map_or(1.2, |w| w.maximum);
+    let query_start = root_start - reference.rotation * Vec3::Y * minimum;
+    let returned = ctx.cast_shape(
+        query_start,
+        reference.rotation,
+        Vec3::NEG_Y,
+        shape.raw.as_ref(),
+        ShapeCastOptions {
+            max_time_of_impact: maximum,
+            target_distance: 0.,
+            stop_at_penetration: true,
+            ..default()
+        },
+        QueryFilter::default()
+            .exclude_rigid_body(owner)
+            .exclude_sensors()
+            .predicate(ground),
+    );
+    let (_, hit) = returned?;
+    let details = hit.details?;
+    if hit.status != bevy_rapier3d::parry::query::ShapeCastStatus::Converged
+        || !hit.time_of_impact.is_finite()
+        || hit.time_of_impact < 0.
+        || hit.time_of_impact > maximum
+        || (reference.rotation * Vec3::Y).dot(details.normal1) < 0.2
+    {
+        return None;
+    }
+    Some(f64::from(root_start.y) - f64::from(hit.time_of_impact))
+}
+#[allow(clippy::too_many_arguments)]
+fn assisted_ground_plan(
+    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+    owner: Entity,
+    requested_from: Transform,
+    requested: Transform,
+    shape: &Collider,
+    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+    has_parent: bool,
+    previous_anchor: Option<AssistedQueryAnchor>,
+    anchor_metadata: Option<AssistedAnchorContext>,
+) -> Option<AssistedGroundPlan> {
+    if has_parent || requested_from.scale != Vec3::ONE || requested.scale != Vec3::ONE {
+        return None;
+    }
+    let body = ctx
+        .rigidbody_set
+        .bodies
+        .get(*ctx.rigidbody_set.entity2body().get(&owner)?)?;
+    let physical = Transform::from_translation(body.position().translation)
+        .with_rotation(body.position().rotation);
+    let projected_from = GlobalTransform::from(requested_from).compute_transform();
+    let synced = requested_from.translation == physical.translation
+        && (requested_from.rotation == physical.rotation
+            || projected_from.rotation == physical.rotation);
+    let from = if synced { physical } else { projected_from };
+    if support_pose_overlap(ctx, owner, requested_from, shape)
+        || support_pose_overlap(ctx, owner, from, shape)
+    {
+        return None;
+    }
+    let current_support = assisted_ground_plane(ctx, owner, from, shape, ground, None, "current")?;
+    let current_plane =
+        rr_core::contact::assisted_local_supported_height(from.translation.y, 0., current_support)?;
+    let projected_target = GlobalTransform::from(requested).compute_transform();
+    let next_reference = Transform {
+        translation: projected_target.translation.with_y(from.translation.y),
+        ..projected_target
+    };
+    let handle = *ctx.rigidbody_set.entity2body().get(&owner)?;
+    let (next_window, anchor, inner_window_rejected) = assisted_anchor_plan(
+        owner,
+        from,
+        requested,
+        projected_target,
+        synced,
+        handle.into_raw_parts(),
+        anchor_metadata,
+        previous_anchor,
+        shape.raw.compute_local_aabb().mins.y,
+    );
+    let next = if inner_window_rejected {
+        None
+    } else {
+        assisted_ground_plane(
+            ctx,
+            owner,
+            next_reference,
+            shape,
+            ground,
+            next_window,
+            "next",
+        )
+        .and_then(|y| rr_core::contact::assisted_local_supported_height(from.translation.y, 0., y))
+    };
+    Some(AssistedGroundPlan {
+        from,
+        current_plane,
+        requested,
+        next,
+        anchor,
+    })
+}
+fn assisted_complete_ground_plan(
+    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+    owner: Entity,
+    plan: AssistedGroundPlan,
+    requested: Transform,
+    shape: &Collider,
+    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+    legacy_soft: &impl Fn(Entity) -> bool,
+) -> LocalGroundStep {
+    let projected = GlobalTransform::from(requested).compute_transform();
+    let all = QueryFilter::default()
+        .exclude_rigid_body(owner)
+        .exclude_sensors();
+    let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
+    // Existing intentional soft contact owns its original response/hop path.
+    let original_soft_hit = support_motion_hit(
+        ctx,
+        owner,
+        plan.from,
+        projected,
+        shape,
+        all.predicate(&not_ground),
+    );
+    if original_soft_hit.is_some_and(legacy_soft) {
+        return LocalGroundStep::Existing;
+    }
+    let Some(_qualified_next) = plan.next else {
+        return LocalGroundStep::Blocked;
+    };
+    let height = if requested.translation.x == plan.requested.translation.x
+        && requested.translation.z == plan.requested.translation.z
+        && requested.rotation == plan.requested.rotation
+    {
+        plan.next
+    } else {
+        let reference = Transform {
+            translation: projected.translation.with_y(plan.from.translation.y),
+            ..projected
+        };
+        assisted_ground_plane(ctx, owner, reference, shape, ground, None, "clipped_next").and_then(
+            |y| rr_core::contact::assisted_local_supported_height(plan.from.translation.y, 0., y),
+        )
+    };
+    let Some(height) = height else {
+        return LocalGroundStep::Blocked;
+    };
+    let candidate = Transform {
+        translation: requested.translation.with_y(height),
+        ..requested
+    };
+    let projected_candidate = GlobalTransform::from(candidate).compute_transform();
+    if support_pose_overlap(ctx, owner, candidate, shape)
+        || support_pose_overlap(ctx, owner, projected_candidate, shape)
+        || support_motion_hit(ctx, owner, plan.from, projected_candidate, shape, all).is_some()
+    {
+        return LocalGroundStep::Blocked;
+    }
+    LocalGroundStep::Supported(candidate)
+}
+
+#[cfg(test)]
+mod ground_support_tests;

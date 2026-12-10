@@ -77,6 +77,8 @@ pub struct Source {
 #[derive(Clone)]
 struct Triangle {
     points: [Vec3; 3],
+    bounds: Bounds,
+    prepared: rr_core::foot_support::PreparedGround,
     source: usize,
     original_index: usize,
 }
@@ -89,6 +91,8 @@ pub struct MountedSupport {
     coverage: Vec<Bounds>,
     foot: Vec<[Vec3; 3]>,
     track_key: u64,
+    #[cfg(test)]
+    reference_query: bool,
 }
 #[derive(Default, Clone, Copy, serde::Serialize)]
 pub struct QueryStats {
@@ -96,6 +100,8 @@ pub struct QueryStats {
     pub cell_candidate_visits: u64,
     pub clipped_pairs: u64,
     pub correction_passes: u64,
+    pub kernel_calls: u64,
+    pub memoized_pair_results: u64,
 }
 /// Read-only witness for an ACTUAL observed triangle, not a gait forecast.
 #[derive(Clone, Copy)]
@@ -115,6 +121,42 @@ fn max_observed_support(old: ObservedSupport, value: f64, index: usize) -> Obser
     ObservedSupport {
         signed_deficit: selected,
         ground_triangle_index,
+    }
+}
+// Results live for exactly one immutable foot/ground query. Capacity exhaustion
+// recomputes the original kernel; it never drops a candidate or a max fold.
+#[derive(Clone, Copy)]
+struct PairResult {
+    index: usize,
+    value: Option<f64>,
+}
+struct PairMemo {
+    pairs: [PairResult; 32],
+    len: usize,
+}
+impl Default for PairMemo {
+    fn default() -> Self {
+        Self {
+            pairs: [PairResult {
+                index: usize::MAX,
+                value: None,
+            }; 32],
+            len: 0,
+        }
+    }
+}
+impl PairMemo {
+    fn get(&self, index: usize) -> Option<Option<f64>> {
+        self.pairs[..self.len]
+            .iter()
+            .find(|pair| pair.index == index)
+            .map(|pair| pair.value)
+    }
+    fn insert(&mut self, index: usize, value: Option<f64>) {
+        if let Some(pair) = self.pairs.get_mut(self.len) {
+            *pair = PairResult { index, value };
+            self.len += 1;
+        }
     }
 }
 pub struct Builder {
@@ -191,6 +233,8 @@ impl Builder {
                 coverage,
                 foot,
                 track_key: track_key(track),
+                #[cfg(test)]
+                reference_query: false,
             },
         })
     }
@@ -222,6 +266,10 @@ impl Builder {
             if self.support.coverage.iter().any(|b| b.overlaps(lo, hi)) {
                 self.support.triangles.push(Triangle {
                     points,
+                    bounds: Bounds { min: lo, max: hi },
+                    prepared: rr_core::foot_support::PreparedGround::new(
+                        points.map(|p| p.to_array().map(f64::from)),
+                    ),
                     source,
                     original_index,
                 });
@@ -255,7 +303,7 @@ impl Builder {
             return Err(Error::InvalidGround);
         }
         for (index, triangle) in self.support.triangles.iter().enumerate() {
-            let (min, max) = bounds(triangle.points);
+            let Bounds { min, max } = triangle.bounds;
             // Clip insertion to each complete patrol domain. Inclusive floor
             // ranges retain cells containing a shared boundary point, even when
             // most of that cell lies outside the domain.
@@ -309,6 +357,73 @@ impl MountedSupport {
         foot: [Vec3; 3],
         stats: &mut QueryStats,
     ) -> Result<ObservedSupport, Error> {
+        #[cfg(test)]
+        if self.reference_query {
+            return self.observed_triangle_support_reference(actor, foot, stats);
+        }
+        if foot.iter().any(|p| !p.is_finite()) {
+            return Err(Error::InvalidMesh);
+        }
+        stats.foot_triangle_requests += 1;
+        let (min, max) = bounds(foot);
+        let domain = self.coverage.get(actor).ok_or(Error::InvalidActor)?;
+        if !domain.contains(min, max) {
+            return Err(Error::OutsideCoverage);
+        }
+        let lo = (min / 4.).floor().as_ivec2();
+        let hi = (max / 4.).floor().as_ivec2();
+        let foot = foot.map(|p| p.to_array().map(f64::from));
+        let mut best: Option<ObservedSupport> = None;
+        // A foot wholly inside one cell cannot revisit an index. Only a
+        // multi-cell query creates a bounded stack-local kernel-result memo.
+        // Every original visit still folds its value, preserving signed-zero
+        // and equal-height witness selection in the exact original order.
+        let mut memo = (lo != hi).then(PairMemo::default);
+        for x in lo.x..=hi.x {
+            for z in lo.y..=hi.y {
+                if let Some(candidates) = self.cells.get(&(x, z)) {
+                    for &index in candidates {
+                        stats.cell_candidate_visits += 1;
+                        let triangle = &self.triangles[index];
+                        if !triangle.bounds.overlaps(min, max) {
+                            continue;
+                        }
+                        stats.clipped_pairs += 1;
+                        let value = if let Some(value) =
+                            memo.as_ref().and_then(|memo| memo.get(index))
+                        {
+                            stats.memoized_pair_results += 1;
+                            value
+                        } else {
+                            stats.kernel_calls += 1;
+                            let value = triangle.prepared.support(foot).map_err(Error::Kernel)?;
+                            if let Some(memo) = &mut memo {
+                                memo.insert(index, value);
+                            }
+                            value
+                        };
+                        if let Some(value) = value {
+                            best = Some(match best {
+                                Some(old) => max_observed_support(old, value, index),
+                                None => ObservedSupport {
+                                    signed_deficit: value,
+                                    ground_triangle_index: index,
+                                },
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        best.ok_or(Error::NoGroundCoverage)
+    }
+    #[cfg(test)]
+    fn observed_triangle_support_reference(
+        &self,
+        actor: usize,
+        foot: [Vec3; 3],
+        stats: &mut QueryStats,
+    ) -> Result<ObservedSupport, Error> {
         if foot.iter().any(|p| !p.is_finite()) {
             return Err(Error::InvalidMesh);
         }
@@ -336,6 +451,7 @@ impl MountedSupport {
                         }
                         stats.clipped_pairs += 1;
                         let ground = ground.map(|p| p.to_array().map(f64::from));
+                        stats.kernel_calls += 1;
                         if let Some(value) =
                             rr_core::foot_support::support_lift_for_triangles(foot, ground)
                                 .map_err(Error::Kernel)?
@@ -993,3 +1109,7 @@ pub(crate) fn validate_scene(world: &mut World) {
     }
     world.insert_resource(result);
 }
+
+#[cfg(test)]
+#[path = "mounted_support_precompute_tests.rs"]
+mod precompute_tests;

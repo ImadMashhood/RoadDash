@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 60,
+  "ticks": 3840,
+  "observed_channel_comparisons": 7680,
+  "synthetic_scalar_checks": 30,
+  "retail_executions_in_this_comparison": 0,
+  "hashes": {
+    "candidate": "ef3d3f098826f6dc1834132a41bed521e8ba9703413a29a0154ab97931ec1108",
+    "trace": "0a893e55e501b41bb9fbd1b0a6ad9c593b23fefcabff7abc80647e3336f2bedc",
+    "plan": "efdb92ed56de33132a1dcad55b567f45e778da9a081bcb1d0e264dec0be85375",
+    "oracle_receipt": "276f849fbadc8b071a4946a9619701485523487d61a6a0f0b0359018def241e7",
+    "spec": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7"
+  }
+}

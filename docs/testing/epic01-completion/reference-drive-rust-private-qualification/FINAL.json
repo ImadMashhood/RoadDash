@@ -1,0 +1,72 @@
+{
+  "base_source": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "scope": "PRIVATE comparison-only; no main runtime wiring",
+  "files": {
+    "crates/rr_core/src/reference_calibration.rs": {
+      "before": "3504825ff95318b37e451db3c724b3e238f57c35b6762e7c438b5f7b885d7256",
+      "after": "c028dcf5e2e16235e8ba009738fed979e4ba3c0c91aec94eabae9f998a4cf47d"
+    },
+    "crates/rr_core/src/reference_calibration/drive.rs": {
+      "before": null,
+      "after": "c32d8f6da65cc88c025efe91f00a4166c3d0a3ee0bc7c923c89c1310c57c2f00"
+    },
+    "crates/rr_core/src/reference_calibration/drive/tests.rs": {
+      "before": null,
+      "after": "f5c2b75a6cf0895ba54f32a20010e30c3bf1ba75cbd6e60573aaa93e59caeee3"
+    },
+    "crates/rr_content/examples/reference_drive.rs": {
+      "before": null,
+      "after": "4af21dea4f2d43911bc6896ca2961790bd95c398ae40ec35850fe47ce3604532"
+    },
+    "tools/compare_reference_drive.py": {
+      "before": null,
+      "after": "f7ec924aecb63536e855a3fd49b84b253d280c325be7e0d4883ca3b1f69e4921"
+    },
+    "tools/test_compare_reference_drive.py": {
+      "before": null,
+      "after": "15e18228ebb2fe82e19741af2abb24318df9f4783d203f1392d829b12560d674"
+    }
+  },
+  "patch_sha256": "983a9854142e6ba34acd4b3fb3dc514148aedf0a305b90b444b1d48e97b4b0ec",
+  "protected_existing_crates_unchanged_except_module_declaration": true,
+  "Cargo_lock_manifest_toolchain_identical": true,
+  "current_main_parent_file_matches_base": true,
+  "shared_target_used": false,
+  "no_reference_execution": true,
+  "environment": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-rust-private/temp",
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-rust-private/target",
+    "RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null
+  },
+  "checks": {
+    "fmt_all_check": 0,
+    "core_content_full_tests": 0,
+    "core_content_alltargets_strict_clippy": 0,
+    "core": {
+      "passed": 252,
+      "ignored_existing": 1
+    },
+    "content": {
+      "passed": 74
+    },
+    "new_synthetic_controls": 15,
+    "new_guard_persistence_controls": 2,
+    "comparator_synthetic_protocol_tests": 9
+  },
+  "comparison": {
+    "passed": true,
+    "cases": 60,
+    "ticks": 3840,
+    "observed_channel_comparisons": 7680,
+    "synthetic_scalar_checks": 30,
+    "retail_executions_in_this_comparison": 0,
+    "hashes": {
+      "candidate": "ef3d3f098826f6dc1834132a41bed521e8ba9703413a29a0154ab97931ec1108",
+      "trace": "0a893e55e501b41bb9fbd1b0a6ad9c593b23fefcabff7abc80647e3336f2bedc",
+      "plan": "efdb92ed56de33132a1dcad55b567f45e778da9a081bcb1d0e264dec0be85375",
+      "oracle_receipt": "276f849fbadc8b071a4946a9619701485523487d61a6a0f0b0359018def241e7",
+      "spec": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7"
+    }
+  }
+}

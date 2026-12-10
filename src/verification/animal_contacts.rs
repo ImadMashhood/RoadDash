@@ -21,6 +21,8 @@ use bevy_rapier3d::prelude::*;
 use serde_json::{Value, json};
 use std::{collections::BTreeSet, path::PathBuf, time::Instant};
 
+#[cfg(test)]
+mod captured_respawn_tests;
 mod cow_gait;
 mod cow_motion;
 mod legal_yield;

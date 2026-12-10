@@ -1,0 +1,31 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v4-association)
+error[E0631]: type mismatch in function arguments
+   --> src/engine_pair_association.rs:111:219
+    |
+111 | ...}")),"inherited_visible":inherited.map(InheritedVisibility::get),"visible_to_any_view":view.map(|v|v.get()),"scene":ancestry(wor...
+    |                                       --- ^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                       |   |
+    |                                       |   expected due to this
+    |                                       |   found signature defined here
+    |                                       required by a bound introduced by this call
+    |
+    = note: expected function signature `fn(&bevy::bevy_camera::visibility::InheritedVisibility) -> _`
+               found function signature `fn(bevy::bevy_camera::visibility::InheritedVisibility) -> _`
+note: required by a bound in `std::option::Option::<T>::map`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/option.rs:1157:4
+help: consider wrapping the function in a closure
+    |
+111 |         owners.push((e,json!({"entity":e.to_bits(),"mesh_id":format!("{:?}",mesh.0.id()),"material_id":format!("{:?}",material.0.id()),"visibility":visibility.map(|v|format!("{v:?}")),"inherited_visible":inherited.map(|arg0: &bevy::bevy_camera::visibility::InheritedVisibility| InheritedVisibility::get(*arg0)),"visible_to_any_view":view.map(|v|v.get()),"scene":ancestry(world,e),"per_view":views.iter().map(|(camera,active,scene,_,members)|json!({"view":camera.to_bits(),"active":active,"camera3d":scene,"member":members.as_ref().map(|v|v.contains(&e))})).collect::<Vec<_>>()})));
+    |                                                                                                                                                                                                                           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                         +++++++
+
+error[E0596]: cannot borrow data in a `&` reference as mutable
+   --> src/engine_pair_association.rs:248:17
+    |
+248 |           let h = world
+    |  _________________^
+249 | |             .resource::<Assets<StandardMaterial>>()
+    | |___________________________________________________^ cannot borrow as mutable
+
+Some errors have detailed explanations: E0596, E0631.
+For more information about an error, try `rustc --explain E0596`.
+error: could not compile `road-dash` (lib test) due to 2 previous errors

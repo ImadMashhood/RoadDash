@@ -1,5 +1,24 @@
 //! Predictive traffic intent in a rider's road-relative frame. No collision exemptions.
 //! Metres, seconds, and signed forward speeds; bounds describe the usable physical corridor.
+/// Pure preliminary traffic/queue forecast. The client may defer this work when
+/// an existing plan has already passed the complete safety validation.
+pub fn preliminary_forecast(
+    input: Request,
+    cars: &[Car],
+    riders: &[Car],
+    local_horizon: Option<f32>,
+    queue_pace: f32,
+    launching: bool,
+) -> (Plan, bool, bool) {
+    let plan = Memory::default().plan_local(input, cars, local_horizon, |_, _| true);
+    let queue = riders.iter().any(|other| {
+        slow_queue_ahead(input.lane, queue_pace, *other)
+            || (!launching && leader_blocks_line(input, *other, local_horizon))
+    });
+    let line_clear = retained_plan(input, plan, riders, local_horizon).is_some();
+    (plan, queue, line_clear)
+}
+
 /// Road-space proxy for a car or an upright rider occupying a traffic escape.
 #[derive(Clone, Copy, Debug)]
 pub struct Car {

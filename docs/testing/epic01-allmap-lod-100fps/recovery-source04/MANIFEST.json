@@ -1,0 +1,214 @@
+{
+  "status": "COMPLETE_EIGHT_CASES_7_PASS_1_FAIL_FUNCTIONAL_ONLY",
+  "files": {
+    "ASSESSMENT.md": {
+      "sha256": "46af3f45f09b87a9df0311792597fe25e29b40eea6f4c311524117110f148997",
+      "bytes": 2709
+    },
+    "REVIEWED_IMAGES.json": {
+      "sha256": "830d775ee3fcc59eef55f0ce613715f8787fb98e30282f61977202d1cf5acb1a",
+      "bytes": 4658
+    },
+    "SUMMARY.json": {
+      "sha256": "1b931bbaf2dc1d84b86fd922b9bd5d6ce3a689ac345c2b39d2fd619ff6ea3f14",
+      "bytes": 21448
+    },
+    "binary-attestation.json": {
+      "sha256": "6a4f05d1446be0d3278dbca14a57785ef88e02a491b424285b1b5049d54d045b",
+      "bytes": 864
+    },
+    "city-baseline/06-remounting.png": {
+      "sha256": "eb70a7541f8847ba1f656541aaa9a28c084d3a3c28ab1da91d1d3e378e7d0405",
+      "bytes": 1361980
+    },
+    "city-baseline/execution.json": {
+      "sha256": "57e1ddf3e7f2e66dbf6db947f8ca04a5a83b212441b139bfcce15a1e8137b505",
+      "bytes": 157952
+    },
+    "city-baseline/native.txt.gz": {
+      "sha256": "896a2c2667cdf482950ebb0c7b3a1aa6214d84e3ce1d09a2585683fa16364696",
+      "bytes": 882
+    },
+    "city-baseline/raw-manifest.json": {
+      "sha256": "a49783c175d3ac79e67e1f3cd222a559b2e1ab409304d946c63db167301631f3",
+      "bytes": 3138
+    },
+    "city-baseline/smoke-metrics.json": {
+      "sha256": "38427a0c8041d6d7d24bd7be11e159e0e67f47ef8af7784177b1c88295ee0931",
+      "bytes": 3763
+    },
+    "city-baseline/vehicle-trace.jsonl.gz": {
+      "sha256": "a34df9f29e72c143474ca3c5aac1a2ce0967bc322e89c66b59b7c5460bad8024",
+      "bytes": 36002
+    },
+    "city-default/03-crash.png": {
+      "sha256": "555e450c247fb1e298e090d5db25428f1efeeafb900eb682a19a40574563ab20",
+      "bytes": 1271586
+    },
+    "city-default/execution.json": {
+      "sha256": "dcd59f84cfb8303b09d24c1b59105ca717c9f86bf1831d2736c8fac1c06b0827",
+      "bytes": 157780
+    },
+    "city-default/native.txt.gz": {
+      "sha256": "201d37399ceb08df1b0fd265024c4ef759ca8e54dbd1cf73086cc33f5598d92b",
+      "bytes": 63457
+    },
+    "city-default/raw-manifest.json": {
+      "sha256": "610c258916ffea060b23d176669c1946af07d2420858b1756ca84e9e0fa9bf09",
+      "bytes": 1394
+    },
+    "hills-baseline/06-remounting.png": {
+      "sha256": "96afa21801e86f83d7d7373b3faa4e61eda980602527ce1702570f20e7ef4976",
+      "bytes": 1443064
+    },
+    "hills-baseline/execution.json": {
+      "sha256": "a7184b78f2835e0a001536271187dfa420ce00163035786b0ea4f6a2079223d5",
+      "bytes": 157888
+    },
+    "hills-baseline/native.txt.gz": {
+      "sha256": "6bb68978c7668b0b0749cf31997d239a51193cee1b8fcd91615a52b77c92efeb",
+      "bytes": 869
+    },
+    "hills-baseline/raw-manifest.json": {
+      "sha256": "7ac85fd85058e46d7357bfdae83c08b31cd2cd13dbd542eca8d97d95a92ba9e8",
+      "bytes": 3133
+    },
+    "hills-baseline/smoke-metrics.json": {
+      "sha256": "f6cca1bb30a08a2fba9cd1856d06eef8508ea12c7d1892cb7d521c167ac0327c",
+      "bytes": 3896
+    },
+    "hills-baseline/vehicle-trace.jsonl.gz": {
+      "sha256": "57c361dd58457994317cf1d9cba9894b5a8aa96e4363230cf21557275e1055c6",
+      "bytes": 71893
+    },
+    "hills-default/03-crash.png": {
+      "sha256": "38efa8963c84ae25387c8b8c398f09340f07a4bc934ad3bb32d3d8029a03be02",
+      "bytes": 1379117
+    },
+    "hills-default/execution.json": {
+      "sha256": "72c03d35137092aed5ce6d4b82d829d1b032fe70f5daecb975caa243ac05b295",
+      "bytes": 157856
+    },
+    "hills-default/native.txt.gz": {
+      "sha256": "3f868a85601a6c8931097dcbe98330a48f0a9a7861aa9aad4f522ae50d0ca3ad",
+      "bytes": 864
+    },
+    "hills-default/raw-manifest.json": {
+      "sha256": "b093344c322fea43af3c3d076a694090ac30ddb3d60cf83176ab72c39faf4aab",
+      "bytes": 3133
+    },
+    "hills-default/smoke-metrics.json": {
+      "sha256": "df8333d224fe141a87958fcea970e35deb9581e46db0e9118f13a0a0d3cc0142",
+      "bytes": 3914
+    },
+    "hills-default/vehicle-trace.jsonl.gz": {
+      "sha256": "8191b3709caf1cc2f67b7abedf7b67d4f959f17e878a002e5e11c9e499aa5c76",
+      "bytes": 72862
+    },
+    "independent-City-baseline-continuation.json": {
+      "sha256": "6a9dbb39f83a1b00e91fa2d51a8b41679dc6d493c5b7e16e6736e98accb9e3e5",
+      "bytes": 960
+    },
+    "metro-baseline/06-remounting.png": {
+      "sha256": "2097e95208d96920da3f6a67ab504db0c3c27a5f8c658a0adff0756c59ce3e51",
+      "bytes": 1347532
+    },
+    "metro-baseline/execution.json": {
+      "sha256": "4fea88327f822fe247340bbe4444d4d2398b8e241412a19dd18b7ab5cb54d1fd",
+      "bytes": 157889
+    },
+    "metro-baseline/native.txt.gz": {
+      "sha256": "8917dfacc8abb6f2bf5f2c30e2a43c02f32271b2df13fbf895548884df0fe795",
+      "bytes": 860
+    },
+    "metro-baseline/raw-manifest.json": {
+      "sha256": "bed36eebb4905b365fa98f641d05c77da0ceea637f9034f7d5b6f9c79b6e549a",
+      "bytes": 3137
+    },
+    "metro-baseline/smoke-metrics.json": {
+      "sha256": "e48e1738ec4d504f2c98dfcceb077fcd8972e3dd68b76a4552de5d7e830df0e6",
+      "bytes": 3974
+    },
+    "metro-baseline/vehicle-trace.jsonl.gz": {
+      "sha256": "dcefa6b58e01720db43f317627f4f6f20d744272fb1d9a78382cdffa884f1836",
+      "bytes": 70241
+    },
+    "metro-default/03-crash.png": {
+      "sha256": "fdb16f909136839b47ea8bcc358b69d3d6fbb69c95ed733d498b07030cfb878c",
+      "bytes": 1308705
+    },
+    "metro-default/execution.json": {
+      "sha256": "d2b7a6e00edca73f98d64cadd9a6c0964dd9303d9b635b559d8b712bdb20b69d",
+      "bytes": 157857
+    },
+    "metro-default/native.txt.gz": {
+      "sha256": "88136f0afc31a918277e4ae13b7545c52f62ee8fd2ab7e278fcf50fe98f3ecfb",
+      "bytes": 855
+    },
+    "metro-default/raw-manifest.json": {
+      "sha256": "fdde2416ffe85bd9d26695ba090a11ba5a38ea606bf1bec942c8c9dc4d24727c",
+      "bytes": 3137
+    },
+    "metro-default/smoke-metrics.json": {
+      "sha256": "c9c2682f2c507088b9dca04e2c06a091c1ab87ec7d48482b8cbe272ef5ba1301",
+      "bytes": 3992
+    },
+    "metro-default/vehicle-trace.jsonl.gz": {
+      "sha256": "5660e3414b27d88ba2e03556734ceab221c7d84a537e7bb308266bb37b00deb7",
+      "bytes": 72242
+    },
+    "original-batch-stopped-at-City-default.json": {
+      "sha256": "52eefe81c12d8be2bee97d6c73abfb02b41ca1f61d2abccf48fbaddb8a0cde95",
+      "bytes": 6944
+    },
+    "valley-baseline/06-remounting.png": {
+      "sha256": "a1341a2bd83a27b7ad8ab75f4991c8ee1876d80039c97b156eca9b13465b1a50",
+      "bytes": 1191641
+    },
+    "valley-baseline/execution.json": {
+      "sha256": "9240a6410a8be2a9f362f47ba0fd2d2a0f896127afa2a986aaebd70bf91c6e99",
+      "bytes": 157898
+    },
+    "valley-baseline/native.txt.gz": {
+      "sha256": "fac946e16a3959f73a0d6e6b2a979388cd0c2847f52b7550f3eb626bb842d56d",
+      "bytes": 837
+    },
+    "valley-baseline/raw-manifest.json": {
+      "sha256": "97908584b69d8e0fe24d77def9b2c83bd2244588cf93699881bb0ec8566c8c49",
+      "bytes": 3138
+    },
+    "valley-baseline/smoke-metrics.json": {
+      "sha256": "b4c2b9559d9316b73149348ef70210c35bac06d8f8171f53c5da0506a5bc31ee",
+      "bytes": 4015
+    },
+    "valley-baseline/vehicle-trace.jsonl.gz": {
+      "sha256": "2359ce4748cfb8f8951b5c4ffae9b3e78a6d4c369752d45608c268f3928b1240",
+      "bytes": 69099
+    },
+    "valley-default/03-crash.png": {
+      "sha256": "30aad3d969b7e579e2316baa4038dcd638497212f73081e206e13ed88ae6a694",
+      "bytes": 1092241
+    },
+    "valley-default/execution.json": {
+      "sha256": "0bae529e1436982236da1a9c0265c8bc757609038a5911d66f69c3961ae63563",
+      "bytes": 157866
+    },
+    "valley-default/native.txt.gz": {
+      "sha256": "f7d57e911b7494be8bd19915a107c9463587cdb8c244fa7521857f935a694c06",
+      "bytes": 834
+    },
+    "valley-default/raw-manifest.json": {
+      "sha256": "6d2a73f68862d9c6a665e8e44c27a7341bbb9c542f79dfafd14b0edb8f9a59d2",
+      "bytes": 3138
+    },
+    "valley-default/smoke-metrics.json": {
+      "sha256": "6727ec9450ff821a9475c3256dc5342cf68b685c57bb76f84c5e47f7aefcaae6",
+      "bytes": 3997
+    },
+    "valley-default/vehicle-trace.jsonl.gz": {
+      "sha256": "94f550ef1e3fb0b7e121d495f0b2a0aec4da4bef6e9520b8acfae9a4700b5193",
+      "bytes": 70527
+    }
+  },
+  "no_ELF_SDK_source_registry_edits": true
+}

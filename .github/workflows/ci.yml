@@ -67,6 +67,12 @@ jobs:
         run: python tools/test_world_inputs.py
       - if: ${{ !cancelled() }}
         run: python tools/test_audit.py
+      - name: Race-survey protocol regressions
+        if: ${{ !cancelled() }}
+        run: python tools/test_racer_ai_checks.py
+      - name: Reference-drive comparison protocol regressions
+        if: ${{ !cancelled() }}
+        run: python tools/test_compare_reference_drive.py
       - if: ${{ !cancelled() }}
         run: python tools/audit.py --output audit-report.json
       - uses: actions/upload-artifact@v4

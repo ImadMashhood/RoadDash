@@ -1,0 +1,99 @@
+{
+  "status": "FAIL_OR_INCOMPLETE_DO_NOT_CONTINUE",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-soft-observer-private/soft-observer-binary",
+    "--exact",
+    "vehicle::tests::mounted_bikes_jump_downed_bodies_without_horizontal_collision_loss",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "seconds": 0.7663590908050537,
+  "binary_stable": true,
+  "log_sha256": "7647405ab33b875932e946f983deddda784644246bbaf94af75a90a7260694f9",
+  "actual_test_count": "1 original test,4combinations",
+  "cases": [
+    {
+      "adapter": "Assisted",
+      "wreck": true,
+      "original_outcome_fields_pass": true,
+      "defer_count": 0,
+      "Existing_count": 0,
+      "original_finalray_count": 20,
+      "assisted_Existing_ray_ack_or_dynamic_skip": false,
+      "actual_outcome": {
+        "adapter": "Assisted",
+        "health": 100.0,
+        "hopped": true,
+        "motion": [
+          -2.021484375,
+          1.9875882863998413,
+          26.808813095092773
+        ],
+        "owner": 4294967229,
+        "past_target": 5.780128002166748,
+        "peak_delta": 1.1953773498535156,
+        "recovery": "Riding",
+        "scalar_speed": 26.399953842163086,
+        "target": 4294967224,
+        "target_displacement": 0.7029761075973511,
+        "wreck": true
+      }
+    },
+    {
+      "adapter": "Dynamic",
+      "wreck": false,
+      "original_outcome_fields_pass": true,
+      "defer_count": 0,
+      "Existing_count": 0,
+      "original_finalray_count": 0,
+      "assisted_Existing_ray_ack_or_dynamic_skip": true,
+      "actual_outcome": {
+        "adapter": "Dynamic",
+        "health": 100.0,
+        "hopped": true,
+        "motion": [
+          0.36495739221572876,
+          2.1478302478790283,
+          13.514616012573242
+        ],
+        "owner": 4294967229,
+        "past_target": 1.3625577688217163,
+        "peak_delta": 0.8449944853782654,
+        "recovery": "Riding",
+        "scalar_speed": 13.519542694091797,
+        "target": 4294967224,
+        "target_displacement": 0.5217793583869934,
+        "wreck": false
+      }
+    },
+    {
+      "adapter": "Dynamic",
+      "wreck": true,
+      "original_outcome_fields_pass": true,
+      "defer_count": 0,
+      "Existing_count": 0,
+      "original_finalray_count": 0,
+      "assisted_Existing_ray_ack_or_dynamic_skip": true,
+      "actual_outcome": {
+        "adapter": "Dynamic",
+        "health": 100.0,
+        "hopped": true,
+        "motion": [
+          0.36495739221572876,
+          2.1478302478790283,
+          13.514616012573242
+        ],
+        "owner": 4294967229,
+        "past_target": 1.3625577688217163,
+        "peak_delta": 0.8449944853782654,
+        "recovery": "Riding",
+        "scalar_speed": 13.519542694091797,
+        "target": 4294967224,
+        "target_displacement": 0.5217793583869934,
+        "wreck": true
+      }
+    }
+  ],
+  "limits": "originalfullassertionsinside unchangedtest; outerrechecks exportedpeak/progress/targetdisplacement/Riding; nofull11/16rigclaim fromOriginalOwnedBodycube fixture"
+}

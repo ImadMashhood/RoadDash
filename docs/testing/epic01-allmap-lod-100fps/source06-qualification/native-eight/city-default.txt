@@ -1,0 +1,6 @@
+RECOVERY_CASE_START city-recovery-default owned_group 140949
+RECOVERY_CASE_PROGRESS city-recovery-default functional_wall_seconds 20
+RECOVERY_CASE_PROGRESS city-recovery-default functional_wall_seconds 40
+RECOVERY_CASE_PROGRESS city-recovery-default functional_wall_seconds 60
+RECOVERY_CASE_PROGRESS city-recovery-default functional_wall_seconds 80
+RECOVERY_CASE_END city-recovery-default failed_evidence_retained ['native_or_original_runner_nonzero_exit', 'runtime_error_or_panic', 'original_smoke_pass_marker_missing', 'missing_or_invalid_original_smoke_metrics']

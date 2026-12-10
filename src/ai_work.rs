@@ -21,9 +21,12 @@ pub struct Counters {
     pub static_cache_hits: u64,
     pub static_casts: u64,
     pub static_blocked_cache_hits: u64,
+    pub forecast_samples: u64,
+    pub forecast_cache_hits: u64,
     pub shared_scans: u64,
     pub shared_clear_segments: u64,
     pub shared_scan_ms: f64,
+    pub preliminary_searches: u64,
     pub plan_searches: u64,
     pub plan_reuses: u64,
     pub immediate_replans: u64,
@@ -36,9 +39,12 @@ impl Counters {
         self.static_cache_hits += other.static_cache_hits;
         self.static_casts += other.static_casts;
         self.static_blocked_cache_hits += other.static_blocked_cache_hits;
+        self.forecast_samples += other.forecast_samples;
+        self.forecast_cache_hits += other.forecast_cache_hits;
         self.shared_scans += other.shared_scans;
         self.shared_clear_segments += other.shared_clear_segments;
         self.shared_scan_ms += other.shared_scan_ms;
+        self.preliminary_searches += other.preliminary_searches;
         self.plan_searches += other.plan_searches;
         self.plan_reuses += other.plan_reuses;
         self.immediate_replans += other.immediate_replans;
@@ -317,6 +323,7 @@ pub(crate) struct Configuration {
     pub ordered_search_override: Option<bool>,
     pub blocked_cache: bool,
     pub shared_scan: bool,
+    pub forecast_cache: bool,
     pub replan_period_ticks: u64,
 }
 impl Configuration {
@@ -339,6 +346,8 @@ impl Configuration {
             ordered_search_override,
             blocked_cache: blocked != Some("0"),
             shared_scan: shared != Some("0"),
+            // Candidate-only until matched native measurements justify default use.
+            forecast_cache: false,
             replan_period_ticks: match replan_hz {
                 Some("60") => 1,
                 Some("20") => 3,
@@ -350,13 +359,15 @@ impl Configuration {
 impl Default for Configuration {
     fn default() -> Self {
         let read = |key| std::env::var(key).ok();
-        Self::parse(
+        let mut configuration = Self::parse(
             read("ROADDASH_AI_STATIC_CACHE").as_deref(),
             read("ROADDASH_AI_ORDERED_SEARCH").as_deref(),
             read("ROADDASH_AI_BLOCKED_CACHE").as_deref(),
             read("ROADDASH_AI_SHARED_SCAN").as_deref(),
             read("ROADDASH_AI_REPLAN_HZ").as_deref(),
-        )
+        );
+        configuration.forecast_cache = read("ROADDASH_AI_POSITION_CACHE").as_deref() == Some("1");
+        configuration
     }
 }
 
@@ -364,6 +375,8 @@ pub struct Work {
     cache: RefCell<Vec<Entry>>,
     counters: RefCell<Counters>,
     segments: RefCell<HashMap<[u32; 6], bool>>,
+    positions: RefCell<HashMap<(usize, u32, u32), Vec3>>,
+    position_enabled: bool,
     enabled: bool,
     ordered_search: bool,
     reuse_blocked: bool,
@@ -384,6 +397,12 @@ impl Work {
             cache: RefCell::new(Vec::with_capacity(128)),
             counters: RefCell::default(),
             segments: RefCell::new(HashMap::with_capacity(256)),
+            positions: RefCell::new(HashMap::with_capacity(if config.forecast_cache {
+                512
+            } else {
+                0
+            })),
+            position_enabled: config.static_cache && config.forecast_cache,
             enabled: config.static_cache,
             ordered_search: config.ordered_search,
             reuse_blocked: config.blocked_cache,
@@ -400,6 +419,7 @@ impl Work {
         self.ordered_search
     }
     pub fn begin_tick(&self) {
+        self.positions.borrow_mut().clear();
         *self.counters.borrow_mut() = Counters::default();
         self.shared_attempted.set(false);
         self.shared_current.set(false);
@@ -443,6 +463,10 @@ impl Work {
             && tick.saturating_sub(last_tick) < self.replan_period
     }
 
+    pub(crate) fn record_preliminary(&self) {
+        self.counters.borrow_mut().preliminary_searches += 1;
+    }
+
     pub(crate) fn record_replan(&self, reused: bool, immediate: bool) {
         let mut counters = self.counters.borrow_mut();
         counters.plan_reuses += u64::from(reused);
@@ -454,6 +478,31 @@ impl Work {
     pub fn begin_rider(&self) {
         self.cache.borrow_mut().clear();
         self.segments.borrow_mut().clear();
+        self.positions.borrow_mut().clear();
+    }
+    /// Reuse only immutable route sampling within this rider's fixed-tick snapshot.
+    /// Float bits remain exact: no station/lane quantization and no hit caching.
+    /// The caller must begin a new rider before changing track, route or owner.
+    pub(crate) fn forecast_position(
+        &self,
+        route: usize,
+        station: f32,
+        lane: f32,
+        sample: impl FnOnce() -> Vec3,
+    ) -> Vec3 {
+        let key = (route, station.to_bits(), lane.to_bits());
+        if self.position_enabled
+            && let Some(position) = self.positions.borrow().get(&key).copied()
+        {
+            self.counters.borrow_mut().forecast_cache_hits += 1;
+            return position;
+        }
+        let position = sample();
+        self.counters.borrow_mut().forecast_samples += 1;
+        if self.position_enabled && self.positions.borrow().len() < 512 {
+            self.positions.borrow_mut().insert(key, position);
+        }
+        position
     }
     pub fn static_clear(
         &self,
@@ -796,3 +845,7 @@ mod tests {
         assert_eq!(work.counters.borrow().static_cache_hits, 0);
     }
 }
+
+#[cfg(test)]
+#[path = "ai_work/forecast_tests.rs"]
+mod forecast_tests;

@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-10T18:56:11Z",
+  "status_before": "Baloo File Indexer is running\nIndexer state: Indexing new files\nTotal files indexed: 1647445\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+  "reason": "Root-authorized service API suspension for uncontaminated16run benchmark; always resume in finally",
+  "suspend": "File Indexer suspended\n",
+  "suspension_status_observations": [
+    "Baloo File Indexer is running\nIndexer state: Indexing new files\nTotal files indexed: 1647445\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+    "Baloo File Indexer is running\nIndexer state: Suspended\nTotal files indexed: 1647446\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n"
+  ],
+  "status_suspended": "Baloo File Indexer is running\nIndexer state: Suspended\nTotal files indexed: 1647446\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+  "benchmark_exit": 1,
+  "resume": "File Indexer resumed\n",
+  "status_after": "Baloo File Indexer is running\nIndexer state: Indexing new files\nTotal files indexed: 1647446\nFiles waiting for content indexing: 0\nFiles failed to index: 0\nCurrent size of index is 11.23 GiB\n",
+  "finished_utc": "2026-12-10T19:11:43Z"
+}

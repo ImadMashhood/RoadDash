@@ -1,0 +1,79 @@
+{
+  "0": {
+    "kernel_calls": 67490,
+    "contained_hits": 33335,
+    "clipped_queries": 34155,
+    "side_tests": 476425,
+    "kernel_call_weighted_contained_ratio": 0.4939250259297674
+  },
+  "1": {
+    "kernel_calls": 72576,
+    "contained_hits": 36038,
+    "clipped_queries": 36538,
+    "side_tests": 536590,
+    "kernel_call_weighted_contained_ratio": 0.4965553350970018
+  },
+  "2": {
+    "kernel_calls": 67534,
+    "contained_hits": 31115,
+    "clipped_queries": 36419,
+    "side_tests": 452649,
+    "kernel_call_weighted_contained_ratio": 0.4607308911067018
+  },
+  "3": {
+    "kernel_calls": 64844,
+    "contained_hits": 30746,
+    "clipped_queries": 34098,
+    "side_tests": 436552,
+    "kernel_call_weighted_contained_ratio": 0.4741533526617729
+  },
+  "4": {
+    "kernel_calls": 63986,
+    "contained_hits": 30910,
+    "clipped_queries": 33076,
+    "side_tests": 430080,
+    "kernel_call_weighted_contained_ratio": 0.48307442252992844
+  },
+  "5": {
+    "kernel_calls": 233082,
+    "contained_hits": 67741,
+    "clipped_queries": 165341,
+    "side_tests": 1632481,
+    "kernel_call_weighted_contained_ratio": 0.2906316232055671
+  },
+  "6": {
+    "kernel_calls": 239186,
+    "contained_hits": 57312,
+    "clipped_queries": 181874,
+    "side_tests": 1634084,
+    "kernel_call_weighted_contained_ratio": 0.2396126863612419
+  },
+  "7": {
+    "kernel_calls": 181900,
+    "contained_hits": 64630,
+    "clipped_queries": 117270,
+    "side_tests": 1214075,
+    "kernel_call_weighted_contained_ratio": 0.35530511269928533
+  },
+  "8": {
+    "kernel_calls": 89334,
+    "contained_hits": 43862,
+    "clipped_queries": 45472,
+    "side_tests": 581834,
+    "kernel_call_weighted_contained_ratio": 0.49098887321736406
+  },
+  "9": {
+    "kernel_calls": 74120,
+    "contained_hits": 36395,
+    "clipped_queries": 37725,
+    "side_tests": 471049,
+    "kernel_call_weighted_contained_ratio": 0.49102806260118725
+  },
+  "10": {
+    "kernel_calls": 72652,
+    "contained_hits": 34856,
+    "clipped_queries": 37796,
+    "side_tests": 529934,
+    "kernel_call_weighted_contained_ratio": 0.47976655838793153
+  }
+}

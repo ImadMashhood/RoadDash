@@ -197,6 +197,7 @@ pub struct Rider {
     pub finished: Option<f32>,
     pub finished_on_foot: bool,
     pub(crate) podium_finish: bool,
+    assisted_query_anchor: Option<driving::AssistedQueryAnchor>,
     pub hop_height: f32,
     pub hop_velocity: f32,
     pub impact_cooldown: f32,
@@ -290,6 +291,7 @@ impl Rider {
             finished: None,
             finished_on_foot: false,
             podium_finish: false,
+            assisted_query_anchor: None,
             hop_height: 0.0,
             hop_velocity: 0.0,
             impact_cooldown: 0.0,
@@ -818,6 +820,8 @@ pub fn input(
 
 mod crossing_walkers;
 mod driving;
+#[cfg(test)]
+mod endpoint_retry_backend_tests;
 mod oriented_escape;
 mod racer_perception;
 mod racing;
@@ -3656,6 +3660,59 @@ pub(crate) mod tests {
             *query.single_mut(app.world_mut()).unwrap() =
                 Transform::from_translation(p).with_rotation(q);
         }
+        // This is a timing/controller fixture, not a terrain/traffic scene. The
+        // shared simulation's original 650m floor covered only the middle of
+        // this long course; resident-support admission correctly stops at its
+        // edge. Keep the same flat Ground and depth, with XZ support for the
+        // complete selected track, grid and its authored 1km finish run-out.
+        let (bounds, failed_site) = {
+            let track = app.world().resource::<Track>();
+            (
+                track
+                    .points
+                    .iter()
+                    .fold(track.bounds, |(lo, hi), p| (lo.min(*p), hi.max(*p))),
+                track.sample(3991.0945, 0.37950945).0,
+            )
+        };
+        assert!(
+            failed_site.z.abs() > 650.,
+            "actual prior failure sample {failed_site:?}"
+        );
+        let (owner, ground) = {
+            let w = app.world_mut();
+            (
+                w.query_filtered::<Entity, With<Rider>>().single(w).unwrap(),
+                w.query_filtered::<Entity, With<world::Ground>>()
+                    .single(w)
+                    .unwrap(),
+            )
+        };
+        let collider = app.world().get::<Collider>(ground).unwrap();
+        assert_eq!(
+            collider.raw.as_cuboid().unwrap().half_extents,
+            Vec3::new(650., 0.5, 650.)
+        );
+        let body_bounds = app
+            .world()
+            .get::<Collider>(owner)
+            .unwrap()
+            .raw
+            .compute_local_aabb();
+        let body_radius = body_bounds.mins.abs().max(body_bounds.maxs.abs()).length();
+        let half_z = bounds.0.z.abs().max(bounds.1.z.abs()).max(p.z.abs()) + body_radius;
+        assert!(bounds.0.x.abs().max(bounds.1.x.abs()) + body_radius < 650.);
+        *app.world_mut().get_mut::<Collider>(ground).unwrap() = Collider::cuboid(650., 0.5, half_z);
+        eprintln!(
+            "TIMING_FIXTURE_ACTUAL_GROUND prior_half_z=650 prior_failure_sample={failed_site:?} selected_bounds={bounds:?} body_radius={body_radius} complete_half_z={half_z}"
+        );
+        assert!(
+            app.world()
+                .resource::<Track>()
+                .points
+                .iter()
+                .all(|point| point.z.abs() + body_radius <= half_z)
+        );
         // Follow the centerline through the real fixed controller without any
         // progress/finish teleport. Geometry/traffic are separate collision tests.
         app.world_mut()

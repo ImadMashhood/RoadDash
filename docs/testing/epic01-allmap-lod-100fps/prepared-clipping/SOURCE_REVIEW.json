@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_ONLY_NO_COMPILER_NO_TARGET_TRAVERSAL",
+  "raw_candidate_pins_preserved": {
+    "foot_support.rs": "b06f37e027e5df79a376d643ddc0b700cff85a133a68390e2174119a3785900a",
+    "prepared_differential.rs": "a332b719ff6f49ad8464b9a367837f0f6bcb8046e96e3e17a9213643166094ba"
+  },
+  "reviewed_pins": {
+    "foot_support.rs": "c987734f5c5d027edef6b7c54826bae7816320ef6504315f42bc9c09367bb1b4",
+    "prepared_differential.rs": "833d081985720ab360d636a0ff1a21ce2107e293fa8dd234c13dc138b027cacc"
+  },
+  "original_core_prefix_exact": true,
+  "changes": [
+    "correct stale doccomment; StageD does not fallback to original kernel",
+    "side_tests now counts first last-point side ATTEMPT beforepossibleerror consistently withother sideattempts; no numeric/errororder change",
+    "diagnostic JSON field fallback_count_per100 renamedclipped_count_per100"
+  ],
+  "ordering_review": "Originalcombinedinputfinite ->Groundshifts/area ->Footshifts ->visitededgeerrors/side/intersection/push ->maxfold; same. Lastpointside pure/identical immutablepolygonpass and alreadyfirst-evaluated beforeloop."
+}

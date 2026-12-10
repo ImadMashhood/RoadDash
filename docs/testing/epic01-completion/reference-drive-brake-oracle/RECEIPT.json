@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "retail_arithmetic_executed_in": "Unicorn2.1.4 only; no hostPE execution or full game",
+  "cases_completed": 60,
+  "ticks_per_case": 64,
+  "native_trace_ticks": 3840,
+  "baseline_observed_channels": 7680,
+  "independent_Rust_model_parity_comparisons": 0,
+  "synthetic_controls_completed": 15,
+  "synthetic_expected_channel_comparisons": 30,
+  "pure_rejection_guards": 11,
+  "machine_calls": 3856,
+  "instruction_hooks": 275310,
+  "max_hooks_in_one_emulation": 102,
+  "ceilings": {
+    "dispatch": 256,
+    "caller": 512
+  },
+  "first_error": null,
+  "actual_call_counts": {
+    "0x4348bd->0x40acd0": 1921,
+    "0x4348e8->0x40acd0": 2881,
+    "0x40ae96->0x40aea0": 2,
+    "0x4348c6->0x40b170": 1920
+  },
+  "actual_branch_markers_visited": {
+    "positive_throttle_output": true,
+    "nonpositive_throttle_output": true,
+    "output_inhibit": true,
+    "throttle_fallback": true,
+    "flag10_brake_override": true,
+    "zero_speed_brake": true,
+    "reverse_sign_brake": true,
+    "brake_release_return_branch": true,
+    "brake_rise_branch": true,
+    "negative_memory_dispatch_release": true,
+    "normal_caller_throttle": true,
+    "normal_caller_brake_release": true,
+    "caller_flag20_clear_helper": true
+  },
+  "raw_table_dependent_outputs_published": false,
+  "Rust_rule_or_default_change": false,
+  "actual_source_sha256": "e63d6dcd769481068e5bffdcb706286fe564c68fd96380b17a7fbf10f1897347",
+  "plan_sha256": "efdb92ed56de33132a1dcad55b567f45e778da9a081bcb1d0e264dec0be85375",
+  "exe_sha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "spec_sha256": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7",
+  "raw_aggregate_private": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/run01/aggregate.json",
+  "raw_aggregate_sha256": "f4f3d5befc3969a0d5ca5b0db7c1f62b96aa3f5042956c36f280862a513344cf",
+  "private_table_dependent_trace": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/run01/private-derived-traces.jsonl",
+  "private_table_dependent_trace_sha256": "0a893e55e501b41bb9fbd1b0a6ad9c593b23fefcabff7abc80647e3336f2bedc",
+  "started_utc": "2026-12-04T19:58:02.361738+00:00",
+  "finished_utc": "2026-12-04T19:58:04.436101+00:00",
+  "tool_session": 99280,
+  "actual_tool_exit": 0,
+  "pid_not_recorded": true,
+  "temporary_environment": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/temp"
+  },
+  "known_preparation_failure": "Initial syntax-only else4/else0x token spacing failure, repaired before any retail code execution; old source remains private with SHA in PREPARATION.json."
+}

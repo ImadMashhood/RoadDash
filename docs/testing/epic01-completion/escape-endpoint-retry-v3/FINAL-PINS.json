@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN: all approved private CPU qualifications passed; not main-promoted/native-validated",
+  "pure_v3_patch_sha256": "f509456e5cdd9831062fbf37ea8a864422e8ca7191d9bafe10e79ee3f2611ad1",
+  "clean_main_physical_patch_sha256": "2a9b45fe5b8cb5893a76bd9ac2781f2ad67251b1610ccccd4ccf1eb8bd66239b",
+  "actual_private_full_patch_sha256": "71b09ef3fa73a13a75a35fdd4c3ffeb67072ee36a0cd9f8c64c75c00616be854",
+  "clean_source_sha256": "348756155ba484fb44f40e5546caded1ec45963f11dad9effd3336e76f4e59c1",
+  "instrumented_source_sha256": "e0d4750176c7f8abe84d8132cdcffcd395b0f138c463b80f5850ecc64553004f",
+  "changed_or_added_paths": [
+    "crates/rr_core/src/escape.rs",
+    "crates/rr_core/src/escape/observation.rs",
+    "src/ai_work.rs",
+    "src/game.rs",
+    "src/game/driving.rs",
+    "src/game/endpoint_retry_backend_tests.rs",
+    "src/game/oriented_escape.rs",
+    "src/game/stop_observation.rs",
+    "src/racer_ai_survey.rs",
+    "src/racer_ai_survey/stop_observer.rs"
+  ],
+  "main_promoted": false,
+  "native_policy_run": false,
+  "old_single_goal_stream_all4_exact": true,
+  "all_11_command_receipts_pass": true,
+  "all_source_before_after_fences_match": true,
+  "instrumented_external_all4_single_goal_exact": true,
+  "instrumented_partial_duplicate_stream_exact_to_clean": true,
+  "physical_fixture_021_bytes_preserved": true
+}

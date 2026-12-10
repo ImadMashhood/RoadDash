@@ -2,6 +2,8 @@
 //! Reference facts/provenance: docs/research/ORIGINAL_CRASH_CALCULATIONS.md and
 //! docs/testing/epic01-completion/REFERENCE_CALIBRATION.md. No reference source,
 //! retail tables, native binary bytes or SI tuning are embedded here.
+pub mod drive;
+
 use crate::original_crash::{self, ContactClass, Entry, Motion};
 use serde::Serialize;
 

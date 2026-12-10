@@ -1,0 +1,580 @@
+{
+  "native_whole_verdict": "FAILED",
+  "decoded_images": 26,
+  "actually_visually_reviewed_images": 9,
+  "images": [
+    {
+      "file": "revision-actual-bike-falling.png",
+      "sha256": "01c1e8860644d6595f9066c851c8a849e200961e21e6cc998cbb84112bc3fb96",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          13,
+          223
+        ],
+        [
+          15,
+          219
+        ],
+        [
+          17,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-bridge-open-sides.png",
+      "sha256": "3f5b12ff91de31cf27dbb68b8adfe5dc240465e807031549a56d65b470b4c242",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          27,
+          215
+        ],
+        [
+          26,
+          216
+        ],
+        [
+          24,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-canyon-landing.png",
+      "sha256": "5daca3cffa9480579d28fc16b8331a4beb5373d9d3f9fa3a58601f39c22f4775",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          12,
+          215
+        ],
+        [
+          15,
+          215
+        ],
+        [
+          17,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-canyon-river.png",
+      "sha256": "290f7f05d3a3f227c95b4fa126e10787ab1fc85ca363436699f9d06af4acec1b",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          29,
+          196
+        ],
+        [
+          24,
+          197
+        ],
+        [
+          25,
+          203
+        ]
+      ]
+    },
+    {
+      "file": "revision-city-driving.png",
+      "sha256": "9305a163e2bca9b9b77c316bbaaa2ef7445edd96b26bbc936d2a2b2c5f6c71a5",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          9,
+          210
+        ],
+        [
+          15,
+          212
+        ],
+        [
+          15,
+          214
+        ]
+      ]
+    },
+    {
+      "file": "revision-city-overview.png",
+      "sha256": "f8cc159a37cd57f5b2f82a2507dc10ad619c18a17134af3b930adc2d229301c8",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          14,
+          214
+        ],
+        [
+          17,
+          215
+        ],
+        [
+          18,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-city-shadow-range.png",
+      "sha256": "fa187da0e5482e2fe6ee7b0fc84be652d9f5d86dcd9a2575b4597080f2ae9f9a",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          9,
+          214
+        ],
+        [
+          10,
+          215
+        ],
+        [
+          11,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-city-to-hills.png",
+      "sha256": "a783c039304ac3a5ebc18dcf5d62075de2d37af061320588e297b53d472d8912",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          36,
+          215
+        ],
+        [
+          42,
+          216
+        ],
+        [
+          45,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-distinct-sun.png",
+      "sha256": "05ddca47bc61fd59f702d2afcc2c3d34979d960ba38c0d31fe785c53357a3771",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          23,
+          255
+        ],
+        [
+          35,
+          255
+        ],
+        [
+          32,
+          254
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-1.png",
+      "sha256": "1bced5983e5ca7070ccbd3df70cddb29ca581ba26dcb3c12e84d406d6ab0f6fd",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          24,
+          199
+        ],
+        [
+          31,
+          203
+        ],
+        [
+          31,
+          206
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-2.png",
+      "sha256": "447713e31c878351d064df76361e0538a7d57c970557dec38166341b58f92b90",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          17,
+          215
+        ],
+        [
+          24,
+          216
+        ],
+        [
+          21,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-3.png",
+      "sha256": "4f96314cce4c1449fc9283ea9a14582829f2816b14ed494f36bc2f7907cd8197",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          15,
+          215
+        ],
+        [
+          21,
+          216
+        ],
+        [
+          22,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-4.png",
+      "sha256": "a1ce9be18a96e9e704aec2ab33b858aa1b973367792700d5c192364395a765a2",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          16,
+          199
+        ],
+        [
+          21,
+          197
+        ],
+        [
+          21,
+          203
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-5.png",
+      "sha256": "f0fd2eb65498c2792c316aae85ca549fcd9269c3ab08298da98022481d5025c3",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          16,
+          204
+        ],
+        [
+          21,
+          207
+        ],
+        [
+          22,
+          209
+        ]
+      ]
+    },
+    {
+      "file": "revision-farm-parcel-6.png",
+      "sha256": "1839268b5c2940d483e01840f5bee116532f5a02ab2257fb46e2ffc838508d47",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          19,
+          204
+        ],
+        [
+          24,
+          207
+        ],
+        [
+          24,
+          209
+        ]
+      ]
+    },
+    {
+      "file": "revision-farmyard-detail.png",
+      "sha256": "d962be867a7b96b810cdbaa15dd15eb601b543b49d9c3c0e4ff4a33f03f774f8",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          10,
+          215
+        ],
+        [
+          14,
+          216
+        ],
+        [
+          16,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-hill-farm.png",
+      "sha256": "e5dbe565f61ddd37ba73856d90384fc91582814710e0bcfd5dadaf04167fef3f",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          15,
+          215
+        ],
+        [
+          19,
+          216
+        ],
+        [
+          21,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-moving-eighteen-wheeler.png",
+      "sha256": "2e7b7891a48db2c715170550b2de032173aa4438ac822c31a56ea0feee1cd392",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          9,
+          210
+        ],
+        [
+          14,
+          205
+        ],
+        [
+          15,
+          208
+        ]
+      ]
+    },
+    {
+      "file": "revision-moving-tractor.png",
+      "sha256": "bd0a63e1af9843655641fad4dbb273eee7059eef57505918d0d57000acda9bf4",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          13,
+          215
+        ],
+        [
+          16,
+          216
+        ],
+        [
+          19,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-sand-dunes.png",
+      "sha256": "c6769e0a4da2b2d6d4830aecda5464457c42cc90362eede54cdaa3f26a5bd6af",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          50,
+          215
+        ],
+        [
+          72,
+          216
+        ],
+        [
+          58,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-suspension-canyon.png",
+      "sha256": "1e572a05a7772ad656c3a7869a41d95ce02525e0034d1ade938a9adf75159def",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          35,
+          215
+        ],
+        [
+          24,
+          216
+        ],
+        [
+          25,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-tight-curves.png",
+      "sha256": "ad13c129a5b32f706b0e6b4628877587992a0141f7094813674b7115a2f009fd",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": true,
+      "rgb_extrema": [
+        [
+          17,
+          215
+        ],
+        [
+          22,
+          216
+        ],
+        [
+          22,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-western-backlots.png",
+      "sha256": "196c03ae39825d732c2908b67d6f273b92f70214c0b8d176b4735352e923962d",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          15,
+          215
+        ],
+        [
+          21,
+          216
+        ],
+        [
+          22,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-western-east.png",
+      "sha256": "fe8aebddbedda88dede33f1d3875e06cef9f4888aefc4afb267c2e2523d3ced9",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          20,
+          215
+        ],
+        [
+          20,
+          216
+        ],
+        [
+          17,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-western-rejoin.png",
+      "sha256": "0d2d265890915c2a35f5d0a89265f116b5854e97629bd8003162ae013620dd6d",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          9,
+          215
+        ],
+        [
+          12,
+          216
+        ],
+        [
+          14,
+          215
+        ]
+      ]
+    },
+    {
+      "file": "revision-western-west.png",
+      "sha256": "d7b6e49cb9ec7cf75d06a1af764d334333ede59d1c1e1ccf5bda4171419e994e",
+      "width": 1440,
+      "height": 900,
+      "decoded": true,
+      "visually_reviewed": false,
+      "rgb_extrema": [
+        [
+          28,
+          215
+        ],
+        [
+          20,
+          216
+        ],
+        [
+          16,
+          215
+        ]
+      ]
+    }
+  ],
+  "scope": "Nine direct image reviews;17 decoded only. Neither capture counts nor source metadata establishactiveLOD/GPUdraw/per-tree distance."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "command": [
+    "/usr/bin/python3",
+    "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+    "--mode",
+    "smoke",
+    "--track",
+    "city",
+    "--baseline",
+    "--tag",
+    "dec10-source04-eight01-independent",
+    "--attestation",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source04-release-attestation.json",
+    "--source-receipt",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source04-attempt04/source.json",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+    "--execute"
+  ],
+  "prior_defaultFAIL_preserved": true,
+  "root_authorized_independent_remaining_case": true,
+  "source_edits_or_timeout_extension": false,
+  "start": 1796928312.297619,
+  "exit_code": 0,
+  "seconds": 32.60299348831177
+}

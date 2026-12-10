@@ -337,3 +337,143 @@ mod tests {
         );
     }
 }
+
+/// Immutable original Ground intermediates. Queries execute the complete
+/// original clipping sequence using cached inputs; delayed errors retain the
+/// original observation order. No contained scan or original-kernel fallback.
+#[derive(Clone)]
+pub struct PreparedGround {
+    prepared: Result<GroundIntermediates, Error>,
+}
+#[derive(Clone)]
+struct GroundIntermediates {
+    origin: Point,
+    g: [Point; 3],
+    area: f64,
+    orientation: f64,
+    edges: [Result<Point, Error>; 3],
+}
+#[derive(Clone, Copy, Default, Debug)]
+pub struct PreparedWork {
+    pub queries: u64,
+    pub contained_hits: u64,
+    pub clipped_queries: u64,
+    pub side_tests: u64,
+}
+impl PreparedGround {
+    pub fn new(ground: [Point; 3]) -> Self {
+        let prepared = (|| {
+            if ground.iter().flatten().any(|x| !x.is_finite()) {
+                return Err(Error::NonFiniteInput);
+            }
+            let origin = ground[0];
+            let g = [
+                shifted(ground[0], origin)?,
+                shifted(ground[1], origin)?,
+                shifted(ground[2], origin)?,
+            ];
+            let area = cross_xz(g[1], g[2])?;
+            if area == 0. {
+                return Err(Error::DegenerateGroundProjection);
+            }
+            let orientation = if area > 0. { 1. } else { -1. };
+            // The original evaluates edge differences only as each edge is
+            // visited. Keep each result delayed; do not make an unused error
+            // observable when an earlier edge would return empty.
+            let edges = std::array::from_fn(|edge| shifted(g[(edge + 1) % 3], g[edge]));
+            Ok(GroundIntermediates {
+                origin,
+                g,
+                area,
+                orientation,
+                edges,
+            })
+        })();
+        Self { prepared }
+    }
+    pub fn support(&self, foot: [Point; 3]) -> Result<Option<f64>, Error> {
+        self.support_recorded(foot, &mut PreparedWork::default())
+    }
+    pub fn support_recorded(
+        &self,
+        foot: [Point; 3],
+        work: &mut PreparedWork,
+    ) -> Result<Option<f64>, Error> {
+        work.queries += 1;
+        // Input validation precedes prepared arithmetic errors, exactly as in
+        // the original combined foot/Ground input validation.
+        if foot.iter().flatten().any(|x| !x.is_finite()) {
+            return Err(Error::NonFiniteInput);
+        }
+        let data = self.prepared.as_ref().map_err(|error| *error)?;
+        let mut polygon = [[0.; 3]; CAPACITY];
+        for (out, input) in polygon.iter_mut().zip(foot) {
+            *out = shifted(input, data.origin)?;
+        }
+        let mut len = 3;
+        let mut contained = true;
+        for edge in 0..3 {
+            let a = data.g[edge];
+            // Evaluate a delayed edge error only when this edge is reached.
+            // Original empty clipping on an earlier edge returns first.
+            let direction = data.edges[edge]?;
+            let side = |point| {
+                let relative = shifted(point, a)?;
+                finite(cross_xz(direction, relative)? * data.orientation)
+            };
+            let mut next = [[0.; 3]; CAPACITY];
+            let mut next_len = 0;
+            let mut previous = polygon[len - 1];
+            work.side_tests += 1;
+            let last_side = side(previous)?;
+            let mut previous_side = last_side;
+            for (index, current) in polygon.iter().copied().take(len).enumerate() {
+                // The last polygon point is unchanged during this pass. Its
+                // exact side/error was already evaluated before the first point.
+                let current_side = if index + 1 == len {
+                    last_side
+                } else {
+                    work.side_tests += 1;
+                    side(current)?
+                };
+                if (previous_side >= 0.) != (current_side >= 0.) {
+                    push(
+                        &mut next,
+                        &mut next_len,
+                        intersection(previous, current, previous_side, current_side)?,
+                    )?;
+                }
+                if current_side >= 0. {
+                    push(&mut next, &mut next_len, current)?;
+                } else {
+                    contained = false;
+                }
+                previous = current;
+                previous_side = current_side;
+            }
+            if next_len == 0 {
+                work.clipped_queries += 1;
+                return Ok(None);
+            }
+            polygon = next;
+            len = next_len;
+        }
+        let mut maximum = f64::NEG_INFINITY;
+        for point in polygon.iter().take(len) {
+            let u = finite(cross_xz(*point, data.g[2])? / data.area)?;
+            let v = finite(cross_xz(data.g[1], *point)? / data.area)?;
+            let height = finite(finite(u * data.g[1][1])? + finite(v * data.g[2][1])?)?;
+            let deficit = finite(height - point[1])?;
+            maximum = maximum.max(deficit);
+        }
+        if contained {
+            work.contained_hits += 1;
+        } else {
+            work.clipped_queries += 1;
+        }
+        Ok(Some(maximum))
+    }
+}
+
+#[cfg(test)]
+mod prepared_tests;

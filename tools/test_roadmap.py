@@ -132,7 +132,16 @@ class RoadmapTests(unittest.TestCase):
         retired=tracking['retired_work_packages']
         self.assertTrue(active.isdisjoint(p['number']for p in retired))
         old_ids={id for p in retired for id in p['task_ids']}
-        self.assertEqual(old_ids,{id for p in epics for id in p['task_ids']+p.get('completed_task_ids',[])})
+        additions=tracking.get('post_consolidation_requirements',{})
+        self.assertTrue(set(additions).isdisjoint(old_ids))
+        for id,record in additions.items():
+            self.assertTrue(record['introduced_date'])
+            self.assertTrue(record['reason'])
+            self.assertIn(id,placement[record['part']]['task_ids'])
+            self.assertEqual(record['issue_number'],
+                             (tracking['tasks']|tracking.get('completed_task_ownership',{}))[id]['issue_number'])
+        self.assertEqual(old_ids|set(additions),
+                         {id for p in epics for id in p['task_ids']+p.get('completed_task_ids',[])})
         ownership=tracking['tasks']|tracking.get('completed_task_ownership',{})
         for old in retired:
             successors={ownership[id]['issue_number']for id in old['task_ids']}

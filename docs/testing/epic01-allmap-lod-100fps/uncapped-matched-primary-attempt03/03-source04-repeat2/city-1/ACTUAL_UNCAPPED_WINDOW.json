@@ -1,0 +1,242 @@
+{
+  "clock": {
+    "active_ticks": 181,
+    "ticks": 923
+  },
+  "gpu_profile_requested": "0",
+  "limitations": "Window present-mode setting verified; OS/driver presentation behavior and target100FPS require actual measured runs",
+  "override": {
+    "other_preferences_identical": true,
+    "path": null,
+    "preferences_after": {
+      "audio_muted": false,
+      "comfort": {
+        "anti_nausea": false,
+        "deadzone": 0.15000000596046448,
+        "fov_degrees": 75.0,
+        "shake": 0.5,
+        "smoothing": 10.0,
+        "speed_fov": true,
+        "speed_lines": false
+      },
+      "controller": {
+        "brake": "LeftTrigger2",
+        "camera": "RightThumb",
+        "left": "DPadLeft",
+        "mute": "LeftThumb",
+        "nitro": "North",
+        "pause": "Start",
+        "punch_left": "West",
+        "punch_right": "East",
+        "restart": "Select",
+        "right": "DPadRight",
+        "start": "South",
+        "throttle": "RightTrigger2"
+      },
+      "fullscreen": false,
+      "gear": {
+        "helmet": "classic",
+        "suit": "player"
+      },
+      "imperial_speed": false,
+      "keyboard": {
+        "actions": {
+          "brake": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "camera": [
+            "KeyC"
+          ],
+          "drop": [
+            "KeyQ"
+          ],
+          "left": [
+            "KeyA",
+            "ArrowLeft"
+          ],
+          "mute": [
+            "KeyM"
+          ],
+          "nitro": [
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "pause": [
+            "Escape"
+          ],
+          "pickup": [
+            "KeyE"
+          ],
+          "punch_left": [
+            "KeyJ"
+          ],
+          "punch_right": [
+            "KeyK"
+          ],
+          "restart": [
+            "KeyR"
+          ],
+          "right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "start": [
+            "Enter"
+          ],
+          "throttle": [
+            "KeyW",
+            "ArrowUp"
+          ]
+        },
+        "schema_version": 1
+      },
+      "master_volume": 1.0,
+      "mix": {
+        "ambience": 1.0,
+        "effects": 1.0,
+        "engine": 1.0
+      },
+      "rival_difficulty": "medium",
+      "schema_version": 1,
+      "shadows": true,
+      "show_minimap": true,
+      "show_standings": true,
+      "static_menu": false,
+      "voice": {
+        "enabled": true,
+        "microphone": false,
+        "mode": "Activation",
+        "push_key": "KeyV",
+        "threshold": 0.03500000014901161,
+        "volume": 1.0
+      },
+      "vsync": false,
+      "window_size": "Automatic"
+    },
+    "preferences_before": {
+      "audio_muted": false,
+      "comfort": {
+        "anti_nausea": false,
+        "deadzone": 0.15000000596046448,
+        "fov_degrees": 75.0,
+        "shake": 0.5,
+        "smoothing": 10.0,
+        "speed_fov": true,
+        "speed_lines": false
+      },
+      "controller": {
+        "brake": "LeftTrigger2",
+        "camera": "RightThumb",
+        "left": "DPadLeft",
+        "mute": "LeftThumb",
+        "nitro": "North",
+        "pause": "Start",
+        "punch_left": "West",
+        "punch_right": "East",
+        "restart": "Select",
+        "right": "DPadRight",
+        "start": "South",
+        "throttle": "RightTrigger2"
+      },
+      "fullscreen": false,
+      "gear": {
+        "helmet": "classic",
+        "suit": "player"
+      },
+      "imperial_speed": false,
+      "keyboard": {
+        "actions": {
+          "brake": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "camera": [
+            "KeyC"
+          ],
+          "drop": [
+            "KeyQ"
+          ],
+          "left": [
+            "KeyA",
+            "ArrowLeft"
+          ],
+          "mute": [
+            "KeyM"
+          ],
+          "nitro": [
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "pause": [
+            "Escape"
+          ],
+          "pickup": [
+            "KeyE"
+          ],
+          "punch_left": [
+            "KeyJ"
+          ],
+          "punch_right": [
+            "KeyK"
+          ],
+          "restart": [
+            "KeyR"
+          ],
+          "right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "start": [
+            "Enter"
+          ],
+          "throttle": [
+            "KeyW",
+            "ArrowUp"
+          ]
+        },
+        "schema_version": 1
+      },
+      "master_volume": 1.0,
+      "mix": {
+        "ambience": 1.0,
+        "effects": 1.0,
+        "engine": 1.0
+      },
+      "rival_difficulty": "medium",
+      "schema_version": 1,
+      "shadows": true,
+      "show_minimap": true,
+      "show_standings": true,
+      "static_menu": false,
+      "voice": {
+        "enabled": true,
+        "microphone": false,
+        "mode": "Activation",
+        "push_key": "KeyV",
+        "threshold": 0.03500000014901161,
+        "volume": 1.0
+      },
+      "vsync": true,
+      "window_size": "Automatic"
+    },
+    "profile_persistence": false,
+    "read_only": true,
+    "scope": "In-memory uncapped benchmark presentation override only; original smoke/race/physics/input/quality"
+  },
+  "race": {
+    "elapsed": 0.01666666753590107,
+    "phase": "Racing",
+    "place": 15
+  },
+  "status": "ACTUAL_RACING_WINDOW_UNCAPPED",
+  "window": {
+    "logical_height": 900.0,
+    "logical_width": 1440.0,
+    "mode": "Windowed",
+    "physical_height": 900,
+    "physical_width": 1440,
+    "present_mode": "AutoNoVsync",
+    "scale_factor": 1.0
+  }
+}

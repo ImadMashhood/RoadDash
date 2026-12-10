@@ -1,0 +1,58 @@
+{
+  "scope": "PRIVATE diagnostic attribution only; no native/performance/physics/default/runtime-main claim",
+  "profiles": {
+    "old3732": {
+      "source_manifest_sha256": "07727cd1397db1d18d3f7b8cf47fcab87ac79da3e3aa84d18cc0d3813f944e10",
+      "binary_sha256": "7b38c071e0c582eb9baba77fa260e261ae667c5a841e6f89c8fc4ad688c69444",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v4-association-007-old-final/road-dash",
+      "qualification_attempt": "007-old-final",
+      "all_commands_passed": true,
+      "controls": 17,
+      "controls_scope": "existing8diagnostic +9newassociation typed tests; no freshoriginal4physics/18lab",
+      "native_executed": false,
+      "source_unchanged": true,
+      "base_unchanged": true,
+      "changed_files": [
+        "src/engine_pair_association.rs",
+        "src/engine_pair_probe.rs",
+        "src/material_detail.rs"
+      ],
+      "patch_sha256": "6347def7e261831d210b2a543efbe263e80ac689ca063d4f788b87619c850c03",
+      "flags": {
+        "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/007-old-final/temp",
+        "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v4-association",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTFLAGS": "-C target-cpu=x86-64"
+      }
+    },
+    "new9a-stage-g-main-policy": {
+      "source_manifest_sha256": "2b29aa05661bc3a1897b89576c16e7d28b273e031ec8e3f20462553823e1a805",
+      "binary_sha256": "ef306fbd61bc24a83f9f6c6fea331624e668d452134dd03ccd9d257fc6b3f037",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v4-association-008-G-home-temp/road-dash",
+      "qualification_attempt": "008-G-home-temp",
+      "all_commands_passed": true,
+      "controls": 17,
+      "controls_scope": "existing8diagnostic +9newassociation typed tests; no freshoriginal4physics/18lab",
+      "native_executed": false,
+      "source_unchanged": true,
+      "base_unchanged": true,
+      "changed_files": [
+        "src/engine_pair_association.rs",
+        "src/engine_pair_probe.rs",
+        "src/material_detail.rs"
+      ],
+      "patch_sha256": "5af8db4b00d4a08326f63aef273ee0595e11699145f4ba5629bd9d7f629191c8",
+      "flags": {
+        "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/008-G-home-temp/temp",
+        "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy-native-v4-association",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTFLAGS": "-C target-cpu=x86-64"
+      }
+    }
+  },
+  "original_v3_failed_native_preserved": "../engine-native-v3-old-hills-diagnostic/README.md",
+  "known_G_API_difference": "explicit extract_app(RenderApp) required by installed Bevy0.20.1; same other shared module bytes",
+  "future_native_requires_new_exact_seals_and_Root_review": true
+}

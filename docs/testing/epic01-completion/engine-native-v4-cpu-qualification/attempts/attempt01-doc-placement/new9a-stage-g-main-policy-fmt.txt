@@ -1,0 +1,16 @@
+error[E0753]: expected outer doc comment
+ --> /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association/src/engine_pair_probe.rs:3:1
+  |
+3 | //! PRIVATE historical-pair diagnostics only. Never install in production main.
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | #[cfg(feature = "engine_pair_17")]
+5 | use bevy::scene::{SceneInstance as Instance, SceneSpawner as Spawner};
+  | ---------------------------------------------------------------------- the inner doc comment doesn't annotate this `use` import
+  |
+help: to annotate the `use` import, change the doc comment from inner to outer style
+  |
+3 - //! PRIVATE historical-pair diagnostics only. Never install in production main.
+3 + /// PRIVATE historical-pair diagnostics only. Never install in production main.
+  |
+
+Error writing files: failed to resolve mod `engine_pair_probe`: cannot parse /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association/src/engine_pair_probe.rs

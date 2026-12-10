@@ -1,0 +1,10 @@
+{
+  "status": "SOURCE_PREPARED_UNCOMPILED",
+  "baseline_source_sha256": "fc7df92dfc36ca0873569d482dc0d51bd9728dcba48383fe7fcb67d88427386d",
+  "candidate_files": {
+    "foot_support.rs": "b06f37e027e5df79a376d643ddc0b700cff85a133a68390e2174119a3785900a",
+    "prepared_differential.rs": "a332b719ff6f49ad8464b9a367837f0f6bcb8046e96e3e17a9213643166094ba"
+  },
+  "main_changed": false,
+  "purpose": "Avoid the unsuccessful contained scan plus full fallback duplicate work; precompute identical immutable intermediates, preserve original clipping and finite/error sequencing; memoize only repeated last-vertex side within one immutable clipping pass. No epsilon or approximate plane."
+}

@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "predeclared_before_retail_execution": true,
+  "matrix_spec_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "matrix_synthetic_riders": [
+    50,
+    75,
+    145,
+    200
+  ],
+  "cases": 60,
+  "ticks_per_case": 64,
+  "input_bits_64": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "baseline_initial_state": {
+    "memory": 0,
+    "output": 0,
+    "gear": 0,
+    "step": 1,
+    "speed": 1,
+    "flags": 0,
+    "inhibit": 0,
+    "selected_player": "scratch actor",
+    "counter": 0,
+    "special_mode": 0
+  },
+  "synthetic_controls": [
+    {
+      "name": "throttle_clamp",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {},
+      "expected": [
+        100,
+        100
+      ]
+    },
+    {
+      "name": "positive_release",
+      "kind": "dispatch",
+      "inputs": [
+        0
+      ],
+      "set": {},
+      "expected": [
+        88,
+        88
+      ]
+    },
+    {
+      "name": "ordered_both_real_caller",
+      "kind": "caller",
+      "inputs": [
+        3
+      ],
+      "set": {},
+      "expected": [
+        96,
+        0
+      ]
+    },
+    {
+      "name": "reversed_order_comparison_not_player_caller",
+      "kind": "dispatch",
+      "inputs": [
+        2,
+        1
+      ],
+      "set": {},
+      "expected": [
+        100,
+        100
+      ]
+    },
+    {
+      "name": "zero_speed_brake",
+      "kind": "dispatch",
+      "inputs": [
+        2
+      ],
+      "set": {
+        "speed": 0
+      },
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "output_inhibit_keeps_memory",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "inhibit": 1
+      },
+      "expected": [
+        100,
+        0
+      ]
+    },
+    {
+      "name": "reverse_negate_before_sar",
+      "kind": "dispatch",
+      "inputs": [
+        2
+      ],
+      "set": {
+        "memory": 100,
+        "speed": -1
+      },
+      "expected": [
+        96,
+        -1
+      ]
+    },
+    {
+      "name": "negative_release_far_literal_branch",
+      "kind": "dispatch",
+      "inputs": [
+        0
+      ],
+      "set": {
+        "memory": -40
+      },
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "negative_release_near_literal_branch",
+      "kind": "dispatch",
+      "inputs": [
+        0
+      ],
+      "set": {
+        "memory": -4
+      },
+      "expected": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "low32_rise_overflow",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "memory": 0,
+        "step": 2,
+        "drive_rise": 1073741824
+      },
+      "expected": [
+        -2147483648,
+        -8388608
+      ]
+    },
+    {
+      "name": "low32_gear_product",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "coefficient": 1073741824
+      },
+      "expected": [
+        100,
+        0
+      ]
+    },
+    {
+      "name": "intmin_negation_wrap",
+      "kind": "dispatch",
+      "inputs": [
+        2
+      ],
+      "set": {
+        "memory": -2147483648,
+        "brake_target": -2147483648,
+        "speed": -1
+      },
+      "expected": [
+        -2147483648,
+        -8388608
+      ]
+    },
+    {
+      "name": "selected_player_counter_fallback",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "counter": 1
+      },
+      "expected": [
+        91,
+        0
+      ]
+    },
+    {
+      "name": "flag10_fallback",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "flags": 16
+      },
+      "expected": [
+        91,
+        0
+      ]
+    },
+    {
+      "name": "zero_native_multiplier",
+      "kind": "dispatch",
+      "inputs": [
+        1
+      ],
+      "set": {
+        "step": 0
+      },
+      "expected": [
+        95,
+        95
+      ]
+    }
+  ],
+  "derived_sha256": "493f69e7a0460b59c1f80e09592192fe6cdbc948062cae0abfe2bc23b6580b1c",
+  "oracle_source_sha256": "e63d6dcd769481068e5bffdcb706286fe564c68fd96380b17a7fbf10f1897347",
+  "direct_instruction_cap": 256,
+  "caller_instruction_cap": 512,
+  "native_oracle_run_attempts_authorized": 1,
+  "stop_first_unexpected_call_memory_ABI_or_mismatch": true,
+  "Rust_rule_or_live_adapter": false,
+  "resource_reader_sha256": "7746b6e16b73bd7c096a8e7403a4679a712282f1246a60df6c0144bd8e4a3be0"
+}

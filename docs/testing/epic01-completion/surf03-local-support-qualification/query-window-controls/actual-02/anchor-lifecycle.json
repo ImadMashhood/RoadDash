@@ -1,0 +1,54 @@
+{
+  "geometry_queries": 0,
+  "rows": [
+    {
+      "case": "racer",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "route",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "context",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "shape",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "track",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "adapter",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "clockgap",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "bodygeneration",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "case": "owner",
+      "reacquired_origin": 100.3499984741211
+    },
+    {
+      "anchor_none": true,
+      "case": "movement"
+    },
+    {
+      "anchor_none": true,
+      "case": "rotation"
+    },
+    {
+      "anchor_none": true,
+      "case": "unsyncedteleport"
+    }
+  ],
+  "scope": "pure exact anchor validation; actual hop/recovery resource lifecycle still requires broad controls"
+}

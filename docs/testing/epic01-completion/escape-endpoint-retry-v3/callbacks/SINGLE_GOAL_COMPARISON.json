@@ -1,0 +1,22 @@
+{
+  "first_three_attempt_callback_streams_bit_exact": [
+    true,
+    true,
+    true
+  ],
+  "fourth_attempt_callback_stream_bit_exact": false,
+  "compatibility": "FAIL: currentv2 skips fourth single-goal route search while consuming original ordinary retry attempt",
+  "raw_streams_retained": true,
+  "original_all_four_call_counts": [
+    1370,
+    1370,
+    1370,
+    1370
+  ],
+  "current_v2_call_counts": [
+    1370,
+    1370,
+    1370,
+    0
+  ]
+}

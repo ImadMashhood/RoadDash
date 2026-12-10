@@ -1,0 +1,36 @@
+{
+  "scope": "STATIC ONLY; no emulation/native/code import",
+  "exe_sha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "spec_sha256": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7",
+  "existing_static_metadata_sha256": "819c98448b354a94a1dbe9756a5b52460a32c08bbd38afed181c87ea69f1e2b8",
+  "windows": {
+    "gear": {
+      "entry": "0x4391d0",
+      "end_exclusive": "0x43924f",
+      "binary_window_sha256": "22249c322c0a4d949723577a9a5d6d5def31de1d1cc415fc3e554b5cfa1e02f3",
+      "static_instruction_rows": 36,
+      "private_excerpt_sha256": "2a1cebe41d656ef0bf244479188bfb4a232ca1c802c2aab4d80813f28216a260"
+    },
+    "speed": {
+      "entry": "0x4390c0",
+      "end_exclusive": "0x4391c8",
+      "binary_window_sha256": "32ec1efb9db288f6b6bd8cd7c6a1dae3e12d2040ac075936925f1e633422c66e",
+      "static_instruction_rows": 92,
+      "private_excerpt_sha256": "30da8a22154e2bfbf01658cbac7488937b45fbefbfabd24c776c4e8829fc4081"
+    },
+    "physics_caller_order": {
+      "entry": "0x43a580",
+      "end_exclusive": "0x43a59d",
+      "binary_window_sha256": "91bc7610abafe7bc3f09c8ccd4768ca092afc75c8e58f0de538c711960f6f10e",
+      "static_instruction_rows": 9,
+      "private_excerpt_sha256": "54bd1905cc56e2e66dee7551ea9ff156025444119cf5c6adea14e8c7a4347806"
+    },
+    "terrain_helper_context": {
+      "entry": "0x43a0c0",
+      "end_exclusive": "0x43a1e0",
+      "binary_window_sha256": "3d186f65b1b1fdb1406d8730435dcf67b983eb98893304f9a763a358c3210a6f",
+      "static_instruction_rows": 136,
+      "private_excerpt_sha256": "4796eed607351297ee5bb7b36d71bf11837b49e599c3c974c7c5d7da7ca4e1a5"
+    }
+  }
+}

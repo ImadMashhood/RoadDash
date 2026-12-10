@@ -1,0 +1,47 @@
+{
+  "sha256": "c0e8cb9aafa094b145b3be40a97bdae91015f0fe1222a232985db5a5efdedabb",
+  "compiler_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-targeted-soft-private/source#road-dash@0.1.0",
+    "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-targeted-soft-private/source/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-targeted-soft-private/source/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e",
+    "fresh": false
+  },
+  "fingerprints": {
+    "invoked.timestamp": "5a109e6643e8d3e88642e3f35e85d2a83e639d07523aa6e99166c48178e965c3",
+    "dep-test-lib-road_dash": "1b53e1013c9d813fbb1a92fedd6cef1dd1f62e6d3a54f0e7e156116622a0df34",
+    "test-lib-road_dash": "8e7633a67671890d21304ed0d445aa8361a8925ff8d1823a699aa1a8b8b3b623",
+    "test-lib-road_dash.json": "cb6d301ab8b6ebe74ef797c9e479ebf1f9762f4b734a860d4ae5bd9194109cd4"
+  }
+}

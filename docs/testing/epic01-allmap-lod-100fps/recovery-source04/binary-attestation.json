@@ -1,0 +1,10 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+  "binary_sha256": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+  "source_manifest_sha256": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+  "source_file_count": 1221,
+  "source_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source04-attempt04/source.json",
+  "release_log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-source04-attempt01.txt",
+  "release_log_sha256": "12d24d9aa00e22a7ce405df5221844c3fd800860845cbc7a95f10d685c4385fe",
+  "claim": "Actual release build completed; full check coordinator still running. Native functional checks may run concurrently with compilers; no timing claim."
+}

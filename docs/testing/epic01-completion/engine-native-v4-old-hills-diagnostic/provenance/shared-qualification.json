@@ -1,0 +1,25 @@
+{
+  "scope": "Private v4 association witness ONLY; no native/measurement/physics/default main change",
+  "profiles": {
+    "old": {
+      "stem": "old3732",
+      "attempt": "007-old-final",
+      "qualification_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/007-old-final/execution.json",
+      "qualification_sha256": "c377bdecd7184e76559da2c8cd865bdd3fc7f4a5228776c38c4891e9aeb7d670",
+      "source_manifest_sha256": "07727cd1397db1d18d3f7b8cf47fcab87ac79da3e3aa84d18cc0d3813f944e10",
+      "binary_sha256": "7b38c071e0c582eb9baba77fa260e261ae667c5a841e6f89c8fc4ad688c69444",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v4-association-007-old-final/road-dash",
+      "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v4-association"
+    },
+    "G": {
+      "stem": "new9a-stage-g-main-policy",
+      "attempt": "008-G-home-temp",
+      "qualification_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/008-G-home-temp/execution.json",
+      "qualification_sha256": "5c84ab6521b09b135b4da374d392d2f09e1c1c6acff3b5fccc57ea7d1c24daa3",
+      "source_manifest_sha256": "2b29aa05661bc3a1897b89576c16e7d28b273e031ec8e3f20462553823e1a805",
+      "binary_sha256": "ef306fbd61bc24a83f9f6c6fea331624e668d452134dd03ccd9d257fc6b3f037",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v4-association-008-G-home-temp/road-dash",
+      "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association"
+    }
+  }
+}

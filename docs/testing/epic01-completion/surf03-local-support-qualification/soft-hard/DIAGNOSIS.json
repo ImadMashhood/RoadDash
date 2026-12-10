@@ -1,0 +1,158 @@
+{
+  "status": "STOP_actual_ceiling_contact_raw_caseFAIL_no_causal_C8_attribution",
+  "wall": {
+    "case": "wall",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-soft-hard-private/soft-hard-binary",
+      "vehicle::tests::surf08_soft_deferral_preserves_hard_wall_safety",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "seconds": 0.2672598361968994,
+    "test_summary": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.19s"
+    ],
+    "status": "PASS_soft_hard_enabled_body_safety_ack_still_outer_checked",
+    "outcome": {
+      "collision_starts": 0,
+      "enabled_body_checks": 24,
+      "hard_collision_starts": 1,
+      "hard_swept_contacts": 22,
+      "hopped": false,
+      "pair_filter_limit": "ReleaseHooksrejectssolver/CCD; acceptedmarginreactionmayemitnocollisionevent",
+      "part_displacement": 0.0,
+      "passed": true,
+      "past_target": -0.73197340965271,
+      "peak_delta": 0.0,
+      "runover_cues": 0,
+      "swept_contacts": 0
+    },
+    "preflight": true,
+    "actual_target_soft_defer_count": 1,
+    "existing_originalray_ack": [
+      {
+        "existing": {
+          "marker": "SURF08_EXISTING",
+          "data": {
+            "dynamic": false,
+            "hop_height": 0.0,
+            "hop_velocity": 0.0,
+            "owner": 4294967229,
+            "slot": 0,
+            "tick": 121
+          }
+        },
+        "rays": [
+          {
+            "marker": "SURF08_ORIGINAL_FINAL_RAY",
+            "data": {
+              "active": true,
+              "destination_before": [
+                316.6532287597656,
+                0.0,
+                15.023807525634766
+              ],
+              "dynamic": false,
+              "hop_height": 0.0,
+              "hop_velocity": 0.0,
+              "owner": 4294967229,
+              "range": 1.2,
+              "slot": 0,
+              "start": [
+                316.6532287597656,
+                0.699999988079071,
+                15.023807525634766
+              ],
+              "tick": 121
+            }
+          }
+        ]
+      }
+    ],
+    "actual_rotating_soft_segments": 1,
+    "passed": true
+  },
+  "ceiling_failure": {
+    "index": 3,
+    "actual_clock": 124,
+    "signed_distance_m": -0.004314233,
+    "hard_contact_zero_prediction_raw": "Ok(Some(Contact { point1: Vec3(316.23254, 2.1643145, 16.63051), point2: Vec3(316.23254, 2.16, 16.63051), normal1: Vec3(8.614734e-9, 1.0000001, -1.4901161e-8), normal2: Vec3(-8.3442036e-9, -1.0000006, -3.78886e-10), dist: -0.004314233, subshape1: 0, subshape2: 0 }))",
+    "recovery": "Riding",
+    "health": 100.0,
+    "hop_height": 0.08187398314476013,
+    "hop_velocity": 4.912438869476318,
+    "natural_events": [
+      {
+        "a": 4294967229,
+        "b": 4294967224,
+        "kind": "HARD_CollisionStarted"
+      },
+      {
+        "kind": "RunoverCue",
+        "position": [
+          316.61102294921875,
+          1.3424750566482544,
+          15.956831932067871
+        ]
+      }
+    ],
+    "owner_backend_pose": {
+      "angular": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "entity": 4294967229,
+      "linear": [
+        0.010986328125,
+        0.0,
+        0.0
+      ],
+      "mass": 3.2686076164245605,
+      "position": [
+        316.6158752441406,
+        0.08187398314476013,
+        15.777605056762695
+      ],
+      "q": [
+        -0.061346668750047684,
+        -0.025628721341490746,
+        -0.001575724920257926,
+        0.9977862238883972
+      ]
+    },
+    "hard_backend_pose": {
+      "contact": "Ok(Some(Contact { point1: Vec3(316.23254, 2.1643145, 16.63051), point2: Vec3(316.23254, 2.16, 16.63051), normal1: Vec3(8.614734e-9, 1.0000001, -1.4901161e-8), normal2: Vec3(-8.3442036e-9, -1.0000006, -3.78886e-10), dist: -0.004314233, subshape1: 0, subshape2: 0 }))",
+      "contact_prediction": 0.0,
+      "hard_position": [
+        316.57427978515625,
+        2.260000228881836,
+        16.771316528320312
+      ],
+      "hard_q": [
+        0.0,
+        -0.02268601767718792,
+        0.0,
+        0.9997427463531494
+      ],
+      "hard_shape": "Cuboid",
+      "owner_backend_position": [
+        316.6158752441406,
+        0.08187398314476013,
+        15.777605056762695
+      ],
+      "owner_backend_q": [
+        -0.061346668750047684,
+        -0.025628721341490746,
+        -0.001575724920257926,
+        0.9977862238883972
+      ]
+    }
+  },
+  "source_scope": "C8 local ground guard skipped while hop active; old static sweep current-vs-final rotation timing is source fact, not proven cause",
+  "literal_c801_same_scene_baseline": "UNRUN; requires parent authorization",
+  "remaining_negatives_broad_controls": "UNRUN after failfast",
+  "original_positive_and_initial_gates": "PASS independently retained; no promotion"
+}

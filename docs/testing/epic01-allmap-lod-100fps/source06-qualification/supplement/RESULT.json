@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "source_manifest_sha256": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1",
+  "binary_sha256": "0132fc9e435c9facf2257f36916809e5b3310ea695c1dddce8cad74adece37a1",
+  "commands": [
+    {
+      "name": "aggressive-soak",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1",
+        "vehicle::tests::ten_minute_aggressive_turning_soak_and_numeric_benchmarks",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1",
+        "--ignored"
+      ],
+      "environment_overrides": {},
+      "status": "PASS",
+      "exit_code": 0,
+      "wall_seconds": 51.19773009900018,
+      "one_test_passed": true,
+      "log_sha256": "a69f5019fc2869e8b2e1a29caeb947a55676c6c9f9517ae039695f2b24106cf3"
+    },
+    {
+      "name": "actual-mounted-layout",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1",
+        "world_gen::hills::mounted_support::precompute_tests::actual_ground_pose_corpus_preserves_every_winner_deficit_and_height_bit",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "environment_overrides": {},
+      "status": "PASS",
+      "exit_code": 0,
+      "wall_seconds": 8.83148004800023,
+      "one_test_passed": true,
+      "log_sha256": "1a7efbb150d1b22eccf20a811aa1907e9dd882fa642cdaa15a7b64f2912e8cfd"
+    },
+    {
+      "name": "actual-impact-motion",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1",
+        "vehicle::tests::herd_cattle_knock_fast_approaches_off_both_adapters",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "environment_overrides": {
+        "ROADDASH_ASSISTED_CONTACT_DIAGNOSTIC": "1"
+      },
+      "status": "PASS",
+      "exit_code": 0,
+      "wall_seconds": 0.6155267340000137,
+      "one_test_passed": true,
+      "log_sha256": "f2ef2ce741512d91b00b5f6e2159b579ef30b4f137a65b7cff2385a87cf5ae8a"
+    }
+  ],
+  "performance_claim": false,
+  "reason": "Correct original zero-match soak selector; expose production layout and actual impact velocity diagnostics on already passing source06 library tests.",
+  "binary_after": "0132fc9e435c9facf2257f36916809e5b3310ea695c1dddce8cad74adece37a1"
+}

@@ -118,6 +118,8 @@ pub fn route(
 #[derive(Clone, Debug, Default)]
 pub struct Memory {
     best_progress: Option<f32>,
+    // Failed candidate roles for this stalled episode; tiny endpoint jitter is immaterial.
+    failed_endpoints: u8,
     stalled: f32,
     retry: f32,
     blocked: f32,
@@ -272,6 +274,7 @@ impl Memory {
         if progress > best + 4. {
             self.best_progress = Some(progress);
             self.stalled = 0.;
+            self.failed_endpoints = 0;
         } else {
             self.stalled += dt;
         }
@@ -283,27 +286,59 @@ impl Memory {
             *budget -= 1;
             self.retry = 2.;
             let goals = goal_candidates();
+            // The legacy single-goal API supplies three equal endpoints. Its
+            // ordinary retry must keep running the original one search.
+            let single_endpoint = goals.iter().skip(1).all(|goal| *goal == goals[0]);
+            if single_endpoint {
+                self.failed_endpoints = 0;
+            }
             let preferred = goals.first().copied();
-            let selected = preferred.filter(|goal| endpoint_clear(*goal)).or_else(|| {
-                let preferred = preferred?;
-                let cost = |goal: [f32; 2]| {
-                    (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
-                };
-                goals
-                    .iter()
-                    .copied()
-                    .skip(1)
-                    .filter(|goal| endpoint_clear(*goal))
-                    .min_by(|a, b| {
-                        cost(*a)
-                            .total_cmp(&cost(*b))
-                            .then(a[0].total_cmp(&b[0]))
-                            .then(a[1].total_cmp(&b[1]))
-                    })
-            });
+            let selected_role = preferred
+                .filter(|goal| self.failed_endpoints & 1 == 0 && endpoint_clear(*goal))
+                .map(|goal| (0, goal))
+                .or_else(|| {
+                    let preferred = preferred?;
+                    let cost = |goal: [f32; 2]| {
+                        (goal[0] - preferred[0]).powi(2) + (goal[1] - preferred[1]).powi(2)
+                    };
+                    goals
+                        .iter()
+                        .copied()
+                        .enumerate()
+                        .skip(1)
+                        .filter(|(role, goal)| {
+                            self.failed_endpoints & (1 << role) == 0 && endpoint_clear(*goal)
+                        })
+                        .min_by(|(_, a), (_, b)| {
+                            cost(*a)
+                                .total_cmp(&cost(*b))
+                                .then(a[0].total_cmp(&b[0]))
+                                .then(a[1].total_cmp(&b[1]))
+                        })
+                });
+            let selected = selected_role.map(|(_, goal)| goal);
             self.path = selected
                 .and_then(|goal| route(position, goal, &clear))
                 .unwrap_or_default();
+            if self.path.is_empty() {
+                if let Some((_, selected_goal)) = selected_role {
+                    if !single_endpoint {
+                        // Duplicate roles are one failed endpoint, not extra
+                        // search opportunities for the same disconnected site.
+                        for (role, goal) in goals.iter().enumerate() {
+                            if *goal == selected_goal {
+                                self.failed_endpoints |= 1 << role;
+                            }
+                        }
+                    }
+                } else {
+                    // No remaining eligible free endpoint: start a new cycle on
+                    // the next ordinary retry so changed blockers are retried.
+                    self.failed_endpoints = 0;
+                }
+            } else {
+                self.failed_endpoints = 0;
+            }
         }
         let distance =
             |a: [f32; 2], b: [f32; 2]| ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt();
@@ -954,5 +989,318 @@ mod action_feedback_tests {
             memory.record_action(cmd, ActionFeedback::Original);
         }
         assert!(memory.path.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod failed_endpoint_retry_tests {
+    use super::*;
+    use std::cell::RefCell;
+    const START: [f32; 2] = [0., 0.];
+    const PREFERRED: [f32; 2] = [18., 0.];
+    const ALTERNATIVE: [f32; 2] = [0., 18.];
+    const GOALS: [[f32; 2]; 3] = [PREFERRED, ALTERNATIVE, [0., -18.]];
+    const WALLS: [[f32; 4]; 4] = [
+        [14., -5., 15., 5.],
+        [21., -5., 22., 5.],
+        [14., -5., 22., -4.],
+        [14., 4., 22., 5.],
+    ];
+    fn intersects(a: [f32; 2], b: [f32; 2], r: [f32; 4]) -> bool {
+        let (mut lo, mut hi) = (0_f32, 1_f32);
+        for axis in 0..2 {
+            let d = b[axis] - a[axis];
+            if d == 0. {
+                if a[axis] < r[axis] || a[axis] > r[axis + 2] {
+                    return false;
+                }
+            } else {
+                let t0 = (r[axis] - a[axis]) / d;
+                let t1 = (r[axis + 2] - a[axis]) / d;
+                lo = lo.max(t0.min(t1));
+                hi = hi.min(t0.max(t1));
+                if lo > hi {
+                    return false;
+                }
+            }
+        }
+        true
+    }
+    fn clear(a: [f32; 2], b: [f32; 2]) -> bool {
+        WALLS.iter().all(|r| !intersects(a, b, *r))
+    }
+    struct Attempt {
+        command: Option<(bool, bool)>,
+        ticks: usize,
+        endpoints: Vec<[f32; 2]>,
+        sweeps: Vec<([f32; 2], [f32; 2])>,
+    }
+    fn next_attempt(
+        memory: &mut Memory,
+        goals: [[f32; 2]; 3],
+        endpoint: impl Fn([f32; 2]) -> bool,
+        sweep: impl Fn([f32; 2], [f32; 2]) -> bool,
+    ) -> Attempt {
+        let endpoints = RefCell::new(Vec::new());
+        let sweeps = RefCell::new(Vec::new());
+        for ticks in 1..=200 {
+            let mut budget = 1;
+            let command = memory.tick_with_goals(
+                1. / 60.,
+                START,
+                0.,
+                [0., 1.],
+                || goals,
+                true,
+                &mut budget,
+                |p| {
+                    endpoints.borrow_mut().push(p);
+                    endpoint(p)
+                },
+                |a, b| {
+                    sweeps.borrow_mut().push((a, b));
+                    sweep(a, b)
+                },
+            );
+            if budget == 0 {
+                assert_eq!(memory.retry, 2.);
+                return Attempt {
+                    command,
+                    ticks,
+                    endpoints: endpoints.into_inner(),
+                    sweeps: sweeps.into_inner(),
+                };
+            }
+            assert!(endpoints.borrow().is_empty());
+            assert!(sweeps.borrow().is_empty());
+        }
+        panic!("original retry/stall bounds did not admit one attempt");
+    }
+    #[test]
+    fn failed_preferred_advances_only_on_next_original_retry() {
+        let mut memory = Memory::default();
+        let first = next_attempt(&mut memory, GOALS, |p| clear(p, p), clear);
+        assert_eq!(first.ticks, 181);
+        assert_eq!(first.command, None);
+        assert_eq!(first.endpoints, vec![PREFERRED]);
+        assert_eq!(memory.failed_endpoints, 1);
+        let expected_sweeps = RefCell::new(Vec::new());
+        assert!(
+            route(START, PREFERRED, |a, b| {
+                expected_sweeps.borrow_mut().push((a, b));
+                clear(a, b)
+            })
+            .is_none()
+        );
+        assert_eq!(first.sweeps, expected_sweeps.into_inner());
+        let second = next_attempt(&mut memory, GOALS, |p| clear(p, p), clear);
+        assert_eq!(second.ticks, 121);
+        assert_eq!(second.command, Some((true, true)));
+        assert_eq!(second.endpoints, vec![ALTERNATIVE, [0., -18.]]);
+        assert_eq!(second.sweeps, vec![(START, [0., -18.]), (START, [0., -3.])]);
+        assert_eq!(memory.current_goal(), Some([0., -18.]));
+        assert_eq!(memory.failed_endpoints, 0);
+    }
+    #[test]
+    fn first_preferred_success_retains_exact_original_callbacks() {
+        let mut memory = Memory::default();
+        let attempt = next_attempt(
+            &mut memory,
+            [ALTERNATIVE, PREFERRED, [0., -18.]],
+            |_| true,
+            |_, _| true,
+        );
+        assert_eq!(attempt.ticks, 181);
+        assert_eq!(attempt.endpoints, vec![ALTERNATIVE]);
+        assert_eq!(
+            attempt.sweeps,
+            vec![(START, ALTERNATIVE), (START, [0., 3.])]
+        );
+        assert_eq!(attempt.command, Some((true, false)));
+        assert_eq!(memory.failed_endpoints, 0);
+    }
+    #[test]
+    fn initially_blocked_preferred_retains_nearest_free_tie_order() {
+        let goals = [[0., 18.], [12., 18.], [-12., 18.]];
+        let mut memory = Memory::default();
+        let attempt = next_attempt(&mut memory, goals, |p| p != goals[0], |_, _| true);
+        assert_eq!(attempt.endpoints, goals);
+        assert_eq!(memory.current_goal(), Some(goals[2]));
+        assert_eq!(attempt.sweeps[0], (START, goals[2]));
+        assert_eq!(memory.failed_endpoints, 0);
+    }
+    #[test]
+    fn tiny_goal_jitter_does_not_restart_failed_preferred() {
+        let mut memory = Memory::default();
+        next_attempt(&mut memory, GOALS, |p| clear(p, p), clear);
+        let goals = [[18.01, 0.01], [0.01, 18.01], [0.01, -18.01]];
+        let next = next_attempt(&mut memory, goals, |p| clear(p, p), clear);
+        assert_eq!(next.ticks, 121);
+        assert_eq!(next.endpoints, vec![goals[1], goals[2]]);
+        assert!(next.command.is_some());
+        assert_eq!(memory.current_goal(), Some(goals[1]));
+    }
+    #[test]
+    fn progress_default_and_success_reset_but_clone_retains_episode() {
+        let mut memory = Memory::default();
+        next_attempt(&mut memory, GOALS, |p| clear(p, p), clear);
+        assert_eq!(memory.clone().failed_endpoints, 1);
+        let mut budget = 1;
+        memory.tick_with_goals(
+            1. / 60.,
+            START,
+            4.01,
+            [0., 1.],
+            || GOALS,
+            true,
+            &mut budget,
+            |_| panic!("no replan"),
+            |_, _| panic!("no sweep"),
+        );
+        assert_eq!(memory.failed_endpoints, 0);
+        assert_eq!(budget, 1);
+        assert_eq!(Memory::default().failed_endpoints, 0);
+    }
+    #[test]
+    fn all_unreachable_endpoints_cycle_without_spending_extra_attempts() {
+        let walls_for = |goal: [f32; 2]| {
+            WALLS.map(|r| {
+                [
+                    r[0] - 18. + goal[0],
+                    r[1] + goal[1],
+                    r[2] - 18. + goal[0],
+                    r[3] + goal[1],
+                ]
+            })
+        };
+        let clear_all = |a, b| {
+            GOALS
+                .iter()
+                .all(|g| walls_for(*g).iter().all(|r| !intersects(a, b, *r)))
+        };
+        let mut memory = Memory::default();
+        for (i, expected) in [Some(0), Some(2), Some(1), None, Some(0)]
+            .into_iter()
+            .enumerate()
+        {
+            let attempt = next_attempt(&mut memory, GOALS, |p| clear_all(p, p), clear_all);
+            assert_eq!(attempt.ticks, if i == 0 { 181 } else { 121 });
+            assert!(attempt.command.is_none());
+            assert!(attempt.endpoints.len() <= 3);
+            let expected_sweeps = RefCell::new(Vec::new());
+            if let Some(role) = expected {
+                assert!(
+                    route(START, GOALS[role], |a, b| {
+                        expected_sweeps.borrow_mut().push((a, b));
+                        clear_all(a, b)
+                    })
+                    .is_none()
+                );
+            }
+            assert_eq!(attempt.sweeps, expected_sweeps.into_inner());
+        }
+    }
+    #[test]
+    fn all_occupied_endpoints_reset_exhaustion_without_route_queries() {
+        let mut memory = Memory {
+            failed_endpoints: 1,
+            ..Default::default()
+        };
+        let attempt = next_attempt(
+            &mut memory,
+            GOALS,
+            |_| false,
+            |_, _| panic!("occupied endpoints must not run route"),
+        );
+        assert_eq!(attempt.endpoints, vec![ALTERNATIVE, [0., -18.]]);
+        assert_eq!(memory.failed_endpoints, 0);
+        assert!(attempt.command.is_none());
+    }
+
+    #[test]
+    fn single_goal_preserves_four_original_retry_callback_streams() {
+        let expected = RefCell::new(Vec::new());
+        assert!(
+            route(START, PREFERRED, |a, b| {
+                expected.borrow_mut().push([
+                    a[0].to_bits(),
+                    a[1].to_bits(),
+                    b[0].to_bits(),
+                    b[1].to_bits(),
+                ]);
+                clear(a, b)
+            })
+            .is_none()
+        );
+        let expected = expected.into_inner();
+        let mut memory = Memory::default();
+        let mut attempts = Vec::new();
+        for tick in 1..=600 {
+            let calls = RefCell::new(Vec::new());
+            let mut budget = 1;
+            let command = memory.tick(
+                1. / 60.,
+                START,
+                0.,
+                [0., 1.],
+                PREFERRED,
+                true,
+                &mut budget,
+                |a, b| {
+                    calls.borrow_mut().push([
+                        a[0].to_bits(),
+                        a[1].to_bits(),
+                        b[0].to_bits(),
+                        b[1].to_bits(),
+                    ]);
+                    clear(a, b)
+                },
+            );
+            if budget == 0 {
+                attempts.push(tick);
+                assert!(command.is_none());
+                assert_eq!(calls.into_inner(), expected);
+                assert_eq!(memory.failed_endpoints, 0);
+            } else {
+                assert!(calls.borrow().is_empty());
+            }
+        }
+        assert_eq!(attempts, [181, 302, 423, 544]);
+    }
+    #[test]
+    fn failed_duplicate_roles_advance_to_the_distinct_free_endpoint() {
+        let goals = [PREFERRED, PREFERRED, ALTERNATIVE];
+        let mut memory = Memory::default();
+        let first = next_attempt(&mut memory, goals, |p| clear(p, p), clear);
+        assert!(first.command.is_none());
+        assert_eq!(first.endpoints, vec![PREFERRED]);
+        assert_eq!(memory.failed_endpoints, 0b011);
+        let second = next_attempt(&mut memory, goals, |p| clear(p, p), clear);
+        assert_eq!(second.ticks, 121);
+        assert_eq!(second.command, Some((true, false)));
+        assert_eq!(second.endpoints, vec![ALTERNATIVE]);
+        assert_eq!(second.sweeps, vec![(START, ALTERNATIVE), (START, [0., 3.])]);
+        assert_eq!(memory.failed_endpoints, 0);
+    }
+    #[test]
+    fn collapsing_to_one_goal_restores_legacy_checks_after_failed_roles() {
+        let mut memory = Memory::default();
+        next_attempt(&mut memory, GOALS, |p| clear(p, p), clear);
+        assert_ne!(memory.failed_endpoints, 0);
+        let single = next_attempt(&mut memory, [PREFERRED; 3], |p| clear(p, p), clear);
+        assert_eq!(single.ticks, 121);
+        assert_eq!(single.endpoints, vec![PREFERRED]);
+        assert!(single.command.is_none());
+        assert_eq!(memory.failed_endpoints, 0);
+        let occupied = next_attempt(
+            &mut memory,
+            [PREFERRED; 3],
+            |_| false,
+            |_, _| panic!("no occupied endpoint search"),
+        );
+        assert_eq!(occupied.ticks, 121);
+        assert_eq!(occupied.endpoints, vec![PREFERRED; 3]);
+        assert!(occupied.sweeps.is_empty());
+        assert_eq!(memory.failed_endpoints, 0);
     }
 }

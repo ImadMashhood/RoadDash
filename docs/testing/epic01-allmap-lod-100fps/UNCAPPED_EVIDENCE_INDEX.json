@@ -1,0 +1,449 @@
+{
+  "scope": "15 valid individual samples plus one independent missing City B2 continuation; original coordinator failure preserved",
+  "files": {
+    "uncapped-matched-primary-attempt03/coordinator.py": {
+      "sha256": "3d94de67adfe72c544bd0ba69b92d5a0b12baa371eaf38459f1dc4ca8549d8e3",
+      "bytes": 10777
+    },
+    "uncapped-matched-primary-attempt03/runner_bridge.py": {
+      "sha256": "8b2536f6dc17dd2d9681aaaaed8417a3f7bf2962d1fab7524b56dfe8673976cb",
+      "bytes": 661
+    },
+    "uncapped-matched-primary-attempt03/INDEXER_SESSION.json": {
+      "sha256": "e3e01afc8f4b785d51860f22bbabfc0d3d5e1ef3b65d168fbc0d51c27eac193e",
+      "bytes": 1398
+    },
+    "uncapped-matched-primary-attempt03/BEFORE.json": {
+      "sha256": "568e93fd9da3d36cce0aa71eb46d28cf66a1fe8423e863fa9585682ab171113d",
+      "bytes": 8281
+    },
+    "uncapped-matched-primary-attempt03/block01.stdout.log": {
+      "sha256": "a794a96bc567801591baf3d58c6b500830b4f4d09cdccd499f25e51dbdc8eb78",
+      "bytes": 393
+    },
+    "uncapped-matched-primary-attempt03/BLOCKS.json": {
+      "sha256": "fd317f9d187226c3edfd5f4869867d469cb6f27dc21fc5681a57829f837aac76",
+      "bytes": 3751
+    },
+    "uncapped-matched-primary-attempt03/ALL_RECEIPTS.json": {
+      "sha256": "431e8f5aca07765b36a0d268004453e7563d15975d65b9b905c47b91461f2d8c",
+      "bytes": 489354
+    },
+    "uncapped-matched-primary-attempt03/block02.stdout.log": {
+      "sha256": "c5efb7f7563a06b8c2d58ec1f71c190ab1e0b17cbd8808551782fb6659314e24",
+      "bytes": 391
+    },
+    "uncapped-matched-primary-attempt03/analyze.py": {
+      "sha256": "1ea0c6ac96e54ef8c0d6865993ffaa9e4542684d474ffa99c53937ea483bb7ca",
+      "bytes": 5088
+    },
+    "uncapped-matched-primary-attempt03/block03.stdout.log": {
+      "sha256": "9f81bbff755fd2b692e2a1615e7bca6a4d09696121f6d03b121e2dbe5329aaf9",
+      "bytes": 393
+    },
+    "uncapped-matched-primary-attempt03/block04.stdout.log": {
+      "sha256": "0faa9553ff790a5cd0b0f94d5a0fd455e2968597f46b32b6cb2cc5b8636b9781",
+      "bytes": 842
+    },
+    "uncapped-matched-primary-attempt03/AFTER.json": {
+      "sha256": "d07bc7513bfeb3a082e0d915da817fc51c8a1e5a0be21ae73d702ebf0dac7a38",
+      "bytes": 4163
+    },
+    "uncapped-matched-primary-attempt03/INDIVIDUALLY_VALIDATED_15_CASES.json": {
+      "sha256": "2fa202bfe0182031e56d537eafe2da02ff5338c5ca4097a3fba67822e770cfc3",
+      "bytes": 648717
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/receipts.json": {
+      "sha256": "38da0717dc80fdbb3f69686b6d4bb844de6a13a690542e9b35dd3aeb5ac34805",
+      "bytes": 128491
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/receipts.json": {
+      "sha256": "446985fcb8a5487b14e7b183e284d053bd90b742dda848f3c6d098a401ec8f9b",
+      "bytes": 128746
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/receipts.json": {
+      "sha256": "59306be007066636616ee10c416a7ec26689966eda119d64ae47556c4646f120",
+      "bytes": 128545
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/receipts.json": {
+      "sha256": "df192096808348b505fd5014e5b87ba90191fe41d9f765d15cea75a9e726c450",
+      "bytes": 97721
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/native.txt": {
+      "sha256": "a8df113a2ffbea13ced890d5ceb9aa66f893a4c829ca332cd1e7afc754922904",
+      "bytes": 7032
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/summary.json": {
+      "sha256": "1d913a83cd6046e18bbbd3a6ee31c0f3e511dadf130adddb20649b26b7b2ac8a",
+      "bytes": 31890
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "2f6574efbcde82fcb57af369fa798b921137a0a824d29443f5f3b45f899f513b",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/native.txt": {
+      "sha256": "3e5bd0b58e6771224188ebf81376d3336b2c3fb353da3a8b96f408ca1554e51e",
+      "bytes": 6149
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/summary.json": {
+      "sha256": "b17530574894f2d28cf452fee9239a91972c0f06564c124b4f9ae04b791bdf7a",
+      "bytes": 30884
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "e8b7dd2526e1f818b1f56b36ac189f50cd4e1be5f1251ce8552f8df060a24be3",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/native.txt": {
+      "sha256": "b4aa610a89233e16bab133ab34c816ac73bca68ab1aad894d4197b45b7747d7f",
+      "bytes": 4830
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/summary.json": {
+      "sha256": "2994f01f9ea828a31dd27de7749d3741513f0b7bf8795a5f20c76c620388bcbb",
+      "bytes": 29271
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "b8cc02d40d1b8c432cb5fedf04148318df602259c872d1059eadfed26ddb5bb4",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/city-1/native.txt": {
+      "sha256": "7e8865a8585caf414a3facca220f18bd02f7a2204ba1cd385147f9a5a0703495",
+      "bytes": 677
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/city-1/logs/performance-98594.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/screenshots/racer-ai.json": {
+      "sha256": "55c0ba62bbb82032a05c46a7bd2e69d9d1d78fe283b693d86cb7ed3dc5e75432",
+      "bytes": 122018
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/logs/performance-98259.jsonl": {
+      "sha256": "a920f335f78799b94be5672545adb9c91704370f9dc8181a518fcc96c9a9553a",
+      "bytes": 286167
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/screenshots/racer-ai.json": {
+      "sha256": "5a04c72a75fbf75c92911aa912fb8306649080fd25545ef3f7552e9958a65e02",
+      "bytes": 122083
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/logs/performance-97836.jsonl": {
+      "sha256": "83a2e06c75d443020739c06edee2f4f3b0a463202c582cd8a47c0fb6f91e01f6",
+      "bytes": 477943
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/screenshots/racer-ai.json": {
+      "sha256": "caac35ec04ecdbaaf743f7d6384d79b2a5b259278784cb13967a217e11c6c312",
+      "bytes": 122687
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/logs/performance-97051.jsonl": {
+      "sha256": "f66a1213b40a08bd51706b4b00d9defbc72f896883a9627dabf09fb0a2277704",
+      "bytes": 719497
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/native.txt": {
+      "sha256": "855b24bc8fd5e038788e833e773b7aa634b2843896a9a6378411c1402a6582e8",
+      "bytes": 7065
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/summary.json": {
+      "sha256": "1ae3202af54646c5a775239b4eee535afe1d724922389705429faf2e2b8d5ad9",
+      "bytes": 31914
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "0b25baa67d90dee9c945c4da1542faaa17058e72f5b89b7ad81e15d34614ea24",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/native.txt": {
+      "sha256": "e78838b7886f4f8582e9d5336bf60b87ab7ae75c3ef3ac9183b2bc37edf7bd44",
+      "bytes": 6088
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/summary.json": {
+      "sha256": "3b7edc75b2c1ce861c280b4da1f2803da10e2f3c31f2441affc522e9047a2213",
+      "bytes": 30814
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "eabc9669b2982a286cb4a4af66548c644453bc1c5670e5f47987ea4ccbd1154b",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/native.txt": {
+      "sha256": "a68f9e6ddc9cdc7db5d71d9b05558ea65fc319bed1002e2f14ab66f17fe5840c",
+      "bytes": 4816
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/summary.json": {
+      "sha256": "dd78b248e7bdc687698f2b503ef93e551dea48b3a6894c1a243b2b9ffd740be4",
+      "bytes": 29216
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "b741f9e64354930b937bb6561b3c6933a0fdf4d3b64ceb42266ca42d69991a69",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/native.txt": {
+      "sha256": "fd0f80ff31fdd3924d8bf6ed3c6f0a43d76182ce8be4e06e17f1a49103e18623",
+      "bytes": 4898
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/summary.json": {
+      "sha256": "348b4267ca19b727069b30e161a8c419146b6c7631a849d23f3b8d146d251904",
+      "bytes": 29156
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "a8a402889449cde99917a0a85ae4567a74e14e3c348a09d62dbf2344c10fcc5a",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/screenshots/racer-ai.json": {
+      "sha256": "8d7bde4fd66b857ff6c49cb01ef6d7037081c83d5d7ce906fac4f0876a1e93db",
+      "bytes": 122125
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/logs/performance-96229.jsonl": {
+      "sha256": "bdd6b47159b038e7ebccd22bfb72192ce880de681dac282b3d504cc7103288e1",
+      "bytes": 635100
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/screenshots/racer-ai.json": {
+      "sha256": "3aa4d57a233d023ee3d394f20689473a2298c0838ad4c8b1cb95a1460b12c204",
+      "bytes": 122018
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/logs/performance-95860.jsonl": {
+      "sha256": "b1e275d98f1f87e1bbbcc9157cd2976d52e3dbc579c3d4b44774b305b5fd5387",
+      "bytes": 298438
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/screenshots/racer-ai.json": {
+      "sha256": "4cf2430e84d7dadcab117cf1340be2ec1b194ee0a4c227707fbf570af20665dc",
+      "bytes": 122360
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/logs/performance-95443.jsonl": {
+      "sha256": "27d540c9924fb20a76fbde8b602cd26f9fccc42d326931ba82a17e515bb85884",
+      "bytes": 483115
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/screenshots/racer-ai.json": {
+      "sha256": "ce28e16848259b7999b055c1df63eb22915a3b0ff887c78a2e9733813d608f83",
+      "bytes": 122687
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/logs/performance-94686.jsonl": {
+      "sha256": "bc16ab23c85c04ebd2191702d5083bdc6134a587ae7bc6979123e8fd2eb42170",
+      "bytes": 716115
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/native.txt": {
+      "sha256": "2a518b4f03ea2eb97091384eea422872c57c53d468c34d8d8231d145518621e5",
+      "bytes": 7058
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/summary.json": {
+      "sha256": "c20e7a30ecb961a9d0aeae5d53cef22c481c9dc65f625e8a21fcf736563fc8da",
+      "bytes": 31953
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "016b2579eb5377cfe96c1aecb7a7ae4cc3336a5f1f093cc94c6b8f73b7fb5b11",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/native.txt": {
+      "sha256": "03d6f711c842a0bfc49ab2b6f182dcac40eaf766cc6c67a114f5cf4eeee78fc2",
+      "bytes": 6120
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/summary.json": {
+      "sha256": "d56e4187ce58afe134b3be4755db1352241e61ff8b21fc4ecb33eaabf9b4f985",
+      "bytes": 30831
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "64962bee5ecb2db5353b28b234dd99f21248f5b4abef03a7b9649c234f33aef5",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/native.txt": {
+      "sha256": "2890b83a30e7183bc3e8ae872e8d34ee2b882d870c846fe827112eb56cf0effd",
+      "bytes": 4835
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/summary.json": {
+      "sha256": "10d6de5634452c78c9bb192428cf3b1e16881edc6bc2dcb60a5cf9eda4f054f6",
+      "bytes": 29296
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "874349dbaa8bc2d743e523b747a9eb6f1168f09800df2fc48d41dbbc5789efb6",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/native.txt": {
+      "sha256": "7946bb44b5fbecb017c7d724800b7a960c7ce0fe008cb3b041f7dc2117a94f8b",
+      "bytes": 4917
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/summary.json": {
+      "sha256": "5d4f6a4bc3831fa812c7c1a84a9d5a877d157912e6c15e03c73fc5d76cb1058e",
+      "bytes": 29221
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "8a817ff3f87fab6228204392d31ce5cf3126b139c83e2edc5a58f2b5f4a3ee80",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/screenshots/racer-ai.json": {
+      "sha256": "faace5168cfd8015305a5e174b22ebad240034bc3fdefc3ea945ebae76202609",
+      "bytes": 122122
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/logs/performance-93959.jsonl": {
+      "sha256": "92fdf779a593eddcf827f5de0d92c8d0b87608a5e117714a24d25bd0097bcb7b",
+      "bytes": 690575
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/screenshots/racer-ai.json": {
+      "sha256": "2c9d96d15995570ae91cdff8c260eb7f05f05657869f9a6575beba4c4d3bf114",
+      "bytes": 121960
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/logs/performance-93424.jsonl": {
+      "sha256": "a0e776598bf287ad57a4a5f867852dfdb5b3fba329e21b462f5d5c9275fc5904",
+      "bytes": 307603
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/screenshots/racer-ai.json": {
+      "sha256": "b18258dd41cc02da1275386074cfd41c6825993f3550b8b3a18b97f36a3a4eec",
+      "bytes": 122119
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/logs/performance-92959.jsonl": {
+      "sha256": "9f20b2b6ca8a5f59096cf280b8390a4d473aa61ce952dfcb07fedf187c4d2165",
+      "bytes": 492748
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/screenshots/racer-ai.json": {
+      "sha256": "869df38dd201b201de7b565a35239c128be9e46fe19f8f9802cade5bbc3b42f8",
+      "bytes": 122591
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/logs/performance-92172.jsonl": {
+      "sha256": "60affbddbe393a3ecb64b7445e5535d347592de8ae995b8c449c71749e4cc7a1",
+      "bytes": 708504
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/native.txt": {
+      "sha256": "035641dbf930aecab6bd7a3ba4247caa185c1d9b2e257fda118e5d8a74646240",
+      "bytes": 7024
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/summary.json": {
+      "sha256": "adbe85af96f7b0cfff462e04f31f4c9a0be1d8509ebba618a09a85b81e60ad7b",
+      "bytes": 31853
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "dcd549d86d36a81febb278275696e91f84234332a9f9d6781a6405f484be3b58",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/native.txt": {
+      "sha256": "9e9e96755064317a5550870d03fbd92590e38569491e2e168063a66c44bea95a",
+      "bytes": 6098
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/summary.json": {
+      "sha256": "634de3b39f156b6a9f80a2943fe1a2539d9daeb103b9e29ee324b18e9e74ff11",
+      "bytes": 30797
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "af91a8acf1188c43e469c5dcdc115b40d16f00c0c72d361a25196a5ad3156f6d",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/native.txt": {
+      "sha256": "f2c4622849035ff1923454d73a71b6c3325c85148f98533107aa5db20123b4a5",
+      "bytes": 4808
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/summary.json": {
+      "sha256": "86f1f688cec9fca838072313d29ee4064f986f4ff881d40b3deb53afd6e79023",
+      "bytes": 29240
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "bb077696b01823a1aa16417f59ce70e16e71eca3ebbcf5c443a014c8d4b25d40",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/native.txt": {
+      "sha256": "783ebceddf39b219a3c2885d9b514a66a3b5b7c36118de9831ef3d5ead9a8190",
+      "bytes": 4899
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/summary.json": {
+      "sha256": "e85954f72af8dbb4dbff8ce7f34fb517d1aaba2054f875dd446fa2f12432b581",
+      "bytes": 29156
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "5097c55b44c4c7832963ccd39c8ccf693ac5af577322abc0e8f477a146aeeb73",
+      "bytes": 5533
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/screenshots/racer-ai.json": {
+      "sha256": "1c678811faa72a5e3503410490f8e57f9bfc0a656e0e14db40ef6d1a49c4ae61",
+      "bytes": 122139
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/logs/performance-91292.jsonl": {
+      "sha256": "a8457db7edc976893bbcfd95a4a94bf51756080a04e065c89915ce5489eee788",
+      "bytes": 657808
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/screenshots/racer-ai.json": {
+      "sha256": "314adb8ef1663f0cbf1d876982b08a70d8ce30f2ea5b06f5229bfb5a4fe370e0",
+      "bytes": 122102
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/logs/performance-90674.jsonl": {
+      "sha256": "f93e5f6bb99477e0936dd73bed89cf4d51dc1b982164dbcbff2b04cb9903eb0e",
+      "bytes": 295546
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/screenshots/racer-ai.json": {
+      "sha256": "c159fb195fef75f9a078566013058061d000a4b4f2c32a59e3b32decdb89e444",
+      "bytes": 122250
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/logs/performance-90127.jsonl": {
+      "sha256": "5172d333cd7fd3ccf33be0b18dfc06190ed037581ffea6cfdce354e8d5b7c030",
+      "bytes": 470218
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/screenshots/racer-ai.json": {
+      "sha256": "b52ea007f9b5331605f130e10e0ca807bc04a73de77e359d154a90abeabad989",
+      "bytes": 122715
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/logs/performance-89152.jsonl": {
+      "sha256": "dd91135348a2b2864eb676f475b06eb761c07a5fc0eade21b4f59947af9ceba6",
+      "bytes": 748577
+    },
+    "uncapped-matched-city-b2-continuation/runner_bridge.py": {
+      "sha256": "8b2536f6dc17dd2d9681aaaaed8417a3f7bf2962d1fab7524b56dfe8673976cb",
+      "bytes": 661
+    },
+    "uncapped-matched-city-b2-continuation/run_once.py": {
+      "sha256": "e417f4173e7688a5e819588acd295c84ff2043f48217602499055064322133dc",
+      "bytes": 7465
+    },
+    "uncapped-matched-city-b2-continuation/BEFORE.json": {
+      "sha256": "0ad933387727928a0b9434f213e67cc83fdc0717cb0a57652a84599d8bb4e66c",
+      "bytes": 2520
+    },
+    "uncapped-matched-city-b2-continuation/INDEXER_SESSION.json": {
+      "sha256": "63acfad8c6f7571972660919d518e72006df692505314d52130e3907748ed241",
+      "bytes": 1130
+    },
+    "uncapped-matched-city-b2-continuation/stdout.log": {
+      "sha256": "533c4ced006365d4da1082665112bf021a31dbeee009a3e1437bf5177a474743",
+      "bytes": 96
+    },
+    "uncapped-matched-city-b2-continuation/CASE_RECEIPT.json": {
+      "sha256": "00872638f2f39d6da6e3b0f631b93f94eae64650873d6ea58128fbbb8265add8",
+      "bytes": 37221
+    },
+    "uncapped-matched-city-b2-continuation/AFTER.json": {
+      "sha256": "d92b03f552b5ee7187606b3fb2393920a379db91e7a2a6abf0fc5edf813ba9b5",
+      "bytes": 1275
+    },
+    "uncapped-matched-city-b2-continuation/analyze.py": {
+      "sha256": "4ded122abb5f9cba36f0baab5787a946605fae13e1b360e718f1633a95e524a7",
+      "bytes": 6088
+    },
+    "uncapped-matched-city-b2-continuation/COMBINED_CASE_RECEIPTS.json": {
+      "sha256": "448f8becea6e4b16ff5d2e9d6197a23c78d51b8c99d2251209b5625c65a8e732",
+      "bytes": 652547
+    },
+    "uncapped-matched-city-b2-continuation/ANALYSIS.json": {
+      "sha256": "ce7db187db1c8ba6c90b7ed014862e0923fdc953e6a260489e03276faf295652",
+      "bytes": 47312
+    },
+    "uncapped-matched-city-b2-continuation/REPORT.md": {
+      "sha256": "6fa421d08b944f813676199e507e8c25e2b8d6bcbb82d63ad6ecdaa4732d3b81",
+      "bytes": 6978
+    },
+    "uncapped-matched-city-b2-continuation/native/receipts.json": {
+      "sha256": "52d19d4b5437dd24490de58287176c4212147156ca884372aabb6f8548e2183e",
+      "bytes": 30936
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/native.txt": {
+      "sha256": "8b06b955ec70e35877a8c2c6123865f5644e3645a994bb1eb5a1c0c0015496ac",
+      "bytes": 4886
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/summary.json": {
+      "sha256": "ff9e6932c55d4d40c4b1131c6eb8c804d09c89aa6e4c6b525a74654e54d24984",
+      "bytes": 29164
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/ACTUAL_UNCAPPED_WINDOW.json": {
+      "sha256": "9c56253974929dfe976d11d429392889f94ddfa336aa1d6acfbc3c2f9ff21cdf",
+      "bytes": 5533
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/screenshots/racer-ai.json": {
+      "sha256": "16c40ebf6b2d82230203fd64ba8aefd45be22a4261b821ab82ddd3cf5ce32ce3",
+      "bytes": 122157
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/logs/performance-99444.jsonl": {
+      "sha256": "0e1cc6fffbb7c78f4ab59e205233f409aea57df633453c5c373ce03b60f54424",
+      "bytes": 676855
+    }
+  }
+}

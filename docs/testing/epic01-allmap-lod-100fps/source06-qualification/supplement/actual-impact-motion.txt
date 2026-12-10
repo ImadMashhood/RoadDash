@@ -1,0 +1,7 @@
+
+running 1 test
+test vehicle::tests::herd_cattle_knock_fast_approaches_off_both_adapters ... ASSISTED_ACTUAL_SWEPT_MOTION {"bounded_root_motion":[-0.4998778998851776,0.0,1.8974303007125854],"ground_handled":true,"hop_height":0.0,"owner":4294967229,"published_incoming_motion":[-11.535643577575684,7.152556918299524e-6,43.77456283569336],"source":"actual existing foreign cast emitted SweptContact; no added action cast/event","target":4294967225,"toi":0.0433402881026268}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 843 filtered out; finished in 0.57s
+

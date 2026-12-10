@@ -1,0 +1,11 @@
+{
+  "status": "FAILED_UNKNOWN_SIGTERM143",
+  "start": 1796930412.107046,
+  "source_pins_sha256": "8b11ab78cfa23897041ae28aae66c7f6a9a7768d861cb1f708762192d650955d",
+  "ROOT_target_access": false,
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/actual-target",
+  "source_mtime_refresh_ns": 1796930412065254642,
+  "observed_tool_session_exit": 143,
+  "compiler_diagnostic_observed": false,
+  "cause": "unknown; Root confirms no intentional signal; single independent retry approved"
+}

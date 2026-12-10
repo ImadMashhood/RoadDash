@@ -362,6 +362,12 @@ pub(super) fn observe(
                 .static_cache_hits
                 .saturating_sub(before.static_cache_hits),
             static_casts: after.static_casts.saturating_sub(before.static_casts),
+            forecast_samples: after
+                .forecast_samples
+                .saturating_sub(before.forecast_samples),
+            forecast_cache_hits: after
+                .forecast_cache_hits
+                .saturating_sub(before.forecast_cache_hits),
             static_blocked_cache_hits: after
                 .static_blocked_cache_hits
                 .saturating_sub(before.static_blocked_cache_hits),
@@ -369,6 +375,9 @@ pub(super) fn observe(
             shared_clear_segments: after
                 .shared_clear_segments
                 .saturating_sub(before.shared_clear_segments),
+            preliminary_searches: after
+                .preliminary_searches
+                .saturating_sub(before.preliminary_searches),
             plan_searches: after.plan_searches.saturating_sub(before.plan_searches),
             plan_reuses: after.plan_reuses.saturating_sub(before.plan_reuses),
             immediate_replans: after

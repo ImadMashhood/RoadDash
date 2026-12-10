@@ -6,6 +6,8 @@ use bevy::{
 use rr_content::props::{Catalog, Prop};
 use std::collections::{HashMap, HashSet};
 
+mod lod;
+
 pub const JSON: &str = include_str!("../content/props.json");
 pub fn register_assets(app: &mut App) {
     let packaged = std::env::current_exe()
@@ -65,22 +67,60 @@ impl PropArt {
         transform: Transform,
         family: &'static str,
     ) -> Entity {
-        let path = format!("props://{}#Scene0", prop.files[2]);
-        commands
+        self.visual_with_range(commands, prop, transform, family, None)
+    }
+    fn visual_with_range(
+        &self,
+        commands: &mut Commands,
+        prop: &Prop,
+        transform: Transform,
+        family: &'static str,
+        range: Option<bevy::camera::visibility::VisibilityRange>,
+    ) -> Entity {
+        let owner = commands
             .spawn((
                 Name::new(format!("prop {} / {}", prop.id, prop.name)),
-                PropVisual {
-                    id: prop.id.clone(),
-                    files: prop.files.clone(),
-                    lod: 2,
-                    lod_range: LodRange::for_builder(&prop.builder),
-                    family,
-                },
-                WorldAssetRoot(self.scene(path)),
                 transform,
                 Visibility::default(),
             ))
-            .id()
+            .id();
+        let active = lod::group(
+            commands,
+            owner,
+            self.scene(format!("props://{}#Scene0", prop.files[2])),
+            false,
+        );
+        let mut lod_range = LodRange::for_builder(&prop.builder);
+        if let Some(range) = &range {
+            lod_range.limit = range.end_margin.end;
+        }
+        commands.entity(owner).insert(PropVisual {
+            id: prop.id.clone(),
+            files: prop.files.clone(),
+            lod: 2,
+            lod_range,
+            family,
+            active,
+            pending: None,
+            range,
+        });
+        owner
+    }
+    pub(crate) fn fitted_transform(
+        prop: &Prop,
+        base: Vec3,
+        rotation: Quat,
+        size: Vec3,
+    ) -> Transform {
+        let scale = size / Vec3::from_array(prop.size);
+        let offset = Vec3::new(
+            -prop.center[0],
+            prop.size[1] * 0.5 - prop.center[1],
+            -prop.center[2],
+        ) * scale;
+        Transform::from_translation(base + rotation * offset)
+            .with_rotation(rotation)
+            .with_scale(scale)
     }
     pub fn fitted(
         &self,
@@ -91,19 +131,30 @@ impl PropArt {
         size: Vec3,
         family: &'static str,
     ) -> Entity {
-        let scale = size / Vec3::from_array(prop.size);
-        let offset = Vec3::new(
-            -prop.center[0],
-            prop.size[1] * 0.5 - prop.center[1],
-            -prop.center[2],
-        ) * scale;
         self.visual(
             commands,
             prop,
-            Transform::from_translation(base + rotation * offset)
-                .with_rotation(rotation)
-                .with_scale(scale),
+            Self::fitted_transform(prop, base, rotation, size),
             family,
+        )
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn fitted_with_range(
+        &self,
+        commands: &mut Commands,
+        prop: &Prop,
+        base: Vec3,
+        rotation: Quat,
+        size: Vec3,
+        family: &'static str,
+        range: bevy::camera::visibility::VisibilityRange,
+    ) -> Entity {
+        self.visual_with_range(
+            commands,
+            prop,
+            Self::fitted_transform(prop, base, rotation, size),
+            family,
+            Some(range),
         )
     }
     pub fn vehicle_model(&self, seed: usize) -> &Prop {
@@ -147,6 +198,9 @@ pub struct PropVisual {
     lod: usize,
     lod_range: LodRange,
     pub family: &'static str,
+    active: Entity,
+    pending: Option<(usize, Entity)>,
+    range: Option<bevy::camera::visibility::VisibilityRange>,
 }
 #[derive(Clone, Copy)]
 struct LodRange {
@@ -679,57 +733,6 @@ pub struct PropStats {
     pub skins: usize,
 }
 
-fn lods(
-    server: Res<AssetServer>,
-    mut cache: ResMut<SceneCache>,
-    cameras: Query<&GlobalTransform, With<Camera3d>>,
-    mut props: Query<(
-        &GlobalTransform,
-        &mut PropVisual,
-        &mut WorldAssetRoot,
-        &mut Visibility,
-        Option<&crate::destruction::FrozenVisual>,
-    )>,
-    mut stats: ResMut<PropStats>,
-    bindings: Query<(), With<ActorBinding>>,
-) {
-    let Some(camera) = cameras.iter().next() else {
-        return;
-    };
-    stats.rendered = props.iter().count();
-    stats.skins = bindings.iter().count();
-    for (transform, mut prop, mut scene, mut visible, frozen) in &mut props {
-        let distance_squared = transform
-            .translation()
-            .distance_squared(camera.translation());
-        let outside = distance_squared > prop.lod_range.limit.powi(2);
-        visible.set_if_neq(if outside {
-            Visibility::Hidden
-        } else {
-            Visibility::Inherited
-        });
-        if frozen.is_some() {
-            continue;
-        }
-        let Some(next) = prop.lod_range.select(prop.lod, distance_squared) else {
-            continue;
-        };
-        let path = format!("props://{}#Scene0", prop.files[next]);
-        let handle = cache
-            .0
-            .entry(path.clone())
-            .or_insert_with(|| server.load(path.clone()))
-            .clone();
-        if let Some(bevy::asset::LoadState::Failed(error)) = server.get_load_state(handle.id()) {
-            panic!("Prop scene failed {path}: {error}");
-        }
-        if server.is_loaded_with_dependencies(handle.id()) {
-            scene.0 = handle;
-            prop.lod = next;
-        }
-    }
-}
-
 #[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn drive_actor_skins(
     mut commands: Commands,
@@ -963,7 +966,13 @@ impl Plugin for PropPlugin {
                     .before(PropLods),
             )
             .add_systems(Update, style_humans.after(PropLods))
-            .add_systems(Update, (lods, actor_lods).chain().in_set(PropLods))
+            .add_systems(Update, (lod::update, actor_lods).chain().in_set(PropLods))
+            .add_systems(
+                PostUpdate,
+                lod::visibility
+                    .after(bevy::transform::TransformSystems::Propagate)
+                    .before(bevy::camera::visibility::VisibilitySystems::VisibilityPropagate),
+            )
             .add_systems(Last, record_native_intake)
             .add_systems(
                 PostUpdate,

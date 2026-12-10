@@ -1,0 +1,1412 @@
+{
+  "status": "15_INDIVIDUAL_CASES_PLUS_ONE_CONTINUATION_ANALYZED_ORIGINAL_COORDINATOR_FAILED",
+  "completed_individual_cases": 16,
+  "original_coordinator_status": "FAILED",
+  "original_aggregate_cases": 12,
+  "original_individually_completed_cases": 15,
+  "continuation_cases": 1,
+  "maps": {
+    "hills": {
+      "baseline_p95_ms": [
+        45.786923,
+        42.95979
+      ],
+      "source04_p95_ms": [
+        42.955335999999996,
+        43.591381999999996
+      ],
+      "paired_p95_change_percent": [
+        -6.184270124463276,
+        1.4701934064389022
+      ],
+      "baseline_median_of_two_run_p95_ms": 44.3733565,
+      "source04_median_of_two_run_p95_ms": 43.273359,
+      "candidate_both_repeats_within_10ms": false,
+      "candidate_any_repeat_within_10ms": false,
+      "both_repeats_improve": false,
+      "both_repeats_regress_over_5_percent": false
+    },
+    "metro": {
+      "baseline_p95_ms": [
+        26.184171,
+        27.070726
+      ],
+      "source04_p95_ms": [
+        29.551748,
+        26.413727
+      ],
+      "paired_p95_change_percent": [
+        12.861117504923115,
+        -2.4269722208410616
+      ],
+      "baseline_median_of_two_run_p95_ms": 26.6274485,
+      "source04_median_of_two_run_p95_ms": 27.9827375,
+      "candidate_both_repeats_within_10ms": false,
+      "candidate_any_repeat_within_10ms": false,
+      "both_repeats_improve": false,
+      "both_repeats_regress_over_5_percent": false
+    },
+    "valley": {
+      "baseline_p95_ms": [
+        15.823314000000002,
+        14.973452
+      ],
+      "source04_p95_ms": [
+        16.311415999999998,
+        15.221376
+      ],
+      "paired_p95_change_percent": [
+        3.0847014727761524,
+        1.6557571360298118
+      ],
+      "baseline_median_of_two_run_p95_ms": 15.398383,
+      "source04_median_of_two_run_p95_ms": 15.766395999999999,
+      "candidate_both_repeats_within_10ms": false,
+      "candidate_any_repeat_within_10ms": false,
+      "both_repeats_improve": false,
+      "both_repeats_regress_over_5_percent": false
+    },
+    "city": {
+      "baseline_p95_ms": [
+        39.23498,
+        40.473882
+      ],
+      "source04_p95_ms": [
+        41.457962,
+        35.793538
+      ],
+      "paired_p95_change_percent": [
+        5.665816574903326,
+        -11.563862344610298
+      ],
+      "baseline_median_of_two_run_p95_ms": 39.854431000000005,
+      "source04_median_of_two_run_p95_ms": 38.62575,
+      "candidate_both_repeats_within_10ms": false,
+      "candidate_any_repeat_within_10ms": false,
+      "both_repeats_improve": false,
+      "both_repeats_regress_over_5_percent": false
+    }
+  },
+  "rows": [
+    {
+      "binary": "baseline",
+      "repeat": 1,
+      "track": "city",
+      "order_block": 1,
+      "duration_s": 71.49191177500143,
+      "raw_frame_distribution_ms": {
+        "samples": 1431,
+        "dropped_samples": 0,
+        "p50": 30.918965,
+        "p95": 39.23498,
+        "p99": 42.496489,
+        "maximum": 47.949146999999996,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 31.542277093750002,
+          "maximum": 39.45942415384616,
+          "p95": 37.33413174074074
+        },
+        "wall_average_ms": {
+          "median": 30.748788833618164,
+          "maximum": 34.92192840576172,
+          "p95": 33.93396759033203
+        },
+        "wall_p95_ms": {
+          "median": 37.08147430419922,
+          "maximum": 41.90275955200195,
+          "p95": 40.599300384521484
+        },
+        "main_world_ms_per_frame": {
+          "median": 27.64214515686035,
+          "maximum": 35.45827865600586,
+          "p95": 33.369598388671875
+        },
+        "last_render_extract_ms": {
+          "median": 3.655667,
+          "maximum": 7.037752,
+          "p95": 4.38442
+        },
+        "last_render_schedule_ms": {
+          "median": 15.33481,
+          "maximum": 19.190912,
+          "p95": 18.453052
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.7965917587280273,
+          "maximum": 3.833004951477051,
+          "p95": 3.554842233657837
+        },
+        "physics_ms_per_frame": {
+          "median": 3.9065825939178467,
+          "maximum": 6.619170188903809,
+          "p95": 4.372155666351318
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.9073070287704468,
+          "maximum": 2.1804988384246826,
+          "p95": 2.1009957790374756
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.3529469966888428,
+          "maximum": 3.925429344177246,
+          "p95": 1.5547659397125244
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6262370944023132,
+          "maximum": 0.6774799823760986,
+          "p95": 0.66547030210495
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1",
+      "summary_sha256": "e85954f72af8dbb4dbff8ce7f34fb517d1aaba2054f875dd446fa2f12432b581",
+      "actual_window_sha256": "5097c55b44c4c7832963ccd39c8ccf693ac5af577322abc0e8f477a146aeeb73"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 1,
+      "track": "hills",
+      "order_block": 1,
+      "duration_s": 93.73118201800025,
+      "raw_frame_distribution_ms": {
+        "samples": 1439,
+        "dropped_samples": 0,
+        "p50": 40.747217,
+        "p95": 45.786923,
+        "p99": 47.657612,
+        "maximum": 52.819505,
+        "stalls_over_50ms": 2,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 40.711115340000006,
+          "maximum": 44.192830086956526,
+          "p95": 42.83288379166667
+        },
+        "wall_average_ms": {
+          "median": 40.98650360107422,
+          "maximum": 42.19959259033203,
+          "p95": 42.15210723876953
+        },
+        "wall_p95_ms": {
+          "median": 45.82112503051758,
+          "maximum": 47.273643493652344,
+          "p95": 47.267723083496094
+        },
+        "main_world_ms_per_frame": {
+          "median": 39.38360404968262,
+          "maximum": 42.7907829284668,
+          "p95": 41.46552658081055
+        },
+        "last_render_extract_ms": {
+          "median": 1.1040395,
+          "maximum": 1.506267,
+          "p95": 1.354093
+        },
+        "last_render_schedule_ms": {
+          "median": 11.919883500000001,
+          "maximum": 22.007189,
+          "p95": 19.875993
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 10.612936019897461,
+          "maximum": 11.88632583618164,
+          "p95": 11.732295989990234
+        },
+        "physics_ms_per_frame": {
+          "median": 18.654635429382324,
+          "maximum": 20.70295524597168,
+          "p95": 20.630760192871094
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 13.290610313415527,
+          "maximum": 15.4755859375,
+          "p95": 14.557090759277344
+        },
+        "physics_step_ms_per_frame": {
+          "median": 5.077520132064819,
+          "maximum": 7.152810573577881,
+          "p95": 6.8361639976501465
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.14638926833868027,
+          "maximum": 0.33773893117904663,
+          "p95": 0.16545109450817108
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1",
+      "summary_sha256": "adbe85af96f7b0cfff462e04f31f4c9a0be1d8509ebba618a09a85b81e60ad7b",
+      "actual_window_sha256": "dcd549d86d36a81febb278275696e91f84234332a9f9d6781a6405f484be3b58"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 1,
+      "track": "metro",
+      "order_block": 1,
+      "duration_s": 52.745501605000754,
+      "raw_frame_distribution_ms": {
+        "samples": 1410,
+        "dropped_samples": 0,
+        "p50": 23.069561,
+        "p95": 26.184171,
+        "p99": 27.920869,
+        "maximum": 66.652267,
+        "stalls_over_50ms": 2,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 22.83623456818182,
+          "maximum": 26.001960794871795,
+          "p95": 25.364448707317067
+        },
+        "wall_average_ms": {
+          "median": 23.035306930541992,
+          "maximum": 24.15458869934082,
+          "p95": 24.13825225830078
+        },
+        "wall_p95_ms": {
+          "median": 26.024412155151367,
+          "maximum": 27.48855972290039,
+          "p95": 27.48855972290039
+        },
+        "main_world_ms_per_frame": {
+          "median": 21.8327579498291,
+          "maximum": 24.95566749572754,
+          "p95": 24.340007781982422
+        },
+        "last_render_extract_ms": {
+          "median": 0.830724,
+          "maximum": 1.089397,
+          "p95": 0.981736
+        },
+        "last_render_schedule_ms": {
+          "median": 11.270769,
+          "maximum": 15.833282,
+          "p95": 15.708198
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 4.966869354248047,
+          "maximum": 5.98779821395874,
+          "p95": 5.769904613494873
+        },
+        "physics_ms_per_frame": {
+          "median": 7.95969295501709,
+          "maximum": 10.327033042907715,
+          "p95": 9.671937942504883
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 3.0955026149749756,
+          "maximum": 3.6931934356689453,
+          "p95": 3.678478240966797
+        },
+        "physics_step_ms_per_frame": {
+          "median": 4.453718185424805,
+          "maximum": 6.186018943786621,
+          "p95": 5.9957275390625
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.41538798809051514,
+          "maximum": 0.4882124364376068,
+          "p95": 0.462399423122406
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1",
+      "summary_sha256": "634de3b39f156b6a9f80a2943fe1a2539d9daeb103b9e29ee324b18e9e74ff11",
+      "actual_window_sha256": "af91a8acf1188c43e469c5dcdc115b40d16f00c0c72d361a25196a5ad3156f6d"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 1,
+      "track": "valley",
+      "order_block": 1,
+      "duration_s": 33.43357459899926,
+      "raw_frame_distribution_ms": {
+        "samples": 1404,
+        "dropped_samples": 0,
+        "p50": 13.4717255,
+        "p95": 15.823314000000002,
+        "p99": 16.803096,
+        "maximum": 51.181132,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 13.440808993333333,
+          "maximum": 15.152912641791042,
+          "p95": 15.152912641791042
+        },
+        "wall_average_ms": {
+          "median": 13.343645095825195,
+          "maximum": 14.892495155334473,
+          "p95": 14.892495155334473
+        },
+        "wall_p95_ms": {
+          "median": 15.367936611175537,
+          "maximum": 16.818925857543945,
+          "p95": 16.818925857543945
+        },
+        "main_world_ms_per_frame": {
+          "median": 12.626638412475586,
+          "maximum": 14.347675323486328,
+          "p95": 14.347675323486328
+        },
+        "last_render_extract_ms": {
+          "median": 0.5748805,
+          "maximum": 1.015579,
+          "p95": 1.015579
+        },
+        "last_render_schedule_ms": {
+          "median": 7.5746365,
+          "maximum": 9.229482,
+          "p95": 9.229482
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 3.064633011817932,
+          "maximum": 4.820859909057617,
+          "p95": 4.820859909057617
+        },
+        "physics_ms_per_frame": {
+          "median": 3.872489333152771,
+          "maximum": 4.6131696701049805,
+          "p95": 4.6131696701049805
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.5108092427253723,
+          "maximum": 1.6163063049316406,
+          "p95": 1.6163063049316406
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.755587637424469,
+          "maximum": 2.4453370571136475,
+          "p95": 2.4453370571136475
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6227697730064392,
+          "maximum": 0.6643416881561279,
+          "p95": 0.6643416881561279
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1",
+      "summary_sha256": "86f1f688cec9fca838072313d29ee4064f986f4ff881d40b3deb53afd6e79023",
+      "actual_window_sha256": "bb077696b01823a1aa16417f59ce70e16e71eca3ebbcf5c443a014c8d4b25d40"
+    },
+    {
+      "binary": "source04",
+      "repeat": 1,
+      "track": "city",
+      "order_block": 2,
+      "duration_s": 74.05972135000047,
+      "raw_frame_distribution_ms": {
+        "samples": 1431,
+        "dropped_samples": 0,
+        "p50": 32.790012,
+        "p95": 41.457962,
+        "p99": 49.008823,
+        "maximum": 106.286941,
+        "stalls_over_50ms": 14,
+        "stalls_over_100ms": 1
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 33.74051608333333,
+          "maximum": 46.12055040909091,
+          "p95": 39.33903096153846
+        },
+        "wall_average_ms": {
+          "median": 33.36967086791992,
+          "maximum": 37.8166618347168,
+          "p95": 36.99534225463867
+        },
+        "wall_p95_ms": {
+          "median": 39.89471435546875,
+          "maximum": 51.00325012207031,
+          "p95": 43.904415130615234
+        },
+        "main_world_ms_per_frame": {
+          "median": 29.81627082824707,
+          "maximum": 41.9486198425293,
+          "p95": 35.01618194580078
+        },
+        "last_render_extract_ms": {
+          "median": 3.6838094999999997,
+          "maximum": 6.503874,
+          "p95": 5.982668
+        },
+        "last_render_schedule_ms": {
+          "median": 15.291066,
+          "maximum": 19.441869,
+          "p95": 18.666939
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.8842278718948364,
+          "maximum": 4.518055438995361,
+          "p95": 4.015517711639404
+        },
+        "physics_ms_per_frame": {
+          "median": 3.9272074699401855,
+          "maximum": 17.69980239868164,
+          "p95": 6.904643535614014
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.8880407214164734,
+          "maximum": 2.0160982608795166,
+          "p95": 1.9850579500198364
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.4235113859176636,
+          "maximum": 15.31018352508545,
+          "p95": 4.497579574584961
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6029264330863953,
+          "maximum": 0.6573174595832825,
+          "p95": 0.6461988091468811
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/city-1",
+      "summary_sha256": "5d4f6a4bc3831fa812c7c1a84a9d5a877d157912e6c15e03c73fc5d76cb1058e",
+      "actual_window_sha256": "8a817ff3f87fab6228204392d31ce5cf3126b139c83e2edc5a58f2b5f4a3ee80"
+    },
+    {
+      "binary": "source04",
+      "repeat": 1,
+      "track": "hills",
+      "order_block": 2,
+      "duration_s": 88.5866015240008,
+      "raw_frame_distribution_ms": {
+        "samples": 1425,
+        "dropped_samples": 0,
+        "p50": 38.521805,
+        "p95": 42.955335999999996,
+        "p99": 44.560188000000004,
+        "maximum": 72.939836,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 38.493138520655265,
+          "maximum": 40.42728332,
+          "p95": 39.93780269230769
+        },
+        "wall_average_ms": {
+          "median": 38.392520904541016,
+          "maximum": 39.54113006591797,
+          "p95": 39.40513229370117
+        },
+        "wall_p95_ms": {
+          "median": 42.76837348937988,
+          "maximum": 44.55815505981445,
+          "p95": 44.55815505981445
+        },
+        "main_world_ms_per_frame": {
+          "median": 37.00296401977539,
+          "maximum": 39.473140716552734,
+          "p95": 38.40574645996094
+        },
+        "last_render_extract_ms": {
+          "median": 1.2877535,
+          "maximum": 1.670484,
+          "p95": 1.519963
+        },
+        "last_render_schedule_ms": {
+          "median": 11.088067500000001,
+          "maximum": 21.525798,
+          "p95": 17.3828
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 19.27114200592041,
+          "maximum": 21.308446884155273,
+          "p95": 20.257495880126953
+        },
+        "physics_ms_per_frame": {
+          "median": 7.731217622756958,
+          "maximum": 8.921095848083496,
+          "p95": 8.555044174194336
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.8335342407226562,
+          "maximum": 1.9277266263961792,
+          "p95": 1.916378140449524
+        },
+        "physics_step_ms_per_frame": {
+          "median": 5.776581048965454,
+          "maximum": 6.865035533905029,
+          "p95": 6.630951881408691
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.14465287327766418,
+          "maximum": 0.17842555046081543,
+          "p95": 0.16110239923000336
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1",
+      "summary_sha256": "c20e7a30ecb961a9d0aeae5d53cef22c481c9dc65f625e8a21fcf736563fc8da",
+      "actual_window_sha256": "016b2579eb5377cfe96c1aecb7a7ae4cc3336a5f1f093cc94c6b8f73b7fb5b11"
+    },
+    {
+      "binary": "source04",
+      "repeat": 1,
+      "track": "metro",
+      "order_block": 2,
+      "duration_s": 54.27507553199939,
+      "raw_frame_distribution_ms": {
+        "samples": 1435,
+        "dropped_samples": 0,
+        "p50": 23.824417,
+        "p95": 29.551748,
+        "p99": 31.839367,
+        "maximum": 40.952131,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 23.658232953488373,
+          "maximum": 29.652850441176472,
+          "p95": 29.193119428571432
+        },
+        "wall_average_ms": {
+          "median": 23.516088485717773,
+          "maximum": 26.582000732421875,
+          "p95": 25.94413948059082
+        },
+        "wall_p95_ms": {
+          "median": 26.368257522583008,
+          "maximum": 31.86421012878418,
+          "p95": 31.730804443359375
+        },
+        "main_world_ms_per_frame": {
+          "median": 22.660200119018555,
+          "maximum": 28.624338150024414,
+          "p95": 28.12792205810547
+        },
+        "last_render_extract_ms": {
+          "median": 0.798944,
+          "maximum": 0.963872,
+          "p95": 0.929298
+        },
+        "last_render_schedule_ms": {
+          "median": 10.947555,
+          "maximum": 14.084211,
+          "p95": 13.23346
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 5.23039436340332,
+          "maximum": 11.194755554199219,
+          "p95": 10.611855506896973
+        },
+        "physics_ms_per_frame": {
+          "median": 8.048844337463379,
+          "maximum": 9.886664390563965,
+          "p95": 9.802384376525879
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 3.086378335952759,
+          "maximum": 3.4065232276916504,
+          "p95": 3.3033323287963867
+        },
+        "physics_step_ms_per_frame": {
+          "median": 4.586643218994141,
+          "maximum": 6.266919136047363,
+          "p95": 6.17943811416626
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.41972672939300537,
+          "maximum": 0.4718296527862549,
+          "p95": 0.4670388400554657
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1",
+      "summary_sha256": "d56e4187ce58afe134b3be4755db1352241e61ff8b21fc4ecb33eaabf9b4f985",
+      "actual_window_sha256": "64962bee5ecb2db5353b28b234dd99f21248f5b4abef03a7b9649c234f33aef5"
+    },
+    {
+      "binary": "source04",
+      "repeat": 1,
+      "track": "valley",
+      "order_block": 2,
+      "duration_s": 33.94004847799988,
+      "raw_frame_distribution_ms": {
+        "samples": 1422,
+        "dropped_samples": 0,
+        "p50": 13.976744499999999,
+        "p95": 16.311415999999998,
+        "p99": 17.798016999999998,
+        "maximum": 33.190274,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 14.290720714285715,
+          "maximum": 15.605850753846152,
+          "p95": 15.605850753846152
+        },
+        "wall_average_ms": {
+          "median": 14.11132526397705,
+          "maximum": 14.799548149108887,
+          "p95": 14.799548149108887
+        },
+        "wall_p95_ms": {
+          "median": 15.923480987548828,
+          "maximum": 17.32847785949707,
+          "p95": 17.32847785949707
+        },
+        "main_world_ms_per_frame": {
+          "median": 13.510976791381836,
+          "maximum": 14.748915672302246,
+          "p95": 14.748915672302246
+        },
+        "last_render_extract_ms": {
+          "median": 0.539399,
+          "maximum": 0.912055,
+          "p95": 0.912055
+        },
+        "last_render_schedule_ms": {
+          "median": 7.466604,
+          "maximum": 12.418616,
+          "p95": 12.418616
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 3.0131778717041016,
+          "maximum": 3.962822437286377,
+          "p95": 3.962822437286377
+        },
+        "physics_ms_per_frame": {
+          "median": 4.08209753036499,
+          "maximum": 5.722256660461426,
+          "p95": 5.722256660461426
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.4470500946044922,
+          "maximum": 2.318263530731201,
+          "p95": 2.318263530731201
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.9140706062316895,
+          "maximum": 3.521725654602051,
+          "p95": 3.521725654602051
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6103076934814453,
+          "maximum": 0.6512765884399414,
+          "p95": 0.6512765884399414
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1",
+      "summary_sha256": "10d6de5634452c78c9bb192428cf3b1e16881edc6bc2dcb60a5cf9eda4f054f6",
+      "actual_window_sha256": "874349dbaa8bc2d743e523b747a9eb6f1168f09800df2fc48d41dbbc5789efb6"
+    },
+    {
+      "binary": "source04",
+      "repeat": 2,
+      "track": "city",
+      "order_block": 3,
+      "duration_s": 68.88011322999955,
+      "raw_frame_distribution_ms": {
+        "samples": 1416,
+        "dropped_samples": 0,
+        "p50": 29.273806,
+        "p95": 35.793538,
+        "p99": 38.773091,
+        "maximum": 52.05493,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 29.293864999999997,
+          "maximum": 34.51134303448276,
+          "p95": 32.66461377419355
+        },
+        "wall_average_ms": {
+          "median": 29.23149871826172,
+          "maximum": 30.9154052734375,
+          "p95": 30.861806869506836
+        },
+        "wall_p95_ms": {
+          "median": 35.01163101196289,
+          "maximum": 38.11009216308594,
+          "p95": 38.03432083129883
+        },
+        "main_world_ms_per_frame": {
+          "median": 25.806888580322266,
+          "maximum": 30.72759437561035,
+          "p95": 29.0771427154541
+        },
+        "last_render_extract_ms": {
+          "median": 3.5653175,
+          "maximum": 5.003117,
+          "p95": 4.025108
+        },
+        "last_render_schedule_ms": {
+          "median": 14.585397,
+          "maximum": 19.060325,
+          "p95": 18.199476
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.883217453956604,
+          "maximum": 3.494915246963501,
+          "p95": 3.121293544769287
+        },
+        "physics_ms_per_frame": {
+          "median": 3.7771300077438354,
+          "maximum": 6.052334308624268,
+          "p95": 5.6130452156066895
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.8236116170883179,
+          "maximum": 1.9838190078735352,
+          "p95": 1.9199268817901611
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.320562481880188,
+          "maximum": 3.4891648292541504,
+          "p95": 3.077281951904297
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.604422390460968,
+          "maximum": 0.6627666354179382,
+          "p95": 0.6356828212738037
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/03-source04-repeat2/city-1",
+      "summary_sha256": "348b4267ca19b727069b30e161a8c419146b6c7631a849d23f3b8d146d251904",
+      "actual_window_sha256": "a8a402889449cde99917a0a85ae4567a74e14e3c348a09d62dbf2344c10fcc5a"
+    },
+    {
+      "binary": "source04",
+      "repeat": 2,
+      "track": "hills",
+      "order_block": 3,
+      "duration_s": 89.59567236600014,
+      "raw_frame_distribution_ms": {
+        "samples": 1416,
+        "dropped_samples": 0,
+        "p50": 39.2992805,
+        "p95": 43.591381999999996,
+        "p99": 46.040933,
+        "maximum": 59.323353000000004,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 39.36243973076923,
+          "maximum": 42.19626112500001,
+          "p95": 40.54344624
+        },
+        "wall_average_ms": {
+          "median": 39.42182159423828,
+          "maximum": 40.10218811035156,
+          "p95": 40.04960250854492
+        },
+        "wall_p95_ms": {
+          "median": 43.79069519042969,
+          "maximum": 44.94771957397461,
+          "p95": 44.66617202758789
+        },
+        "main_world_ms_per_frame": {
+          "median": 37.79469299316406,
+          "maximum": 40.60544967651367,
+          "p95": 38.88206481933594
+        },
+        "last_render_extract_ms": {
+          "median": 1.345506,
+          "maximum": 2.510706,
+          "p95": 1.541072
+        },
+        "last_render_schedule_ms": {
+          "median": 11.873485,
+          "maximum": 22.938308,
+          "p95": 21.914353
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 19.41550064086914,
+          "maximum": 20.94765281677246,
+          "p95": 20.713537216186523
+        },
+        "physics_ms_per_frame": {
+          "median": 8.037096977233887,
+          "maximum": 9.26751708984375,
+          "p95": 8.853780746459961
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.8696048259735107,
+          "maximum": 2.0050699710845947,
+          "p95": 1.9402333498001099
+        },
+        "physics_step_ms_per_frame": {
+          "median": 6.0031657218933105,
+          "maximum": 7.103102207183838,
+          "p95": 6.814008712768555
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.14518490433692932,
+          "maximum": 0.16871745884418488,
+          "p95": 0.16512370109558105
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1",
+      "summary_sha256": "1ae3202af54646c5a775239b4eee535afe1d724922389705429faf2e2b8d5ad9",
+      "actual_window_sha256": "0b25baa67d90dee9c945c4da1542faaa17058e72f5b89b7ad81e15d34614ea24"
+    },
+    {
+      "binary": "source04",
+      "repeat": 2,
+      "track": "metro",
+      "order_block": 3,
+      "duration_s": 53.748761560000275,
+      "raw_frame_distribution_ms": {
+        "samples": 1426,
+        "dropped_samples": 0,
+        "p50": 23.336793,
+        "p95": 26.413727,
+        "p99": 27.770474999999998,
+        "maximum": 52.673666000000004,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 23.15574932954545,
+          "maximum": 26.51518942105263,
+          "p95": 25.25562175
+        },
+        "wall_average_ms": {
+          "median": 23.10564136505127,
+          "maximum": 24.696678161621094,
+          "p95": 24.628652572631836
+        },
+        "wall_p95_ms": {
+          "median": 25.649808883666992,
+          "maximum": 28.00282859802246,
+          "p95": 28.00282859802246
+        },
+        "main_world_ms_per_frame": {
+          "median": 22.163719177246094,
+          "maximum": 25.428909301757812,
+          "p95": 24.23098373413086
+        },
+        "last_render_extract_ms": {
+          "median": 0.734383,
+          "maximum": 1.08061,
+          "p95": 0.916504
+        },
+        "last_render_schedule_ms": {
+          "median": 10.4368485,
+          "maximum": 15.191801,
+          "p95": 13.872844
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 5.138168096542358,
+          "maximum": 5.916923999786377,
+          "p95": 5.803174018859863
+        },
+        "physics_ms_per_frame": {
+          "median": 7.944835424423218,
+          "maximum": 9.788751602172852,
+          "p95": 9.511616706848145
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 3.059096932411194,
+          "maximum": 3.3103485107421875,
+          "p95": 3.290432929992676
+        },
+        "physics_step_ms_per_frame": {
+          "median": 4.448115110397339,
+          "maximum": 6.367806911468506,
+          "p95": 5.984836101531982
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.41899362206459045,
+          "maximum": 0.46108710765838623,
+          "p95": 0.46076568961143494
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1",
+      "summary_sha256": "3b7edc75b2c1ce861c280b4da1f2803da10e2f3c31f2441affc522e9047a2213",
+      "actual_window_sha256": "eabc9669b2982a286cb4a4af66548c644453bc1c5670e5f47987ea4ccbd1154b"
+    },
+    {
+      "binary": "source04",
+      "repeat": 2,
+      "track": "valley",
+      "order_block": 3,
+      "duration_s": 32.87364234400047,
+      "raw_frame_distribution_ms": {
+        "samples": 1430,
+        "dropped_samples": 0,
+        "p50": 13.3901815,
+        "p95": 15.221376,
+        "p99": 16.405991,
+        "maximum": 18.174529,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 13.354929519210526,
+          "maximum": 13.990196916666667,
+          "p95": 13.990196916666667
+        },
+        "wall_average_ms": {
+          "median": 13.365739822387695,
+          "maximum": 13.854232788085938,
+          "p95": 13.854232788085938
+        },
+        "wall_p95_ms": {
+          "median": 15.247074127197266,
+          "maximum": 15.773778915405273,
+          "p95": 15.773778915405273
+        },
+        "main_world_ms_per_frame": {
+          "median": 12.56117868423462,
+          "maximum": 13.098151206970215,
+          "p95": 13.098151206970215
+        },
+        "last_render_extract_ms": {
+          "median": 0.584368,
+          "maximum": 0.86085,
+          "p95": 0.86085
+        },
+        "last_render_schedule_ms": {
+          "median": 7.6865345000000005,
+          "maximum": 10.142097,
+          "p95": 10.142097
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.9683629274368286,
+          "maximum": 3.276156425476074,
+          "p95": 3.276156425476074
+        },
+        "physics_ms_per_frame": {
+          "median": 3.8714611530303955,
+          "maximum": 4.105395793914795,
+          "p95": 4.105395793914795
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.4391931295394897,
+          "maximum": 1.5765682458877563,
+          "p95": 1.5765682458877563
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.8332597613334656,
+          "maximum": 1.9783613681793213,
+          "p95": 1.9783613681793213
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6280038952827454,
+          "maximum": 0.6569748520851135,
+          "p95": 0.6569748520851135
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1",
+      "summary_sha256": "dd78b248e7bdc687698f2b503ef93e551dea48b3a6894c1a243b2b9ffd740be4",
+      "actual_window_sha256": "b741f9e64354930b937bb6561b3c6933a0fdf4d3b64ceb42266ca42d69991a69"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 2,
+      "track": "hills",
+      "order_block": 4,
+      "duration_s": 90.0807997310003,
+      "raw_frame_distribution_ms": {
+        "samples": 1431,
+        "dropped_samples": 0,
+        "p50": 38.684957,
+        "p95": 42.95979,
+        "p99": 44.779534000000005,
+        "maximum": 53.499832,
+        "stalls_over_50ms": 1,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 38.51168737037037,
+          "maximum": 41.02917256,
+          "p95": 40.08735248
+        },
+        "wall_average_ms": {
+          "median": 38.30698776245117,
+          "maximum": 39.62239074707031,
+          "p95": 39.619239807128906
+        },
+        "wall_p95_ms": {
+          "median": 42.703033447265625,
+          "maximum": 44.29325485229492,
+          "p95": 43.988433837890625
+        },
+        "main_world_ms_per_frame": {
+          "median": 37.15193557739258,
+          "maximum": 39.6246452331543,
+          "p95": 38.80570983886719
+        },
+        "last_render_extract_ms": {
+          "median": 1.088235,
+          "maximum": 1.398596,
+          "p95": 1.33108
+        },
+        "last_render_schedule_ms": {
+          "median": 11.062228,
+          "maximum": 25.783409,
+          "p95": 16.924881
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 8.921510696411133,
+          "maximum": 10.394495010375977,
+          "p95": 9.947613716125488
+        },
+        "physics_ms_per_frame": {
+          "median": 17.948301315307617,
+          "maximum": 20.151731491088867,
+          "p95": 20.031402587890625
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 13.22353744506836,
+          "maximum": 15.082120895385742,
+          "p95": 14.75020694732666
+        },
+        "physics_step_ms_per_frame": {
+          "median": 4.781876564025879,
+          "maximum": 7.046061038970947,
+          "p95": 6.365963459014893
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.14144262671470642,
+          "maximum": 0.18393129110336304,
+          "p95": 0.1764734834432602
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1",
+      "summary_sha256": "1d913a83cd6046e18bbbd3a6ee31c0f3e511dadf130adddb20649b26b7b2ac8a",
+      "actual_window_sha256": "2f6574efbcde82fcb57af369fa798b921137a0a824d29443f5f3b45f899f513b"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 2,
+      "track": "metro",
+      "order_block": 4,
+      "duration_s": 54.30634435700085,
+      "raw_frame_distribution_ms": {
+        "samples": 1395,
+        "dropped_samples": 0,
+        "p50": 23.657493000000002,
+        "p95": 27.070726,
+        "p99": 28.359767,
+        "maximum": 44.693193,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 23.617408383720928,
+          "maximum": 25.5440469,
+          "p95": 25.44427755
+        },
+        "wall_average_ms": {
+          "median": 23.723953247070312,
+          "maximum": 24.754152297973633,
+          "p95": 24.724021911621094
+        },
+        "wall_p95_ms": {
+          "median": 26.50336456298828,
+          "maximum": 27.92816925048828,
+          "p95": 27.734636306762695
+        },
+        "main_world_ms_per_frame": {
+          "median": 22.620420455932617,
+          "maximum": 24.489917755126953,
+          "p95": 24.392961502075195
+        },
+        "last_render_extract_ms": {
+          "median": 0.811488,
+          "maximum": 1.401521,
+          "p95": 0.94121
+        },
+        "last_render_schedule_ms": {
+          "median": 11.065559499999999,
+          "maximum": 14.318949,
+          "p95": 14.211337
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 5.108532428741455,
+          "maximum": 6.767233848571777,
+          "p95": 6.041314125061035
+        },
+        "physics_ms_per_frame": {
+          "median": 8.253426551818848,
+          "maximum": 9.938961029052734,
+          "p95": 9.905077934265137
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 3.2402461767196655,
+          "maximum": 3.5554676055908203,
+          "p95": 3.543994188308716
+        },
+        "physics_step_ms_per_frame": {
+          "median": 4.5747833251953125,
+          "maximum": 6.153481960296631,
+          "p95": 6.005579471588135
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.4092647433280945,
+          "maximum": 0.4389943480491638,
+          "p95": 0.4318207800388336
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1",
+      "summary_sha256": "b17530574894f2d28cf452fee9239a91972c0f06564c124b4f9ae04b791bdf7a",
+      "actual_window_sha256": "e8b7dd2526e1f818b1f56b36ac189f50cd4e1be5f1251ce8552f8df060a24be3"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 2,
+      "track": "valley",
+      "order_block": 4,
+      "duration_s": 32.37168752999969,
+      "raw_frame_distribution_ms": {
+        "samples": 1380,
+        "dropped_samples": 0,
+        "p50": 13.159794999999999,
+        "p95": 14.973452,
+        "p99": 15.804315999999998,
+        "maximum": 17.222238,
+        "stalls_over_50ms": 0,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 13.185836828947368,
+          "maximum": 13.597056878378378,
+          "p95": 13.597056878378378
+        },
+        "wall_average_ms": {
+          "median": 13.157402992248535,
+          "maximum": 13.357751846313477,
+          "p95": 13.357751846313477
+        },
+        "wall_p95_ms": {
+          "median": 15.178114891052246,
+          "maximum": 15.32470989227295,
+          "p95": 15.32470989227295
+        },
+        "main_world_ms_per_frame": {
+          "median": 12.40324592590332,
+          "maximum": 12.81959342956543,
+          "p95": 12.81959342956543
+        },
+        "last_render_extract_ms": {
+          "median": 0.601625,
+          "maximum": 0.656948,
+          "p95": 0.656948
+        },
+        "last_render_schedule_ms": {
+          "median": 7.920152,
+          "maximum": 9.010931,
+          "p95": 9.010931
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.859171152114868,
+          "maximum": 3.1544909477233887,
+          "p95": 3.1544909477233887
+        },
+        "physics_ms_per_frame": {
+          "median": 3.8870983123779297,
+          "maximum": 4.068980693817139,
+          "p95": 4.068980693817139
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.4802894592285156,
+          "maximum": 1.528732419013977,
+          "p95": 1.528732419013977
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.8167425394058228,
+          "maximum": 1.9596710205078125,
+          "p95": 1.9596710205078125
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6041162610054016,
+          "maximum": 0.6417493224143982,
+          "p95": 0.6417493224143982
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1",
+      "summary_sha256": "2994f01f9ea828a31dd27de7749d3741513f0b7bf8795a5f20c76c620388bcbb",
+      "actual_window_sha256": "b8cc02d40d1b8c432cb5fedf04148318df602259c872d1059eadfed26ddb5bb4"
+    },
+    {
+      "binary": "baseline",
+      "repeat": 2,
+      "track": "city",
+      "order_block": 4,
+      "duration_s": 73.5499254919996,
+      "raw_frame_distribution_ms": {
+        "samples": 1434,
+        "dropped_samples": 0,
+        "p50": 32.65495899999999,
+        "p95": 40.473882,
+        "p99": 44.238322,
+        "maximum": 90.53894,
+        "stalls_over_50ms": 7,
+        "stalls_over_100ms": 0
+      },
+      "budget_10ms_pass": false,
+      "window_distributions_ms": {
+        "window_wall_ms_per_frame": {
+          "median": 33.13131948387097,
+          "maximum": 41.69964075,
+          "p95": 38.63327261538461
+        },
+        "wall_average_ms": {
+          "median": 31.561260223388672,
+          "maximum": 37.24285125732422,
+          "p95": 36.564002990722656
+        },
+        "wall_p95_ms": {
+          "median": 37.46343994140625,
+          "maximum": 44.097660064697266,
+          "p95": 42.60646057128906
+        },
+        "main_world_ms_per_frame": {
+          "median": 29.23038673400879,
+          "maximum": 37.57700729370117,
+          "p95": 34.105709075927734
+        },
+        "last_render_extract_ms": {
+          "median": 3.642963,
+          "maximum": 6.034575,
+          "p95": 4.764681
+        },
+        "last_render_schedule_ms": {
+          "median": 15.256421,
+          "maximum": 21.736681,
+          "p95": 18.956601
+        },
+        "fixed_gameplay_ms_per_frame": {
+          "median": 2.9020166397094727,
+          "maximum": 3.3706257343292236,
+          "p95": 3.2164385318756104
+        },
+        "physics_ms_per_frame": {
+          "median": 3.8551485538482666,
+          "maximum": 9.5181245803833,
+          "p95": 5.375927448272705
+        },
+        "physics_sync_ms_per_frame": {
+          "median": 1.9088902473449707,
+          "maximum": 2.0927679538726807,
+          "p95": 2.042198419570923
+        },
+        "physics_step_ms_per_frame": {
+          "median": 1.3274552822113037,
+          "maximum": 6.813388824462891,
+          "p95": 2.675379514694214
+        },
+        "physics_writeback_ms_per_frame": {
+          "median": 0.6402804851531982,
+          "maximum": 0.690361499786377,
+          "p95": 0.6852012872695923
+        }
+      },
+      "requested_fixed_executor": "multi",
+      "fixed_steps_per_render_frame": 1.0,
+      "invalid_or_partial_lines": 0,
+      "folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-city-b2-continuation/native/city-1",
+      "summary_sha256": "ff9e6932c55d4d40c4b1131c6eb8c804d09c89aa6e4c6b525a74654e54d24984",
+      "actual_window_sha256": "9c56253974929dfe976d11d429392889f94ddfa336aa1d6acfbc3c2f9ff21cdf"
+    }
+  ],
+  "source04_all_four_maps_both_repeats_within10ms": false,
+  "controls": {
+    "frames": 1800,
+    "race_seed": 25,
+    "load_jobs": 2,
+    "fixed_executor": "multi",
+    "production_default_fixed_executor": "single",
+    "gpu_profile": false,
+    "actual_window": "1440x900 scale1 AutoNoVsync",
+    "source_order": "baseline1 -> source04_1 -> source04_2 -> baseline2 (last City interrupted) -> ONLY missing baseline2 City continuation",
+    "raw_skip_racing_frames": 180,
+    "cold_cache_certified": false
+  },
+  "limitations": [
+    "Short opening race, not full-route100FPS certification",
+    "Manual60Hz step per render plus multi executor differ from normal production single/real-wall cadence",
+    "Two repeated observations per binary/map; no formal confidence interval or sole-LOD attribution",
+    "Combined-source comparison includes documented non-LOD corrections",
+    "Original coordinator FAILED; final CityB2 separately continued after pidfd indexer stop, all originals retained",
+    "GPU timestamps disabled; missing GPU duration remains unknown"
+  ],
+  "continuation_after_sha256": "d92b03f552b5ee7187606b3fb2393920a379db91e7a2a6abf0fc5edf813ba9b5",
+  "original_failed_coordinator_after_sha256": "d07bc7513bfeb3a082e0d915da817fc51c8a1e5a0be21ae73d702ebf0dac7a38",
+  "all_receipts_sha256": "448f8becea6e4b16ff5d2e9d6197a23c78d51b8c99d2251209b5625c65a8e732"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 116, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 96, in main
+    reject('coefficient_slot7',lambda:valid_access('coefficient',ACTOR+0x1d0+16*7,4,False,7))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 90, in reject
+    raise GuardError('guard unexpectedly accepted:'+name)
+GuardError: guard unexpectedly accepted:coefficient_slot7

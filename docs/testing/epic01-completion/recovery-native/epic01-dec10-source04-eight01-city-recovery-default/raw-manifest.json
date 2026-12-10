@@ -1,0 +1,47 @@
+[
+  {
+    "path": "logs/panic-1796928139-83116.log",
+    "bytes": 8719,
+    "sha256": "22549cd9928440a21129c30f4cb2275abf8e5c8e5702d1bf25d1f83123917351"
+  },
+  {
+    "path": "logs/performance-83116.jsonl",
+    "bytes": 891080,
+    "sha256": "7b5246e3b23222f45f00ca452a4c9d0366e77236d8c59aca9bce09b7680e2140"
+  },
+  {
+    "path": "native.txt",
+    "bytes": 613423,
+    "sha256": "12f4b3e52195231f225122421559c2b9c57e5b1a1ad6ec1168333b5d83055e74"
+  },
+  {
+    "path": "screenshots/01-garage.png",
+    "bytes": 1419954,
+    "sha256": "071fcce1882b5408d373064e9b632e1686e76bb1835c4c5259fe733e9bee4e80"
+  },
+  {
+    "path": "screenshots/02-racing.png",
+    "bytes": 1132160,
+    "sha256": "6ff519046b4e021bc8159868a2d7757c0a51428f9388f7db4bd23b603b7e6e8d"
+  },
+  {
+    "path": "screenshots/03-crash.png",
+    "bytes": 1271586,
+    "sha256": "555e450c247fb1e298e090d5db25428f1efeeafb900eb682a19a40574563ab20"
+  },
+  {
+    "path": "screenshots/15-comfort-settings.png",
+    "bytes": 101224,
+    "sha256": "889e5eea5ab2b19fe9ef2cfca1f6e2f8c7e59c052d33512516db7e8cd938757c"
+  },
+  {
+    "path": "screenshots/16-steering-buildup.png",
+    "bytes": 1109467,
+    "sha256": "e8e96d923db7998abcd470a356e4f048bc39316a6a34e1d7c4e68c82adb226ec"
+  },
+  {
+    "path": "screenshots/17-held-steering.png",
+    "bytes": 1121971,
+    "sha256": "081f92decd338c2780edf321bde5fab7b60c66aa5437d7066faaa585ca0eaddf"
+  }
+]

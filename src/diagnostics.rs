@@ -1,6 +1,7 @@
 //! Bounded local diagnostics. No telemetry is transmitted.
 pub mod loading;
 mod perf;
+mod sync_profile;
 use crate::runtime::{SimSet, SimulationClock};
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
@@ -200,6 +201,8 @@ impl Plugin for RoadDiagnosticsPlugin {
                 FixedUpdate,
                 physics_begin
                     .after(SimSet::Gameplay)
+                    .after(crate::world_gen::hills::mounted::update)
+                    .after(crate::heavy_traffic::update)
                     .before(PhysicsSet::SyncBackend),
             )
             .add_systems(
@@ -222,6 +225,7 @@ impl Plugin for RoadDiagnosticsPlugin {
             )
             .add_systems(Update, frame);
         perf::install_render(app);
+        sync_profile::install(app);
         if std::env::var("ROADDASH_GPU_PROFILE").as_deref() == Ok("1") {
             app.add_plugins(bevy::render::diagnostic::RenderDiagnosticsPlugin);
         }
