@@ -1,5 +1,7 @@
 # All-map LOD and100FPS pass
 
+Current Source08 technical acceptance: AI-SHARED-SCAN-01 is verified by conservative grid/SDK/physical controls and1200identical native listed-state ticks, with11.97%fewerexact casts; this is no FPS claim. All13Linux software commands pass; native recovery remains7/8. Epic38/81original verified,43original plusPERF remain; all653IDs retained. [Acceptance/limits](source08-ai-shared-scan/ROOT_ACCEPTANCE.md), [exact software/native receipts](source08-ai-shared-scan/qualification/MANIFEST.json).
+
 Latest Source07 checkpoint: all required Linux checks pass; native recovery remains7/8. A matched Automatic/single Hills opening shows~40% lower median frame time from parallel mounted support (roughly14–18→26median-frame FPS); target100FPS/full-route acceptance stays open. [Exact qualification and failed-attempt history](source07-parallel-support/README.md), [paired production/GPU observations](ai-attribution/PRODUCTION_HILLS_REPORT.md). Original source06 and stress receipts below remain unchanged. No task closures.
 
 2026-12-10. Active requirement PERF-LOD-100-01 extends Epic01 at the user’s request. Original44 unfinished requirements remain open. No completion or100FPS result is claimed.

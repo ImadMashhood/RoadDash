@@ -1,5 +1,9 @@
 # Known issues and remaining acceptance
 
+2026-12-10 Source08 completes all Linux checks and the shared-scan technical gate; fresh native recovery remains7/8with City-default timeout. NaN/invalid grid certification is now guarded without changing valid certificates. Camera timing and Python process fixtures pass locally, but committed Windows CI is still required.100FPS/full-route, Hills census, reference, general recovery and unwaived human gates stay open.
+
+2026-12-10 Source08 guard and portable fixture corrections are applied for verification; full checks and Windows CI are pending. Existing f347 failures remain. Source07 measured frame gain is published as89572189, with all Linux software checks and7/8native recoveries;100FPS, City recovery and all unmet Epic gates stay open.
+
 2026-12-10 Source07 passes all Linux software checks across exact-source phases, but native City-default still times out and100FPS/full-route gates remain open. Actual default-clock Hills opening improves to~26median-frame FPS, well below target. Source07 shared occupancy can falsely certify NaN endpoints and panic on invalid/overflowed layouts; reviewed fail-closed guard remains private. Published f347 Windows CI fails camera cadence endpoint consistency and POSIX-only fake executable tests. Do not infer Windows or all-Epic acceptance from Linux passes.
 
 2026-12-10 Source07 parallel mounted-support integration is pending full main/native/performance qualification. Source06 has completed all required software checks, but native recovery remains7/8 with City-default timeout, and Hills fails its original census assertion after26 captures. The dormant City real-renderer experiment preserves collision/geometry identity while reducing live entities149624 to80840, but restoration times out at its declared180s cap and strict pixel parity fails; it is not integrated. No100FPS acceptance or requirement closure.

@@ -84,13 +84,19 @@ impl StaticOccupancy {
     }
 
     fn layout(bounds: Aabb3d) -> Option<(IVec2, usize, usize)> {
-        let base = Self::cell(bounds.min.into());
-        let size = Self::cell(bounds.max.into()) - base + IVec2::ONE;
-        if size.x <= 0 || size.y <= 0 {
+        if !bounds.min.is_finite() || !bounds.max.is_finite() || bounds.min.cmpgt(bounds.max).any()
+        {
             return None;
         }
-        let cells = (size.x as usize).checked_mul(size.y as usize)?;
-        (cells <= MAX_CELLS).then_some((base, size.x as usize, cells))
+        let base = Self::cell(bounds.min.into());
+        let maximum = Self::cell(bounds.max.into());
+        let width = maximum.x.checked_sub(base.x)?.checked_add(1)?;
+        let height = maximum.y.checked_sub(base.y)?.checked_add(1)?;
+        if width <= 0 || height <= 0 {
+            return None;
+        }
+        let cells = (width as usize).checked_mul(height as usize)?;
+        (cells <= MAX_CELLS).then_some((base, width as usize, cells))
     }
 
     fn reset(&mut self, bounds: Aabb3d) -> bool {
@@ -207,6 +213,9 @@ impl StaticOccupancy {
     }
 
     fn clear(&self, from: Vec3, to: Vec3) -> bool {
+        if !from.is_finite() || !to.is_finite() {
+            return false;
+        }
         let Some(bounds) = self.bounds else {
             return false;
         };
@@ -849,3 +858,7 @@ mod tests {
 #[cfg(test)]
 #[path = "ai_work/forecast_tests.rs"]
 mod forecast_tests;
+
+#[cfg(test)]
+#[path = "ai_work/shared_scan_finite_tests.rs"]
+mod shared_scan_finite_tests;

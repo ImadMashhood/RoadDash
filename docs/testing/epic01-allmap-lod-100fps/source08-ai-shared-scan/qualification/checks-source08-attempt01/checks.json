@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-10T22:33:14.408832+00:00",
+  "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+  "commands": [
+    {
+      "name": "camera-focus",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/camera-focus.txt",
+      "started_utc": "2026-12-10T22:33:14.514440+00:00",
+      "incremental": "1",
+      "pid": 210724,
+      "exit_code": 0,
+      "wall_seconds": 142.95782240699918,
+      "log_sha256": "f097326692de7a5100488d6c4d354b864b848da757febebe8c02b337a5f7a663"
+    },
+    {
+      "name": "guard-focus",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "ai_work::shared_scan_finite_tests::",
+        "--",
+        "--nocapture"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/guard-focus.txt",
+      "started_utc": "2026-12-10T22:35:37.694347+00:00",
+      "incremental": "1",
+      "pid": 212097,
+      "exit_code": 0,
+      "wall_seconds": 0.565984181001113,
+      "log_sha256": "3f1d0db507a0111e1136ae01c54682a8f070b3f8b53eb476a589d48b601cf10e"
+    },
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/fmt.txt",
+      "started_utc": "2026-12-10T22:35:38.499384+00:00",
+      "incremental": "1",
+      "pid": 212132,
+      "exit_code": 0,
+      "wall_seconds": 3.47246912799892,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/clippy.txt",
+      "started_utc": "2026-12-10T22:35:42.189033+00:00",
+      "incremental": "1",
+      "pid": 212173,
+      "exit_code": 0,
+      "wall_seconds": 13.611988110998936,
+      "log_sha256": "22f06273e3ff3969031276cdb70a86d8e431ffcb75bdc9a65475c04931b7dc34"
+    },
+    {
+      "name": "workspace",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/workspace.txt",
+      "started_utc": "2026-12-10T22:35:56.023785+00:00",
+      "incremental": "1",
+      "pid": 212354,
+      "exit_code": 0,
+      "wall_seconds": 425.56202404800206,
+      "log_sha256": "61eeaa35e99398f802f58ac162c87e9a52a28b616153d983ebfbbf89e352b602"
+    },
+    {
+      "name": "debug-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/debug-build.txt",
+      "started_utc": "2026-12-10T22:43:01.943441+00:00",
+      "incremental": "1",
+      "pid": 217578,
+      "exit_code": 0,
+      "wall_seconds": 32.32272895499773,
+      "log_sha256": "904630a3ebdc67f38042c8f3ccd2c4e68d4794378a936971cea59ea033834c4f"
+    },
+    {
+      "name": "offline-check",
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "offline",
+        "--all-targets"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/offline-check.txt",
+      "started_utc": "2026-12-10T22:43:34.530908+00:00",
+      "incremental": "1",
+      "pid": 218159,
+      "exit_code": 0,
+      "wall_seconds": 7.083746424999845,
+      "log_sha256": "06f8edc556a56b339a81376a5f73f190f93dbaeb850d15f3c605f44e0b8195c7"
+    },
+    {
+      "name": "offline-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "offline",
+        "--lib"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/offline-tests.txt",
+      "started_utc": "2026-12-10T22:43:41.862471+00:00",
+      "incremental": "1",
+      "pid": 218278,
+      "exit_code": 0,
+      "wall_seconds": 324.7413622080021,
+      "log_sha256": "72fc51f5df18e77764f107646fa561db683703daad158ca7116447033aa3d5fa"
+    },
+    {
+      "name": "audit",
+      "command": [
+        "python3",
+        "tools/audit.py"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/audit.txt",
+      "started_utc": "2026-12-10T22:49:06.838481+00:00",
+      "incremental": "1",
+      "pid": 227800,
+      "exit_code": 0,
+      "wall_seconds": 0.9680986169987591,
+      "log_sha256": "f99c30fd146c4a0caf783983ac37b25e3e93e7bf9bff527e007fa188d18f5c21"
+    },
+    {
+      "name": "python",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "test_audit",
+        "test_roadmap",
+        "test_world_inputs",
+        "test_racer_ai_checks",
+        "test_compare_reference_drive",
+        "test_performance_profiles"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/python.txt",
+      "started_utc": "2026-12-10T22:49:08.027598+00:00",
+      "incremental": "1",
+      "pid": 227820,
+      "exit_code": 0,
+      "wall_seconds": 3.020576119000907,
+      "log_sha256": "52fce4421c5a13cc0727443984b3747b49456b181bca0dc2cd7b035cd953d427"
+    },
+    {
+      "name": "tree-source-bake",
+      "command": [
+        "python3",
+        "tools/bake_hills_tree_lods.py",
+        "--check"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/tree-source-bake.txt",
+      "started_utc": "2026-12-10T22:49:11.247427+00:00",
+      "incremental": "1",
+      "pid": 227871,
+      "exit_code": 0,
+      "wall_seconds": 0.21556676700129174,
+      "log_sha256": "da86a3b70649194c8712fa7c5afd3b9915ef8bca502c3857e135f1ddad93ae7e"
+    },
+    {
+      "name": "aggressive-soak",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "vehicle::tests::ten_minute_aggressive_turning_soak_and_numeric_benchmarks",
+        "--",
+        "--ignored",
+        "--exact",
+        "--nocapture"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/aggressive-soak.txt",
+      "started_utc": "2026-12-10T22:49:11.667950+00:00",
+      "incremental": "1",
+      "pid": 227879,
+      "exit_code": 0,
+      "wall_seconds": 57.19047428400154,
+      "log_sha256": "850c62841e9f55cf3fd548021cf20123c893f2edc6a77e174f1515b93739203c"
+    },
+    {
+      "name": "release",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--target-dir",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/release.txt",
+      "started_utc": "2026-12-10T22:50:09.095262+00:00",
+      "incremental": "0",
+      "pid": 230480,
+      "exit_code": 0,
+      "wall_seconds": 0.6687034250026045,
+      "log_sha256": "058601355273cf5b5e04dac59bf04dc3b51f11799bc251a1c98373d587220dc6"
+    }
+  ],
+  "environment": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/temp",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "1",
+    "RUSTFLAGS": null,
+    "RAYON_NUM_THREADS": null,
+    "PYTHONPATH": "/home/imad/Documents/ChatGPT/RoadRash/tools"
+  },
+  "performance_claim": false,
+  "coordinator_pid": 210717,
+  "script_sha256": "f4eac62fcbe6305a6f82e0ba66eaa2c24686bb26c5f3a0a37b88cc23f14d407d",
+  "received_signals": [],
+  "finished_utc": "2026-12-10T22:50:09.887368+00:00"
+}

@@ -1,6 +1,6 @@
 # ROAD / DASH
 
-Epic 01 checkpoint: 37/81 original requirements verified; 44 original requirements plus PERF-LOD-100-01 remain open. Source07 passes all required Linux software checks (843 application, 810 offline, 270 core, 74 content, 36 Python). Native recovery remains 7/8, with City-default timeout. Matched Hills opening median-frame equivalents improve roughly14–18 FPS to26 FPS;100 FPS/full-route acceptance remains open. Published f347 Windows CI fails the camera-cadence fixture and POSIX fake-process protocol tests; fixes are pending. Hills far LOD and approved camera visual feedback remain recorded. [Latest qualification](docs/testing/epic01-allmap-lod-100fps/source07-parallel-support/README.md), [all-map evidence](docs/testing/epic01-allmap-lod-100fps/REPORT.md).
+Epic 01 checkpoint: 38/81 original requirements verified; 43 original plus PERF-LOD-100-01 remain open (44 active requirements). AI-SHARED-SCAN-01 passes current Source08 geometry/physical/native controls with12% fewer casts and1200 matching ticks. Source08 passes all required Linux software checks (847application/814offline/270core/74content/36Python). Source07 Hills opening median-frame equivalents improve14–18→26FPS;100FPS/full-route acceptance is unmet. Fresh Source08 recovery remains7/8with the original City-default timeout. Windows fixture corrections need new committed CI. [Current scoped acceptance](docs/testing/epic01-allmap-lod-100fps/source08-ai-shared-scan/ROOT_ACCEPTANCE.md), [measured Hills result](docs/testing/epic01-allmap-lod-100fps/source07-parallel-support/production-cadence/README.md).
 
 A native Rust + Bevy motorcycle combat racer. Race a 10 km interval of the preserved 12 km farm-to-city Metropolis map, with one split and rejoin against fourteen rivals, dodge two-way traffic, throw punches and kicks, and fight for a clean pass. Player nitrous and default police deployment are temporarily disabled. Crashes separate the rider into a jointed Rapier ragdoll and a tumbling motorcycle, using measured approach velocity and gravity.
 
@@ -207,9 +207,9 @@ This is an arcade prototype, not a finished commercial remake. Native riding now
 
 ## Development roadmap — completed first, remaining work in order
 
-**299 verified tasks complete; 354 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
+**300 verified tasks complete; 353 tasks remain open.** Completed work is folded below. Open requirements retain their stable IDs and acceptance checks.
 
-**Current Epic01 checkpoint (2026-12-04 UTC):**31/81 original requirements verified plus two separate regression corrections;50 original requirements remain. Publishedf734bb15 now has all ten Linux/Windows CI jobs successful. Publishedf734bb15/e07d178a software checks pass786 application/753 offline tests (four ignored each),235 core (one ignored),74 content/22 Python and all required formatting, strict Clippy, debug/release builds, offline compilation and audit. Its source/binary are separately fenced. Observer source3c21493c passes focused checks; final camera-ordering source5d18dc59 is undergoing full checks, with native verification pending. HILLS-VERGE-ESCAPE-01 now passes its strict current-world native reconstruction. Cow near60 passes; both distinct Cow impact cases remain failed. This closure follows actual native evidence, not software passes. Human, animal-contact, matched-performance and other unmet gates remain open. [Current evidence, exact receipts and historical limits](docs/testing/epic01-completion/REPORT.md).
+**Historical Epic01 checkpoint (2026-12-04 UTC):**31/81 original requirements verified plus two separate regression corrections;50 original requirements remain. Publishedf734bb15 now has all ten Linux/Windows CI jobs successful. Publishedf734bb15/e07d178a software checks pass786 application/753 offline tests (four ignored each),235 core (one ignored),74 content/22 Python and all required formatting, strict Clippy, debug/release builds, offline compilation and audit. Its source/binary are separately fenced. Observer source3c21493c passes focused checks; final camera-ordering source5d18dc59 is undergoing full checks, with native verification pending. HILLS-VERGE-ESCAPE-01 now passes its strict current-world native reconstruction. Cow near60 passes; both distinct Cow impact cases remain failed. This closure follows actual native evidence, not software passes. Human, animal-contact, matched-performance and other unmet gates remain open. [Current evidence, exact receipts and historical limits](docs/testing/epic01-completion/REPORT.md).
 
 [RoadDash project](https://github.com/users/ImadMashhood/projects/2) · [Current TODO and execution order](TODO.md) · [GitHub tracking index](docs/roadmap/GITHUB_TRACKING.json) — 16 phase epics plus 2 verified correction tickets
 
@@ -231,8 +231,8 @@ This runtime pins **Rust 1.97.1, Bevy 0.20.1, bevy_rapier3d 0.37.0 and built-in 
 
 | Part | Work | Status |
 | --- | --- | --- |
-| [00](#part-00) | Completed and verified foundations | 299 verified complete |
-| [01](#part-01) | Remaining handling, crash response and runtime corrections | 45 open |
+| [00](#part-00) | Completed and verified foundations | 300 verified complete |
+| [01](#part-01) | Remaining handling, crash response and runtime corrections | 44 open |
 | [02](#part-02) | Animation A — reference study, labeled keyframes and pose approval | 16 open |
 | [03](#part-03) | Animation B — interpolation, terrain locomotion and active recovery | 32 open |
 | [04](#part-04) | World A — facade study, original textures and procedural buildings | 34 open |
@@ -265,6 +265,8 @@ The remaining checklist is grouped by the next decision or deliverable:
 
 <details>
 <summary>Epic 01 verified core corrections</summary>
+
+- [x] **AI-SHARED-SCAN-01** Share static obstacle discovery across the race field. Reason: the busy Hills forecast makes hundreds of obstacle sweeps per fixed tick; part: 01; dependencies: RFU-AI-01 and PERF-08; acceptance: one shared discovery scan per active tick with conservative clearance and fewer exact casts; verification: geometry, physical queue and native matched reports. [Evidence](docs/testing/shared-rival-obstacles/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198). Verified: current Source08 exact-grid/SDK and physical queue controls plus both original native validators pass; all1200 listed-state hashes/records match, exactly1200shared scans replace89236of745681SDKcasts (11.97%) with unchanged planner work. No CPU/FPS or full-race claim from concurrent timings. [Root technical acceptance](docs/testing/epic01-allmap-lod-100fps/source08-ai-shared-scan/ROOT_ACCEPTANCE.md).
 
 - [x] **AI-METRO-01** Share approved Hills rival traffic flow with Metropolis. Reason: user explicitly wants the same racing AI on both modern courses; part:01; dependencies: AI-HILLS-01/02, route-relative geometry and real car colliders; acceptance: identical local horizon, physical-gap/centre/sidewalk selection and ordered search, actual car bounds, physical two-car encounters at city entry/dense city, split-aware native race/recovery and existing regressions; verification: [Metropolis race-flow evidence](docs/testing/metropolis-race-flow/REPORT.md). Verified: current c801/d49 common-policy/actual-car bounds and3250m/10000m two-car physical controls pass; both original unteleported Metro routes pass official retained finish/solid stopped run-out with zero exceptional rescues, alongside all eight current map/rig recoveries and all ten check13 commands. Long sampled rival stops and adverse recovery views remain preserved under separate AI/queue/balance gates; no all15-finish, human difficulty/combat or matched-performance claim. [Root scoped technical acceptance](docs/testing/epic01-completion/metro-flow-c801/ROOT_ACCEPTANCE.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
@@ -906,7 +908,7 @@ Historical note: P06-022 records the earlier verified clearance-jump request. Th
 ### Part 01 — Remaining handling, crash response and runtime corrections
 
 <details open>
-<summary>45 remaining requirements — expand checklist</summary>
+<summary>44 remaining requirements — expand checklist</summary>
 
 [Initial Epic 01 five-agent correction pass](docs/testing/epic01-2026-12-02/REPORT.md) fixed nearby combat target continuity, bodyless-terrain recovery support, mounted NPC contact/respawn lifecycle and stale remount input after settings. Its [81-requirement inspection](docs/testing/epic01-2026-12-02/VERIFICATION.md) is historical: no requirements were completed by that inspection. The continued implementation below owns current acceptance evidence.
 
@@ -923,7 +925,6 @@ Historical D0/c801 acceptance checkpoint: [continued Epic 01 implementation](doc
 
 
 
-- [ ] **AI-SHARED-SCAN-01** Share static obstacle discovery across the race field. Reason: the busy Hills forecast makes hundreds of obstacle sweeps per fixed tick; part: 01; dependencies: RFU-AI-01 and PERF-08; acceptance: one shared discovery scan per active tick with conservative clearance and fewer exact casts; verification: geometry, physical queue and native matched reports. [Evidence](docs/testing/shared-rival-obstacles/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).
 
 
 - [ ] **AI-HARD-01** Preserve the former Normal rival pace as Medium and offer a faster Hard. Reason: Medium race ended with a 16-second lead; part: 01; dependencies: AI-NORMAL-01 and normal race controls; acceptance: saved preference migration and a competitive Hard field; verification: settings, 175 km/h drive ceiling, bounded corner and matched human finish tests. [Hard speed and combat](docs/testing/hard-ai-combat/REPORT.md). [Evidence](docs/testing/race-performance-hard-world/REPORT.md). [Ticket #198](https://github.com/ImadMashhood/RoadDash/issues/198).

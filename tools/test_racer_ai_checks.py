@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise native receipt gates using isolated fake processes, never the game."""
+"""Exercise the real receipt validator in an isolated child, never the game."""
 import json
 from pathlib import Path
 import shutil
@@ -17,11 +17,27 @@ class ReceiptGateTests(unittest.TestCase):
             runner = root / 'tools/run_racer_ai_checks.py'
             shutil.copy2(Path(__file__).with_name('run_racer_ai_checks.py'), runner)
             binary = root / 'fake_game'
-            binary.write_text('#!' + sys.executable + '\nfrom pathlib import Path\n'
-                              + ('Path("screenshots").mkdir()\nPath("screenshots/racer-ai.json").write_text('
-                                 + repr(json.dumps(report)) + ')\n' if report is not None else ''))
-            binary.chmod(0o755)
-            command = [sys.executable, str(runner), '--binary', str(binary),
+            binary.write_text('Isolated test identity; never executed.\n')
+            child = root / 'fixture_child.py'
+            child.write_text(
+                'import json, runpy, subprocess, sys\n'
+                'from pathlib import Path\n'
+                'from unittest.mock import patch\n'
+                + f'expected_binary = {str(binary.resolve())!r}\n'
+                + f'report = {report!r}\n'
+                + 'def fake_game(command, **kwargs):\n'
+                '    assert command[0] == expected_binary, command\n'
+                '    assert command[1] in ("--racer-ai-survey", "--smoke-test"), command\n'
+                '    folder = Path(kwargs["cwd"])\n'
+                '    if report is not None:\n'
+                '        (folder / "screenshots").mkdir()\n'
+                '        (folder / "screenshots/racer-ai.json").write_text(json.dumps(report))\n'
+                '    return subprocess.CompletedProcess(command, 0)\n'
+                'sys.argv = sys.argv[1:]\n'
+                'with patch("subprocess.run", side_effect=fake_game):\n'
+                '    runpy.run_path(sys.argv[0], run_name="__main__")\n'
+            )
+            command = [sys.executable, str(child), str(runner), '--binary', str(binary),
                        '--case', case, '--frames', '180']
             if authority:
                 command += ['--authority-ticks', '180']
@@ -30,8 +46,9 @@ class ReceiptGateTests(unittest.TestCase):
             if timing:
                 command.append('--timing-lines')
             result = subprocess.run(command, capture_output=True, text=True, check=False)
-            receipt = next(root.glob('docs/testing/issue26-racer-ai/*/receipt.json'))
-            return result.returncode, json.loads(receipt.read_text())
+            receipts = list(root.glob('docs/testing/issue26-racer-ai/*/receipt.json'))
+            self.assertEqual(len(receipts), 1, (result.returncode, result.stdout, result.stderr))
+            return result.returncode, json.loads(receipts[0].read_text())
 
     def test_clean_process_exit_without_survey_is_not_a_pass(self):
         code, receipt = self.run_fixture()

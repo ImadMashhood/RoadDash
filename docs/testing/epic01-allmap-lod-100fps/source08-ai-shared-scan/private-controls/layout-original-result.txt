@@ -1,0 +1,11 @@
+layout nan accepted
+
+thread 'main' (183143) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/i32/ivec2.rs:1257:26:
+attempt to subtract with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+layout infinity PANIC
+
+thread 'main' (183143) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/i32/ivec2.rs:1257:26:
+attempt to subtract with overflow
+layout huge_finite PANIC
+layout reversed_y accepted

@@ -13,13 +13,13 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 299,
-    "open_requirements": 354,
+    "verified_complete": 300,
+    "open_requirements": 353,
     "work_packages": 16,
     "phase_epics": 16,
     "blocking_bug_tickets": 0,
     "consolidated_issues": 141,
-    "completed_in_epic01_pass": 39
+    "completed_in_epic01_pass": 40
   },
   "work_packages": [
     {
@@ -28,7 +28,6 @@
       "task_ids": [
         "PERF-LOD-100-01",
         "CROSS-IMPACT-01",
-        "AI-SHARED-SCAN-01",
         "AI-HARD-01",
         "FEEL-DOWNED-01",
         "PERF-START-01",
@@ -119,6 +118,7 @@
         "Execution": "Now"
       },
       "completed_task_ids": [
+        "AI-SHARED-SCAN-01",
         "ARCH-001",
         "ARCH-002",
         "ARCH-003",
@@ -893,11 +893,6 @@
       "package_key": "epic/01"
     },
     "AI-QUEUE-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "AI-SHARED-SCAN-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -6489,6 +6484,13 @@
       "package_key": "epic/01",
       "completed_date": "2026-12-04",
       "evidence": "docs/testing/epic01-completion/metro-flow-c801/ROOT_ACCEPTANCE.md"
+    },
+    "AI-SHARED-SCAN-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-10",
+      "evidence": "docs/testing/epic01-allmap-lod-100fps/source08-ai-shared-scan/ROOT_ACCEPTANCE.md"
     }
   },
   "completed_work_packages": [
