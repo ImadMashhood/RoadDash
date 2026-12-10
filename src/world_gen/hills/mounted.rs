@@ -661,6 +661,53 @@ pub fn spawn(
     }
     queue_standing_identity_skin(commands, standing_roots);
 }
+/// Same-tick immutable inputs, captured in the original ECS iteration order.
+struct HeightRequest {
+    index: usize,
+    elapsed: f32,
+    base: Transform,
+    support: std::sync::Arc<super::mounted_support::MountedSupport>,
+    entity: Entity,
+    teleport: bool,
+}
+
+fn support_heights(
+    requests: &[HeightRequest],
+    pool: Option<&bevy::tasks::TaskPool>,
+) -> Vec<Result<f32, super::mounted_support::Error>> {
+    // Headless Apps may have no initialized ComputeTaskPool. Empty/single
+    // batches also have no independent work to distribute.
+    let Some(pool) = pool.filter(|_| requests.len() > 1) else {
+        return requests
+            .iter()
+            .map(|request| {
+                request
+                    .support
+                    .height(request.index, request.elapsed, request.base)
+            })
+            .collect();
+    };
+    let mut completed = pool.scope(|scope| {
+        for (order, request) in requests.iter().enumerate() {
+            let (index, elapsed, base, support) = (
+                request.index,
+                request.elapsed,
+                request.base,
+                &request.support,
+            );
+            // Only immutable support arithmetic executes on workers. Track,
+            // terrain TLS, phase clocks, ECS and Commands remain on the caller.
+            scope.spawn(async move { (order, support.height(index, elapsed, base)) });
+        }
+    });
+    completed.sort_unstable_by_key(|(order, _)| *order);
+    completed.into_iter().map(|(_, height)| height).collect()
+}
+
+#[cfg(test)]
+#[derive(Resource)]
+pub(crate) struct HeightPoolOverride(Option<std::sync::Arc<bevy::tasks::TaskPool>>);
+
 /// Schedule in FixedUpdate after Gameplay and before PhysicsSet::SyncBackend.
 /// This also runs for guests, whose race elapsed is supplied by host snapshots.
 #[allow(clippy::too_many_arguments)]
@@ -677,6 +724,7 @@ pub(crate) fn update(
     mut support: Local<super::terrain_cache::RuntimeCache>,
     coverage: Option<Res<super::mounted_support::Coverage>>,
     mut invalid_support: Local<bool>,
+    #[cfg(test)] height_pool_override: Option<Res<HeightPoolOverride>>,
 ) {
     if *invalid_support || coverage.as_ref().is_some_and(|coverage| !coverage.passed) {
         return;
@@ -699,8 +747,14 @@ pub(crate) fn update(
     // path phase is part of the protocol. A local delay must not drift peers.
     let offline = online.as_ref().is_none_or(|online| online.lobby.is_none());
     let mut failed = [false; COUNT];
-    support.sample(&track, track.is_changed(), || {
-        for (entity, mut mounted, npc, mut transform) in &mut roots {
+    let pool = bevy::tasks::ComputeTaskPool::try_get().map(|pool| &**pool);
+    #[cfg(test)]
+    let pool = height_pool_override
+        .as_ref()
+        .map_or(pool, |override_| override_.0.as_deref());
+    let requests = support.sample(&track, track.is_changed(), || {
+        let mut requests = Vec::with_capacity(COUNT);
+        for (entity, mut mounted, npc, _) in &mut roots {
             let restarted = race.elapsed < mounted.last_elapsed;
             let resumed_online = !offline && mounted.phase_delay > 0.;
             if restarted || !offline {
@@ -712,25 +766,45 @@ pub(crate) fn update(
             if !npc.active() {
                 continue;
             }
-            let next = match pose_with_support(
-                &track,
-                mounted.index,
-                race.elapsed - mounted.phase_delay,
-                &mounted.support,
-            ) {
-                Ok(next) => next,
-                Err(error) => {
-                    failed[mounted.index] = true;
-                    error!("mounted support failed for {}: {error:?}", mounted.index);
-                    continue;
-                }
+            let elapsed = race.elapsed - mounted.phase_delay;
+            // pose_with_support validates these before its Track lookup.
+            // height performs the identical validation before any query.
+            let base = if mounted.index < COUNT && elapsed.is_finite() {
+                pose(&track, mounted.index, elapsed)
+            } else {
+                Transform::IDENTITY
             };
-            if restarted || resumed_online {
-                crate::environment::teleport_kinematic(&mut commands, entity, next);
+            requests.push(HeightRequest {
+                index: mounted.index,
+                elapsed,
+                base,
+                support: mounted.support.clone(),
+                entity,
+                teleport: restarted || resumed_online,
+            });
+        }
+        requests
+    });
+    let heights = support_heights(&requests, pool);
+    for (request, height) in requests.iter().zip(heights) {
+        let next = match height {
+            Ok(height) => Transform {
+                translation: request.base.translation.with_y(height),
+                ..request.base
+            },
+            Err(error) => {
+                failed[request.index] = true;
+                error!("mounted support failed for {}: {error:?}", request.index);
+                continue;
+            }
+        };
+        if let Ok((_, _, _, mut transform)) = roots.get_mut(request.entity) {
+            if request.teleport {
+                crate::environment::teleport_kinematic(&mut commands, request.entity, next);
             }
             *transform = next;
         }
-    });
+    }
     let mut delays = [0.; COUNT];
     for (_, mounted, _, _) in &roots {
         delays[mounted.index] = mounted.phase_delay;
@@ -1497,3 +1571,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "mounted_parallel_tests.rs"]
+mod parallel_tests;

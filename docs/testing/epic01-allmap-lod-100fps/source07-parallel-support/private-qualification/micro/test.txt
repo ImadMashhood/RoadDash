@@ -1,0 +1,9 @@
+
+running 1 test
+test world_gen::hills::mounted::parallel_tests::actual_eleven_actor_height_work_microbenchmark ... PARALLEL_HEIGHT_MICRO {"actors_per_frame":11,"checksum":4879367645750910420,"frame_gain_claim":false,"frames":10,"kernel":"Source06StageD","parallel_ns":37012307,"quiet_cpu":false,"repeat":0,"scope":"support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics","serial_ns":96095189,"workers":4}
+PARALLEL_HEIGHT_MICRO {"actors_per_frame":11,"checksum":4879367645750910420,"frame_gain_claim":false,"frames":10,"kernel":"Source06StageD","parallel_ns":34122984,"quiet_cpu":false,"repeat":1,"scope":"support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics","serial_ns":107215034,"workers":4}
+PARALLEL_HEIGHT_MICRO {"actors_per_frame":11,"checksum":4879367645750910420,"frame_gain_claim":false,"frames":10,"kernel":"Source06StageD","parallel_ns":34903263,"quiet_cpu":false,"repeat":2,"scope":"support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics","serial_ns":100990103,"workers":4}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 847 filtered out; finished in 9.57s
+

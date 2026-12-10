@@ -1,0 +1,7 @@
+
+running 1 test
+test world_gen::hills::mounted::parallel_tests::actual_110_heights_and_221760_witnesses_match_with_zero_one_and_four_workers ... PARALLEL_ACTUAL {"frame_gain_claim":false,"height_executor_comparisons":440,"height_results":110,"kernel":"currentSource06StageD","serial_fallback":true,"witnesses":221760,"worker_counts":[0,1,4]}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 847 filtered out; finished in 8.68s
+

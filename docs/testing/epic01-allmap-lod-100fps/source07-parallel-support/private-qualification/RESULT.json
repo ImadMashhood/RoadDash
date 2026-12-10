@@ -1,0 +1,117 @@
+{
+  "status": "PASS_all_selected_controls_and_declared_nonquiet_micro",
+  "results": [
+    {
+      "label": "actual",
+      "start": 1796934207.2979596,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted::parallel_tests::actual_110_heights_and_221760_witnesses_match_with_zero_one_and_four_workers",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 11.609170913696289,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    },
+    {
+      "label": "mixed-errors",
+      "start": 1796934222.6754267,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted::parallel_tests::mixed_errors_and_fresh_inputs_keep_original_request_order",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 11.21156120300293,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    },
+    {
+      "label": "eleven-ecs",
+      "start": 1796934237.3305118,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted::parallel_tests::eleven_actor_ecs_matches_serial_across_inactive_pause_online_restart_and_fault_latch",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 12.117008924484253,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    },
+    {
+      "label": "original-mounted",
+      "start": 1796934252.9021573,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted::tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 112.7038242816925,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    },
+    {
+      "label": "original-reference-corpus",
+      "start": 1796934369.495915,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted_support::precompute_tests::actual_ground_pose_corpus_preserves_every_winner_deficit_and_height_bit",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 13.224076986312866,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    },
+    {
+      "label": "micro",
+      "start": 1796934386.52421,
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+        "world_gen::hills::mounted::parallel_tests::actual_eleven_actor_height_work_microbenchmark",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+      "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+      "scope": "functional ordeclarednonquiet pureheight; noFPS",
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 12.788801670074463,
+      "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+    }
+  ],
+  "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+  "binary_sha256": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+  "Root_main_write": false,
+  "quietCPU_or_frame_gain_claim": false
+}

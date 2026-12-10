@@ -1,5 +1,7 @@
 # All-map LOD and100FPS pass
 
+Latest Source07 checkpoint: all required Linux checks pass; native recovery remains7/8. A matched Automatic/single Hills opening shows~40% lower median frame time from parallel mounted support (roughly14–18→26median-frame FPS); target100FPS/full-route acceptance stays open. [Exact qualification and failed-attempt history](source07-parallel-support/README.md), [paired production/GPU observations](ai-attribution/PRODUCTION_HILLS_REPORT.md). Original source06 and stress receipts below remain unchanged. No task closures.
+
 2026-12-10. Active requirement PERF-LOD-100-01 extends Epic01 at the user’s request. Original44 unfinished requirements remain open. No completion or100FPS result is claimed.
 
 Latest integrated checkpoint is Source06: all required software checks pass across exact-source phases (840application/807offline/270core/74content/36Python), including the corrected actual600-second soak. Eight native recoveries finish7PASS/1FAIL; City default remains blocked. The26capture Hills survey also fails its original census gate, with9images reviewed. [Complete current receipt and preserved failures](source06-qualification/README.md), [Hills images and limits](hills-source06-visual/REPORT.md). Subsequent parallel-height, guarded-kernel, dormant-City and bounded-recovery experiments remain private; their component passes are not gameplay FPS or Epic completion.

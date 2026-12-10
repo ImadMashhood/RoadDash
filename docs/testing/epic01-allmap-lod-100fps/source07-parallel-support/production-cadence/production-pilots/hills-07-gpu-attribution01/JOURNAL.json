@@ -1,0 +1,223 @@
+{
+  "status": "RECORDED_ALL_DIAGNOSTIC_CASES",
+  "plan_sha256": "babccf05d9e1be481a52ef51ddde788270c9ec4d892aa49b4d9096d83640667e",
+  "cases": [
+    {
+      "label": "07-gpu",
+      "source": "source07",
+      "environment": {
+        "ROADDASH_TRACK": "hills",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_FIXED_EXECUTOR": "single",
+        "ROADDASH_LOAD_JOBS": "2",
+        "ROADDASH_TERRAIN_CACHE": "1",
+        "ROADDASH_AI_SURVEY_TIMING": "1",
+        "ROADDASH_AI_SURVEY_ROUTE": "0",
+        "ROADDASH_AI_SURVEY_FRAMES": "1800",
+        "ROADDASH_GPU_PROFILE": "1",
+        "ROADDASH_PRODUCTION_TRACE": "0",
+        "ROADDASH_RAW_FRAMES": "1",
+        "ROADDASH_LOAD_PROFILE": "1",
+        "ROADDASH_HILLS_PERF": "1",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/production-pilots/hills-07-gpu-attribution01/07-gpu/logs",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/production-pilots/hills-07-gpu-attribution01/07-gpu/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/production-pilots/hills-07-gpu-attribution01/07-gpu/settings.json",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_UNCAPPED_RECEIPT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/production-pilots/hills-07-gpu-attribution01/07-gpu/window.json",
+        "ROADDASH_PRODUCTION_RECEIPT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/production-pilots/hills-07-gpu-attribution01/07-gpu/production.json"
+      },
+      "binary_sha256": "f9b065e7d95d01c19d94496e6e8101653babdbb789d26e52b07c27f57f1daaa0",
+      "status": "RECORDED_DIAGNOSTIC",
+      "owned_pgid": 191481,
+      "native_exit": 0,
+      "analysis": {
+        "status": "RECORDED_DIAGNOSTIC_NOT_ACCEPTANCE",
+        "selection": "AfteractualCPUadmission, targetfirst600activefixedticks; entirecrossingrenderincluded",
+        "all_raw_frames_retained": 1506,
+        "selected_render_frames": 239,
+        "target_active_ticks": 600,
+        "actual_active_ticks": 601,
+        "active_tick_overshoot": 1,
+        "raw_frame_ms": {
+          "p50": 37.378987,
+          "p95": 66.528761,
+          "p99": 75.209939,
+          "max": 77.705357
+        },
+        "fixed_ticks_per_render_histogram": {
+          "1": 19,
+          "2": 132,
+          "3": 42,
+          "4": 38,
+          "5": 8
+        },
+        "last_clocks": {
+          "active_fixed_minus_wall_s": -0.038702612999999886,
+          "active_tick": 964,
+          "active_ticks_this_render": 4,
+          "fixed_elapsed_s": 20.133333736,
+          "fixed_overstep_s": 0.003445622,
+          "frame": 902,
+          "material_tangent_queues_ready": true,
+          "phase": "Racing",
+          "race_elapsed_delta_s": 10.01664113998413,
+          "race_elapsed_s": 13.066638946533203,
+          "race_minus_active_fixed_s": -2.5727015868781677e-05,
+          "race_minus_wall_s": -0.03872834001586867,
+          "real_delta_s": 0.063078136,
+          "real_elapsed_s": 21.265203706,
+          "tick": 1208,
+          "ticks_this_render": 4,
+          "virtual_delta_s": 0.063078136,
+          "virtual_elapsed_s": 20.136779358,
+          "wall_frame_ms": 65.37925999999999,
+          "wall_since_admission_s": 10.05536948
+        },
+        "admission": {
+          "active_tick": 363,
+          "fixed_elapsed": 10.116666869,
+          "fixed_step_seconds": 0.016666667,
+          "frame": 663,
+          "race_elapsed": 3.0499978065490723,
+          "readiness": "CPU initial scene instances/dependencies and material/tangent queues; prepared GPU/per-draw readiness UNKNOWN",
+          "real_elapsed": 11.247419188,
+          "scene_roots": 2816,
+          "tick": 607,
+          "virtual_elapsed": 10.11899484,
+          "virtual_max_delta_seconds": 0.25,
+          "warm_racing_fixed_ticks": 180
+        },
+        "CPU_window_attribution": {
+          "scope": "1secondloggingwindowENDPOINTSwithinselectedtickinterval; firstmaystraddleadmission, notexactperframeattribution; neverclaimpureAIorGPU",
+          "windows": 10,
+          "steps": 612,
+          "drive_adapter_ms_per_step": 2.0731457794117647,
+          "static_forecast_ms_per_step": 1.582609433006536,
+          "nested_shared_scan_ms_per_step": 0.0927398725490196,
+          "exact_casts_per_step": 580.4624183006536,
+          "drive_adapter_share_main_percent": 12.884297791884666,
+          "fixed_gameplay_ms_per_step": 7.2234689675125425,
+          "physics_ms_per_step": 4.607520434591505,
+          "work": {
+            "drive_ms": 1268.765217,
+            "forecast_cache_hits": 0,
+            "forecast_samples": 391329,
+            "immediate_replans": 390,
+            "plan_reuses": 6713,
+            "plan_searches": 2467,
+            "preliminary_searches": 2467,
+            "shared_clear_segments": 35114,
+            "shared_scan_ms": 56.75680199999999,
+            "shared_scans": 612,
+            "static_blocked_cache_hits": 0,
+            "static_cache_hits": 3329,
+            "static_casts": 355243,
+            "static_ms": 968.556973,
+            "static_requests": 18012
+          }
+        },
+        "renderer_GPU_duration": "UNKNOWNprimary_GPUprofile0; separatelylabelledGPUcasewillnotbepooled",
+        "full_route_status": "INCOMPLETE",
+        "survey_timing_required": true,
+        "survey_timing_complete": false,
+        "native_functional_exit_separate": true,
+        "no_fullrace_or100FPS_acceptance_claim": true
+      },
+      "cleanup": {
+        "owned_pgid": 191481,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_remaining": false
+      },
+      "wall_seconds": 73.69815332800135,
+      "pins_after": {
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/launcher.rs": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/run_hills_production_pilot.py": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/compile-source06-attempt01/road-dash-production": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/GRAPH.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/libroad_dash-2728bab4e4ad1884.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/libroad_dash-2728bab4e4ad1884.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/librr_core-10d1c070ddf0bd61.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/librr_core-10d1c070ddf0bd61.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/librr_content-0d0693838e8059fb.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/deps/librr_content-0d0693838e8059fb.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source06/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/deps/libbevy-d2d86f32d8e5d87d.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/.fingerprint/bevy-d2d86f32d8e5d87d/lib-bevy": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/.fingerprint/bevy-d2d86f32d8e5d87d/lib-bevy.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/deps/libserde_json-4e27a49c22369bae.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/.fingerprint/serde_json-4e27a49c22369bae/lib-serde_json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/.fingerprint/serde_json-4e27a49c22369bae/lib-serde_json.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/compile-source07-attempt01/road-dash-production": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/GRAPH.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/libroad_dash-2728bab4e4ad1884.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/libroad_dash-2728bab4e4ad1884.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/librr_core-10d1c070ddf0bd61.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/librr_core-10d1c070ddf0bd61.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core.json": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/librr_content-0d0693838e8059fb.rlib": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/deps/librr_content-0d0693838e8059fb.rmeta": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content": true,
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/pinned-source07/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content.json": true
+      }
+    }
+  ],
+  "indexer": {
+    "processes": [
+      {
+        "original": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "R"
+        },
+        "stop_sent": true,
+        "restore": "VERIFIED_RESUMED",
+        "verified_stopped": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "T"
+        },
+        "continue_sent": true,
+        "restored_identity": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "R"
+        }
+      }
+    ],
+    "status_before": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    },
+    "status_while_paused": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    },
+    "status_after": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    }
+  }
+}

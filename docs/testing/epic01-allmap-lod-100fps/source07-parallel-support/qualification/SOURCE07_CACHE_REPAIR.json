@@ -1,0 +1,10 @@
+{
+  "reason": "Offline continuation02 fails linking undefined hidden LLVM symbols after interrupted compilation. Preserve only the identified root-owned offline app incremental directory, regenerate it; no SDK/source/default app caches removed.",
+  "original": "target/debug/incremental/road_dash-3vin7qopjb429",
+  "preserved": "output/testing/epic01-allmap-lod-100fps/preserved-offline-incremental-after-link-failure",
+  "inode_before": 6097785,
+  "inode_after": 6097785,
+  "identification": "Exact missing app CGU00t2uc6yhk8k8umlvrexp0b4z.o exists only in this app incremental directory.",
+  "cause": "Cache inconsistency suspected; exact cause of original SIGTERM and linker defect remains unproven.",
+  "source_unchanged": true
+}
