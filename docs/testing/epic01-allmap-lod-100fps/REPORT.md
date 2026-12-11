@@ -1,5 +1,7 @@
 # All-map LOD and100FPS pass
 
+Private StageE Ground-kernel selection is rejected (ADR293): direct quiet Root/candidate P50 is38.069321/37.961745ms, only0.28%against2.83%control-repeat drift; one paired median and aggregate P99 are worse. Geometry/rig/recovery checks and3600indexed native listed-state equality pass, but no meaningful whole-frame gain is established. All6069raw frames, slow/streaming rows and601-tick overshoot remain. Main/default and requirement counts are unchanged. [Exact evaluation](stage-e-evaluation/README.md).
+
 The [private supported-only recovery evaluation](source08-city-supported-only-eval/README.md) fails the original City6000-frame recovery check naturally, with0positive candidate events and verified full runtime media. It is not promoted; the earlier missing-art attempt remains separately invalid.
 
 [Quiet Source08 genuine bundleOFF→ON→ON→OFF](source08-startup-cache-qualification/REPORT.md) completes: median-of-case P50/P9555.144/169.122ms OFF versus38.323/75.386ms ON, with all slow/streaming rows retained and separate unequal-work CPU attribution. This measures already-enabled caches, not an added improvement over the current build. Normal first-menu2815ready roots and eight stable prior mesh frames pass. PERF-START-01 remains open with native City recovery failure;100FPS/full routes are unmet.

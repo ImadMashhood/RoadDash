@@ -7012,3 +7012,27 @@ to this memo. Keep the current production path/default and preserve the complete
 source/evidence archive under [evaluation](testing/epic01-allmap-lod-100fps/scalar-offset-evaluation/README.md).
 No hazards, cadence, physics, art or dependency changes are justified by lower
 operation counts. Focus subsequent performance work on measured larger costs.
+
+## ADR293 — Keep the bounded numeric guard private after whole-frame selection
+
+2026-12-10. Evaluate the previously prepared StageE Ground kernel against current
+Source08 before integration. Its bounded path removes only finite checks proved
+unreachable under conservative coordinate/area limits; the complete original
+StageD method remains the fallback. Current-source focused geometry, model and
+recovery controls, strict Clippy and an optimized build pass. Actual Root/OFF/ON
+native comparisons match all3600indexed listed-state ticks and twelve integer
+AI work counters. This is not full solver, animal-body or normal-clock replay.
+
+Four quiet direct Root/candidate/candidate/Root production-clock opening runs
+measure median-of-case frame P50 38.069321ms versus37.961745ms: only0.28%, below
+the2.83%control-repeat drift. One paired median and the aggregate P99 are worse;
+the lower P95 does not establish a substantial whole-frame improvement. Retain
+all streaming/slow rows and the601-tick crossing overshoot. Root independently
+verifies6069raw frame clocks/edges and exact window quantiles.
+
+Do not promote this candidate or add its code/default switch to Main. Keep the
+existing StageD path, original failed fixture-wiring attempt and all exact raw
+evidence. A safe kernel microbenchmark improvement alone is insufficient reason
+to add runtime complexity. No new requirement ID or closure, physics tuning,
+content/dependency change, full-route or100FPS acceptance follows.
+[Exact candidate evidence](testing/epic01-allmap-lod-100fps/stage-e-evaluation/README.md).

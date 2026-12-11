@@ -1,5 +1,7 @@
 # Development history
 
+2026-12-10 — Keep the current Ground implementation after private StageE whole-frame selection fails to demonstrate a meaningful gain. Focused geometry/rig/recovery, Clippy and Root/OFF/ON3600-tick checks pass, but direct quiet P50 changes only0.28%with larger control drift and worse P99. Preserve raw data/failures/601-tick overshoot; record ADR293. No production code, settings, assets, dependencies, physics or requirement state changes. [Exact evaluation](testing/epic01-allmap-lod-100fps/stage-e-evaluation/README.md).
+
 2026-12-10 — Complete current-source literal first-menu and four-case quiet genuine AI bundle diagnostics. OFF/ON case-median P50 is55.144/38.323ms; adapter4.190/2.081ms per logged fixed step, with Automatic-workload caveats. Existing production caches remain enabled; no new runtime speedup/default change. Root independently checks6051rawframe clocks/windows. Retain real private City02 original6000-frame recovery FAIL101/0candidate coverage, distinct from invalid missing-artCity01. No requirement closure or100FPS claim.
 
 2026-12-10 — Record Source08 genuine bundled cacheON/OFF native3600-tick equivalence and work counts with original validators/fences; no scalar overlay or isolated timing claim. PERF-START-01 stays open for matched timing and actual initial-menu settled frames. Preserve historical divergence and all original gates.
