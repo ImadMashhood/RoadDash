@@ -1,0 +1,11 @@
+# Source08 cache-bundle 3,600-tick comparison
+
+One frozen Source08 Hills/seed25/single/high comparison passed: existing bundled caches ON, then original exhaustive bundle OFF. All 3,600 indexed authoritative `(index, tick, digest, records)` entries matched, with zero mismatches, from tick 1,981 through 5,580 (60 simulation seconds). Both cases used setup 1,800. First Racing tick, field coverage and exclusions matched. Absolute epoch and authority sequence are metadata exclusions; this is listed-state hash/record evidence, not full solver/contact replay.
+
+The seven actual launch-configuration fields were checked exactly. `ordered_search_override` stayed null/unset and ordered search followed static cache ON/OFF. Blocked cache and shared scan stayed enabled, full-position cache stayed disabled, and the replan period stayed six ticks. This tests the existing genuine bundled configuration; no scalar candidate was used.
+
+Both original validators exited successfully within the prospectively declared 600-second operational plus ten-second owned-cleanup bounds. All 1,224 canonical source files / 1,424 source-plus-auxiliary inputs and original executable/driver/media fences passed. All owned native children were reaped before the GPU lease was returned. There was no retry, tuning, runtime/default edit or build.
+
+Functional work counts differed as expected: ON made 1,314,372 exact casts; OFF made 3,648,371. Both performed 13,972 searches and 40,028 held-plan reuses. CPU compilers were concurrent; recorded diagnostic timing fields are not isolated CPU/FPS evidence. This does not close PERF-START-01, prove 100 FPS, a full course, all maps/hardware, normal initial-menu readiness or human acceptance.
+
+This bounded current result extends beyond the historical approximately 15–50 second divergence window. Historical failures are preserved unchanged; no cause or retrospective pass is assigned to them. Raw native receipts, indexed traces and performance logs remain byte-identical at their original paths under `docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-{on,off}`. MANIFEST.json records their relative paths, hashes and sizes. The copied result, pair, reviewed runner and original protocol are exact byte copies; no proprietary executable or media is published here.

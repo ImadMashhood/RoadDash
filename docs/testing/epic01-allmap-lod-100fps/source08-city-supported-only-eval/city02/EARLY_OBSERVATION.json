@@ -1,0 +1,372 @@
+{
+  "header": {
+    "brain": {
+      "control_debug": "CrashControl { state: Tumbling, age: 1.9333322, activation: 0.003080474, severity: 1.0, quiet: 0.0 }",
+      "frontal_release": false,
+      "roll_assisted": false,
+      "supported": false,
+      "targets": [
+        [
+          0.5150378942489624,
+          0.00046725274296477437,
+          0.0004701522411778569,
+          0.8571671843528748
+        ],
+        [
+          -0.4539903402328491,
+          -0.0002669139066711068,
+          -0.0005238637095317245,
+          0.8910064101219177
+        ],
+        [
+          -0.22495105862617493,
+          -0.00012687899288721383,
+          -3.638965790742077e-05,
+          0.9743700623512268
+        ],
+        [
+          0.6739091873168945,
+          -0.24586059153079987,
+          0.4258013963699341,
+          -0.551445484161377
+        ],
+        [
+          0.1919795572757721,
+          -0.1064637303352356,
+          0.05590246617794037,
+          -0.9740042686462402
+        ],
+        [
+          0.6741217374801636,
+          0.2464316487312317,
+          -0.42567211389541626,
+          -0.5510304570198059
+        ],
+        [
+          -0.18859805166721344,
+          -0.10567227751016617,
+          0.05578560009598732,
+          0.9747574925422668
+        ],
+        [
+          -0.7192128896713257,
+          0.10803814232349396,
+          -0.21828825771808624,
+          0.6507003307342529
+        ],
+        [
+          0.8652282357215881,
+          0.02144359052181244,
+          0.18168972432613373,
+          0.46680748462677
+        ],
+        [
+          -0.7186243534088135,
+          -0.10996252298355103,
+          0.21635358035564423,
+          0.6516736149787903
+        ],
+        [
+          0.8653993010520935,
+          -0.020942969247698784,
+          -0.17922315001487732,
+          0.4674661159515381
+        ],
+        [
+          -0.22495105862617493,
+          -0.00012687899288721383,
+          -3.638965790742077e-05,
+          0.9743700623512268
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "targets_finite": true
+    },
+    "continuation_limits": [
+      "No private island/solver graph/integrator caches or full engine serialization; public joint/limit/motor impulses retained below",
+      "Contact warmstarts, message-reader cursors and previous fixed-step controls are not reconstructable from this snapshot",
+      "A restarted equal-state experiment must disclose fresh solver/contact caches; no exact native continuation claim",
+      "Last-rejected placement buffer is older/untimestamped; first-failure observation is labelled separately"
+    ],
+    "crash_key": "full owner/torso/wreck Entity generations; re-emitted only for a new key",
+    "drive": {
+      "damping": 0.800000011920929,
+      "frequency": 12.0,
+      "guide_rate": 3.5,
+      "guide_torque": 120.0,
+      "max_delta_rate": 5.0,
+      "max_rate": 6.0,
+      "max_torque": 40.0,
+      "support_normal_y": 0.6499999761581421
+    },
+    "event": "first_live_failed_standing",
+    "fixed_clock_source": "optional SimulationClock; null is unknown, not reconstructed",
+    "fixed_delta_s": 0.01666666753590107,
+    "fixed_elapsed_s": 9.633333526,
+    "fixed_tick": 577,
+    "limits": {
+      "joints_per_part": 1,
+      "owner_slots": 64,
+      "parts": 32
+    },
+    "muscle_relevant_current_controls": {
+      "foot": [
+        0.0,
+        0.0
+      ],
+      "rider_id": 0
+    },
+    "observation_phase": "recover Gameplay Falling: place=None before watch.failed; BEFORE current muscles/velocity update; backend/ledger are latest completed fixed physics/drive, not current-tick postphysics",
+    "owner": {
+      "bits": 4294933086,
+      "entity": "34209v0"
+    },
+    "physical_rig": [
+      {
+        "entity": {
+          "bits": 4294817731,
+          "entity": "149564v0"
+        },
+        "part": 0
+      },
+      {
+        "entity": {
+          "bits": 4294817730,
+          "entity": "149565v0"
+        },
+        "part": 1
+      },
+      {
+        "entity": {
+          "bits": 4294817729,
+          "entity": "149566v0"
+        },
+        "part": 2
+      },
+      {
+        "entity": {
+          "bits": 4294817728,
+          "entity": "149567v0"
+        },
+        "part": 3
+      },
+      {
+        "entity": {
+          "bits": 4294817727,
+          "entity": "149568v0"
+        },
+        "part": 4
+      },
+      {
+        "entity": {
+          "bits": 4294817726,
+          "entity": "149569v0"
+        },
+        "part": 5
+      },
+      {
+        "entity": {
+          "bits": 4294817725,
+          "entity": "149570v0"
+        },
+        "part": 6
+      },
+      {
+        "entity": {
+          "bits": 4294817724,
+          "entity": "149571v0"
+        },
+        "part": 7
+      },
+      {
+        "entity": {
+          "bits": 4294817723,
+          "entity": "149572v0"
+        },
+        "part": 8
+      },
+      {
+        "entity": {
+          "bits": 4294817722,
+          "entity": "149573v0"
+        },
+        "part": 9
+      },
+      {
+        "entity": {
+          "bits": 4294817704,
+          "entity": "149591v0"
+        },
+        "part": 10
+      },
+      {
+        "entity": {
+          "bits": 4294817702,
+          "entity": "149593v0"
+        },
+        "part": 11
+      },
+      {
+        "entity": {
+          "bits": 4294817701,
+          "entity": "149594v0"
+        },
+        "part": 12
+      },
+      {
+        "entity": {
+          "bits": 4294817700,
+          "entity": "149595v0"
+        },
+        "part": 13
+      },
+      {
+        "entity": {
+          "bits": 4294817699,
+          "entity": "149596v0"
+        },
+        "part": 14
+      },
+      {
+        "entity": {
+          "bits": 4294817698,
+          "entity": "149597v0"
+        },
+        "part": 15
+      }
+    ],
+    "physical_rig_mapping_consistent": true,
+    "pilot": {
+      "age_s": 1.9166655540466309,
+      "attempts": 1,
+      "direction": -1.0,
+      "guide_blocked": false,
+      "guide_impulses": 0,
+      "impulses": 390,
+      "lifecycle_limit_s": 4.949999809265137,
+      "live_window_definition": "positive original lifetime/work only; actual Rest/attempt/cooldown state is captured and may forbid activity, never granted or reset",
+      "phase": "Yield",
+      "private_history": "state_debug includes actual elapsed/best/cooldown/progress/quiet; not inferred or reset",
+      "remaining_lifecycle_s": 3.033334255218506,
+      "remaining_work_j": 134.48581424679804,
+      "state_debug": "Recovery { phase: Yield, age: 1.9166656, attempts: 1, direction: -1.0, work: 45.51418575320195, elapsed: 0.0, best: -0.90013987, cooldown: 0.0, progress: 0.0, quiet: 0.0 }",
+      "supine": -0.9339500665664673,
+      "supported": false,
+      "work_j": 45.51418575320195
+    },
+    "policy": {
+      "attempt_seconds": 1.149999976158142,
+      "brace_seconds": 0.550000011920929,
+      "max_attempts": 2,
+      "max_work_j": 180.0,
+      "power_w": 180.0,
+      "retry_seconds": 0.550000011920929,
+      "roll_max_speed": 16.0,
+      "roll_max_spin": 6.0
+    },
+    "race_elapsed_s": 5.2666802406311035,
+    "recovery_elapsed_s": 1.9333322048187256,
+    "schema": 1,
+    "standup_watch_debug": "StandUpWatch { blocked: None, retry: 0.0 }",
+    "torso": {
+      "bits": 4294817731,
+      "entity": "149564v0"
+    },
+    "wreck": {
+      "bits": 4294817703,
+      "entity": "149592v0"
+    }
+  },
+  "root_part_record": {
+    "backend_body": {
+      "additional_solver_iterations": 8,
+      "angular_damping": 0.800000011920929,
+      "angular_velocity": [
+        0.06894555687904358,
+        -0.0050299218855798244,
+        0.01696872152388096
+      ],
+      "compatibility": "CertifiedBufferSeparation",
+      "hard_ccd_enabled": false,
+      "linear_damping": 0.11999999731779099,
+      "linear_velocity": [
+        -1.0294002294540405,
+        0.03577830642461777,
+        2.778374433517456
+      ],
+      "mass": 17.0,
+      "mass_properties_debug": "RigidBodyMassProps { world_com: Vec3(-17.893864, 0.5702874, -118.84488), effective_inv_mass: Vec3(0.05882353, 0.05882353, 0.05882353), effective_world_inv_inertia: SdpMatrix3 { m11: 1.7048117, m12: -0.118750855, m13: -0.14030875, m22: 1.3065689, m23: 0.23793396, m33: 1.8041126 }, local_mprops: MassProperties { local_com: Vec3(0.0, 0.0, 0.0), inv_mass: 0.05882353, inv_principal_inertia: Vec3(1.6086657, 2.0030713, 1.2037557), principal_inertia_local_frame: Quat(0.0, 0.0, 0.0, 1.0) }, flags: LockedAxes(0x0), additional_local_mprops: None, max_extent: 0.41496986 }",
+      "next_pose": {
+        "finite": true,
+        "rotation_xyzw": [
+          0.5376681089401245,
+          -0.20227399468421936,
+          0.1832505613565445,
+          0.7977578043937683
+        ],
+        "translation": [
+          -17.893863677978516,
+          0.5702874064445496,
+          -118.84487915039062
+        ]
+      },
+      "pose": {
+        "finite": true,
+        "rotation_xyzw": [
+          0.5376681089401245,
+          -0.20227399468421936,
+          0.1832505613565445,
+          0.7977578043937683
+        ],
+        "translation": [
+          -17.893863677978516,
+          0.5702874064445496,
+          -118.84487915039062
+        ]
+      },
+      "sleeping": false,
+      "soft_ccd_prediction": 0.3499999940395355
+    },
+    "backend_joint": {
+      "missing": true
+    },
+    "ecs_joint_data_debug": null,
+    "ecs_joint_parent": null,
+    "entity": {
+      "bits": 4294817731,
+      "entity": "149564v0"
+    },
+    "event": "part_controller_joint",
+    "muscle": null,
+    "owner": {
+      "bits": 4294933086,
+      "entity": "34209v0"
+    },
+    "ownership_valid": true,
+    "part": 0
+  },
+  "scope": "First failed-standing Gameplay capture BEFORE current muscles/velocity; not a continuous policy trace or postwrite candidate event. At this observation original support=false/guide flag=false/Yield, so supported-only blocked-Roll gate does not admit here. Zero emitted positive events does not prove admission counter was never entered."
+}

@@ -1,5 +1,13 @@
 # All-map LOD and100FPS pass
 
+The [private supported-only recovery evaluation](source08-city-supported-only-eval/README.md) fails the original City6000-frame recovery check naturally, with0positive candidate events and verified full runtime media. It is not promoted; the earlier missing-art attempt remains separately invalid.
+
+[Quiet Source08 genuine bundleOFF→ON→ON→OFF](source08-startup-cache-qualification/REPORT.md) completes: median-of-case P50/P9555.144/169.122ms OFF versus38.323/75.386ms ON, with all slow/streaming rows retained and separate unequal-work CPU attribution. This measures already-enabled caches, not an added improvement over the current build. Normal first-menu2815ready roots and eight stable prior mesh frames pass. PERF-START-01 remains open with native City recovery failure;100FPS/full routes are unmet.
+
+Current Source08 genuine cache bundleON/OFF [matches3600indexed listed-state ticks](source08-cache-bundle-3600/REPORT.md) with fewer casts. Concurrent compilation prevents an isolated timing claim. PERF-START-01 remains open for matched timing and actual first-menu settled frames; historical failures are retained.
+
+Private Hills tree-sleep [static component qualification](hills-dormancy-static/README.md) passes13captures/nine exact image comparisons, with6705colliders unchanged. Lower entity/mesh counts are not a measured FPS gain; current-source normal camera/wake lifecycle and quiet timing remain open. Main and requirement counts are unchanged.
+
 Current published Source08 [ten-job Linux/Windows PR CI passes](published-source08-ci/README.md). The additional exact scalar road-offset cache is [rejected for default promotion](scalar-offset-evaluation/README.md):64.29%computation reuse and1200matching native ticks do not translate into a demonstrated frame gain. Direct unmodified/candidate P50/P95:37.074/61.453ms versus38.327/71.366ms, with unequal Automatic workloads explicitly retained. No runtime change or new closure; City recovery, Hills census and100FPS/full-route remain open.
 
 Current Source08 technical acceptance: AI-SHARED-SCAN-01 is verified by conservative grid/SDK/physical controls and1200identical native listed-state ticks, with11.97%fewerexact casts; this is no FPS claim. All13Linux software commands pass; native recovery remains7/8. Epic38/81original verified,43original plusPERF remain; all653IDs retained. [Acceptance/limits](source08-ai-shared-scan/ROOT_ACCEPTANCE.md), [exact software/native receipts](source08-ai-shared-scan/qualification/MANIFEST.json).

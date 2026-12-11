@@ -1,0 +1,58 @@
+{
+  "preparation_only": true,
+  "plan": {
+    "mode": "smoke",
+    "case": "city-recovery-default",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-built-road-dash",
+      "--smoke-test"
+    ],
+    "native_cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/output/testing/epic01-private08-supported-city02-city-recovery-default",
+    "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-built-road-dash",
+    "binary_sha256": "e0872139209bcd030e915de11e27af822ef520b7e3eb7fb6ec8cd29e0792192c",
+    "source_manifest_sha256": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+    "source_file_count": 1229,
+    "route": 0,
+    "baseline": false,
+    "overrides": {
+      "ROADDASH_TRACK": "city",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/output/testing/epic01-private08-supported-city02-city-recovery-default/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/output/testing/epic01-private08-supported-city02-city-recovery-default/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/output/testing/epic01-private08-supported-city02-city-recovery-default/logs",
+      "ROADDASH_PRIVATE_JOINT_ONLY": "1"
+    },
+    "outer_timeout_seconds": 900,
+    "child_timeout_seconds": null,
+    "inherited_roaddash_overrides": "all removed",
+    "production_defaults": "quality, dispatch, loading and terrain cache unset",
+    "rust_log": "warn,bevy_render::renderer=info",
+    "performance_claim": false,
+    "screenshot_review_claim": false,
+    "private_observer": false,
+    "private_joint_only": true,
+    "original_uninstrumented_protocol": false,
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/output/testing/epic01-private08-supported-city02-city-recovery-default",
+    "output_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/native-evidence-source08/recovery-native/epic01-private08-supported-city02-city-recovery-default",
+    "runtime_package_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/SOURCE08_RUNTIME_PACKAGE_FULL.json",
+    "runtime_package_receipt_sha256": "a532055caa7c7dd116034e9d857f8979467e5c58be06cf0cf9e8e85192e213bf",
+    "runtime_package_before": {
+      "status": "PASS",
+      "files": 4553,
+      "runtime_files_sha256": "47c19655de83364bc1663e9f59b3a12ab3080735afb86cc084a12bf15e0fb01f",
+      "actual_selected_sources": {
+        "default": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/assets",
+        "props": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/props/mesh_assets",
+        "architecture": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/buildings/mesh_assets"
+      }
+    }
+  },
+  "execution_requires": "exclusive root handoff then --execute"
+}

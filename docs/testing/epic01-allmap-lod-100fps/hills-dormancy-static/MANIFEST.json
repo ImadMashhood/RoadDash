@@ -1,0 +1,140 @@
+{
+  "scope": "Private frozen Source07 static native component proof; no Main integration, normal moving camera or FPS qualification",
+  "archive_sha256": "9a2028accf06dc5bf818bba18ed7d9c0767be92e29075a433e9a8ae1de4484b3",
+  "archive_bytes": 14538713,
+  "file_count": 33,
+  "files": {
+    "NATIVE02_REVIEW_HASHES.json": {
+      "bytes": 2036,
+      "sha256": "7071aca64d087ca8a554650338c34581267aa4d66f6e42fb0f8a94f2f2ac04e6"
+    },
+    "build03/AFTER.json": {
+      "bytes": 266,
+      "sha256": "853fb474b4b681136c1d5d8df9093ba22cd8cc980f09f09a0434bc1ff15cb40c"
+    },
+    "build03/BEFORE.json": {
+      "bytes": 156292,
+      "sha256": "9531b51c8bc7083dd95a926ddf5a4bae5962fdb449245d1f0d74171e0d2fe728"
+    },
+    "build03/FROZEN_BODYLESS_WITNESS_REPORT.md": {
+      "bytes": 1451,
+      "sha256": "be396995e55df05007a09fffd3f46a7bb7b8fb8b4e7f69f077d1ff435c7663e4"
+    },
+    "build03/FROZEN_NATIVE_PROTOCOL02.md": {
+      "bytes": 11912,
+      "sha256": "fbb25349b825d89e181aba29c0763fecc59b4b46cff2c07d9554abc73837830f"
+    },
+    "build03/FROZEN_PATCH05.patch": {
+      "bytes": 110392,
+      "sha256": "44a2e0ef50c31aa6de202503f6b7fa6c2d5b1c739dd850bc1b5779892bacdc62"
+    },
+    "build03/FROZEN_PATCH05_FILES.json": {
+      "bytes": 2463,
+      "sha256": "6b897c529f0de017f25bfc66b91fec2e23c27fd8290426bd318d6323da6d87c1"
+    },
+    "build03/FROZEN_run_native02.py": {
+      "bytes": 4292,
+      "sha256": "721149a27363cd275334d670faa651edbf11fc77a38b62f2ca7235c9184c0f4f"
+    },
+    "controls09/AFTER.json": {
+      "bytes": 204,
+      "sha256": "f87278d8c020c0bdf771e0c4b391d294a25b4463922209d2d237a915b1fba220"
+    },
+    "controls09/BEFORE.json": {
+      "bytes": 156321,
+      "sha256": "7e27af45d825044bb5fea7b2f223c1260807132ca44853ed82f5536455b3a392"
+    },
+    "controls09/build.log": {
+      "bytes": 3691,
+      "sha256": "686fcaf6aa63f385d2473ac25ab72f48a7273af626dfb0b4d064075bacb632d9"
+    },
+    "native02/00-far-source.png": {
+      "bytes": 866018,
+      "sha256": "7911664a372b0a24f8394a461c0be205a51e0a8e843a5f0acc628a66393128a8"
+    },
+    "native02/01-far-repeat.png": {
+      "bytes": 866018,
+      "sha256": "7911664a372b0a24f8394a461c0be205a51e0a8e843a5f0acc628a66393128a8"
+    },
+    "native02/02-far-dormant.png": {
+      "bytes": 866018,
+      "sha256": "7911664a372b0a24f8394a461c0be205a51e0a8e843a5f0acc628a66393128a8"
+    },
+    "native02/03-far-restored.png": {
+      "bytes": 866018,
+      "sha256": "7911664a372b0a24f8394a461c0be205a51e0a8e843a5f0acc628a66393128a8"
+    },
+    "native02/04-near-source.png": {
+      "bytes": 1500554,
+      "sha256": "57ccd0d0b60f15c7ec2d851f9f398376ce41812e5b91597f1079afa6aa3c12d1"
+    },
+    "native02/05-near-repeat.png": {
+      "bytes": 1500554,
+      "sha256": "57ccd0d0b60f15c7ec2d851f9f398376ce41812e5b91597f1079afa6aa3c12d1"
+    },
+    "native02/06-near-coarse-control.png": {
+      "bytes": 1494304,
+      "sha256": "118625806a4668b33ce9ec6db8d77ab1b85b90e0f3bc4f9d355ec2b3bbe9c9af"
+    },
+    "native02/07-near-coarse-repeat.png": {
+      "bytes": 1494304,
+      "sha256": "118625806a4668b33ce9ec6db8d77ab1b85b90e0f3bc4f9d355ec2b3bbe9c9af"
+    },
+    "native02/08-far-return-source.png": {
+      "bytes": 866019,
+      "sha256": "3f3fc4230f5498c3915b45a37289c5926c60764bc5c68900acbaec7267b54b8e"
+    },
+    "native02/09-far-return-repeat.png": {
+      "bytes": 866019,
+      "sha256": "3f3fc4230f5498c3915b45a37289c5926c60764bc5c68900acbaec7267b54b8e"
+    },
+    "native02/10-far-return-dormant.png": {
+      "bytes": 866019,
+      "sha256": "3f3fc4230f5498c3915b45a37289c5926c60764bc5c68900acbaec7267b54b8e"
+    },
+    "native02/11-near-sleeping-fallback.png": {
+      "bytes": 1494304,
+      "sha256": "118625806a4668b33ce9ec6db8d77ab1b85b90e0f3bc4f9d355ec2b3bbe9c9af"
+    },
+    "native02/12-near-restored.png": {
+      "bytes": 1500554,
+      "sha256": "57ccd0d0b60f15c7ec2d851f9f398376ce41812e5b91597f1079afa6aa3c12d1"
+    },
+    "native02/AFTER.json": {
+      "bytes": 2564,
+      "sha256": "ae31c8dccdc36f82cf0e1834017e9d38e38e63d4cc79d39a5bea599fe4411a96"
+    },
+    "native02/BEFORE.json": {
+      "bytes": 2676882,
+      "sha256": "f90d61fca3a6b2a1b724825ffd318fb5d7c8869fb676f779ff389c43d8f5aadf"
+    },
+    "native02/INDEPENDENT_REVIEW.json": {
+      "bytes": 5396,
+      "sha256": "2d77db6f1627460153f7bf887a988419bdad4c276c2008628b9bda9e3d511ecc"
+    },
+    "native02/PROGRESS.json": {
+      "bytes": 1563,
+      "sha256": "26014e01e9da4222d92b88f6f500d1765fd4aba0570112605f1df5443dc77643"
+    },
+    "native02/REPORT.md": {
+      "bytes": 2391,
+      "sha256": "396198816e062231ecc8d6acbc36997cd118ed4aaf2d9e621be7a1405b7e4e15"
+    },
+    "native02/RESULT.json": {
+      "bytes": 38204,
+      "sha256": "375183e87f7e561749b7094ca2734b9184a1fe0359ccf1fa5c04d7b4a173fcde"
+    },
+    "native02/ROOT_REVIEW.json": {
+      "bytes": 2686,
+      "sha256": "578a01b30a9b8ef502be459ddeba41e8b42fca56a6bb213dd463210ae01f6649"
+    },
+    "native02/stderr.log": {
+      "bytes": 353,
+      "sha256": "e6c2efc4de4a9173c3d8e1586f9849837c3446b874f1f5c4e70ace3a3a9c8645"
+    },
+    "native02/stdout.log": {
+      "bytes": 126,
+      "sha256": "b164e1726e31c06a1d125a29d40ba7c4024a367afa12e477fb43594172a9d987"
+    }
+  }
+}

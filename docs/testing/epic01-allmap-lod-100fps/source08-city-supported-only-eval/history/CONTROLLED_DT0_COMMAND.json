@@ -1,0 +1,17 @@
+{
+  "command": [
+    "rustc",
+    "--edition=2024",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/query_deferred_dt0_readonly02.rs",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target/debug/deps",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target/debug/deps/libbevy_rapier3d-d02c1ba525d8c1b9.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target/debug/deps/libserde_json-af1e9967499d6cf3.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/query_deferred_dt0_readonly02"
+  ],
+  "exit": 0,
+  "scope": "Controlled19shapeSDKprotocol diagnostic: explicitly translated dynamic geometry .2m between first/second dt0; NOT authentic fixture/replay/candidate qualification. Third dt0 exact pose/velocity invariance checked."
+}

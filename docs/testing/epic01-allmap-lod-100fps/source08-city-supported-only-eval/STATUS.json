@@ -1,0 +1,19 @@
+{
+  "scope": "Private evaluation evidence only; Main runtime/default unchanged; no ticket/requirement closure",
+  "canonical_source_sha": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "canonical_files": 1229,
+  "compile_aux_files": 224,
+  "elf_sha": "e0872139209bcd030e915de11e27af822ef520b7e3eb7fb6ec8cd29e0792192c",
+  "runtime_media_files": 4553,
+  "runtime_media_sha": "47c19655de83364bc1663e9f59b3a12ab3080735afb86cc084a12bf15e0fb01f",
+  "focused": "PASS",
+  "legacy_physical": "PASS1:3scenarios/300ticks/bothmodes",
+  "models": "PASS13",
+  "original_recovery": "PASS62",
+  "optimized_private_build": "PASS",
+  "city01": "INVALID_RUNTIME_ART/interrupted_NONPASS/zero_coverage/no_physics_inference",
+  "city02": "NATURAL_ORIGINAL_RECOVERY_FAIL101/zero_positive_coverage/complete_runtime_fencesPASS",
+  "default_promotion": "NONE",
+  "further_native_or_compile": "NOT_PERFORMED_AFTER_CITY02",
+  "committed_or_pushed_by_child": false
+}

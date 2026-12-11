@@ -1,0 +1,146 @@
+{
+  "status": "FAIL",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+        "--config",
+        "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+        "--config",
+        "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+        "--config",
+        "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+        "--config",
+        "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\"",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "status": "PASS",
+      "cargo_incremental": "1",
+      "pid": 206887,
+      "exit_code": 0,
+      "wall_seconds": 3.3208698319976975,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+        "--config",
+        "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+        "--config",
+        "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+        "--config",
+        "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+        "--config",
+        "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\"",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "PASS",
+      "cargo_incremental": "1",
+      "pid": 206920,
+      "exit_code": 0,
+      "wall_seconds": 36.45312012700015,
+      "log_sha256": "47299352a0afe885b627b968180fe2a1d24336566e94be3b4d9ff5455edb0ba5"
+    },
+    {
+      "name": "captured-physical",
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+        "--config",
+        "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+        "--config",
+        "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+        "--config",
+        "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+        "--config",
+        "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\"",
+        "test",
+        "--locked",
+        "--lib",
+        "recovery::standup::captured_joint_only_tests",
+        "--",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "status": "FAIL",
+      "cargo_incremental": "1",
+      "pid": 207181,
+      "exit_code": 101,
+      "wall_seconds": 707.5077873810005,
+      "log_sha256": "39372915e328580e3ec6cb2e45c5076e31a56b61760ce29173075e5f8a68e507"
+    }
+  ],
+  "source_manifest_sha256": "cdb3c7756932b67a7abb22a4c1daca21efb0bc3884e74b7b101325682ea41ecf",
+  "source_file_count": 1227,
+  "started": "2026-12-10T22:28:11.840419+00:00",
+  "performance_claim": false,
+  "vendor_config": {
+    "config_args": [
+      "--config",
+      "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+      "--config",
+      "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+      "--config",
+      "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+      "--config",
+      "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+      "--config",
+      "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\""
+    ],
+    "same_version_readonly_root_vendors": {
+      "bevy_rapier3d": "bevy_rapier3d-0.37.0",
+      "cpal": "cpal-0.17.3",
+      "rapier3d": "rapier3d-0.36.1",
+      "parry3d": "parry3d-0.31.1",
+      "bevy_render": "bevy_render-0.20.1"
+    },
+    "metadata_exit": 0,
+    "metadata_stderr": "",
+    "reason": "retain exact sourcebytes/lockversions while matching alreadyseeded sourcepackageidentity; doesnotselectRootbuildtarget"
+  },
+  "seed_receipt": {
+    "seeds": [
+      {
+        "source": "/home/imad/Documents/ChatGPT/RoadRash/target/debug",
+        "destination": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target/debug",
+        "regular_files": 75375,
+        "logical_bytes": 301927009068,
+        "all_distinct_source_destination_inodes": true,
+        "method": "cp -a --reflink=always; no Root target used by Cargo"
+      },
+      {
+        "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release",
+        "destination": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target/release",
+        "regular_files": 9519,
+        "logical_bytes": 21656423829,
+        "all_distinct_source_destination_inodes": true,
+        "method": "cp -a --reflink=always; no Root target used by Cargo"
+      }
+    ],
+    "source": "Rootexplicitlydeclareddebugidle aftersource05clippy; copyonly, ownTARGETforCargo; priorownSDKattemptscachesretainedseparately"
+  },
+  "target_reuse": "FRESH complete idleRootdebug+release copied CoW to own target; allsource/destinationregularinodes distinct. Previousowncachepreservedas target-attempt02-preserved. Root target never selected by Cargo.",
+  "byte_preserving_mtime_refresh_count": 0,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target",
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/temp",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "controlled_profile_change": "RootauthorizedCARGO_INCREMENTAL1fordebug/test/clippy to match exactcachedlocalvendorprofile; release0, unchangedsource/lock/features/bodyparameters."
+}

@@ -1,0 +1,21 @@
+{
+  "cpu_assets_queues_ready": true,
+  "settled_mesh_frames": "PASS",
+  "actual_prior_frames": 8,
+  "prior_mesh_counts": [
+    23777,
+    23777,
+    23777,
+    23777,
+    23777,
+    23777,
+    23777,
+    23777
+  ],
+  "boundary_mesh_count": 23777,
+  "combined_first_menu_gate": "PASS_CPU_AND_SETTLED_MESH_FRAMES",
+  "scope": "first actual boundary only; eight prior completed frames plus boundary; no later-frame substitution; not GPU draw/FPS proof",
+  "owned_process_group_reaped": true,
+  "analyser_sha256": "399da5dbb28048588c90da345ce9ad23c60d83ebdc3330dcb4533a23482ec18f",
+  "raw_menu_sha256": "3e5bec12c1c7fc33efa7661db0cea386bb7e874c5fd28a0ddbbc2cd38d6e837a"
+}
