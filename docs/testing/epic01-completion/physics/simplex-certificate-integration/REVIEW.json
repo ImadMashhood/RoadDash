@@ -1,0 +1,67 @@
+{
+  "status": "PROPOSAL ONLY; main not modified; root review required",
+  "ADR": "255 recorded by parent",
+  "runtime_patch_sha256": "7fda6289a00191627408c0e7dc0ff8710530b2794fd22f534d149da70c1729ac",
+  "stage_files": {
+    "src/biomechanics/mod.rs": "a5113b0d7edbe3f6431cd13b8e25e3aff4377aac82d0649f627d4961890f17b4",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": "4c84a80749865910ff91276c7df3b7abf3210e14921f16dd0890f51b442b1969",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": "b6a88a2bcd8581cc510035821cf86c645d4690d4d755515e748bccb9fc518f48",
+    "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": "a651c4156c5beafe6b556aad136f5020753931b4c897103d545b06000bfe9377",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": "6f756977a958e0e89f37f29427c94de9fb09e2b8baeae02cac65793e9af474f4",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": "1eeab29973340edd18cb17c696be9ad2fc5022be6c5b7508d7a76dbebb28f345",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": "76d4ec6df8cfe9d899793af8cdfc711baa1e62640eb325fa2fbb72285a8e1445",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": "ceb9148260befad0fbd7abfeb24c19e5d380989357e13c3966499174b0a2e106",
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846",
+    "src/biomechanics/tests.rs": "e66e7d130efa0e07d6ccbfaab9c62b623d51a0ded3d84425bcf38b145d87c840",
+    "Cargo.toml": "e80a7d8370380feb6deac1e29c88a018ba12801480a7e05e6844e3f76ea7c57f",
+    "Cargo.lock": "153da4dc441da9b4072494409de44381e2fdccf47b85dd462d55dcc7267383fe"
+  },
+  "certificate_and_binding_runtime_byte_equal_tested_D": false,
+  "excluded_private_noise": [
+    "lab.rs permeasurementcoverage printing",
+    "private paired18 filewriter",
+    "test-workspace membership/opt3 overrides",
+    "3newtest-only lockpackages",
+    "cpal Babsolute path reuse"
+  ],
+  "retained_observations": "cached opt-in bounded positive-discard trace plus6passive atomic counters required by actual pipeline regression, no defaultenvformatting; root may review API labels/style",
+  "thirdparty_import": {
+    "from": "/tmp/epic01-parry-simplex-repair",
+    "to": "vendor/parry3d-0.31.1",
+    "copy": [
+      "src/**",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "README.md",
+      "LICENSE",
+      ".cargo_vcs_info.json"
+    ],
+    "do_not_copy": [
+      "examples",
+      "benches",
+      "tests payloads",
+      "targets/binaries"
+    ],
+    "original_crate_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+    "source_declares": "Apache-2.0",
+    "license_notes": "standardApachetext included because packagedcrate omitslicensefile; parent owns finalintake/registry/PATCHES notices",
+    "modified_source_files": [
+      "src/query/gjk/voronoi_simplex3.rs"
+    ],
+    "repair_sha256": "da1a9f7a27570205922aa8dfbb39baa5efe16b068d44aadbef95719cbb2d8e33"
+  },
+  "helper8_actualfeatures": [
+    "alloc",
+    "default",
+    "dim3",
+    "f32",
+    "parallel",
+    "std"
+  ],
+  "validated": "D21 +18(all9baselineexact) +84no-new/worse +helper8 +92backendunits; stage omission oftest-only noise not separatelycompiled yet; rootfinalfullchecks/native remain",
+  "runtime_semantic_audit": "STAGE_SEMANTIC_AUDIT.json confirms tokens equal; comments/whitespace only runtime changes",
+  "new_stage_regressions": "globalcounter policytest isolatedcurrent_exe child exact1; public3face retention andsavedcontact/distance/intersection regression; notcompiledyet",
+  "source_intake": "PARRY_SOURCE_INTAKE.json; 58nonlibrarytargettables pruned metadataonly, package/lib/features/dependencies unchanged, cargo metadata --locked sanityPASS"
+}

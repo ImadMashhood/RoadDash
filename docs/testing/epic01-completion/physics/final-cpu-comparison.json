@@ -1,0 +1,37 @@
+[
+  {
+    "case": "stock",
+    "flags": {},
+    "exit_code": 0,
+    "scenarios": 18,
+    "finite": true,
+    "wall_seconds": 30.34096722502727,
+    "process_cpu_seconds": 32.824498,
+    "scope": "One debug-profile headless18case fixture process under current shared-machine load; not matched release/game performance proof"
+  },
+  {
+    "case": "se3",
+    "flags": {
+      "RR_CCD_COHERENT": "1"
+    },
+    "exit_code": 0,
+    "scenarios": 18,
+    "finite": true,
+    "wall_seconds": 14.400677259021904,
+    "process_cpu_seconds": 30.679575999999994,
+    "scope": "One debug-profile headless18case fixture process under current shared-machine load; not matched release/game performance proof"
+  },
+  {
+    "case": "se3-pgs8",
+    "flags": {
+      "RR_CCD_COHERENT": "1",
+      "RR_PGS_COMPAT": "1"
+    },
+    "exit_code": 0,
+    "scenarios": 18,
+    "finite": true,
+    "wall_seconds": 13.968647880014032,
+    "process_cpu_seconds": 39.023535,
+    "scope": "One debug-profile headless18case fixture process under current shared-machine load; not matched release/game performance proof"
+  }
+]

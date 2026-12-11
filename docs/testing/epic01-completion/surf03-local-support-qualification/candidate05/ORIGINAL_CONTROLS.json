@@ -1,0 +1,46 @@
+[
+  {
+    "label": "core-test-compile",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 14.323929071426392,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/core-test-compile-once.txt",
+    "sha256": "2d3a69fc01b15844ed4f6c113657250d1ed2415bf73379d487c4d0d9d829eab9"
+  },
+  {
+    "label": "core-pure3",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/candidate05-core-test-binary",
+      "contact::surf03_checked_reference_tests::",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0036230087280273438,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/core-pure3-once.txt",
+    "sha256": "16acc95a7ca79a6b249f53ceee5e8e3b6916aebff5a0186167794e57236fcea8"
+  },
+  {
+    "label": "stationary1800",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/candidate05-test-binary",
+      "--exact",
+      "vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 101,
+    "seconds": 13.495429039001465,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/stationary1800-once.txt",
+    "sha256": "d1ff0360933a1609f7eb6a4dea75f956767ebfb1fa376766c4529f6a5bea3eb7"
+  }
+]

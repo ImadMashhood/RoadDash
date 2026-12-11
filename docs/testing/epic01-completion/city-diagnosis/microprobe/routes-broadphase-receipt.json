@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2024",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-frozen-replay/routes.rs",
+    "--crate-name",
+    "city_routes_probe",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "opt-level=0",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps",
+    "--extern",
+    "parry3d=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libparry3d-9dc9d31e23d3f46a.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-1973eaaf41945c98.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-frozen-replay/routes"
+  ],
+  "compile_exit": 0,
+  "run_exit": 0,
+  "elapsed_s": 0.11216974258422852,
+  "source_sha256": "f0d32b7d285ae0e309714b790ae9f8abb6ed603225463c58e429738be9df138f",
+  "binary_sha256": "3d03bd1358a6e94694a6175d06146c88cbaab34c040d8df6a1f2dde9aaa35a4f",
+  "output_sha256": "e39f8ab6b54cae8c99a49617e8b1529fa5c682da16abb605caed0cf772a4114e"
+}

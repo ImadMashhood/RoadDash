@@ -1,0 +1,12 @@
+{
+  "status": "exact_approved_fifth_file_forwarding_only",
+  "failed_source_archive_sha256": "9dd9d76de447c9a07d2c5d08fc3cca6aa0671099d00509be36e4430ee0b24281",
+  "new_source_manifest_sha256": "47b8c75691c80078a4769c5c1691532a3576d310435dce9840c7822e9ce99007",
+  "changed_since_failed013": [
+    "vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint.rs"
+  ],
+  "total_modified_rapier_files": 5,
+  "anatomy_selector_lines": 2,
+  "legacy_uncapped_bias_explicit": true,
+  "baseline_default": "Modern"
+}

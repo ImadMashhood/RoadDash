@@ -1,0 +1,539 @@
+--- a/src/recovery/standup.rs
++++ b/src/recovery/standup.rs
+@@ -494,11 +494,109 @@
+     pose.translation.is_finite() && pose.rotation.is_finite() && pose.rotation.is_normalized()
+ }
+ 
++/// A current solver contact may support a foot even when the independent closest
++/// feature is a side face. Match its exact geometric point/impulse, then rebuild
++/// both anchors and the external normal from CURRENT collider/subshape poses.
++/// Stored world anchors/normal/impulse alone cannot certify a moved fixed surface.
++fn current_fixed_solver_support(
++    context: &RapierContext<'_>,
++    foot_entity: Entity,
++    foot: &bevy_rapier3d::rapier::geometry::Collider,
++    external_fixed: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
++) -> bool {
++    use bevy_rapier3d::rapier::math::Pose;
++    for pair in context.contact_pairs_with(foot_entity) {
++        if !pair.has_any_active_contact() {
++            continue;
++        }
++        let first = pair.collider1() == Some(foot_entity);
++        let other_entity = if first {
++            pair.collider2()
++        } else {
++            pair.collider1()
++        };
++        let Some(other_entity) = other_entity else {
++            continue;
++        };
++        let Some(other) = context
++            .colliders
++            .entity2collider()
++            .get(&other_entity)
++            .and_then(|handle| context.colliders.colliders.get(*handle))
++        else {
++            continue;
++        };
++        if !external_fixed(other_entity, other) {
++            continue;
++        }
++        let (collider1, collider2) = if first { (foot, other) } else { (other, foot) };
++        for manifold in pair.manifolds() {
++            if manifold.num_solver_contacts() == 0 {
++                continue;
++            }
++            let sub1 = manifold
++                .raw
++                .subshape_pos1()
++                .copied()
++                .unwrap_or(Pose::IDENTITY);
++            let sub2 = manifold
++                .raw
++                .subshape_pos2()
++                .copied()
++                .unwrap_or(Pose::IDENTITY);
++            if !grounding_pose_valid(&sub1) || !grounding_pose_valid(&sub2) {
++                continue;
++            }
++            let current1 = *collider1.position() * sub1;
++            let current2 = *collider2.position() * sub2;
++            if !grounding_pose_valid(&current1) || !grounding_pose_valid(&current2) {
++                continue;
++            }
++            let outward = if first {
++                current2.rotation * manifold.local_n2()
++            } else {
++                current1.rotation * manifold.local_n1()
++            };
++            if !outward.is_finite()
++                || !outward.is_normalized()
++                || outward.y < std::f32::consts::FRAC_1_SQRT_2
++            {
++                continue;
++            }
++            for solver in manifold.solver_contacts() {
++                let Some(geometric) = manifold.point(solver.contact_id() as usize) else {
++                    continue;
++                };
++                if !geometric.impulse().is_finite()
++                    || geometric.impulse() <= 0.
++                    || !geometric.dist().is_finite()
++                    || geometric.dist() < -0.03
++                    || geometric.dist() > 0.03
++                    || !solver.dist().is_finite()
++                    || solver.dist() < -0.03
++                    || solver.dist() > 0.03
++                    || !geometric.local_p1().is_finite()
++                    || !geometric.local_p2().is_finite()
++                {
++                    continue;
++                }
++                let point1 = current1.transform_point(geometric.local_p1());
++                let point2 = current2.transform_point(geometric.local_p2());
++                if point1.is_finite() && point2.is_finite() && point1.distance(point2) <= 0.03 {
++                    return true;
++                }
++            }
++        }
++    }
++    false
++}
++
+ /// Narrow eligibility for caching a rejected original ray. Two actual feet (or
+ /// the baseline's two lower-leg boxes) must touch external fixed geometry while
+-/// the complete backend rig is resting. This is geometry, not a cached Pilot flag
+-/// or a claim of solver force support. In particular, positive prediction gaps
+-/// are NOT support. The archived fixed-pose control can use the same exact shapes.
++/// the complete backend rig is resting. Strict geometry admits only nonpositive
++/// gaps; the separate solver branch requires the same current point's positive
++/// impulse and recomputed current anchors. No cached Pilot/support flag is used.
++/// The archived fixed-pose control still uses the unchanged geometric branch.
+ fn grounded_start(
+     context: &RapierContext<'_>,
+     owner: Entity,
+@@ -596,7 +694,7 @@
+                     })
+             })
+     };
+-    for (_, foot) in feet {
++    for (foot_entity, foot) in feet {
+         let mut supported = false;
+         context.intersect_shape(
+             foot.position().translation,
+@@ -628,6 +726,9 @@
+                 !supported
+             },
+         );
++        if !supported {
++            supported = current_fixed_solver_support(context, foot_entity, foot, &external_fixed);
++        }
+         if !supported {
+             return false;
+         }
+--- a/src/recovery/standup/tests/support_order_tests/grounding_tests.rs
++++ b/src/recovery/standup/tests/support_order_tests/grounding_tests.rs
+@@ -438,3 +438,402 @@
+             "feet":foot_rows})
+     }).unwrap()
+ }
++
++fn test_external_fixed(
++    context: &RapierContext<'_>,
++    entity: Entity,
++    collider: &bevy_rapier3d::rapier::geometry::Collider,
++    owner: Entity,
++    current: &[Entity],
++    wreck: Entity,
++) -> bool {
++    let parent = context
++        .colliders
++        .collider_parent(context.rigidbody_set, entity)
++        .unwrap_or(entity);
++    entity != owner
++        && parent != owner
++        && !current.contains(&entity)
++        && !current.contains(&parent)
++        && entity != wreck
++        && parent != wreck
++        && !collider.is_sensor()
++        && collider.is_enabled()
++        && grounding_pose_valid(collider.position())
++        && collider.parent().is_none_or(|h| {
++            context.rigidbody_set.bodies.get(h).is_some_and(|b| {
++                b.is_enabled() && b.is_fixed() && grounding_pose_valid(b.position())
++            })
++        })
++}
++fn current_solver_flags(f: &mut Fixture) -> Vec<bool> {
++    let owner = f.owner;
++    let current = f.parts.clone();
++    let wreck = f.wreck;
++    let ids = feet(f);
++    f.app
++        .world_mut()
++        .run_system_once(move |read: ReadRapierContext| {
++            let context = read.single().unwrap();
++            ids.iter()
++                .map(|&entity| {
++                    let foot = context
++                        .colliders
++                        .entity2collider()
++                        .get(&entity)
++                        .and_then(|h| context.colliders.colliders.get(*h))
++                        .unwrap();
++                    current_fixed_solver_support(&context, entity, foot, &|e, c| {
++                        test_external_fixed(&context, e, c, owner, &current, wreck)
++                    })
++                })
++                .collect()
++        })
++        .unwrap()
++}
++fn raw_positive_matched_solver_contacts(f: &mut Fixture) -> usize {
++    let ids = feet(f);
++    f.app
++        .world_mut()
++        .run_system_once(move |read: ReadRapierContext| {
++            let context = read.single().unwrap();
++            ids.iter()
++                .map(|&foot| {
++                    context
++                        .contact_pairs_with(foot)
++                        .map(|pair| {
++                            pair.manifolds()
++                                .map(|m| {
++                                    m.solver_contacts()
++                                        .filter(|s| {
++                                            m.point(s.contact_id() as usize).is_some_and(|g| {
++                                                g.impulse().is_finite() && g.impulse() > 0.
++                                            })
++                                        })
++                                        .count()
++                                })
++                                .sum::<usize>()
++                        })
++                        .sum::<usize>()
++                })
++                .sum()
++        })
++        .unwrap()
++}
++fn settled_solver_fixture(bodyless: bool) -> Fixture {
++    let mut f = fixture(false, true, false);
++    if bodyless {
++        let fixed: Vec<_> = f
++            .app
++            .world_mut()
++            .query::<(Entity, &RigidBody)>()
++            .iter(f.app.world())
++            .filter(|(e, b)| **b == RigidBody::Fixed && !f.parts.contains(e))
++            .map(|(e, _)| e)
++            .collect();
++        for e in fixed {
++            f.app.world_mut().entity_mut(e).remove::<RigidBody>();
++        }
++        sync(&mut f.app);
++    }
++    let config = crate::biomechanics::Settings::default().config;
++    for foot in feet(&f) {
++        f.app.world_mut().entity_mut(foot).insert((
++            RigidBody::Dynamic,
++            ColliderMassProperties::Mass(config.masses[14]),
++            Damping {
++                linear_damping: config.linear_damping,
++                angular_damping: config.angular_damping,
++            },
++            Friction::coefficient(0.8),
++            Restitution::coefficient(0.02),
++            Sleeping::default(),
++        ));
++    }
++    let mut ready = false;
++    for _ in 0..600 {
++        f.app.update();
++        if qualified(&mut f) && current_solver_flags(&mut f).iter().all(|&v| v) {
++            ready = true;
++            break;
++        }
++    }
++    assert!(
++        ready,
++        "real Dynamic probes must have BOTH current qualified external solver contacts before adversarial mutation"
++    );
++    assert!(raw_positive_matched_solver_contacts(&mut f) > 0);
++    f
++}
++#[test]
++fn current_solver_rejects_a_moved_foot_despite_retained_positive_manifold_impulses() {
++    let mut f = settled_solver_fixture(false);
++    let foot = feet(&f)[0];
++    f.app
++        .world_mut()
++        .run_system_once(move |mut read: WriteRapierContext| {
++            let mut context = read.single_mut().unwrap();
++            let handle = context.colliders.entity2collider()[&foot];
++            let collider = context.colliders.colliders.get(handle).unwrap();
++            let parent = collider.parent();
++            let mut pose = *collider.position();
++            pose.translation += Vec3::Y;
++            if let Some(parent) = parent {
++                let body = context.rigidbody_set.bodies.get_mut(parent).unwrap();
++                let mut body_pose = *body.position();
++                body_pose.translation += Vec3::Y;
++                body.set_position(body_pose, true);
++            }
++            context
++                .colliders
++                .colliders
++                .get_mut(handle)
++                .unwrap()
++                .set_position(pose);
++        })
++        .unwrap();
++    // No physics/narrowphase update after mutation: stale data really remains.
++    assert!(raw_positive_matched_solver_contacts(&mut f) > 0);
++    assert!(!current_solver_flags(&mut f)[0]);
++    assert!(!qualified(&mut f));
++}
++fn mutate_external_anchors(f: &mut Fixture, mode: &'static str) {
++    let owner = f.owner;
++    let current = f.parts.clone();
++    let wreck = f.wreck;
++    f.app
++        .world_mut()
++        .run_system_once(move |mut read: WriteRapierContext| {
++            let mut context = read.single_mut().unwrap();
++            let targets: Vec<_> = {
++                // Obtain immutable context views without mutating a single contact.
++                let ro = RapierContext {
++                    simulation: &context.simulation,
++                    colliders: &context.colliders,
++                    joints: &context.joints,
++                    rigidbody_set: &context.rigidbody_set,
++                };
++                ro.colliders
++                    .entity2collider()
++                    .iter()
++                    .filter_map(|(&entity, &handle)| {
++                        let c = ro.colliders.colliders.get(handle)?;
++                        if !test_external_fixed(&ro, entity, c, owner, &current, wreck) {
++                            return None;
++                        }
++                        let pivot = ro
++                            .contact_pairs_with(entity)
++                            .find_map(|pair| {
++                                let first = pair.collider1() == Some(entity);
++                                let other = if first {
++                                    pair.collider2()
++                                } else {
++                                    pair.collider1()
++                                }?;
++                                if !current.contains(&other) {
++                                    return None;
++                                }
++                                pair.manifolds().find_map(|m| {
++                                    m.solver_contacts().find_map(|solver| {
++                                        let point = m.point(solver.contact_id() as usize)?;
++                                        if point.impulse() <= 0. {
++                                            return None;
++                                        }
++                                        let sub = if first {
++                                            m.raw.subshape_pos1()
++                                        } else {
++                                            m.raw.subshape_pos2()
++                                        }
++                                        .copied()
++                                        .unwrap_or(bevy_rapier3d::rapier::math::Pose::IDENTITY);
++                                        let local = if first {
++                                            point.local_p1()
++                                        } else {
++                                            point.local_p2()
++                                        };
++                                        Some((*c.position() * sub).transform_point(local))
++                                    })
++                                })
++                            })
++                            .unwrap_or(c.position().translation);
++                        Some((handle, c.parent(), pivot))
++                    })
++                    .collect()
++            };
++            for (handle, parent, pivot) in targets {
++                match mode {
++                    "move" => {
++                        let mut pose = *context.colliders.colliders.get(handle).unwrap().position();
++                        pose.translation += Vec3::Y;
++                        if let Some(parent) = parent {
++                            let body = context.rigidbody_set.bodies.get_mut(parent).unwrap();
++                            let mut p = *body.position();
++                            p.translation += Vec3::Y;
++                            body.set_position(p, true);
++                        }
++                        context
++                            .colliders
++                            .colliders
++                            .get_mut(handle)
++                            .unwrap()
++                            .set_position(pose);
++                    }
++                    "rotate_at_witness" => {
++                        let rotation = Quat::from_rotation_x(std::f32::consts::PI);
++                        let mut pose = *context.colliders.colliders.get(handle).unwrap().position();
++                        pose.translation = pivot + rotation * (pose.translation - pivot);
++                        pose.rotation = rotation * pose.rotation;
++                        if let Some(parent) = parent {
++                            let body = context.rigidbody_set.bodies.get_mut(parent).unwrap();
++                            let mut p = *body.position();
++                            p.translation = pivot + rotation * (p.translation - pivot);
++                            p.rotation = rotation * p.rotation;
++                            body.set_position(p, true);
++                        }
++                        context
++                            .colliders
++                            .colliders
++                            .get_mut(handle)
++                            .unwrap()
++                            .set_position(pose);
++                    }
++                    "disable" => {
++                        context
++                            .colliders
++                            .colliders
++                            .get_mut(handle)
++                            .unwrap()
++                            .set_enabled(false);
++                        if let Some(parent) = parent {
++                            context
++                                .rigidbody_set
++                                .bodies
++                                .get_mut(parent)
++                                .unwrap()
++                                .set_enabled(false);
++                        }
++                    }
++                    "moving_foreign" => {
++                        if let Some(parent) = parent {
++                            context
++                                .rigidbody_set
++                                .bodies
++                                .get_mut(parent)
++                                .unwrap()
++                                .set_body_type(
++                                    bevy_rapier3d::rapier::dynamics::RigidBodyType::Dynamic,
++                                    true,
++                                );
++                        } else {
++                            context
++                                .colliders
++                                .colliders
++                                .get_mut(handle)
++                                .unwrap()
++                                .set_enabled(false);
++                        }
++                    }
++                    _ => unreachable!(),
++                }
++            }
++        })
++        .unwrap();
++}
++#[test]
++fn current_solver_rejects_moved_fixed_and_bodyless_anchors_without_a_narrowphase_refresh() {
++    for bodyless in [false, true] {
++        let mut f = settled_solver_fixture(bodyless);
++        mutate_external_anchors(&mut f, "move");
++        assert!(raw_positive_matched_solver_contacts(&mut f) > 0);
++        assert!(current_solver_flags(&mut f).iter().all(|&v| !v));
++        assert!(!qualified(&mut f));
++    }
++}
++#[test]
++fn current_solver_does_not_reuse_disabled_or_now_dynamic_foreign_support() {
++    for mode in ["disable", "moving_foreign"] {
++        let mut f = settled_solver_fixture(false);
++        mutate_external_anchors(&mut f, mode);
++        assert!(raw_positive_matched_solver_contacts(&mut f) > 0);
++        assert!(current_solver_flags(&mut f).iter().all(|&v| !v));
++        assert!(!qualified(&mut f));
++    }
++}
++#[test]
++fn unforced_positive_prediction_gap_has_no_solver_impulse_and_stays_unsupported() {
++    let mut f = fixture(false, true, false);
++    for &pad in &f.pads {
++        f.app
++            .world_mut()
++            .get_mut::<Transform>(pad)
++            .unwrap()
++            .translation
++            .y -= 2. * (0.025 - 0.024);
++    }
++    sync(&mut f.app);
++    assert_eq!(raw_positive_matched_solver_contacts(&mut f), 0);
++    assert!(current_solver_flags(&mut f).iter().all(|&v| !v));
++    assert!(!qualified(&mut f));
++}
++#[test]
++fn current_solver_cannot_certify_wrong_owner_or_current_own_wreck_support() {
++    let mut f = settled_solver_fixture(false);
++    let foot = feet(&f)[0];
++    let foreign = f.app.world_mut().spawn_empty().id();
++    f.app.world_mut().get_mut::<OwnedBody>(foot).unwrap().owner = foreign;
++    assert!(!qualified(&mut f));
++    f.app.world_mut().get_mut::<OwnedBody>(foot).unwrap().owner = f.owner;
++    assert!(qualified(&mut f));
++    let owner = f.owner;
++    let current = f.parts.clone();
++    let wreck = f.wreck;
++    let ids = feet(&f);
++    let anchor = f
++        .app
++        .world_mut()
++        .run_system_once(move |read: ReadRapierContext| {
++            let context = read.single().unwrap();
++            ids.iter().find_map(|&foot| {
++                context.contact_pairs_with(foot).find_map(|pair| {
++                    let first = pair.collider1() == Some(foot);
++                    let e = if first {
++                        pair.collider2()
++                    } else {
++                        pair.collider1()
++                    }?;
++                    let c = context
++                        .colliders
++                        .entity2collider()
++                        .get(&e)
++                        .and_then(|h| context.colliders.colliders.get(*h))?;
++                    (test_external_fixed(&context, e, c, owner, &current, wreck)
++                        && pair.has_any_active_contact()
++                        && pair.manifolds().any(|m| {
++                            m.solver_contacts().any(|s| {
++                                m.point(s.contact_id() as usize)
++                                    .is_some_and(|g| g.impulse() > 0.)
++                            })
++                        }))
++                    .then_some(e)
++                })
++            })
++        })
++        .unwrap()
++        .expect("actual current positive-impulse support required");
++    f.wreck = anchor;
++    f.app.world_mut().entity_mut(anchor).insert(OwnedBody {
++        owner: f.owner,
++        kind: BodyKind::Wreck,
++    });
++    assert!(!qualified(&mut f));
++}
++
++#[test]
++fn current_solver_rebuilds_external_normals_after_rotation_about_retained_witnesses() {
++    let mut f = settled_solver_fixture(false);
++    mutate_external_anchors(&mut f, "rotate_at_witness");
++    assert!(raw_positive_matched_solver_contacts(&mut f) > 0);
++    // A cached world normal/impulse must not certify the rotated feature. This
++    // isolates solver evidence; legitimate new geometric contacts stay separate.
++    assert!(current_solver_flags(&mut f).iter().all(|&v| !v));
++}

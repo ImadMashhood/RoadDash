@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "master_volume": 1.0,
+  "audio_muted": false,
+  "fullscreen": false,
+  "vsync": false,
+  "comfort": {
+    "fov_degrees": 75.0,
+    "smoothing": 10.0,
+    "shake": 0.5,
+    "speed_fov": true,
+    "anti_nausea": false,
+    "speed_lines": false,
+    "deadzone": 0.15
+  },
+  "keyboard": {
+    "schema_version": 1,
+    "actions": {
+      "throttle": [
+        "KeyW",
+        "ArrowUp"
+      ],
+      "brake": [
+        "KeyS",
+        "ArrowDown"
+      ],
+      "left": [
+        "KeyA",
+        "ArrowLeft"
+      ],
+      "right": [
+        "KeyD",
+        "ArrowRight"
+      ],
+      "nitro": [
+        "ShiftLeft",
+        "ShiftRight"
+      ],
+      "punch_left": [
+        "KeyJ"
+      ],
+      "punch_right": [
+        "KeyK"
+      ],
+      "start": [
+        "Enter"
+      ],
+      "pause": [
+        "Escape"
+      ],
+      "restart": [
+        "KeyR"
+      ],
+      "camera": [
+        "KeyC"
+      ],
+      "mute": [
+        "KeyM"
+      ],
+      "pickup": [
+        "KeyE"
+      ],
+      "drop": [
+        "KeyQ"
+      ]
+    }
+  },
+  "controller": {
+    "throttle": "RightTrigger2",
+    "brake": "LeftTrigger2",
+    "left": "DPadLeft",
+    "right": "DPadRight",
+    "nitro": "North",
+    "punch_left": "West",
+    "punch_right": "East",
+    "start": "South",
+    "pause": "Start",
+    "restart": "Select",
+    "camera": "RightThumb",
+    "mute": "LeftThumb"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "REVIEW.md",
+    "sha256": "c36d940c7e13ada99d635b4d98cd1d8a21926591c71f162ecb1ae4eebf1a4336",
+    "bytes": 6656
+  },
+  {
+    "path": "legal-yield-study.patch",
+    "sha256": "4e6bf9b16928260e87b38d78c1a0a362cf369792049cb248d044b72da8fd0e91",
+    "bytes": 28097
+  },
+  {
+    "path": "manifest.json",
+    "sha256": "a651aebe5e7b7a92cab66bbc5cdf4381f01545c7af3ceb0203a64b9e59ad224f",
+    "bytes": 1249
+  },
+  {
+    "path": "parser-negative-mount.txt",
+    "sha256": "c9239aa97edf33985b10b8d6c91054bc5e6ae81cb15f67e59acf7d215875b704",
+    "bytes": 302
+  },
+  {
+    "path": "parser-negative-near.txt",
+    "sha256": "c9239aa97edf33985b10b8d6c91054bc5e6ae81cb15f67e59acf7d215875b704",
+    "bytes": 302
+  },
+  {
+    "path": "runner-static-checks.json",
+    "sha256": "fbe074dbc4b64ad3c0a76226da9f5840078897bd684c203f03cc8f6e41111bf1",
+    "bytes": 364
+  }
+]

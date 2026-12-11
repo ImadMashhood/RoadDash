@@ -1,0 +1,17 @@
+
+running 1 test
+AI field straight_control=true impacted_riders=4 minimum_pair_distance=0.03106368
+AI field straight_control=false impacted_riders=0 minimum_pair_distance=8.063902
+
+thread 'game::tests::predictive_ai_field_queues_without_car_or_rear_end_impacts' (2170594) panicked at src/game.rs:1936:21:
+sealed queue rider 3 reached progress=74.09216 lane=1.914881 speed=2.163997 plan=Some(Plan { lane: 1.9148198, speed: 0.0, avoiding: true })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::predictive_ai_field_queues_without_car_or_rear_end_impacts ... FAILED
+
+failures:
+
+failures:
+    game::tests::predictive_ai_field_queues_without_car_or_rear_end_impacts
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 633 filtered out; finished in 2.47s
+

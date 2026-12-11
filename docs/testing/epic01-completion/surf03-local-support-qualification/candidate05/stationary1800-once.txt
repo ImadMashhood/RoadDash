@@ -1,0 +1,15 @@
+
+running 1 test
+test vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet ... 
+thread 'vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet' (3463428) panicked at src/vehicle_tests.rs:2680:13:
+stationary same10740 failed atindex3; preserve exact report/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate05-private/original-controls-once/stationary-1800.json
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 816 filtered out; finished in 13.40s
+

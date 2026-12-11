@@ -1,0 +1,18 @@
+{
+  "scope": "Diagnostic full observer during concurrent Cargo/full tests; sampler never attached because target exited before trigger. No representative speedup/performance/clean-watchdog claim.",
+  "raw_performance": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/output/testing/epic01-world-b48-profile-diagnostic/performance/performance-2922891.jsonl",
+  "raw_performance_sha256": "e8d31b5d44d551c6e0466c9effded2aeb8deb788a81bd77dd9d62795ad7a5298",
+  "samples": 273,
+  "maximum_fixed_gameplay_ms_per_frame": 40.02745056152344,
+  "last_fixed_gameplay_ms_per_frame": 7.7491302490234375,
+  "sampler": {
+    "scope": "bounded diagnostic ptrace attach; concurrent Cargo/full regression, no representative speed/performance or clean watchdog claim",
+    "target_pid": 2922891,
+    "frozen_binary_sha256": "af87e18d8a393f2bdc40111b1983c45e7f5b5fded82e338484750120e679fedc",
+    "trigger": "at least30captures and latest fixed_gameplay_ms_per_frame>100ms",
+    "attached": false,
+    "not_attached_reason": "target exited before trigger",
+    "finished_utc": "2026-12-04T01:32:31.364858+00:00"
+  },
+  "sample_metric_scope": "1-second logging-window per-render-frame averages, not individual-frame maxima, GPU times, or absence of every shorter hitch"
+}

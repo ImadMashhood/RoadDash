@@ -1,0 +1,10 @@
+{
+  "command": "cargo metadata --locked --no-deps --format-version 1 --manifest-path /tmp/epic01-intake-metadata/Cargo.toml",
+  "exit_code": 0,
+  "workspace_members": [
+    "path+file:///tmp/epic01-intake-metadata#road-dash@0.1.0",
+    "path+file:///tmp/epic01-intake-metadata/crates/rr_content#0.1.0",
+    "path+file:///tmp/epic01-intake-metadata/crates/rr_core#0.1.0"
+  ],
+  "scope": "separate metadata-only fullroot harness symlinkedprivateD src/deps, newvendoredParryprunedmanifest; no mainwrites/compilation"
+}

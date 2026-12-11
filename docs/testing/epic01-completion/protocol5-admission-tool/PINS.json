@@ -1,0 +1,6 @@
+{
+  "base_sha256": "b52be26150ea2982c93b7247bb85cb3348b4c6460d917c0f2a33bab3af2d88c0",
+  "candidate_sha256": "1556cb64ac3163edd49667b611644b113c6299876a8a7fa25ed452b0c9875214",
+  "patch_sha256": "a509a88f400e4076b9d6d44910804e4536bd7b1c45d874110566ef30cdea2881",
+  "validation": "ast.parse only; no process/socket/native/build execution"
+}

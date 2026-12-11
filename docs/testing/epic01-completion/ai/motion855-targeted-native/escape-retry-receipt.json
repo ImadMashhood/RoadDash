@@ -1,0 +1,29 @@
+{
+  "case": "escape-retry",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/queue-motion-road-dash",
+    "--smoke-test"
+  ],
+  "binary_sha256": "1714c88a0508aa2fb4b9cecb7d935029a59ab63a6d531da308cc5e269dd6e720",
+  "git_head": "855c2d02d9c746d63dd3844bf1c027f233ffd01f",
+  "captured_utc": "2026-12-03T07:14:54.263563+00:00",
+  "returncode": 1,
+  "wall_seconds": 64.20856294699479,
+  "runtime_errors": [],
+  "passed": false,
+  "raw_folder": "output/testing/epic01-completion/motion855-escape-retry",
+  "raw_report_sha256": "ce20366cf14345c5d7c01e5a3c6c13516392ccd3c3d84cfcc0466ceddb901df2",
+  "quality": "high production default",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "escape-retry",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/motion855-escape-retry/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/motion855-escape-retry/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/motion855-escape-retry/performance"
+  },
+  "limits": "Opt-in synthetic initial placement; production rider motion thereafter. Not an exact missing historical replay, normal race, human acceptance or broad GPU/frame benchmark."
+}

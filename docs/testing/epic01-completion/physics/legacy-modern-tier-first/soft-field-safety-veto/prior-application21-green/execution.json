@@ -1,0 +1,203 @@
+{
+  "status": "SPECIFIC_GATES_AND_ORIGINAL21_PASS_ONLY_STOP_NO18OR38",
+  "candidate_patch_sha256": "b5f1843a9be33022e89fdcd7c25b4082b2bd1dd59139422cf6dff7677e01d02d",
+  "plumbing_patch_sha256": "06954b6ded2d53d7fb5ddcbb03871046032e68c6b102cb4b8865805051da1417",
+  "algorithm_byte_identity": {
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": true
+  },
+  "original_guard_byte_identical": true,
+  "base": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "base_limit": "private dirty snapshot predates final main684c06f; no main acceptance/promotion",
+  "source": "/tmp/epic01-legacy-modern-tier",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target",
+  "runs": [
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-legacy-modern-tier/Cargo.toml",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "case": "build",
+      "pid": 2433111,
+      "pgid": 2433111,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 257.1547549609677
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+        "biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "case": "factory-parity",
+      "pid": 2435748,
+      "pgid": 2435748,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 0.815037016000133,
+      "expected_matching_count": 1,
+      "matching_count_ok": true,
+      "log_sha256": "9cd32cd64ae721431c461ac8d0b3f0e3e75fd7bf116705d8df92323397c3365c"
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+        "biomechanics::tests::private_soft_field_selector_preserves_before_first_fixed_physical_inputs",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "case": "before-first-fixed",
+      "pid": 2435775,
+      "pgid": 2435775,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 0.03193379600998014,
+      "expected_matching_count": 1,
+      "matching_count_ok": true,
+      "log_sha256": "eda60ea839b3b1157ae024fea9cf834911a949c16399da6b467a0cef44292e7e"
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+        "biomechanics::tests::private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "case": "actual-selector-and-heap",
+      "pid": 2435789,
+      "pgid": 2435789,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 0.03183200501371175,
+      "expected_matching_count": 1,
+      "matching_count_ok": true,
+      "log_sha256": "be85f20ddf6930d30686404a28196b3f516513a2342f98f5ff1e2c3749f98df1",
+      "actual11and16_witness": true
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "case": "original-wall-high",
+      "pid": 2435815,
+      "pgid": 2435815,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 1.7163892920361832,
+      "expected_matching_count": 1,
+      "matching_count_ok": true,
+      "log_sha256": "e4706089e4de2653734ca918ffdcb792ae5086833edcf14e4430ea393763146d"
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+        "biomechanics::tests::",
+        "--skip",
+        "biomechanics::tests::private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap",
+        "--skip",
+        "biomechanics::tests::private_soft_field_selector_preserves_before_first_fixed_physical_inputs",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "case": "original21",
+      "pid": 2435848,
+      "pgid": 2435848,
+      "group_ownership": "Popen start_new_session=True; this child group only",
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 18.34170401195297,
+      "expected_matching_count": 21,
+      "matching_count_ok": true,
+      "log_sha256": "a824e6a0c1e39919aee0272b6e8753ad7f9a77adca95ca110fc9004599c1bfa7"
+    }
+  ],
+  "kill_events": [],
+  "binary_sha256": "ecc429652bbda877db112a51532f713c8aaac71dee5d95fab0fef21fd4443fba",
+  "frozen_binary": "/tmp/epic01-soft-field-gates-20261203T122417Z/candidate-road-dash-tests",
+  "compiler_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-legacy-modern-tier#road-dash@0.1.0",
+    "manifest_path": "/tmp/epic01-legacy-modern-tier/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/tmp/epic01-legacy-modern-tier/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-16177445c288376c"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-16177445c288376c",
+    "fresh": false
+  },
+  "source_unchanged": true,
+  "broader18or38_or_gpu_started": false,
+  "ended_utc": "2026-12-03T12:30:03Z",
+  "source_before_sha256": "f14e66986d826ac1fadacd957deabc8c9ab08444c1f4508afe7b868439405453",
+  "source_after_sha256": "f14e66986d826ac1fadacd957deabc8c9ab08444c1f4508afe7b868439405453",
+  "scope_limit": "Same heap algorithm, SoftCcd-field plumbing only. Specific4gates+original21 pass; paired18/all9baseline and38 safety guards NOT RUN, no promotion.",
+  "old_red_reference": "docs/testing/epic01-completion/physics/legacy-modern-tier-first/broader/original21.txt",
+  "mass_sum_observation": "Separate component revision69.99999; SoftCcd-field revision70.0; no per-body mass constants edited."
+}

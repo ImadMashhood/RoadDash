@@ -1,0 +1,3 @@
+{
+  "failure": "Initial analyzer only accepted EntityIndex(N) or index: N; old Bevy debug index is bare N. Regex now accepts first integer. Only read-only analyzer changed; no source/probe/data/assertion changed."
+}

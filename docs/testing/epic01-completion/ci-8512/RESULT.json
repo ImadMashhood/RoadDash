@@ -1,0 +1,20 @@
+{
+  "commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+  "run_id": 47320043937,
+  "successful_jobs": 9,
+  "failed_jobs": 1,
+  "failed_job": "check (windows-latest)",
+  "failure": "online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace",
+  "workspace_result": {
+    "passed": 796,
+    "failed": 1,
+    "ignored": 4
+  },
+  "assertion": "game endpoint missing from isolated discovery network",
+  "source": "src/online/discovery.rs:310",
+  "actual_cause": "UNKNOWN; lone panic does not establish UDP expiry or routing cause",
+  "all_other_windows_steps_passed": true,
+  "hardware_waiver_applies_to_this_automated_regression": false,
+  "log_original_sha256": "88125bb8f5722b6f945fec17c1950f14d35bab83f6b38b8c5ca7b8776d60690b",
+  "log_stored_sha256": "e803486bced30409b357d1aa9799a6c1635a3b06f8f6a9c38222462a0adf33fd"
+}

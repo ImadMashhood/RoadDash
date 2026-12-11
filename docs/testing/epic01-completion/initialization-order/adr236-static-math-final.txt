@@ -1,0 +1,11 @@
+
+running 2 tests
+
+thread 'world_gen::metropolis::geometry::tests::static_parity_angle_does_not_hide_invalid_norms' (1966232) panicked at src/world_gen/metropolis/geometry.rs:1263:13:
+parity rotations must remain unit length
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test world_gen::metropolis::geometry::tests::static_parity_angle_rejects_real_rotation_but_not_unit_roundoff ... ok
+test world_gen::metropolis::geometry::tests::static_parity_angle_does_not_hide_invalid_norms - should panic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 618 filtered out; finished in 0.00s
+

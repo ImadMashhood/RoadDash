@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 108, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 100, in main
+    reject('bad_exe_hash',lambda:drive.hashes(b'unsupported',SPEC.read_bytes()))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 87, in reject
+    try:fn()
+        ~~^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/prepare.py", line 100, in <lambda>
+    reject('bad_exe_hash',lambda:drive.hashes(b'unsupported',SPEC.read_bytes()))
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/drive_oracle.py", line 37, in hashes
+    if sha(exe)!=EXE_HASH or sha(spec)!=SPEC_HASH:raise GuardError('unsupported reference hashes BEFORE PE/resource mapping')
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+verified_drive_framework.GuardError: unsupported reference hashes BEFORE PE/resource mapping

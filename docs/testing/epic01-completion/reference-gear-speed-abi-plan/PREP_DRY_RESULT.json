@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "scope": "DRY preparation only; no emulator runner implemented or executed",
+  "exe_sha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "spec_sha256": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7",
+  "source_sha256": "bcf6aa22b58400562401ec2bab3f5852bd2405ed81615876f501409cc77bfae3",
+  "drive_framework_sha256": "e63d6dcd769481068e5bffdcb706286fe564c68fd96380b17a7fbf10f1897347",
+  "reader_sha256": "7746b6e16b73bd7c096a8e7403a4679a712282f1246a60df6c0144bd8e4a3be0",
+  "whole_case_count": 1034,
+  "counts": {
+    "gear_table": 630,
+    "gear_synthetic": 6,
+    "coefficient": 210,
+    "speed_contact0": 180,
+    "speed_overflow": 8
+  },
+  "overflow_controls": [
+    {
+      "name": "intmin_speed",
+      "fields": {
+        "speed": -2147483648,
+        "step": 1,
+        "output": 0,
+        "drag_coefficient": 256,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "intmax_speed",
+      "fields": {
+        "speed": 2147483647,
+        "step": 1,
+        "output": 0,
+        "drag_coefficient": 256,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "drag_product_wrap",
+      "fields": {
+        "speed": 2147483647,
+        "step": 1,
+        "output": 0,
+        "drag_coefficient": 2147483647,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "intmin_lateral",
+      "fields": {
+        "speed": 1024,
+        "step": 1,
+        "output": 0,
+        "drag_coefficient": 0,
+        "lateral": -2147483648,
+        "contact": 0
+      }
+    },
+    {
+      "name": "drive_step_wrap",
+      "fields": {
+        "speed": 1,
+        "step": 2,
+        "output": 1073741824,
+        "drag_coefficient": 0,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "reverse_intmin_drive",
+      "fields": {
+        "speed": -1,
+        "step": 1,
+        "output": -2147483648,
+        "drag_coefficient": 0,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "positive_cross_zero",
+      "fields": {
+        "speed": 1,
+        "step": 1,
+        "output": -2,
+        "drag_coefficient": 0,
+        "lateral": 0,
+        "contact": 0
+      }
+    },
+    {
+      "name": "reverse_cross_zero",
+      "fields": {
+        "speed": -1,
+        "step": 1,
+        "output": 2,
+        "drag_coefficient": 0,
+        "lateral": 0,
+        "contact": 0
+      }
+    }
+  ],
+  "private_caseset_sha256": "084a38fe99f5c6168f4af4069352a7c86085c1d74722d1d229bd885e901266b4",
+  "guards_passed": [
+    "contact1",
+    "contact_negative",
+    "unknown_kind",
+    "selector_before_clamp",
+    "other_selector_field",
+    "coefficient_slot7",
+    "unknown_actor_read",
+    "unknown_actor_write",
+    "below_stack",
+    "wide_byte_field",
+    "unexpected_byte_write",
+    "unaligned",
+    "bad_exe_hash",
+    "bad_spec_hash"
+  ],
+  "guards_count": 14,
+  "retail_executions": 0
+}

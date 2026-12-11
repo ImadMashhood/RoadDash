@@ -1,0 +1,566 @@
+{
+  "sample": {
+    "actual_escape_goal": [
+      -385.4769287109375,
+      755.9575805664062
+    ],
+    "backend_angular_velocity": [
+      -3.209418719052337e-05,
+      4.906733439696831e-12,
+      1.3569533621193841e-05
+    ],
+    "backend_position": [
+      -382.54754638671875,
+      2.4928228855133057,
+      734.8435668945312
+    ],
+    "backend_rotation": [
+      0.0033012402709573507,
+      -0.2729138731956482,
+      -0.00021275349718052894,
+      0.9620327949523926
+    ],
+    "backend_velocity": [
+      -1.3761166334152222,
+      -0.02063537947833538,
+      2.2493057250976562
+    ],
+    "drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+    "ecs_pose": {
+      "position": [
+        -382.54754638671875,
+        2.4928228855133057,
+        734.8435668945312
+      ],
+      "rotation_xyzw": [
+        0.0033012402709573507,
+        -0.2729138433933258,
+        -0.0002127534826286137,
+        0.9620327949523926
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": true,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": false,
+    "lane": 8.609025955200195,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 2.651083469390869,
+    "plan": {
+      "avoiding": true,
+      "lane": 8.049860000610352,
+      "speed": 0.0
+    },
+    "progress": 833.690673828125,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 660,
+    "speed": 2.6368682384490967,
+    "suspension": [
+      0.0004947185516357422,
+      -0.00025600194931030273
+    ],
+    "tick": 800,
+    "wasted": "None"
+  },
+  "matched_trace_row": {
+    "actual_body": {
+      "departing": true,
+      "go": false,
+      "goal": [
+        -385.4769287109375,
+        755.9575805664062
+      ],
+      "position": [
+        -382.54754638671875,
+        2.4928228855133057,
+        734.8435668945312
+      ],
+      "reverse": false,
+      "rotation": [
+        0.0033012402709573507,
+        -0.2729138731956482,
+        -0.00021275349718052894,
+        0.9620327949523926
+      ]
+    },
+    "admit_after": {
+      "departing": true,
+      "go": false,
+      "heading": [
+        -0.5251157879829407,
+        0.8510308265686035
+      ]
+    },
+    "after": {
+      "intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "memory": "Memory { best_progress: Some(831.19), stalled: 11.01667, retry: 0.9833343, blocked: 0.11666667, path: [[-385.47693, 755.9576]], heading: Some([-0.5251158, 0.8510308]), oriented: State { owner: Some(4294951942), goal: Some([-385.47693, 755.9576]), departing: true }, reverse: false, backward: false }"
+    },
+    "body_heading": [
+      -0.5251157283782959,
+      0.8510308265686035
+    ],
+    "events": [
+      {
+        "data": {
+          "hit": "ShapeCastHit { time_of_impact: 0.29193246, witness1: Vec3(-0.36002874, 0.4699998, -1.0500097), witness2: Vec3(129.5643, 2.9701562, 221.74219), normal1: Vec3(-0.9928119, -0.0019179983, -0.11966914), normal2: Vec3(0.85165787, -0.0010236272, 0.52409714), status: Converged, subshape1: 0, subshape2: 205 }",
+          "other_position": [
+            -512.0,
+            0.0,
+            512.0
+          ],
+          "other_user_data": "4294952857",
+          "shape": "TriMesh"
+        },
+        "phase": "desired_turn",
+        "reason": "raw_cast_hit"
+      }
+    ],
+    "fixed_elapsed": 13.350000267,
+    "last_planner_proxy_query": {
+      "clear": false,
+      "from": [
+        -382.54754638671875,
+        3.2029662132263184,
+        734.8435668945312
+      ],
+      "hit": "Some((14438v0, ShapeCastHit { time_of_impact: 0.48010182, details: Some(ShapeCastHitDetails { witness1: Vec3(-383.64557, 3.1996112, 735.6997), witness2: Vec3(-1.0319824, 0.000187397, 0.38061523), normal1: Vec3(0.938259, 0.0, -0.34593374), normal2: Vec3(-0.938259, 0.0, 0.34593374) }), status: Converged, subshape1: 210, subshape2: 0 }))",
+      "to": [
+        -382.9598083496094,
+        3.180825710296631,
+        737.8151245117188
+      ]
+    },
+    "memory_before": "Memory { best_progress: Some(831.19), stalled: 11.000004, retry: 1.000001, blocked: 0.1, path: [[-385.47693, 755.9576]], heading: Some([-0.5251158, 0.8510308]), oriented: State { owner: Some(4294951942), goal: Some([-385.47693, 755.9576]), departing: true }, reverse: false, backward: false }",
+    "owner": 4294951942,
+    "phase": "desired_turn",
+    "planner_after": {
+      "final_goal": [
+        -385.4769287109375,
+        755.9575805664062
+      ],
+      "go": false,
+      "memory": "Memory { best_progress: Some(831.19), stalled: 11.01667, retry: 0.9833343, blocked: 0.11666667, path: [[-385.47693, 755.9576]], heading: Some([-0.1374248, 0.99051225]), oriented: State { owner: Some(4294951942), goal: Some([-385.47693, 755.9576]), departing: true }, reverse: false, backward: false }",
+      "next_waypoint": [
+        -385.4769287109375,
+        755.9575805664062
+      ],
+      "reverse": false
+    },
+    "policy_veto": {
+      "distance": 21.31625747680664,
+      "finite_position": true,
+      "go": false,
+      "grounded": true,
+      "normalized_rotation": true,
+      "stage": "pre_action"
+    },
+    "position": [
+      -382.54754638671875,
+      2.4928228855133057,
+      734.8435668945312
+    ],
+    "progress": 833.690673828125,
+    "race_elapsed": 57.533164978027344,
+    "rotation_clear": false
+  },
+  "source_native_report": "/tmp/epic01-verge-decision-trace/native-raw/verge-first-brake-trace-01/screenshots/verge-escape.json",
+  "source_trace": "/tmp/epic01-verge-decision-trace/decision-rows.json",
+  "scope": "One initial captured post-first-brake state (since_setup660), exact body pose/rotation match to trace row60 and available linear/angular velocities. Not an exact solver replay; full BikeState/internal solver/contact state was unrecorded. No fixture retiming or postsetup authoritative writes.",
+  "setup": {
+    "actual_backend_route_witness": {
+      "observer_only_not_fed_to_planner": true,
+      "old_goal_path": null,
+      "paved_goal_path": [
+        [
+          -385.476806640625,
+          755.9573974609375
+        ]
+      ],
+      "production_radius": 1.1,
+      "tick": 141
+    },
+    "actual_body_validation": {
+      "original_actual_collider": true,
+      "original_ccd_enabled": true,
+      "original_mass_damping_joints_unwritten": true,
+      "solid_dynamic": true
+    },
+    "authoritative_writes": "ONE initial Diamond state plus initial race lifecycle only; no ongoing pose, speed, health, input or target writes",
+    "baseline": false,
+    "escape_sweep_radius": 1.1,
+    "historical_exact_replay": false,
+    "initial_race_elapsed": 46.516666412353516,
+    "initial_speed": 0.0,
+    "lane": 8.619999885559082,
+    "missing_historical_fields": "contact object, exact recovery state, body velocities, physics/AI memories, surrounding actor states were not recorded",
+    "name": "Diamond",
+    "obstruction": {
+      "position": [
+        -392.3242492675781,
+        3.071603298187256,
+        751.7251586914062
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "obstruction_radius": 0.9,
+    "old_goal": [
+      -392.3242492675781,
+      2.222090482711792,
+      751.7251586914062
+    ],
+    "old_plan_lane": 8.050000190734863,
+    "ordinary_race_activation": {
+      "active_physics_contexts": 1,
+      "after_fixed_elapsed": 2.33333338,
+      "after_flags": {
+        "ccd_enabled": true,
+        "collider_disabled": false,
+        "rigid_body": "Dynamic",
+        "rigid_body_disabled": false,
+        "sensor": false
+      },
+      "after_race_elapsed": 46.516666412353516,
+      "after_tick": 140,
+      "backend_dynamic_enabled_ccd": true,
+      "before_fixed_elapsed": 2.316666713,
+      "before_flags": {
+        "ccd_enabled": true,
+        "collider_disabled": false,
+        "rigid_body": "KinematicPositionBased",
+        "rigid_body_disabled": false,
+        "sensor": false
+      },
+      "before_race_elapsed": 0.0,
+      "before_tick": 139,
+      "elapsed_assignment_count": 1,
+      "reference_elapsed": 46.5,
+      "requests": 1,
+      "target_setup_written": false
+    },
+    "original_component_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "Dynamic",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "original_roster": [
+      [
+        0,
+        4294951946
+      ],
+      [
+        1,
+        4294951945
+      ],
+      [
+        2,
+        4294951944
+      ],
+      [
+        3,
+        4294951943
+      ],
+      [
+        4,
+        4294951942
+      ],
+      [
+        5,
+        4294951941
+      ],
+      [
+        6,
+        4294951940
+      ],
+      [
+        7,
+        4294951939
+      ],
+      [
+        8,
+        4294951938
+      ],
+      [
+        9,
+        4294951937
+      ],
+      [
+        10,
+        4294951936
+      ],
+      [
+        11,
+        4294951935
+      ],
+      [
+        12,
+        4294951934
+      ],
+      [
+        13,
+        4294951933
+      ],
+      [
+        14,
+        4294951932
+      ]
+    ],
+    "original_traffic": [
+      4294951931,
+      4294951930,
+      4294951929,
+      4294951928,
+      4294951927,
+      4294951925,
+      4294951924,
+      4294951923,
+      4294951922,
+      4294951921,
+      4294951919,
+      4294951918,
+      4294951917,
+      4294951916,
+      4294951915,
+      4294951913,
+      4294951912,
+      4294951911,
+      4294951910,
+      4294951909,
+      4294951893,
+      4294951892,
+      4294951891,
+      4294951889,
+      4294951888,
+      4294951926,
+      4294951920,
+      4294951914,
+      4294951908,
+      4294951890,
+      4294951907,
+      4294951906,
+      4294951905,
+      4294951904,
+      4294951903,
+      4294951902,
+      4294951901,
+      4294951900,
+      4294951899,
+      4294951898,
+      4294951897,
+      4294951896,
+      4294951895,
+      4294951894
+    ],
+    "paved_goal": [
+      -385.476806640625,
+      2.222090482711792,
+      755.9573974609375
+    ],
+    "preflight": {
+      "actual_chassis_local_bounds": [
+        [
+          -0.36000001430511475,
+          0.4700000286102295,
+          -1.0499999523162842
+        ],
+        [
+          0.36000001430511475,
+          1.0299999713897705,
+          1.0499999523162842
+        ]
+      ],
+      "both_wheels_supported": true,
+      "candidate": {
+        "position": [
+          -381.2420654296875,
+          2.3678860664367676,
+          732.71044921875
+        ],
+        "rotation_xyzw": [
+          0.0032142819836735725,
+          -0.2732730805873871,
+          0.000913139374461025,
+          0.9619306921958923
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "original_collider_unchanged": true,
+      "planned_obstruction_intersecting": false,
+      "planned_obstruction_overlap": "Ok(ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 })",
+      "planned_obstruction_query_supported": true,
+      "planned_old_goal_path": null,
+      "planned_paved_goal_path": [
+        [
+          -385.476806640625,
+          755.9573974609375
+        ]
+      ],
+      "resident_intersection_count": 0,
+      "resident_intersections_max8": [],
+      "route_controls_valid": true,
+      "route_preflight_semantics": "actual world query union exact proposed fixture sphere; no authoritative setup writes yet",
+      "source_normal_threshold": 0.2,
+      "source_ray_length": 1.35,
+      "wheel_support_original_vehicle_ray_contract": [
+        {
+          "accepted_original_vehicle_normal": true,
+          "collider": {
+            "body_entity": 4294952855,
+            "body_name": "Metro solid -2 2 / role 26",
+            "body_type": null,
+            "entity": 4294952855,
+            "ground_tag": true,
+            "name": "Metro solid -2 2 / role 26",
+            "pose": {
+              "position": [
+                -512.0,
+                0.0,
+                512.0
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "racer_id": null,
+            "shape": "TriMesh",
+            "traffic_id": null
+          },
+          "normal": [
+            -0.0009052712703123689,
+            0.9999726414680481,
+            0.00733433710411191
+          ],
+          "origin": [
+            -380.83514404296875,
+            3.273078680038452,
+            732.0520629882812
+          ],
+          "toi": 0.7580392956733704
+        },
+        {
+          "accepted_original_vehicle_normal": true,
+          "collider": {
+            "body_entity": 4294952855,
+            "body_name": "Metro solid -2 2 / role 26",
+            "body_type": null,
+            "entity": 4294952855,
+            "ground_tag": true,
+            "name": "Metro solid -2 2 / role 26",
+            "pose": {
+              "position": [
+                -512.0,
+                0.0,
+                512.0
+              ],
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "racer_id": null,
+            "shape": "TriMesh",
+            "traffic_id": null
+          },
+          "normal": [
+            -0.0009052712703123689,
+            0.9999726414680481,
+            0.00733433710411191
+          ],
+          "origin": [
+            -381.6553039550781,
+            3.262653350830078,
+            733.3790283203125
+          ],
+          "toi": 0.7580891847610474
+        }
+      ]
+    },
+    "preparation_query_warmup": {
+      "active_physics_contexts": 1,
+      "completed_countdown": 2.9833333492279053,
+      "completed_fixed_elapsed": 2.316666713,
+      "completed_race_elapsed": 0.0,
+      "completed_sim_tick": 139,
+      "countdown_start_requests": 1,
+      "error": null,
+      "initial_countdown": 3.0,
+      "initial_race_elapsed": 0.0,
+      "ready": true,
+      "render_polls": 3,
+      "requested_fixed_elapsed": 2.300000046,
+      "requested_sim_tick": 138
+    },
+    "racer_id": 4,
+    "reference_race_elapsed": 46.5,
+    "roster_slot": 4,
+    "route": 0,
+    "setup_written": true,
+    "stable_rider_id": "rider-pearl",
+    "station": 831.1900024414062
+  },
+  "memory": {
+    "best_progress": 831.19,
+    "stalled": 11.000004,
+    "retry": 1.000001,
+    "blocked": 0.1,
+    "path": [
+      [
+        -385.4769287109375,
+        755.9575805664062
+      ]
+    ],
+    "heading": [
+      -0.5251157283782959,
+      0.8510308265686035
+    ],
+    "reverse": false,
+    "backward": false,
+    "departing": true
+  },
+  "goal": [
+    -385.4769287109375,
+    755.9575805664062
+  ]
+}

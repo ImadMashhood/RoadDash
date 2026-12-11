@@ -1,0 +1,40 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -48,3 +48,6 @@
+ 
+ # StageB per-anatomical old coordinate semantics; defaults remain Modern.
+ rapier3d = { path = "vendor/rapier3d-0.36.1" }
++
++# StageC pending-body registration order only; all builder fields unchanged.
++bevy_rapier3d = { path = "vendor/bevy_rapier3d-0.37.0" }
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1230,8 +1230,6 @@
+ [[package]]
+ name = "bevy_rapier3d"
+ version = "0.37.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "549d1806101690b7b3076189dfaa6e2aec392d601dfea3249c6c18fb1105dafa"
+ dependencies = [
+  "bevy",
+  "bitflags 2.13.2",
+--- a/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
+@@ -670,6 +670,8 @@
+     rigid_bodies: Query<RigidBodyComponents, Without<RapierRigidBodyHandle>>,
+     #[cfg(feature = "dim3")] gyroscopic_forces: Query<&GyroscopicForces>,
+ ) {
++    let mut pending: Vec<_> = rigid_bodies.iter().collect();
++    pending.sort_unstable_by_key(|entry| entry.0.0.index_u32());
+     for (
+         (entity, entity_context_link),
+         rb,
+@@ -686,7 +688,7 @@
+         damping,
+         disabled,
+         (additional_solver_iters, additional_pgs_iters, fast_rotation),
+-    ) in rigid_bodies.iter()
++    ) in pending
+     {
+         let mut builder = RigidBodyBuilder::new((*rb).into());
+         builder = builder.enabled(disabled.is_none());

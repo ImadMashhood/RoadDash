@@ -69,7 +69,7 @@ impl Plugin for PropDestructionPlugin {
                 FixedUpdate,
                 (reset, impacts)
                     .chain()
-                    .after(crate::game::drive)
+                    .after(crate::game::DriveSet::Complete)
                     .after(crate::combat::schedule)
                     .after(crate::combat::melee)
                     .in_set(SimSet::Gameplay),

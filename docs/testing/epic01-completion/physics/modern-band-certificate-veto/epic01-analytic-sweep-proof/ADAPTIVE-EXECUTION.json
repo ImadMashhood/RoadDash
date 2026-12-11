@@ -1,0 +1,113 @@
+{
+  "status": "ISOLATED HELPER ONLY: adaptive certificate Some(Y,+1); caller/backend obligations remain open",
+  "tests_matched": 8,
+  "tests_passed": 8,
+  "captured_corner_rows": [
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 0,
+      "nodes": 7,
+      "depth": 2,
+      "certified_lower": 0.09710180759429932,
+      "accepted": true,
+      "functional_us": 70
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 1,
+      "nodes": 7,
+      "depth": 2,
+      "certified_lower": 0.09789323061704636,
+      "accepted": true,
+      "functional_us": 66
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 2,
+      "nodes": 7,
+      "depth": 2,
+      "certified_lower": 0.11141804605722427,
+      "accepted": true,
+      "functional_us": 65
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 3,
+      "nodes": 7,
+      "depth": 2,
+      "certified_lower": 0.11864442378282547,
+      "accepted": true,
+      "functional_us": 64
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 4,
+      "nodes": 1323,
+      "depth": 12,
+      "certified_lower": 1.9371505288745539e-07,
+      "accepted": true,
+      "functional_us": 13477
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 5,
+      "nodes": 627,
+      "depth": 13,
+      "certified_lower": 6.70552083192888e-07,
+      "accepted": true,
+      "functional_us": 6356
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 6,
+      "nodes": 255,
+      "depth": 7,
+      "certified_lower": 0.0037699334789067507,
+      "accepted": true,
+      "functional_us": 2600
+    },
+    {
+      "axis": 1,
+      "side": 1.0,
+      "corner": 7,
+      "nodes": 143,
+      "depth": 7,
+      "certified_lower": 0.00015950198576319963,
+      "accepted": true,
+      "functional_us": 1450
+    }
+  ],
+  "total_captured_nodes": 2376,
+  "max_captured_depth": 13,
+  "minimum_certified_native_lower": 1.9371505288745539e-07,
+  "resource_limits": {
+    "nodes_per_corner": 16384,
+    "dyadic_depth": 24,
+    "meaning": "algorithm work cap ONLY; exhausting gives unknown, not weaker clearance"
+  },
+  "source_sha256": "7ba8bc84c63cd1070bab18259e5d4c736408e02d00380ca34fb8e668fc4be28d",
+  "binary_sha256": "e584cc1bd576323203b520f5364336abb9b3c74d260f886e0e042f13e96b7c95",
+  "command": [
+    "rustc +1.97.1 --edition=2024 --test helper-adaptive.rs -o adaptive-tests",
+    "PROOF_AUDIT=1 ./adaptive-tests --nocapture --test-threads=1"
+  ],
+  "physics_or_tolerance_changes": false,
+  "backend_or_application_tests_run": false,
+  "diagnostic_cause": "Fixed256 gate rejected native interval mask4 slab101; ideal Bernstein positive. Adaptive splitting reduces dependency width, not physical threshold.",
+  "files": {
+    "helper-diagnostic.rs": "4bc3e064f3c0ec9c9ef274717f7e118f8bbafc6c59b0e184eadb327c14368ec5",
+    "diagnostic-compiler.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diagnostic-captured.txt": "048a3eec183d5d2ca3f8c0572299ffcd9a46459539c4b487a229ab525ffb82b9",
+    "helper-adaptive.rs": "7ba8bc84c63cd1070bab18259e5d4c736408e02d00380ca34fb8e668fc4be28d",
+    "adaptive-compiler.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "adaptive-tests.txt": "4ebb3bdce17b0393235990acd9dbed1d34f751291fce176ac00440b384a046f4",
+    "captured-inputs.json": "a43c857239b2596772a3fae6c164638cf9403493277bc9d794dee8c9e572f975"
+  }
+}

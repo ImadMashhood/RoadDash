@@ -1,0 +1,24 @@
+{
+  "status": "prepared_approved_stage_b",
+  "candidate_source_manifest_sha256": "9dd9d76de447c9a07d2c5d08fc3cca6aa0671099d00509be36e4430ee0b24281",
+  "changed_existing": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "src/biomechanics/mod.rs"
+  ],
+  "added_file_count": 327,
+  "vendored_changed_vs_pristine": [
+    "src/dynamics/joint/generic_joint.rs",
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs",
+    "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+    "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs"
+  ],
+  "other_existing_content_ai_controllers_assets_identical": true,
+  "anatomy_only_exact_selector_patch": true,
+  "numeric_specs_limits_motors_solver_substeps_ccd_tuning": false,
+  "baseline_default_chart": "Modern",
+  "legacy_uncapped_bias_explicit": true,
+  "unrelated_resolution_or_version_change": false,
+  "base_stage_a_source_binary_unchanged": true,
+  "patch_sha256": "68247f335532ca6540184405f3861042670f612c9b9f75cbddb1b96e6e78e7c2"
+}

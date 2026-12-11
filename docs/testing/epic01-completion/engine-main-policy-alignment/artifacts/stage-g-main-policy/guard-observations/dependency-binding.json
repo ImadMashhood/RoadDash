@@ -1,0 +1,50 @@
+{
+  "frozen_binary_sha256": "785d81fab2a3404d735c3dcc1f24e6a568c042dbc9705ebbdd30a2fd61ab4748",
+  "binary_marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/road-dash-c43bad610cbc6b50/bin-road-dash.json",
+  "self_library_marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/road-dash-09aa01e2608f2039/lib-road_dash",
+  "self_fingerprint": 1608785886188394249,
+  "dependencies": {
+    "bevy": {
+      "expected_fingerprint": 5236357227482034878,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/bevy-19a6c938eed92f98/lib-bevy",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "sha256": "86430e1b345cb6833c1a887727f8d8bd6470a650e9827f4a35452324d9d88489"
+    },
+    "bevy_rapier3d": {
+      "expected_fingerprint": 18036982068195830927,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/bevy_rapier3d-4d8bc4218a377772/lib-bevy_rapier3d",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+      "sha256": "276faed8ee4402941fd134341c15eaa17debcabff63b68b70ceae165f09b0cb5"
+    },
+    "serde_json": {
+      "expected_fingerprint": 2846099489195594354,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/serde_json-90a0f14728186346/lib-serde_json",
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  },
+  "rapier_features": "[\"alloc\", \"default\", \"dim3\", \"f32\", \"parallel\", \"std\"]",
+  "rapier_library": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/librapier3d-87acafc1bbef78ef.rlib",
+    "sha256": "e94033e1584de42605a5c4fd9383615d88d6de14735109039d56d975fd8ea759",
+    "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/.fingerprint/rapier3d-87acafc1bbef78ef/lib-rapier3d"
+  },
+  "rlibs": {
+    "road_dash": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libroad_dash-09aa01e2608f2039.rlib",
+      "sha256": "65a4ca21c216177c05b89049c143477b47e73cb57d2d77a12cbbe24b1b013723"
+    },
+    "bevy": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "sha256": "86430e1b345cb6833c1a887727f8d8bd6470a650e9827f4a35452324d9d88489"
+    },
+    "bevy_rapier3d": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+      "sha256": "276faed8ee4402941fd134341c15eaa17debcabff63b68b70ceae165f09b0cb5"
+    },
+    "serde_json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  }
+}

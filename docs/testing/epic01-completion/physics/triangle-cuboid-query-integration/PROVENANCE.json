@@ -1,0 +1,61 @@
+{
+  "crate": "parry3d0.31.1",
+  "archive_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+  "declared_license": "Apache-2.0",
+  "vcs": {
+    "git": {
+      "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "dirty": true
+    },
+    "path_in_vcs": "crates/parry3d"
+  },
+  "note": "Packaged dirty=true; archive, not pristine git checkout, is authoritative. No new reference implementation/media imported. Standard Apache license copy unchanged.",
+  "private_main_base": "b35f1f0153622458f0b072701f8c209758253ff4",
+  "main_runtime_delta": "one default-dispatch function name; prior3-face repair retained",
+  "files": [
+    {
+      "path": "vendor/parry3d-0.31.1/src/query/default_query_dispatcher.rs",
+      "sha256": "a9744e8b95fd524892a02495e87b7d23324f146cfbce2f80ac508dd187b2058f"
+    },
+    {
+      "path": "vendor/parry3d-0.31.1/src/query/gjk/voronoi_simplex3.rs",
+      "sha256": "bcbc9d55482b7c84f5be1a3569a53ffa7896cd8b7497eb154951251d31493904"
+    },
+    {
+      "path": "vendor/parry3d-0.31.1/LICENSE",
+      "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c"
+    },
+    {
+      "path": "src/verification/animal_contacts/query_tests.rs",
+      "sha256": "4e704a159f8cb4a69ec59baf87c85e508144cc5143bf0fab5ca7967502fde90d"
+    },
+    {
+      "path": "src/verification/animal_contacts/query_fixture.json",
+      "sha256": "915f5cb40486d25f54cfbd28e7557a95dbbbc63beecc744b8f2f942b4fb4413a"
+    },
+    {
+      "path": "src/verification/animal_contacts.rs",
+      "sha256": "ce5eea82a2fb8aadaeb92330eff82b681cb4f210e7563b6af0fc8f5984f8014c"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/query/default_query_dispatcher.rs",
+      "sha256": "b7608f6a294ddb0b1478773512579017c00a5f5c4a551bccb28de3dd2e8e3e8d"
+    }
+  ],
+  "guard_source_sha256": "ef47a084eb2e1258844d18dbdff9e7c03f92d37a40305a65c3c40959c4fbbc41",
+  "original_accepted_guard_source_sha256": "ef47a084eb2e1258844d18dbdff9e7c03f92d37a40305a65c3c40959c4fbbc41",
+  "baseline_reference": {
+    "path": "docs/testing/epic01-completion/physics/pavement-observer-passivity/ungated.json",
+    "sha256": "ea38f0b129e2f605235281a41b2fe9869a65c37caf5fa70240c062936d98808f"
+  },
+  "limits": [
+    "Main combined checks/Windows/native are not yet executed on promoted source.",
+    "All84 safety fixed obstacles are Cuboid; actual mesh native parity is not established.",
+    "Native old failed receipt retained; no performance/legal/hardware claim.",
+    "Specialized SAT winning face printed by separate world query is not exact native internal branch proof."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "requirement": "RFU-RIVER-02",
+  "source_commit_prefix": "7ef29fc3",
+  "independent_scope_recommendation": "verified with combined geometry, world bank overview and accepted health under-bridge views",
+  "new_native_or_tests_run_by_reviewer": false,
+  "world_observer_overall_plan_completed": false,
+  "world_observer_other_failed_stages": [
+    {
+      "label": "Hills-city-metro-walker-160",
+      "observed": false,
+      "reason": "completion watchdog"
+    },
+    {
+      "label": "Hills-city-metro-walker-304",
+      "observed": false,
+      "reason": "readiness watchdog"
+    },
+    {
+      "label": "mount-5-route0-6060",
+      "observed": false,
+      "reason": "readiness watchdog"
+    },
+    {
+      "label": "mount-7-route0-7740",
+      "observed": false,
+      "reason": "completion watchdog"
+    }
+  ],
+  "river_stage_outcomes": [
+    {
+      "actual_elapsed": 143.42576599121094,
+      "begin_tick": 8644,
+      "cycle": null,
+      "end_tick": 8706,
+      "label": "river-deck-overview",
+      "observed": true
+    },
+    {
+      "actual_elapsed": 144.59214782714844,
+      "begin_tick": 8714,
+      "cycle": null,
+      "end_tick": 8776,
+      "label": "river-under-bridge",
+      "observed": true
+    }
+  ],
+  "exact_world_images_personally_viewed": [
+    {
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-7ef-r3/captures/23-river-deck-overview-00.png",
+      "acknowledgement": {
+        "capture_entity": 51539557743,
+        "elapsed": 143.42576599121094,
+        "height": 900,
+        "tick": 8706,
+        "width": 1440
+      },
+      "ready_through_ack": true,
+      "art_complete": false
+    },
+    {
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-7ef-r3/captures/24-river-under-bridge-00.png",
+      "acknowledgement": {
+        "capture_entity": 73014420689,
+        "elapsed": 144.59214782714844,
+        "height": 900,
+        "tick": 8776,
+        "width": 1440
+      },
+      "ready_through_ack": true,
+      "art_complete": false
+    }
+  ],
+  "previously_personally_viewed_actual_under_bridge_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-initial.png",
+      "sha256_from_receipt": "c5148c957cce75a96e14f8ccd4abc2afb825f143e26514dcf212e327a19850bb",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-wasted.png",
+      "sha256_from_receipt": "92338cf3a174dd95d577e62a77e7411d2fa041884bc0b5cd627c68d66943891b",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-initial.png",
+      "sha256_from_receipt": "8f357af98cfa5ab755c286f30b5108d02a1a2078e4eb711076255a2e17107a3f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-wasted.png",
+      "sha256_from_receipt": "f8cb6b1258e42daa3478cb8bd1bf8f030c9e6252463016b4d33c60eaa98b32a7",
+      "actual_image_viewed": true
+    }
+  ],
+  "geometry_source": "src/world_gen/hills/river.rs",
+  "geometry_contracts": [
+    "Water level = resident bed +0.5*(deck-bed)+0.18m.",
+    "channel() searches both resident banks at the actual water level; water extends to these banks.",
+    "river_reach_fills_half_the_canyon_without_a_hidden_support_plane verifies >25m surface lift and deck clearance,320..350m length,30..256m width, flat water, upward triangles, and bank vertices resident terrain+0.035m.",
+    "river_entities_do_not_add_collision_or_a_hidden_support_plane spawns actual river/banks and asserts zero Collider,RigidBody,Ground.",
+    "river_contact_matches_rendered_water_and_excludes_the_bridge_deck verifies render-strip footprint contacts below water and no deck/outside contact."
+  ],
+  "visual_findings": [
+    "Both world PNGs show a broad water surface meeting canyon banks with the road deck above it.",
+    "24-river-under-bridge-00.png is actually elevated oblique with road top visible; its label is not accepted as proof of a camera beneath deck.",
+    "The already reviewed health-river initial/wasted PNGs show water and bridge underside overhead, supplying the genuine under-bridge native perspective."
+  ],
+  "limits": [
+    "Source camera clamps intended below-deck eye to canyon_ground_height+25; this can defeat below-deck intent and explains why camera label must not replace pixel review.",
+    "Four unrelated observer stages failed; the overall25-stage plan remains failed. Independent river stages are both observed true.",
+    "Existing accepted workspace logs record the three geometry tests passing; this reviewer did not rerun them.",
+    "No art/human approval, performance, hardware or complete-world-survey claim.",
+    "190MB raw observer-report.json was not printed or committed."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "animal-native-pilot.json.gz",
+  "uncompressed_bytes": 651467,
+  "uncompressed_sha256": "11fdebbc3c6c786d954fc63cb8c827121bb884cb091f69165980ce1103eefe85",
+  "gzip_sha256": "afc6ead7e312989d92608192eda146a87e321b55f54e58a1ce2021c15243b896",
+  "summary_fields": {
+    "case": "animal-cow-hit60",
+    "verifier": "original-animal-contact-matrix/v4-held-brake",
+    "native_case_completed": false,
+    "foreign_rows": 44,
+    "rider_recovered": true,
+    "natural_restoration": null,
+    "passed": false
+  }
+}

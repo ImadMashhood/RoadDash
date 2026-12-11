@@ -1,0 +1,249 @@
+{
+  "status": "FAIL",
+  "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+  "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+  "plan": [
+    {
+      "track": "hills",
+      "baseline": false
+    },
+    {
+      "track": "hills",
+      "baseline": true
+    },
+    {
+      "track": "metro",
+      "baseline": false
+    },
+    {
+      "track": "metro",
+      "baseline": true
+    },
+    {
+      "track": "valley",
+      "baseline": false
+    },
+    {
+      "track": "valley",
+      "baseline": true
+    },
+    {
+      "track": "city",
+      "baseline": false
+    },
+    {
+      "track": "city",
+      "baseline": true
+    }
+  ],
+  "cases": [
+    {
+      "key": "hills-default",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "hills",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-hills-recovery-default/execution.json",
+      "start": 1796943193.2027447,
+      "exit_code": 0,
+      "wall_seconds": 58.258140087127686
+    },
+    {
+      "key": "hills-baseline",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "hills",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute",
+        "--baseline"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-hills-recovery-baseline/execution.json",
+      "start": 1796943251.461294,
+      "exit_code": 0,
+      "wall_seconds": 52.44306969642639
+    },
+    {
+      "key": "metro-default",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "metro",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-metro-recovery-default/execution.json",
+      "start": 1796943303.9047682,
+      "exit_code": 0,
+      "wall_seconds": 46.24647068977356
+    },
+    {
+      "key": "metro-baseline",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "metro",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute",
+        "--baseline"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-metro-recovery-baseline/execution.json",
+      "start": 1796943350.152059,
+      "exit_code": 0,
+      "wall_seconds": 38.72485637664795
+    },
+    {
+      "key": "valley-default",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "valley",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-valley-recovery-default/execution.json",
+      "start": 1796943388.8780031,
+      "exit_code": 0,
+      "wall_seconds": 29.675498247146606
+    },
+    {
+      "key": "valley-baseline",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "valley",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute",
+        "--baseline"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-valley-recovery-baseline/execution.json",
+      "start": 1796943418.5544195,
+      "exit_code": 0,
+      "wall_seconds": 28.22182822227478
+    },
+    {
+      "key": "city-default",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "city",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute"
+      ],
+      "status": "FAIL",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-city-recovery-default/execution.json",
+      "start": 1796943446.777399,
+      "exit_code": 1,
+      "wall_seconds": 86.72720718383789
+    },
+    {
+      "key": "city-baseline",
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "city",
+        "--tag",
+        "dec10-source08-eight01",
+        "--attestation",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+        "--source-receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source08-attempt01/source.json",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--execute",
+        "--baseline"
+      ],
+      "status": "PASS",
+      "execution": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/recovery-native/epic01-dec10-source08-eight01-city-recovery-baseline/execution.json",
+      "start": 1796943533.5052547,
+      "exit_code": 0,
+      "wall_seconds": 32.29891037940979
+    }
+  ],
+  "performance_claim": false,
+  "scheduling": "Exclusive GPU; CPU compilers may be concurrent. All eight original fresh cases are independent; continue after a failure without changing its verdict.",
+  "start": 1796943193.2020283,
+  "wall_seconds": 372.60287618637085
+}

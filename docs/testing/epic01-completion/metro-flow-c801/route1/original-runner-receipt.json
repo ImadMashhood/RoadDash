@@ -1,0 +1,53 @@
+{
+  "authority_ticks": null,
+  "authority_complete": null,
+  "survey_finished": true,
+  "recorded_frames": 19968,
+  "case": "race",
+  "track": "metro",
+  "synthetic_segment": false,
+  "segment_passed": null,
+  "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "exit_code": 0,
+  "render_errors": false,
+  "completed": true,
+  "requested_frames": 36000,
+  "route": 1,
+  "timing_required": true,
+  "timing_complete": true,
+  "timing_proof": {
+    "finish_frame": 19740,
+    "finish_place": 9,
+    "finish_retained": true,
+    "finish_seconds": 325.93121337890625,
+    "maximum_rescues": 0,
+    "official_finish": {
+      "elapsed_seconds": 325.93121337890625,
+      "on_foot": false,
+      "place": 9,
+      "racer": 0,
+      "stamp": {
+        "epoch": 0,
+        "sequence": 111,
+        "tick": 19901
+      }
+    },
+    "route": 1,
+    "runout_complete": true,
+    "solid_after_finish": true,
+    "start_frame": 747
+  },
+  "recorded_finished_ids": [
+    10,
+    14,
+    7,
+    9,
+    11,
+    2,
+    12,
+    0,
+    8
+  ],
+  "elapsed_seconds": 616.7759079933167,
+  "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+}

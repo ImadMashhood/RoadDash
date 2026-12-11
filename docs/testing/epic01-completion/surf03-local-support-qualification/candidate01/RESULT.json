@@ -1,0 +1,92 @@
+{
+  "status": "VETOED_ZERO_BACKOUT_NO_PROMOTION",
+  "source_manifest_base": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_canonical_count": 1209,
+  "root_canonical_mismatches": [],
+  "root_vendor_crates_count": 915,
+  "root_vendor_crates_mismatches": [],
+  "shared_assets_art_count": 4487,
+  "shared_assets_art_mismatches": [],
+  "candidate_sources": {
+    "src/game/driving.rs": "d6d63f339ee90af8f10b1b73ed480e57eb14acb9da27807cc9c32b0278a71281",
+    "crates/rr_core/src/contact.rs": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+    "src/vehicle_tests.rs": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "gate_result": {
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/candidate01-test-binary",
+      "--exact",
+      "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "seconds": 15.900084018707275,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/one-tick-gate-once.txt",
+    "log_sha256": "1899fb2e5b970b21df0a7dff65a6ffe2cd0b0ad19331aad6a8df99f1455c0194",
+    "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/gate-once/assisted-full-shape-one-tick.json",
+    "receipt_sha256": "8c0e95eb86a601933b360827a5ddb78671b94abd3631ac14b15e65f6c784ceab",
+    "binary_sha256_before_after": true
+  },
+  "behavior": {
+    "results": [
+      {
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/candidate01-behavior-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_assisted_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "label": "assisted",
+        "status": "FAIL",
+        "exit_code": 101,
+        "seconds": 24.768073797225952,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/assisted-360-once.txt",
+        "log_sha256": "1f04501ed568cd059d951630627ad10b58c80693bb872070723c9d859b759b59",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/behavior-once/assisted.json",
+        "receipt_sha256": "806e7ffe0c75d6717e45c3a5319b73ff3bc9df8aea15389fc9fadf62d302cbf6",
+        "binary_sha256_before_after": true
+      }
+    ],
+    "remaining_unrun": [
+      {
+        "label": "dynamic",
+        "filter": "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+        "status": "UNRUN"
+      }
+    ],
+    "fail_fast": true
+  },
+  "actual_behavior": {
+    "fixed_ticks": 360,
+    "all_actual_geometry_health_rows_valid": true,
+    "ecs_signed_displacement": 0.0,
+    "backend_signed_displacement": 0.0,
+    "body_length": 2.240000009536743,
+    "final_controller_scalar_speed": -2.480875015258789,
+    "final_backend_substep_velocity": [
+      -0.0439453125,
+      0.009613037109375,
+      0.0
+    ],
+    "final_intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "limits": "Zero end-to-end/observed fixed XZ displacement; nonzero backend endpoint substep velocity must not be described as zero velocity at every internal instant. Internal guard rejection reason not recorded."
+  },
+  "later_checks": "Dynamic360/flat/sand/wall/queue/hop/lowprop/bridge/recovery/newnegatives UNRUN after strictfailfast",
+  "warning": "Compiler unused owner parameter warning retained; no strictClippy pass claim",
+  "target_returned": true,
+  "no_main_edits": true,
+  "no_native_gpu": true,
+  "no_corrective_candidate_or_query_math_adjustment": true,
+  "completed_unix": 1796399027.6979423
+}

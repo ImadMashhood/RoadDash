@@ -1,0 +1,3650 @@
+[
+  {
+    "tick": 1221,
+    "race_elapsed": 18.249893188476562,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 8589885684,
+    "owned_body_owner": 4294951946,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.90460205078125,
+        94.28594970703125,
+        7734.7666015625
+      ],
+      "rotation": [
+        -0.3664940297603607,
+        0.40143883228302,
+        0.5754737854003906,
+        -0.6110311150550842
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.2199999988079071,
+                0.6499999761581421,
+                1.1200000047683716
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.8500000238418579,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.5591125488281,
+          94.56644439697266,
+          7735.7822265625
+        ],
+        "query_world_witness": [
+          -487.55511474609375,
+          94.30595397949219,
+          7735.80029296875
+        ],
+        "signed_distance": -0.26113444566726685,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.624755859375,
+          94.57274627685547,
+          7735.88818359375
+        ],
+        "query_world_witness": [
+          -487.6182556152344,
+          94.15595245361328,
+          7735.9169921875
+        ],
+        "signed_distance": -0.41783130168914795,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1252,
+    "race_elapsed": 18.766551971435547,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 8589885684,
+    "owned_body_owner": 4294951946,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.90460205078125,
+        94.28594970703125,
+        7734.7666015625
+      ],
+      "rotation": [
+        -0.36649322509765625,
+        0.4014398455619812,
+        0.5754732489585876,
+        -0.6110314130783081
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.2199999988079071,
+                0.6499999761581421,
+                1.1200000047683716
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.8500000238418579,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.5591125488281,
+          94.56644439697266,
+          7735.7822265625
+        ],
+        "query_world_witness": [
+          -487.55511474609375,
+          94.30595397949219,
+          7735.80029296875
+        ],
+        "signed_distance": -0.26113760471343994,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.624755859375,
+          94.57275390625,
+          7735.88818359375
+        ],
+        "query_world_witness": [
+          -487.6182556152344,
+          94.15595245361328,
+          7735.9169921875
+        ],
+        "signed_distance": -0.41783472895622253,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1283,
+    "race_elapsed": 19.28321075439453,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 8589885684,
+    "owned_body_owner": 4294951946,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.90460205078125,
+        94.28594970703125,
+        7734.7666015625
+      ],
+      "rotation": [
+        -0.36649322509765625,
+        0.4014407694339752,
+        0.5754728317260742,
+        -0.6110312342643738
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.2199999988079071,
+                0.6499999761581421,
+                1.1200000047683716
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.8500000238418579,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.5591125488281,
+          94.56644439697266,
+          7735.7822265625
+        ],
+        "query_world_witness": [
+          -487.55511474609375,
+          94.30595397949219,
+          7735.80029296875
+        ],
+        "signed_distance": -0.2611393332481384,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.624755859375,
+          94.57275390625,
+          7735.88818359375
+        ],
+        "query_world_witness": [
+          -487.6182556152344,
+          94.15595245361328,
+          7735.9169921875
+        ],
+        "signed_distance": -0.41783657670021057,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1314,
+    "race_elapsed": 19.799869537353516,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 8589885684,
+    "owned_body_owner": 4294951946,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.90460205078125,
+        94.28594207763672,
+        7734.7666015625
+      ],
+      "rotation": [
+        -0.3664931654930115,
+        0.40144169330596924,
+        0.5754722952842712,
+        -0.6110310554504395
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.2199999988079071,
+                0.6499999761581421,
+                1.1200000047683716
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.8500000238418579,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.5591125488281,
+          94.56644439697266,
+          7735.7822265625
+        ],
+        "query_world_witness": [
+          -487.55511474609375,
+          94.30595397949219,
+          7735.80029296875
+        ],
+        "signed_distance": -0.26113349199295044,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.624755859375,
+          94.57274627685547,
+          7735.88818359375
+        ],
+        "query_world_witness": [
+          -487.6182556152344,
+          94.15595245361328,
+          7735.9169921875
+        ],
+        "signed_distance": -0.4178309738636017,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1345,
+    "race_elapsed": 20.3165283203125,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 8589885684,
+    "owned_body_owner": 4294951946,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED)",
+      "body_type": "KinematicPositionBased",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.90460205078125,
+        94.1969223022461,
+        7734.7666015625
+      ],
+      "rotation": [
+        -0.027578016743063927,
+        0.1012408584356308,
+        -0.006939294748008251,
+        0.9944554567337036
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.2199999988079071,
+                0.6499999761581421,
+                1.1200000047683716
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.8500000238418579,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -486.6846923828125,
+          95.68814086914062,
+          7734.599609375
+        ],
+        "query_world_witness": [
+          -487.7762756347656,
+          95.68814086914062,
+          7734.8251953125
+        ],
+        "signed_distance": -1.1145625114440918,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -486.7044982910156,
+          95.68289947509766,
+          7734.50390625
+        ],
+        "query_world_witness": [
+          -487.8959045410156,
+          95.68289947509766,
+          7734.74951171875
+        ],
+        "signed_distance": -1.2164995670318604,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1376,
+    "race_elapsed": 20.833187103271484,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89813232421875,
+        94.07459259033203,
+        7734.7958984375
+      ],
+      "rotation": [
+        -0.026918062940239906,
+        0.10905874520540237,
+        0.0029604563023895025,
+        0.9936663508415222
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.0782165527344,
+          95.14893341064453,
+          7735.64501953125
+        ],
+        "query_world_witness": [
+          -487.068115234375,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8442183136940002,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.058349609375,
+          95.15390014648438,
+          7735.73486328125
+        ],
+        "query_world_witness": [
+          -487.04638671875,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -0.9994155764579773,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1407,
+    "race_elapsed": 21.34984588623047,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252268582582474,
+        0.1090402826666832,
+        0.0035775164142251015,
+        0.9934988021850586
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.0680236816406,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443549275398254,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.15438842773438,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.0462951660156,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.000577449798584,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1438,
+    "race_elapsed": 21.866504669189453,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526105642318726,
+        0.10904037207365036,
+        0.0035820547491312027,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1469,
+    "race_elapsed": 22.383163452148438,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526127994060516,
+        0.10904037952423096,
+        0.0035822135396301746,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.844358503818512,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1500,
+    "race_elapsed": 22.899822235107422,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526206225156784,
+        0.10904037207365036,
+        0.0035822291392832994,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1531,
+    "race_elapsed": 23.416481018066406,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.0325261615216732,
+        0.10904037952423096,
+        0.0035822256468236446,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1562,
+    "race_elapsed": 23.93313980102539,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526228576898575,
+        0.10904037952423096,
+        0.003582233330234885,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443588614463806,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.000581979751587,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1593,
+    "race_elapsed": 24.449798583984375,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252613916993141,
+        0.10904037207365036,
+        0.0035822242498397827,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1624,
+    "race_elapsed": 24.96645736694336,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252620995044708,
+        0.10904037952423096,
+        0.0035822310019284487,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443586230278015,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005818605422974,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1655,
+    "race_elapsed": 25.483116149902344,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252618759870529,
+        0.10904037207365036,
+        0.0035822291392832994,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443586230278015,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005818605422974,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1686,
+    "race_elapsed": 25.999774932861328,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252614662051201,
+        0.10904037952423096,
+        0.0035822249483317137,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1717,
+    "race_elapsed": 26.516433715820312,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252622112631798,
+        0.10904037952423096,
+        0.003582233563065529,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443588614463806,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1748,
+    "race_elapsed": 27.033092498779297,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252614289522171,
+        0.10904037207365036,
+        0.0035822251811623573,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1779,
+    "race_elapsed": 27.54975128173828,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526206225156784,
+        0.10904037952423096,
+        0.003582233563065529,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005818605422974,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1810,
+    "race_elapsed": 28.066410064697266,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252626955509186,
+        0.10904037952423096,
+        0.003582240780815482,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.000581979751587,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1841,
+    "race_elapsed": 28.58306884765625,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526154071092606,
+        0.10904037207365036,
+        0.0035822244826704264,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1872,
+    "race_elapsed": 29.099727630615234,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252613544464111,
+        0.10904037952423096,
+        0.0035822223871946335,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.844358503818512,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1903,
+    "race_elapsed": 29.61638641357422,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252623975276947,
+        0.10904037952423096,
+        0.003582233563065529,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.000581979751587,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1934,
+    "race_elapsed": 30.133045196533203,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252620995044708,
+        0.10904037207365036,
+        0.0035822310019284487,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005818605422974,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1965,
+    "race_elapsed": 30.649703979492188,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526176422834396,
+        0.10904037952423096,
+        0.0035822265781462193,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 1996,
+    "race_elapsed": 31.166362762451172,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252624347805977,
+        0.10904037952423096,
+        0.003582234028726816,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.000581979751587,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2027,
+    "race_elapsed": 31.683021545410156,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252614662051201,
+        0.10904037207365036,
+        0.0035822242498397827,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2058,
+    "race_elapsed": 32.19968032836914,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252621367573738,
+        0.10904037952423096,
+        0.0035822312347590923,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443586230278015,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005818605422974,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2089,
+    "race_elapsed": 32.716339111328125,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252619132399559,
+        0.10904037207365036,
+        0.0035822296049445868,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443586230278015,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2120,
+    "race_elapsed": 33.23299789428711,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.032526157796382904,
+        0.10904037952423096,
+        0.003582225413993001,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2151,
+    "race_elapsed": 33.749656677246094,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252622112631798,
+        0.10904037952423096,
+        0.0035822330974042416,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443588614463806,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  },
+  {
+    "tick": 2182,
+    "race_elapsed": 34.26631546020508,
+    "owner": 4294953688,
+    "spawn_position": [
+      -486.5929260253906,
+      94.10595703125,
+      7735.0693359375
+    ],
+    "spawn_rotation": [
+      0.0,
+      0.11126664280891418,
+      0.0,
+      0.9937905073165894
+    ],
+    "blocker_entity": 4294951946,
+    "owned_body_owner": null,
+    "backend": {
+      "active_collision_types": "ActiveCollisionTypes(DYNAMIC_DYNAMIC | DYNAMIC_KINEMATIC | DYNAMIC_FIXED | KINEMATIC_KINEMATIC | KINEMATIC_FIXED | FIXED_FIXED)",
+      "body_type": "Dynamic",
+      "cuboid_half_extents": null,
+      "enabled": true,
+      "groups": "InteractionGroups { memberships: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), filter: Group(GROUP_1 | GROUP_2 | GROUP_3 | GROUP_4 | GROUP_5 | GROUP_6 | GROUP_7 | GROUP_8 | GROUP_9 | GROUP_10 | GROUP_11 | GROUP_12 | GROUP_13 | GROUP_14 | GROUP_15 | GROUP_16 | GROUP_17 | GROUP_18 | GROUP_19 | GROUP_20 | GROUP_21 | GROUP_22 | GROUP_23 | GROUP_24 | GROUP_25 | GROUP_26 | GROUP_27 | GROUP_28 | GROUP_29 | GROUP_30 | GROUP_31 | GROUP_32), test_mode: And }",
+      "position": [
+        -486.89678955078125,
+        94.06553649902344,
+        7734.8017578125
+      ],
+      "rotation": [
+        -0.03252613916993141,
+        0.10904037207365036,
+        0.0035822242498397827,
+        0.9934986233711243
+      ],
+      "sensor": false,
+      "shape": {
+        "compound": {
+          "first16": [
+            {
+              "cuboid_half_extents": [
+                0.36000001430511475,
+                0.2800000011920929,
+                1.0499999523162842
+              ],
+              "index": 0,
+              "position": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "shape": "Cuboid"
+            }
+          ],
+          "omitted": 0,
+          "scope": "immediate children only; contact queries retain complete actual shape",
+          "total": 1
+        },
+        "cuboid_half_extents": null,
+        "shape": "Compound"
+      }
+    },
+    "actual_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.08026123046875,
+          95.14850616455078,
+          7735.6357421875
+        ],
+        "query_world_witness": [
+          -487.06805419921875,
+          94.30595397949219,
+          7735.68994140625
+        ],
+        "signed_distance": -0.8443587422370911,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    },
+    "proxy_contact": {
+      "admission_effect": "none",
+      "contact": {
+        "blocker_world_witness": [
+          -487.060791015625,
+          95.1543960571289,
+          7735.7236328125
+        ],
+        "query_world_witness": [
+          -487.04632568359375,
+          94.15595245361328,
+          7735.78759765625
+        ],
+        "signed_distance": -1.0005817413330078,
+        "status": "supported"
+      },
+      "intersection": {
+        "blocker_subshape": 0,
+        "intersecting": true,
+        "query_subshape": 0
+      },
+      "prediction_m": 1.35
+    }
+  }
+]

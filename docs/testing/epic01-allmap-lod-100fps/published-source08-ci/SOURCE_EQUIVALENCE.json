@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-12-11T00:40:52.712584+00:00",
+  "scope": "documentation/evidence checkpoint; all existing compile/runtime source inputs match the already-qualified published Source08 build",
+  "published_commit": "6e79601c64b8f088b98b856b926917f593312929",
+  "canonical_source_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+  "canonical_file_count": 1224,
+  "aux_inclusive_checked_inputs": 1424,
+  "input_manifest_sha256": "5e1c829e0d7207690f2777faa1f1dc702e6328251618aff11c0601cc7078f98b",
+  "mismatches": [],
+  "release_binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+  "release_binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+  "release_attestation_sha256": "a3d26cc05449813451ec682837b30e990952333a653f25713a83b6ed68060ed6",
+  "claim": "No new runtime change or rerun claim; source-identical local and published CI evidence applies."
+}

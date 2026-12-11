@@ -1,0 +1,31 @@
+{
+  "images_actually_viewed": 4,
+  "reviewer": "Codex technical still review",
+  "human_continuous_motion_or_collision_clearance_approval": false,
+  "images": [
+    {
+      "file": "route0/images/racer-ai-10800.png",
+      "sha256": "cf72778de18aada640e2356673edc12befb52fe0f1e4b0649acca3757502ef3e",
+      "actually_viewed": true,
+      "observation": "Player alongside a close green ordinary vehicle on city roadway. Preserve proximity; cannot infer collision clearance or identity from pixels."
+    },
+    {
+      "file": "route0/images/racer-ai-14400.png",
+      "sha256": "68fb5f1b8f36c66911b8e7bf35ab53ee69e60e41390ab686d8a34ded8eda674e",
+      "actually_viewed": true,
+      "observation": "Later dense city street: player near center with red vehicle visible at right edge; no human balance/performance approval."
+    },
+    {
+      "file": "route0/images/racer-ai-3600.png",
+      "sha256": "01b8238bc81cceffd34d1a12d33735d4da43a36d4f215de8271fcf8f37b98a5b",
+      "actually_viewed": true,
+      "observation": "Farm approach: ordinary vehicles and riders visible ahead, player near center line. Still alone supplies no semantic identities or pass trajectory."
+    },
+    {
+      "file": "route0/images/racer-ai-7200.png",
+      "sha256": "7201d0a2b17d49d8cab2cfef237ad7224db4074f780b96a0d5121f9136ca9ae2",
+      "actually_viewed": true,
+      "observation": "Dense city street: player tilted on paved line, crossing and yellow vehicle ahead. No continuous overtaking/clearance proof."
+    }
+  ]
+}

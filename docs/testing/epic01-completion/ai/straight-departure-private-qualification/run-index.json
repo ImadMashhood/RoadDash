@@ -1,0 +1,88 @@
+{
+  "runs": [
+    {
+      "attempt": "attempt01-pure",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "dfe13ece676098fb9a315327f5e55c92cc4f9087fab32218bc3dde37c7b038ae",
+      "log_sha256": "f3dc8c5848bf3a6c1a6cdd1d4a03526a23a60e21cd348144fee23c97d553818c"
+    },
+    {
+      "attempt": "attempt02-solver-band",
+      "exit_code": 101,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "dfe13ece676098fb9a315327f5e55c92cc4f9087fab32218bc3dde37c7b038ae",
+      "log_sha256": "72debd3dcbbb99874cc5fd66d3d06637212cbb183eaa8598cdfa08dfc81983d5"
+    },
+    {
+      "attempt": "attempt03-solver-band",
+      "exit_code": 101,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "3a1ffa5f31784b59b4f654c68981d48e069e38411ffa555b65606336bbacca18",
+      "log_sha256": "1750e73f6e14eff75fdef0ddf3001c1dec6e0e5f3a557e51762d118034e7cc19"
+    },
+    {
+      "attempt": "attempt04-solver-band",
+      "exit_code": 101,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "90206f829d5ea94e7bcec5f1be1c42ce6c7c48da4cf3db0746ee2263baacd4e5",
+      "log_sha256": "929c671a678349d83e46f8156640b4e6b0d6788b3f79b3f955b29b9eceefe725"
+    },
+    {
+      "attempt": "attempt05-handoff",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "90206f829d5ea94e7bcec5f1be1c42ce6c7c48da4cf3db0746ee2263baacd4e5",
+      "log_sha256": "18095e808721e6f70dcad5edff1badb7bf0dd570842018e037fceecbcfc2e7e4"
+    },
+    {
+      "attempt": "attempt06-racer-regressions",
+      "exit_code": 101,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "90206f829d5ea94e7bcec5f1be1c42ce6c7c48da4cf3db0746ee2263baacd4e5",
+      "log_sha256": "f67d8ae1d880b78f9b189c50101c8d68ac605b9af3ef843c90b714a9df887987"
+    },
+    {
+      "attempt": "attempt07-retained-handoff",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "75583382030d45b999319b054ed523072514c1d3678f8258f1675ccc0833ba30",
+      "log_sha256": "6a5a0acb7d2014de5196517749ac3dfeba87d6febec051d48b4ed14f321fd210"
+    },
+    {
+      "attempt": "attempt08-straight-departure",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "75fadee3ca47eb8177d72e38204e00ea8fecef74f5fbadc40f6003c4e4c9cced",
+      "log_sha256": "9b3f669dbd95fea47314e365436c60bc080ed81510b9f40900e6e5b3c486eabd"
+    },
+    {
+      "attempt": "attempt09-derived-band",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "75fadee3ca47eb8177d72e38204e00ea8fecef74f5fbadc40f6003c4e4c9cced",
+      "log_sha256": "181532ba513118d6910f41be029ae9688d00f1bd50c4bc47c1c518a51e7b193c"
+    },
+    {
+      "attempt": "attempt10-straight-racer-regressions",
+      "exit_code": 0,
+      "main_unchanged": true,
+      "candidate_unchanged": true,
+      "candidate_source": "75fadee3ca47eb8177d72e38204e00ea8fecef74f5fbadc40f6003c4e4c9cced",
+      "log_sha256": "91fb8dfffa6ea93b42361933fc72d6e27076458d071657566f190cb895de24dc"
+    }
+  ],
+  "main_base_file_pins_match_frozen_8f12": true,
+  "no_main_source_edits": true,
+  "no_private_native_or_GPU": true,
+  "cleanup_and_failclosed_tests_unrun": true
+}

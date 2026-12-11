@@ -1,0 +1,10 @@
+{
+  "patch": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-analysis-e877/combined-preview-phase.PROPOSED.patch",
+  "patch_sha256": "98bfe4a4922cca95dd17ad694cc7e4a069628acb81a35848b7d029b6903d9ef1",
+  "exit_code": 0,
+  "output": "patching file src/private_camera_cases.rs\n",
+  "old_case_sha256": "bbfd15ce88c075a5f4b566dec152c8a06d277fe8794c34008144eb0c6e7a0ead",
+  "new_case_sha256": "fbf149b99de917dbfd83e7300a18be4e1f4dbfa3540658ce420ef8be3629eff4",
+  "full_source_sha256": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "root_forks_verified_files": 832
+}

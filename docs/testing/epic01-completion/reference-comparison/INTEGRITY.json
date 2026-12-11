@@ -1,0 +1,60 @@
+{
+  "checked_utc": "2026-12-04T11:58:21.124590+00:00",
+  "checks": "Packet JSON/CSV/evidence-link/source-existence and existing-record numerical consistency only; NO physics/oracle/Cargo/native rerun",
+  "passed": true,
+  "readme_local_links_resolve": 20,
+  "observations": 30,
+  "caller_behavior_rows": 21,
+  "recorded_car_cases": 12,
+  "historical_baseline11_rows_common_fields_exact": 9,
+  "selected_source_files_exact_from_checked1c": 918,
+  "unchanged_comparison_modules_since_bd7": 2,
+  "live_checklist_or_runtime_modified": false,
+  "full12_pass_claim": false,
+  "packet_files": {
+    "ASSESSMENT.json": {
+      "bytes": 2088,
+      "sha256": "9be9cbc10e3810bef20c321ec6c996af1f63ea17ac5228598f8456389ec65509"
+    },
+    "LITERAL_SCOPE.json": {
+      "bytes": 1357,
+      "sha256": "e81ee54f00456d08eda56927e5953711f807748ccd241c1e163fcdc36ede9dcc"
+    },
+    "README.md": {
+      "bytes": 9452,
+      "sha256": "04396357000e20b496f21b28f8a9e77dc8d9d45dd0582731df4e33b2780d7ed0"
+    },
+    "SOURCE_PINS.json": {
+      "bytes": 7164,
+      "sha256": "52d721573a6ff5213befb598205d82ebaf1eb46674c6a846705cdb3db9420fca"
+    },
+    "caller-behavior-index.csv": {
+      "bytes": 11391,
+      "sha256": "8291422600efd74b882d5214ca3092b102fa942b00b887619d14d0d81c2d5b3f"
+    },
+    "caller-behavior-index.json": {
+      "bytes": 17148,
+      "sha256": "10760ff9a6eb1abd9105d0a870a4a74ccdf2aa0643d9bc450a4f9f55ae20677d"
+    },
+    "chronology.json": {
+      "bytes": 2259,
+      "sha256": "e56f4c0fad8449afcfa15c8f6af51ab5b2fa8afeb770ede99b1bac5683aadee1"
+    },
+    "observation-index.json": {
+      "bytes": 23620,
+      "sha256": "0b06079f00b91c350eb2fd98d63167c57949430436d7e0ce3e3dc7d8e219b894"
+    },
+    "original-module-continuity.json": {
+      "bytes": 914,
+      "sha256": "7e4061e1cc63dc6c7cd20263c8afb44de73bbee49b2fd2a330f72cb97c2c92cd"
+    },
+    "passive-source-bridge.json": {
+      "bytes": 273383,
+      "sha256": "9a4d2cbb90faa46e428c54cf10512a6c9a3cbcfe52cd8659a900dde0991f5463"
+    },
+    "recorded-comparisons.json": {
+      "bytes": 12809,
+      "sha256": "8b1eb18f4e49a571dbb6f241164a8077710556d2677a148ee5837dd6018a0d5f"
+    }
+  }
+}

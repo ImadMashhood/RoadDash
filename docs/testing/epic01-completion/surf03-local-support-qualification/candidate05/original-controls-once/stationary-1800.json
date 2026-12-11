@@ -1,0 +1,1338 @@
+{
+  "acceptance": "after3ordinaryframes, no cumulative actual ECS/backend positional drift beyond immediately adjacent f32representations of fixed anchor, with all original geometry/health guards",
+  "admission": {
+    "cast": {
+      "details": {
+        "body_witness_local": [
+          -0.3799999952316284,
+          0.04000002145767212,
+          -0.1757965087890625
+        ],
+        "ground_witness_world": [
+          -379.30975341796875,
+          104.22052001953125,
+          9413.568359375
+        ],
+        "normal_ground": [
+          0.08358918130397797,
+          0.9848198294639587,
+          -0.15212833881378174
+        ]
+      },
+      "entity": 4294966940,
+      "status": "Converged",
+      "subshape_actual_body": 0,
+      "subshape_ground": 126,
+      "toi": 29.31287956237793
+    },
+    "computed_tangent_y_f64": 104.19841194152832,
+    "directed_rounding_m": 5.7220458984375e-6,
+    "full_actual_shape_overlaps_max8": [],
+    "no_candidate_retry": true,
+    "one_representable_step_m": 7.62939453125e-6,
+    "original_short_rays": [
+      {
+        "alignment": 0.9899205565452576,
+        "entity": 4294966940,
+        "normal": [
+          0.0829928070306778,
+          0.9846897721290588,
+          -0.15329137444496155
+        ],
+        "origin": [
+          -379.2681579589844,
+          105.01534271240234,
+          9412.7841796875
+        ],
+        "toi": 0.9204539060592651,
+        "z": -0.7799999713897705
+      },
+      {
+        "alignment": 0.9900550842285156,
+        "entity": 4294966940,
+        "normal": [
+          0.08255361020565033,
+          0.9849175810813904,
+          -0.15206009149551392
+        ],
+        "origin": [
+          -378.59027099609375,
+          105.17234802246094,
+          9414.1796875
+        ],
+        "toi": 0.921425461769104,
+        "z": 0.7799999713897705
+      }
+    ],
+    "proposed_position": [
+      -378.8896484375,
+      104.19841766357422,
+      9413.5634765625
+    ],
+    "sampled_position": [
+      -378.8896484375,
+      103.51129913330078,
+      9413.5634765625
+    ],
+    "scope": "private geometry-only initial candidate, no body write/behavior",
+    "search_origin": [
+      -378.8896484375,
+      133.51129150390625,
+      9413.5634765625
+    ],
+    "source_of_vertical_search_extent": "same predeclared +30/80 actual-Ground survey bracket; does not add a lift to the result",
+    "status": "initial_full_shape_admitted",
+    "target_distance": 0.0,
+    "unchanged_rotation": [
+      -0.04910442978143692,
+      0.22379492223262787,
+      0.01129040215164423,
+      0.9733330607414246
+    ]
+  },
+  "anchor_after_three_ordinary_ticks": [
+    -378.8896484375,
+    104.23863220214844,
+    9413.5634765625
+  ],
+  "completed_ticks": 4,
+  "measurement_ticks_after_settling": 1800,
+  "normal_settling_ticks": 3,
+  "planned_fixed_ticks": 1803,
+  "rows": [
+    {
+      "active_ticks": 4,
+      "actual_racing_control_active": true,
+      "actual_tick_count_ok": true,
+      "anchor_ulp_band_ok": true,
+      "controller": {
+        "bike": null,
+        "conditions": {
+          "balance": 100.0,
+          "bike_durability": 100.0,
+          "fight_stamina": 2500.0,
+          "rider_condition": 100.0
+        },
+        "crashed": 0.0,
+        "finite": true,
+        "healthy_riding": true,
+        "hop_height": 0.0,
+        "hop_velocity": 0.0,
+        "intent": {
+          "brake": false,
+          "brake_amount": 0.0,
+          "nitro": false,
+          "steer": 0.0,
+          "throttle": false,
+          "throttle_amount": 0.0
+        },
+        "lane": 10.0,
+        "motion_velocity": [
+          0.0,
+          2.414703130722046,
+          0.0
+        ],
+        "progress": 10740.0,
+        "recovery": "Riding",
+        "speed": 0.0,
+        "wasted": "None"
+      },
+      "geometry": {
+        "actual_backend_present": true,
+        "backend": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "both_original_rays_supported": true,
+          "linear_velocity": [
+            -0.0439453125,
+            0.01373291015625,
+            -0.17578125
+          ],
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05558776855469,
+                9412.7841796875
+              ],
+              "toi": 0.9606990218162537,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21259307861328,
+                9414.1796875
+              ],
+              "toi": 0.961670458316803,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23866271972656,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "ecs": {
+          "both_original_rays_supported": true,
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05558776855469,
+                9412.7841796875
+              ],
+              "toi": 0.9606990218162537,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21259307861328,
+                9414.1796875
+              ],
+              "toi": 0.961670458316803,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23866271972656,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "valid": true
+      },
+      "index": 0,
+      "no_input_ok": true,
+      "ticks": 4,
+      "valid": true
+    },
+    {
+      "active_ticks": 5,
+      "actual_racing_control_active": true,
+      "actual_tick_count_ok": true,
+      "anchor_ulp_band_ok": true,
+      "controller": {
+        "bike": null,
+        "conditions": {
+          "balance": 100.0,
+          "bike_durability": 100.0,
+          "fight_stamina": 2500.0,
+          "rider_condition": 100.0
+        },
+        "crashed": 0.0,
+        "finite": true,
+        "healthy_riding": true,
+        "hop_height": 0.0,
+        "hop_velocity": 0.0,
+        "intent": {
+          "brake": false,
+          "brake_amount": 0.0,
+          "nitro": false,
+          "steer": 0.0,
+          "throttle": false,
+          "throttle_amount": 0.0
+        },
+        "lane": 10.0,
+        "motion_velocity": [
+          0.0,
+          -0.00045776364277116954,
+          0.0
+        ],
+        "progress": 10740.0,
+        "recovery": "Riding",
+        "speed": 0.0,
+        "wasted": "None"
+      },
+      "geometry": {
+        "actual_backend_present": true,
+        "backend": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "both_original_rays_supported": true,
+          "linear_velocity": [
+            -0.0439453125,
+            0.012359619140625,
+            -0.17578125
+          ],
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05558013916016,
+                9412.7841796875
+              ],
+              "toi": 0.9606913924217224,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21258544921875,
+                9414.1796875
+              ],
+              "toi": 0.9616627097129822,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23865509033203,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "ecs": {
+          "both_original_rays_supported": true,
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05558013916016,
+                9412.7841796875
+              ],
+              "toi": 0.9606913924217224,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21258544921875,
+                9414.1796875
+              ],
+              "toi": 0.9616627097129822,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23865509033203,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "valid": true
+      },
+      "index": 1,
+      "no_input_ok": true,
+      "ticks": 5,
+      "valid": true
+    },
+    {
+      "active_ticks": 6,
+      "actual_racing_control_active": true,
+      "actual_tick_count_ok": true,
+      "anchor_ulp_band_ok": true,
+      "controller": {
+        "bike": null,
+        "conditions": {
+          "balance": 100.0,
+          "bike_durability": 100.0,
+          "fight_stamina": 2500.0,
+          "rider_condition": 100.0
+        },
+        "crashed": 0.0,
+        "finite": true,
+        "healthy_riding": true,
+        "hop_height": 0.0,
+        "hop_velocity": 0.0,
+        "intent": {
+          "brake": false,
+          "brake_amount": 0.0,
+          "nitro": false,
+          "steer": 0.0,
+          "throttle": false,
+          "throttle_amount": 0.0
+        },
+        "lane": 10.0,
+        "motion_velocity": [
+          0.0,
+          -0.0013732908992096782,
+          0.0
+        ],
+        "progress": 10740.0,
+        "recovery": "Riding",
+        "speed": 0.0,
+        "wasted": "None"
+      },
+      "geometry": {
+        "actual_backend_present": true,
+        "backend": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "both_original_rays_supported": true,
+          "linear_velocity": [
+            -0.0439453125,
+            0.00823974609375,
+            -0.17578125
+          ],
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05555725097656,
+                9412.7841796875
+              ],
+              "toi": 0.9606685042381287,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21256256103516,
+                9414.1796875
+              ],
+              "toi": 0.961639940738678,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23863220214844,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "ecs": {
+          "both_original_rays_supported": true,
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05555725097656,
+                9412.7841796875
+              ],
+              "toi": 0.9606685042381287,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21256256103516,
+                9414.1796875
+              ],
+              "toi": 0.961639940738678,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.23863220214844,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "valid": true
+      },
+      "index": 2,
+      "no_input_ok": true,
+      "ticks": 6,
+      "valid": true
+    },
+    {
+      "active_ticks": 7,
+      "actual_racing_control_active": true,
+      "actual_tick_count_ok": true,
+      "anchor_ulp_band_ok": false,
+      "controller": {
+        "bike": null,
+        "conditions": {
+          "balance": 100.0,
+          "bike_durability": 100.0,
+          "fight_stamina": 2500.0,
+          "rider_condition": 100.0
+        },
+        "crashed": 0.0,
+        "finite": true,
+        "healthy_riding": true,
+        "hop_height": 0.0,
+        "hop_velocity": 0.0,
+        "intent": {
+          "brake": false,
+          "brake_amount": 0.0,
+          "nitro": false,
+          "steer": 0.0,
+          "throttle": false,
+          "throttle_amount": 0.0
+        },
+        "lane": 10.0,
+        "motion_velocity": [
+          0.0,
+          0.0009155272855423391,
+          0.0
+        ],
+        "progress": 10740.0,
+        "recovery": "Riding",
+        "speed": 0.0,
+        "wasted": "None"
+      },
+      "geometry": {
+        "actual_backend_present": true,
+        "backend": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "both_original_rays_supported": true,
+          "linear_velocity": [
+            -0.0439453125,
+            0.010986328125,
+            -0.17578125
+          ],
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05557250976562,
+                9412.7841796875
+              ],
+              "toi": 0.9606837034225464,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21257781982422,
+                9414.1796875
+              ],
+              "toi": 0.96165531873703,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.2386474609375,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "ecs": {
+          "both_original_rays_supported": true,
+          "original_rays": [
+            {
+              "alignment": 0.9899203777313232,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.0829928070306778,
+                0.9846897721290588,
+                -0.15329137444496155
+              ],
+              "origin": [
+                -379.2681579589844,
+                105.05557250976562,
+                9412.7841796875
+              ],
+              "toi": 0.9606837034225464,
+              "z": -0.7799999713897705
+            },
+            {
+              "alignment": 0.9900549054145813,
+              "hit": {
+                "backend": {
+                  "aabb_max": [
+                    -326.26373291015625,
+                    109.81785583496094,
+                    9456.111328125
+                  ],
+                  "aabb_min": [
+                    -414.65277099609375,
+                    99.71037292480469,
+                    9358.833984375
+                  ],
+                  "body_type": null,
+                  "position": [
+                    -375.7376403808594,
+                    103.6817855834961,
+                    9412.0419921875
+                  ],
+                  "rotation": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "sensor": false,
+                  "shape": "TriMesh"
+                },
+                "debug": "355v0",
+                "entity": 4294966940,
+                "ground": true,
+                "name": null,
+                "source": {
+                  "entity": 4294966940,
+                  "geometry_hash": 572235430899399280,
+                  "id": "shoulder/0/10700..10780",
+                  "input_triangles": 256,
+                  "retained_triangles": 0
+                }
+              },
+              "normal": [
+                0.08255361020565033,
+                0.9849175810813904,
+                -0.15206009149551392
+              ],
+              "origin": [
+                -378.59027099609375,
+                105.21257781982422,
+                9414.1796875
+              ],
+              "toi": 0.96165531873703,
+              "z": 0.7799999713897705
+            }
+          ],
+          "overlaps_max8": [],
+          "position": [
+            -378.8896484375,
+            104.2386474609375,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910443350672722,
+            0.22379493713378906,
+            0.011290403082966805,
+            0.9733330011367798
+          ],
+          "valid": true
+        },
+        "valid": true
+      },
+      "index": 3,
+      "no_input_ok": true,
+      "ticks": 7,
+      "valid": true
+    }
+  ],
+  "scope": "stationary/no-ratchet control, no human/native/performance claim",
+  "status": "FAIL_stationary_geometry_input_or_cumulative_pose_drift"
+}

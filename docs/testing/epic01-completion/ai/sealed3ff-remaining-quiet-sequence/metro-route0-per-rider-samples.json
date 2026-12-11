@@ -1,0 +1,654 @@
+{
+  "raw_source": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/metro-route0-timing-racer-ai.json",
+  "raw_source_sha256": "f156c3a9e1dfac478d127ff37360594add92aed74f285e1d85d73f4ddb6802a1",
+  "native_report_frames": 19754,
+  "last_periodic_sample_frame": 19620,
+  "fighter_identity_source": "rr_core::rival_ai::FIGHTERS [1,4,7,10,13]",
+  "zero_plan_definition": "Recorded recovery exactly Riding and recorded plan.speed exactly0; no speed tolerance or inferred continuous state.",
+  "riders": [
+    {
+      "id": 0,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 212.0,
+      "final_recorded_progress": 10548.978515625,
+      "maximum_recorded_progress": 10548.978515625,
+      "final_recorded_speed": 23.604402542114258,
+      "final_recorded_recovery": "Riding",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 322.43206787109375,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 6300,
+        "last_frame": 6480,
+        "first_recorded_elapsed_s": 101.99063873291016,
+        "last_recorded_elapsed_s": 104.99127960205078,
+        "sample_timestamp_span_s": 3.000640869140625,
+        "observation_count": 2,
+        "first_progress": 4240.7763671875,
+        "last_progress": 4337.23486328125,
+        "recorded_speed_range": [
+          25.095355987548828,
+          40.59359359741211
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 2
+        }
+      }
+    },
+    {
+      "id": 1,
+      "is_persistent_fighter": true,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 232.0,
+      "final_recorded_progress": 10573.265625,
+      "maximum_recorded_progress": 10573.265625,
+      "final_recorded_speed": 0.0029460126534104347,
+      "final_recorded_recovery": "Riding",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 315.03387451171875,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 100,
+        "Approach": 9
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {
+        "6": 1,
+        "2": 8
+      },
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 16020,
+        "last_frame": 16200,
+        "first_recorded_elapsed_s": 263.9630126953125,
+        "last_recorded_elapsed_s": 266.9622802734375,
+        "sample_timestamp_span_s": 2.999267578125,
+        "observation_count": 2,
+        "first_progress": 9695.19140625,
+        "last_progress": 9719.94921875,
+        "recorded_speed_range": [
+          0.04083763435482979,
+          11.372658729553223
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 252.0,
+      "final_recorded_progress": 10551.9384765625,
+      "maximum_recorded_progress": 10551.9384765625,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 301.60382080078125,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 8460,
+        "last_frame": 9000,
+        "first_recorded_elapsed_s": 137.99375915527344,
+        "last_recorded_elapsed_s": 146.99156188964844,
+        "sample_timestamp_span_s": 8.997802734375,
+        "observation_count": 4,
+        "first_progress": 5106.70068359375,
+        "last_progress": 5125.7958984375,
+        "recorded_speed_range": [
+          0.004766024183481932,
+          39.76997375488281
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 4
+        }
+      }
+    },
+    {
+      "id": 3,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 272.0,
+      "final_recorded_progress": 6429.08349609375,
+      "maximum_recorded_progress": 6429.08349609375,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": "Bike",
+      "final_recorded_finished": null,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 12240,
+        "last_frame": 12240,
+        "first_recorded_elapsed_s": 200.97837829589844,
+        "last_recorded_elapsed_s": 200.97837829589844,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 6424.6943359375,
+        "last_progress": 6424.6943359375,
+        "recorded_speed_range": [
+          42.72550582885742,
+          42.72550582885742
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "is_persistent_fighter": true,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 292.0,
+      "final_recorded_progress": 9380.861328125,
+      "maximum_recorded_progress": 9383.9697265625,
+      "final_recorded_speed": 0.04067310318350792,
+      "final_recorded_recovery": "Riding",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": null,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 96,
+        "Approach": 12,
+        "NearbyStrike": 1
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {
+        "5": 4,
+        "3": 4,
+        "9": 4,
+        "8": 1
+      },
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 15480,
+        "last_frame": 19620,
+        "first_recorded_elapsed_s": 254.96519470214844,
+        "last_recorded_elapsed_s": 323.9483642578125,
+        "sample_timestamp_span_s": 68.98316955566406,
+        "observation_count": 24,
+        "first_progress": 9381.6474609375,
+        "last_progress": 9380.861328125,
+        "recorded_speed_range": [
+          0.03853192180395126,
+          0.11444655060768127
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 24
+        }
+      }
+    },
+    {
+      "id": 5,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 312.0,
+      "final_recorded_progress": 10540.810546875,
+      "maximum_recorded_progress": 10540.810546875,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 257.24798583984375,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 4500,
+        "last_frame": 4500,
+        "first_recorded_elapsed_s": 71.9842300415039,
+        "last_recorded_elapsed_s": 71.9842300415039,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 3273.696533203125,
+        "last_progress": 3273.696533203125,
+        "recorded_speed_range": [
+          35.59339141845703,
+          35.59339141845703
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 6,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 332.0,
+      "final_recorded_progress": 10577.95703125,
+      "maximum_recorded_progress": 10577.95703125,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 285.80767822265625,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 1260,
+        "last_frame": 1260,
+        "first_recorded_elapsed_s": 17.983230590820312,
+        "last_recorded_elapsed_s": 17.983230590820312,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 911.8609619140625,
+        "last_progress": 911.8609619140625,
+        "recorded_speed_range": [
+          37.96214294433594,
+          37.96214294433594
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 7,
+      "is_persistent_fighter": true,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 352.0,
+      "final_recorded_progress": 7898.951171875,
+      "maximum_recorded_progress": 7900.88037109375,
+      "final_recorded_speed": 0.006766173057258129,
+      "final_recorded_recovery": "Riding",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": null,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 96,
+        "Approach": 13
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {
+        "8": 1,
+        "9": 4,
+        "11": 8
+      },
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 14040,
+        "last_frame": 19620,
+        "first_recorded_elapsed_s": 230.97105407714844,
+        "last_recorded_elapsed_s": 323.9483642578125,
+        "sample_timestamp_span_s": 92.97731018066406,
+        "observation_count": 32,
+        "first_progress": 7898.951171875,
+        "last_progress": 7898.951171875,
+        "recorded_speed_range": [
+          0.006647453643381596,
+          0.006766214966773987
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 32
+        }
+      }
+    },
+    {
+      "id": 8,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 372.0,
+      "final_recorded_progress": 10517.001953125,
+      "maximum_recorded_progress": 10517.001953125,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 268.59521484375,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 8100,
+        "last_frame": 8100,
+        "first_recorded_elapsed_s": 131.99522399902344,
+        "last_recorded_elapsed_s": 131.99522399902344,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 5672.62890625,
+        "last_progress": 5672.62890625,
+        "recorded_speed_range": [
+          38.575599670410156,
+          38.575599670410156
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 9,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 392.0,
+      "final_recorded_progress": 10529.4541015625,
+      "maximum_recorded_progress": 10529.4541015625,
+      "final_recorded_speed": 0.0018325025448575616,
+      "final_recorded_recovery": "Riding",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 313.90081787109375,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 11520,
+        "last_frame": 11520,
+        "first_recorded_elapsed_s": 188.98130798339844,
+        "last_recorded_elapsed_s": 188.98130798339844,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 6435.0380859375,
+        "last_progress": 6435.0380859375,
+        "recorded_speed_range": [
+          38.387630462646484,
+          38.387630462646484
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 10,
+      "is_persistent_fighter": true,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 412.0,
+      "final_recorded_progress": 10566.5654296875,
+      "maximum_recorded_progress": 10566.5654296875,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 299.987548828125,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 1,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 91,
+        "Approach": 17,
+        "NearbyStrike": 1
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {
+        "12": 15,
+        "14": 1,
+        "6": 1,
+        "11": 1
+      },
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 12600,
+        "last_frame": 12960,
+        "first_recorded_elapsed_s": 206.97691345214844,
+        "last_recorded_elapsed_s": 212.97544860839844,
+        "sample_timestamp_span_s": 5.99853515625,
+        "observation_count": 3,
+        "first_progress": 8270.2314453125,
+        "last_progress": 8270.2314453125,
+        "recorded_speed_range": [
+          0.0013712014770135283,
+          0.001371428370475769
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 3
+        }
+      }
+    },
+    {
+      "id": 11,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 432.0,
+      "final_recorded_progress": 10565.8857421875,
+      "maximum_recorded_progress": 10565.8857421875,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 287.4906005859375,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 3780,
+        "last_frame": 3780,
+        "first_recorded_elapsed_s": 59.98258972167969,
+        "last_recorded_elapsed_s": 59.98258972167969,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 2837.348388671875,
+        "last_progress": 2837.348388671875,
+        "recorded_speed_range": [
+          40.53120040893555,
+          40.53120040893555
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 12,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 452.0,
+      "final_recorded_progress": 5379.1318359375,
+      "maximum_recorded_progress": 5379.1318359375,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": "RecoveryBlocked",
+      "final_recorded_finished": null,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": null
+    },
+    {
+      "id": 13,
+      "is_persistent_fighter": true,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 472.0,
+      "final_recorded_progress": 10574.9423828125,
+      "maximum_recorded_progress": 10574.9423828125,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 293.93902587890625,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 95,
+        "Approach": 12,
+        "NearbyStrike": 2
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {
+        "14": 3,
+        "11": 4,
+        "9": 5,
+        "5": 1,
+        "6": 1
+      },
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 10260,
+        "last_frame": 10260,
+        "first_recorded_elapsed_s": 167.98643493652344,
+        "last_recorded_elapsed_s": 167.98643493652344,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 6262.9580078125,
+        "last_progress": 6262.9580078125,
+        "recorded_speed_range": [
+          2.9073452949523926,
+          2.9073452949523926
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    },
+    {
+      "id": 14,
+      "is_persistent_fighter": false,
+      "samples": 109,
+      "initial_recorded_frame": 180,
+      "final_recorded_frame": 19620,
+      "initial_recorded_progress": 492.0,
+      "final_recorded_progress": 10580.18359375,
+      "maximum_recorded_progress": 10580.18359375,
+      "final_recorded_speed": 0.0,
+      "final_recorded_recovery": "Falling",
+      "final_recorded_wasted": null,
+      "final_recorded_finished": 262.5633544921875,
+      "final_recorded_health": null,
+      "health_field_present": false,
+      "attack_serial_maximum": 0,
+      "confirmed_incident_maximum": 0,
+      "decision_sample_counts": {
+        "Race": 109
+      },
+      "target_field_present": true,
+      "recorded_nonnull_target_counts": {},
+      "longest_sampled_zero_plan_riding_interval": {
+        "first_frame": 5400,
+        "last_frame": 5400,
+        "first_recorded_elapsed_s": 86.98743438720703,
+        "last_recorded_elapsed_s": 86.98743438720703,
+        "sample_timestamp_span_s": 0.0,
+        "observation_count": 1,
+        "first_progress": 4027.122802734375,
+        "last_progress": 4027.122802734375,
+        "recorded_speed_range": [
+          39.82777404785156,
+          39.82777404785156
+        ],
+        "any_recorded_escape_active": false,
+        "any_recorded_escape_reverse": false,
+        "recorded_decision_counts": {
+          "Race": 1
+        }
+      }
+    }
+  ],
+  "limits": "Periodic180-render-frame observations. Initial/final/max refer only to recorded samples, not exact native start/exit poses. Timestamp spans measure separation of observed endpoints, not continuous stop durations between samples. Health is not recorded by this report and is explicitly null. Targets and decisions are sampled only; exact admission/contact poses, damage cause and authored resolution events are unavailable. Counter maxima are not deduplicated unique contacts."
+}

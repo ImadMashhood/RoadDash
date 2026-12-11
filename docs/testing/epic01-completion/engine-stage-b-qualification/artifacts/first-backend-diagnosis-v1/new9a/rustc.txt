@@ -1,0 +1,25 @@
+error[E0616]: field `body1` of struct `bevy_rapier3d::rapier3d::dynamics::ImpulseJoint` is private
+  --> /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first_backend_probe.rs:61:70
+   |
+61 | ...   row["backend_joint"]=json!({"body1":format!("{:?}",j.body1),"body2":format!("{:?}",j.body2),"data_debug":format!("{:?}",j.data...
+   |                                                            ^^^^^ private field
+   |
+help: a method `body1` also exists, call it with parentheses
+   |
+61 |                 row["backend_joint"]=json!({"body1":format!("{:?}",j.body1()),"body2":format!("{:?}",j.body2),"data_debug":format!("{:?}",j.data)});
+   |                                                                           ++
+
+error[E0616]: field `body2` of struct `bevy_rapier3d::rapier3d::dynamics::ImpulseJoint` is private
+  --> /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first_backend_probe.rs:61:102
+   |
+61 | ...   row["backend_joint"]=json!({"body1":format!("{:?}",j.body1),"body2":format!("{:?}",j.body2),"data_debug":format!("{:?}",j.data...
+   |                                                                                            ^^^^^ private field
+   |
+help: a method `body2` also exists, call it with parentheses
+   |
+61 |                 row["backend_joint"]=json!({"body1":format!("{:?}",j.body1),"body2":format!("{:?}",j.body2()),"data_debug":format!("{:?}",j.data)});
+   |                                                                                                           ++
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0616`.

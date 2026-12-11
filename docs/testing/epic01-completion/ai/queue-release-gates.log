@@ -1,0 +1,10 @@
+
+running 1 test
+crawling queue car=false obstruction=133.25818 nearest=2.4827816 obstruction_clearance=2.4827816 max_lane=7.029172 sustained_ticks=[527, 424, 224, 0] results=[(1, 952.3312, 44.156174, 2.2609875), (2, 1076.5605, 44.98313, -1.2453214), (3, 1171.2222, 44.67414, 0.12014377), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=223 ids=3/4 pos=Vec3(300.4349, -2.3841858e-6, 78.38716)/Vec3(302.8056, -2.026558e-6, 79.124725) v=Vec3(-3.3291361, 1.9571438e-5, 11.794962)/Vec3(-0.50580263, 1.6819979e-5, 1.9536692) lanes=4.4805913/2.000501 targets=None/None plans=Some(Plan { lane: 4.7165504, speed: 54.64735, avoiding: true })/Some(Plan { lane: 1.36, speed: 56.922413, avoiding: true }) steering=0.032136403/-0.20776321
+crawling queue car=true obstruction=155.00526 nearest=2.5598676 obstruction_clearance=2.3304482 max_lane=7.232482 sustained_ticks=[394, 858, 669, 345] results=[(1, 959.6709, 44.23086, 2.172571), (2, 1024.8706, 44.998863, 2.234661), (3, 1057.2603, 44.67547, 0.12045673), (4, 1168.5366, 44.961353, 1.3432966)]
+crawling nearest detail: tick=405 ids=1/2 pos=Vec3(297.62863, -2.3245811e-6, 89.04234)/Vec3(295.352, -2.0861626e-6, 87.87195) v=Vec3(-3.1684499, 1.8877588e-5, 10.654037)/Vec3(-4.039591, 1.6800797e-5, 12.374601) lanes=4.331767/6.846775 targets=None/None plans=Some(Plan { lane: 4.3313465, speed: 11.425077, avoiding: true })/Some(Plan { lane: 7.3003564, speed: 32.0, avoiding: true }) steering=0/0.07519452
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 608 filtered out; finished in 6.12s
+

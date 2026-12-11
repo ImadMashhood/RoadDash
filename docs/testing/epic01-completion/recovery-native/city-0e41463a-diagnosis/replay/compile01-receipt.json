@@ -1,0 +1,67 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2024",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/city-0e-placement-replay/replay.rs",
+    "--crate-name",
+    "city0e_adapter_replay",
+    "-C",
+    "codegen-units=4",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "opt-level=0",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps",
+    "--extern",
+    "road_dash=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libroad_dash-14bf34b0229259cd.rlib",
+    "--extern",
+    "bevy=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy-f96d20ef563d079d.rlib",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy_rapier3d-3d30c6d871f840b7.rlib",
+    "--extern",
+    "rr_core=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/librr_core-a3e1cfb3b137883b.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-af1e9967499d6cf3.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/city-0e-placement-replay/replay"
+  ],
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "artifacts": {
+    "road_dash": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libroad_dash-14bf34b0229259cd.rlib",
+      "sha256": "56c009560e1a6918d8696e9427a2d84b3b429cda955588f3ef98ff99e0fb191d"
+    },
+    "bevy": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy-f96d20ef563d079d.rlib",
+      "sha256": "850da973404165f0b85dc3f149d79a9e5de98ed4013710a2635d5da75fd26900"
+    },
+    "bevy_rapier3d": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy_rapier3d-3d30c6d871f840b7.rlib",
+      "sha256": "f04790c296bb1d2036a99e9d8b85041ebc1121978b9cf9186154547bb75351ff"
+    },
+    "rr_core": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/librr_core-a3e1cfb3b137883b.rlib",
+      "sha256": "efdc2f8496f58121d80e1582fb1fae85631bd79b617d4c31f183603d7b085885"
+    },
+    "serde_json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-af1e9967499d6cf3.rlib",
+      "sha256": "31dbd9b16ab2cd260136bf0929aa0882554d70f7d9e6d297a1e5dde0ee2e9294"
+    }
+  },
+  "sources": {
+    "standup_old.rs": "f68db4e1a1be24a3c79805ee98d3fea9d41acbc7cfdeb704b527ff07c10f90bd",
+    "standup_current.rs": "419affc36a159afa7cb12ef87cb12473f260bc3a4b7e9d3fc3560081b23b933f",
+    "replay.rs": "ed22f590113aee7990c717ff47e554543d974d3ed107131f2a60cdc81cdd67c6"
+  },
+  "datasets": {
+    "terminal.json": "28999cdfa416398ddc9387d34374e93a4de6f9a4f7246134622d2e40bf122aac",
+    "buffer.json": "229ef02f0df925811819610da85aad4623dabcee0fbcd41420b115fbe3e2208b",
+    "first-failure-controller.json": "53eee68e193edd9a0ef6cdb8ec7949ba8b5200b98c7c2b0d41107cce98088b0a"
+  },
+  "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/city-0e-placement-replay/tmp",
+  "Cargo_or_native": false,
+  "elapsed_seconds": 6.1690425500273705,
+  "exit": 0,
+  "binary_sha256": "560525064fa8c008cc97d6136ec69013809dff6246bcee7b1bb126604d7bbddf"
+}

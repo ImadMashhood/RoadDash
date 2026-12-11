@@ -1,0 +1,51 @@
+{
+  "linux": {
+    "job": 149592726129,
+    "decoded_utf8_bytes": 578916,
+    "decoded_utf8_sha256": "d388ecb5ad2291acbf1d8addea978c1a05055500de6a025e620a04a427adca1d",
+    "gzip_bytes": 137958,
+    "gzip_sha256": "eadec04e329114f069af0aa0bc11c3f795b5d78c9d021c1cbbb15744f1f87787",
+    "scope": "exact UTF8 encoding of tool-decoded GitHub job text; not original transport ZIP bytes",
+    "positive_test_summary_lines": [
+      "2026-12-10T23:59:07.7823992Z test result: ok. 847 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 404.78s",
+      "2026-12-10T23:59:08.0110992Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "2026-12-10T23:59:08.6896846Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+      "2026-12-10T23:59:08.8121132Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+      "2026-12-11T00:00:12.0518998Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s",
+      "2026-12-11T00:00:12.1735382Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+      "2026-12-11T00:01:42.6707938Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 851 filtered out; finished in 69.84s",
+      "2026-12-11T00:28:51.0983661Z test result: ok. 814 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 384.65s",
+      "2026-12-11T00:28:51.3183529Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "2026-12-11T00:28:51.9643129Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s",
+      "2026-12-11T00:28:52.0922002Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.12s"
+    ],
+    "camera_lines": [
+      "2026-12-10T23:53:08.5803728Z test game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz ... ok",
+      "2026-12-11T00:22:42.4492768Z test game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz ... ok"
+    ]
+  },
+  "windows": {
+    "job": 149592725298,
+    "decoded_utf8_bytes": 447278,
+    "decoded_utf8_sha256": "2ec242054267c4c43ef5e37f8d43b131c78c64bfbdcafddf96a634d4defa5ccc",
+    "gzip_bytes": 112232,
+    "gzip_sha256": "61bd0362b7d427c344d77de117b1ba6db606162a150ff506b452f52a2ed9f2aa",
+    "scope": "exact UTF8 encoding of tool-decoded GitHub job text; not original transport ZIP bytes",
+    "positive_test_summary_lines": [
+      "2026-12-10T23:53:35.4030249Z test result: ok. 847 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 314.68s",
+      "2026-12-10T23:53:35.4403116Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "2026-12-10T23:53:36.1370545Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+      "2026-12-10T23:53:36.2629598Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+      "2026-12-10T23:54:50.2480718Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s",
+      "2026-12-10T23:54:50.3638620Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+      "2026-12-11T00:19:43.1603955Z test result: ok. 814 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 300.39s",
+      "2026-12-11T00:19:43.3259095Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "2026-12-11T00:19:44.1902936Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s",
+      "2026-12-11T00:19:44.3123463Z test result: ok. 270 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+    ],
+    "camera_lines": [
+      "2026-12-10T23:48:31.7972655Z test game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz ... ok",
+      "2026-12-11T00:14:53.6433530Z test game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz ... ok"
+    ]
+  }
+}

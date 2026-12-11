@@ -24,14 +24,23 @@ No render interpolation is written into physical body transforms.
 F3 toggles bounded diagnostic history (240 wall-frame samples), average/P95 frame
 ms, measured fixed tick count, entity/collider counts and last gameplay/physics
 cost. These CPU/wall metrics are not GPU timings or hardware acceptance claims.
-`debug_physics` enables Rapier's collider visualization. `offline` and `devtools`
-are default; `--no-default-features --features offline` omits the dev overlay.
-Player-hosted authority/transport now lives in `src/online`; production networking acceptance remains P10/P13. The existing `offline` feature marker is retained for compatibility.
+`debug_physics` enables Rapier's collider visualization. Default features include
+`offline`, `devtools`, `parallel_physics` and `netplay`.
+`--no-default-features --features offline` omits developer overlays and the actual
+socket/discovery/NAT/live-voice transport. The offline facade rejects network
+actions without creating sockets or workers. Default builds retain player-hosted
+multiplayer. Production networking acceptance remains P10/P13.
+
+`quality::Budget` makes low/medium/high presentation settings reproducible through
+`ROADDASH_QUALITY`; high retains previous defaults. Lower modes change MSAA,
+shadow maps/distance and cloud ray steps, preserving collision and simulation.
+Explicit diagnostic cloud/shadow overrides keep their established precedence.
 
 Input bindings: `content/input.json`; override with `ROADDASH_BINDINGS=/path.json`.
 Unknown actions/keys, duplicate keys, empty actions and schema mismatch are rejected
-with a visible warning/fallback. Native gamepad/UI rebinding and settings persistence
-remain P04 work. F3 is a developer control outside the gameplay action map.
+with a visible warning/fallback. Keyboard/gamepad action paths, contexts, rebinding and persisted settings are
+integrated; actual device/reconnect, comfort and unmapped-controller acceptance
+remain P04 gates. F3 is a developer control outside the gameplay action map.
 
 Catalog: `content/catalog.json`, stable IDs and physics/cosmetic separation. Current
 player tuning consumes its validated speed/acceleration/braking values; rider IDs
@@ -44,15 +53,54 @@ Panic reports: default temp-dir `roaddash-crashes/`, override ROADDASH_LOG_DIR;
 include local backtrace, OS and app version. No network telemetry. Test via
 `--verify-panic-report` (intentional nonzero exit, never a gameplay run).
 
-Future extraction: vehicle/combat/race/AI still share game.rs, physics types remain
-in the client adapter, and the listen-host adapter uses the same existing simulation. No empty server/network crates are added. See ADR128 and the remaining P01-SPLIT/P10/P13 gates.
+`runtime::gameplay` composes nonempty recovery, combat, racer control, racer
+perception, race, traffic, NPC, police and vehicle plugins. Outer phases preserve
+the established pre-physics order. Within the former shared drive step, explicit
+DriveSet phases advance the clock, acquire opponents, control racers, adjudicate
+fractional finishes and move traffic, then apply deferred commands. Pre-controller
+traffic targets/routes and finish counts retain their original observation tick.
+Whole-pipeline developer observers use DriveSet::Complete.
+
+`AuthoritativeActorsPlugin` installs real physical roster/traffic/officer startup.
+Physical crash/recovery, NPC, inventory and guest replay APIs queue typed client
+presentation requests and require no Art, GPU assets, camera, UI or input-device
+resources. ActorPresentationPlugin attaches the original geometry in Update.
+Fixed authoritative animation metadata is independent of model readiness;
+client interpolation remains separate. A genuine both-rig no-client-resource
+startup/inventory/crash/run/remount test covers this boundary. Production WAN,
+server packaging and broad hardware/performance retain separate gates.
+
+RacerPerceptionPlugin samples acquisition at 10 Hz by default; only identity is
+retained. The controller reconstructs target motion/eligibility and checks current
+dynamic/resident-static safety at 60 Hz. New motion/confirmed incidents wake
+perception immediately. Diagnostic rates do not establish a performance claim.
+
+The same-version physics adapter runs Bevy's dirty-tree marking before manual
+parent propagation after character control. Without this required Bevy 0.20 pass,
+idle and animated visual children caused different physical KCC writeback timing.
+No body/controller numerical settings changed; idle/animated/bare-root and strict
+model recovery regressions verify the correction.
+
+`rr_core::events` defines bounded, tick/epoch/ID authoritative lifecycle contracts.
+`authority::AuthorityPlugin` observes native fixed transitions and receives actual
+combat/crash/recovery publishers, enforcing one result per accepted attack,
+crash episode and racer terminal outcome. A retry resets the race epoch in
+PreUpdate even without a fixed tick. Renderer and guest transport cannot adjudicate
+these records. Presentation retains its existing immediate feedback path.
+
+`rr_content::identity` validates rider/bike/weapon/track and separate cosmetic/
+physics namespaces. `content` binds actual current selections before chassis
+attachment and refreshes after writeback before telemetry; metadata reflects the
+active track, handling, adapter, rig and equipment. Save schema 1 and actual
+wire protocol 4 retain existing meanings and compatibility aliases.
 
 ## Part 02 additions
 
 `rr_content::track` validates track authoring without Bevy. `track::Track` bakes
 Catmull-Rom points, true 3D distances, local road frames and metadata. Valley Run
 is an open point-to-point route; Track::default retains a closed handling fixture
-for headless regression tests, while build_app selects Valley Run or ROADDASH_TRACK.
+for headless regression tests, while build_app defaults to approved Metropolis and preserves both legacy maps
+and Hills through ROADDASH_TRACK.
 See [track contract](tracks/AUTHORING.md). Input never changes gate authority.
 Rider owns GateProgress; fixed movement validates gates before one-time results.
 

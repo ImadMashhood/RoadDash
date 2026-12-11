@@ -1,5 +1,12 @@
 //! Render the actual crash/get-up/run/remount sequence, then verify results.
+pub(crate) mod actor_contacts;
+pub(crate) mod animal_contacts;
+pub(crate) mod hills_encounters;
+pub(crate) mod landing;
 pub(crate) mod movement;
+pub(crate) mod query_warmup;
+pub(crate) mod race_health;
+pub(crate) mod traffic_arrival;
 use crate::{
     game::{Phase, Race, Rider},
     recovery::{Recovery, RecoveryStage},
@@ -21,6 +28,8 @@ pub struct SmokeProgress {
     finished_at: Option<u32>,
     recovered_at: Option<u32>,
     hill_started: bool,
+    second_crash_initial_motion: Option<[f32; 3]>,
+    second_crash_initial_backend: Option<[f32; 3]>,
     hill_running: bool,
     farm_walk: Option<(f32, f32)>,
     hill_walk: Option<(f32, f32)>,
@@ -936,7 +945,26 @@ pub(crate) fn smoke_test(
                 inspector.visible = false;
             }
             if elapsed == 140 {
+                // This fixture requests a moving crash. The earlier sector
+                // teleport parked the real body: changing only the scalar speed
+                // mislabeled a stationary fall as a 30m/s crash. Initialize the
+                // same actual motion channels as the first Hills entry.
+                let (_, heading) = track.sample_route(test_route, rider.progress, rider.lane);
                 rider.speed = 30.0;
+                rider.motion_velocity = heading * Vec3::Z * rider.speed;
+                rider.motion_angular_velocity = Vec3::ZERO;
+                state.second_crash_initial_motion = Some(rider.motion_velocity.to_array());
+                if let Some(body_velocity) = velocity.as_mut() {
+                    **body_velocity =
+                        bevy_rapier3d::prelude::Velocity::linear(rider.motion_velocity);
+                    assert!((body_velocity.linear.length() - 30.).abs() < 0.0001);
+                    state.second_crash_initial_backend = Some(body_velocity.linear.to_array());
+                }
+                assert!((rider.motion_velocity.length() - 30.).abs() < 0.0001);
+                println!(
+                    "Native second crash initialized: motion={:?} backend={:?}",
+                    state.second_crash_initial_motion, state.second_crash_initial_backend
+                );
                 rider.health = 0.0;
                 state.hill_started = true;
             }
@@ -1027,6 +1055,12 @@ pub(crate) fn smoke_test(
             report["gamepads_connected"] = serde_json::json!(pads.iter().count());
             report["comfort"] = serde_json::json!(prefs.file.comfort);
             report["fixed_recovery_stages"] = serde_json::json!(state.fixed_stages);
+            report["second_crash_initialization"] = serde_json::json!({
+                "requested_speed_mps":30.,
+                "motion_velocity_mps":state.second_crash_initial_motion,
+                "backend_velocity_mps":state.second_crash_initial_backend,
+                "limits":"Fixture initial state; not a solver-observed impact-speed measurement."
+            });
             report["exceptional_recovery"] = serde_json::json!({
                 "counts_first_and_hill":state.rescue_counts,
                 "penalties_seconds":state.rescue_penalties,

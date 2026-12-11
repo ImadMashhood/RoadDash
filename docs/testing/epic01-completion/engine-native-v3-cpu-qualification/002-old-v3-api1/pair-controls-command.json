@@ -1,0 +1,11 @@
+[
+  "cargo",
+  "+1.97.1",
+  "test",
+  "--locked",
+  "--release",
+  "--lib",
+  "--features",
+  "engine_pair_17",
+  "pair_diagnostic_tests"
+]

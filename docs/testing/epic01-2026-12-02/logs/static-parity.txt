@@ -1,0 +1,14 @@
+
+running 1 test
+
+thread 'world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories' (1681601) panicked at src/world_gen/metropolis/geometry.rs:1397:9:
+static collider trajectory divergence: translation=1.611353m rotation=2.058868rad linear=5.325401m/s angular=6.971045rad/s
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories ... FAILED
+
+failures:
+
+failures:
+    world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 564 filtered out; finished in 0.24s

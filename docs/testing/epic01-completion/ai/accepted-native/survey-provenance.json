@@ -1,0 +1,137 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "performance_claim": false,
+  "cases": [
+    {
+      "child_user_seconds": 104.809181,
+      "child_system_seconds": 17.971998,
+      "key": "metro-metro-survey-high",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+        "--metro-survey"
+      ],
+      "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+      "returncode": 0,
+      "quality": "high",
+      "seed": 25,
+      "performance_claim": false,
+      "wall_seconds": 36.59416458703345,
+      "raw_folder": "output/testing/epic01-completion/epic01-accepted-metro-metro-survey-high",
+      "inherited_roaddash_overrides": "all removed",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_TRACK": "metro",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-metro-survey-high/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-metro-survey-high/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-metro-survey-high/performance"
+      },
+      "native_sha256": "acd420ff4dd0dac35f6d700817f70ba3ce2f8d01f80896d5b9c6ad2716b19f61",
+      "runtime_error_lines": [],
+      "reports": {
+        "farm-placements.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-farm-placements.json",
+          "sha256": "8f87365ad55970a06a9151680be4f77a9c59ff3552c2296d53465a7b83a8ff19"
+        },
+        "urban-extra-cars.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-urban-extra-cars.json",
+          "sha256": "07e4c8f56f18105c8edd6ac72f98f140dc21f2e6da923af69e409e222fefa6a5"
+        },
+        "pedestrian-crossings.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-pedestrian-crossings.json",
+          "sha256": "deee61dbb999f010d60ad27b6b21af538dca2748d7eba5aacfda0b5650d2536b"
+        },
+        "metro-pedestrians.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-metro-pedestrians.json",
+          "sha256": "85e37cf400769eb4e895214351e6b992f34f8d390c5c780e8fc838d898b3ff40"
+        },
+        "metro-street-life.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-metro-street-life.json",
+          "sha256": "36618b413a57374d45afa5883d71cbdd4c206db680cb12ac282b09b0bc15c3e7"
+        },
+        "metro-authored-facades.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-metro-authored-facades.json",
+          "sha256": "2c99cb679dba729e8b8da306e1d7b74ed4256bc2d38c31283cc8fdac8716f5eb"
+        },
+        "metro-survey.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-metro-survey.json",
+          "sha256": "a6eb2828016f63d0af7ff8ea9dd320674e4e5bb5c9eeebff6882e7d4a542aa71"
+        },
+        "metro-performance.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/metro-metro-survey-high-metro-performance.json",
+          "sha256": "a179ca07221120ff25697e99c35ae834bceb11b19d588d3d0a15e34109c3c3f2"
+        }
+      }
+    },
+    {
+      "child_user_seconds": 85.216771,
+      "child_system_seconds": 8.224307,
+      "key": "city-lod-survey-high",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+        "--lod-survey"
+      ],
+      "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+      "returncode": 0,
+      "quality": "high",
+      "seed": 25,
+      "performance_claim": false,
+      "wall_seconds": 31.68700058403192,
+      "raw_folder": "output/testing/epic01-completion/epic01-accepted-city-lod-survey-high",
+      "inherited_roaddash_overrides": "all removed",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_TRACK": "city",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/performance"
+      },
+      "native_sha256": "5b93fd9a21b86b714e0f36186da76440b76347f117c2c088e52df6f68d7d13ec",
+      "runtime_error_lines": [],
+      "reports": {
+        "lod-city-report.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/city-lod-survey-high-lod-city-report.json",
+          "sha256": "340aa876745dd4037a22b2d8a46274a46985c77cc2d2b37daaae3f062cf064bd"
+        }
+      }
+    },
+    {
+      "child_user_seconds": 37.557084,
+      "child_system_seconds": 6.7118180000000045,
+      "key": "valley-lod-survey-high",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+        "--lod-survey"
+      ],
+      "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+      "returncode": 0,
+      "quality": "high",
+      "seed": 25,
+      "performance_claim": false,
+      "wall_seconds": 16.898157519986853,
+      "raw_folder": "output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high",
+      "inherited_roaddash_overrides": "all removed",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/performance"
+      },
+      "native_sha256": "a73022dfbfdbf4fd5db7e50ee9f9b0c7f9cde04522d612ca16ad4e4a987ae25a",
+      "runtime_error_lines": [],
+      "reports": {
+        "lod-valley-report.json": {
+          "path": "docs/testing/epic01-completion/ai/accepted-native/valley-lod-survey-high-lod-valley-report.json",
+          "sha256": "75c5fbfb8efa253f30e6b5ce60a8f5fb48932710aab0ce9ca13daa77ab0e2512"
+        }
+      }
+    }
+  ]
+}

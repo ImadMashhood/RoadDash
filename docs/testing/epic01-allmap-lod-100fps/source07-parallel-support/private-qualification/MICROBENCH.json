@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "actors_per_frame": 11,
+      "checksum": 4879367645750910420,
+      "frame_gain_claim": false,
+      "frames": 10,
+      "kernel": "Source06StageD",
+      "parallel_ns": 37012307,
+      "quiet_cpu": false,
+      "repeat": 0,
+      "scope": "support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics",
+      "serial_ns": 96095189,
+      "workers": 4
+    },
+    {
+      "actors_per_frame": 11,
+      "checksum": 4879367645750910420,
+      "frame_gain_claim": false,
+      "frames": 10,
+      "kernel": "Source06StageD",
+      "parallel_ns": 34122984,
+      "quiet_cpu": false,
+      "repeat": 1,
+      "scope": "support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics",
+      "serial_ns": 107215034,
+      "workers": 4
+    },
+    {
+      "actors_per_frame": 11,
+      "checksum": 4879367645750910420,
+      "frame_gain_claim": false,
+      "frames": 10,
+      "kernel": "Source06StageD",
+      "parallel_ns": 34903263,
+      "quiet_cpu": false,
+      "repeat": 2,
+      "scope": "support_heights including dispatch+sort; excludesTrack/metadata/ECS/render/physics",
+      "serial_ns": 100990103,
+      "workers": 4
+    }
+  ],
+  "serial_median_ns_per110heights": 100990103,
+  "parallel_median_ns_per110heights": 34903263,
+  "change_percent": -65.43892721844237,
+  "quiet_cpu": false,
+  "frame_gain_claim": false,
+  "scope": "height_batch only; includesdispatch/sort; precomputedactualSource06Dinputs; excludesTrack/metadata/ECS/physics/render"
+}

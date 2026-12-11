@@ -1,0 +1,34 @@
+LOAD_PROFILE {"elapsed_ms":0.00011,"event":"build_app_begin"}
+2026-12-10T18:57:48.780995Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/logs/performance-90127.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+LOAD_PROFILE {"duration_ms":396.84963600000003,"elapsed_ms":396.99296400000003,"span":"build_app"}
+LOAD_PROFILE {"duration_ms":40.665925,"elapsed_ms":543.1268299999999,"span":"metro_materials"}
+LOAD_PROFILE {"duration_ms":102.432935,"elapsed_ms":645.68008,"span":"metro_buildings"}
+LOAD_PROFILE {"duration_ms":19.255543,"elapsed_ms":665.068931,"span":"metro_surfaces"}
+LOAD_PROFILE {"duration_ms":186.903395,"elapsed_ms":852.105105,"span":"metro_fences_terrain"}
+LOAD_PROFILE {"duration_ms":19.417555,"elapsed_ms":871.644889,"span":"metro_paint"}
+LOAD_PROFILE {"duration_ms":630.432573,"elapsed_ms":1502.197437,"span":"metro_mesh_build"}
+LOAD_PROFILE {"duration_ms":563.831503,"elapsed_ms":2066.1470999999997,"span":"metro_collision"}
+LOAD_PROFILE {"duration_ms":506.149954,"elapsed_ms":2572.4075810000004,"span":"metro_details_grass"}
+LOAD_PROFILE {"duration_ms":2070.7971770000004,"elapsed_ms":2573.2571000000003,"span":"metro_geometry"}
+LOAD_PROFILE {"duration_ms":6.307136,"elapsed_ms":2652.1395390000002,"span":"metro_streetscape"}
+LOAD_PROFILE {"duration_ms":78.163695,"elapsed_ms":2652.265515,"span":"metro_farms_civic"}
+LOAD_PROFILE {"duration_ms":79.014136,"elapsed_ms":2652.359671,"span":"metro_world_details"}
+LOAD_PROFILE {"duration_ms":2166.108002,"elapsed_ms":2652.442526,"span":"metro_generation"}
+LOAD_PROFILE {"duration_ms":2252.185387,"elapsed_ms":2652.543745,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":3565.5685350000003,"event":"wait_facade_kit"}
+LOAD_PROFILE {"elapsed_ms":9502.70387,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":11887.396207,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11897.94148,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11908.668291,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11918.429978,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11928.518997,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11939.010338,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11949.46431,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":11960.641414,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":11981.988628,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":12010.946927,"event":"first_race_update"}
+ROADDASH_UNCAPPED_ACTUAL_WINDOW {"clock":{"active_ticks":181,"ticks":770},"gpu_profile_requested":"0","limitations":"Window present-mode setting verified; OS/driver presentation behavior and target100FPS require actual measured runs","override":{"other_preferences_identical":true,"path":null,"preferences_after":{"audio_muted":false,"comfort":{"anti_nausea":false,"deadzone":0.15000000596046448,"fov_degrees":75.0,"shake":0.5,"smoothing":10.0,"speed_fov":true,"speed_lines":false},"controller":{"brake":"LeftTrigger2","camera":"RightThumb","left":"DPadLeft","mute":"LeftThumb","nitro":"North","pause":"Start","punch_left":"West","punch_right":"East","restart":"Select","right":"DPadRight","start":"South","throttle":"RightTrigger2"},"fullscreen":false,"gear":{"helmet":"classic","suit":"player"},"imperial_speed":false,"keyboard":{"actions":{"brake":["KeyS","ArrowDown"],"camera":["KeyC"],"drop":["KeyQ"],"left":["KeyA","ArrowLeft"],"mute":["KeyM"],"nitro":["ShiftLeft","ShiftRight"],"pause":["Escape"],"pickup":["KeyE"],"punch_left":["KeyJ"],"punch_right":["KeyK"],"restart":["KeyR"],"right":["KeyD","ArrowRight"],"start":["Enter"],"throttle":["KeyW","ArrowUp"]},"schema_version":1},"master_volume":1.0,"mix":{"ambience":1.0,"effects":1.0,"engine":1.0},"rival_difficulty":"medium","schema_version":1,"shadows":true,"show_minimap":true,"show_standings":true,"static_menu":false,"voice":{"enabled":true,"microphone":false,"mode":"Activation","push_key":"KeyV","threshold":0.03500000014901161,"volume":1.0},"vsync":false,"window_size":"Automatic"},"preferences_before":{"audio_muted":false,"comfort":{"anti_nausea":false,"deadzone":0.15000000596046448,"fov_degrees":75.0,"shake":0.5,"smoothing":10.0,"speed_fov":true,"speed_lines":false},"controller":{"brake":"LeftTrigger2","camera":"RightThumb","left":"DPadLeft","mute":"LeftThumb","nitro":"North","pause":"Start","punch_left":"West","punch_right":"East","restart":"Select","right":"DPadRight","start":"South","throttle":"RightTrigger2"},"fullscreen":false,"gear":{"helmet":"classic","suit":"player"},"imperial_speed":false,"keyboard":{"actions":{"brake":["KeyS","ArrowDown"],"camera":["KeyC"],"drop":["KeyQ"],"left":["KeyA","ArrowLeft"],"mute":["KeyM"],"nitro":["ShiftLeft","ShiftRight"],"pause":["Escape"],"pickup":["KeyE"],"punch_left":["KeyJ"],"punch_right":["KeyK"],"restart":["KeyR"],"right":["KeyD","ArrowRight"],"start":["Enter"],"throttle":["KeyW","ArrowUp"]},"schema_version":1},"master_volume":1.0,"mix":{"ambience":1.0,"effects":1.0,"engine":1.0},"rival_difficulty":"medium","schema_version":1,"shadows":true,"show_minimap":true,"show_standings":true,"static_menu":false,"voice":{"enabled":true,"microphone":false,"mode":"Activation","push_key":"KeyV","threshold":0.03500000014901161,"volume":1.0},"vsync":true,"window_size":"Automatic"},"profile_persistence":false,"read_only":true,"scope":"In-memory uncapped benchmark presentation override only; original smoke/race/physics/input/quality"},"race":{"elapsed":0.01666666753590107,"phase":"Racing","place":15},"status":"ACTUAL_RACING_WINDOW_UNCAPPED","window":{"logical_height":900.0,"logical_width":1440.0,"mode":"Windowed","physical_height":900,"physical_width":1440,"present_mode":"AutoNoVsync","scale_factor":1.0}}
+Racer AI native race receipt: frames=1800 completed=false

@@ -1,0 +1,9 @@
+2026-12-04T01:27:22.330987Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/output/testing/epic01-world-b48-profile-diagnostic/performance/performance-2922891.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+2026-12-04T01:27:46.931547Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.
+2026-12-04T01:27:48.313266Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.
+2026-12-04T01:27:48.800942Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.
+2026-12-04T01:27:49.713314Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.
+2026-12-04T01:28:01.369936Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.

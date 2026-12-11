@@ -1,0 +1,22 @@
+{
+  "authority_ticks": null,
+  "authority_complete": null,
+  "survey_finished": false,
+  "recorded_frames": null,
+  "case": "recovery",
+  "track": "valley",
+  "synthetic_segment": false,
+  "segment_passed": null,
+  "binary_sha256": "3a657a8ecfe27fb969e7342cd0e9355b0727209c4828c95cafeecf89c2132e55",
+  "exit_code": 0,
+  "render_errors": false,
+  "completed": true,
+  "requested_frames": null,
+  "route": 0,
+  "timing_required": false,
+  "timing_complete": false,
+  "timing_proof": null,
+  "recorded_finished_ids": [],
+  "elapsed_seconds": 33.06316018104553,
+  "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "pair_id": 3544,
+    "update": 57,
+    "moving_shape": "Capsule",
+    "phase": "continuous_record",
+    "moving_root_c1_bits_match_sweep": true,
+    "moving_root_c2_bits_match_sweep": true,
+    "moving_root_q1_bits_match_sweep": true,
+    "moving_root_q2_bits_match_sweep": true,
+    "sweep_local_center_numeric_zero": true,
+    "target_current_equals_selected_pose": true,
+    "target_unrotated_identity": true,
+    "uncaptured_query_time_binding_fields": [
+      "parent.pos_wrt_parent exact identity",
+      "body local COM exact zero",
+      "body collider count1",
+      "fixed target current/next equality",
+      "hard CCD flag off"
+    ],
+    "binding_scope": "These uncaptured fields have creation/source evidence but are NOT claimed as direct per-query snapshots."
+  },
+  {
+    "pair_id": 2769,
+    "update": 45,
+    "moving_shape": "Cuboid",
+    "phase": "continuous_record",
+    "moving_root_c1_bits_match_sweep": true,
+    "moving_root_c2_bits_match_sweep": true,
+    "moving_root_q1_bits_match_sweep": true,
+    "moving_root_q2_bits_match_sweep": true,
+    "sweep_local_center_numeric_zero": true,
+    "target_current_equals_selected_pose": true,
+    "target_unrotated_identity": true,
+    "uncaptured_query_time_binding_fields": [
+      "parent.pos_wrt_parent exact identity",
+      "body local COM exact zero",
+      "body collider count1",
+      "fixed target current/next equality",
+      "hard CCD flag off"
+    ],
+    "binding_scope": "These uncaptured fields have creation/source evidence but are NOT claimed as direct per-query snapshots."
+  },
+  {
+    "pair_id": 2771,
+    "update": 45,
+    "moving_shape": "Cuboid",
+    "phase": "continuous_record",
+    "moving_root_c1_bits_match_sweep": true,
+    "moving_root_c2_bits_match_sweep": true,
+    "moving_root_q1_bits_match_sweep": true,
+    "moving_root_q2_bits_match_sweep": true,
+    "sweep_local_center_numeric_zero": true,
+    "target_current_equals_selected_pose": true,
+    "target_unrotated_identity": true,
+    "uncaptured_query_time_binding_fields": [
+      "parent.pos_wrt_parent exact identity",
+      "body local COM exact zero",
+      "body collider count1",
+      "fixed target current/next equality",
+      "hard CCD flag off"
+    ],
+    "binding_scope": "These uncaptured fields have creation/source evidence but are NOT claimed as direct per-query snapshots."
+  },
+  {
+    "pair_id": 4313,
+    "update": 68,
+    "moving_shape": "Cuboid",
+    "phase": "continuous_record",
+    "moving_root_c1_bits_match_sweep": true,
+    "moving_root_c2_bits_match_sweep": true,
+    "moving_root_q1_bits_match_sweep": true,
+    "moving_root_q2_bits_match_sweep": true,
+    "sweep_local_center_numeric_zero": true,
+    "target_current_equals_selected_pose": true,
+    "target_unrotated_identity": true,
+    "uncaptured_query_time_binding_fields": [
+      "parent.pos_wrt_parent exact identity",
+      "body local COM exact zero",
+      "body collider count1",
+      "fixed target current/next equality",
+      "hard CCD flag off"
+    ],
+    "binding_scope": "These uncaptured fields have creation/source evidence but are NOT claimed as direct per-query snapshots."
+  }
+]

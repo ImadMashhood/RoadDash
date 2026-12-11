@@ -1,0 +1,1878 @@
+{
+  "report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/animal-contact-pilot/current-c801-original16-attempt01-cow-hit120-baseline/animal-native-pilot.json",
+  "event_rows": 32,
+  "scope": "Group counts are counts of retained original event rows, NOT deduplicated physical collisions. Per-event collider/owner/membership/current typed provenance retained; no all-events inference from first pair.",
+  "rows": [
+    {
+      "original_event_index": 0,
+      "tick": 212,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885677,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.0999996662139893,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 1,
+      "tick": 213,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885680,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.116666316986084,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 2,
+      "tick": 215,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885682,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.1499996185302734,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 3,
+      "tick": 217,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.183332920074463,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 4,
+      "tick": 219,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885682,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.2166662216186523,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 5,
+      "tick": 246,
+      "source": "CollisionEvent",
+      "root1": 4294953675,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294953675,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294953675,
+          "logical_name": "Hills crossing cattle herd 0 member 13",
+          "logical_npc": {
+            "active": true,
+            "current_parts_contains_exact_body_root": false,
+            "current_parts_contains_exact_collider": false,
+            "elapsed": 0.0,
+            "kind": "Cow",
+            "parts_count": 0,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": false,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885686,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 1.66666579246521,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 6,
+      "tick": 476,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.500016689300537,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 7,
+      "tick": 476,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885686,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.500016689300537,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 8,
+      "tick": 476,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885678,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.500016689300537,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 9,
+      "tick": 476,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885683,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.500016689300537,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 10,
+      "tick": 477,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885685,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.516683578491211,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 11,
+      "tick": 488,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885682,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.700019359588623,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 12,
+      "tick": 488,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885681,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.700019359588623,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 13,
+      "tick": 489,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885679,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.716686248779297,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 14,
+      "tick": 489,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885680,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.716686248779297,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 15,
+      "tick": 492,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885686,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.766686916351318,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 16,
+      "tick": 493,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.783353805541992,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 17,
+      "tick": 494,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885686,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.800020694732666,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 18,
+      "tick": 494,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885685,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.800020694732666,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 19,
+      "tick": 495,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.81668758392334,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 20,
+      "tick": 495,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885685,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.81668758392334,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 21,
+      "tick": 498,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.866688251495361,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 22,
+      "tick": 499,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885677,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.883355140686035,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 23,
+      "tick": 499,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885683,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.883355140686035,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 24,
+      "tick": 499,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885684,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.883355140686035,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 25,
+      "tick": 500,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885683,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.900022029876709,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 26,
+      "tick": 502,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885680,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.933355808258057,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 27,
+      "tick": 503,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885680,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.9500226974487305,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 28,
+      "tick": 504,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885680,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.966689586639404,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 29,
+      "tick": 504,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885686,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 5.966689586639404,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 30,
+      "tick": 507,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294953688,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885682,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Ragdoll",
+            "owner": 4294953688,
+            "owner_debug": "13607v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294953688,
+          "logical_name": "Hills crossing cattle herd 0 member 12",
+          "logical_npc": {
+            "active": false,
+            "current_parts_contains_exact_body_root": true,
+            "current_parts_contains_exact_collider": true,
+            "elapsed": 6.016690254211426,
+            "kind": "Cow",
+            "parts_count": 10,
+            "retired_awaiting_clear": false
+          },
+          "logical_rider": null,
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "Dynamic",
+          "current_membership": true,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": false,
+      "actor_identity_unknown": false
+    },
+    {
+      "original_event_index": 31,
+      "tick": 542,
+      "source": "CollisionEvent",
+      "root1": 4294951913,
+      "root2": 4294951945,
+      "sides": [
+        {
+          "collider": 4294951913,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": null,
+          "logical_actor": 4294951913,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": null,
+          "collider_traffic_id": 17,
+          "logical_traffic_id": 17,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        },
+        {
+          "collider": 8589885804,
+          "metadata_schema": 1,
+          "metadata_phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+          "exact_generation_live": true,
+          "collider_owned_body": {
+            "kind": "Runner",
+            "owner": 4294951945,
+            "owner_debug": "15350v0",
+            "owner_generation_live": true
+          },
+          "logical_actor": 4294951945,
+          "logical_name": null,
+          "logical_npc": null,
+          "logical_rider": {
+            "id": 0,
+            "motion_velocity": [
+              7.6621503829956055,
+              0.0,
+              31.01365852355957
+            ],
+            "motion_velocity_finite": true,
+            "police": false,
+            "recovery_stage": "Mounting",
+            "speed": 0.0
+          },
+          "collider_traffic_id": null,
+          "logical_traffic_id": null,
+          "backend_body_type": "KinematicPositionBased",
+          "current_membership": null,
+          "unknown_actor": false
+        }
+      ],
+      "player0_typed_involvement": true,
+      "actor_identity_unknown": false
+    }
+  ],
+  "logical_pair_event_counts": [
+    {
+      "source": "CollisionEvent",
+      "logical_actor_pair": [
+        "4294953675",
+        "4294953688"
+      ],
+      "original_event_rows": 6
+    },
+    {
+      "source": "CollisionEvent",
+      "logical_actor_pair": [
+        "4294951913",
+        "4294953688"
+      ],
+      "original_event_rows": 25
+    },
+    {
+      "source": "CollisionEvent",
+      "logical_actor_pair": [
+        "4294951913",
+        "4294951945"
+      ],
+      "original_event_rows": 1
+    }
+  ],
+  "any_typed_player0": true,
+  "unknown_actor_rows": 0
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "label": "old3732",
+    "exact_ref": "3732f179c6885e848960d3a5424e08a34ad27650",
+    "archive_sha256": "cda1f132d888eaad5ddeaef3e8ca540556ab810c02e101ce00a729ef63726a38",
+    "archive_bytes": 9009643520,
+    "archive_reproduction": [
+      "git",
+      "archive",
+      "--format=tar",
+      "3732f179c6885e848960d3a5424e08a34ad27650"
+    ],
+    "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732",
+    "complete_git_tree_extracted": true,
+    "mutable_current_asset_shortcuts": false,
+    "overlays": [
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-forward-port-audit/common-visibility-only.patch",
+        "sha256": "e4f938ccf2ac2a391e5ef1259853f920e4d4b85c1261f5285a3ad97c9e2178af"
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-forward-port-audit/instrumentation/proposal-v3/old3732-probe.patch",
+        "sha256": "147197a1d1dcfeff5b5fd25ca118140da6c378e00ba5c4293e0060a75b027427"
+      }
+    ],
+    "tracked_paths_expected": 12509,
+    "tracked_paths_present": 12509,
+    "missing_paths": [],
+    "derived_extra_paths": [
+      "src/engine_pair_probe.rs"
+    ]
+  },
+  {
+    "label": "new9a",
+    "exact_ref": "9a6618ebdd414f4471daf14fd938f9c892ab8e11",
+    "archive_sha256": "098dcfa252e655f9f1b8da6870d8f805c4f4ebd01c915a603fade877d6bf6882",
+    "archive_bytes": 9010421760,
+    "archive_reproduction": [
+      "git",
+      "archive",
+      "--format=tar",
+      "9a6618ebdd414f4471daf14fd938f9c892ab8e11"
+    ],
+    "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a",
+    "complete_git_tree_extracted": true,
+    "mutable_current_asset_shortcuts": false,
+    "overlays": [
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-forward-port-audit/common-visibility-only.patch",
+        "sha256": "e4f938ccf2ac2a391e5ef1259853f920e4d4b85c1261f5285a3ad97c9e2178af"
+      },
+      {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-forward-port-audit/instrumentation/proposal-v3/new9a-probe.patch",
+        "sha256": "147197a1d1dcfeff5b5fd25ca118140da6c378e00ba5c4293e0060a75b027427"
+      }
+    ],
+    "tracked_paths_expected": 12577,
+    "tracked_paths_present": 12577,
+    "missing_paths": [],
+    "derived_extra_paths": [
+      "src/engine_pair_probe.rs"
+    ]
+  }
+]

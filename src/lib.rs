@@ -1,11 +1,15 @@
+mod shutdown;
+pub use shutdown::run_app;
 pub mod contact_telemetry;
 pub mod online;
 mod police;
 pub mod wildlife_survey;
 
+pub(crate) mod actors;
 pub mod ai_work;
 pub mod animation;
 pub mod atmosphere_survey;
+pub mod authority;
 pub mod biomechanics;
 pub mod combat;
 pub mod content;
@@ -31,6 +35,7 @@ pub mod offscreen_crash;
 pub mod original_crash;
 mod polish;
 pub mod props;
+pub mod quality;
 pub mod recovery;
 #[cfg(test)]
 mod recovery_hills_tests;
@@ -44,6 +49,7 @@ pub mod tangent_detail;
 pub mod track;
 pub mod ui;
 pub mod vehicle;
+pub mod vehicle_profiles;
 pub mod verification;
 pub mod world;
 pub mod world_gen;
@@ -168,6 +174,7 @@ pub fn build_app(smoke: bool) -> App {
         runtime::RoadAudioPlugin,
         diagnostics::RoadDiagnosticsPlugin,
     ));
+    quality::install(&mut app);
     polish::install(&mut app);
     crash_behavior::install_comparison(&mut app);
     #[cfg(feature = "debug_physics")]
@@ -178,7 +185,31 @@ pub fn build_app(smoke: bool) -> App {
             .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
                 std::time::Duration::from_secs_f64(1.0 / 60.0),
             ));
-        if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
+        if std::env::var("ROADDASH_VERIFY_EXTREME_LANDING").as_deref() == Ok("1")
+            && std::env::args().any(|arg| arg == "--smoke-test")
+        {
+            verification::landing::install(&mut app);
+        } else if std::env::var("ROADDASH_ENCOUNTER_SURVEY").as_deref() == Ok("1")
+            && std::env::args().any(|arg| arg == "--smoke-test")
+        {
+            verification::hills_encounters::install(&mut app);
+        } else if std::env::args().any(|arg| arg == "--smoke-test")
+            && std::env::var_os("ROADDASH_NATIVE_ACCEPTANCE").is_some()
+        {
+            match std::env::var("ROADDASH_NATIVE_ACCEPTANCE").as_deref() {
+                Ok(case) if case.starts_with("animal-") => {
+                    verification::animal_contacts::install(&mut app)
+                }
+                Ok(case) if case.starts_with("human-") => {
+                    verification::actor_contacts::install(&mut app)
+                }
+                Ok(case) if case.starts_with("health-") => {
+                    verification::race_health::install(&mut app)
+                }
+                Ok("verge-escape") => game::verge_acceptance::install(&mut app),
+                _ => game::native_acceptance::install(&mut app),
+            }
+        } else if std::env::var_os("ROADDASH_POLISH_CAPTURE").is_some()
             || std::env::args().any(|a| a == "--polish-survey")
         {
             polish::survey::install(&mut app);
@@ -186,6 +217,9 @@ pub fn build_app(smoke: bool) -> App {
             app.add_systems(Update, verification::movement::review.after(ui::update_ui));
         } else if std::env::args().any(|a| a == "--racer-ai-survey") {
             game::racer_ai_survey::install(&mut app);
+            if std::env::var("ROADDASH_TRAFFIC_ARRIVAL_OBSERVE").as_deref() == Ok("1") {
+                verification::traffic_arrival::install(&mut app);
+            }
         } else if std::env::args().any(|a| a == "--civilian-survey") {
             game::civilian_survey::install(&mut app);
         } else if std::env::args().any(|a| a == "--traffic-stall-survey") {

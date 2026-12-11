@@ -1,5 +1,24 @@
 //! Predictive traffic intent in a rider's road-relative frame. No collision exemptions.
 //! Metres, seconds, and signed forward speeds; bounds describe the usable physical corridor.
+/// Pure preliminary traffic/queue forecast. The client may defer this work when
+/// an existing plan has already passed the complete safety validation.
+pub fn preliminary_forecast(
+    input: Request,
+    cars: &[Car],
+    riders: &[Car],
+    local_horizon: Option<f32>,
+    queue_pace: f32,
+    launching: bool,
+) -> (Plan, bool, bool) {
+    let plan = Memory::default().plan_local(input, cars, local_horizon, |_, _| true);
+    let queue = riders.iter().any(|other| {
+        slow_queue_ahead(input.lane, queue_pace, *other)
+            || (!launching && leader_blocks_line(input, *other, local_horizon))
+    });
+    let line_clear = retained_plan(input, plan, riders, local_horizon).is_some();
+    (plan, queue, line_clear)
+}
+
 /// Road-space proxy for a car or an upright rider occupying a traffic escape.
 #[derive(Clone, Copy, Debug)]
 pub struct Car {
@@ -58,10 +77,28 @@ pub fn local_flow_horizon(speed: f32) -> f32 {
 }
 
 // Conservative lane-change envelope: allow steering to unwind before lateral travel.
+const LANE_UNWIND_SECONDS: f32 = 0.4;
 pub fn lane_at(from: f32, to: f32, speed: f32, t: f32) -> f32 {
     let rate = 0.65 * (speed / 4.).clamp(0.05, 1.);
-    from + (to - from) * (1.0 - (-rate * (t - 0.4).max(0.0)).exp())
+    from + (to - from) * (1.0 - (-rate * (t - LANE_UNWIND_SECONDS).max(0.0)).exp())
 }
+
+/// Observe existing lateral momentum through the same unwind interval before
+/// converging to the same requested line. Adapters check this path alongside
+/// lane_at: a fresh goal cannot pretend current sideways motion is already zero.
+pub fn lane_at_with_velocity(from: f32, to: f32, speed: f32, lateral_speed: f32, t: f32) -> f32 {
+    let drifting_origin = from + lateral_speed * t.clamp(0., LANE_UNWIND_SECONDS);
+    lane_at(drifting_origin, to, speed, t)
+}
+/// Static admission checks both the shared planned curve and the current-motion
+/// unwind path. Neither path changes the controller or its requested goal.
+pub fn static_lanes(from: f32, to: f32, speed: f32, lateral_speed: f32, t: f32) -> [f32; 2] {
+    [
+        lane_at(from, to, speed, t),
+        lane_at_with_velocity(from, to, speed, lateral_speed, t),
+    ]
+}
+
 fn clear(from: f32, to: f32, speed: f32, car: Car, horizon: f32) -> bool {
     clear_with_padding(from, to, speed, car, horizon, 1.3)
 }
@@ -230,6 +267,16 @@ pub fn rider_forward_speed(speed: f32) -> f32 {
 /// before another forward pass can be planned. The adapter must independently
 /// sweep the rear before using its bounded reverse controller.
 pub fn queue_launch_deficit(lane: f32, rider: Car) -> f32 {
+    if (0. ..0.65).contains(&rider.speed) {
+        queue_reposition_deficit(lane, rider)
+    } else {
+        0.
+    }
+}
+/// An already admitted reposition keeps its physical spacing goal while its
+/// leader also backs. That moving leader cannot admit a new reverse pulse,
+/// but must not prematurely end an existing pulse and block the whole queue.
+pub fn queue_reposition_deficit(lane: f32, rider: Car) -> f32 {
     if rider.gap > 0. && rider.speed < 0.65 && (rider.lane - lane).abs() < rider.half_width + 1.3 {
         (rider.half_length + 3.55 + 7. - rider.gap).max(0.)
     } else {
@@ -307,15 +354,107 @@ fn traffic_line_clear(
     cars: &[Car],
     local_horizon: Option<f32>,
 ) -> bool {
+    traffic_line_clear_policy(from, to, speed, pace, cars, local_horizon, None)
+}
+
+// A deliberate moving bike encounter uses the actual bike footprint plus a
+// margin, not the wider ordinary traffic comfort envelope. It still checks the
+// entire longitudinal/lateral forecast; collision bodies are never excluded.
+fn clear_policy(
+    from: f32,
+    to: f32,
+    speed: f32,
+    car: Car,
+    horizon: f32,
+    local: bool,
+    encounter: bool,
+) -> bool {
+    if encounter {
+        // 0.38 m own chassis half-width + 0.27 m clearance. The other bike's
+        // measured half-width remains part of clear_with_padding's envelope.
+        clear_with_padding(from, to, speed, car, horizon, 0.65)
+    } else {
+        clear_local(from, to, speed, car, horizon, local)
+    }
+}
+fn traffic_line_clear_policy(
+    from: f32,
+    to: f32,
+    speed: f32,
+    pace: f32,
+    cars: &[Car],
+    local_horizon: Option<f32>,
+    encounter: Option<usize>,
+) -> bool {
     let current = speed.max(1.);
     let pace = pace.max(1.);
-    cars.iter().all(|car| {
+    cars.iter().enumerate().all(|(index, car)| {
         let horizon = forecast_horizon(speed, *car, local_horizon);
         let local = local_horizon.is_some();
-        clear_local(from, to, pace, *car, horizon, local)
-            && (pace == current || clear_local(from, to, current, *car, horizon, local))
-            && ((to - from).abs() <= 0.5 || clear_local(to, to, pace, *car, horizon, local))
+        let selected = encounter == Some(index);
+        clear_policy(from, to, pace, *car, horizon, local, selected)
+            && (pace == current || clear_policy(from, to, current, *car, horizon, local, selected))
+            && ((to - from).abs() <= 0.5
+                || clear_policy(to, to, pace, *car, horizon, local, selected))
     })
+}
+
+/// Follow a selected moving bike's current encounter line without inheriting a
+/// previous traffic pass endpoint. Every candidate retains static sweeps and
+/// predictive clearance against the selected bike and all other obstacles.
+/// Only an upright, close, same-direction bike supplied by the adapter can use
+/// footprint spacing; stopped/oncoming/fast-closing/non-bike proxies stay wide.
+pub fn plan_encounter(
+    input: Request,
+    cars: &[Car],
+    selected: usize,
+    local_horizon: Option<f32>,
+    ordered: bool,
+    drivable: impl Fn(f32, f32) -> bool,
+) -> Plan {
+    let encounter = moving_encounter(input, cars, selected);
+    Memory::default().plan_local_policy(input, cars, local_horizon, ordered, encounter, drivable)
+}
+
+/// Revalidate an encounter plan with current geometry and current eligibility.
+/// Losing moving-bike eligibility immediately restores ordinary margins.
+pub fn retained_encounter_plan(
+    input: Request,
+    mut plan: Plan,
+    cars: &[Car],
+    selected: usize,
+    local_horizon: Option<f32>,
+) -> Option<Plan> {
+    let Some(selected) = moving_encounter(input, cars, selected) else {
+        return retained_plan(input, plan, cars, local_horizon);
+    };
+    if !(input.bounds.0..=input.bounds.1).contains(&plan.lane) {
+        return None;
+    }
+    plan.speed = plan.speed.min(input.cruise);
+    traffic_line_clear_policy(
+        input.lane,
+        plan.lane,
+        input.speed,
+        plan.speed,
+        cars,
+        local_horizon,
+        Some(selected),
+    )
+    .then_some(plan)
+}
+
+fn moving_encounter(input: Request, cars: &[Car], selected: usize) -> Option<usize> {
+    cars.get(selected)
+        .filter(|car| {
+            input.speed >= 12.
+                && car.speed >= 12.
+                && (input.speed - car.speed).abs() <= 6.
+                && car.gap.abs() <= 40.
+                && car.half_width <= 0.5
+                && car.half_length <= 1.3
+        })
+        .map(|_| selected)
 }
 
 /// Fixed-tick passing commitment. Safety is re-evaluated every tick; memory never
@@ -422,6 +561,45 @@ impl Memory {
     pub fn active(&self) -> bool {
         self.pass.is_some()
     }
+    /// Preserve this rider's own requested race line beside one observed
+    /// incoming moving-bike encounter. The caller supplies an actual opponent
+    /// targeting this rider; no pursuit, line or pace is assigned to the victim.
+    pub fn plan_incoming_encounter(
+        &mut self,
+        input: Request,
+        cars: &[Car],
+        selected: usize,
+        local_horizon: Option<f32>,
+        ordered: bool,
+        drivable: impl Fn(f32, f32) -> bool,
+    ) -> Plan {
+        let encounter = moving_encounter(input, cars, selected);
+        if encounter.is_some()
+            && (input.bounds.0..=input.bounds.1).contains(&input.desired)
+            && traffic_line_clear_policy(
+                input.lane,
+                input.desired,
+                input.speed,
+                input.cruise.max(input.speed),
+                cars,
+                local_horizon,
+                encounter,
+            )
+            && drivable(input.desired, input.cruise.max(input.speed))
+        {
+            // A comfort-only pass must not force the victim to keep moving
+            // away from a physically clear pair. Every real queue, oncoming
+            // body and static obstruction still vetoes this return to intent.
+            self.pass = None;
+            return Plan {
+                lane: input.desired,
+                speed: input.cruise,
+                avoiding: false,
+            };
+        }
+        self.plan_local_policy(input, cars, local_horizon, ordered, encounter, drivable)
+    }
+
     pub fn plan(
         &mut self,
         input: Request,
@@ -452,6 +630,18 @@ impl Memory {
         cars: &[Car],
         local_horizon: Option<f32>,
         ordered: bool,
+        drivable: impl Fn(f32, f32) -> bool,
+    ) -> Plan {
+        self.plan_local_policy(input, cars, local_horizon, ordered, None, drivable)
+    }
+
+    fn plan_local_policy(
+        &mut self,
+        input: Request,
+        cars: &[Car],
+        local_horizon: Option<f32>,
+        ordered: bool,
+        encounter: Option<usize>,
         drivable: impl Fn(f32, f32) -> bool,
     ) -> Plan {
         let Request {
@@ -488,7 +678,9 @@ impl Memory {
         }
         let requested = self.pass.map_or(desired, |(held, _)| held);
         let horizon = |car| forecast_horizon(speed, car, local_horizon);
-        let safe = |to, pace| traffic_line_clear(lane, to, speed, pace, cars, local_horizon);
+        let safe = |to, pace| {
+            traffic_line_clear_policy(lane, to, speed, pace, cars, local_horizon, encounter)
+        };
         // Evaluate intended acceleration too: a matched-speed follower otherwise
         // sees no hazard, accelerates into its leader, brakes, and repeats forever.
         let pace = cruise.max(speed).max(1.);
@@ -555,8 +747,19 @@ impl Memory {
                             // Do not settle into a nearby blocked line, but
                             // do not let distant full-cruise speculation veto
                             // a lateral walking-speed escape that is replanned.
-                            .filter(|c| (to - lane).abs() <= 0.5 || c.gap.abs() < 60.)
-                            .all(|c| clear(*to, *to, pace, *c, horizon(*c))))
+                            .enumerate()
+                            .filter(|(_, c)| (to - lane).abs() <= 0.5 || c.gap.abs() < 60.)
+                            .all(|(index, c)| {
+                                clear_policy(
+                                    *to,
+                                    *to,
+                                    pace,
+                                    *c,
+                                    horizon(*c),
+                                    false,
+                                    encounter == Some(index),
+                                )
+                            }))
                     && drivable(*to, trial)
             };
             let goal = if ordered {
@@ -578,10 +781,25 @@ impl Memory {
             }
         }
         let mut limit = cruise;
-        for car in cars {
+        for (index, car) in cars.iter().enumerate() {
             if car.gap < -(car.half_length + 3.55)
-                || (clear(lane, lane, pace, *car, horizon(*car))
-                    && clear(lane, lane, speed.max(1.), *car, horizon(*car)))
+                || (clear_policy(
+                    lane,
+                    lane,
+                    pace,
+                    *car,
+                    horizon(*car),
+                    false,
+                    encounter == Some(index),
+                ) && clear_policy(
+                    lane,
+                    lane,
+                    speed.max(1.),
+                    *car,
+                    horizon(*car),
+                    false,
+                    encounter == Some(index),
+                ))
             {
                 continue;
             }
@@ -590,9 +808,17 @@ impl Memory {
             // convergence at walking pace when a slow queue temporarily seals
             // every passing candidate; otherwise that queue can never reopen.
             let maneuver_room = if car.speed.abs() < 4. { 7. } else { 0. };
-            let gap = (car.gap - car.half_length - 3.55 - speed * 0.5 - maneuver_room).max(0.);
+            // Preserve a deficient headway as negative error: matching a moving
+            // leader cannot restore separation that has already been consumed.
+            let deficit = car.gap - car.half_length - 3.55 - speed * 0.5 - maneuver_room;
+            let padding = if encounter == Some(index) { 0.65 } else { 1.3 };
+            // Current following headway applies to an occupied forward line.
+            // A future crossing or rear conflict still retains the existing
+            // matching limit and every predictive clearance check above.
+            let following = car.gap >= 0. && (car.lane - lane).abs() < car.half_width + padding;
+            let gap = if following { deficit } else { deficit.max(0.) };
             let leader = car.speed.max(0.);
-            limit = limit.min((leader * leader + 12. * gap).sqrt());
+            limit = limit.min((leader * leader + 12. * gap).max(0.).sqrt());
             if car.speed < 0. {
                 limit = 0.;
             }
@@ -624,6 +850,109 @@ mod tests {
             half_length: 1.95,
         }
     }
+    #[test]
+    fn future_crossing_and_rear_conflicts_do_not_invent_current_following_headway() {
+        let input = Request {
+            lane: 0.,
+            speed: 40.,
+            desired: 0.,
+            cruise: 40.,
+            bounds: (0., 0.),
+        };
+        let bike = Car {
+            gap: 0.7944336,
+            lane: 4.7462645,
+            speed: 39.242836,
+            lateral_speed: -3.,
+            lateral_goal: Some(0.),
+            half_width: 0.36,
+            half_length: 1.05,
+        };
+        for conflict in [
+            bike,
+            Car {
+                gap: -1.,
+                lane: 0.,
+                lateral_speed: 0.,
+                ..bike
+            },
+        ] {
+            let plan = Memory::default().plan_local(input, &[conflict], Some(4.), |_, _| true);
+            assert!(
+                plan.avoiding,
+                "the real future/rear conflict must remain observed"
+            );
+            assert_eq!(plan.lane, input.lane);
+            assert_eq!(
+                plan.speed, conflict.speed,
+                "a crossing or rear conflict has no current forward following deficit"
+            );
+        }
+    }
+    #[test]
+    fn deficient_moving_semitrailer_headway_opens_separation_instead_of_matching_speed() {
+        // Native Hills queue tick1080: root gap14.470703m, rider17.771713m/s,
+        // semi17.733395m/s. Compound bounds measured at first overlap tick1099
+        // were z[-13.429672,3.5], not a short passenger-car proxy. These are
+        // observations at named ticks, not an exact historical-state replay.
+        let rear = -13.429672;
+        let front = 3.5;
+        let leader = Car {
+            gap: 14.470703 + (rear + front) * 0.5,
+            lane: -1.5,
+            speed: 17.733395,
+            lateral_speed: 0.,
+            lateral_goal: None,
+            half_width: 1.48,
+            half_length: (front - rear) * 0.5,
+        };
+        let input = Request {
+            lane: -1.2830199,
+            speed: 17.771713,
+            desired: -1.2830199,
+            cruise: 30.,
+            bounds: (-1.2830199, -1.2830199),
+        };
+        let plan = Memory::default().plan_local(
+            input,
+            &[leader],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert!(plan.avoiding);
+        assert_eq!(plan.lane, input.lane);
+        assert!(
+            plan.speed < leader.speed,
+            "a deficient gap needs relative separation, not matched speed"
+        );
+        assert!(
+            plan.speed > 12. && plan.speed < 14.,
+            "preserve the existing stopping coefficient, not an arbitrary full stop"
+        );
+        let stopped = Car {
+            speed: 0.,
+            ..leader
+        };
+        let stopped_plan = Memory::default().plan_local(
+            input,
+            &[stopped],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert_eq!(stopped_plan.speed, 0.);
+        let clear = Car {
+            gap: 100.,
+            ..leader
+        };
+        let clear_plan = Memory::default().plan_local(
+            input,
+            &[clear],
+            Some(local_flow_horizon(input.speed)),
+            |_, _| true,
+        );
+        assert_eq!(clear_plan.speed, input.cruise);
+    }
+
     #[test]
     fn retained_plan_reacts_to_a_new_crossing_between_full_searches() {
         let input = Request {
@@ -1051,11 +1380,51 @@ mod tests {
             Car { gap: 11.6, ..rider },
             Car { speed: 2., ..rider },
             Car {
+                speed: -2.5,
+                ..rider
+            },
+            Car {
+                speed: -0.59813726,
+                ..rider
+            },
+            Car {
                 lane: -2.35,
                 ..rider
             },
         ] {
             assert!(queue_launch_deficit(1., other) <= 0.5, "{other:?}");
+        }
+    }
+    #[test]
+    fn active_queue_reposition_keeps_its_goal_when_the_leader_backs() {
+        // Actual14.033s transition: a6.623m gap still needs space, although
+        // the leader's-1.094m/s motion cannot admit a NEW reverse pulse.
+        let leader = Car {
+            gap: 6.6226807,
+            lane: 1.0016325,
+            speed: -1.0936843,
+            half_width: 0.36,
+            half_length: 1.05,
+            ..car(0., 0., 0.)
+        };
+        assert_eq!(queue_launch_deficit(1., leader), 0.);
+        assert!(queue_reposition_deficit(1., leader) > 4.9);
+        for cleared in [
+            Car {
+                gap: 11.6,
+                ..leader
+            },
+            Car { gap: -1., ..leader },
+            Car {
+                speed: 2.,
+                ..leader
+            },
+            Car {
+                lane: -2.35,
+                ..leader
+            },
+        ] {
+            assert!(queue_reposition_deficit(1., cleared) <= 0.5);
         }
     }
     #[test]
@@ -1494,6 +1863,262 @@ mod inbound_tests {
         assert!(
             yielded.speed < input.speed && yielded.lane > -1.4,
             "{yielded:?}"
+        );
+    }
+}
+
+#[cfg(test)]
+mod encounter_tests {
+    use super::*;
+    fn input() -> Request {
+        Request {
+            lane: 0.,
+            speed: 35.,
+            desired: 0.95,
+            cruise: 35.,
+            bounds: (-4., 4.),
+        }
+    }
+    fn bike() -> Car {
+        Car {
+            gap: 0.,
+            lane: 2.,
+            speed: 35.,
+            lateral_speed: 0.,
+            lateral_goal: None,
+            half_width: 0.36,
+            half_length: 1.05,
+        }
+    }
+    #[test]
+    fn intentional_moving_encounter_keeps_actual_chassis_clearance() {
+        let target = bike();
+        let encounter = plan_encounter(input(), &[target], 0, Some(4.), true, |_, _| true);
+        assert_eq!(encounter.lane, input().desired);
+        assert_eq!(encounter.speed, 35.);
+        assert!((target.lane - encounter.lane).abs() > 0.36 + 0.38 + 0.27);
+        let ordinary = Memory::default().plan_local(input(), &[target], Some(4.), |_, _| true);
+        assert_ne!(
+            ordinary.lane,
+            input().desired,
+            "ordinary comfort margin must remain unchanged"
+        );
+
+        // A live target can move its endpoint without inheriting the first
+        // passing destination. This does not erase normal traffic pass memory.
+        let moved = Car { lane: 3., ..target };
+        let moved_input = Request {
+            desired: 1.95,
+            ..input()
+        };
+        let follow = plan_encounter(moved_input, &[moved], 0, Some(4.), true, |_, _| true);
+        assert_eq!(follow.lane, moved_input.desired);
+    }
+    #[test]
+    fn encounter_never_grants_footprint_spacing_to_stopped_oncoming_or_fast_closing_bodies() {
+        for target in [
+            Car {
+                speed: 0.,
+                ..bike()
+            },
+            Car {
+                speed: -35.,
+                ..bike()
+            },
+            Car {
+                speed: 20.,
+                ..bike()
+            },
+            Car {
+                half_width: 0.95,
+                ..bike()
+            },
+        ] {
+            let actual = plan_encounter(input(), &[target], 0, Some(4.), true, |_, _| true);
+            let ordinary = Memory::default().plan_local(input(), &[target], Some(4.), |_, _| true);
+            assert_eq!((actual.lane, actual.speed), (ordinary.lane, ordinary.speed));
+        }
+    }
+    #[test]
+    fn encounter_checks_selected_bike_crossing_motion_static_walls_and_other_traffic() {
+        let target = bike();
+        // Requesting a body-overlapping line remains forbidden.
+        let overlaps = Request {
+            desired: 1.5,
+            ..input()
+        };
+        let rejected = plan_encounter(overlaps, &[target], 0, Some(4.), true, |_, _| true);
+        assert_ne!(rejected.lane, overlaps.desired);
+        let crossing = Car {
+            lateral_speed: -1.,
+            ..target
+        };
+        let blocked = plan_encounter(input(), &[crossing], 0, Some(4.), true, |_, _| true);
+        assert_ne!(blocked.lane, input().desired);
+        let car = Car {
+            lane: input().desired,
+            speed: 0.,
+            half_width: 0.95,
+            half_length: 1.95,
+            gap: 40.,
+            ..target
+        };
+        let traffic = plan_encounter(input(), &[target, car], 0, Some(4.), true, |_, _| true);
+        assert!(traffic.lane != input().desired || traffic.speed < input().cruise);
+        let wall = plan_encounter(input(), &[target], 0, Some(4.), true, |lane, _| {
+            (lane - input().desired).abs() > 0.01
+        });
+        assert_ne!(wall.lane, input().desired);
+    }
+    #[test]
+    fn incoming_pair_preserves_existing_race_intent_without_forcing_a_fight_or_pace() {
+        let requested = Request {
+            desired: 0.,
+            cruise: 40.,
+            ..input()
+        };
+        let attacker = Car {
+            lane: 1.05,
+            ..bike()
+        };
+        let mut victim = Memory::default();
+        let comfort = victim.plan_local(requested, &[attacker], Some(4.), |_, _| true);
+        assert!(
+            comfort.avoiding && comfort.speed < requested.cruise,
+            "{comfort:?}"
+        );
+        let incoming =
+            victim.plan_incoming_encounter(requested, &[attacker], 0, Some(4.), true, |_, _| true);
+        assert_eq!(incoming.lane, requested.desired);
+        assert_eq!(incoming.speed, requested.cruise);
+        assert!(!victim.active());
+        assert!(attacker.lane - incoming.lane > attacker.half_width + 0.38 + 0.27);
+
+        let stopped_car = Car {
+            gap: 40.,
+            lane: 0.,
+            speed: 0.,
+            half_width: 0.95,
+            half_length: 1.95,
+            ..bike()
+        };
+        let traffic = victim.plan_incoming_encounter(
+            requested,
+            &[attacker, stopped_car],
+            0,
+            Some(4.),
+            true,
+            |_, _| true,
+        );
+        assert!(traffic.lane != requested.desired || traffic.speed < requested.cruise);
+        let wall =
+            victim.plan_incoming_encounter(requested, &[attacker], 0, Some(4.), true, |lane, _| {
+                lane.abs() > 0.01
+            });
+        assert_ne!(wall.lane, requested.desired);
+
+        for speed in [0., -35., 20.] {
+            let other = Car { speed, ..attacker };
+            let ordinary = Memory::default().plan_local(requested, &[other], Some(4.), |_, _| true);
+            let rejected = Memory::default().plan_incoming_encounter(
+                requested,
+                &[other],
+                0,
+                Some(4.),
+                true,
+                |_, _| true,
+            );
+            assert_eq!(
+                (rejected.lane, rejected.speed),
+                (ordinary.lane, ordinary.speed)
+            );
+        }
+    }
+    #[test]
+    fn clear_road_handoff_checks_an_alongside_rider_after_combat() {
+        let request = Request {
+            lane: 1.26,
+            desired: -1.36,
+            speed: 43.,
+            cruise: 57.,
+            bounds: (-8., 8.),
+        };
+        let alongside = Car {
+            gap: -0.7,
+            lane: 0.1,
+            speed: 43.,
+            lateral_speed: 0.,
+            half_width: 0.36,
+            half_length: 1.05,
+            lateral_goal: None,
+        };
+        let preview = Memory::default().plan_local(request, &[], Some(4.), |_, _| true);
+        assert!(!preview.avoiding);
+        assert!(retained_plan(request, preview, &[alongside], Some(4.)).is_none());
+    }
+    #[test]
+    fn held_encounter_rechecks_live_motion_and_restores_ordinary_margins() {
+        let target = bike();
+        let plan = plan_encounter(input(), &[target], 0, Some(4.), true, |_, _| true);
+        assert!(retained_encounter_plan(input(), plan, &[target], 0, Some(4.)).is_some());
+        let crossing = Car {
+            lateral_speed: -1.,
+            ..target
+        };
+        assert!(retained_encounter_plan(input(), plan, &[crossing], 0, Some(4.)).is_none());
+        let stopped = Car {
+            speed: 0.,
+            ..target
+        };
+        assert_eq!(
+            retained_encounter_plan(input(), plan, &[stopped], 0, Some(4.)).is_some(),
+            retained_plan(input(), plan, &[stopped], Some(4.)).is_some()
+        );
+    }
+    #[test]
+    fn ordinary_rider_endpoint_prevents_an_infinite_cross_road_prediction() {
+        let request = Request {
+            lane: -0.7,
+            desired: -1.36,
+            speed: 34.,
+            cruise: 54.,
+            bounds: (-8.85, 8.85),
+        };
+        let rider = Car {
+            gap: 0.12,
+            lane: -6.1,
+            speed: 34.6,
+            lateral_speed: 1.8,
+            lateral_goal: Some(-2.72),
+            half_width: 0.36,
+            half_length: 1.05,
+        };
+        let bounded = Memory::default().plan_local(request, &[rider], Some(4.4), |_, _| true);
+        let unbounded = Memory::default().plan_local(
+            request,
+            &[Car {
+                lateral_goal: None,
+                ..rider
+            }],
+            Some(4.4),
+            |_, _| true,
+        );
+        assert!(unbounded.lane > 4., "{unbounded:?}");
+        assert!(bounded.lane.abs() < 2., "{bounded:?}");
+        assert!(retained_plan(request, bounded, &[rider], Some(4.4)).is_some());
+        // A destination changed behind measured motion cannot erase that
+        // motion while the physical controller unwinds toward the new goal.
+        let moving_away = Car {
+            lateral_goal: Some(-7.),
+            ..rider
+        };
+        assert_eq!(
+            moving_away.lane_at(4.),
+            Car {
+                lateral_goal: None,
+                ..rider
+            }
+            .lane_at(4.)
         );
     }
 }

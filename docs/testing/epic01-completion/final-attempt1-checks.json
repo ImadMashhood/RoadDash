@@ -1,0 +1,116 @@
+[
+  {
+    "name": "fmt-final",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.502
+  },
+  {
+    "name": "clippy-default-final",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 16.925
+  },
+  {
+    "name": "clippy-offline-final",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 17.033
+  },
+  {
+    "name": "check-offline-debug-final",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,devtools,debug_physics,parallel_physics"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 12.771
+  },
+  {
+    "name": "check-netplay-serial-final",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,netplay"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 12.464
+  },
+  {
+    "name": "check-default-debug-final",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--features",
+      "debug_physics"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 13.015
+  },
+  {
+    "name": "workspace-tests-final",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "duration_seconds": 230.758
+  },
+  {
+    "name": "simulated-soak-final",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "ten_minute_aggressive",
+      "--",
+      "--ignored",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "duration_seconds": null,
+    "note": "Completed cargo child; status collected from procfs while coordinator held its own follow-on build driver."
+  }
+]

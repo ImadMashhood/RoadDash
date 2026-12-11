@@ -1,0 +1,101 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 14s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-16177445c288376c)
+
+running 1 test
+ACTOR_PREFLIGHT original=Vec3(-542.74, 3.25879, 1064.213) projected_path_first=Transform { translation: Vec3(-542.74, 3.25879, 1064.213), rotation: Quat(-0.009714169, -0.15882424, -0.0015627585, 0.98725784), scale: Vec3(1.0, 1.0, 1.0) } projection=(1200.0, 0.0, 0.0)
+ACTOR_PREFLIGHT_COLD_GARAGE {
+  "Err": [
+    "unsupported authored footprint sample 0/-0.36/-1.05",
+    [
+      {
+        "acceptance_ray": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "ground_only": true,
+          "maximum_toi": 1.35,
+          "origin": [
+            -542.7470092773438,
+            4.1379547119140625,
+            1063.08642578125
+          ],
+          "result": null
+        },
+        "backend_collider_count": 2707,
+        "backend_ground_count": 1079,
+        "backend_parent_ground_count": 1079,
+        "diagnostic_only_probes": {
+          "long_ground_down_128": null,
+          "long_ground_up_128": null,
+          "long_unfiltered_down_128": null,
+          "short_unfiltered_down_1_35": null
+        },
+        "ecs_ground_count": 1079,
+        "failed_preflight": "unsupported authored footprint",
+        "foot": [
+          -542.7525634765625,
+          3.238128900527954,
+          1063.103271484375
+        ],
+        "limits": "Bounded diagnosis before setup/start is armed. These extra probes never admit a pose, replace support, relocate the candidate, or change the unchanged 1.35m acceptance/filter/normal limits.",
+        "original_1200_centerline": [
+          -542.739990234375,
+          3.2587900161743164,
+          1064.2130126953125
+        ],
+        "original_1200_rotation": [
+          -0.009714169427752495,
+          -0.15882423520088196,
+          -0.0015627584652975202,
+          0.9872578382492065
+        ],
+        "path_first_pose": {
+          "rotation_xyzw": [
+            -0.009714169427752495,
+            -0.15882423520088196,
+            -0.0015627584652975202,
+            0.9872578382492065
+          ],
+          "translation": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ]
+        },
+        "projected_1200_centerline": {
+          "distance": 0.0,
+          "lane": 0.0,
+          "resampled": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ],
+          "station": 1200.0
+        },
+        "proposed_pose": {
+          "rotation_xyzw": [
+            -0.009714169427752495,
+            -0.15882423520088196,
+            -0.0015627584652975202,
+            0.9872578382492065
+          ],
+          "translation": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ]
+        },
+        "sample": 0,
+        "terrain_at_foot": 1.2450131177902222
+      }
+    ]
+  ]
+}
+ACTOR_PREFLIGHT_COLD_AFTER_NORMAL_CLOCK_GATE Ok([Object {"corner": Array [Number(-0.36000001430511475), Number(-1.0499999523162842)], "normal": Array [Number(0.00634252093732357), Number(0.9998002052307129), Number(-0.018957404419779778)], "point": Array [Number(-542.7470092773438), Number(3.2629494667053223), Number(1063.08642578125)], "sample": Number(0), "support": Number(4294967139)}, Object {"corner": Array [Number(-0.36000001430511475), Number(1.0499999523162842)], "normal": Array [Number(0.006090712733566761), Number(0.9998095035552979), Number(-0.018543416634202003)], "point": Array [Number(-543.405517578125), Number(3.304129123687744), Number(1065.080078125)], "sample": Number(0), "support": Number(4294967139)}, Object {"corner": Array [Number(0.36000001430511475), Number(-1.0499999523162842)], "normal": Array [Number(0.00634252093732357), Number(0.9998002052307129), Number(-0.018957404419779778)], "point": Array [Number(-542.0633544921875), Number(3.262894630432129), Number(1063.312255859375)], "sample": Number(0), "support": Number(4294967139)}, Object {"corner": Array [Number(0.36000001430511475), Number(1.0499999523162842)], "normal": Array [Number(0.006090712733566761), Number(0.9998095035552979), Number(-0.018543416634202003)], "point": Array [Number(-542.7218627929688), Number(3.3041529655456543), Number(1065.305908203125)], "sample": Number(0), "support": Number(4294967139)}, Object {"corner": Array [Number(-0.36000001430511475), Number(-1.0499999523162842)], "normal": Array [Number(0.005998430773615837), Number(0.9997891187667847), Number(-0.01963893324136734)], "point": Array [Number(-548.0379638671875), Number(3.6032395362854004), Number(1079.1053466796875)], "sample": Number(34), "support": Number(4294967139)}, Object {"corner": Array [Number(-0.36000001430511475), Number(1.0499999523162842)], "normal": Array [Number(0.006107133347541094), Number(0.9997789263725281), Number(-0.02011786215007305)], "point": Array [Number(-548.6964721679688), Number(3.6468260288238525), Number(1081.0989990234375)], "sample": Number(34), "support": Number(4294967139)}, Object {"corner": Array [Number(0.36000001430511475), Number(-1.0499999523162842)], "normal": Array [Number(0.005998430773615837), Number(0.9997891187667847), Number(-0.01963893324136734)], "point": Array [Number(-547.3543090820312), Number(3.603573799133301), Number(1079.3311767578125)], "sample": Number(34), "support": Number(4294967139)}, Object {"corner": Array [Number(0.36000001430511475), Number(1.0499999523162842)], "normal": Array [Number(0.006107133347541094), Number(0.9997789263725281), Number(-0.02011786215007305)], "point": Array [Number(-548.0128173828125), Number(3.6471941471099854), Number(1081.3248291015625)], "sample": Number(34), "support": Number(4294967139)}, Object {"normal": Array [Number(0.0016510781133547425), Number(0.9997832179069519), Number(-0.020755663514137268)], "point": Array [Number(-546.1022338867188), Number(1.3515911102294922), Number(1073.499267578125)], "support": Number(4294965845), "walking_sample": Number(0)}, Object {"normal": Array [Number(0.0016510781133547425), Number(0.9997832179069519), Number(-0.020755663514137268)], "point": Array [Number(-546.9022827148438), Number(1.352912425994873), Number(1073.499267578125)], "support": Number(4294965845), "walking_sample": Number(0)}, Object {"normal": Array [Number(0.0016510781133547425), Number(0.9997832179069519), Number(-0.020755663514137268)], "point": Array [Number(-546.5022583007812), Number(1.3605562448501587), Number(1073.8992919921875)], "support": Number(4294965845), "walking_sample": Number(0)}, Object {"normal": Array [Number(0.0016510781133547425), Number(0.9997832179069519), Number(-0.020755663514137268)], "point": Array [Number(-546.5022583007812), Number(1.343947172164917), Number(1073.0992431640625)], "support": Number(4294965845), "walking_sample": Number(0)}, Object {"normal": Array [Number(0.0019345514010637999), Number(0.9997885823249817), Number(-0.020472310483455658)], "point": Array [Number(-542.6838989257812), Number(1.3686484098434448), Number(1074.6282958984375)], "support": Number(4294965845), "walking_sample": Number(60)}, Object {"normal": Array [Number(0.0019345514010637999), Number(0.9997885823249817), Number(-0.020472310483455658)], "point": Array [Number(-543.4839477539062), Number(1.3701965808868408), Number(1074.6282958984375)], "support": Number(4294965845), "walking_sample": Number(60)}, Object {"normal": Array [Number(0.0019345514010637999), Number(0.9997885823249817), Number(-0.020472310483455658)], "point": Array [Number(-543.0839233398438), Number(1.3776136636734009), Number(1075.0283203125)], "support": Number(4294965845), "walking_sample": Number(60)}, Object {"normal": Array [Number(0.0019345514010637999), Number(0.9997885823249817), Number(-0.020472310483455658)], "point": Array [Number(-543.0839233398438), Number(1.3612314462661743), Number(1074.228271484375)], "support": Number(4294965845), "walking_sample": Number(60)}])
+test verification::actor_contacts::tests::actual_hills_1200_authored_projection_preflight_supports_production_dynamic_bike ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 642 filtered out; finished in 8.25s
+

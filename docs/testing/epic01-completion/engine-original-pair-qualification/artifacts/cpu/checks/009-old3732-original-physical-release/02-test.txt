@@ -1,0 +1,8 @@
+    Finished `release` profile [optimized] target(s) in 0.62s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732/release/deps/road_dash-f84043e6e25730b8)
+
+running 1 test
+test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 458 filtered out; finished in 3.39s
+

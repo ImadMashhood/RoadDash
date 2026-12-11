@@ -1,0 +1,70 @@
+{
+  "command": "cargo check --locked --lib",
+  "attempts": [
+    {
+      "log": "initial-lib-check.txt",
+      "owner": "root",
+      "exit_code": 101,
+      "reason": "large json! recursion"
+    },
+    {
+      "log": "api-check-02.txt",
+      "exit_code": 101,
+      "reason": "Rapier by-value translation/rotation need no dereference"
+    },
+    {
+      "log": "api-check-03.txt",
+      "exit_code": 0
+    }
+  ],
+  "successful_source_sha256": "cabaf6b5deab2d4d6e352d837bfcd2085f8859dc37aa9bd2fc4f9c471d915502",
+  "report_fields_preserved": 41,
+  "report_field_names": [
+    "acknowledged_pngs_nonempty_on_disk",
+    "actual_live_fullbody_static_checks",
+    "animal_knockdown",
+    "capture_requests",
+    "captures",
+    "case",
+    "coverage",
+    "errors",
+    "events",
+    "expected_animal_physical_parts",
+    "expected_cowboy_physical_parts",
+    "finite",
+    "first_physical_batches",
+    "foreign_contacts",
+    "human_approval",
+    "independent_cleanup_outcome",
+    "independent_contact_outcome",
+    "independent_continuous_probe_hits",
+    "independent_recovery_outcome",
+    "initial_target_non_sensor_colliders",
+    "limits",
+    "moving_vehicle_120_60_gate",
+    "native_case_completed",
+    "natural_restoration",
+    "observed_contact_and_separation",
+    "one_bounded_keyboard_edge",
+    "original_part_entities_retired",
+    "pending_capture",
+    "performance_evidence",
+    "pilot_supported",
+    "preflight",
+    "real_pair_observed",
+    "requested_case_parsed",
+    "requirement_closures",
+    "restored_root_and_child_colliders_valid",
+    "rider_fell",
+    "rider_recovered",
+    "samples",
+    "separate_physical_batches",
+    "setup",
+    "verifier"
+  ],
+  "changes": "Two bounded report maps extended, same41keys and criteria; removed invalid dereferences for by-value Rapier translation/rotation.",
+  "fmt_check": "passed",
+  "tests": "not run",
+  "native": "not run",
+  "private_module_synced": true
+}

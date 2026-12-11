@@ -1,0 +1,16 @@
+{
+  "status": "PRIVATE_C7_FROZEN_BEFORE_COMPILE",
+  "source_pins": {
+    "src/game/driving.rs": "830bc62cbeb061a8860d14cbcde22c41897d74e1c037e0e0875a224a804f45a5",
+    "src/game.rs": "05e519ff450a865286a395e9a7d2dda44871eb8ca11967fa6a919675127ba6b4",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "dbb69a1646ab27b71d9de304fb878d69c1951df040dfbfa2e0229b7c130928b7",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "test_bytes_unchanged": true,
+  "query_strategy": "currentalwaysfreshC5; validatedNEXToriginonly/downwardclipped; clippedXZfresh",
+  "Rider_state": "OptiondefaultNone/runtimeonly/noWorldEntity/noheightresultcache",
+  "defaultDynamic": "no intendedq/query/anchorkey work; Assistedonlytake clearsmetadata onearlyexits",
+  "no_main_native_promotion": true
+}

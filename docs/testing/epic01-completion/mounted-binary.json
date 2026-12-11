@@ -1,0 +1,10 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/mounted-road-dash",
+  "binary_sha256": "4937c97e051261363f0ad6aebe9e9f1f54f4962863b347c2afb4ed4a30901e5c",
+  "source_manifest_sha256": "637a25c6f563f4989a23079891552864754bd122c149c29a6ab0f18b18709456",
+  "source_file_count": 1188,
+  "build_receipt": "mounted-integrated-checks-retry/checks.json",
+  "known_enabled_failure": null,
+  "native_acceptance": "pending",
+  "build_source_note": "Full source census binds the tested working tree; build receipt records preceding Git HEAD separately."
+}

@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-04T10:32:47.397193+00:00",
+  "authorization": "Parent explicitly approved before either physical test execution",
+  "amendment": "Add --release to all four original physical test commands on BOTH old and new",
+  "reason": "Reuse actual compiled release dependencies and qualify optimized runtime matching eventual benchmark; avoid a second cold engine dependency build",
+  "unchanged": [
+    "original test source",
+    "assertions",
+    "physical specs and admission gates",
+    "compiler1.97.1 and explicit target-cpu=x86-64 flags",
+    "serial jobs1",
+    "separate isolated targets"
+  ],
+  "original_debug_commands": "Prepared in NEXT_QUALIFICATION_COMMANDS.md, NOT RUN; no claim of debug test qualification",
+  "runner_sha256": "0de4a7a8a9f3db76ef0e63514ae80992677ca7bb90fd805ccf0608458f2ee3ed"
+}

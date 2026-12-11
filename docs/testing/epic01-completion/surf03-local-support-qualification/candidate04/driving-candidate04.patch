@@ -1,0 +1,143 @@
+--- candidate03/driving.rs
++++ candidate04/driving.rs
+@@ -75,6 +75,7 @@
+         soft_targets,
+         fixed_poses,
+         bike_states,
++        rider_parents,
+     ): (
+         Query<(), With<world::Ground>>,
+         Query<&recovery::OwnedBody>,
+@@ -119,6 +120,7 @@
+         recovery::RideOverTargets,
+         Query<&crate::animation::Animator>,
+         Query<&crate::vehicle::BikeState>,
++        Query<&ChildOf>,
+     ),
+     (mut swept, mut attacks): (
+         MessageWriter<recovery::SweptContact>,
+@@ -1837,6 +1839,7 @@
+                     shape,
+                     &is_ground,
+                     &legacy_soft,
++                    rider_parents.contains(entity),
+                 ) {
+                     LocalGroundStep::Existing => {}
+                     LocalGroundStep::Supported(pose) => {
+@@ -1902,7 +1905,7 @@
+ }
+ fn support_motion_hit(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+-    _owner: Entity,
++    owner: Entity,
+     from: Transform,
+     to: Transform,
+     shape: &Collider,
+@@ -1928,16 +1931,28 @@
+         )
+         .map(|v| v.0)
+     } else {
+-        let mut relative = to.rotation * from.rotation.inverse();
+-        if relative.w < 0. {
+-            relative = -relative;
+-        }
++        let body = ctx
++            .rigidbody_set
++            .bodies
++            .get(*ctx.rigidbody_set.entity2body().get(&owner)?)?;
++        let local_center = body.local_center_of_mass();
++        let positions = bevy_rapier3d::rapier::dynamics::RigidBodyPosition {
++            position: bevy_rapier3d::rapier::math::Pose::from_parts(
++                from.translation,
++                from.rotation,
++            ),
++            next_position: bevy_rapier3d::rapier::math::Pose::from_parts(
++                to.translation,
++                to.rotation,
++            ),
++        };
++        let errors = positions.pose_errors(local_center);
+         let motion = bevy_rapier3d::geometry::NonlinearMotion {
+             translation: from.translation,
+             rotation: from.rotation,
+-            local_center: Vec3::ZERO,
+-            linear_velocity: to.translation - from.translation,
+-            angular_velocity: relative.to_scaled_axis(),
++            local_center,
++            linear_velocity: errors.linear,
++            angular_velocity: errors.angular,
+         };
+         ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., false, filter)
+             .map(|v| v.0)
+@@ -1951,12 +1966,40 @@
+     shape: &Collider,
+     ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+     legacy_soft: &impl Fn(Entity) -> bool,
++    has_parent: bool,
+ ) -> LocalGroundStep {
++    // Qualified only for the actual unparented, unit-scale factory root.
++    if has_parent || from.scale != Vec3::ONE || legacy.scale != Vec3::ONE {
++        return LocalGroundStep::Existing;
++    }
++    let Some(handle) = ctx.rigidbody_set.entity2body().get(&owner) else {
++        return LocalGroundStep::Existing;
++    };
++    let Some(body) = ctx.rigidbody_set.bodies.get(*handle) else {
++        return LocalGroundStep::Existing;
++    };
++    let physical = Transform::from_translation(body.position().translation)
++        .with_rotation(body.position().rotation);
++    // Source-original fixture can have a genuinely pending initialization/teleport
++    // before normal SyncBackend. Do not replace that requested clear pose with the
++    // unrelated stale backend position. Otherwise use current physics directly.
++    let requested_from = from;
++    let projected_from = GlobalTransform::from(from).compute_transform();
++    let current_synced = from.translation == physical.translation
++        && (from.rotation == physical.rotation || projected_from.rotation == physical.rotation);
++    let from = if current_synced {
++        physical
++    } else {
++        projected_from
++    };
++    // Project genuinely requested target once, never project physical current again.
++    let projected_legacy = GlobalTransform::from(legacy).compute_transform();
+     let all = QueryFilter::default()
+         .exclude_rigid_body(owner)
+         .exclude_sensors();
+     // Current body must already be legitimately clear. No deep-interlock rescue.
+-    let current_body_clear = !support_pose_overlap(ctx, owner, from, shape);
++    let current_body_clear = !support_pose_overlap(ctx, owner, requested_from, shape)
++        && !support_pose_overlap(ctx, owner, from, shape);
+     if !current_body_clear {
+         return LocalGroundStep::Existing;
+     }
+@@ -1964,8 +2007,15 @@
+     // it. This is the unchanged soft-target classification, NOT a floor provider
+     // or an entity exclusion from the actual support-adjustment safety queries.
+     let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
+-    if support_motion_hit(ctx, owner, from, legacy, shape, all.predicate(&not_ground))
+-        .is_some_and(legacy_soft)
++    if support_motion_hit(
++        ctx,
++        owner,
++        from,
++        projected_legacy,
++        shape,
++        all.predicate(&not_ground),
++    )
++    .is_some_and(legacy_soft)
+     {
+         return LocalGroundStep::Existing;
+     }
+@@ -2030,8 +2080,10 @@
+         translation: legacy.translation.with_y(height),
+         ..legacy
+     };
++    let projected_candidate = GlobalTransform::from(candidate).compute_transform();
+     if support_pose_overlap(ctx, owner, candidate, shape)
+-        || support_motion_hit(ctx, owner, from, candidate, shape, all).is_some()
++        || support_pose_overlap(ctx, owner, projected_candidate, shape)
++        || support_motion_hit(ctx, owner, from, projected_candidate, shape, all).is_some()
+     {
+         return LocalGroundStep::Blocked;
+     }

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "binary_sha256": "032b2b2b31096e259f651ae95d670dbb01bb0197e36817e5a321a5aacc128bdb",
+  "shared_matching_snapshots": 584,
+  "reload": "valley",
+  "host_snapshot_mean_bytes": 13958.07076923077,
+  "host_snapshot_max_bytes": 16533,
+  "uncompressed_snapshot_bytes_per_second_at_20hz": 279241.4153846154,
+  "encoded_frame_bytes_per_second_at_20hz": 80759.72307692308,
+  "largest_encoded_frame": 5102,
+  "note": "Encoded frame estimate excludes lobby/TCP/IP overhead; no performance or WAN claim"
+}

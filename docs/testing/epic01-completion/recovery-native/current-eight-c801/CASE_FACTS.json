@@ -1,0 +1,774 @@
+[
+  {
+    "case": "epic01-city-first-live-c801-attempt01-city-recovery-default",
+    "track": "city",
+    "baseline": false,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3370617,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "city",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-city-first-live-c801-attempt01-city-recovery-default/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-city-first-live-c801-attempt01-city-recovery-default/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-city-first-live-c801-attempt01-city-recovery-default/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test"
+    ],
+    "original_markers": [
+      {
+        "native_line": 12,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 13,
+        "text": "Native second crash initialized: motion=Some([0.0, 0.0, 30.0]) backend=Some([0.0, 0.0, 30.0])"
+      },
+      {
+        "native_line": 14,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 15,
+        "text": "Render smoke test passed: City Run 5300 m -> two crashes -> both recoveries -> finish"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1123,
+    "active_fixed_ticks": 825,
+    "render_frames": 1124,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-city-first-live-c801-attempt01-city-recovery-default",
+    "raw_manifest": "epic01-city-first-live-c801-attempt01-city-recovery-default/raw-manifest.json",
+    "rescue_flag": "0"
+  },
+  {
+    "case": "epic01-current-c801-city-baseline-city-recovery-baseline",
+    "track": "city",
+    "baseline": true,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3372028,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "city",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-city-baseline-city-recovery-baseline/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-city-baseline-city-recovery-baseline/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-city-baseline-city-recovery-baseline/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test",
+      "--ragdoll-baseline"
+    ],
+    "original_markers": [
+      {
+        "native_line": 12,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 13,
+        "text": "Native second crash initialized: motion=Some([0.0, 0.0, 30.0]) backend=Some([0.0, 0.0, 30.0])"
+      },
+      {
+        "native_line": 14,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 15,
+        "text": "Render smoke test passed: City Run 5300 m -> two crashes -> both recoveries -> finish"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1164,
+    "active_fixed_ticks": 862,
+    "render_frames": 1165,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-city-baseline-city-recovery-baseline",
+    "raw_manifest": "epic01-current-c801-city-baseline-city-recovery-baseline/raw-manifest.json",
+    "rescue_flag": "0"
+  },
+  {
+    "case": "epic01-current-c801-hills-baseline-hills-recovery-baseline",
+    "track": "hills",
+    "baseline": true,
+    "route": 1,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3372805,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "hills",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "1",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-baseline-hills-recovery-baseline/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-baseline-hills-recovery-baseline/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-baseline-hills-recovery-baseline/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test",
+      "--ragdoll-baseline"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([-23.717813, 2.909897, 18.138296]) backend=Some([-23.717813, 2.909897, 18.138296])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: Hills route 1 -> city/town/hills -> crash recovery -> results fixture; exceptional rescues [0, 0]"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": true,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        -23.71781349182129,
+        2.9098970890045166,
+        18.138296127319336
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        -23.71781349182129,
+        2.9098970890045166,
+        18.138296127319336
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1586,
+    "active_fixed_ticks": 1385,
+    "render_frames": 1587,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-baseline-hills-recovery-baseline",
+    "raw_manifest": "epic01-current-c801-hills-baseline-hills-recovery-baseline/raw-manifest.json",
+    "rescue_flag": "1"
+  },
+  {
+    "case": "epic01-current-c801-hills-default-hills-recovery-default",
+    "track": "hills",
+    "baseline": false,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3372304,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "hills",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-default-hills-recovery-default/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-default-hills-recovery-default/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-default-hills-recovery-default/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([-23.717813, 2.909897, 18.138296]) backend=Some([-23.717813, 2.909897, 18.138296])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: Hills route 0 -> city/town/hills -> crash recovery -> results fixture; exceptional rescues [0, 0]"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": true,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        -23.71781349182129,
+        2.9098970890045166,
+        18.138296127319336
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        -23.71781349182129,
+        2.9098970890045166,
+        18.138296127319336
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1589,
+    "active_fixed_ticks": 1381,
+    "render_frames": 1590,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-hills-default-hills-recovery-default",
+    "raw_manifest": "epic01-current-c801-hills-default-hills-recovery-default/raw-manifest.json",
+    "rescue_flag": "1"
+  },
+  {
+    "case": "epic01-current-c801-metro-baseline-metro-recovery-baseline",
+    "track": "metro",
+    "baseline": true,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3373419,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "metro",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-baseline-metro-recovery-baseline/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-baseline-metro-recovery-baseline/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-baseline-metro-recovery-baseline/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test",
+      "--ragdoll-baseline"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([10.5711775, -0.28576586, 28.074337]) backend=Some([10.5711775, -0.28576586, 28.074337])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: Metropolis route 0 -> farm/city crashes -> both recoveries -> results fixture"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        10.57117748260498,
+        -0.2857658565044403,
+        28.074337005615234
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        10.57117748260498,
+        -0.2857658565044403,
+        28.074337005615234
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1233,
+    "active_fixed_ticks": 974,
+    "render_frames": 1234,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-baseline-metro-recovery-baseline",
+    "raw_manifest": "epic01-current-c801-metro-baseline-metro-recovery-baseline/raw-manifest.json",
+    "rescue_flag": "0"
+  },
+  {
+    "case": "epic01-current-c801-metro-default-metro-recovery-default",
+    "track": "metro",
+    "baseline": false,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3373181,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "metro",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-default-metro-recovery-default/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-default-metro-recovery-default/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-default-metro-recovery-default/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([10.5711775, -0.28576586, 28.074337]) backend=Some([10.5711775, -0.28576586, 28.074337])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: Metropolis route 0 -> farm/city crashes -> both recoveries -> results fixture"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        10.57117748260498,
+        -0.2857658565044403,
+        28.074337005615234
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        10.57117748260498,
+        -0.2857658565044403,
+        28.074337005615234
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1370,
+    "active_fixed_ticks": 1113,
+    "render_frames": 1371,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-metro-default-metro-recovery-default",
+    "raw_manifest": "epic01-current-c801-metro-default-metro-recovery-default/raw-manifest.json",
+    "rescue_flag": "0"
+  },
+  {
+    "case": "epic01-current-c801-valley-baseline-valley-recovery-baseline",
+    "track": "valley",
+    "baseline": true,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3374008,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "valley",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-baseline-valley-recovery-baseline/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-baseline-valley-recovery-baseline/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-baseline-valley-recovery-baseline/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test",
+      "--ragdoll-baseline"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([2.860804, 0.023178505, 29.86328]) backend=Some([2.860804, 0.023178505, 29.86328])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: farm crash -> remount -> city/hills -> hill crash -> remount -> finish"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        2.8608040809631348,
+        0.023178504779934883,
+        29.863279342651367
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        2.8608040809631348,
+        0.023178504779934883,
+        29.863279342651367
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1412,
+    "active_fixed_ticks": 1202,
+    "render_frames": 1413,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-baseline-valley-recovery-baseline",
+    "raw_manifest": "epic01-current-c801-valley-baseline-valley-recovery-baseline/raw-manifest.json",
+    "rescue_flag": "0"
+  },
+  {
+    "case": "epic01-current-c801-valley-default-valley-recovery-default",
+    "track": "valley",
+    "baseline": false,
+    "route": 0,
+    "status": "passed",
+    "native_exit_code": 0,
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "cleanup": {
+      "owned_process_group": 3373674,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "original_overrides": {
+      "ROADDASH_TRACK": "valley",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+      "ROADDASH_CAPTURE_RECOVERY_CONTACTS": "1",
+      "ROADDASH_SMOKE_ROUTE": "0",
+      "ROADDASH_VERIFY_HILLS_RESCUE": "0",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-default-valley-recovery-default/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-default-valley-recovery-default/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-default-valley-recovery-default/logs"
+    },
+    "original_command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+      "--smoke-test"
+    ],
+    "original_markers": [
+      {
+        "native_line": 11,
+        "text": "Native remount 1: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 12,
+        "text": "Native second crash initialized: motion=Some([2.860804, 0.023178505, 29.86328]) backend=Some([2.860804, 0.023178505, 29.86328])"
+      },
+      {
+        "native_line": 13,
+        "text": "Native remount 2: pickup error 0.0000 m"
+      },
+      {
+        "native_line": 14,
+        "text": "Render smoke test passed: farm crash -> remount -> city/hills -> hill crash -> remount -> finish"
+      }
+    ],
+    "fixed_recovery_stages": [
+      true,
+      true,
+      true
+    ],
+    "render_running_captured": true,
+    "exceptional_recovery": {
+      "counts_first_and_hill": [
+        0,
+        0
+      ],
+      "extended_hills_fixture": false,
+      "penalties_seconds": [
+        0.0,
+        0.0
+      ],
+      "stationary_seconds": [
+        0.0,
+        0.0
+      ],
+      "unassisted_both": true
+    },
+    "second_crash_initialization": {
+      "backend_velocity_mps": [
+        2.8608040809631348,
+        0.023178504779934883,
+        29.863279342651367
+      ],
+      "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+      "motion_velocity_mps": [
+        2.8608040809631348,
+        0.023178504779934883,
+        29.863279342651367
+      ],
+      "requested_speed_mps": 30.0
+    },
+    "fixed_ticks": 1396,
+    "active_fixed_ticks": 1182,
+    "render_frames": 1397,
+    "first_failure_event_counts": {},
+    "first_failure_summaries": [],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-valley-default-valley-recovery-default",
+    "raw_manifest": "epic01-current-c801-valley-default-valley-recovery-default/raw-manifest.json",
+    "rescue_flag": "0"
+  }
+]

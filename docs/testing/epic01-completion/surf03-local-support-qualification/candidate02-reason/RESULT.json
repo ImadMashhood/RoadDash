@@ -1,0 +1,104 @@
+{
+  "status": "DIAGNOSTIC_ONLY_REPRODUCED_VETOED_CANDIDATE02_THIRD_TICK_OVERLAP",
+  "compile": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 131.22828245162964,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/compile-attempt01.jsonl",
+    "sha256": "f12b70758528076306714718384c1f180f1222c0e33a98e0d7dcabc7e5c25117"
+  },
+  "api_repairs": [],
+  "run": {
+    "scope": "ONE separate reason-only diagnostic, NOT accepted retry/corrective candidate",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/reason-only-test-binary",
+      "--exact",
+      "vehicle::tests::surf03_stage_a_assisted_same_10740",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 101,
+    "seconds": 13.987794399261475,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/DIAGNOSTIC_NOT_ACCEPTANCE.txt",
+    "log_sha256": "07504a0e1a6b1d681a6d9b8e12454b66b64356a47b5418a623ac7c8746a1e3b1",
+    "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/diagnostic-once/assisted.json",
+    "receipt_sha256": "e771ffa047c48f5f21f11906ff16e85d475b654953f8a8055bf1390890100066",
+    "binary_sha256_before_after": true
+  },
+  "actual_count": "0pass/1fail/815filtered;3actualrows",
+  "calls": [
+    0,
+    1,
+    2
+  ],
+  "events": 45,
+  "decisions": {
+    "supported": 2,
+    "clearance_rejected": 1
+  },
+  "measured_cause": "Call2 current-bodyoverlapfalse, ordinaryhitNone/deferredfalse,currentGroundcastConverged but pure offsetrule rejects negative computed referenceoffset and returnsExisting. No nextsupport/height/candidate/motion query follows; originalanalyticroutepath reburies afterward.",
+  "offsets": [
+    {
+      "call": 0,
+      "root_y": 104.19841766357422,
+      "support_y": 104.19841462373734,
+      "computed_signed_query_reference_offset_m": 3.039836883544922e-06,
+      "pure_rule_return": 3.039836883544922e-06,
+      "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+    },
+    {
+      "call": 1,
+      "root_y": 104.19841766357422,
+      "support_y": 104.1984035372734,
+      "computed_signed_query_reference_offset_m": 1.4126300811767578e-05,
+      "pure_rule_return": 1.4126300811767578e-05,
+      "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+    },
+    {
+      "call": 2,
+      "root_y": 104.19828796386719,
+      "support_y": 104.19829976558685,
+      "computed_signed_query_reference_offset_m": -1.1801719665527344e-05,
+      "pure_rule_return": null,
+      "derivation": "IEEEf64 subtraction of already logged exact root/support; no additionalquery or newpredicate"
+    }
+  ],
+  "third_tick_current_support_TOI": 0.699985146522522,
+  "not_a_signed_penetration_depth": "Negative computed rootminusqueriedcontactreference does not mean current physicalbody penetration; actual initialcurrent overlapcheckwasfalse. Actual posttick Groundintersection true, but signed penetration DEPTH query remains unmeasured.",
+  "passivity": {
+    "old": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/staged-once/assisted.json",
+    "old_sha256": "e771ffa047c48f5f21f11906ff16e85d475b654953f8a8055bf1390890100066",
+    "diagnostic": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/diagnostic-once/assisted.json",
+    "diagnostic_sha256": "e771ffa047c48f5f21f11906ff16e85d475b654953f8a8055bf1390890100066",
+    "entire_three_row_JSON_byte_identical": true,
+    "all_three_exported_rows_value_identical": true,
+    "scope": "Only existing exported3rows/admission/outcome; originalcaseFAILED atindex2, no forced360continuation. No hidden/substep/fullphysics or walltiming equality; diagnostic-default-off binary not separately run."
+  },
+  "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_canonical_count": 1209,
+  "root_canonical_mismatches": [],
+  "root_vendor_crates_count": 915,
+  "root_vendor_crates_mismatches": [],
+  "shared_assets_art_count": 4487,
+  "shared_assets_art_mismatches": [],
+  "source_hashes": {
+    "src/game/driving.rs": "da6f27472610be5931d61ead47e5209dca7a202eee04df316bf77b410d4c4397",
+    "src/vehicle_tests.rs": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+    "crates/rr_core/src/contact.rs": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "candidate02_sources_immutable": true,
+  "no_new_geometry_queries_or_algorithm_changes": true,
+  "no_math_gap_clamp_or_threshold_change": true,
+  "no_main_native_or_task_promotion": true,
+  "target_returned": "All own Cargo/test/hashjobs exited; refresh main src+corecrate mtimes before nextROOTCargo",
+  "completed_unix": 1796401234.0168347
+}

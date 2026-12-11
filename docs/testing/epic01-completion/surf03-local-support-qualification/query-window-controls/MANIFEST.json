@@ -1,0 +1,125 @@
+{
+  "scope": "SDK-query freshness and synthetic key validation only",
+  "files": [
+    {
+      "path": "ASSESSMENT.md",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/ASSESSMENT.md",
+      "raw_bytes": 1198,
+      "raw_sha256": "fa1e4da02acde3da9aa2f746de29a31b7ee821d9337f898341507b3ff37448f7",
+      "bytes": 1198,
+      "sha256": "fa1e4da02acde3da9aa2f746de29a31b7ee821d9337f898341507b3ff37448f7"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/PROTOCOL.md",
+      "raw_bytes": 1380,
+      "raw_sha256": "9eec4d48cb502848e9339532937be284e9b9555123aaf4dbdf7bd4916d5c244b",
+      "bytes": 1380,
+      "sha256": "9eec4d48cb502848e9339532937be284e9b9555123aaf4dbdf7bd4916d5c244b"
+    },
+    {
+      "path": "RESULT.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/RESULT.json",
+      "raw_bytes": 1837,
+      "raw_sha256": "a8b4297796f8792b369540a8532d46d6505270bb1321db15fd0e442e238878a2",
+      "bytes": 1837,
+      "sha256": "a8b4297796f8792b369540a8532d46d6505270bb1321db15fd0e442e238878a2"
+    },
+    {
+      "path": "BINARY.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/BINARY.json",
+      "raw_bytes": 1298,
+      "raw_sha256": "0cb7040eaae31ff6231fac72aca7b2b0ba79de4dac58776557f6e12416873cf9",
+      "bytes": 1298,
+      "sha256": "0cb7040eaae31ff6231fac72aca7b2b0ba79de4dac58776557f6e12416873cf9"
+    },
+    {
+      "path": "COMPILE.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/COMPILE.json",
+      "raw_bytes": 190,
+      "raw_sha256": "c1275a350692c8b2825ed091788c9df05a11f14be9a4e6e4ca246e09b4ba76c5",
+      "bytes": 190,
+      "sha256": "c1275a350692c8b2825ed091788c9df05a11f14be9a4e6e4ca246e09b4ba76c5"
+    },
+    {
+      "path": "FENCES.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/FENCES.json",
+      "raw_bytes": 267,
+      "raw_sha256": "1937bcf6dd4ec4a7528db51ea41e5b931a052f90c2ea06a25736a3f876dde541",
+      "bytes": 267,
+      "sha256": "1937bcf6dd4ec4a7528db51ea41e5b931a052f90c2ea06a25736a3f876dde541"
+    },
+    {
+      "path": "controls.rs",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/controls.rs",
+      "raw_bytes": 6165,
+      "raw_sha256": "f7bc2a17c2e105e53e9a4b20d997440755cf81e17e6427a8c39b8ec20935773c",
+      "bytes": 6165,
+      "sha256": "f7bc2a17c2e105e53e9a4b20d997440755cf81e17e6427a8c39b8ec20935773c"
+    },
+    {
+      "path": "source/src/game/driving_support_controls.rs",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/source/src/game/driving_support_controls.rs",
+      "raw_bytes": 9037,
+      "raw_sha256": "a67da51d5d30b2fe73238405aa1d2e5c4e022eb4b9932ecf7416cccf3cc5cb2f",
+      "bytes": 9037,
+      "sha256": "a67da51d5d30b2fe73238405aa1d2e5c4e022eb4b9932ecf7416cccf3cc5cb2f"
+    },
+    {
+      "path": "case-01.txt",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/case-01.txt",
+      "raw_bytes": 213,
+      "raw_sha256": "af060e69d27dcab9e246cb9f886ac95ebd8246051c8f6b611d95cb3e9782412b",
+      "bytes": 213,
+      "sha256": "af060e69d27dcab9e246cb9f886ac95ebd8246051c8f6b611d95cb3e9782412b"
+    },
+    {
+      "path": "case-02.txt",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/case-02.txt",
+      "raw_bytes": 218,
+      "raw_sha256": "41d1582754d4768665f2ded66c199e4f7e7cb73aef1f5993a2843de01167b524",
+      "bytes": 218,
+      "sha256": "41d1582754d4768665f2ded66c199e4f7e7cb73aef1f5993a2843de01167b524"
+    },
+    {
+      "path": "actual-01/clipped-moving-ground.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/actual-01/clipped-moving-ground.json",
+      "raw_bytes": 495,
+      "raw_sha256": "a89e534229936c2d98af5bd69e28a37dbe0d95f3d32d9f808f08bf4daf25ab14",
+      "bytes": 495,
+      "sha256": "a89e534229936c2d98af5bd69e28a37dbe0d95f3d32d9f808f08bf4daf25ab14"
+    },
+    {
+      "path": "actual-02/anchor-lifecycle.json",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/actual-02/anchor-lifecycle.json",
+      "raw_bytes": 1104,
+      "raw_sha256": "baee817e682fd949b4875892a6f1d2ee789440f0e32fa3f2bf09ad338baaef0a",
+      "bytes": 1104,
+      "sha256": "baee817e682fd949b4875892a6f1d2ee789440f0e32fa3f2bf09ad338baaef0a"
+    },
+    {
+      "path": "work/staged.py",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/work/staged.py",
+      "raw_bytes": 2367,
+      "raw_sha256": "d7760091dd99ec9ec693e4b16574b9c901d11985137bff77a2189266b050262b",
+      "bytes": 2367,
+      "sha256": "d7760091dd99ec9ec693e4b16574b9c901d11985137bff77a2189266b050262b"
+    },
+    {
+      "path": "work/compile.py",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/work/compile.py",
+      "raw_bytes": 825,
+      "raw_sha256": "8bd426a068bf624b19d5c1ed665d5e5f99b4ba71fce3f302e03ea1d47eaf0d71",
+      "bytes": 825,
+      "sha256": "8bd426a068bf624b19d5c1ed665d5e5f99b4ba71fce3f302e03ea1d47eaf0d71"
+    },
+    {
+      "path": "compile-attempt01.jsonl.gz",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-safety-private/compile-attempt01.jsonl",
+      "raw_bytes": 406763,
+      "raw_sha256": "bc974822510bf1f5ea8409ab78772c36dd2a15b8a54cafa4442b40c3c078908f",
+      "bytes": 29048,
+      "sha256": "9478fd16a7e5a35ff95771595ee2f8faf0c53855f6279d70aa8aa4604baef7c5"
+    }
+  ]
+}

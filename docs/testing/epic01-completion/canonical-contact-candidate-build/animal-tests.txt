@@ -1,0 +1,26 @@
+
+running 21 tests
+test verification::animal_contacts::phase_bindings::tests::exact_authored_scale_override_is_rejected_but_unscaled_affine_roundoff_is_not ... ok
+test verification::animal_contacts::query_tests::captured_full_road_compound_clear ... ok
+test verification::animal_contacts::query_tests::captured_road_true_descent_is_retained ... ok
+test verification::animal_contacts::query_tests::thin_triangle_clear_and_true_contact_both_orders ... ok
+test verification::animal_contacts::tests::canonical_contact_band_uses_actual_prediction_and_skins_without_extra_margin ... ok
+test verification::animal_contacts::query_tests::captured_road_initial_overlap_is_retained ... ok
+test verification::animal_contacts::query_tests::rotating_corner_crossing_is_retained ... ok
+test verification::animal_contacts::tests::exact_case_parser_does_not_promote_unimplemented_matrix_to_pilot ... ok
+test verification::animal_contacts::tests::flattened_original_compounds_preserve_transformed_leaf_contacts_and_gaps ... ok
+test verification::animal_contacts::tests::independent_original_body_interval_detects_crossing_and_separated_path ... ok
+test verification::animal_contacts::tests::query_flatten_rejects_unsupported_composites_and_invalid_original_poses ... ok
+test verification::animal_contacts::query_tests::closest_points_face_edge_vertex_margin_and_symmetry ... ok
+test verification::animal_contacts::phase_bindings::tests::production_gait_changes_forecast_bindings_and_matches_actual_parent_propagation ... ok
+test verification::animal_contacts::query_tests::captured_mesh_winding_small_angles_and_world_rebase ... ok
+test verification::animal_contacts::phase_bindings::tests::shin_foreign_and_uncovered_ground_never_receive_padding_classification ... ok
+test verification::animal_contacts::phase_bindings::tests::classified_ground_first_hit_cannot_hide_later_foreign_full_volume_hit ... ok
+test verification::animal_contacts::phase_bindings::tests::current_live_leaf_query_classifies_only_verified_disabled_hoof_padding ... ok
+test verification::animal_contacts::phase_bindings::tests::either_actual_backend_type_override_prevents_padding_classification ... ok
+test verification::animal_contacts::phase_bindings::tests::actual_backend_hoof_shape_or_local_pose_override_cannot_keep_padding_classification ... ok
+test verification::animal_contacts::tests::canonical_active_zero_impulse_speculative_pair_corroborates_only_predicted_full_shape_hit ... ok
+test verification::animal_contacts::tests::pre_response_geometric_probe_requires_actual_pair_impulse_and_rejects_full_volume_near_pass ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 691 filtered out; finished in 0.05s
+

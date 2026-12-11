@@ -1,0 +1,44 @@
+LOAD_PROFILE {"elapsed_ms":0.00011999999999999999,"event":"build_app_begin"}
+2026-12-11T01:47:21.507794Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/logs/performance-320155.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+LOAD_PROFILE {"duration_ms":435.223835,"elapsed_ms":435.344131,"span":"build_app"}
+LOAD_PROFILE {"duration_ms":4456.176718,"elapsed_ms":5490.105172,"span":"hills_terrain"}
+LOAD_PROFILE {"duration_ms":4985.614558,"elapsed_ms":5494.73431,"span":"hills_geometry"}
+LOAD_PROFILE {"duration_ms":0.759841,"elapsed_ms":5495.566005,"span":"hills_bridge"}
+LOAD_PROFILE {"duration_ms":96.941375,"elapsed_ms":5592.577371,"span":"hills_river"}
+LOAD_PROFILE {"duration_ms":1012.6940740000001,"elapsed_ms":6605.355372,"span":"hills_props"}
+LOAD_PROFILE {"duration_ms":3912.5264469999997,"elapsed_ms":10517.975514,"span":"hills_countryside"}
+LOAD_PROFILE {"duration_ms":2301.742924,"elapsed_ms":12819.801484,"span":"hills_woodland"}
+LOAD_PROFILE {"duration_ms":272.13602599999996,"elapsed_ms":13092.024943,"span":"hills_dressing"}
+LOAD_PROFILE {"duration_ms":12.962190999999999,"elapsed_ms":13105.073215999999,"span":"hills_mounted"}
+LOAD_PROFILE {"duration_ms":129.13907,"elapsed_ms":13234.280012,"span":"hills_wildlife"}
+LOAD_PROFILE {"duration_ms":0.151663,"elapsed_ms":13234.515513,"span":"hills_atmosphere"}
+TERRAIN_CACHE {"hits":1255207,"limit":131072,"misses":2471673,"vertices":131072}
+LOAD_PROFILE {"duration_ms":12728.370573999999,"elapsed_ms":13237.489404,"span":"hills_generation"}
+LOAD_PROFILE {"duration_ms":20.364705,"elapsed_ms":13257.918259,"span":"hills_city_source"}
+LOAD_PROFILE {"duration_ms":34.721796,"elapsed_ms":13292.736405,"span":"metro_materials"}
+LOAD_PROFILE {"duration_ms":9.515144,"elapsed_ms":13302.337811,"span":"metro_buildings"}
+LOAD_PROFILE {"duration_ms":20.270308,"elapsed_ms":13322.692667,"span":"metro_surfaces"}
+LOAD_PROFILE {"duration_ms":0.00039000000000000005,"elapsed_ms":13322.778819,"span":"metro_fences_terrain"}
+LOAD_PROFILE {"duration_ms":1.127318,"elapsed_ms":13323.970107,"span":"metro_paint"}
+LOAD_PROFILE {"duration_ms":1.910874,"elapsed_ms":13325.945881,"span":"metro_mesh_build"}
+LOAD_PROFILE {"duration_ms":3.171471,"elapsed_ms":13329.182935,"span":"metro_collision"}
+LOAD_PROFILE {"duration_ms":0.7196159999999999,"elapsed_ms":13329.967132,"span":"metro_details_grass"}
+LOAD_PROFILE {"duration_ms":72.13298,"elapsed_ms":13330.146367,"span":"metro_geometry"}
+LOAD_PROFILE {"duration_ms":12899.416175,"elapsed_ms":13337.766859,"span":"world_setup"}
+LOAD_PROFILE {"elapsed_ms":14120.608042,"event":"wait_facade_kit"}
+LOAD_PROFILE {"elapsed_ms":17323.634524999998,"event":"wait_material_tangents"}
+LOAD_PROFILE {"elapsed_ms":19130.440731,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19137.913977,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19150.062206000002,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19157.305411999998,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19169.819885999997,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19181.613151,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19190.331756,"event":"wait_scene_settle"}
+LOAD_PROFILE {"elapsed_ms":19202.290221,"event":"required_assets_ready"}
+LOAD_PROFILE {"elapsed_ms":19223.083107000002,"event":"main_menu_update"}
+LOAD_PROFILE {"elapsed_ms":19242.036823,"event":"first_race_update"}
+ROADDASH_UNCAPPED_ACTUAL_WINDOW {"clock":{"active_ticks":181,"ticks":435},"gpu_profile_requested":"0","limitations":"Window present-mode setting verified; OS/driver presentation behavior and target100FPS require actual measured runs","override":{"other_preferences_identical":true,"path":null,"preferences_after":{"audio_muted":false,"comfort":{"anti_nausea":false,"deadzone":0.15000000596046448,"fov_degrees":75.0,"shake":0.5,"smoothing":10.0,"speed_fov":true,"speed_lines":false},"controller":{"brake":"LeftTrigger2","camera":"RightThumb","left":"DPadLeft","mute":"LeftThumb","nitro":"North","pause":"Start","punch_left":"West","punch_right":"East","restart":"Select","right":"DPadRight","start":"South","throttle":"RightTrigger2"},"fullscreen":false,"gear":{"helmet":"classic","suit":"player"},"imperial_speed":false,"keyboard":{"actions":{"brake":["KeyS","ArrowDown"],"camera":["KeyC"],"drop":["KeyQ"],"left":["KeyA","ArrowLeft"],"mute":["KeyM"],"nitro":["ShiftLeft","ShiftRight"],"pause":["Escape"],"pickup":["KeyE"],"punch_left":["KeyJ"],"punch_right":["KeyK"],"restart":["KeyR"],"right":["KeyD","ArrowRight"],"start":["Enter"],"throttle":["KeyW","ArrowUp"]},"schema_version":1},"master_volume":1.0,"mix":{"ambience":1.0,"effects":1.0,"engine":1.0},"rival_difficulty":"medium","schema_version":1,"shadows":true,"show_minimap":true,"show_standings":true,"static_menu":false,"voice":{"enabled":true,"microphone":false,"mode":"Activation","push_key":"KeyV","threshold":0.03500000014901161,"volume":1.0},"vsync":false,"window_size":"Automatic"},"preferences_before":{"audio_muted":false,"comfort":{"anti_nausea":false,"deadzone":0.15000000596046448,"fov_degrees":75.0,"shake":0.5,"smoothing":10.0,"speed_fov":true,"speed_lines":false},"controller":{"brake":"LeftTrigger2","camera":"RightThumb","left":"DPadLeft","mute":"LeftThumb","nitro":"North","pause":"Start","punch_left":"West","punch_right":"East","restart":"Select","right":"DPadRight","start":"South","throttle":"RightTrigger2"},"fullscreen":false,"gear":{"helmet":"classic","suit":"player"},"imperial_speed":false,"keyboard":{"actions":{"brake":["KeyS","ArrowDown"],"camera":["KeyC"],"drop":["KeyQ"],"left":["KeyA","ArrowLeft"],"mute":["KeyM"],"nitro":["ShiftLeft","ShiftRight"],"pause":["Escape"],"pickup":["KeyE"],"punch_left":["KeyJ"],"punch_right":["KeyK"],"restart":["KeyR"],"right":["KeyD","ArrowRight"],"start":["Enter"],"throttle":["KeyW","ArrowUp"]},"schema_version":1},"master_volume":1.0,"mix":{"ambience":1.0,"effects":1.0,"engine":1.0},"rival_difficulty":"medium","schema_version":1,"shadows":true,"show_minimap":true,"show_standings":true,"static_menu":false,"voice":{"enabled":true,"microphone":false,"mode":"Activation","push_key":"KeyV","threshold":0.03500000014901161,"volume":1.0},"vsync":true,"window_size":"Automatic"},"profile_persistence":false,"read_only":true,"scope":"In-memory uncapped benchmark presentation override only; original smoke/race/physics/input/quality"},"race":{"elapsed":0.01666666753590107,"phase":"Racing","place":15},"status":"ACTUAL_RACING_WINDOW_UNCAPPED","window":{"logical_height":900.0,"logical_width":1440.0,"mode":"Windowed","physical_height":900,"physical_width":1440,"present_mode":"AutoNoVsync","scale_factor":1.0}}
+Racer AI native race receipt: frames=1800 completed=false

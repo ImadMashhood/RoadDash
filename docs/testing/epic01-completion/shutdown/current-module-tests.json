@@ -1,0 +1,27 @@
+{
+  "tested_utc": "2026-12-03T17:00:25.974730+00:00",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "/tmp/epic01-current-shutdown-harness/Cargo.toml",
+    "--target-dir",
+    "/tmp/epic01-bevy-render-shutdown-private/target",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "source_module": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1/src/render_resource/pipeline_cache/creation_lifetime.rs",
+  "source_sha256": "9371a05c6e94752e8466995558c56c8333e504c8bb0b1ec5ea27f515de2bd970",
+  "test_result": {
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0
+  },
+  "observed_via": "exec tool output; no separate stdout file captured",
+  "harness_lib_source": "extern crate alloc;\n#[path = \"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1/src/render_resource/pipeline_cache/creation_lifetime.rs\"]\npub mod creation_lifetime;\n",
+  "harness_lock_sha256": "bb00348e33fddd9d6a41c35bd6bb21c6df87b4d6a69967f9b8f0aa1e5f248fda",
+  "warnings": "Isolated wrapper emits dead-code warnings for integration entrypoints unused in that wrapper; actual main strict Clippy passes. No warnings suppressed.",
+  "limits": "Ownership/cancellation/result lifetime tests against actual integrated module; not a renderer/native/GPU or SIGSEGV remediation pass."
+}

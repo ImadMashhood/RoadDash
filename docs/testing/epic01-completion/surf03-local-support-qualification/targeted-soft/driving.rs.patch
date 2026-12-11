@@ -1,0 +1,32 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-soft-observer-private/source/src/game/driving.rs	2026-12-04 13:26:38.542645106 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-targeted-soft-private/source/src/game/driving.rs	2026-12-04 14:02:10.437455439 -0600
+@@ -2046,7 +2046,13 @@
+             },
+             filter,
+         )
+-        .map(|v| v.0)
++        .map(|v| {
++            #[cfg(test)]
++            if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v|v=="1") {
++                eprintln!("SURF08_EXISTING_MOTION_HIT {}",serde_json::json!({"owner":owner.to_bits(),"target":v.0.to_bits(),"from":from.translation.to_array(),"from_q":from.rotation.to_array(),"to":to.translation.to_array(),"to_q":to.rotation.to_array(),"returned_hit":format!("{:?}",v.1)}));
++            }
++            v.0
++        })
+     } else {
+         let body = ctx
+             .rigidbody_set
+@@ -2072,7 +2078,13 @@
+             angular_velocity: errors.angular,
+         };
+         ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., false, filter)
+-            .map(|v| v.0)
++            .map(|v| {
++            #[cfg(test)]
++            if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v|v=="1") {
++                eprintln!("SURF08_EXISTING_MOTION_HIT {}",serde_json::json!({"owner":owner.to_bits(),"target":v.0.to_bits(),"from":from.translation.to_array(),"from_q":from.rotation.to_array(),"to":to.translation.to_array(),"to_q":to.rotation.to_array(),"returned_hit":format!("{:?}",v.1)}));
++            }
++            v.0
++        })
+     }
+ }
+ #[derive(Clone, Copy, PartialEq, Eq)]

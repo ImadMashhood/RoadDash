@@ -1,0 +1,160 @@
+{
+  "status": "STATIC_ABI_PROPOSAL_ONLY_NOT_EXECUTED",
+  "exe": {
+    "path": "/home/imad/.local/share/roaddash-reference/1997-disc/extracted/ROADRASH/ROADRASH.EXE",
+    "sha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+    "image_base": "0x400000",
+    "format": "PE32 i386",
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 394895,
+        "raw_size": 395264,
+        "file_offset": 1024
+      },
+      {
+        "name": ".rdata",
+        "rva": 401408,
+        "virtual_size": 2168,
+        "raw_size": 2560,
+        "file_offset": 396288
+      },
+      {
+        "name": ".data",
+        "rva": 405504,
+        "virtual_size": 418248,
+        "raw_size": 91136,
+        "file_offset": 398848
+      },
+      {
+        "name": ".idata",
+        "rva": 827392,
+        "virtual_size": 6934,
+        "raw_size": 7168,
+        "file_offset": 489984
+      },
+      {
+        "name": ".rsrc",
+        "rva": 835584,
+        "virtual_size": 16560,
+        "raw_size": 16896,
+        "file_offset": 497152
+      },
+      {
+        "name": ".reloc",
+        "rva": 856064,
+        "virtual_size": 26818,
+        "raw_size": 27136,
+        "file_offset": 514048
+      }
+    ]
+  },
+  "spec": {
+    "path": "/home/imad/.local/share/roaddash-reference/1997-disc/extracted/ROADRASH/DATA/BIKESPEC.RSC",
+    "sha256": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7"
+  },
+  "ranges": {
+    "drive_dispatch": {
+      "begin": "0x40acd0",
+      "end_exclusive": "0x40ad08",
+      "code_sha256": "d68ad459b666f00b662cc84d4fb55f3e0059cfd852de9c45d857dfe2935c43f5",
+      "static_nonpadding_instruction_count": 15,
+      "return_addresses": [],
+      "direct_call_targets": []
+    },
+    "throttle": {
+      "begin": "0x40adb0",
+      "end_exclusive": "0x40ae9f",
+      "code_sha256": "c222cec3c28c7ed3c150957653e365f6ac67a42a26b28b26c2b752df51d05df8",
+      "static_nonpadding_instruction_count": 78,
+      "return_addresses": [
+        "0x40ae66",
+        "0x40ae7b",
+        "0x40ae8f",
+        "0x40ae9e"
+      ],
+      "direct_call_targets": [
+        "0x40aea0"
+      ]
+    },
+    "brake": {
+      "begin": "0x40aea0",
+      "end_exclusive": "0x40af43",
+      "code_sha256": "c1bbdf1a4bc56bb2c3d2538e65b65353e2f25aafe14827222c70f9c7945e9aba",
+      "static_nonpadding_instruction_count": 61,
+      "return_addresses": [
+        "0x40af2f",
+        "0x40af42"
+      ],
+      "direct_call_targets": []
+    },
+    "normal_input_caller_slice": {
+      "begin": "0x43489b",
+      "end_exclusive": "0x4348ed",
+      "code_sha256": "22c073388331b8135283385e6ce104196b795d52c7ddd482866bec02278e56e9",
+      "static_nonpadding_instruction_count": 26,
+      "return_addresses": [],
+      "direct_call_targets": [
+        "0x40ad10",
+        "0x40acd0",
+        "0x40b170",
+        "0x40acd0"
+      ]
+    },
+    "flag20_clear_helper": {
+      "begin": "0x40b170",
+      "end_exclusive": "0x40b19a",
+      "code_sha256": "7bfa12659f587cf37dc4853fb3b952e38c4dea5c10457fc8709d854b9f5869e0",
+      "static_nonpadding_instruction_count": 13,
+      "return_addresses": [
+        "0x40b199"
+      ],
+      "direct_call_targets": [
+        "0x436830"
+      ]
+    }
+  },
+  "private_static_decoder_outputs": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/targeted-static.txt": "ce7d788a41a5c501a36bc7b1620d92d371a0ff555e9a4fc6deab4ae65640bcbb",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/drive-static.txt": "8fce756533ed887208fb8b6ce8efcff12d8fc3e071af70b7b71de5d326f49369",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-brake-abi-private/text-static-private.txt": "819c98448b354a94a1dbe9756a5b52460a32c08bbd38afed181c87ea69f1e2b8"
+  },
+  "objdump_version": "GNU objdump version 2.46.1-1.fc44",
+  "raw_instructions_or_tables_distributed": false,
+  "retail_code_executed": false,
+  "existing_derived_60case_sign_summary": {
+    "drive_target": {
+      "positive": 60,
+      "negative": 0,
+      "zero": 0
+    },
+    "brake_target": {
+      "positive": 0,
+      "negative": 60,
+      "zero": 0
+    },
+    "drive_rise": {
+      "positive": 60,
+      "negative": 0,
+      "zero": 0
+    },
+    "drive_return": {
+      "positive": 60,
+      "negative": 0,
+      "zero": 0
+    },
+    "brake_rise": {
+      "positive": 0,
+      "negative": 60,
+      "zero": 0
+    },
+    "brake_return": {
+      "positive": 0,
+      "negative": 60,
+      "zero": 0
+    }
+  },
+  "existing_derived_report_sha256": "493f69e7a0460b59c1f80e09592192fe6cdbc948062cae0abfe2bc23b6580b1c",
+  "note": "Initial narrow windows began midinstruction; entry/boundary facts use whole-section-base decode plus actual direct call targets/int3 barriers. No guessed0x405ea0initializer reuse."
+}

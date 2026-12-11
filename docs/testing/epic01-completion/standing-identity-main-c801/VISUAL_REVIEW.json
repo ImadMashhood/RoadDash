@@ -1,0 +1,158 @@
+{
+  "reviewer": "Codex agent independent technical still review",
+  "images_actually_viewed": 8,
+  "human_approval": false,
+  "continuous_motion_claim": false,
+  "reviews": [
+    {
+      "case": "standing-main-baseline",
+      "images": [
+        {
+          "image": "standing-main-baseline/images/00-pre-contact.png",
+          "sha256": "2c625b34c3be2729c45301e6635c34415604d07a59dab28264f87a497bc724cf",
+          "original_capture_metadata": {
+            "ack_tick": 138,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-baseline/captures/00-pre-contact.png",
+            "height": 900,
+            "label": "pre-contact",
+            "ready_through_ack": true,
+            "request_tick": 136,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-baseline/images/01-separated-physical-bodies.png",
+          "sha256": "35230515c4905579ce9aacbbaf4e3fbb2ead7106de2308e11158abcf3a4d7aac",
+          "original_capture_metadata": {
+            "ack_tick": 153,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-baseline/captures/01-separated-physical-bodies.png",
+            "height": 900,
+            "label": "separated-physical-bodies",
+            "ready_through_ack": true,
+            "request_tick": 151,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-baseline/images/02-rider-recovered.png",
+          "sha256": "877e332c9a33330d1c24e451835e395b0ff60918d8f2fdb7dc7112b187caf459",
+          "original_capture_metadata": {
+            "ack_tick": 443,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-baseline/captures/02-rider-recovered.png",
+            "height": 900,
+            "label": "rider-recovered",
+            "ready_through_ack": true,
+            "request_tick": 441,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-baseline/images/03-natural-animal-restoration.png",
+          "sha256": "7ca0da5bb765a192746dad333a15373ff18652c8ca221b18bc38c6f8a4af411d",
+          "original_capture_metadata": {
+            "ack_tick": 1234,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-baseline/captures/03-natural-animal-restoration.png",
+            "height": 900,
+            "label": "natural-animal-restoration",
+            "ready_through_ack": true,
+            "request_tick": 1232,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        }
+      ],
+      "observations": {
+        "00": "Coherent original standing horse and seated cowboy, player bike approaching.",
+        "01": "Horse immediately visible. Early upright/overlapping posture around humans/bike; this still alone is not settled-fall or complete separation proof.",
+        "02": "Horse visibly pitched off standing pose, readable torso/head/saddle/limbs; separate cowboy lies on asphalt; player remounted. Stylized geometry remains; not universal deformation approval.",
+        "03": "Coherent restored standing horse/cowboy, player bike separately visible."
+      }
+    },
+    {
+      "case": "standing-main-default",
+      "images": [
+        {
+          "image": "standing-main-default/images/00-pre-contact.png",
+          "sha256": "fcd7bf4797676a362fbfa12561eb564db583dca9f963684ce7a73c0b1fdbb71c",
+          "original_capture_metadata": {
+            "ack_tick": 150,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-default/captures/00-pre-contact.png",
+            "height": 900,
+            "label": "pre-contact",
+            "ready_through_ack": true,
+            "request_tick": 148,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-default/images/01-separated-physical-bodies.png",
+          "sha256": "973fbd126b134e1dd599a9fa1b8a1862f9bb6eb2012d959cfbbfb67037655971",
+          "original_capture_metadata": {
+            "ack_tick": 165,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-default/captures/01-separated-physical-bodies.png",
+            "height": 900,
+            "label": "separated-physical-bodies",
+            "ready_through_ack": true,
+            "request_tick": 163,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-default/images/02-rider-recovered.png",
+          "sha256": "61bd88f86a590d94705db47991541ca2fbfae9ee35ce18852500120998eca75f",
+          "original_capture_metadata": {
+            "ack_tick": 397,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-default/captures/02-rider-recovered.png",
+            "height": 900,
+            "label": "rider-recovered",
+            "ready_through_ack": true,
+            "request_tick": 395,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        },
+        {
+          "image": "standing-main-default/images/03-natural-animal-restoration.png",
+          "sha256": "5490fc544a83304235a0c2bdcdc55a61433d9b78ac6f0ce122d9586a32679bb5",
+          "original_capture_metadata": {
+            "ack_tick": 1246,
+            "dimensions_match": true,
+            "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-standing-main-default/captures/03-natural-animal-restoration.png",
+            "height": 900,
+            "label": "natural-animal-restoration",
+            "ready_through_ack": true,
+            "request_tick": 1244,
+            "width": 1440
+          },
+          "decoded": true,
+          "actually_reviewed_by_agent": true
+        }
+      ],
+      "observations": {
+        "00": "Coherent original standing horse and seated cowboy, player bike approaching.",
+        "01": "Horse immediately visible. Early upright/overlapping posture around humans/bike; this still alone is not settled-fall or complete separation proof.",
+        "02": "Horse visibly pitched off standing pose, readable torso/head/saddle/limbs; separate cowboy lies on asphalt; player remounted. Stylized geometry remains; not universal deformation approval.",
+        "03": "Coherent restored standing horse/cowboy, player bike separately visible."
+      }
+    }
+  ]
+}

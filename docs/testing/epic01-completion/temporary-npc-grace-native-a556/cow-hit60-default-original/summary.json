@@ -1,0 +1,52 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": false,
+  "passed": false,
+  "legal_yield_study": false,
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_contact_outcome",
+    "independent_cleanup_outcome",
+    "original_part_entities_retired",
+    "restored_root_and_child_colliders_valid",
+    "runtime errors or foreign interference",
+    "natural_restoration missing real fixed tick",
+    "four distinct expected capture stages"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-default/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "5f87f3a472a783b2dc31d2c8cdff0434a1a0a30e23c66a38b7809166780df57d"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-default/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6fecc2040695e4a22c67df1d6ba2aa79812dae88eeeaa54adabc8f40a39c82bf"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-default/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "77c35d4996154ce68fd57d8a99ebf69e8899842bc6f64816c65ba0a65c3da1ca"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": true
+}

@@ -1,0 +1,10 @@
+{
+  "selected_compiler_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "user_cargo_configs": {},
+  "standalone_command": "rustc +1.97.1 --edition=2024 --test helper.rs -o helper-tests-captured",
+  "note": "Standalone command uses no Cargo flags; main effective compiler invocation not independently captured here. Default target cfg SSE2,noFMA. Per-node interval includes exact intermediate values as well as rounded values, so fusing modeled multiply/add can be enclosed; arbitrary reassociation or approximate reciprocal is not authorized."
+}

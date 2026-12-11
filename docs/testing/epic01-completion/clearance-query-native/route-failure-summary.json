@@ -1,0 +1,22 @@
+{
+  "actual_candidates": 22,
+  "qualified": 0,
+  "failure_classifications": [
+    {
+      "kind": "cast_block",
+      "entity": "48901v1",
+      "count": 16
+    },
+    {
+      "kind": "cast_block",
+      "entity": "48896v1",
+      "count": 3
+    },
+    {
+      "kind": "cast_block",
+      "entity": "48905v1",
+      "count": 3
+    }
+  ],
+  "scope": "Real complete livecontext queries; each candidate stops at first blocking actual body. Available owned shape count16 does not mean all16 were individually evaluated after an earlier failure. No compare run or default promotion."
+}

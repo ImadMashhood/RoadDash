@@ -1,0 +1,152 @@
+{
+  "files": {
+    "README.md": {
+      "sha256": "36de9ef23775957a30cbd72367dc3f439cc3b2d4b36faee829e84ad427a9f08f",
+      "bytes": 2954
+    },
+    "REVIEWED_IMAGES.json": {
+      "sha256": "e4576b3a1112fd2902b831205ca523a941aeecbd1b3516c07c78bc6684b6a146",
+      "bytes": 1383
+    },
+    "SOURCE06_RELEASE_PROFILE_SUPERSESSION.json": {
+      "sha256": "a7198b40ab1027dd2bec7a23d56c7845e145ca552bc1ea08e71b542a2b0d54be",
+      "bytes": 1468
+    },
+    "SUMMARY.json": {
+      "sha256": "e240ffa017e57fe7ca1d2341e47415adf84b899cf378a927c4450ef691d91ce3",
+      "bytes": 2272
+    },
+    "native-eight/SUMMARY.json": {
+      "sha256": "57c30b1318bd042ea0a07c64f3bf35f6b7bdac7f24cebeda86b7507bacf4937f",
+      "bytes": 9865
+    },
+    "native-eight/city-baseline.txt": {
+      "sha256": "7255d02934db2ce09e52920c2d7436f412a2269ecca7d8672f715f9568482607",
+      "bytes": 186
+    },
+    "native-eight/city-default.txt": {
+      "sha256": "63df57ec1c1258000564a3aadf50896f24d9e73540260488cb267b18314ec52d",
+      "bytes": 566
+    },
+    "native-eight/hills-baseline.txt": {
+      "sha256": "54cb4b164ff47009267c6c5476550e47c2f656863b82abad490201c19a12a8b7",
+      "bytes": 263
+    },
+    "native-eight/hills-default.txt": {
+      "sha256": "9e7ecb8d2c45674c54dde74b427b82353a45f9ede8fc5b6626488163bfd4569b",
+      "bytes": 259
+    },
+    "native-eight/metro-baseline.txt": {
+      "sha256": "81bf85d826f4dca00f485f4b873f9c7bcb3c97ae0eb6f2bac747fd4cc6996edf",
+      "bytes": 189
+    },
+    "native-eight/metro-default.txt": {
+      "sha256": "31230cfa07d162bf23667ace4aa75dd6fa0902e4fc68c631ee4ee4f73a92eed6",
+      "bytes": 186
+    },
+    "native-eight/valley-baseline.txt": {
+      "sha256": "582e05efec5fe3e2f6e1115a2470e2d60af5ae0ae5dea0d9d337b7cfda391d19",
+      "bytes": 192
+    },
+    "native-eight/valley-default.txt": {
+      "sha256": "98116dc1b96332b3762cf2090c470fc7def14da8a9ea45173fa6f22b6d4a54db",
+      "bytes": 189
+    },
+    "phase1/aggressive-soak.txt": {
+      "sha256": "e94a211c5262f52346de1b212c58ec9f60b18734659843f94326be48849e2fac",
+      "bytes": 267
+    },
+    "phase1/audit.txt": {
+      "sha256": "f99c30fd146c4a0caf783983ac37b25e3e93e7bf9bff527e007fa188d18f5c21",
+      "bytes": 222
+    },
+    "phase1/checks.json": {
+      "sha256": "30d41896ef25714c0b79df8f2c345519f460f797d9bbe41e4b9365ba39fd24cb",
+      "bytes": 7058
+    },
+    "phase1/clippy.txt": {
+      "sha256": "2db13c04d03cdf21953938f276cd0d17f2570b399eff152a5e2787988e46be68",
+      "bytes": 313
+    },
+    "phase1/debug-build.txt": {
+      "sha256": "b10563a98572ae5c79db8ef2d2804da58d3d45132b3e1b6244f59f78840cf712",
+      "bytes": 141
+    },
+    "phase1/fmt.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "phase1/offline-check.txt": {
+      "sha256": "0c52866c3d4d665817870a4dfb182931ec828b3fc4d8c2d6c5e78634b2d7e8a3",
+      "bytes": 313
+    },
+    "phase1/offline-tests.txt": {
+      "sha256": "68015abfdc2285a293759985d16ca32379f4c75bfb7ca50ca25cdf1c92f9d310",
+      "bytes": 85517
+    },
+    "phase1/python.txt": {
+      "sha256": "ee41b67136cbf95a5e2c2aa2c9a0edad2ed7ef2589ec9e1454c86a301ad88c19",
+      "bytes": 135
+    },
+    "phase1/release.txt": {
+      "sha256": "9cc445b90559a4de35d5a1ec2adf0413fb447cbd9859a99a2c7e40eed0815246",
+      "bytes": 291
+    },
+    "phase1/source.json": {
+      "sha256": "51e8b72607cd2bfb5e6b04d7d8db71251de26aeee47b0acab7b3a5bec46e14a3",
+      "bytes": 175853
+    },
+    "phase1/tree-source-bake.txt": {
+      "sha256": "da86a3b70649194c8712fa7c5afd3b9915ef8bca502c3857e135f1ddad93ae7e",
+      "bytes": 183
+    },
+    "phase1/workspace.txt": {
+      "sha256": "f3631edd7834c0b4e9842e09e6f613a493dd8ef1adb4fdc67bf8703c3bc9bbdf",
+      "bytes": 123680
+    },
+    "release-phase2/RESULT.json": {
+      "sha256": "d34aaad555fb092ae4212666e4e056e4d74bcc4a3c82e08c3ba158e60d60a931",
+      "bytes": 1124
+    },
+    "release-phase2/release.txt": {
+      "sha256": "d30dbdc8e34a7376d22163547b8466ba55e32570935bd08e065b60e8ed9390a3",
+      "bytes": 305
+    },
+    "reviewed/city-03-crash.png": {
+      "sha256": "121e75cb64fd6007ba2647d6e8b0b1ee72d7f7fbe20642c1c4fbc120c783fa7b",
+      "bytes": 1271141
+    },
+    "reviewed/hills-03-crash.png": {
+      "sha256": "5ca34da0a89dd671f76343d5a76baa4c0729522e16c6bc6baeeb2d4deb572975",
+      "bytes": 1377337
+    },
+    "reviewed/metro-03-crash.png": {
+      "sha256": "9529817dff7faa9db16b080d957583d27533cdfcd13b6cf335f82af84ce6384f",
+      "bytes": 1308946
+    },
+    "reviewed/valley-03-crash.png": {
+      "sha256": "c7daadb59a611d62a518c5af7493589aa2d5c6a823be035d329471fb8fbcdf00",
+      "bytes": 1092203
+    },
+    "source06-release-attestation.json": {
+      "sha256": "354eed2232455fcb021a23a24d913554ffb4061108e6f2a2eb73096f83f4a8bb",
+      "bytes": 714
+    },
+    "supplement/RESULT.json": {
+      "sha256": "aa77048972f31b0c44cbe40fc79dd1326b90b5ceb90c6eb6bd781f9bb538fb19",
+      "bytes": 2427
+    },
+    "supplement/actual-impact-motion.txt": {
+      "sha256": "f2ef2ce741512d91b00b5f6e2159b579ef30b4f137a65b7cff2385a87cf5ae8a",
+      "bytes": 573
+    },
+    "supplement/actual-mounted-layout.txt": {
+      "sha256": "1a7efbb150d1b22eccf20a811aa1907e9dd882fa642cdaa15a7b64f2912e8cfd",
+      "bytes": 677
+    },
+    "supplement/aggressive-soak.txt": {
+      "sha256": "a69f5019fc2869e8b2e1a29caeb947a55676c6c9f9517ae039695f2b24106cf3",
+      "bytes": 790
+    }
+  }
+}

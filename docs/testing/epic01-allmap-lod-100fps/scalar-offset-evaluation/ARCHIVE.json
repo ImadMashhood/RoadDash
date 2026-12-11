@@ -1,0 +1,16 @@
+{
+  "files": 105,
+  "uncompressed_bytes": 43457723,
+  "archive_bytes": 5207870,
+  "archive_sha256": "61a65497b755ea8b34ae3809dce30bfb47627a680557265b58c49db2cafd69e9",
+  "suffixes": {
+    ".json": 64,
+    ".patch": 1,
+    ".md": 5,
+    ".txt": 17,
+    ".jsonl": 11,
+    ".py": 6,
+    ".rs": 1
+  },
+  "scope": "exact candidate experiment evidence; no runtime promotion or new requirement closure"
+}

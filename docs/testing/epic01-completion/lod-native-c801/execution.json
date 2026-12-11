@@ -1,0 +1,538 @@
+{
+  "preparation_only": false,
+  "initial_fence": {
+    "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "source_file_count": 1209,
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+    "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+    "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+  },
+  "attestation_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+  "build_receipt_sha256": "d3d18780a18a288bfe72e1e22fc5f2e5666bfcfe09ab55f176b0082766f16c86",
+  "cases": [
+    {
+      "track": "city",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--lod-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "city",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/performance"
+      },
+      "status": "PASS",
+      "watchdog_seconds": 600,
+      "started_utc": "2026-12-04T16:29:13.079935+00:00",
+      "before": {
+        "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+        "source_file_count": 1209,
+        "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+        "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+        "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+        "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+      },
+      "child_pid": 3420059,
+      "owned_process_group": 3420059,
+      "cleanup": {
+        "owned_process_group": 3420059,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "actual_adapter_log_lines": [
+        "2026-12-04T16:29:13.601043Z  INFO bevy_render::renderer: AdapterInfo { name: \"NVIDIA GeForce RTX 3080\", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: \"0000:0a:00.0\", driver: \"NVIDIA\", driver_info: \"620.70.06\", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }"
+      ],
+      "original_report": {
+        "direct_crossfades": 381,
+        "limits": "captures and source/coverage checks do not imply perfect parallax, zero silhouette change or hardware/performance approval",
+        "map": "city",
+        "max_cached_lods": 16,
+        "max_city_transition_groups": 8,
+        "max_displayed_panels": 0,
+        "max_displayed_triangles": 0,
+        "render_frames": 1080,
+        "saves": false,
+        "views": "continuous near/far sweep, reverse review and Valley all-face orbit"
+      },
+      "decoded_pngs": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0090.png",
+          "bytes": 1407401,
+          "sha256": "9c057d1d187177fa8bde7dd4c4cea938724aec8ae07c5c727dbc0b150ef7d00f",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0180.png",
+          "bytes": 1407466,
+          "sha256": "18e87c9b6c982e9e5fde4fd858f2bee2a42347727150d4b9aa90e6cc124c1864",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0270.png",
+          "bytes": 1407398,
+          "sha256": "64d13db0bd9573032d02b8c6431b93ab3a8b92f48fe4508a416aab44abb1f3eb",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0360.png",
+          "bytes": 1525698,
+          "sha256": "b2bac7d5c97808d23e15c1881ca943bec73276040f8e1b105f4d4911c614d6cf",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0450.png",
+          "bytes": 1424703,
+          "sha256": "cac06d6c48de033e50112893665f020b5f8bb1bb029e1761040ef5744ea0b821",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0540.png",
+          "bytes": 1304389,
+          "sha256": "c9a714953b64ddc87aad0371d1db18fa64f18be2aba83f76a772bb74f9a903eb",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0630.png",
+          "bytes": 1441342,
+          "sha256": "7c47bebc39a8b0cca80e7cb8cdd91d9e570efde6263d725a9c002cb8c581e31e",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0720.png",
+          "bytes": 1373532,
+          "sha256": "68ffe83dd75081f1c35ec8462563c6a678277a993f3e8ad05eaeead825a3209e",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0810.png",
+          "bytes": 1507543,
+          "sha256": "b6f2d6cb746c1fa2ec4d0b4d348bc23a642bc3ff7a65966b41216c70abde08d5",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0900.png",
+          "bytes": 1447199,
+          "sha256": "5582c897eefe711df8e6be0fe8ab5553fa47aa92b4899331c265ff3e5e7fa670",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0990.png",
+          "bytes": 1497645,
+          "sha256": "41ab0718839ccc2174ac2e25e04acfbcf365e1b95a69c5cc62b1e0a6c5c2d359",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        }
+      ],
+      "after": {
+        "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+        "source_file_count": 1209,
+        "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+        "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+        "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+        "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+      },
+      "failures": [],
+      "finished_utc": "2026-12-04T16:29:44.671664+00:00",
+      "raw_manifest": [
+        {
+          "path": "native.txt",
+          "sha256": "eee6faca6c8873d000c0d2b7a83ed863beb37ebdd51cc65c959674af9954bf24",
+          "bytes": 999
+        },
+        {
+          "path": "performance/performance-3420059.jsonl",
+          "sha256": "7f884a64a3a9099e30940dc36f06b882293c35aa5be889952fc9eaa09cba7b7a",
+          "bytes": 228720
+        },
+        {
+          "path": "screenshots/lod-city/0090.png",
+          "sha256": "9c057d1d187177fa8bde7dd4c4cea938724aec8ae07c5c727dbc0b150ef7d00f",
+          "bytes": 1407401
+        },
+        {
+          "path": "screenshots/lod-city/0180.png",
+          "sha256": "18e87c9b6c982e9e5fde4fd858f2bee2a42347727150d4b9aa90e6cc124c1864",
+          "bytes": 1407466
+        },
+        {
+          "path": "screenshots/lod-city/0270.png",
+          "sha256": "64d13db0bd9573032d02b8c6431b93ab3a8b92f48fe4508a416aab44abb1f3eb",
+          "bytes": 1407398
+        },
+        {
+          "path": "screenshots/lod-city/0360.png",
+          "sha256": "b2bac7d5c97808d23e15c1881ca943bec73276040f8e1b105f4d4911c614d6cf",
+          "bytes": 1525698
+        },
+        {
+          "path": "screenshots/lod-city/0450.png",
+          "sha256": "cac06d6c48de033e50112893665f020b5f8bb1bb029e1761040ef5744ea0b821",
+          "bytes": 1424703
+        },
+        {
+          "path": "screenshots/lod-city/0540.png",
+          "sha256": "c9a714953b64ddc87aad0371d1db18fa64f18be2aba83f76a772bb74f9a903eb",
+          "bytes": 1304389
+        },
+        {
+          "path": "screenshots/lod-city/0630.png",
+          "sha256": "7c47bebc39a8b0cca80e7cb8cdd91d9e570efde6263d725a9c002cb8c581e31e",
+          "bytes": 1441342
+        },
+        {
+          "path": "screenshots/lod-city/0720.png",
+          "sha256": "68ffe83dd75081f1c35ec8462563c6a678277a993f3e8ad05eaeead825a3209e",
+          "bytes": 1373532
+        },
+        {
+          "path": "screenshots/lod-city/0810.png",
+          "sha256": "b6f2d6cb746c1fa2ec4d0b4d348bc23a642bc3ff7a65966b41216c70abde08d5",
+          "bytes": 1507543
+        },
+        {
+          "path": "screenshots/lod-city/0900.png",
+          "sha256": "5582c897eefe711df8e6be0fe8ab5553fa47aa92b4899331c265ff3e5e7fa670",
+          "bytes": 1447199
+        },
+        {
+          "path": "screenshots/lod-city/0990.png",
+          "sha256": "41ab0718839ccc2174ac2e25e04acfbcf365e1b95a69c5cc62b1e0a6c5c2d359",
+          "bytes": 1497645
+        },
+        {
+          "path": "screenshots/lod-city/report.json",
+          "sha256": "fe55026fdf52893b70e532d13d81343bf66452aded442909b1db0aef802ab070",
+          "bytes": 431
+        }
+      ]
+    },
+    {
+      "track": "valley",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--lod-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/performance"
+      },
+      "status": "PASS",
+      "watchdog_seconds": 600,
+      "started_utc": "2026-12-04T16:29:44.682762+00:00",
+      "before": {
+        "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+        "source_file_count": 1209,
+        "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+        "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+        "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+        "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+      },
+      "child_pid": 3420434,
+      "owned_process_group": 3420434,
+      "cleanup": {
+        "owned_process_group": 3420434,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "actual_adapter_log_lines": [
+        "2026-12-04T16:29:45.095764Z  INFO bevy_render::renderer: AdapterInfo { name: \"NVIDIA GeForce RTX 3080\", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: \"0000:0a:00.0\", driver: \"NVIDIA\", driver_info: \"620.70.06\", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }"
+      ],
+      "original_report": {
+        "direct_crossfades": 52,
+        "limits": "captures and source/coverage checks do not imply perfect parallax, zero silhouette change or hardware/performance approval",
+        "map": "valley",
+        "max_cached_lods": 12,
+        "max_city_transition_groups": 0,
+        "max_displayed_panels": 132,
+        "max_displayed_triangles": 150434,
+        "render_frames": 1080,
+        "saves": false,
+        "views": "continuous near/far sweep, reverse review and Valley all-face orbit"
+      },
+      "decoded_pngs": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0090.png",
+          "bytes": 814403,
+          "sha256": "8b31368771b0dd8400bb2386c48e38de3af8fa299a310983525d1bd1592617b3",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0180.png",
+          "bytes": 1521114,
+          "sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0270.png",
+          "bytes": 816404,
+          "sha256": "ba4df472f207697e1bec7387e7905031c86a8a0d1fc34491cac27ea912b044ce",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0360.png",
+          "bytes": 782704,
+          "sha256": "2e6d2a9d38b46ec1210ec3349449721d36e8d1a9c1aa51b3c9c6b783d47d0fe1",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0450.png",
+          "bytes": 791263,
+          "sha256": "f27d2821e96646a813a7a3766dccc902ddaac3e8fc583c219f504a8fc0c02ab5",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0540.png",
+          "bytes": 887096,
+          "sha256": "4b4e5d2a50b73164facde4fafaa3e8e25ebdd56af1268e8a96daa749f18eedea",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0630.png",
+          "bytes": 714374,
+          "sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0720.png",
+          "bytes": 866561,
+          "sha256": "ec55d7b43ffb658daaf668d6bd8db67391b7e081dd5f05e3a29274bd2e1fef95",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0810.png",
+          "bytes": 814403,
+          "sha256": "8b31368771b0dd8400bb2386c48e38de3af8fa299a310983525d1bd1592617b3",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0900.png",
+          "bytes": 1521114,
+          "sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0990.png",
+          "bytes": 816404,
+          "sha256": "ba4df472f207697e1bec7387e7905031c86a8a0d1fc34491cac27ea912b044ce",
+          "dimensions": [
+            1440,
+            900
+          ],
+          "visual_approval": false
+        }
+      ],
+      "after": {
+        "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+        "source_file_count": 1209,
+        "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+        "coordinator_sha256": "5f81fc80dcfdf01d27ceb2211b964f2703c252663cd2953079643e18f891d13d",
+        "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+        "original_lod_source_sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d"
+      },
+      "failures": [],
+      "finished_utc": "2026-12-04T16:30:02.021318+00:00",
+      "raw_manifest": [
+        {
+          "path": "native.txt",
+          "sha256": "2f1e7b8d76546b7cf192a90bb60669dc9be6914200c7993879364fbd638c3c19",
+          "bytes": 926
+        },
+        {
+          "path": "performance/performance-3420434.jsonl",
+          "sha256": "74b715d834052565d890415a113e557079cfc5db56a50d2cb87ccb53a5aed895",
+          "bytes": 98195
+        },
+        {
+          "path": "screenshots/lod-valley/0090.png",
+          "sha256": "8b31368771b0dd8400bb2386c48e38de3af8fa299a310983525d1bd1592617b3",
+          "bytes": 814403
+        },
+        {
+          "path": "screenshots/lod-valley/0180.png",
+          "sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+          "bytes": 1521114
+        },
+        {
+          "path": "screenshots/lod-valley/0270.png",
+          "sha256": "ba4df472f207697e1bec7387e7905031c86a8a0d1fc34491cac27ea912b044ce",
+          "bytes": 816404
+        },
+        {
+          "path": "screenshots/lod-valley/0360.png",
+          "sha256": "2e6d2a9d38b46ec1210ec3349449721d36e8d1a9c1aa51b3c9c6b783d47d0fe1",
+          "bytes": 782704
+        },
+        {
+          "path": "screenshots/lod-valley/0450.png",
+          "sha256": "f27d2821e96646a813a7a3766dccc902ddaac3e8fc583c219f504a8fc0c02ab5",
+          "bytes": 791263
+        },
+        {
+          "path": "screenshots/lod-valley/0540.png",
+          "sha256": "4b4e5d2a50b73164facde4fafaa3e8e25ebdd56af1268e8a96daa749f18eedea",
+          "bytes": 887096
+        },
+        {
+          "path": "screenshots/lod-valley/0630.png",
+          "sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b",
+          "bytes": 714374
+        },
+        {
+          "path": "screenshots/lod-valley/0720.png",
+          "sha256": "ec55d7b43ffb658daaf668d6bd8db67391b7e081dd5f05e3a29274bd2e1fef95",
+          "bytes": 866561
+        },
+        {
+          "path": "screenshots/lod-valley/0810.png",
+          "sha256": "8b31368771b0dd8400bb2386c48e38de3af8fa299a310983525d1bd1592617b3",
+          "bytes": 814403
+        },
+        {
+          "path": "screenshots/lod-valley/0900.png",
+          "sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+          "bytes": 1521114
+        },
+        {
+          "path": "screenshots/lod-valley/0990.png",
+          "sha256": "ba4df472f207697e1bec7387e7905031c86a8a0d1fc34491cac27ea912b044ce",
+          "bytes": 816404
+        },
+        {
+          "path": "screenshots/lod-valley/report.json",
+          "sha256": "85d02ac4b293a9df009fe8f22932914daa5e881f65798bdbf815aba8c274b4ac",
+          "bytes": 439
+        }
+      ]
+    }
+  ],
+  "order": [
+    "city",
+    "valley"
+  ],
+  "no_source_Cargo_or_assertion_changes": true,
+  "no_quiet_performance_or_visual_hardware_approval": true,
+  "original_frame_target": 1080,
+  "expected_png_frames": [
+    90,
+    180,
+    270,
+    360,
+    450,
+    540,
+    630,
+    720,
+    810,
+    900,
+    990
+  ],
+  "scope": "Only original City/Valley LOD source/geometry functional controls. Failfast no retry. No structural survey authorization.",
+  "status": "both_original_cases_PASS",
+  "finished_utc": "2026-12-04T16:30:02.029238+00:00"
+}

@@ -1,0 +1,124 @@
+{
+  "case": {
+    "key": "lod-valley",
+    "track": "valley",
+    "flags": [
+      "--lod-survey"
+    ],
+    "timeout": 300
+  },
+  "before": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/road-dash",
+    "--lod-survey"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "valley",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-valley/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-valley/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-valley/performance"
+  },
+  "started_utc": "2026-12-04T00:39:36.203126+00:00",
+  "owned_group": 2894344,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "direct_crossfades": 52,
+      "limits": "captures and source/coverage checks do not imply perfect parallax, zero silhouette change or hardware/performance approval",
+      "map": "valley",
+      "max_cached_lods": 12,
+      "max_city_transition_groups": 0,
+      "max_displayed_panels": 132,
+      "max_displayed_triangles": 150434,
+      "render_frames": 1080,
+      "saves": false,
+      "views": "continuous near/far sweep, reverse review and Valley all-face orbit"
+    },
+    "validated_pngs": [
+      "screenshots/lod-valley/0090.png",
+      "screenshots/lod-valley/0180.png",
+      "screenshots/lod-valley/0270.png",
+      "screenshots/lod-valley/0360.png",
+      "screenshots/lod-valley/0450.png",
+      "screenshots/lod-valley/0540.png",
+      "screenshots/lod-valley/0630.png",
+      "screenshots/lod-valley/0720.png",
+      "screenshots/lod-valley/0810.png",
+      "screenshots/lod-valley/0900.png",
+      "screenshots/lod-valley/0990.png"
+    ]
+  },
+  "passed": true,
+  "wall_seconds": 28.947789013036527,
+  "after": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 519,
+      "sha256": "e30597f7fb5bfe6ee9bf69bb5bb8fceb9a9f54a6a3cb2359311d870eef07079c"
+    },
+    "performance/performance-2894344.jsonl": {
+      "bytes": 171911,
+      "sha256": "b141f2bb3c0140ac7b24bfa3bef3d3234f65998d110b7a08bb8a7c39c3bbb59e"
+    },
+    "screenshots/lod-valley/0090.png": {
+      "bytes": 814328,
+      "sha256": "52475eb8bfb6ad16ef03c0f693e8a9fc20ade1ff89afa76ab3d2ff9ef9ea84a7"
+    },
+    "screenshots/lod-valley/0180.png": {
+      "bytes": 1514336,
+      "sha256": "8ff2625b70ea3990cb3ae98067d6a99a81cb0d2f2f3365165e8140122553e798"
+    },
+    "screenshots/lod-valley/0270.png": {
+      "bytes": 816435,
+      "sha256": "aa7e44af9b84e88b414f4711346e9a02b0c7c9a4d2aa12d17665f17596d5c7e4"
+    },
+    "screenshots/lod-valley/0360.png": {
+      "bytes": 782720,
+      "sha256": "19743a2c5aa44953a331ea98e063f7027aca1701d8c9e8e6952cb01de5e75039"
+    },
+    "screenshots/lod-valley/0450.png": {
+      "bytes": 791174,
+      "sha256": "a8e65a8b7b5dc9ec9ea2c4ebdfe8392866790207596daa31f3f846b61c204037"
+    },
+    "screenshots/lod-valley/0540.png": {
+      "bytes": 886664,
+      "sha256": "96e93d0e34af9d273b3a7fb72e1df050d8975dbdbcc1231a894c529023b31772"
+    },
+    "screenshots/lod-valley/0630.png": {
+      "bytes": 714374,
+      "sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b"
+    },
+    "screenshots/lod-valley/0720.png": {
+      "bytes": 865828,
+      "sha256": "99aaa0a8c6074a99c4f38e43193c21aa7e30be73d40621db08a2853e87994dad"
+    },
+    "screenshots/lod-valley/0810.png": {
+      "bytes": 814328,
+      "sha256": "52475eb8bfb6ad16ef03c0f693e8a9fc20ade1ff89afa76ab3d2ff9ef9ea84a7"
+    },
+    "screenshots/lod-valley/0900.png": {
+      "bytes": 1514306,
+      "sha256": "9bdce923fa6c671fe01243f4635950cb1c2cdf4df0a764255dba1c689d4e5950"
+    },
+    "screenshots/lod-valley/0990.png": {
+      "bytes": 816435,
+      "sha256": "aa7e44af9b84e88b414f4711346e9a02b0c7c9a4d2aa12d17665f17596d5c7e4"
+    },
+    "screenshots/lod-valley/report.json": {
+      "bytes": 439,
+      "sha256": "85d02ac4b293a9df009fe8f22932914daa5e881f65798bdbf815aba8c274b4ac"
+    }
+  }
+}

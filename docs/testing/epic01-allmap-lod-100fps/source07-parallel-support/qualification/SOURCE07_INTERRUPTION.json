@@ -1,0 +1,22 @@
+{
+  "status": "ORIGINAL_INTERRUPTED_RETAINED",
+  "original_receipt": "output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/checks.json",
+  "original_receipt_sha256": "2176de7631071b69724f261a80820d91c0d704a4e83e1b8ee427703ae22ef262",
+  "observed_error": "KeyboardInterrupt(15)",
+  "signals": [
+    15
+  ],
+  "cause": "Unknown; Root did not request termination. No offline test coverage inferred from incomplete compilation.",
+  "continuation_prepared": "output/testing/epic01-allmap-lod-100fps/run_checks_source07_continuation02.py",
+  "continuation_launched": false,
+  "software_completed": [
+    "fmt",
+    "clippy",
+    "workspace",
+    "debug-build",
+    "offline-check"
+  ],
+  "separate_release_pass": true,
+  "native_eight": "7 PASS / City-default original timeout FAIL",
+  "fps_claim": false
+}

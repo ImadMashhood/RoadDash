@@ -1,0 +1,12 @@
+{
+  "compared_release": "mounted-road-dash",
+  "rows": 18,
+  "baseline_rows": 9,
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "all_non_timing_rows_exact": true,
+  "baseline_rows_exact": true,
+  "finite_all": true,
+  "claim": "Measured lab fields only; not native full-state, recovery observer-path passivity or performance."
+}

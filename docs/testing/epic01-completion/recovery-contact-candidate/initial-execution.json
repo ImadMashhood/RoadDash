@@ -1,0 +1,23 @@
+{
+  "candidate_patch_sha256": "1c7ab75b07f08c6815c0e2f58d6b97d4df272ac6e59f020422e67db53f870864",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "road-dash",
+    "--lib",
+    "recovery::standup::tests::",
+    "--",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "test_result": "28 passed; 1 failed",
+  "only_failure": "recovery::standup::tests::support_order_tests::grounding_tests::real_dynamic_feet_settle_under_normal_solver_without_collision_only_or_injected_contacts",
+  "original17_and_archived5_pass": true,
+  "test_log_sha256": "9b4771da5ae8026cbb249987a023a39a9444cd473df737c60c1140d1a129e969",
+  "status": "candidate_under_investigation_not_promoted",
+  "positive_gap_cause_established": false,
+  "native_run": false
+}

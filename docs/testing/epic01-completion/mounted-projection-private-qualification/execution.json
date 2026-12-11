@@ -1,0 +1,184 @@
+{
+  "phase": "finished",
+  "started_receipt_utc": "2026-12-04T10:36:45.709204+00:00",
+  "base_frozen_manifest": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/completion-corrections-attempt08-source.tar.gz",
+  "source_archive_sha256": "e738dc3907bfb853b949a0be0771d7498996f9d76dcb924099eefa646ff5bb76",
+  "resource_context": "Root authorized ROOTtargetexclusive private debug tests. Concurrent historical world_npcs release qualification uses separate unique targets/jobs1; independent functional traffic native completed. No performanceclaim; no processes interrupted.",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "baseline_source": {
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "src/world_gen/hills/mounted.rs": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+    "src/world_gen/hills/mounted_support.rs": "89160433226168897fbd24f3f2e38dc28c7fcb62cb2118e68297a03e61451fe1"
+  },
+  "commands": [
+    {
+      "phase": "baseline-red",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted::tests::captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "log": "baseline-red.log",
+      "exit_code": 101,
+      "outcome": "HARNESS_COMPILE_FAILURE_NOT_RED"
+    },
+    {
+      "phase": "second-harness-failure",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted::tests::captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "log": "baseline-red-retry.log",
+      "exit_code": 101,
+      "outcome": "HARNESS_PREPARATION_FAILED_THEN_IDENTICAL_COMPILE_FAILURE_NOT_RED"
+    },
+    {
+      "phase": "actual-baseline-red",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted::tests::captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "log": "baseline-red-qualified.log",
+      "exit_code": 101,
+      "outcome": "VALID_RED_EXACT_CAPTURED_PROJECTED_CLEARANCE",
+      "matched_tests": 1,
+      "passes": 0,
+      "failures": 1,
+      "filtered_out": 797,
+      "assertion": "the actual adapter-projected four-foot graph penetrates terrain",
+      "log_sha256": "5811355be08b9fabaa9591942351c4f71819b9aa0fc0bf6cd8ece19308e7e35f"
+    },
+    {
+      "phase": "candidate-green",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted::tests::captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "log": "candidate-green.log",
+      "exit_code": 101,
+      "outcome": "STALE_BASELINE_ARTIFACT_CANDIDATE_NOT_RECOMPILED",
+      "log_sha256": "4680899d02fe9c78ddd3bb0a71d7f71bc18eee7219cfc8bb4b00a5b90b1708b5",
+      "reason": "copy2 preserved an earlier candidate source mtime; Cargo finished0.29s without compiling app and re-used old RED binary. This is not candidate acceptance.",
+      "source_mtime_before_refresh_ns": 1796380205254527097,
+      "artifact_mtime_ns": 1796380996724320754,
+      "source_mtime_after_refresh_ns": 1796381126540657354
+    },
+    {
+      "phase": "candidate-green-qualified-recompile",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted::tests::captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "log": "candidate-green-recompiled.log",
+      "exit_code": 0,
+      "outcome": "VALID_GREEN_RECOMPILED_SAME_TEST",
+      "matched_tests": 1,
+      "passes": 1,
+      "failures": 0,
+      "filtered_out": 797,
+      "log_sha256": "15d42942c1909c8c3294e539b1032814ae9ce147f824de7947e8ba21f5b28b1e"
+    },
+    {
+      "phase": "focused-mounted-and-support",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+        "--lib",
+        "world_gen::hills::mounted",
+        "--",
+        "--nocapture"
+      ],
+      "log": "focused-mounted.log",
+      "exit_code": 0,
+      "outcome": "FOCUSED_MOUNTED_AND_SUPPORT_PASS",
+      "matched_tests": 16,
+      "passes": 16,
+      "failures": 0,
+      "ignored": 0,
+      "filtered_out": 782,
+      "log_sha256": "72569f152bc52a8d6eaab2bcb0b8758d2e89830534e0dd09edef37704d46b6af"
+    }
+  ],
+  "main_edits": false,
+  "compile_fixture_additions": [
+    {
+      "path": "docs/testing/polish-12/pass07/roughness-fixture.json",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "bytes": 324,
+      "source": "verified clean f734 Gitblob, equals main"
+    },
+    {
+      "path": "docs/testing/part02-authoring/fold-fixtures.json",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "bytes": 5960,
+      "source": "verified clean f734 Gitblob, equals main"
+    },
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "bytes": 1121,
+      "source": "verified clean f734 Gitblob, equals main"
+    },
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "bytes": 6146,
+      "source": "verified clean f734 Gitblob, equals main"
+    }
+  ],
+  "valid_red_test_source_sha256": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+  "candidate_source_sha256": "0829a947337c9d3d3ee579dfe68b2cd273f9240782b75197056ad81d14fb1c90",
+  "finished_utc": "2026-12-04T10:49:08.664247+00:00",
+  "final_source": {
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "src/world_gen/hills/mounted.rs": "24ea76cf9d993f7a94aec46b56146fb04d19c34ce59b85d0a9e75f403088bcc7",
+    "src/world_gen/hills/mounted_support.rs": "0829a947337c9d3d3ee579dfe68b2cd273f9240782b75197056ad81d14fb1c90"
+  },
+  "main_source_modified": false,
+  "root_target_handoff": "PRIVATE rootlib artifact road_dash-e268aaf9a1dc226e; root must refresh main source mtimes/build before main acceptance"
+}

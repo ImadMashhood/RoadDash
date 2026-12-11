@@ -1,0 +1,167 @@
+[
+  {
+    "map": "metro",
+    "status": "PASS_NATIVE_COST_TARGET_MISSED",
+    "native_exit_code": 0,
+    "whole_original_Valley_benchmark_failed": false,
+    "functional_geometry_reports_complete": true,
+    "original_p95_target_met": false,
+    "original_p95_target_ms": 16.7,
+    "wall_frame_p95_ms": 32.278297424316406,
+    "metrics_original_measurement_label": "bounded wall-clock sample, not GPU timing or a hardware certification",
+    "census_scalar_fields": {
+      "civic_sites": 14,
+      "farm_cows": 16,
+      "farm_props": 16,
+      "shoulder_triangles": 19818,
+      "grass_tufts": 78911,
+      "grass_batches": 479,
+      "grass_triangles": 1420398,
+      "crop_stems": 147552,
+      "crop_batches": 635,
+      "crop_triangles": 885312,
+      "buildings": 19108,
+      "chunks": 3074,
+      "render_triangles": 5350345,
+      "collision_triangles": 2697403,
+      "source_collision_batches": 2930,
+      "static_collision_batches": 2535,
+      "physical_routes": 2,
+      "crossing_cars": 58,
+      "street_props": 1552,
+      "parked_cars": 122,
+      "walking_pedestrians": 480,
+      "source_layout_sha256": "36ad931648350ba814849f266f67e6a1d6c4025dcb75e6ee1afe246ed23683f2"
+    },
+    "actual_adapter_log_lines": [
+      "2026-12-04T16:46:07.843931Z  INFO bevy_render::renderer: AdapterInfo { name: \"NVIDIA GeForce RTX 3080\", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: \"0000:0a:00.0\", driver: \"NVIDIA\", driver_info: \"620.70.06\", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }"
+    ],
+    "cleanup": {
+      "owned_process_group": 3427136,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "source_file_count": 1209,
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+      "coordinator_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+      "original_survey_source_sha256": {
+        "src/world_gen/metropolis/survey.rs": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+        "src/world_gen/survey.rs": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685"
+      }
+    },
+    "after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "source_file_count": 1209,
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+      "coordinator_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+      "original_survey_source_sha256": {
+        "src/world_gen/metropolis/survey.rs": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+        "src/world_gen/survey.rs": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685"
+      }
+    },
+    "actual_dimensions": [
+      [
+        1440,
+        900
+      ]
+    ],
+    "decoded_png_count": 14,
+    "fatal_failures": [],
+    "original_overrides": {
+      "ROADDASH_TRACK": "metro",
+      "ROADDASH_QUALITY": "high",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_SURVEY_CAPTURE": "1",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/performance"
+    },
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01"
+  },
+  {
+    "map": "valley",
+    "status": "FAIL_ORIGINAL_BENCHMARK",
+    "native_exit_code": 1,
+    "whole_original_Valley_benchmark_failed": true,
+    "functional_geometry_reports_complete": true,
+    "original_p95_target_met": false,
+    "original_p95_target_ms": 16.7,
+    "wall_frame_p95_ms": 19.569181442260742,
+    "metrics_original_measurement_label": "bounded wall-clock sample, not GPU timing or a hardware certification",
+    "census_scalar_fields": {
+      "benchmark": "warmed city view with active fifteen-racer simulation; current default rendering, no production quality preset",
+      "fields": 42,
+      "junctions": 9,
+      "limitations": "bounded wall-frame sample, not GPU timing or Windows hardware certification",
+      "logical_buildings": 657,
+      "p95_target_met": false,
+      "p95_target_ms": 16.7,
+      "present_mode": "AutoNoVsync",
+      "sections_captured": 15,
+      "update_mode": "Continuous focused and unfocused (benchmark only)",
+      "visible_far_proxies": 2797,
+      "visible_near_parts": 238,
+      "window_focused": true
+    },
+    "actual_adapter_log_lines": [
+      "2026-12-04T16:46:48.781586Z  INFO bevy_render::renderer: AdapterInfo { name: \"NVIDIA GeForce RTX 3080\", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: \"0000:0a:00.0\", driver: \"NVIDIA\", driver_info: \"620.70.06\", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }"
+    ],
+    "cleanup": {
+      "owned_process_group": 3427412,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "source_file_count": 1209,
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+      "coordinator_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+      "original_survey_source_sha256": {
+        "src/world_gen/metropolis/survey.rs": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+        "src/world_gen/survey.rs": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685"
+      }
+    },
+    "after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "source_file_count": 1209,
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+      "coordinator_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+      "original_survey_source_sha256": {
+        "src/world_gen/metropolis/survey.rs": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+        "src/world_gen/survey.rs": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685"
+      }
+    },
+    "actual_dimensions": [
+      [
+        1920,
+        1080
+      ]
+    ],
+    "decoded_png_count": 29,
+    "fatal_failures": [],
+    "original_overrides": {
+      "ROADDASH_TRACK": "valley",
+      "ROADDASH_QUALITY": "high",
+      "ROADDASH_RACE_SEED": "25",
+      "ROADDASH_VEHICLE": "dynamic",
+      "ROADDASH_DHT": "0",
+      "ROADDASH_UPNP": "0",
+      "ROADDASH_SURVEY_CAPTURE": "1",
+      "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/save",
+      "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/settings.json",
+      "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/performance"
+    },
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01"
+  }
+]

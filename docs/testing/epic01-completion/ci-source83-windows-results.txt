@@ -1,0 +1,122 @@
+2026-12-03T02:54:17.3148582Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... FAILED
+2026-12-03T02:54:20.7201016Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+2026-12-03T02:57:23.5643511Z BRACING_SUPPORT part=11 position=Vec3(-1.238521, 0.436781, 0.035261896) rotation=Quat(0.20435801, 0.24412014, 0.5788878, 0.7506877) linear=0 angular=0
+2026-12-03T02:57:23.5665504Z BRACING_SUPPORT part=12 position=Vec3(-0.9347615, 0.06597041, 0.0942678) rotation=Quat(-0.03337449, -0.15238355, 0.6004335, 0.78431183) linear=0 angular=0
+2026-12-03T02:57:23.5666893Z BRACING_SUPPORT part=13 position=Vec3(-0.80229604, 0.32252413, 0.34615722) rotation=Quat(-0.007923311, -0.21153165, 0.26610404, 0.9404149) linear=0 angular=0
+2026-12-03T02:57:23.5668364Z BRACING_SUPPORT part=14 position=Vec3(-0.11672742, 0.09941425, 0.062041) rotation=Quat(0.07066833, 0.07402121, 0.7013095, 0.70547277) linear=0 angular=0
+2026-12-03T02:57:23.5669661Z BRACING_SUPPORT part=15 position=Vec3(-0.27443802, 0.11544305, -0.65386957) rotation=Quat(0.15618603, 0.24481526, 0.51660365, 0.80547637) linear=0 angular=0
+2026-12-03T02:57:23.5670609Z BRACING_SUPPORT part=1 position=Vec3(-1.8185674, 0.48383358, 0.5128033) rotation=Quat(0.66313803, 0.013914394, 0.52126855, 0.5369669) linear=0 angular=0
+2026-12-03T02:57:23.5671861Z BRACING_SUPPORT part=2 position=Vec3(-1.0825716, 0.37730065, -0.07438982) rotation=Quat(0.106155604, 0.31782156, 0.568319, 0.75148785) linear=0 angular=0
+2026-12-03T02:57:23.5673026Z BRACING_SUPPORT part=3 position=Vec3(-1.535263, 0.116570435, 0.12588476) rotation=Quat(0.2930436, 0.20596947, 0.6816993, 0.63795626) linear=0 angular=0
+2026-12-03T02:57:23.5673955Z BRACING_SUPPORT part=4 position=Vec3(-1.1834539, 0.09422979, 0.031660497) rotation=Quat(-0.03843591, -0.13575064, 0.69905025, 0.70101583) linear=0 angular=0
+2026-12-03T02:57:23.5675293Z BRACING_SUPPORT part=5 position=Vec3(-1.2465138, 0.8102254, 0.29725066) rotation=Quat(0.14553826, -0.1483982, 0.36110187, 0.90906656) linear=0 angular=0
+2026-12-03T02:57:23.5676262Z BRACING_SUPPORT part=6 position=Vec3(-0.9502918, 0.53238916, 0.30918577) rotation=Quat(-0.0072079096, -0.20621997, 0.3314849, 0.9206189) linear=0 angular=0
+2026-12-03T02:57:23.5677479Z BRACING_SUPPORT part=7 position=Vec3(-0.7785539, 0.16238275, -0.019654434) rotation=Quat(-0.16913979, -0.03453792, 0.6675872, 0.7242418) linear=0 angular=0
+2026-12-03T02:57:23.5678743Z BRACING_SUPPORT part=8 position=Vec3(-0.31419867, 0.11803495, 0.014000715) rotation=Quat(-0.0017669919, 0.11659945, 0.6582562, 0.7437072) linear=0 angular=0
+2026-12-03T02:57:23.5680222Z BRACING_SUPPORT part=9 position=Vec3(-0.7740742, 0.39329997, -0.32736695) rotation=Quat(0.12944905, 0.2994364, 0.52754444, 0.78439635) linear=0 angular=0
+2026-12-03T02:57:23.5681696Z BRACING_SUPPORT part=10 position=Vec3(-0.4417513, 0.19336502, -0.60713553) rotation=Quat(0.19668949, 0.343864, 0.49972293, 0.7702908) linear=0 angular=0
+2026-12-03T02:57:23.5682609Z BRACING_SUPPORT part=0 position=Vec3(-1.4362859, 0.49961087, 0.17446078) rotation=Quat(0.23615584, 0.14885953, 0.56292313, 0.7779389) linear=0 angular=0
+2026-12-03T02:57:23.5683365Z BRACING_CONTACT part=11 active=false solvers=0 normal=Vec3(-0.27571642, 0.0538342, -0.9597305)
+2026-12-03T02:57:23.5683952Z BRACING_CONTACT part=11 active=false solvers=0 normal=Vec3(-0.092499405, -0.6955011, -0.7125462)
+2026-12-03T02:57:23.5684545Z BRACING_CONTACT part=12 active=false solvers=0 normal=Vec3(-0.15592942, -0.9215194, 0.35565186)
+2026-12-03T02:57:23.5685331Z BRACING_CONTACT part=12 active=true solvers=1 normal=Vec3(-0.35339248, -0.5351417, 0.76729196)
+2026-12-03T02:57:23.5685860Z BRACING_CONTACT part=14 active=true solvers=4 normal=Vec3(0.0, 1.0, 0.0)
+2026-12-03T02:57:23.5686314Z BRACING_CONTACT part=15 active=true solvers=2 normal=Vec3(0.0, 1.0, 0.0)
+2026-12-03T02:57:23.5686823Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(-0.43823457, -0.25947773, -0.86059415)
+2026-12-03T02:57:23.5687662Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(0.15592942, 0.9215194, -0.35565186)
+2026-12-03T02:57:23.5688245Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(0.08078766, -0.9808593, -0.17716682)
+2026-12-03T02:57:23.5688806Z BRACING_CONTACT part=2 active=true solvers=3 normal=Vec3(0.16741572, 0.923526, -0.34506804)
+2026-12-03T02:57:23.5689352Z BRACING_CONTACT part=2 active=true solvers=4 normal=Vec3(0.804272, -0.24393165, -0.5418892)
+2026-12-03T02:57:23.5689866Z BRACING_CONTACT part=3 active=true solvers=3 normal=Vec3(0.0, 0.99999994, 0.0)
+2026-12-03T02:57:23.5690392Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(0.23684657, -0.9038736, -0.35625312)
+2026-12-03T02:57:23.5691065Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(0.0, 1.0, 3.2875338e-5)
+2026-12-03T02:57:23.5691884Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(-0.16741572, -0.923526, 0.34506804)
+2026-12-03T02:57:23.5692681Z BRACING_CONTACT part=5 active=false solvers=0 normal=Vec3(0.092499405, 0.6955011, 0.7125462)
+2026-12-03T02:57:23.5693483Z BRACING_CONTACT part=5 active=false solvers=0 normal=Vec3(-0.08078766, 0.9808593, 0.17716682)
+2026-12-03T02:57:23.5694483Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.27571642, -0.0538342, 0.9597305)
+2026-12-03T02:57:23.5695455Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.43823457, 0.25947773, 0.86059415)
+2026-12-03T02:57:23.5696405Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.5191298, -0.28358895, 0.80627656)
+2026-12-03T02:57:23.5697317Z BRACING_CONTACT part=7 active=true solvers=1 normal=Vec3(0.35339248, 0.5351417, -0.76729196)
+2026-12-03T02:57:23.5697860Z BRACING_CONTACT part=7 active=false solvers=0 normal=Vec3(-0.0, -0.0, -0.0)
+2026-12-03T02:57:23.5698331Z BRACING_CONTACT part=9 active=false solvers=0 normal=Vec3(0.0, 0.0, 0.0)
+2026-12-03T02:57:23.5698829Z BRACING_CONTACT part=0 active=true solvers=3 normal=Vec3(-0.23684657, 0.9038736, 0.35625312)
+2026-12-03T02:57:23.5699403Z BRACING_CONTACT part=0 active=false solvers=0 normal=Vec3(-0.5191298, 0.28358895, -0.80627656)
+2026-12-03T02:57:23.5699977Z BRACING_CONTACT part=0 active=true solvers=4 normal=Vec3(-0.804272, 0.24393165, 0.5418892)
+2026-12-03T02:57:23.5700781Z thread 'biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits' (808) panicked at src\biomechanics\tests.rs:545:5:
+2026-12-03T02:57:23.5701593Z assertion failed: app.world_mut().query::<&Brain>().iter(app.world()).all(|b| b.supported)
+2026-12-03T02:57:23.5710838Z BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.008781085, final_anchor_error_m: 1.8541745e-5, max_limit_excess_rad: 0.052823544, max_speed_mps: 22.972593, peak_speed_part: 14, peak_angular_part: 13, peak_angular_radps: 110.43921, max_elbow_flex_rad: 2.240026, max_knee_flex_rad: 0.915057, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 1205.3564 }
+2026-12-03T02:57:23.5719027Z BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.087137625, final_anchor_error_m: 1.6918431e-5, max_limit_excess_rad: 0.01977323, max_speed_mps: 75.95603, peak_speed_part: 1, peak_angular_part: 15, peak_angular_radps: 156.05922, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.439703, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 2114.9345 }
+2026-12-03T02:57:23.5721869Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (4292) panicked at src\biomechanics\tests.rs:149:9:
+2026-12-03T02:57:23.5722483Z assertion failed: r.max_anchor_error_m < 0.05
+2026-12-03T02:57:23.5724549Z test result: FAILED. 619 passed; 2 failed; 4 ignored; 0 measured; 0 filtered out; finished in 188.45s
+2026-12-03T02:57:24.3232630Z ##[error]Process completed with exit code 1.
+2026-12-03T02:59:14.7007687Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+2026-12-03T02:59:14.8452506Z test result: ok. 205 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.12s
+2026-12-03T02:59:15.4561317Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:59:15.7343074Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T03:36:57.7647465Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... FAILED
+2026-12-03T03:37:00.1652686Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+2026-12-03T03:39:59.6701093Z BRACING_SUPPORT part=11 position=Vec3(-1.238521, 0.436781, 0.035261896) rotation=Quat(0.20435801, 0.24412014, 0.5788878, 0.7506877) linear=0 angular=0
+2026-12-03T03:39:59.6702320Z BRACING_SUPPORT part=12 position=Vec3(-0.9347615, 0.06597041, 0.0942678) rotation=Quat(-0.03337449, -0.15238355, 0.6004335, 0.78431183) linear=0 angular=0
+2026-12-03T03:39:59.6703554Z BRACING_SUPPORT part=13 position=Vec3(-0.80229604, 0.32252413, 0.34615722) rotation=Quat(-0.007923311, -0.21153165, 0.26610404, 0.9404149) linear=0 angular=0
+2026-12-03T03:39:59.6705717Z BRACING_SUPPORT part=14 position=Vec3(-0.11672742, 0.09941425, 0.062041) rotation=Quat(0.07066833, 0.07402121, 0.7013095, 0.70547277) linear=0 angular=0
+2026-12-03T03:39:59.6706858Z BRACING_SUPPORT part=15 position=Vec3(-0.27443802, 0.11544305, -0.65386957) rotation=Quat(0.15618603, 0.24481526, 0.51660365, 0.80547637) linear=0 angular=0
+2026-12-03T03:39:59.6708411Z BRACING_SUPPORT part=1 position=Vec3(-1.8185674, 0.48383358, 0.5128033) rotation=Quat(0.66313803, 0.013914394, 0.52126855, 0.5369669) linear=0 angular=0
+2026-12-03T03:39:59.6709737Z BRACING_SUPPORT part=2 position=Vec3(-1.0825716, 0.37730065, -0.07438982) rotation=Quat(0.106155604, 0.31782156, 0.568319, 0.75148785) linear=0 angular=0
+2026-12-03T03:39:59.6711542Z BRACING_SUPPORT part=3 position=Vec3(-1.535263, 0.116570435, 0.12588476) rotation=Quat(0.2930436, 0.20596947, 0.6816993, 0.63795626) linear=0 angular=0
+2026-12-03T03:39:59.6712710Z BRACING_SUPPORT part=4 position=Vec3(-1.1834539, 0.09422979, 0.031660497) rotation=Quat(-0.03843591, -0.13575064, 0.69905025, 0.70101583) linear=0 angular=0
+2026-12-03T03:39:59.6713852Z BRACING_SUPPORT part=5 position=Vec3(-1.2465138, 0.8102254, 0.29725066) rotation=Quat(0.14553826, -0.1483982, 0.36110187, 0.90906656) linear=0 angular=0
+2026-12-03T03:39:59.6714982Z BRACING_SUPPORT part=6 position=Vec3(-0.9502918, 0.53238916, 0.30918577) rotation=Quat(-0.0072079096, -0.20621997, 0.3314849, 0.9206189) linear=0 angular=0
+2026-12-03T03:39:59.6716578Z BRACING_SUPPORT part=7 position=Vec3(-0.7785539, 0.16238275, -0.019654434) rotation=Quat(-0.16913979, -0.03453792, 0.6675872, 0.7242418) linear=0 angular=0
+2026-12-03T03:39:59.6718239Z BRACING_SUPPORT part=8 position=Vec3(-0.31419867, 0.11803495, 0.014000715) rotation=Quat(-0.0017669919, 0.11659945, 0.6582562, 0.7437072) linear=0 angular=0
+2026-12-03T03:39:59.6719200Z BRACING_SUPPORT part=9 position=Vec3(-0.7740742, 0.39329997, -0.32736695) rotation=Quat(0.12944905, 0.2994364, 0.52754444, 0.78439635) linear=0 angular=0
+2026-12-03T03:39:59.6720123Z BRACING_SUPPORT part=10 position=Vec3(-0.4417513, 0.19336502, -0.60713553) rotation=Quat(0.19668949, 0.343864, 0.49972293, 0.7702908) linear=0 angular=0
+2026-12-03T03:39:59.6721041Z BRACING_SUPPORT part=0 position=Vec3(-1.4362859, 0.49961087, 0.17446078) rotation=Quat(0.23615584, 0.14885953, 0.56292313, 0.7779389) linear=0 angular=0
+2026-12-03T03:39:59.6721790Z BRACING_CONTACT part=11 active=false solvers=0 normal=Vec3(-0.27571642, 0.0538342, -0.9597305)
+2026-12-03T03:39:59.6722393Z BRACING_CONTACT part=11 active=false solvers=0 normal=Vec3(-0.092499405, -0.6955011, -0.7125462)
+2026-12-03T03:39:59.6722978Z BRACING_CONTACT part=12 active=false solvers=0 normal=Vec3(-0.15592942, -0.9215194, 0.35565186)
+2026-12-03T03:39:59.6723552Z BRACING_CONTACT part=12 active=true solvers=1 normal=Vec3(-0.35339248, -0.5351417, 0.76729196)
+2026-12-03T03:39:59.6724075Z BRACING_CONTACT part=14 active=true solvers=4 normal=Vec3(0.0, 1.0, 0.0)
+2026-12-03T03:39:59.6724528Z BRACING_CONTACT part=15 active=true solvers=2 normal=Vec3(0.0, 1.0, 0.0)
+2026-12-03T03:39:59.6725049Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(-0.43823457, -0.25947773, -0.86059415)
+2026-12-03T03:39:59.6725642Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(0.15592942, 0.9215194, -0.35565186)
+2026-12-03T03:39:59.6726214Z BRACING_CONTACT part=2 active=false solvers=0 normal=Vec3(0.08078766, -0.9808593, -0.17716682)
+2026-12-03T03:39:59.6726787Z BRACING_CONTACT part=2 active=true solvers=3 normal=Vec3(0.16741572, 0.923526, -0.34506804)
+2026-12-03T03:39:59.6727336Z BRACING_CONTACT part=2 active=true solvers=4 normal=Vec3(0.804272, -0.24393165, -0.5418892)
+2026-12-03T03:39:59.6727856Z BRACING_CONTACT part=3 active=true solvers=3 normal=Vec3(0.0, 0.99999994, 0.0)
+2026-12-03T03:39:59.6728380Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(0.23684657, -0.9038736, -0.35625312)
+2026-12-03T03:39:59.6728918Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(0.0, 1.0, 3.2875338e-5)
+2026-12-03T03:39:59.6729648Z BRACING_CONTACT part=4 active=true solvers=3 normal=Vec3(-0.16741572, -0.923526, 0.34506804)
+2026-12-03T03:39:59.6730208Z BRACING_CONTACT part=5 active=false solvers=0 normal=Vec3(0.092499405, 0.6955011, 0.7125462)
+2026-12-03T03:39:59.6730795Z BRACING_CONTACT part=5 active=false solvers=0 normal=Vec3(-0.08078766, 0.9808593, 0.17716682)
+2026-12-03T03:39:59.6731355Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.27571642, -0.0538342, 0.9597305)
+2026-12-03T03:39:59.6731908Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.43823457, 0.25947773, 0.86059415)
+2026-12-03T03:39:59.6732462Z BRACING_CONTACT part=6 active=false solvers=0 normal=Vec3(0.5191298, -0.28358895, 0.80627656)
+2026-12-03T03:39:59.6733013Z BRACING_CONTACT part=7 active=true solvers=1 normal=Vec3(0.35339248, 0.5351417, -0.76729196)
+2026-12-03T03:39:59.6733653Z BRACING_CONTACT part=7 active=false solvers=0 normal=Vec3(-0.0, -0.0, -0.0)
+2026-12-03T03:39:59.6734137Z BRACING_CONTACT part=9 active=false solvers=0 normal=Vec3(0.0, 0.0, 0.0)
+2026-12-03T03:39:59.6734641Z BRACING_CONTACT part=0 active=true solvers=3 normal=Vec3(-0.23684657, 0.9038736, 0.35625312)
+2026-12-03T03:39:59.6735201Z BRACING_CONTACT part=0 active=false solvers=0 normal=Vec3(-0.5191298, 0.28358895, -0.80627656)
+2026-12-03T03:39:59.6735762Z BRACING_CONTACT part=0 active=true solvers=4 normal=Vec3(-0.804272, 0.24393165, 0.5418892)
+2026-12-03T03:39:59.6736581Z thread 'biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits' (4056) panicked at src\biomechanics\tests.rs:545:5:
+2026-12-03T03:39:59.6737787Z assertion failed: app.world_mut().query::<&Brain>().iter(app.world()).all(|b| b.supported)
+2026-12-03T03:39:59.6744477Z BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.008781085, final_anchor_error_m: 1.8541745e-5, max_limit_excess_rad: 0.052823544, max_speed_mps: 22.972593, peak_speed_part: 14, peak_angular_part: 13, peak_angular_radps: 110.43921, max_elbow_flex_rad: 2.240026, max_knee_flex_rad: 0.915057, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 909.3877 }
+2026-12-03T03:39:59.6749384Z BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.087137625, final_anchor_error_m: 1.6918431e-5, max_limit_excess_rad: 0.01977323, max_speed_mps: 75.95603, peak_speed_part: 1, peak_angular_part: 15, peak_angular_radps: 156.05922, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.439703, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 1447.1922 }
+2026-12-03T03:39:59.6752204Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (8432) panicked at src\biomechanics\tests.rs:149:9:
+2026-12-03T03:39:59.6752808Z assertion failed: r.max_anchor_error_m < 0.05
+2026-12-03T03:39:59.6754791Z test result: FAILED. 590 passed; 2 failed; 4 ignored; 0 measured; 0 filtered out; finished in 183.79s
+2026-12-03T03:40:00.4310405Z ##[error]Process completed with exit code 1.
+2026-12-03T03:40:02.6639093Z Ran 8 tests in 0.066s
+2026-12-03T03:40:08.0586945Z FAIL: test_source_snapshots_match_manifest (__main__.WorldInputs.test_source_snapshots_match_manifest)
+2026-12-03T03:40:08.0607232Z AssertionError: 9943 != 9532
+2026-12-03T03:40:08.0608310Z Ran 4 tests in 0.011s
+2026-12-03T03:40:08.0608672Z FAILED (failures=1)
+2026-12-03T03:40:08.1738835Z ##[error]Process completed with exit code 1.
+2026-12-03T03:40:08.9236695Z FAIL: test_router_dependency_intake_is_exact_and_not_global (__main__.LicenseExpressionTests.test_router_dependency_intake_is_exact_and_not_global)
+2026-12-03T03:40:08.9241639Z AssertionError: False is not true
+2026-12-03T03:40:08.9242786Z Ran 3 tests in 0.003s
+2026-12-03T03:40:08.9243041Z FAILED (failures=1)
+2026-12-03T03:40:09.0489417Z ##[error]Process completed with exit code 1.
+2026-12-03T03:40:21.5267114Z ValueError: Dependency declaration requires review: ['attohttpc 0.30.1: MPL-2.0']
+2026-12-03T03:40:21.6427358Z ##[error]Process completed with exit code 1.
+

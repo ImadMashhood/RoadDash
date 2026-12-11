@@ -1,0 +1,5516 @@
+{
+  "scope": "actual headless factory/backend correction evidence + numerical replay, not native acceptance",
+  "technical_comparison_passed": true,
+  "identity_count": 206,
+  "same_order": true,
+  "same_id_set": true,
+  "unchanged_source_196": 196,
+  "unchanged_pose_201": 201,
+  "changed_only_5": [
+    "hills-city-curb-20",
+    "hills-city-curb-80",
+    "hills-city-curb-110",
+    "hills-city-curb-130",
+    "hills-city-curb-170"
+  ],
+  "numeric_identity": "deserialize/recover physical f32 and compare raw bits; no epsilon",
+  "bad_identity": [],
+  "factory_assertions": "strict0uncovered area and0actual fixednonGroundhits passed; original marker present; CPUreplay area threshold is supplementary only",
+  "actual_added10_coverage_failures": [],
+  "actual_added10_non_ground_hits": [],
+  "source_geometry": {
+    "final_sidewalk_collision_triangles": {
+      "before_sha256": "08830ab40f4c4893a7d3e4cf238c04b9d957250f5040ae75aac327cbe6111557",
+      "after_sha256": "08830ab40f4c4893a7d3e4cf238c04b9d957250f5040ae75aac327cbe6111557",
+      "same_physical_f32_triangles": true
+    },
+    "final_building_collision_triangles": {
+      "before_sha256": "fa44143cdc3d047295b562300a564e32fc9eea2c16d12e4baff0598c08f1e0fb",
+      "after_sha256": "fa44143cdc3d047295b562300a564e32fc9eea2c16d12e4baff0598c08f1e0fb",
+      "same_physical_f32_triangles": true
+    }
+  },
+  "source_content_preserved": {
+    "content/world/metropolis.json": {
+      "current_sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6",
+      "frozen_b48_sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6",
+      "unchanged": true
+    },
+    "content/world/valley_world_v1.json": {
+      "current_sha256": "b4527023dcfd7bbfbb0ba01f2ba7204797ee46ae24afc5427cb9e41c388544bd",
+      "frozen_b48_sha256": "b4527023dcfd7bbfbb0ba01f2ba7204797ee46ae24afc5427cb9e41c388544bd",
+      "unchanged": true
+    },
+    "content/world/building_archetypes_v1.json": {
+      "current_sha256": "c9d1ff8e3c0644fdf77fe50fabdd06a5fc42f7c242d486bdd103c0af871a5b60",
+      "frozen_b48_sha256": "c9d1ff8e3c0644fdf77fe50fabdd06a5fc42f7c242d486bdd103c0af871a5b60",
+      "unchanged": true
+    },
+    "content/tracks/valley.json": {
+      "current_sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661",
+      "frozen_b48_sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661",
+      "unchanged": true
+    }
+  },
+  "public_access": [
+    {
+      "id": "hills-city-curb-20",
+      "source_axis": "original anchor metro-furniture-0749 road axis; toward nearest unchanged building",
+      "walk_strip_width_m": 1.5,
+      "outside_final_sidewalk_area_m2": 0,
+      "building_projection_overlap_area_m2": 0.0,
+      "other_furnishing_in_strip": [],
+      "scope": "numerical CPU source-axis/public-strip study; no new universal gate for unchanged196; actual controllers/native remain separate"
+    },
+    {
+      "id": "hills-city-curb-80",
+      "source_axis": "original anchor metro-furniture-0809 road axis; toward nearest unchanged building",
+      "walk_strip_width_m": 1.5,
+      "outside_final_sidewalk_area_m2": 0,
+      "building_projection_overlap_area_m2": 7.275957614183426e-12,
+      "other_furnishing_in_strip": [],
+      "scope": "numerical CPU source-axis/public-strip study; no new universal gate for unchanged196; actual controllers/native remain separate"
+    },
+    {
+      "id": "hills-city-curb-110",
+      "source_axis": "original anchor metro-furniture-0839 road axis; toward nearest unchanged building",
+      "walk_strip_width_m": 1.5,
+      "outside_final_sidewalk_area_m2": 0,
+      "building_projection_overlap_area_m2": 0.0,
+      "other_furnishing_in_strip": [],
+      "scope": "numerical CPU source-axis/public-strip study; no new universal gate for unchanged196; actual controllers/native remain separate"
+    },
+    {
+      "id": "hills-city-curb-130",
+      "source_axis": "original anchor metro-furniture-0859 road axis; toward nearest unchanged building",
+      "walk_strip_width_m": 1.5,
+      "outside_final_sidewalk_area_m2": 0,
+      "building_projection_overlap_area_m2": 0.0,
+      "other_furnishing_in_strip": [],
+      "scope": "numerical CPU source-axis/public-strip study; no new universal gate for unchanged196; actual controllers/native remain separate"
+    },
+    {
+      "id": "hills-city-curb-170",
+      "source_axis": "original anchor metro-furniture-1332 road axis; toward nearest unchanged building",
+      "walk_strip_width_m": 1.5,
+      "outside_final_sidewalk_area_m2": 0,
+      "building_projection_overlap_area_m2": 0.0,
+      "other_furnishing_in_strip": [],
+      "scope": "numerical CPU source-axis/public-strip study; no new universal gate for unchanged196; actual controllers/native remain separate"
+    }
+  ],
+  "new5_vs_existing14_path_protection": [
+    {
+      "walker": "Hills city metro-walker-016",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 617.2604533267789,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-016",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 51.06744696365784,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-016",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 172.14379358699153,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-016",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 364.30092711337335,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-016",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 467.35591350603005,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-017",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1124.6978312971953,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-017",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 562.692100331849,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-017",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 338.63990713325126,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-017",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 146.53254277685582,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-017",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 976.3151960030624,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-051",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 170.5096496850918,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-051",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 386.78710093169855,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-051",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 610.9267209824053,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-051",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 802.625969852415,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-051",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 39.4609047160631,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-071",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1135.3148831132387,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-071",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 572.5935283690164,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-071",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 348.52636209007784,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-071",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 156.43205572892697,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-071",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 986.6100443213477,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-105",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 199.88579899025106,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-105",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 352.6811097129587,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-105",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 576.677831983746,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-105",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 768.1854092379629,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-105",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 53.12395103483465,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-125",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1166.877210611286,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-125",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 605.502412103583,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-125",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 381.7582033130838,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-125",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 189.63843973816708,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-125",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1018.5107796721325,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-160",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 674.1918935147996,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-160",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 108.9668161754137,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-160",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 102.95969783515848,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-160",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 294.58793017377167,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-160",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 524.507029117086,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-179",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1180.0660303742184,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-179",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 617.3379900855936,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-179",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 393.230442932162,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-179",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 201.18187477125954,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-179",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 1031.3896940422512,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-214",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 689.8415587023591,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-214",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 122.99435831951158,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-214",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 83.06757480966562,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-214",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 275.20512548099487,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-214",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 539.9023129751931,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-250",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 705.48163462146,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-250",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 138.86079700559344,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-250",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 67.04710189716477,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-250",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 259.1881578462974,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-250",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 555.6022852175753,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-286",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 721.2452390628972,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-286",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 154.81389602025854,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-286",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 51.03294096424717,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-286",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 243.1711378127463,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-286",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 571.4162443249772,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-304",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 743.0500667329304,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-304",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 178.91044562681174,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-304",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 44.018948415607824,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-304",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 236.16198278192718,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-304",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 593.6425760542743,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-340",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 749.8938415400696,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-340",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 185.90262865313588,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-340",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 23.840953199362993,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-340",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 211.83072853025914,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-340",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 600.5214087437532,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-375",
+      "prop": "hills-city-curb-20",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 765.7116695481367,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-375",
+      "prop": "hills-city-curb-80",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 201.90106739965822,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-375",
+      "prop": "hills-city-curb-110",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 14.413890573569992,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-375",
+      "prop": "hills-city-curb-130",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 195.86452386514972,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    },
+    {
+      "walker": "Hills city metro-walker-375",
+      "prop": "hills-city-curb-170",
+      "actual_source_capsule_radius_m": 0.4,
+      "minimum_centerline_to_actual_prop_projection_m": 616.3946167143583,
+      "scope": "authored native-census path fields, unchanged by prop-only correction; actual standing collider radius from existing factory"
+    }
+  ],
+  "path_conflicts": [],
+  "comparisons206": [
+    {
+      "id": "metro-furniture-0729",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        8.388671875,
+        8.918549537658691,
+        -279.435546875
+      ],
+      "after_xyz": [
+        8.388671875,
+        8.918549537658691,
+        -279.435546875
+      ]
+    },
+    {
+      "id": "metro-furniture-0730",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        8.68975830078125,
+        8.912453651428223,
+        -274.4384765625
+      ],
+      "after_xyz": [
+        8.68975830078125,
+        8.912453651428223,
+        -274.4384765625
+      ]
+    },
+    {
+      "id": "metro-furniture-0731",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        20.3206787109375,
+        8.939080238342285,
+        -289.81005859375
+      ],
+      "after_xyz": [
+        20.3206787109375,
+        8.939080238342285,
+        -289.81005859375
+      ]
+    },
+    {
+      "id": "metro-furniture-0732",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        21.3099365234375,
+        8.92922306060791,
+        -280.86474609375
+      ],
+      "after_xyz": [
+        21.3099365234375,
+        8.92922306060791,
+        -280.86474609375
+      ]
+    },
+    {
+      "id": "metro-furniture-0733",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        21.6396484375,
+        8.925766944885254,
+        -277.8828125
+      ],
+      "after_xyz": [
+        21.6396484375,
+        8.925766944885254,
+        -277.8828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0734",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        9.99517822265625,
+        8.888947486877441,
+        -256.705078125
+      ],
+      "after_xyz": [
+        9.99517822265625,
+        8.888947486877441,
+        -256.705078125
+      ]
+    },
+    {
+      "id": "metro-furniture-0735",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        10.52337646484375,
+        8.875679969787598,
+        -247.71875
+      ],
+      "after_xyz": [
+        10.52337646484375,
+        8.875679969787598,
+        -247.71875
+      ]
+    },
+    {
+      "id": "metro-furniture-0736",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        10.78253173828125,
+        8.871140480041504,
+        -244.72998046875
+      ],
+      "after_xyz": [
+        10.78253173828125,
+        8.871140480041504,
+        -244.72998046875
+      ]
+    },
+    {
+      "id": "metro-furniture-0737",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        24.33111572265625,
+        8.886879920959473,
+        -248.80029296875
+      ],
+      "after_xyz": [
+        24.33111572265625,
+        8.886879920959473,
+        -248.80029296875
+      ]
+    },
+    {
+      "id": "metro-furniture-0738",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        12.69281005859375,
+        8.822083473205566,
+        -216.03271484375
+      ],
+      "after_xyz": [
+        12.69281005859375,
+        8.822083473205566,
+        -216.03271484375
+      ]
+    },
+    {
+      "id": "metro-furniture-0739",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        25.8966064453125,
+        8.849053382873535,
+        -225.64013671875
+      ],
+      "after_xyz": [
+        25.8966064453125,
+        8.849053382873535,
+        -225.64013671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0740",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        26.35382080078125,
+        8.832657814025879,
+        -216.6513671875
+      ],
+      "after_xyz": [
+        26.35382080078125,
+        8.832657814025879,
+        -216.6513671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0741",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        26.580078125,
+        8.823128700256348,
+        -211.65673828125
+      ],
+      "after_xyz": [
+        26.580078125,
+        8.823128700256348,
+        -211.65673828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0742",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        14.04473876953125,
+        8.776612281799316,
+        -193.3603515625
+      ],
+      "after_xyz": [
+        14.04473876953125,
+        8.776612281799316,
+        -193.3603515625
+      ]
+    },
+    {
+      "id": "metro-furniture-0743",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        13.85235595703125,
+        8.756379127502441,
+        -184.3603515625
+      ],
+      "after_xyz": [
+        13.85235595703125,
+        8.756379127502441,
+        -184.3603515625
+      ]
+    },
+    {
+      "id": "metro-furniture-0744",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        13.55657958984375,
+        8.744599342346191,
+        -179.3603515625
+      ],
+      "after_xyz": [
+        13.55657958984375,
+        8.744599342346191,
+        -179.3603515625
+      ]
+    },
+    {
+      "id": "metro-furniture-0745",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        27.10235595703125,
+        8.765511512756348,
+        -184.37158203125
+      ],
+      "after_xyz": [
+        27.10235595703125,
+        8.765511512756348,
+        -184.37158203125
+      ]
+    },
+    {
+      "id": "metro-furniture-0746",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        12.9112548828125,
+        8.67708683013916,
+        -152.6064453125
+      ],
+      "after_xyz": [
+        12.9112548828125,
+        8.67708683013916,
+        -152.6064453125
+      ]
+    },
+    {
+      "id": "metro-furniture-0747",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        26.92333984375,
+        8.709084510803223,
+        -161.15234375
+      ],
+      "after_xyz": [
+        26.92333984375,
+        8.709084510803223,
+        -161.15234375
+      ]
+    },
+    {
+      "id": "metro-furniture-0748",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        26.62890625,
+        8.685318946838379,
+        -152.1572265625
+      ],
+      "after_xyz": [
+        26.62890625,
+        8.685318946838379,
+        -152.1572265625
+      ]
+    },
+    {
+      "id": "metro-furniture-0749",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        12.29925537109375,
+        8.612687110900879,
+        -129.84326171875
+      ],
+      "after_xyz": [
+        12.29925537109375,
+        8.612687110900879,
+        -129.84326171875
+      ]
+    },
+    {
+      "id": "metro-furniture-0750",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        11.97637939453125,
+        8.585404396057129,
+        -120.8447265625
+      ],
+      "after_xyz": [
+        11.97637939453125,
+        8.585404396057129,
+        -120.8447265625
+      ]
+    },
+    {
+      "id": "metro-furniture-0751",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        24.94769287109375,
+        8.591683387756348,
+        -119.98193359375
+      ],
+      "after_xyz": [
+        24.94769287109375,
+        8.591683387756348,
+        -119.98193359375
+      ]
+    },
+    {
+      "id": "metro-furniture-0752",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        24.61590576171875,
+        8.575966835021973,
+        -114.9931640625
+      ],
+      "after_xyz": [
+        24.61590576171875,
+        8.575966835021973,
+        -114.9931640625
+      ]
+    },
+    {
+      "id": "metro-furniture-0753",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        8.3055419921875,
+        8.480179786682129,
+        -89.35986328125
+      ],
+      "after_xyz": [
+        8.3055419921875,
+        8.480179786682129,
+        -89.35986328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0754",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        7.52398681640625,
+        8.462388038635254,
+        -84.41650390625
+      ],
+      "after_xyz": [
+        7.52398681640625,
+        8.462388038635254,
+        -84.41650390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0755",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        23.023681640625,
+        8.515603065490723,
+        -96.763671875
+      ],
+      "after_xyz": [
+        23.023681640625,
+        8.515603065490723,
+        -96.763671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0756",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        21.94482421875,
+        8.484284400939941,
+        -87.82861328125
+      ],
+      "after_xyz": [
+        21.94482421875,
+        8.484284400939941,
+        -87.82861328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0757",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        5.44793701171875,
+        8.396882057189941,
+        -66.7841796875
+      ],
+      "after_xyz": [
+        5.44793701171875,
+        8.396882057189941,
+        -66.7841796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0758",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        4.3931884765625,
+        8.362168312072754,
+        -57.8427734375
+      ],
+      "after_xyz": [
+        4.3931884765625,
+        8.362168312072754,
+        -57.8427734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0759",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        17.89959716796875,
+        8.363877296447754,
+        -55.86767578125
+      ],
+      "after_xyz": [
+        17.89959716796875,
+        8.363877296447754,
+        -55.86767578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0760",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -0.4896240234375,
+        8.231751441955566,
+        -26.51708984375
+      ],
+      "after_xyz": [
+        -0.4896240234375,
+        8.231751441955566,
+        -26.51708984375
+      ]
+    },
+    {
+      "id": "metro-furniture-0761",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        14.28216552734375,
+        8.268769264221191,
+        -32.869140625
+      ],
+      "after_xyz": [
+        14.28216552734375,
+        8.268769264221191,
+        -32.869140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0762",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        12.60076904296875,
+        8.230240821838379,
+        -24.02783203125
+      ],
+      "after_xyz": [
+        12.60076904296875,
+        8.230240821838379,
+        -24.02783203125
+      ]
+    },
+    {
+      "id": "metro-furniture-0763",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        11.6666259765625,
+        8.208413124084473,
+        -19.11572265625
+      ],
+      "after_xyz": [
+        11.6666259765625,
+        8.208413124084473,
+        -19.11572265625
+      ]
+    },
+    {
+      "id": "metro-furniture-0764",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -5.5701904296875,
+        8.130715370178223,
+        -4.30859375
+      ],
+      "after_xyz": [
+        -5.5701904296875,
+        8.130715370178223,
+        -4.30859375
+      ]
+    },
+    {
+      "id": "metro-furniture-0765",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -19.8758544921875,
+        7.8170247077941895,
+        57.59375
+      ],
+      "after_xyz": [
+        -19.8758544921875,
+        7.8170247077941895,
+        57.59375
+      ]
+    },
+    {
+      "id": "metro-furniture-0766",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -22.83447265625,
+        7.769615650177002,
+        66.10400390625
+      ],
+      "after_xyz": [
+        -22.83447265625,
+        7.769615650177002,
+        66.10400390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0767",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -23.70880126953125,
+        7.753525257110596,
+        68.97412109375
+      ],
+      "after_xyz": [
+        -23.70880126953125,
+        7.753525257110596,
+        68.97412109375
+      ]
+    },
+    {
+      "id": "metro-furniture-0768",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -9.91217041015625,
+        7.758179187774658,
+        69.923828125
+      ],
+      "after_xyz": [
+        -9.91217041015625,
+        7.758179187774658,
+        69.923828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0769",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -11.32940673828125,
+        7.731071949005127,
+        74.71875
+      ],
+      "after_xyz": [
+        -11.32940673828125,
+        7.731071949005127,
+        74.71875
+      ]
+    },
+    {
+      "id": "metro-furniture-0770",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -32.76995849609375,
+        7.594925403594971,
+        96.3193359375
+      ],
+      "after_xyz": [
+        -32.76995849609375,
+        7.594925403594971,
+        96.3193359375
+      ]
+    },
+    {
+      "id": "metro-furniture-0771",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -34.50811767578125,
+        7.566727161407471,
+        101.01171875
+      ],
+      "after_xyz": [
+        -34.50811767578125,
+        7.566727161407471,
+        101.01171875
+      ]
+    },
+    {
+      "id": "metro-furniture-0772",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -16.8616943359375,
+        7.6306843757629395,
+        92.03369140625
+      ],
+      "after_xyz": [
+        -16.8616943359375,
+        7.6306843757629395,
+        92.03369140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0773",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -19.71929931640625,
+        7.579864978790283,
+        100.568359375
+      ],
+      "after_xyz": [
+        -19.71929931640625,
+        7.579864978790283,
+        100.568359375
+      ]
+    },
+    {
+      "id": "metro-furniture-0774",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -40.06396484375,
+        7.463562488555908,
+        117.927734375
+      ],
+      "after_xyz": [
+        -40.06396484375,
+        7.463562488555908,
+        117.927734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0775",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -42.90655517578125,
+        7.410263538360596,
+        126.46875
+      ],
+      "after_xyz": [
+        -42.90655517578125,
+        7.410263538360596,
+        126.46875
+      ]
+    },
+    {
+      "id": "metro-furniture-0776",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -29.92352294921875,
+        7.391693592071533,
+        131.07177734375
+      ],
+      "after_xyz": [
+        -29.92352294921875,
+        7.391693592071533,
+        131.07177734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0777",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -53.25079345703125,
+        7.216339588165283,
+        156.5283203125
+      ],
+      "after_xyz": [
+        -53.25079345703125,
+        7.216339588165283,
+        156.5283203125
+      ]
+    },
+    {
+      "id": "metro-furniture-0778",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -37.8662109375,
+        7.250633716583252,
+        152.87939453125
+      ],
+      "after_xyz": [
+        -37.8662109375,
+        7.250633716583252,
+        152.87939453125
+      ]
+    },
+    {
+      "id": "metro-furniture-0779",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -41.14306640625,
+        7.194962024688721,
+        161.26171875
+      ],
+      "after_xyz": [
+        -41.14306640625,
+        7.194962024688721,
+        161.26171875
+      ]
+    },
+    {
+      "id": "metro-furniture-0780",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -42.96356201171875,
+        7.163727283477783,
+        165.91845703125
+      ],
+      "after_xyz": [
+        -42.96356201171875,
+        7.163727283477783,
+        165.91845703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0781",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -62.3194580078125,
+        7.0742268562316895,
+        177.50634765625
+      ],
+      "after_xyz": [
+        -62.3194580078125,
+        7.0742268562316895,
+        177.50634765625
+      ]
+    },
+    {
+      "id": "metro-furniture-0782",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -65.83074951171875,
+        7.016960620880127,
+        185.79345703125
+      ],
+      "after_xyz": [
+        -65.83074951171875,
+        7.016960620880127,
+        185.79345703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0783",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -67.96343994140625,
+        6.985229969024658,
+        190.3212890625
+      ],
+      "after_xyz": [
+        -67.96343994140625,
+        6.985229969024658,
+        190.3212890625
+      ]
+    },
+    {
+      "id": "metro-furniture-0784",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -53.1868896484375,
+        6.9910969734191895,
+        191.068359375
+      ],
+      "after_xyz": [
+        -53.1868896484375,
+        6.9910969734191895,
+        191.068359375
+      ]
+    },
+    {
+      "id": "metro-furniture-0785",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -54.364990234375,
+        6.971756458282471,
+        193.8271484375
+      ],
+      "after_xyz": [
+        -54.364990234375,
+        6.971756458282471,
+        193.8271484375
+      ]
+    },
+    {
+      "id": "metro-furniture-0786",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -78.58563232421875,
+        6.810257434844971,
+        214.92578125
+      ],
+      "after_xyz": [
+        -78.58563232421875,
+        6.810257434844971,
+        214.92578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0787",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -79.724853515625,
+        6.790215015411377,
+        217.703125
+      ],
+      "after_xyz": [
+        -79.724853515625,
+        6.790215015411377,
+        217.703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0788",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -62.3768310546875,
+        6.840019702911377,
+        212.34716796875
+      ],
+      "after_xyz": [
+        -62.3768310546875,
+        6.840019702911377,
+        212.34716796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0789",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -65.95416259765625,
+        6.780289173126221,
+        220.6064453125
+      ],
+      "after_xyz": [
+        -65.95416259765625,
+        6.780289173126221,
+        220.6064453125
+      ]
+    },
+    {
+      "id": "metro-furniture-0790",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -87.607666015625,
+        6.6565937995910645,
+        235.94677734375
+      ],
+      "after_xyz": [
+        -87.607666015625,
+        6.6565937995910645,
+        235.94677734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0791",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -91.25039672851562,
+        6.595322132110596,
+        244.1796875
+      ],
+      "after_xyz": [
+        -91.25039672851562,
+        6.595322132110596,
+        244.1796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0792",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -79.36163330078125,
+        6.563957691192627,
+        249.79931640625
+      ],
+      "after_xyz": [
+        -79.36163330078125,
+        6.563957691192627,
+        249.79931640625
+      ]
+    },
+    {
+      "id": "metro-furniture-0793",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -81.4984130859375,
+        6.529800891876221,
+        254.31982421875
+      ],
+      "after_xyz": [
+        -81.4984130859375,
+        6.529800891876221,
+        254.31982421875
+      ]
+    },
+    {
+      "id": "metro-furniture-0794",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -105.2998046875,
+        6.377106189727783,
+        272.80615234375
+      ],
+      "after_xyz": [
+        -105.2998046875,
+        6.377106189727783,
+        272.80615234375
+      ]
+    },
+    {
+      "id": "metro-furniture-0795",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -107.71441650390625,
+        6.3429341316223145,
+        277.1904296875
+      ],
+      "after_xyz": [
+        -107.71441650390625,
+        6.3429341316223145,
+        277.1904296875
+      ]
+    },
+    {
+      "id": "metro-furniture-0796",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -89.36767578125,
+        6.405106067657471,
+        270.6328125
+      ],
+      "after_xyz": [
+        -89.36767578125,
+        6.405106067657471,
+        270.6328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0797",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -93.350830078125,
+        6.342606067657471,
+        278.70361328125
+      ],
+      "after_xyz": [
+        -93.350830078125,
+        6.342606067657471,
+        278.70361328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0798",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -115.7366943359375,
+        6.2180867195129395,
+        293.140625
+      ],
+      "after_xyz": [
+        -115.7366943359375,
+        6.2180867195129395,
+        293.140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0799",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -119.88897705078125,
+        6.154831409454346,
+        301.12548828125
+      ],
+      "after_xyz": [
+        -119.88897705078125,
+        6.154831409454346,
+        301.12548828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0800",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -107.88949584960938,
+        6.116753101348877,
+        307.36572265625
+      ],
+      "after_xyz": [
+        -107.88949584960938,
+        6.116753101348877,
+        307.36572265625
+      ]
+    },
+    {
+      "id": "metro-furniture-0801",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -134.37680053710938,
+        5.926590442657471,
+        329.55517578125
+      ],
+      "after_xyz": [
+        -134.37680053710938,
+        5.926590442657471,
+        329.55517578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0802",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -118.619873046875,
+        5.952118396759033,
+        327.81689453125
+      ],
+      "after_xyz": [
+        -118.619873046875,
+        5.952118396759033,
+        327.81689453125
+      ]
+    },
+    {
+      "id": "metro-furniture-0803",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -122.88623046875,
+        5.887588977813721,
+        335.7412109375
+      ],
+      "after_xyz": [
+        -122.88623046875,
+        5.887588977813721,
+        335.7412109375
+      ]
+    },
+    {
+      "id": "metro-furniture-0804",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -125.25643920898438,
+        5.851593494415283,
+        340.1435546875
+      ],
+      "after_xyz": [
+        -125.25643920898438,
+        5.851593494415283,
+        340.1435546875
+      ]
+    },
+    {
+      "id": "metro-furniture-0805",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -145.47723388671875,
+        5.762138843536377,
+        349.60791015625
+      ],
+      "after_xyz": [
+        -145.47723388671875,
+        5.762138843536377,
+        349.60791015625
+      ]
+    },
+    {
+      "id": "metro-furniture-0806",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -149.86343383789062,
+        5.697082996368408,
+        357.466796875
+      ],
+      "after_xyz": [
+        -149.86343383789062,
+        5.697082996368408,
+        357.466796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0807",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -152.48483276367188,
+        5.661484241485596,
+        361.73046875
+      ],
+      "after_xyz": [
+        -152.48483276367188,
+        5.661484241485596,
+        361.73046875
+      ]
+    },
+    {
+      "id": "metro-furniture-0808",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -138.29742431640625,
+        5.655579090118408,
+        363.8798828125
+      ],
+      "after_xyz": [
+        -138.29742431640625,
+        5.655579090118408,
+        363.8798828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0809",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -177.05072021484375,
+        5.2966389656066895,
+        405.08740234375
+      ],
+      "after_xyz": [
+        -177.05072021484375,
+        5.2966389656066895,
+        405.08740234375
+      ]
+    },
+    {
+      "id": "metro-furniture-0810",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -181.56747436523438,
+        5.230309009552002,
+        412.8720703125
+      ],
+      "after_xyz": [
+        -181.56747436523438,
+        5.230309009552002,
+        412.8720703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0811",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -170.20864868164062,
+        5.1853718757629395,
+        419.54736328125
+      ],
+      "after_xyz": [
+        -170.20864868164062,
+        5.1853718757629395,
+        419.54736328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0812",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -172.74191284179688,
+        5.148468494415283,
+        423.85791015625
+      ],
+      "after_xyz": [
+        -172.74191284179688,
+        5.148468494415283,
+        423.85791015625
+      ]
+    },
+    {
+      "id": "metro-furniture-0813",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -197.82321166992188,
+        4.9945149421691895,
+        440.3544921875
+      ],
+      "after_xyz": [
+        -197.82321166992188,
+        4.9945149421691895,
+        440.3544921875
+      ]
+    },
+    {
+      "id": "metro-furniture-0814",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -200.61712646484375,
+        4.9584431648254395,
+        444.5087890625
+      ],
+      "after_xyz": [
+        -200.61712646484375,
+        4.9584431648254395,
+        444.5087890625
+      ]
+    },
+    {
+      "id": "metro-furniture-0815",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -181.95794677734375,
+        5.0149312019348145,
+        439.40380859375
+      ],
+      "after_xyz": [
+        -181.95794677734375,
+        5.0149312019348145,
+        439.40380859375
+      ]
+    },
+    {
+      "id": "metro-furniture-0816",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -186.60153198242188,
+        4.9484333992004395,
+        447.11376953125
+      ],
+      "after_xyz": [
+        -186.60153198242188,
+        4.9484333992004395,
+        447.11376953125
+      ]
+    },
+    {
+      "id": "metro-furniture-0817",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -209.95333862304688,
+        4.825775623321533,
+        459.84375
+      ],
+      "after_xyz": [
+        -209.95333862304688,
+        4.825775623321533,
+        459.84375
+      ]
+    },
+    {
+      "id": "metro-furniture-0818",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -214.75775146484375,
+        4.759644031524658,
+        467.45556640625
+      ],
+      "after_xyz": [
+        -214.75775146484375,
+        4.759644031524658,
+        467.45556640625
+      ]
+    },
+    {
+      "id": "metro-furniture-0819",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -203.221435546875,
+        4.7111592292785645,
+        474.51513671875
+      ],
+      "after_xyz": [
+        -203.221435546875,
+        4.7111592292785645,
+        474.51513671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0820",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -204.78738403320312,
+        4.6889424324035645,
+        477.07373046875
+      ],
+      "after_xyz": [
+        -204.78738403320312,
+        4.6889424324035645,
+        477.07373046875
+      ]
+    },
+    {
+      "id": "metro-furniture-0821",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -231.56802368164062,
+        4.523224353790283,
+        494.64013671875
+      ],
+      "after_xyz": [
+        -231.56802368164062,
+        4.523224353790283,
+        494.64013671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0822",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -233.1058349609375,
+        4.5008320808410645,
+        497.21630859375
+      ],
+      "after_xyz": [
+        -233.1058349609375,
+        4.5008320808410645,
+        497.21630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-0823",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -215.28823852539062,
+        4.540550708770752,
+        494.140625
+      ],
+      "after_xyz": [
+        -215.28823852539062,
+        4.540550708770752,
+        494.140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0824",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -220.02911376953125,
+        4.473953723907471,
+        501.791015625
+      ],
+      "after_xyz": [
+        -220.02911376953125,
+        4.473953723907471,
+        501.791015625
+      ]
+    },
+    {
+      "id": "metro-furniture-0825",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -222.66293334960938,
+        4.436951160430908,
+        506.041015625
+      ],
+      "after_xyz": [
+        -222.66293334960938,
+        4.436951160430908,
+        506.041015625
+      ]
+    },
+    {
+      "id": "metro-furniture-0826",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -243.57632446289062,
+        4.352859973907471,
+        514.2109375
+      ],
+      "after_xyz": [
+        -243.57632446289062,
+        4.352859973907471,
+        514.2109375
+      ]
+    },
+    {
+      "id": "metro-furniture-0827",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -248.2353515625,
+        4.285889148712158,
+        521.91259765625
+      ],
+      "after_xyz": [
+        -248.2353515625,
+        4.285889148712158,
+        521.91259765625
+      ]
+    },
+    {
+      "id": "metro-furniture-0828",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -251.02130126953125,
+        4.249535083770752,
+        526.0673828125
+      ],
+      "after_xyz": [
+        -251.02130126953125,
+        4.249535083770752,
+        526.0673828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0829",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -236.99301147460938,
+        4.237259387969971,
+        528.97216796875
+      ],
+      "after_xyz": [
+        -236.99301147460938,
+        4.237259387969971,
+        528.97216796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0830",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -265.1767272949219,
+        4.049881458282471,
+        549.0390625
+      ],
+      "after_xyz": [
+        -265.1767272949219,
+        4.049881458282471,
+        549.0390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0831",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -249.25234985351562,
+        4.067772388458252,
+        548.4580078125
+      ],
+      "after_xyz": [
+        -249.25234985351562,
+        4.067772388458252,
+        548.4580078125
+      ]
+    },
+    {
+      "id": "metro-furniture-0832",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -254.06143188476562,
+        4.0017170906066895,
+        556.0654296875
+      ],
+      "after_xyz": [
+        -254.06143188476562,
+        4.0017170906066895,
+        556.0654296875
+      ]
+    },
+    {
+      "id": "metro-furniture-0833",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -277.3518981933594,
+        3.88081431388855,
+        568.5400390625
+      ],
+      "after_xyz": [
+        -277.3518981933594,
+        3.88081431388855,
+        568.5400390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0834",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -282.1760559082031,
+        3.8150641918182373,
+        576.1376953125
+      ],
+      "after_xyz": [
+        -282.1760559082031,
+        3.8150641918182373,
+        576.1376953125
+      ]
+    },
+    {
+      "id": "metro-furniture-0835",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -271.2013854980469,
+        3.7677085399627686,
+        583.10595703125
+      ],
+      "after_xyz": [
+        -271.2013854980469,
+        3.7677085399627686,
+        583.10595703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0836",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -273.6915283203125,
+        3.7305076122283936,
+        587.44775390625
+      ],
+      "after_xyz": [
+        -273.6915283203125,
+        3.7305076122283936,
+        587.44775390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0837",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -299.3437805175781,
+        3.5825507640838623,
+        603.138671875
+      ],
+      "after_xyz": [
+        -299.3437805175781,
+        3.5825507640838623,
+        603.138671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0838",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -302.0274353027344,
+        3.546410322189331,
+        607.357421875
+      ],
+      "after_xyz": [
+        -302.0274353027344,
+        3.546410322189331,
+        607.357421875
+      ]
+    },
+    {
+      "id": "metro-furniture-0839",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -283.24908447265625,
+        3.599472761154175,
+        602.71044921875
+      ],
+      "after_xyz": [
+        -283.24908447265625,
+        3.599472761154175,
+        602.71044921875
+      ]
+    },
+    {
+      "id": "metro-furniture-0840",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -287.9109191894531,
+        3.5337607860565186,
+        610.4111328125
+      ],
+      "after_xyz": [
+        -287.9109191894531,
+        3.5337607860565186,
+        610.4111328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0841",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -289.542236328125,
+        3.5122230052948,
+        612.92919921875
+      ],
+      "after_xyz": [
+        -289.542236328125,
+        3.5122230052948,
+        612.92919921875
+      ]
+    },
+    {
+      "id": "metro-furniture-0842",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -311.6900329589844,
+        3.4167487621307373,
+        622.5517578125
+      ],
+      "after_xyz": [
+        -311.6900329589844,
+        3.4167487621307373,
+        622.5517578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0843",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -316.45220947265625,
+        3.351982831954956,
+        630.18896484375
+      ],
+      "after_xyz": [
+        -316.45220947265625,
+        3.351982831954956,
+        630.18896484375
+      ]
+    },
+    {
+      "id": "metro-furniture-0844",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -318.01849365234375,
+        3.3303534984588623,
+        632.748046875
+      ],
+      "after_xyz": [
+        -318.01849365234375,
+        3.3303534984588623,
+        632.748046875
+      ]
+    },
+    {
+      "id": "metro-furniture-0845",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -304.82452392578125,
+        3.303276777267456,
+        637.57421875
+      ],
+      "after_xyz": [
+        -304.82452392578125,
+        3.303276777267456,
+        637.57421875
+      ]
+    },
+    {
+      "id": "metro-furniture-0846",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -333.27484130859375,
+        3.1230475902557373,
+        657.43359375
+      ],
+      "after_xyz": [
+        -333.27484130859375,
+        3.1230475902557373,
+        657.43359375
+      ]
+    },
+    {
+      "id": "metro-furniture-0847",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -316.88568115234375,
+        3.1392524242401123,
+        657.1396484375
+      ],
+      "after_xyz": [
+        -316.88568115234375,
+        3.1392524242401123,
+        657.1396484375
+      ]
+    },
+    {
+      "id": "metro-furniture-0848",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -321.6915588378906,
+        3.0758368968963623,
+        664.74951171875
+      ],
+      "after_xyz": [
+        -321.6915588378906,
+        3.0758368968963623,
+        664.74951171875
+      ]
+    },
+    {
+      "id": "metro-furniture-0849",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -324.1712646484375,
+        3.0399787425994873,
+        669.0966796875
+      ],
+      "after_xyz": [
+        -324.1712646484375,
+        3.0399787425994873,
+        669.0966796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0850",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -345.38690185546875,
+        2.9606940746307373,
+        677.0126953125
+      ],
+      "after_xyz": [
+        -345.38690185546875,
+        2.9606940746307373,
+        677.0126953125
+      ]
+    },
+    {
+      "id": "metro-furniture-0851",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -350.124755859375,
+        2.8977973461151123,
+        684.6650390625
+      ],
+      "after_xyz": [
+        -350.124755859375,
+        2.8977973461151123,
+        684.6650390625
+      ]
+    },
+    {
+      "id": "metro-furniture-0852",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -352.75921630859375,
+        2.862999677658081,
+        688.91455078125
+      ],
+      "after_xyz": [
+        -352.75921630859375,
+        2.862999677658081,
+        688.91455078125
+      ]
+    },
+    {
+      "id": "metro-furniture-0853",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -338.45330810546875,
+        2.8518073558807373,
+        691.98095703125
+      ],
+      "after_xyz": [
+        -338.45330810546875,
+        2.8518073558807373,
+        691.98095703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0854",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -366.96734619140625,
+        2.6766746044158936,
+        711.90576171875
+      ],
+      "after_xyz": [
+        -366.96734619140625,
+        2.6766746044158936,
+        711.90576171875
+      ]
+    },
+    {
+      "id": "metro-furniture-0855",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -350.51727294921875,
+        2.6936423778533936,
+        711.5244140625
+      ],
+      "after_xyz": [
+        -350.51727294921875,
+        2.6936423778533936,
+        711.5244140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0856",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -355.2640380859375,
+        2.6323935985565186,
+        719.1708984375
+      ],
+      "after_xyz": [
+        -355.2640380859375,
+        2.6323935985565186,
+        719.1708984375
+      ]
+    },
+    {
+      "id": "metro-furniture-0857",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -400.4263916015625,
+        2.248314619064331,
+        766.5673828125
+      ],
+      "after_xyz": [
+        -400.4263916015625,
+        2.248314619064331,
+        766.5673828125
+      ]
+    },
+    {
+      "id": "metro-furniture-0858",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -403.04193115234375,
+        2.2158515453338623,
+        770.8291015625
+      ],
+      "after_xyz": [
+        -403.04193115234375,
+        2.2158515453338623,
+        770.8291015625
+      ]
+    },
+    {
+      "id": "metro-furniture-0859",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -384.09112548828125,
+        2.2673728466033936,
+        765.87353515625
+      ],
+      "after_xyz": [
+        -384.09112548828125,
+        2.2673728466033936,
+        765.87353515625
+      ]
+    },
+    {
+      "id": "metro-furniture-0860",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -388.7647705078125,
+        2.208916425704956,
+        773.56494140625
+      ],
+      "after_xyz": [
+        -388.7647705078125,
+        2.208916425704956,
+        773.56494140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0861",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -412.7568664550781,
+        2.1007697582244873,
+        786.056640625
+      ],
+      "after_xyz": [
+        -412.7568664550781,
+        2.1007697582244873,
+        786.056640625
+      ]
+    },
+    {
+      "id": "metro-furniture-0862",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -417.4290771484375,
+        2.043572187423706,
+        793.75
+      ],
+      "after_xyz": [
+        -417.4290771484375,
+        2.043572187423706,
+        793.75
+      ]
+    },
+    {
+      "id": "metro-furniture-0863",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -405.55706787109375,
+        2.006088972091675,
+        800.73583984375
+      ],
+      "after_xyz": [
+        -405.55706787109375,
+        2.006088972091675,
+        800.73583984375
+      ]
+    },
+    {
+      "id": "metro-furniture-0864",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -433.5116271972656,
+        1.842140793800354,
+        821.517578125
+      ],
+      "after_xyz": [
+        -433.5116271972656,
+        1.842140793800354,
+        821.517578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0865",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -417.67340087890625,
+        1.8647619485855103,
+        820.1904296875
+      ],
+      "after_xyz": [
+        -417.67340087890625,
+        1.8647619485855103,
+        820.1904296875
+      ]
+    },
+    {
+      "id": "metro-furniture-0866",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -422.21942138671875,
+        1.8095556497573853,
+        827.95849609375
+      ],
+      "after_xyz": [
+        -422.21942138671875,
+        1.8095556497573853,
+        827.95849609375
+      ]
+    },
+    {
+      "id": "metro-furniture-0867",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -424.5447082519531,
+        1.7785650491714478,
+        832.388671875
+      ],
+      "after_xyz": [
+        -424.5447082519531,
+        1.7785650491714478,
+        832.388671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0868",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -444.87738037109375,
+        1.7011724710464478,
+        841.59912109375
+      ],
+      "after_xyz": [
+        -444.87738037109375,
+        1.7011724710464478,
+        841.59912109375
+      ]
+    },
+    {
+      "id": "metro-furniture-0869",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -449.2476501464844,
+        1.647072434425354,
+        849.466796875
+      ],
+      "after_xyz": [
+        -449.2476501464844,
+        1.647072434425354,
+        849.466796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0870",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -451.6755676269531,
+        1.617287278175354,
+        853.837890625
+      ],
+      "after_xyz": [
+        -451.6755676269531,
+        1.617287278175354,
+        853.837890625
+      ]
+    },
+    {
+      "id": "metro-furniture-0871",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -437.3586730957031,
+        1.6157690286636353,
+        856.07080078125
+      ],
+      "after_xyz": [
+        -437.3586730957031,
+        1.6157690286636353,
+        856.07080078125
+      ]
+    },
+    {
+      "id": "metro-furniture-0872",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -464.6139831542969,
+        1.458345651626587,
+        877.66845703125
+      ],
+      "after_xyz": [
+        -464.6139831542969,
+        1.458345651626587,
+        877.66845703125
+      ]
+    },
+    {
+      "id": "metro-furniture-0873",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -448.29156494140625,
+        1.4818329811096191,
+        876.16259765625
+      ],
+      "after_xyz": [
+        -448.29156494140625,
+        1.4818329811096191,
+        876.16259765625
+      ]
+    },
+    {
+      "id": "metro-furniture-0874",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -452.4990234375,
+        1.4301435947418213,
+        884.11865234375
+      ],
+      "after_xyz": [
+        -452.4990234375,
+        1.4301435947418213,
+        884.11865234375
+      ]
+    },
+    {
+      "id": "metro-furniture-0875",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -453.97503662109375,
+        1.4132306575775146,
+        886.7314453125
+      ],
+      "after_xyz": [
+        -453.97503662109375,
+        1.4132306575775146,
+        886.7314453125
+      ]
+    },
+    {
+      "id": "metro-furniture-0876",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -475.4140319824219,
+        1.3259292840957642,
+        898.08837890625
+      ],
+      "after_xyz": [
+        -475.4140319824219,
+        1.3259292840957642,
+        898.08837890625
+      ]
+    },
+    {
+      "id": "metro-furniture-0877",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -479.52191162109375,
+        1.2737200260162354,
+        906.09619140625
+      ],
+      "after_xyz": [
+        -479.52191162109375,
+        1.2737200260162354,
+        906.09619140625
+      ]
+    },
+    {
+      "id": "metro-furniture-0878",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -480.8912048339844,
+        1.2574520111083984,
+        908.765625
+      ],
+      "after_xyz": [
+        -480.8912048339844,
+        1.2574520111083984,
+        908.765625
+      ]
+    },
+    {
+      "id": "metro-furniture-0879",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -467.79931640625,
+        1.2522066831588745,
+        912.10986328125
+      ],
+      "after_xyz": [
+        -467.79931640625,
+        1.2522066831588745,
+        912.10986328125
+      ]
+    },
+    {
+      "id": "metro-furniture-0880",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -470.0147705078125,
+        1.2231463193893433,
+        916.5927734375
+      ],
+      "after_xyz": [
+        -470.0147705078125,
+        1.2231463193893433,
+        916.5927734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0881",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -493.93243408203125,
+        1.1051217317581177,
+        934.7841796875
+      ],
+      "after_xyz": [
+        -493.93243408203125,
+        1.1051217317581177,
+        934.7841796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0882",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -496.1431884765625,
+        1.0817487239837646,
+        939.26904296875
+      ],
+      "after_xyz": [
+        -496.1431884765625,
+        1.0817487239837646,
+        939.26904296875
+      ]
+    },
+    {
+      "id": "metro-furniture-0883",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -478.15826416015625,
+        1.1289057731628418,
+        932.5263671875
+      ],
+      "after_xyz": [
+        -478.15826416015625,
+        1.1289057731628418,
+        932.5263671875
+      ]
+    },
+    {
+      "id": "metro-furniture-0884",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -481.8237609863281,
+        1.0846234560012817,
+        940.75341796875
+      ],
+      "after_xyz": [
+        -481.8237609863281,
+        1.0846234560012817,
+        940.75341796875
+      ]
+    },
+    {
+      "id": "metro-furniture-0885",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -504.0155029296875,
+        1.0070792436599731,
+        955.63427734375
+      ],
+      "after_xyz": [
+        -504.0155029296875,
+        1.0070792436599731,
+        955.63427734375
+      ]
+    },
+    {
+      "id": "metro-furniture-0886",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -507.7959289550781,
+        0.9829213619232178,
+        963.8017578125
+      ],
+      "after_xyz": [
+        -507.7959289550781,
+        0.9829213619232178,
+        963.8017578125
+      ]
+    },
+    {
+      "id": "metro-furniture-0887",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -495.181640625,
+        0.9661915898323059,
+        969.64013671875
+      ],
+      "after_xyz": [
+        -495.181640625,
+        0.9661915898323059,
+        969.64013671875
+      ]
+    },
+    {
+      "id": "metro-furniture-1198",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -150.3282470703125,
+        7.878441333770752,
+        26.36328125
+      ],
+      "after_xyz": [
+        -150.3282470703125,
+        7.878441333770752,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1199",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -330.3282470703125,
+        5.320496082305908,
+        386.36328125
+      ],
+      "after_xyz": [
+        -330.3282470703125,
+        5.320496082305908,
+        386.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1217",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -150.3282470703125,
+        7.913422107696533,
+        19.1630859375
+      ],
+      "after_xyz": [
+        -150.3282470703125,
+        7.913422107696533,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1237",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -118.3282470703125,
+        7.903183460235596,
+        26.36328125
+      ],
+      "after_xyz": [
+        -118.3282470703125,
+        7.903183460235596,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1256",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -118.3282470703125,
+        7.938164234161377,
+        19.1630859375
+      ],
+      "after_xyz": [
+        -118.3282470703125,
+        7.938164234161377,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1276",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -86.3282470703125,
+        7.927414417266846,
+        26.36328125
+      ],
+      "after_xyz": [
+        -86.3282470703125,
+        7.927414417266846,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1277",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -542.3282470703125,
+        2.26863169670105,
+        746.36328125
+      ],
+      "after_xyz": [
+        -542.3282470703125,
+        2.26863169670105,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1295",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -86.3282470703125,
+        7.962395191192627,
+        19.1630859375
+      ],
+      "after_xyz": [
+        -86.3282470703125,
+        7.962395191192627,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1296",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -542.3282470703125,
+        2.321091413497925,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -542.3282470703125,
+        2.321091413497925,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1314",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -34.3282470703125,
+        7.965622425079346,
+        26.36328125
+      ],
+      "after_xyz": [
+        -34.3282470703125,
+        7.965622425079346,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1315",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -510.3282470703125,
+        2.296982526779175,
+        746.36328125
+      ],
+      "after_xyz": [
+        -510.3282470703125,
+        2.296982526779175,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1332",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -34.3282470703125,
+        8.000603675842285,
+        19.1630859375
+      ],
+      "after_xyz": [
+        -34.3282470703125,
+        8.000603675842285,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1333",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -510.3282470703125,
+        2.34944224357605,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -510.3282470703125,
+        2.34944224357605,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1351",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        29.6717529296875,
+        8.010476112365723,
+        26.36328125
+      ],
+      "after_xyz": [
+        29.6717529296875,
+        8.010476112365723,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1352",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -478.3282470703125,
+        2.325241804122925,
+        746.36328125
+      ],
+      "after_xyz": [
+        -478.3282470703125,
+        2.325241804122925,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1369",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        29.6717529296875,
+        8.045456886291504,
+        19.1630859375
+      ],
+      "after_xyz": [
+        29.6717529296875,
+        8.045456886291504,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1370",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -478.3282470703125,
+        2.3777015209198,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -478.3282470703125,
+        2.3777015209198,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1388",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        61.6717529296875,
+        8.031937599182129,
+        26.36328125
+      ],
+      "after_xyz": [
+        61.6717529296875,
+        8.031937599182129,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1389",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -446.3282470703125,
+        2.353356122970581,
+        746.36328125
+      ],
+      "after_xyz": [
+        -446.3282470703125,
+        2.353356122970581,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1406",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        61.6717529296875,
+        8.06691837310791,
+        19.1630859375
+      ],
+      "after_xyz": [
+        61.6717529296875,
+        8.06691837310791,
+        19.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1407",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -446.3282470703125,
+        2.405815839767456,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -446.3282470703125,
+        2.405815839767456,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1425",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        93.6717529296875,
+        8.052727699279785,
+        26.36328125
+      ],
+      "after_xyz": [
+        93.6717529296875,
+        8.052727699279785,
+        26.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1426",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -330.3282470703125,
+        2.453606367111206,
+        746.36328125
+      ],
+      "after_xyz": [
+        -330.3282470703125,
+        2.453606367111206,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1443",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -298.3282470703125,
+        5.347534656524658,
+        386.36328125
+      ],
+      "after_xyz": [
+        -298.3282470703125,
+        5.347534656524658,
+        386.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1444",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -330.3282470703125,
+        2.506066083908081,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -330.3282470703125,
+        2.506066083908081,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1461",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -298.3282470703125,
+        5.4049153327941895,
+        379.1630859375
+      ],
+      "after_xyz": [
+        -298.3282470703125,
+        5.4049153327941895,
+        379.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1462",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -298.3282470703125,
+        2.480644941329956,
+        746.36328125
+      ],
+      "after_xyz": [
+        -298.3282470703125,
+        2.480644941329956,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1479",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -266.3282470703125,
+        5.374237537384033,
+        386.36328125
+      ],
+      "after_xyz": [
+        -266.3282470703125,
+        5.374237537384033,
+        386.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1480",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -298.3282470703125,
+        2.533104658126831,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -298.3282470703125,
+        2.533104658126831,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1497",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -266.3282470703125,
+        5.4316182136535645,
+        379.1630859375
+      ],
+      "after_xyz": [
+        -266.3282470703125,
+        5.4316182136535645,
+        379.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1498",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -266.3282470703125,
+        2.507347822189331,
+        746.36328125
+      ],
+      "after_xyz": [
+        -266.3282470703125,
+        2.507347822189331,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1515",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -214.3282470703125,
+        5.4168477058410645,
+        386.36328125
+      ],
+      "after_xyz": [
+        -214.3282470703125,
+        5.4168477058410645,
+        386.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1516",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -266.3282470703125,
+        2.559807538986206,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -266.3282470703125,
+        2.559807538986206,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1532",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -214.3282470703125,
+        5.474228382110596,
+        379.1630859375
+      ],
+      "after_xyz": [
+        -214.3282470703125,
+        5.474228382110596,
+        379.1630859375
+      ]
+    },
+    {
+      "id": "metro-furniture-1533",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -214.3282470703125,
+        2.5499579906463623,
+        746.36328125
+      ],
+      "after_xyz": [
+        -214.3282470703125,
+        2.5499579906463623,
+        746.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1549",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -182.3282470703125,
+        5.442528247833252,
+        386.36328125
+      ],
+      "after_xyz": [
+        -182.3282470703125,
+        5.442528247833252,
+        386.36328125
+      ]
+    },
+    {
+      "id": "metro-furniture-1550",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -214.3282470703125,
+        2.6024177074432373,
+        739.1630859375
+      ],
+      "after_xyz": [
+        -214.3282470703125,
+        2.6024177074432373,
+        739.1630859375
+      ]
+    },
+    {
+      "id": "hills-city-curb-5",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        10.276254653930664,
+        8.883805274963379,
+        -253.11607360839844
+      ],
+      "after_xyz": [
+        10.276254653930664,
+        8.883805274963379,
+        -253.11607360839844
+      ]
+    },
+    {
+      "id": "hills-city-curb-10",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        26.059513092041016,
+        8.842591285705566,
+        -222.0438232421875
+      ],
+      "after_xyz": [
+        26.059513092041016,
+        8.842591285705566,
+        -222.0438232421875
+      ]
+    },
+    {
+      "id": "hills-city-curb-20",
+      "moved_by_design": true,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": null,
+      "before_xyz": [
+        12.06035327911377,
+        8.601845741271973,
+        -126.2511978149414
+      ],
+      "after_xyz": [
+        11.81035327911377,
+        8.601670265197754,
+        -126.2511978149414
+      ]
+    },
+    {
+      "id": "hills-city-curb-35",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -6.353059768676758,
+        8.114174842834473,
+        -0.7947473526000977
+      ],
+      "after_xyz": [
+        -6.353059768676758,
+        8.114174842834473,
+        -0.7947473526000977
+      ]
+    },
+    {
+      "id": "hills-city-curb-45",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        -41.266998291015625,
+        7.442429065704346,
+        121.32077026367188
+      ],
+      "after_xyz": [
+        -41.266998291015625,
+        7.442429065704346,
+        121.32077026367188
+      ]
+    },
+    {
+      "id": "hills-city-curb-80",
+      "moved_by_design": true,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": null,
+      "before_xyz": [
+        -178.87466430664062,
+        5.270195484161377,
+        408.1911315917969
+      ],
+      "after_xyz": [
+        -179.12466430664062,
+        5.2720112800598145,
+        407.9411315917969
+      ]
+    },
+    {
+      "id": "hills-city-curb-110",
+      "moved_by_design": true,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": null,
+      "before_xyz": [
+        -285.18133544921875,
+        3.5734565258026123,
+        605.7479858398438
+      ],
+      "after_xyz": [
+        -284.68133544921875,
+        3.5738685131073,
+        605.7479858398438
+      ]
+    },
+    {
+      "id": "hills-city-curb-130",
+      "moved_by_design": true,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": null,
+      "before_xyz": [
+        -385.94342041015625,
+        2.243881940841675,
+        768.96044921875
+      ],
+      "after_xyz": [
+        -385.69342041015625,
+        2.2423255443573,
+        769.21044921875
+      ]
+    },
+    {
+      "id": "hills-city-curb-170",
+      "moved_by_design": true,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": null,
+      "before_xyz": [
+        -34.3282470703125,
+        8.017861366271973,
+        15.563085556030273
+      ],
+      "after_xyz": [
+        -31.8282470703125,
+        8.010087013244629,
+        17.563085556030273
+      ]
+    },
+    {
+      "id": "hills-city-curb-180",
+      "moved_by_design": false,
+      "source_seed_equal": true,
+      "kind_equal": true,
+      "model_equal_at_f32": true,
+      "shape_equal_at_f32": true,
+      "rotation_bits_equal": true,
+      "fitted_position_bits_equal": true,
+      "fitted_scale_bits_equal": true,
+      "expected_xz_bits_equal": true,
+      "unchanged_xyz_bits_equal": true,
+      "before_xyz": [
+        97.2717514038086,
+        8.055024147033691,
+        26.36328125
+      ],
+      "after_xyz": [
+        97.2717514038086,
+        8.055024147033691,
+        26.36328125
+      ]
+    }
+  ],
+  "signed_height_policy": "reported only; original terrain_height+.14 remains; no blanket newzero-deficit acceptance",
+  "before_summary": {
+    "status": "actual Rust backend input + numerical CPU replay; no production correction applied",
+    "actual_factory_export_sha256": "5db190139c6fb623dea9a8b50d94dfecbbcf287737c96c58b62826696fdba6d9",
+    "count": 206,
+    "actual_source_196_count": 196,
+    "all_model_identities_match_translated_catalog_selection": true,
+    "maximum_actual_vs_translated_xz_delta_m": 0.0,
+    "minimum_actual_circumcircle_gap_m_and_pair": [
+      1.6539558618912973,
+      "metro-furniture-0820",
+      "metro-furniture-0819"
+    ],
+    "projected_pair_overlaps": [],
+    "outside_sidewalk": [
+      {
+        "id": "hills-city-curb-20",
+        "area": 0.025833172791749348
+      },
+      {
+        "id": "hills-city-curb-80",
+        "area": 0.08483426464954391
+      },
+      {
+        "id": "hills-city-curb-110",
+        "area": 0.1510130160168046
+      },
+      {
+        "id": "hills-city-curb-130",
+        "area": 0.088208950124681
+      },
+      {
+        "id": "hills-city-curb-170",
+        "area": 0.2888482588532497
+      }
+    ],
+    "actual_non_ground_blockers": [
+      {
+        "id": "hills-city-curb-170",
+        "blockers": [
+          {
+            "entity": 4294963547,
+            "name": "Metro solid -1 0 / role 0"
+          }
+        ]
+      }
+    ],
+    "maximum_ground_minus_bottom_y_m": 0.007935568010556615,
+    "minimum_of_prop_maximum_ground_minus_bottom_y_m": -0.0007333980012074193,
+    "limits": [
+      "new blanket zero-deficit contact criterion is not invented; finite signed values reported",
+      "source196 unchanged; no floor/rig/geometry retune",
+      "outside sidewalk does not by itself prove globally unsupported on all Ground",
+      "model GLB bounds are source measurements not actual native loaded mesh-state"
+    ]
+  },
+  "after_summary": {
+    "status": "actual AFTER Rust factory/backend export + supplementary numerical replay; five approved source additions corrected",
+    "actual_factory_export_sha256": "d70e82e863f1d535e91d3cd074fc9186069a98c73e0e36ab4055079b22333b74",
+    "count": 206,
+    "actual_source_196_count": 196,
+    "all_model_identities_match_translated_catalog_selection": true,
+    "maximum_actual_vs_translated_xz_delta_m": 3.2015621187164243,
+    "minimum_actual_circumcircle_gap_m_and_pair": [
+      1.3507866865362408,
+      "hills-city-curb-170",
+      "metro-furniture-1332"
+    ],
+    "projected_pair_overlaps": [],
+    "outside_sidewalk": [],
+    "actual_non_ground_blockers": [],
+    "maximum_ground_minus_bottom_y_m": 0.007935568010556615,
+    "minimum_of_prop_maximum_ground_minus_bottom_y_m": -0.0007333980012074193,
+    "limits": [
+      "new blanket zero-deficit contact criterion is not invented; finite signed values reported",
+      "source196 unchanged; no floor/rig/geometry retune",
+      "outside sidewalk does not by itself prove globally unsupported on all Ground",
+      "model GLB bounds are source measurements not actual native loaded mesh-state"
+    ]
+  },
+  "pending": [
+    "full required software checks on combined candidate",
+    "current-source first17 native street/walker stages and actual reviewed images",
+    "RFU-HILLS-05 exact historical-half/native/full-course balance remains separate"
+  ],
+  "human_fullcourse_gate_for_HILLS02": false,
+  "requirement_closures": [],
+  "focused_software_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-focused-incidence/checks.json",
+    "sha256": "d1698307f2bd6f4e1b3399c19cfb0bf1281d70e128e2476cf50ec48d1c94c9a0",
+    "source_manifest_sha256": "bcf7b0c9c82b351b9bc12aa429c3fb6cdccc234b3eb3015bfd8c9a8527a98809",
+    "source_file_count": 1194,
+    "status": "focused_checks_passed",
+    "required_workspace_pass": false,
+    "results": [
+      {
+        "name": "fmt",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "test_result_lines": []
+      },
+      {
+        "name": "clippy",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "test_result_lines": []
+      },
+      {
+        "name": "content",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "test_result_lines": [
+          "test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s",
+          "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      },
+      {
+        "name": "factory",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 734 filtered out; finished in 8.53s"
+        ]
+      },
+      {
+        "name": "animal",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "test_result_lines": [
+          "test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 705 filtered out; finished in 0.06s"
+        ]
+      }
+    ]
+  },
+  "all206_supplementary_physical_projection": {
+    "count": 206,
+    "outside_sidewalk_over_1e_minus8_m2": [],
+    "actual_exported_non_ground_blockers": [],
+    "projected_prop_pairs": [],
+    "scope": "CPU f64 numerical replay of actual exported physical bases, circle enclosing square conservative; authoritative Rust strict-zero added10 regression separate, no formal numeric certificate for206."
+  },
+  "all206_source_render_base_projection": {
+    "count_ids": 206,
+    "lod_rows": 618,
+    "outside_sidewalk_over_1e_minus8_m2": [],
+    "building_projection_overlap_over_1e_minus8_m2": [],
+    "max_signed_floor_minus_bounds_bottom_m": 0.006580749944197439,
+    "scope": "Actual immutable GLB POSITION data, identity nodes checked; lowest-vertex XZ bounding rectangles fitted using actual factory export, conservative source projection study. Not GPU/native loaded geometry or a rendered full-mesh contact proof."
+  },
+  "original_actual_negatives": [
+    {
+      "id": "hills-city-curb-20",
+      "outside_sidewalk_area_m2": 0.025833172791749348,
+      "actual_non_ground_blockers": []
+    },
+    {
+      "id": "hills-city-curb-80",
+      "outside_sidewalk_area_m2": 0.08483426464954391,
+      "actual_non_ground_blockers": []
+    },
+    {
+      "id": "hills-city-curb-110",
+      "outside_sidewalk_area_m2": 0.1510130160168046,
+      "actual_non_ground_blockers": []
+    },
+    {
+      "id": "hills-city-curb-130",
+      "outside_sidewalk_area_m2": 0.088208950124681,
+      "actual_non_ground_blockers": []
+    },
+    {
+      "id": "hills-city-curb-170",
+      "outside_sidewalk_area_m2": 0.2888482588532497,
+      "actual_non_ground_blockers": [
+        {
+          "entity": 4294963547,
+          "name": "Metro solid -1 0 / role 0"
+        }
+      ]
+    }
+  ]
+}

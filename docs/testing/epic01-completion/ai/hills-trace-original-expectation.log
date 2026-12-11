@@ -1,0 +1,22 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 25s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+AI-HILLS-TRACE 13/9 attempts=1 confirmed=false gap=-17.937744 lane=-2.295303 nearest_lateral=1.0394797 speeds=36.880543/36.85218 plans=Some(Plan { lane: 0.0, speed: 36.6708, avoiding: false })/Some(Plan { lane: -1.9332536, speed: 38.265366, avoiding: false })
+
+thread 'game::racer_ai_tests::hills_trace_pair_thirteen_and_nine_can_complete_a_moving_unarmed_approach' (1802813) panicked at src/racer_ai_tests.rs:1475:5:
+trace-derived two-AI unarmed approach never reached actual contact
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::hills_trace_pair_thirteen_and_nine_can_complete_a_moving_unarmed_approach ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::hills_trace_pair_thirteen_and_nine_can_complete_a_moving_unarmed_approach
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 588 filtered out; finished in 1.68s
+
+error: test failed, to rerun pass `--lib`

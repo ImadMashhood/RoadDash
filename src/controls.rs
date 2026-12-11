@@ -212,6 +212,7 @@ pub fn capture(
     if suppressed {
         controls.buffer.held = default();
         controls.buffer.clear_edges();
+        controls.interact = false;
         controls.pickup = false;
         controls.drop = false;
         controls.look = Vec2::ZERO;
@@ -540,5 +541,96 @@ mod rebind_tests {
             "RightTrigger"
         );
         assert!(!app.world().resource::<Controls>().buffer.held.nitro);
+    }
+}
+
+#[cfg(test)]
+mod interaction_buffer_tests {
+    use super::*;
+    use crate::{
+        game::Rider,
+        recovery::{Recovery, RecoveryStage},
+    };
+
+    // Run capture without a fixed schedule so a render frame cannot consume
+    // the edge before the settings/context boundary under test.
+    fn on_foot_capture() -> App {
+        let mut app = App::new();
+        app.init_resource::<ButtonInput<KeyCode>>()
+            .init_resource::<Controls>()
+            .init_resource::<crate::settings::Preferences>()
+            .init_resource::<crate::settings::SettingsPanel>()
+            .insert_resource(Bindings::parse(include_str!("../content/input.json")).unwrap())
+            .insert_resource(Race {
+                phase: Phase::Racing,
+                ..default()
+            })
+            .add_systems(Update, capture);
+        app.world_mut().spawn((
+            Rider::new(0),
+            Recovery {
+                stage: RecoveryStage::Running,
+                ..default()
+            },
+        ));
+        app
+    }
+
+    fn press_interact(app: &mut App) {
+        app.world_mut()
+            .resource_mut::<ButtonInput<KeyCode>>()
+            .press(KeyCode::Enter);
+        app.world_mut().run_schedule(Update);
+        assert!(app.world().resource::<Controls>().interact);
+        app.world_mut()
+            .resource_mut::<ButtonInput<KeyCode>>()
+            .clear();
+    }
+
+    #[test]
+    fn on_foot_interaction_survives_zero_tick_frames_and_consumes_once() {
+        let mut app = on_foot_capture();
+        press_interact(&mut app);
+        for _ in 0..3 {
+            app.world_mut().run_schedule(Update);
+            assert!(app.world().resource::<Controls>().interact);
+        }
+        let mut controls = app.world_mut().resource_mut::<Controls>();
+        assert!(std::mem::take(&mut controls.interact));
+        assert!(!std::mem::take(&mut controls.interact));
+        app.world_mut().run_schedule(Update);
+        assert!(!app.world().resource::<Controls>().interact);
+    }
+
+    #[test]
+    fn modal_settings_cancel_a_pending_interaction_even_without_a_fixed_tick() {
+        for open_panel in [false, true] {
+            let mut app = on_foot_capture();
+            press_interact(&mut app);
+            if open_panel {
+                app.world_mut()
+                    .resource_mut::<crate::settings::SettingsPanel>()
+                    .open = true;
+            } else {
+                // Closing/rebinding settings suppresses capture for one frame
+                // even when the panel has already closed.
+                app.world_mut().resource_mut::<Controls>().suppress_frame = true;
+            }
+            app.world_mut().run_schedule(Update);
+            assert!(
+                !app.world().resource::<Controls>().interact,
+                "a remount requested before the modal must not survive it"
+            );
+            app.world_mut()
+                .resource_mut::<crate::settings::SettingsPanel>()
+                .open = false;
+            app.world_mut().run_schedule(Update);
+            assert!(!app.world().resource::<Controls>().interact);
+            // A fresh input after the modal still reaches recovery.
+            app.world_mut()
+                .resource_mut::<ButtonInput<KeyCode>>()
+                .release(KeyCode::Enter);
+            press_interact(&mut app);
+        }
     }
 }

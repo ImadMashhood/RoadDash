@@ -32,10 +32,13 @@ fn quality(value: Option<&str>, legacy: Option<&str>) -> u32 {
     }
 }
 pub fn steps() -> u32 {
-    quality(
-        std::env::var("ROADDASH_CLOUDS").ok().as_deref(),
-        std::env::var("ROADDASH_HILLS_CLOUDS").ok().as_deref(),
-    )
+    let requested = std::env::var("ROADDASH_CLOUDS").ok();
+    let legacy = std::env::var("ROADDASH_HILLS_CLOUDS").ok();
+    if requested.is_none() && legacy.is_none() {
+        crate::quality::selected().budget().cloud_steps
+    } else {
+        quality(requested.as_deref(), legacy.as_deref())
+    }
 }
 pub fn enabled() -> bool {
     steps() > 0

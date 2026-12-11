@@ -1,0 +1,68 @@
+{
+  "preparation_only": true,
+  "initial_fence": {
+    "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "source_file_count": 1209,
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "coordinator_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+    "original_helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+    "original_survey_source_sha256": {
+      "src/world_gen/metropolis/survey.rs": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+      "src/world_gen/survey.rs": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685"
+    }
+  },
+  "attestation_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+  "build_receipt_sha256": "d3d18780a18a288bfe72e1e22fc5f2e5666bfcfe09ab55f176b0082766f16c86",
+  "cases": [
+    {
+      "track": "metro",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--metro-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "metro",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/performance"
+      },
+      "status": "UNRUN",
+      "watchdog_seconds": 600
+    },
+    {
+      "track": "valley",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+        "--world-survey"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01",
+      "overrides": {
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0",
+        "ROADDASH_SURVEY_CAPTURE": "1",
+        "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/save",
+        "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/settings.json",
+        "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/performance"
+      },
+      "status": "UNRUN",
+      "watchdog_seconds": 600
+    }
+  ],
+  "scope": "ONLY original Metro then Valley structural surveys. Source-native schedules/assertions/16.7ms threshold unchanged. Preserve original native exit and cost flags separately. No retries or quietperformance/hardware/human approval.",
+  "inherited_roaddash": "all removed before exact planned overrides",
+  "capture_counts_expected": {
+    "metro": 14,
+    "valley": 29
+  }
+}

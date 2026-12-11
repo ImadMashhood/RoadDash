@@ -1,0 +1,30 @@
+{
+  "scope": "Exact installed primarysource used for deferred tree explanation; absolute vendor CLI overrides agree with private canonical files",
+  "files": [
+    {
+      "path": "vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/mod.rs",
+      "sha256": "31e0c921654bb7b7156011e53af869aa3774bb003ce64cf638ba452da22b30a4",
+      "absolute_root_override_matches_private_census": true
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/solve.rs",
+      "sha256": "27a362665ab370375aaa15fc9494bc3aefe2ebf0690e44e238f7aca83ab4d69c",
+      "absolute_root_override_matches_private_census": true
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+      "sha256": "906ec1a472ec6163c803c028bd3b4315b6fc180fea33adb97cde84ea134d7fe9",
+      "absolute_root_override_matches_private_census": true
+    },
+    {
+      "path": "vendor/rapier3d-0.36.1/src/geometry/broad_phase_bvh/mod.rs",
+      "sha256": "cdc9b6a89a3e521622f9e7181138b7c19cbfdbda7755c780d07e2050794b1259",
+      "absolute_root_override_matches_private_census": true
+    },
+    {
+      "path": "vendor/bevy_rapier3d-0.37.0/src/plugin/context/mod.rs",
+      "sha256": "aebbb6c2bebd7b2d8752ef9c2420bcce041d661f08d5a41f0b5e3b23c2b9f94b",
+      "absolute_root_override_matches_private_census": true
+    }
+  ]
+}

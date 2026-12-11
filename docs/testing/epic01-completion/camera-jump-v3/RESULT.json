@@ -1,0 +1,74 @@
+{
+  "source": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "binary": "1eeb72248cd3e8cd85f62b71eea96e1ca2e1d286b7c5ec0883b831c0cf0dd46b",
+  "cases": [
+    {
+      "software_hz": 120,
+      "native_exit": 0,
+      "whole15s_pass": true,
+      "fixed_rows": 900,
+      "actual_PNGs": 480,
+      "event_active_tick": 75,
+      "crash_observed": false,
+      "capture_drops": [],
+      "prelanding_preservation": {
+        "passed": true,
+        "compared_original_fields_through_active_tick": 75,
+        "excluded_only": "absolute tick; no rephasing/search",
+        "original_row_count": 75,
+        "new_row_count": 75,
+        "original_raw_case": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.case.json",
+        "original_raw_case_sha256": "ece7aa0c62dd9031c6022858ffb666a6ebc7337ab9a8d79e70ed40f6a4b7927c",
+        "differences": [],
+        "original_landing_active_tick": 75,
+        "new_landing_active_tick": 75,
+        "limits": "preserves recorded original flight fields; not full solver/hidden-body equality"
+      },
+      "max_focus_error_m": 0.00014153592415244346,
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      }
+    },
+    {
+      "software_hz": 144,
+      "native_exit": 0,
+      "whole15s_pass": true,
+      "fixed_rows": 900,
+      "actual_PNGs": 480,
+      "event_active_tick": 75,
+      "crash_observed": false,
+      "capture_drops": [],
+      "prelanding_preservation": {
+        "passed": true,
+        "compared_original_fields_through_active_tick": 75,
+        "excluded_only": "absolute tick; no rephasing/search",
+        "original_row_count": 75,
+        "new_row_count": 75,
+        "original_raw_case": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json.case.json",
+        "original_raw_case_sha256": "7c0d04392f0d2b080d8d6455c722e0e675f4d07b9c4f457c5229b83e187637b1",
+        "differences": [],
+        "original_landing_active_tick": 75,
+        "new_landing_active_tick": 75,
+        "limits": "preserves recorded original flight fields; not full solver/hidden-body equality"
+      },
+      "max_focus_error_m": 0.00014508315070562054,
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      }
+    }
+  ],
+  "human_readability_approved": false,
+  "physical_refresh_claim": false,
+  "main_source_matrix": false,
+  "root_actually_viewed": [
+    "jump120 frame150",
+    "jump144 frame180"
+  ],
+  "all_frame_review": false
+}

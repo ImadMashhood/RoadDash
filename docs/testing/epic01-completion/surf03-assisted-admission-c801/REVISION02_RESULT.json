@@ -1,0 +1,750 @@
+{
+  "schema": "SURF03-private-stageA-revision02/v1",
+  "status": "DYNAMIC_DOWNHILL_BACKOUT_VERIFIED_ASSISTED_ADMISSION_BLOCKED",
+  "original_failures_immutable": [
+    "RESULT.json",
+    "actual-once/dynamic.json",
+    "actual-once/assisted.json",
+    "revision01-preserved/vehicle_tests.rs"
+  ],
+  "compile": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 84.43339323997498,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/compile-attempt03.jsonl",
+    "sha256": "989e96634ae8296a929d4e658588d7d06c851d70cf809efe80c07cf94c5c5015"
+  },
+  "actual_test_results": [
+    {
+      "label": "dynamic",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-revision02-tests",
+        "--exact",
+        "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 23.9767062664032,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/dynamic-revision02-once.txt",
+      "log_sha256": "3a71b4d8991ad96ce1b0e7602a315023f8247f7cb1932f0307bf77c9a169c000",
+      "binary_sha256_before_after": true
+    },
+    {
+      "label": "assisted-geometry",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-revision02-tests",
+        "--exact",
+        "vehicle::tests::surf03_assisted_same_site_signed_footprint_diagnosis",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 16.102733373641968,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/assisted-geometry-revision02-once.txt",
+      "log_sha256": "e997d512c8a67e438f0e16c23c5c6ade1c6ec0c6eb49523c7d974c9538d2560c",
+      "binary_sha256_before_after": true
+    }
+  ],
+  "exact_matching_counts": {
+    "dynamic": "1 passed;0 failed;814 filtered out",
+    "assisted_read_only_geometry": "1 passed;0 failed;814 filtered out"
+  },
+  "test_source_sha256": "81703096f5126e058f7ebdaed7224a282aef3397334cde99f8160f978c0b4bb2",
+  "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "canonical_input_count": 1209,
+  "canonical_input_mismatches": [],
+  "vendor_crates_count": 915,
+  "vendor_crates_mismatches": [],
+  "shared_assets_art_count": 4487,
+  "shared_assets_art_mismatches": [],
+  "cargo_lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "dynamic": {
+    "completed_ticks": 360,
+    "every_original_validity_row": true,
+    "rows_byte_values_equal_prior_failed_fixture_rows": true,
+    "backend_displacement": -11.912473678588867,
+    "body_length": 2.0999999046325684,
+    "actual_backend_signed_final_speed": -2.4974193572998047,
+    "scope": "Same-site ordinaryS360 downward-grade backout; no uphill/native/human/wholeSURFclosure claim"
+  },
+  "assisted": {
+    "behavior_ticks": 0,
+    "geometry": {
+      "admission": {
+        "actual_short_rays": [
+          {
+            "entity": 4294966940,
+            "existing_suspension_compression": 4.172325134277344e-07,
+            "normal": [
+              0.0829928070306778,
+              0.9846897721290588,
+              -0.15329137444496155
+            ],
+            "normal_alignment": 0.9899205565452576,
+            "origin": [
+              -379.2681579589844,
+              104.99488830566406,
+              9412.7841796875
+            ],
+            "toi": 0.8999995589256287,
+            "z": -0.7799999713897705
+          },
+          {
+            "entity": 4294966940,
+            "existing_suspension_compression": -0.0009710192680358887,
+            "normal": [
+              0.08255361020565033,
+              0.9849175810813904,
+              -0.15206009149551392
+            ],
+            "normal_alignment": 0.9900550842285156,
+            "origin": [
+              -378.59027099609375,
+              105.15189361572266,
+              9414.1796875
+            ],
+            "toi": 0.900970995426178,
+            "z": 0.7799999713897705
+          }
+        ],
+        "actual_two_wheel_support": [
+          {
+            "normal": [
+              0.0829928070306778,
+              0.9846897721290588,
+              -0.15329137444496155
+            ],
+            "normal_alignment": 0.9899205565452576,
+            "overhead_origin": [
+              -379.2681579589844,
+              134.32821655273438,
+              9412.7841796875
+            ],
+            "required_neutral_root_y": 104.17796325683594,
+            "support": [
+              -379.2681579589844,
+              104.09488677978516,
+              9412.7841796875
+            ],
+            "support_entity": 4294966940,
+            "z": -0.7799999713897705
+          },
+          {
+            "normal": [
+              0.08255361020565033,
+              0.9849175810813904,
+              -0.15206009149551392
+            ],
+            "normal_alignment": 0.9900550842285156,
+            "overhead_origin": [
+              -378.59027099609375,
+              134.4852294921875,
+              9414.1796875
+            ],
+            "required_neutral_root_y": 104.17699432373047,
+            "support": [
+              -378.59027099609375,
+              104.25092315673828,
+              9414.1796875
+            ],
+            "support_entity": 4294966940,
+            "z": 0.7799999713897705
+          }
+        ],
+        "full_actual_factory_overlap_entities_max8": [
+          4294966940
+        ],
+        "proposed_pose": {
+          "position": [
+            -378.8896484375,
+            104.17796325683594,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910442978143692,
+            0.22379492223262787,
+            0.01129040215164423,
+            0.9733330607414246
+          ]
+        },
+        "rest_toi": 0.8999999761581421,
+        "sampled_pose": {
+          "position": [
+            -378.8896484375,
+            103.51129913330078,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910442978143692,
+            0.22379492223262787,
+            0.01129040215164423,
+            0.9733330607414246
+          ]
+        },
+        "scope": "Geometry-only initial setup proposal; no reverse, force, continued Y override, changed shape/filter/margin or runtime policy",
+        "status": "initial_geometry_rejected",
+        "unchanged_short_ray_max_toi": 1.35
+      },
+      "local_actual_shape_aabb_max": [
+        0.3799999952316284,
+        1.9600000381469727,
+        1.1200000047683716
+      ],
+      "local_actual_shape_aabb_min": [
+        -0.3799999952316284,
+        0.039999961853027344,
+        -1.1200000047683716
+      ],
+      "queries": [
+        {
+          "contacts": [
+            {
+              "debug": "355v0",
+              "entity": 4294966940,
+              "ground": true,
+              "shape": "TriMesh",
+              "signed_contact": {
+                "distance": -0.6767076849937439,
+                "normal_body": [
+                  -0.08381423354148865,
+                  -0.9849061369895935,
+                  0.15144571661949158
+                ],
+                "normal_ground": [
+                  0.08381421118974686,
+                  0.9849057793617249,
+                  -0.151445671916008
+                ],
+                "point_body": [
+                  -379.2781066894531,
+                  103.54070281982422,
+                  9413.6337890625
+                ],
+                "point_ground": [
+                  -379.2214050292969,
+                  104.20719909667969,
+                  9413.53125
+                ]
+              },
+              "source": {
+                "entity": 4294966940,
+                "geometry_hash": 572235430899399280,
+                "id": "shoulder/0/10700..10780",
+                "input_triangles": 256,
+                "retained_triangles": 0
+              }
+            }
+          ],
+          "eight_actual_box_corners": [
+            {
+              "local": [
+                -0.3799999952316284,
+                0.039999961853027344,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.0829928070306778,
+                  0.9846897721290588,
+                  -0.15329137444496155
+                ],
+                "point": [
+                  -379.7199401855469,
+                  104.12353515625,
+                  9412.7236328125
+                ],
+                "vertical_signed_separation": -0.6851577758789062
+              },
+              "world": [
+                -379.7199401855469,
+                103.4383773803711,
+                9412.7236328125
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                0.039999961853027344,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.09046296030282974,
+                  0.986839771270752,
+                  -0.1340285837650299
+                ],
+                "point": [
+                  -378.7465515136719,
+                  104.34712219238281,
+                  9414.728515625
+                ],
+                "vertical_signed_separation": -0.6833038330078125
+              },
+              "world": [
+                -378.7465515136719,
+                103.663818359375,
+                9414.728515625
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                1.9600000381469727,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08777125924825668,
+                  0.9856962561607361,
+                  -0.14387217164039612
+                ],
+                "point": [
+                  -379.8043212890625,
+                  104.10482788085938,
+                  9412.5498046875
+                ],
+                "vertical_signed_separation": 1.2437973022460938
+              },
+              "world": [
+                -379.8043212890625,
+                105.34862518310547,
+                9412.5498046875
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                1.9600000381469727,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08255361020565033,
+                  0.9849175810813904,
+                  -0.15206009149551392
+                ],
+                "point": [
+                  -378.8309631347656,
+                  104.32899475097656,
+                  9414.5546875
+                ],
+                "vertical_signed_separation": 1.2450714111328125
+              },
+              "world": [
+                -378.8309631347656,
+                105.57406616210938,
+                9414.5546875
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                0.039999961853027344,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.0829928070306778,
+                  0.9846897721290588,
+                  -0.15329137444496155
+                ],
+                "point": [
+                  -379.0362548828125,
+                  104.01422882080078,
+                  9412.3916015625
+                ],
+                "vertical_signed_separation": -0.5758514404296875
+              },
+              "world": [
+                -379.0362548828125,
+                103.4383773803711,
+                9412.3916015625
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                0.039999961853027344,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.09046296030282974,
+                  0.986839771270752,
+                  -0.1340285837650299
+                ],
+                "point": [
+                  -378.0628662109375,
+                  104.2393569946289,
+                  9414.396484375
+                ],
+                "vertical_signed_separation": -0.5755386352539062
+              },
+              "world": [
+                -378.0628662109375,
+                103.663818359375,
+                9414.396484375
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                1.9600000381469727,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08777125924825668,
+                  0.9856962561607361,
+                  -0.14387217164039612
+                ],
+                "point": [
+                  -379.12066650390625,
+                  103.99549102783203,
+                  9412.2177734375
+                ],
+                "vertical_signed_separation": 1.3531341552734375
+              },
+              "world": [
+                -379.12066650390625,
+                105.34862518310547,
+                9412.2177734375
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                1.9600000381469727,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08255361020565033,
+                  0.9849175810813904,
+                  -0.15206009149551392
+                ],
+                "point": [
+                  -378.14727783203125,
+                  104.22042846679688,
+                  9414.22265625
+                ],
+                "vertical_signed_separation": 1.3536376953125
+              },
+              "world": [
+                -378.14727783203125,
+                105.57406616210938,
+                9414.22265625
+              ]
+            }
+          ],
+          "label": "original_analytic",
+          "position": [
+            -378.8896484375,
+            103.51129913330078,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910442978143692,
+            0.22379492223262787,
+            0.01129040215164423,
+            0.9733330607414246
+          ]
+        },
+        {
+          "contacts": [
+            {
+              "debug": "355v0",
+              "entity": 4294966940,
+              "ground": true,
+              "shape": "TriMesh",
+              "signed_contact": {
+                "distance": -0.020106155425310135,
+                "normal_body": [
+                  -0.083814337849617,
+                  -0.9849060773849487,
+                  0.15144570171833038
+                ],
+                "normal_ground": [
+                  0.08381430059671402,
+                  0.9849057197570801,
+                  -0.1514456421136856
+                ],
+                "point_body": [
+                  -379.30865478515625,
+                  104.2002944946289,
+                  9413.5703125
+                ],
+                "point_ground": [
+                  -379.3069763183594,
+                  104.22010040283203,
+                  9413.5673828125
+                ]
+              },
+              "source": {
+                "entity": 4294966940,
+                "geometry_hash": 572235430899399280,
+                "id": "shoulder/0/10700..10780",
+                "input_triangles": 256,
+                "retained_triangles": 0
+              }
+            }
+          ],
+          "eight_actual_box_corners": [
+            {
+              "local": [
+                -0.3799999952316284,
+                0.039999961853027344,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.0829928070306778,
+                  0.9846897721290588,
+                  -0.15329137444496155
+                ],
+                "point": [
+                  -379.7199401855469,
+                  104.12353515625,
+                  9412.7236328125
+                ],
+                "vertical_signed_separation": -0.01849365234375
+              },
+              "world": [
+                -379.7199401855469,
+                104.10504150390625,
+                9412.7236328125
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                0.039999961853027344,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.09046296030282974,
+                  0.986839771270752,
+                  -0.1340285837650299
+                ],
+                "point": [
+                  -378.7465515136719,
+                  104.34712219238281,
+                  9414.728515625
+                ],
+                "vertical_signed_separation": -0.01663970947265625
+              },
+              "world": [
+                -378.7465515136719,
+                104.33048248291016,
+                9414.728515625
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                1.9600000381469727,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08777125924825668,
+                  0.9856962561607361,
+                  -0.14387217164039612
+                ],
+                "point": [
+                  -379.8043212890625,
+                  104.10482788085938,
+                  9412.5498046875
+                ],
+                "vertical_signed_separation": 1.91046142578125
+              },
+              "world": [
+                -379.8043212890625,
+                106.01528930664062,
+                9412.5498046875
+              ]
+            },
+            {
+              "local": [
+                -0.3799999952316284,
+                1.9600000381469727,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08255361020565033,
+                  0.9849175810813904,
+                  -0.15206009149551392
+                ],
+                "point": [
+                  -378.8309631347656,
+                  104.32899475097656,
+                  9414.5546875
+                ],
+                "vertical_signed_separation": 1.9117355346679688
+              },
+              "world": [
+                -378.8309631347656,
+                106.24073028564453,
+                9414.5546875
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                0.039999961853027344,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.0829928070306778,
+                  0.9846897721290588,
+                  -0.15329137444496155
+                ],
+                "point": [
+                  -379.0362548828125,
+                  104.01422882080078,
+                  9412.3916015625
+                ],
+                "vertical_signed_separation": 0.09081268310546875
+              },
+              "world": [
+                -379.0362548828125,
+                104.10504150390625,
+                9412.3916015625
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                0.039999961853027344,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.09046296030282974,
+                  0.986839771270752,
+                  -0.1340285837650299
+                ],
+                "point": [
+                  -378.0628662109375,
+                  104.2393569946289,
+                  9414.396484375
+                ],
+                "vertical_signed_separation": 0.09112548828125
+              },
+              "world": [
+                -378.0628662109375,
+                104.33048248291016,
+                9414.396484375
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                1.9600000381469727,
+                -1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08777125924825668,
+                  0.9856962561607361,
+                  -0.14387217164039612
+                ],
+                "point": [
+                  -379.12066650390625,
+                  103.99549865722656,
+                  9412.2177734375
+                ],
+                "vertical_signed_separation": 2.0197906494140625
+              },
+              "world": [
+                -379.12066650390625,
+                106.01528930664062,
+                9412.2177734375
+              ]
+            },
+            {
+              "local": [
+                0.3799999952316284,
+                1.9600000381469727,
+                1.1200000047683716
+              ],
+              "support": {
+                "entity": 4294966940,
+                "normal": [
+                  0.08255361020565033,
+                  0.9849175810813904,
+                  -0.15206009149551392
+                ],
+                "point": [
+                  -378.14727783203125,
+                  104.22042846679688,
+                  9414.22265625
+                ],
+                "vertical_signed_separation": 2.0203018188476562
+              },
+              "world": [
+                -378.14727783203125,
+                106.24073028564453,
+                9414.22265625
+              ]
+            }
+          ],
+          "label": "neutral_wheel_derived",
+          "position": [
+            -378.8896484375,
+            104.17796325683594,
+            9413.5634765625
+          ],
+          "rotation": [
+            -0.04910442978143692,
+            0.22379492223262787,
+            0.01129040215164423,
+            0.9733330607414246
+          ]
+        }
+      ],
+      "schema": "SURF03-assisted-signed-geometry/v1",
+      "scope": "read-only actual scene/factory shape diagnosis; no body relocation/input/reverse/offset/fallback or behavior acceptance",
+      "site": {
+        "lane": 10.0,
+        "route": 0,
+        "station": 10740.0
+      }
+    },
+    "conclusion": "Both original-ranged wheel rays support neutral Y, but actual compound body bottom intersects real resident shoulder; no legitimate continuing foothold qualified under current route-height reset",
+    "not_observed": "First live tick reburial was not executed"
+  },
+  "no_main_changes": true,
+  "no_threshold_policy_geometry_force_change": true,
+  "no_native_gpu": true,
+  "no_negative_site_selection": true,
+  "target_returned": true,
+  "warning": "Shared target contains private revision02 test artifact; refresh main own source mtimes before main Cargo",
+  "completed_unix": 1796397217.532262
+}

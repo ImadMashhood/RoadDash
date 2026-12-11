@@ -1,0 +1,50 @@
+{
+  "observations": {
+    "configurations_active": [
+      true
+    ],
+    "ecs_ground_count": 1156,
+    "fixed_elapsed": 0.016666667,
+    "fixed_tick": 1,
+    "phase": "Countdown",
+    "race_elapsed": 0.0,
+    "registered_collider_handles": 6647,
+    "registered_ground_handles": 1156,
+    "scope": "same original wheel ray dimensions/filter before ego creation; observation only",
+    "wheel_rays": [
+      {
+        "accepted_original_vehicle_normal": true,
+        "entity": 4294953617,
+        "name": "Metro solid -2 2 / role 26",
+        "normal": [
+          -0.0009052712703123689,
+          0.9999726414680481,
+          0.00733433710411191
+        ],
+        "origin": [
+          -382.13922119140625,
+          3.3976669311523438,
+          734.1856079101562
+        ],
+        "toi": 0.8994566798210144
+      },
+      {
+        "accepted_original_vehicle_normal": true,
+        "entity": 4294953617,
+        "name": "Metro solid -2 2 / role 26",
+        "normal": [
+          -0.0009052712703123689,
+          0.9999726414680481,
+          0.00733433710411191
+        ],
+        "origin": [
+          -382.9583740234375,
+          3.387939453125,
+          735.51318359375
+        ],
+        "toi": 0.9002079367637634
+      }
+    ]
+  },
+  "ready": true
+}

@@ -1,0 +1,14 @@
+{
+  "pub fn interpolate_velocity(": {
+    "registry_matches_actual_vendor": true,
+    "actual_span_sha256": "be958666a0f79b80736878dbb2ab6778acc57955024c5fbf80738d0e4f61de92"
+  },
+  "pub fn pose_errors(": {
+    "registry_matches_actual_vendor": true,
+    "actual_span_sha256": "c52abe3c544545d2502df5fbfb29f0d82cc92693d59c80bc408aa8f48168c1a2"
+  },
+  "pub fn integrate(&self, dt:": {
+    "registry_matches_actual_vendor": true,
+    "actual_span_sha256": "88f66ba4346f64bfc0ac65f9689816e9816b77476f7dccb065632dfb8e846fbd"
+  }
+}

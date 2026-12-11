@@ -1,0 +1,107 @@
+[
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/actual-city-furnishing.json",
+    "bytes": 2299171,
+    "sha256": "5db190139c6fb623dea9a8b50d94dfecbbcf287737c96c58b62826696fdba6d9"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/actual-city-furnishing-after.json",
+    "bytes": 2299194,
+    "sha256": "d70e82e863f1d535e91d3cd074fc9186069a98c73e0e36ab4055079b22333b74"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/ACTUAL_POSITION_PROPOSALS.json",
+    "bytes": 10956,
+    "sha256": "4811adc98aa5ce4bf690507ff32e3ea574c2bda687ec12ea8151255121b8410a"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-focused-incidence/factory.txt",
+    "bytes": 682,
+    "sha256": "f413379f547cfd2db116487a3050ef11dc762ea1a741bda0a0eada84bb18e2fd"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/compare_after.py",
+    "bytes": 13806,
+    "sha256": "06568966f43671e4d1a34efac5b2a1e8125cbcab27b02da83a38787e7b0b8685"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/analyze_actual.py",
+    "bytes": 10122,
+    "sha256": "1a0415845eca953ffff91d79435534285ff068a336a35342ac031d4c391206a7"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/polygons.py",
+    "bytes": 3698,
+    "sha256": "146bfdc35548f4dde141c0a31248152fd9962d87ced8c9ee1b807ddf3830e98f"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/AFTER_ACTUAL_MEASUREMENTS.json",
+    "bytes": 495197,
+    "sha256": "c06969741f3e19a48129e2d3f19977f6b55cbdba908cdc6864607e4c810bc88e"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/AFTER_ACTUAL_SUMMARY.json",
+    "bytes": 1089,
+    "sha256": "6dc6bb0de6ca9332115fd2542180462f844e90064abbb120e58ce326f45dcf30"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/src/world_gen/hills/city_slice.rs",
+    "bytes": 51145,
+    "sha256": "e7208c52320f979b9e61ec70645a33136d4167a4109a4d433d91a2694f03f9ae"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content/src/furnishing_audit.rs",
+    "bytes": 15317,
+    "sha256": "e2507903735e37ddf815efdfe3ad855d106521ef4eae4b105796f696070ebc68"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content/src/hills_furnishing_actual_fixture.json",
+    "bytes": 66432,
+    "sha256": "4c997d0c4ff0ba4956b39fe46ca0eed08e1cf2a046a1650b881c337605c23e17"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-focused-incidence/checks.json",
+    "bytes": 155256,
+    "sha256": "d1698307f2bd6f4e1b3399c19cfb0bf1281d70e128e2476cf50ec48d1c94c9a0"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/hills-furnishing-correction/SOURCE_MANIFEST.json",
+    "bytes": 151487,
+    "sha256": "227a5cbf391f22cb3ff2a3549db511780c70ea1c1444715987152e4643e865c5"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/render_bases_after_all206.py",
+    "bytes": 2247,
+    "sha256": "53355c7acb1046173dda0f033d70f7cfe4b7fd967b4e0e230ea4c1d93e277d15"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/AFTER_RENDER_BASES_ALL206.json",
+    "bytes": 744238,
+    "sha256": "c8b1d0dd688a1228d087b82e393f695ce9f4e4df660a3d66f24fbb8ec90c5507"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/ACTUAL_MEASUREMENTS.json",
+    "bytes": 495362,
+    "sha256": "8fad9e64652fb8fb4a20741fe14051a49ab2fcb95ab0e4257a44769afa456fe7"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/rfu-hills02-furnishing/ACTUAL_RENDER_BASES.json",
+    "bytes": 17640,
+    "sha256": "21d8ae9ff0c91275b5e44fd16b9b81c17c81d3f855873679976a3509f4e992bc"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-integrated-checks/clippy.txt",
+    "bytes": 813,
+    "sha256": "6f77ff819ee6a4e6574a6837707017f93eff6d0499a4cb5ecd1600ee6a8eb9ce"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-integrated-checks-retry/workspace.txt",
+    "bytes": 76437,
+    "sha256": "64fee6b47c04043a148ae6a6b23ff8efa60f1973e28a08b7b3d8c22929b7a3e7"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/furnishing-brake-focused-typed-retry/content.txt",
+    "bytes": 1729,
+    "sha256": "d4f82b615363a5c1f4635a6e648e98d11a8861f554cc783c88a761e20643fc02"
+  }
+]

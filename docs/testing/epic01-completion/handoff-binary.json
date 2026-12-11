@@ -1,0 +1,11 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/handoff-road-dash",
+  "sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+  "source_commit": "93a6f88abfd7371da6fa55c050ea498335c6af57",
+  "runtime_tree_matches_source": true,
+  "source_manifest_sha256": "660ee8dbb9482720c35adc1aebc2ee80618500f9e6d1e5d8db7d2d2ebc5d918c",
+  "frozen_utc": "2026-12-03T07:46:25.117663+00:00",
+  "checks": "handoff-final-checks.json",
+  "known_enabled_failure": "#68; workspace631pass/1fail/4ignored",
+  "scope": "Original strict queue replay first; unchanged scene/predicates; no FPS claim"
+}

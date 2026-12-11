@@ -1,0 +1,47 @@
+{
+  "label": "new9a-stage-f-ccd-witness",
+  "operation": "release",
+  "status": "passed",
+  "started_utc": "2026-12-04T13:36:25.234586+00:00",
+  "scope": "Approved StageF observation-only diagnostic release; no native/performance",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-f-ccd-witness",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "runner_sha256": "a4b15c699d68eb4c95c309cef98084ccc25ea46e8caa337aba9526b833f2da95",
+  "source_manifest_sha256_before": "01e78182f2a22731089183b3ba7eed2a47ba45af26d06704103464841d2730fd",
+  "flags": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "received_signals": [],
+  "native_or_performance_launched": false,
+  "cargo_pid": 3343024,
+  "owned_leader_identity": {
+    "pid": 3343024,
+    "uid": 1000,
+    "pgrp": 3343024,
+    "session": 3343024,
+    "start_ticks": 60386597
+  },
+  "exit_code": 0,
+  "wall_seconds": 343.1576522330288,
+  "source_manifest_sha256_after": "01e78182f2a22731089183b3ba7eed2a47ba45af26d06704103464841d2730fd",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T13:42:14.659260+00:00",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-f-ccd-witness/road-dash",
+  "binary_sha256": "98884c5cd855c28ebdaae3155835de3da243da6a79a38486d2eadd0844f37e7b",
+  "binary_bytes": 249893624
+}

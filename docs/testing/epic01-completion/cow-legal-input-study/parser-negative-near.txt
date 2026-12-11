@@ -1,0 +1,4 @@
+usage: run_animal_pilot.py [-h] --receipt RECEIPT --species {mount,cow}
+                           [--baseline] [--mode {hit,near}] [--speed {60,120}]
+                           --tag TAG [--legal-yield-study]
+run_animal_pilot.py: error: --legal-yield-study is valid only with --species cow --mode hit

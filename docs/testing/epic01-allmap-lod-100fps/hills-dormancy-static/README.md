@@ -1,0 +1,15 @@
+# Hills distant-tree sleep: static component qualification
+
+The private Source07 candidate passes one predeclared native attempt: 13 captures, nine exact RGB comparisons, and unchanged complete collider/structural fingerprints in every capture. This qualifies the static component experiment. It is not integrated into the game and establishes no FPS gain.
+
+The fixed offscreen subset sleeps and restores 2,010 of 2,116 paired trees twice: 4,020 sleeps and 4,020 wakes, with at most eight shared pending transitions. Live entities fall from 52,838 to 36,172, mesh entities from 22,440 to 15,112, and source mesh components from 7,729 to 401. All 6,705 colliders remain, including their full geometry fingerprints. Allocation reductions do not establish frame-time savings.
+
+Root independently decoded the nine comparison pairs and reviewed four original images: far source, near source, near sleeping fallback and returned far source. Near restoration matches the original exactly. The held close fallback is visibly coarse and matches its separately captured coarse control; normal wake latency is still unqualified. The original and returned far views belong to different comparison groups. The claim is nine declared exact comparisons, not that all 13 images match one another. The finite terrain edge visible in the baseline remains a separate observation.
+
+The candidate admits bodyless static trees only through a retained conversion witness from the existing Fixed-body removal branch, checking original pose and retained shape. Unknown bodyless owners, moving bodies, changed shapes and reparented owners are rejected. Thirty prop controls and three static-conversion/physical controls pass. The native uses frozen diagnostic scene time and framing; it exits naturally within the unchanged 180-second inner / 200-second outer limits (176.775 seconds including wrapper checks). Source, SDK and asset fences pass. All owned children were reaped.
+
+The earlier native01 timed out before captures and remains failed. Earlier controls include an incorrect fixture assertion caused by importing Rapier's `Sleeping` instead of the candidate marker; its corrected run is separate. The rejected City prototype and its image/timeout failures are not covered by this Hills pass. Original failed packets remain in the local experiment directory.
+
+Next gates are the current-source normal lifecycle, moving/teleport/overview handling, genuine render-resource readiness, bounded wake latency and matched quiet performance. Main defaults, collision, physics and checklist counts are unchanged; PERF-LOD-100-01 remains open.
+
+[Exact evidence archive](EVIDENCE.tar.gz) contains the 13 original PNGs, receipts, logs, reviewed prospective protocol, private patch/runner and successful control receipts. [Manifest](MANIFEST.json) hashes all 33 exact-byte files and the archive. Root reopened the archive, rejected nonregular or unexpected entries and verified every file hash. No executable, SDK or imported media is packaged. `native02/ROOT_REVIEW.json` records the comparison groups and scope; actual GPU draw/capture association remains unknown.

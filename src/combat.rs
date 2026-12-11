@@ -3,11 +3,11 @@ use crate::{
     game::{Phase, Race, Rider},
     recovery::{self, Recovery, RecoveryStage},
     sound::{AudioCue, Cue},
-    world::Art,
 };
 mod contact;
 use bevy::prelude::*;
 use bevy_rapier3d::prelude::*;
+pub(crate) use contact::{ForecastBody, predicted_contact};
 /// Only intentional police foot chase extends the existing mounted target set.
 fn target_pose(
     r: &Rider,
@@ -44,6 +44,20 @@ pub struct StrikeContact(
 #[derive(Resource)]
 pub struct StrikeTimings([f32; 2]);
 impl StrikeTimings {
+    pub(crate) fn unarmed_clock(&self, kick: bool, side: f32) -> rr_core::motion::StrikeClock {
+        rr_core::motion::StrikeClock::new(
+            if kick {
+                rr_core::AttackSide::Kick
+            } else if side > 0. {
+                rr_core::AttackSide::Right
+            } else {
+                rr_core::AttackSide::Left
+            },
+            side,
+            self.0[usize::from(kick)],
+        )
+    }
+
     pub fn contact_after(&self, kick: bool, weapon: Option<rr_core::weapons::Ability>) -> f32 {
         rr_core::motion::StrikeClock::new(
             if kick {
@@ -73,6 +87,7 @@ impl Default for StrikeTimings {
 /// Rider-owned clocks reset with the rider; interrupted/recovered riders cannot retain hits.
 #[allow(clippy::too_many_arguments)]
 pub fn schedule(
+    mut commands: Commands,
     time: Res<Time<Fixed>>,
     race: Res<Race>,
     timings: Res<StrikeTimings>,
@@ -172,6 +187,10 @@ pub fn schedule(
             if weapon.is_some() {
                 r.weapon_hand = usize::from(side > 0.0);
             }
+            let id = r.id;
+            commands.queue(move |world: &mut World| {
+                crate::authority::attack_started(world, id, action)
+            });
         }
     }
     for (e, mut r, rec, pose) in &mut riders {
@@ -183,7 +202,16 @@ pub fn schedule(
             r.hit_reaction = None;
         }
         if rec.stage != RecoveryStage::Riding || rec.stagger.is_some() || !r.racing() {
-            r.strike = None;
+            if r.strike.take().is_some_and(|clock| clock.pending()) {
+                let id = r.id;
+                commands.queue(move |world: &mut World| {
+                    crate::authority::attack_resolved(
+                        world,
+                        id,
+                        rr_core::events::AttackOutcome::Interrupted,
+                    )
+                });
+            }
             continue;
         }
         if let Some(mut clock) = r.strike {
@@ -194,11 +222,20 @@ pub fn schedule(
                 contacts.write(StrikeContact(e, clock.action, clock.side));
             } else if clock.pending() && clock.age > end {
                 clock.consume();
+                let id = r.id;
+                commands.queue(move |world: &mut World| {
+                    crate::authority::attack_resolved(
+                        world,
+                        id,
+                        rr_core::events::AttackOutcome::Miss,
+                    )
+                });
                 audio.write(AudioCue::new(Cue::Whiff, pose.translation + Vec3::Y));
             }
             if !r.human_controlled()
                 && !r.police
                 && clock.age >= end + 0.08
+                && clock.age - dt < end + 0.08
                 && r.combat_mind.target_id().is_some()
             {
                 r.combat_mind.finish_exchange();
@@ -214,7 +251,7 @@ pub(crate) fn melee(
     mut attempts: MessageReader<AttackAttempt>,
     mut contacts: MessageReader<StrikeContact>,
     mut commands: Commands,
-    art: Res<Art>,
+
     mut race: ResMut<Race>,
     mut riders: Query<(
         Entity,
@@ -231,11 +268,12 @@ pub(crate) fn melee(
     positions: Query<&Transform, Without<Rider>>,
     owned: Query<&crate::recovery::OwnedBody>,
     mut audio: MessageWriter<AudioCue>,
-    (library, histories, animators, fixed): (
+    (library, histories, animators, fixed, thresholds): (
         Res<crate::animation::Library>,
         Query<&crate::runtime::PoseHistory>,
         Query<&crate::animation::Animator>,
         Res<Time<Fixed>>,
+        Option<Res<crate::recovery::CrashThresholds>>,
     ),
 ) {
     if race.phase != Phase::Racing {
@@ -279,6 +317,11 @@ pub(crate) fn melee(
         let player = rider.human_controlled();
         let networked = rider.networked;
         let attacker_id = rider.id;
+        if chosen_side.is_none() {
+            commands.queue(move |world: &mut World| {
+                crate::authority::attack_started(world, attacker_id, action)
+            });
+        }
         let mind = rider.combat_mind.clone();
         let police_attacker = rider.police;
         let kick_strength = if player {
@@ -448,8 +491,38 @@ pub(crate) fn melee(
             }
         }
         let Some((target, _, p, is_npc, bike_hit)) = nearest else {
+            if chosen_side.is_none() {
+                commands.queue(move |world: &mut World| {
+                    crate::authority::attack_resolved(
+                        world,
+                        attacker_id,
+                        rr_core::events::AttackOutcome::Miss,
+                    )
+                });
+            }
             continue;
         };
+        let target_id = if is_npc {
+            Some(rr_core::events::TargetId::Npc(target.to_bits()))
+        } else {
+            riders
+                .get(target)
+                .ok()
+                .and_then(|(_, rider, _, _, _)| rr_core::events::RacerId::new(rider.id))
+                .map(rr_core::events::TargetId::Racer)
+        };
+        if let Some(target) = target_id {
+            commands.queue(move |world: &mut World| {
+                crate::authority::attack_resolved(
+                    world,
+                    attacker_id,
+                    rr_core::events::AttackOutcome::Hit {
+                        target,
+                        bike: bike_hit,
+                    },
+                )
+            });
+        }
         if chosen_side.is_some()
             && let Ok((_, mut rider, _, _, _)) = riders.get_mut(attacker)
             && let Some(clock) = rider.strike.as_mut()
@@ -580,10 +653,17 @@ pub(crate) fn melee(
                 }
                 continue;
             }
-            let knocked_out = r.hits.direct_hit(race.elapsed);
-            r.health = 100.0 * (3 - r.hits.count) as f32 / 3.0;
+            let policy = thresholds
+                .as_ref()
+                .map_or(rr_core::crash_thresholds::Policy::ACCEPTED, |s| s.policy);
+            let Some(balance) = policy.direct_hit(&mut r.hits, race.elapsed, police_attacker)
+            else {
+                continue;
+            };
+            let knocked_out = balance.knocked_off;
+            r.health = balance.balance;
             if player {
-                race.message = format!("DIRECT HIT / {} OF 3", r.hits.count);
+                race.message = format!("DIRECT HIT / {} OF {}", balance.count, balance.required);
                 race.message_time = 1.0;
             }
             if knocked_out {
@@ -599,9 +679,8 @@ pub(crate) fn melee(
                         r.motion_velocity = state.walk_velocity;
                         r.motion_angular_velocity = Vec3::ZERO;
                     }
-                    recovery::crash(
+                    recovery::crash_physical(
                         &mut commands,
-                        &art,
                         target,
                         &mut r,
                         &mut state,
@@ -638,6 +717,77 @@ pub(crate) fn melee(
 mod tests {
     use super::*;
     use bevy::ecs::system::RunSystemOnce;
+    #[test]
+    fn completed_strike_releases_once_and_cannot_cancel_a_later_moving_target() {
+        let mut app = App::new();
+        app.init_resource::<Time<Fixed>>()
+            .init_resource::<Race>()
+            .init_resource::<StrikeTimings>()
+            .init_resource::<crate::weapons::WeaponRules>()
+            .add_message::<AttackIntent>()
+            .add_message::<StrikeContact>()
+            .add_message::<AudioCue>();
+        app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+        let dt = 1. / 60.;
+        app.world_mut()
+            .resource_mut::<Time<Fixed>>()
+            .advance_by(std::time::Duration::from_secs_f32(dt));
+        let me = rr_core::pursuit::Target {
+            id: 13,
+            progress: 100.,
+            lane: 2.,
+            speed: 35.,
+            downed: false,
+        };
+        let target = rr_core::pursuit::Target {
+            id: 9,
+            progress: 100.5,
+            lane: 0.95,
+            speed: 35.,
+            downed: false,
+        };
+        let mut rider = Rider::new(13);
+        rider.combat_mind.drive(me, Some(target), 40.);
+        let mut clock =
+            rr_core::motion::StrikeClock::new(rr_core::AttackSide::Kick, -1., 0.18833333);
+        let (_, end) = clock.contact_window();
+        clock.age = end + 0.08 - dt * 0.5;
+        clock.consume();
+        rider.strike = Some(clock);
+        let owner = app
+            .world_mut()
+            .spawn((rider, Recovery::default(), Transform::IDENTITY))
+            .id();
+        app.world_mut().run_system_once(schedule).unwrap();
+        assert_eq!(
+            app.world()
+                .get::<Rider>(owner)
+                .unwrap()
+                .combat_mind
+                .target_id(),
+            None,
+            "the completed strike must still release its original encounter once"
+        );
+        {
+            let mut rider = app.world_mut().get_mut::<Rider>(owner).unwrap();
+            rider.combat_mind.tick(2.1);
+            let selected = rider.combat_mind.choose(20., me, &[target], 1.2);
+            assert!(rider.combat_mind.drive(me, selected, 40.).is_some());
+        }
+        app.world_mut().run_system_once(schedule).unwrap();
+        let rider = app.world().get::<Rider>(owner).unwrap();
+        assert_eq!(
+            rider.combat_mind.target_id(),
+            Some(target.id),
+            "a retained old animation clock canceled a fresh encounter after race cooldown"
+        );
+        assert!(
+            rider
+                .strike
+                .is_some_and(|old| old.age > clock.age && !old.pending())
+        );
+    }
+
     #[test]
     fn confirmed_reactions_replace_not_stack_and_misses_pause_recovery_reset_are_safe() {
         for kicking in [false, true] {

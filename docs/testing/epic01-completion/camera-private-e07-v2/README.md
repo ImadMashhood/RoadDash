@@ -1,0 +1,7 @@
+# Private camera v2 native evidence
+
+Actual six cases completed on the private e07-based fixture. Each has480 real PNGs, no dropped requests/readiness loss and unchanged observed authoritative body bits. Turn120/144 and impact120/144 pass their whole-case gates. Jump120/144 remain FAILED: both latch clean landing at active75/apex39, but later Falling295 occurs outside both capture clips and violates the original whole15s gate. Cause is unrecorded. No thresholds changed or automatic reruns performed.
+
+Actual2880 PNGs remain at the exact hashed absolute paths in RAW_PNG_MANIFEST.json.gz. Large JSON is losslessly compressed; CURATION.json retains source/stored hashes. The static output/testing/epic01-camera-v2-review viewer references actual frames, default24fps slowed playback. Root inspected actual turn120frame241, jump120frame151 and impact144frame241; this is neither all-frame perceptual approval nor physical120/144Hz/no-jitter verification. Human readability question remains unanswered. P04-004 remains open.
+
+Private software fmt/strictClippy/four Rust controls/release pass on full1214-input sourcef6b67a4a, canonical1208-source25021f3a, binarye3043be5. Frozen attestation's UNRUN field records its creation checkpoint; native receipts record subsequent execution. Production camera math is unchanged from e07; only private fixture steering handedness/capture capacity and diagnostics/runner provenance changed. First attempt failures/unknown143 exit remain separately preserved. No main physics/rig/control migration or hardware performance claim.

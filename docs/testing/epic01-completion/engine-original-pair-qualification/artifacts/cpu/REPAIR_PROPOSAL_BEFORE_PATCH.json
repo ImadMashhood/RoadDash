@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-04T10:47:01.612794+00:00",
+  "candidate_repair_applied": false,
+  "original_failure": "New9a EjectionHigh anatomical anchor0.1662408m fails original<0.05m; old anatomical0.0039207176m passes. Baseline old0.046063438m/new0.065090716m also differs.",
+  "diagnosis_next": "Read-only public fixture actual body/joint peak snapshots linked to existing immutable original rlibs; no factory or physics writes. Verify peak bits against original18row outputs before attribution.",
+  "candidate_boundaries": [
+    "Same-version Parry simplex/triangle-cuboid correctness only if actual witnesses implicate it",
+    "Explicit per-anatomical legacy coordinate compatibility with untouched limits/motor values if source and actual relative poses substantiate mismatch",
+    "Stable backend initialization compatibility only if measured needed",
+    "Actual guarded query-buffer certificate only if still required; unknown stays Modern"
+  ],
+  "not_authorized_in_this_proposal": [
+    "Numeric specs/masses/limits/motor/solver/substep tuning",
+    "New gameplay/AI/recovery/content",
+    "A claim that finite lab or matching render producers alone qualifies engine comparison"
+  ],
+  "source_sha256": {
+    "original_peak_probe.rs": "6e79861bbbbfbbda256ee93c82066d319396100e610caabf60d56611ef18d762",
+    "old3732/src/biomechanics/mod.rs": "b9a7c94d723c9bf38426a60099d1c3839699169ed287755b6f8b9460aaadbac2",
+    "new9a/src/biomechanics/mod.rs": "24030317a5d60965f5ab5c5944123360ee43153870911fddf97f77c3d2a53a05",
+    "old3732/src/biomechanics/lab.rs": "2947a21b14a6614afb1e8030d5f0e3f9fd25be5e59651a0e8d9c7866c02192f3",
+    "new9a/src/biomechanics/lab.rs": "3fb691f3f52501fa971f94e31305ea978f0dab63e8320d300aa923ec017797ce",
+    "PHYSICAL_RESULTS.json": "223736ec80e31bf87d1f96545db1fe92ff53ee05131a23938259f5bb283c2238",
+    "ORIGINAL_LAB_COMPARISON.json": "c939bc925e4c401a682923ffa6e47bc50c4f9364a187b3a255b0b0c0d7753659"
+  }
+}

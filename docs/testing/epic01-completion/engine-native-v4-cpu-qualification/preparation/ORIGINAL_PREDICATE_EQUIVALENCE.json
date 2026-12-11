@@ -1,0 +1,68 @@
+{
+  "old3732": {
+    "pub(crate) fn admit": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "7cd7d6f9dc4f9fdaa751d0b929863714586f0cf9bc065e08c6c5a0c2596761f6",
+      "candidate_sha256": "7cd7d6f9dc4f9fdaa751d0b929863714586f0cf9bc065e08c6c5a0c2596761f6"
+    },
+    "fn readiness": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "bd5760e41068c1092de29139d9c4495997abf1b073553fd518cab3d08c2d558e",
+      "candidate_sha256": "bd5760e41068c1092de29139d9c4495997abf1b073553fd518cab3d08c2d558e"
+    },
+    "fn fixed_probe": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "ed484584109db7bc4d163f1ffcdbf6b9f974570126451eab91a7c46caf76fc58",
+      "candidate_sha256": "ed484584109db7bc4d163f1ffcdbf6b9f974570126451eab91a7c46caf76fc58"
+    },
+    "fn settings": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "bf8e6b5998e7a4a2803d04c62fc2245dcf2af11fd2d2f63c58485b1cb6627f42",
+      "candidate_sha256": "bf8e6b5998e7a4a2803d04c62fc2245dcf2af11fd2d2f63c58485b1cb6627f42"
+    },
+    "pub(crate) fn requested_preferences": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "2ab07a8dc136f6eb976f3b43d73442dda34de3d179cbe114e47b50638ed98170",
+      "candidate_sha256": "2ab07a8dc136f6eb976f3b43d73442dda34de3d179cbe114e47b50638ed98170"
+    },
+    "pub(crate) fn insert_requested_preferences": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "fbcaa4af34d89f805230d3322c0c3246fab55cb4f9440097988fb390d232dbb6",
+      "candidate_sha256": "fbcaa4af34d89f805230d3322c0c3246fab55cb4f9440097988fb390d232dbb6"
+    }
+  },
+  "new9a-stage-g-main-policy": {
+    "pub(crate) fn admit": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "7cd7d6f9dc4f9fdaa751d0b929863714586f0cf9bc065e08c6c5a0c2596761f6",
+      "candidate_sha256": "7cd7d6f9dc4f9fdaa751d0b929863714586f0cf9bc065e08c6c5a0c2596761f6"
+    },
+    "fn readiness": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "bd5760e41068c1092de29139d9c4495997abf1b073553fd518cab3d08c2d558e",
+      "candidate_sha256": "bd5760e41068c1092de29139d9c4495997abf1b073553fd518cab3d08c2d558e"
+    },
+    "fn fixed_probe": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "ed484584109db7bc4d163f1ffcdbf6b9f974570126451eab91a7c46caf76fc58",
+      "candidate_sha256": "ed484584109db7bc4d163f1ffcdbf6b9f974570126451eab91a7c46caf76fc58"
+    },
+    "fn settings": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "bf8e6b5998e7a4a2803d04c62fc2245dcf2af11fd2d2f63c58485b1cb6627f42",
+      "candidate_sha256": "bf8e6b5998e7a4a2803d04c62fc2245dcf2af11fd2d2f63c58485b1cb6627f42"
+    },
+    "pub(crate) fn requested_preferences": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "2ab07a8dc136f6eb976f3b43d73442dda34de3d179cbe114e47b50638ed98170",
+      "candidate_sha256": "2ab07a8dc136f6eb976f3b43d73442dda34de3d179cbe114e47b50638ed98170"
+    },
+    "pub(crate) fn insert_requested_preferences": {
+      "whitespace_normalized_equal": true,
+      "base_sha256": "fbcaa4af34d89f805230d3322c0c3246fab55cb4f9440097988fb390d232dbb6",
+      "candidate_sha256": "fbcaa4af34d89f805230d3322c0c3246fab55cb4f9440097988fb390d232dbb6"
+    }
+  },
+  "shared_module_except_installed_extraction_attribute": true,
+  "qualification_limit": "Source equality for selected original predicates, not a fresh physical/native trajectory test or GPU success claim."
+}

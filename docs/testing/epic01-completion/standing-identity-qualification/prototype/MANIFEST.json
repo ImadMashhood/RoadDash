@@ -1,0 +1,25 @@
+{
+  "base_frozen": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-render-witness-d0-overlay",
+  "base_source_sha256": "2b7d029cbe6ff6a65696a998e6024fd6fff41e2bb1cde5ee0add6253376b2fbd",
+  "base_binary_sha256": "6ecdfcbf37ec004537508324dbd89df0d7f9d88ca33426eb5cfa4b9e74b1bf6c",
+  "files": {
+    "src/world_gen/hills/mounted.rs": "782921fd807b46da53c3784317054273bfb443aac719f28ec48abac70973edfc"
+  },
+  "status": "Identity controls PASS; separate SURF03 precondition FAIL; NOT an all-green bundle",
+  "files_after": {
+    "src/vehicle_tests.rs": "ab910db2d321bfba15331199974b247425d46eab09639b0821e9582d80f42f0d",
+    "src/world_gen/hills/mounted/standing_identity_tests.rs": "2bb62bbff3cf26e2908bac8d7eeb238e884b8b8a3000df59551f26223ae1819d",
+    "src/world_gen/hills/mounted.rs": "e74c91b79b5734da4280992944829a7ad0eefe3e014205131f7ccad54128427b"
+  },
+  "identity-only.patch": "c593acad03e211d13040fab23560ccff52115b4191dd95d59f03a6cf1709d91d",
+  "surf03-adjunct-FAILED-DO-NOT-PROMOTE.patch": "7ba599ec56ab8fac05c86cf3ffe0a4481d2c6e186507445d7bff58081fba7f2b",
+  "qualification_result_sha256": "e7691f8f6c24597997a9f91754709423032e3c569cd64980ebfb7767ac9562f4",
+  "frozen": {
+    "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-standing-identity-d0-overlay",
+    "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-standing-identity-d0-overlay/docs/testing/epic01-completion/standing-identity-binary.json",
+    "binary_sha256": "6ec6dbb1f3bb916e0784bbc180e17eb36977a38651bafc4c076621eac44be245",
+    "source_manifest_sha256": "c11009cb99b7ec84a827fe814cc7771254cc728576c8b0d11366f5caa1ec8928",
+    "source_count": 1210,
+    "qualification": "identity PASS; separateSURF preconditionFAIL"
+  }
+}

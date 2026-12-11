@@ -1,0 +1,450 @@
+{
+  "source_commit_prefix": "7ef29fc3",
+  "review_native_execution": false,
+  "accepted_case_count": 6,
+  "cases": [
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikebaseline-native14/health-bike-baseline-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikebaseline-native14/health-bike-baseline-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          0.0,
+          100.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          21.910053253173828,
+          8.622062683105469,
+          -174.329833984375
+        ],
+        "real_waterline": null,
+        "rig_enabled": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 136,
+      "terminal_cause": "Bike",
+      "terminal_condition": [
+        0.0,
+        96.0
+      ],
+      "expected_rig_parts": 11,
+      "max_actual_rig_parts": 11,
+      "unique_terminal_generation_actor_count": 12,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 0,
+      "above_before_contact": false,
+      "natural_descent_before_contact": false,
+      "splash_positions": [],
+      "first_water_contact_sample": null
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikedefault-native14/health-bike-default-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthbikedefault-native14/health-bike-default-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          0.0,
+          100.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          21.910053253173828,
+          8.622062683105469,
+          -174.329833984375
+        ],
+        "real_waterline": null,
+        "rig_enabled": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 148,
+      "terminal_cause": "Bike",
+      "terminal_condition": [
+        0.0,
+        96.0
+      ],
+      "expected_rig_parts": 16,
+      "max_actual_rig_parts": 16,
+      "unique_terminal_generation_actor_count": 17,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 0,
+      "above_before_contact": false,
+      "natural_descent_before_contact": false,
+      "splash_positions": [],
+      "first_water_contact_sample": null
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderbaseline-native14/health-rider-baseline-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderbaseline-native14/health-rider-baseline-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          100.0,
+          0.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          21.910053253173828,
+          8.622062683105469,
+          -174.329833984375
+        ],
+        "real_waterline": null,
+        "rig_enabled": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 142,
+      "terminal_cause": "Rider",
+      "terminal_condition": [
+        91.0,
+        0.0
+      ],
+      "expected_rig_parts": 11,
+      "max_actual_rig_parts": 11,
+      "unique_terminal_generation_actor_count": 12,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 0,
+      "above_before_contact": false,
+      "natural_descent_before_contact": false,
+      "splash_positions": [],
+      "first_water_contact_sample": null
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderdefault-native14/health-rider-default-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3c-7ef29fc3-healthriderdefault-native14/health-rider-default-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          100.0,
+          0.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          21.910053253173828,
+          8.622062683105469,
+          -174.329833984375
+        ],
+        "real_waterline": null,
+        "rig_enabled": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 152,
+      "terminal_cause": "Rider",
+      "terminal_condition": [
+        91.0,
+        0.0
+      ],
+      "expected_rig_parts": 16,
+      "max_actual_rig_parts": 16,
+      "unique_terminal_generation_actor_count": 17,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 0,
+      "above_before_contact": false,
+      "natural_descent_before_contact": false,
+      "splash_positions": [],
+      "first_water_contact_sample": null
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverbaseline-native14/health-river-baseline-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverbaseline-native14/health-river-baseline-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          100.0,
+          100.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          -526.1712036132812,
+          96.5439453125,
+          3675.4716796875
+        ],
+        "real_waterline": [
+          -526.1712036132812,
+          94.95394897460938,
+          3675.4716796875
+        ],
+        "rig_enabled": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 203,
+      "terminal_cause": "River",
+      "terminal_condition": [
+        88.09231567382812,
+        94.48294830322266
+      ],
+      "expected_rig_parts": 11,
+      "max_actual_rig_parts": 11,
+      "unique_terminal_generation_actor_count": 12,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 34,
+      "above_before_contact": true,
+      "natural_descent_before_contact": true,
+      "splash_positions": [
+        [
+          -526.164306640625,
+          94.95394897460938,
+          3675.4931640625
+        ]
+      ],
+      "first_water_contact_sample": {
+        "actual_water_contact": [
+          -526.164306640625,
+          94.95394897460938,
+          3675.4931640625
+        ],
+        "condition": [
+          100.0,
+          100.0
+        ],
+        "grounded": [
+          false,
+          false
+        ],
+        "parts": 0,
+        "phase": "Racing",
+        "position": [
+          -526.164306640625,
+          94.87784576416016,
+          3675.4931640625
+        ],
+        "stage": "Riding",
+        "tick": 202,
+        "velocity": [
+          0.0,
+          -5.688939571380615,
+          0.0
+        ],
+        "wasted": null,
+        "wreck": null
+      }
+    },
+    {
+      "report": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverdefault-native14/health-river-default-race-health-native.json",
+      "receipt": "docs/testing/epic01-completion/ai/outcome-r3d-7ef29fc3-healthriverdefault-native14/health-river-default-receipt.json",
+      "accepted": true,
+      "initial": {
+        "health": [
+          100.0,
+          100.0
+        ],
+        "label": "synthetic one-time initial condition; production outcome thereafter",
+        "position": [
+          -526.1712036132812,
+          96.5439453125,
+          3675.4716796875
+        ],
+        "real_waterline": [
+          -526.1712036132812,
+          94.95394897460938,
+          3675.4716796875
+        ],
+        "rig_enabled": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "terminal_tick": 194,
+      "terminal_cause": "River",
+      "terminal_condition": [
+        88.09228515625,
+        94.4829330444336
+      ],
+      "expected_rig_parts": 16,
+      "max_actual_rig_parts": 16,
+      "unique_terminal_generation_actor_count": 17,
+      "reset100_100_and_old_generation_cleanup_reported": true,
+      "final_retry_clean": true,
+      "post_retry_clean_checks": 30,
+      "last30_actual_samples_independently_clean": true,
+      "screenshot_acknowledgement_count": 4,
+      "descending_airborne_fixed_ticks": 34,
+      "above_before_contact": true,
+      "natural_descent_before_contact": true,
+      "splash_positions": [
+        [
+          -526.164306640625,
+          94.95394897460938,
+          3675.4931640625
+        ]
+      ],
+      "first_water_contact_sample": {
+        "actual_water_contact": [
+          -526.164306640625,
+          94.95394897460938,
+          3675.4931640625
+        ],
+        "condition": [
+          100.0,
+          100.0
+        ],
+        "grounded": [
+          false,
+          false
+        ],
+        "parts": 0,
+        "phase": "Racing",
+        "position": [
+          -526.164306640625,
+          94.87884521484375,
+          3675.4931640625
+        ],
+        "stage": "Riding",
+        "tick": 193,
+        "velocity": [
+          0.0,
+          -5.689010143280029,
+          0.0
+        ],
+        "wasted": null,
+        "wreck": null
+      }
+    }
+  ],
+  "exact_images_seen": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-results.png",
+      "sha256_from_receipt": "aacdf5a953e924866b1aaaa18dac03d41459e8c5091025712186796d72c82ea1",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikebaseline-health-bike-baseline/race-health-retry.png",
+      "sha256_from_receipt": "9c72fbb657e4c907c8733daf1e77dd8b78bc9dc9a00301e8f5b2f2c3034a3ee2",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-initial.png",
+      "sha256_from_receipt": "04417b06adeb35b49739d0409e77d5189a4d1741522df6f9ca771872156d8c28",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-wasted.png",
+      "sha256_from_receipt": "eacc85c4d6be924f2652f3b27efbbe68ae1257f15c1e990c4096db407845e45c",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-results.png",
+      "sha256_from_receipt": "ab941c015f56e78822dbea6463ed98eade48498323eca61bf92f412edecc135f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-retry.png",
+      "sha256_from_receipt": "328bbe74269d0b012e25a1248b8b61636be126b79653b1d65f41588c95601f3f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-results.png",
+      "sha256_from_receipt": "96cdd4fb0c419b82bad8d300155ba0f9a210ce15badc943d2a860596b4a77bf1",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderbaseline-health-rider-baseline/race-health-retry.png",
+      "sha256_from_receipt": "58ab8924824608da840321e47e95336a6ad4e451931aec96ccbb32c3e7a94a3d",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-results.png",
+      "sha256_from_receipt": "d344ceaac2ac4895d84d81d6c42b21aaf67cc4655042a78874c3ad4f51c3d62e",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriderdefault-health-rider-default/race-health-retry.png",
+      "sha256_from_receipt": "328bbe74269d0b012e25a1248b8b61636be126b79653b1d65f41588c95601f3f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-initial.png",
+      "sha256_from_receipt": "c5148c957cce75a96e14f8ccd4abc2afb825f143e26514dcf212e327a19850bb",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-wasted.png",
+      "sha256_from_receipt": "92338cf3a174dd95d577e62a77e7411d2fa041884bc0b5cd627c68d66943891b",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-results.png",
+      "sha256_from_receipt": "f7f102d888963872fc64ebcb1aa2b5257a1aba7858421a9980fc10bd78081419",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverbaseline-health-river-baseline/race-health-retry.png",
+      "sha256_from_receipt": "667acf6aacef494ae2ee3a3058ef23e9e9ac5c4445ad181408768ae28467cd1a",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-initial.png",
+      "sha256_from_receipt": "8f357af98cfa5ab755c286f30b5108d02a1a2078e4eb711076255a2e17107a3f",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-wasted.png",
+      "sha256_from_receipt": "f8cb6b1258e42daa3478cb8bd1bf8f030c9e6252463016b4d33c60eaa98b32a7",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-results.png",
+      "sha256_from_receipt": "ddba060079594d62950ca815d9952a7cf0b679692bf89563669a0fc72e92c302",
+      "actual_image_viewed": true
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3d-7ef29fc3-healthriverdefault-health-river-default/race-health-retry.png",
+      "sha256_from_receipt": "3633729d36a94419afbed0069565469414a1dd858a521516623a969bb691ae8c",
+      "actual_image_viewed": true
+    }
+  ],
+  "visual_findings": [
+    "Bike results screens show BIKE DESTROYED; Rider screens show RIDER INJURED; both River results show CRASHED INTO THE RIVER.",
+    "All six reviewed retry screens show a mounted rider,100/100 HUD and countdown3.",
+    "River initial/wasted frames show the real under-bridge water scene; waterfall or splash-particle appearance is not proved by these still frames.",
+    "Bike-default initial screenshot still shows100/100 and countdown despite the JSON one-time initial0/100 setup. The initial river-baseline screenshot does not show a rider mesh; wasted river-default still shows mounted presentation. Requests/acks are asynchronous and are not exact fixed-tick pose/pixel proof."
+  ],
+  "limits": [
+    "Only these18health images were personally viewed. Other decoded/hashes remain runner checks, not manual viewing claims.",
+    "JSON proves one actual recorded splash exactly at the first water-contact position/waterline and34airborne descending fixed ticks; still images do not establish the exact contact instant or visual splash quality.",
+    "Original two external SIGTERM15 interruptions remain preserved separately; no cause is inferred and independent accepted continuations do not rewrite them.",
+    "Cleanup combines exported actual old-generation-removal checks and30independently inspected clean post-retry sample rows; screenshots alone cannot establish entity removal.",
+    "Synthetic labeled one-time initial setup with production outcome/frontend/retry afterward; no ordinary-race, hardware, performance or human playtest claim."
+  ]
+}

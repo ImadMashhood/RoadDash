@@ -1,0 +1,45 @@
+{
+  "receipts": [
+    {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/single_goal_probe.rs",
+        "--extern",
+        "rr_core=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-v3-qualification/librr_core_instrumented_v3.rlib",
+        "-L",
+        "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/target/debug/deps",
+        "-o",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-v3-qualification/single_goal-instrumented-v3"
+      ],
+      "compile_exit": 0,
+      "rlib_sha256": "9167feb7116ee516adacead56cd9273e6fdb02db5e3a71144896ea8fc208b8ef",
+      "source_sha256": "44cbafbd7b328e9a7efc08f600ecad256f60028f979db4014442abb5fe381736",
+      "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/temp",
+      "run_exit": 0,
+      "output_sha256": "9f35e4980f8c0b01f10d53ba8e921f2e5aa0b00a78031a04ea9a72003c95b358"
+    },
+    {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/partial_duplicate_probe.rs",
+        "--extern",
+        "rr_core=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-v3-qualification/librr_core_instrumented_v3.rlib",
+        "-L",
+        "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/target/debug/deps",
+        "-o",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-v3-qualification/partial_duplicate-instrumented-v3"
+      ],
+      "compile_exit": 0,
+      "rlib_sha256": "9167feb7116ee516adacead56cd9273e6fdb02db5e3a71144896ea8fc208b8ef",
+      "source_sha256": "da43914df10c4d81f7167abf9c34184aa542fde815302560e1d09bc9a0677f6f",
+      "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/temp",
+      "run_exit": 0,
+      "output_sha256": "7fcf697c27357eef7cfb1abcfe838f9a7a785dbc1d60858f7ea1aebb861d21a2"
+    }
+  ],
+  "single_goal_all_four_full_callback_streams_byte_exact_to_original": true,
+  "partial_duplicate_full_callback_stream_matches_clean_v3": true,
+  "scope": "actual public methods; default-off observer; synthetic geometry; no native historical-cause claim"
+}

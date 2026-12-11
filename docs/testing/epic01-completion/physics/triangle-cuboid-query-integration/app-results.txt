@@ -1,0 +1,40 @@
+error: couldn't read `src/../docs/testing/polish-12/pass07/roughness-fixture.json`: No such file or directory (os error 2)
+   --> src/material_detail.rs:336:64
+    |
+336 |           let fixtures: serde_json::Value = serde_json::from_str(include_str!(
+    |  ________________________________________________________________^
+337 | |             "../docs/testing/polish-12/pass07/roughness-fixture.json"
+338 | |         ))
+    | |_________^
+
+
+error: couldn't read `src/models/../../docs/testing/part02-authoring/fold-fixtures.json`: No such file or directory (os error 2)
+   --> src/models/hands.rs:210:63
+    |
+210 |           let fixture: serde_json::Value = serde_json::from_str(include_str!(
+    |  _______________________________________________________________^
+211 | |             "../../docs/testing/part02-authoring/fold-fixtures.json"
+212 | |         ))
+    | |_________^
+
+
+error: couldn't read `src/world_gen/metropolis/../../../docs/testing/living-city-ai/fixtures/old-farm-rim-context.json`: No such file or directory (os error 2)
+    --> src/world_gen/metropolis/geometry.rs:1041:55
+     |
+1041 |               let frozen: Frozen = serde_json::from_str(include_str!(
+     |  _______________________________________________________^
+1042 | |                 "../../../docs/testing/living-city-ai/fixtures/old-farm-rim-context.json"
+1043 | |             ))
+     | |_____________^
+
+
+error: couldn't read `src/world_gen/metropolis/../../../docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json`: No such file or directory (os error 2)
+    --> src/world_gen/metropolis/geometry.rs:1070:34
+     |
+1070 |               serde_json::from_str(include_str!(
+     |  __________________________________^
+1071 | |                 "../../../docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json"
+1072 | |             ))
+     | |_____________^
+
+

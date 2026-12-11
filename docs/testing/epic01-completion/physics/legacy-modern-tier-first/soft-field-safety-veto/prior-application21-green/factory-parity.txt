@@ -1,0 +1,10 @@
+
+running 1 test
+test biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 651 filtered out; finished in 0.74s
+

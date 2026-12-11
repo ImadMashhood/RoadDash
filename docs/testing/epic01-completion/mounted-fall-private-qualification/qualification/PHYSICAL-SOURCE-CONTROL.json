@@ -1,0 +1,15 @@
+{
+  "cow_physical_loop_byte_identical": true,
+  "loop_sha256": "bbc9de27a9dc1d0f457103e0dc08eba205a4a69fc8cacf5e153ead79484d02d5",
+  "bytes": 2356,
+  "scope": "after shared spec allocation through all body/collider/mass/velocity/damping/joint/motor/pending insertion; actual sharedspec values/order retained",
+  "explicit_global_flags": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_BUILD_TARGET": null
+  },
+  "dev_profile": "opt-level1;dependenciesopt-level3; copied Cargo.toml exacthash inPREPARE",
+  "native": "UNRUN"
+}

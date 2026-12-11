@@ -1,0 +1,18 @@
+{
+  "native_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/animal-contact-pilot/current-c801-cow-hit60-default-respawn-attempt01/execution.json",
+  "native_exit": 1,
+  "owned_group": 3461851,
+  "term_sent": false,
+  "kill_sent": false,
+  "scope": "post-run exact owned native PID/group verification after known outer coordinator bookkeeping API error; not a new native attempt",
+  "group_still_present": false,
+  "finished_utc": "2026-12-04T18:11:55.221480+00:00",
+  "backing_media_count": 4487,
+  "media_mismatches": [],
+  "alias_count": 440,
+  "alias_mismatches": [],
+  "source_count": 1209,
+  "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "wrapper_execution_receipt_sha256": "6f366503fe34a0cb3d0b3fe8294f503af72e19c67d36952bd483e10906b34655"
+}

@@ -1,0 +1,17 @@
+{
+  "start": 1796934222.6754267,
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/qualification04/controls-binary",
+    "world_gen::hills::mounted::parallel_tests::mixed_errors_and_fresh_inputs_keep_original_request_order",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "binary_before": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a",
+  "source_pins_sha256": "7051db3b78982998696b40918d1ef96ea9d6a23e1f51d249beff60c263cdb74e",
+  "scope": "functional ordeclarednonquiet pureheight; noFPS",
+  "exit_code": 0,
+  "status": "PASS",
+  "seconds": 11.21156120300293,
+  "binary_after": "9b11b32e12edcefa26dc63af6d053f6a610468622fe65b52057c7d843423cc1a"
+}

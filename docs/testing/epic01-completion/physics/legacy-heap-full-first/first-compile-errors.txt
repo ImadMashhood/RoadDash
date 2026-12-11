@@ -1,0 +1,85 @@
+   Compiling rapier3d v0.36.1 (/tmp/rr-legacy-heap-unit)
+error: cannot find macro `vec` in this scope
+   --> src/dynamics/ccd/legacy_heap.rs:323:49
+    |
+323 |         let mut pseudo_intersections_to_check = vec![];
+    |                                                 ^^^
+    |
+help: consider importing one of these macros
+    |
+  4 + use crate::alloc_prelude::vec;
+    |
+  4 + use std::vec;
+    |
+  4 + use alloc::vec;
+    |
+
+error[E0433]: cannot find type `Vec` in this scope
+   --> src/dynamics/ccd/legacy_heap.rs:331:42
+    |
+331 |             let mut colliders_to_check = Vec::new();
+    |                                          ^^^ use of undeclared type `Vec`
+    |
+help: consider importing one of these structs
+    |
+  4 + use crate::alloc_prelude::Vec;
+    |
+  4 + use std::vec::Vec;
+    |
+  4 + use alloc::vec::Vec;
+    |
+
+warning: unnecessary parentheses around function argument
+  --> src/dynamics/ccd/legacy_heap.rs:68:25
+   |
+68 |                         (rb.ccd_vels.linvel.length()
+   |                         ^
+69 |                             + rb.ccd_vels.angvel.length() * legacy_max_dist(rb, colliders)),
+   |                                                                                           ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+68 ~                         rb.ccd_vels.linvel.length()
+69 ~                             + rb.ccd_vels.angvel.length() * legacy_max_dist(rb, colliders),
+   |
+
+error[E0599]: no method named `intersects` found for struct `parry::bounding_volume::Aabb` in the current scope
+   --> src/dynamics/ccd/legacy_toi_entry.rs:86:14
+    |
+ 85 |           if !motion_bound(co1, rb1, frozen1, end_time)
+    |  _____________-
+ 86 | |             .intersects(&motion_bound(co2, rb2, frozen2, end_time))
+    | |_____________-^^^^^^^^^^
+    |
+   ::: /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/bounding_volume/bounding_volume.rs:15:8
+    |
+ 15 |       fn intersects(&self, _: &Self) -> bool;
+    |          ---------- the method is available for `parry::bounding_volume::Aabb` here
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: there is a method `intersects_ray` with a similar name, but with different arguments
+   --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/parry3d-0.31.1/src/query/ray/ray.rs:415:5
+    |
+415 |     fn intersects_ray(&self, m: &Pose, ray: &Ray, max_time_of_impact: Real) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: trait `BoundingVolume` which provides `intersects` is implemented but not in scope; perhaps you want to import it
+    |
+  3 + use crate::parry::bounding_volume::BoundingVolume;
+    |
+
+error[E0596]: cannot borrow `legacy` as mutable, as it is not declared as mutable
+   --> src/dynamics/ccd/ccd_solver.rs:209:27
+    |
+209 |             let impacts = legacy.predict_impacts_at_next_positions(
+    |                           ^^^^^^ cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+208 |             let mut legacy = super::legacy_heap::LegacyHeapSolver;
+    |                 +++
+
+Some errors have detailed explanations: E0433, E0596, E0599.
+For more information about an error, try `rustc --explain E0433`.
+warning: `rapier3d` (lib test) generated 1 warning
+error: could not compile `rapier3d` (lib test) due to 4 previous errors; 1 warning emitted

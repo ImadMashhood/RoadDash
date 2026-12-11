@@ -1,0 +1,16 @@
+pub fn static_lanes(
+    from: f32,
+    to: f32,
+    current_speed: f32,
+    forecast_speed: f32,
+    lateral_speed: f32,
+    t: f32,
+) -> [f32; 2] {
+    // The lateral launch curve must use at least the same forward speed that
+    // the adapter already forecasts, while braking cannot erase current motion.
+    let speed = current_speed.max(forecast_speed);
+    [
+        lane_at(from, to, speed, t),
+        lane_at_with_velocity(from, to, speed, lateral_speed, t),
+    ]
+}

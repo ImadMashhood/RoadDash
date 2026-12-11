@@ -1,0 +1,1123 @@
+--- a/src/biomechanics/mod.rs
++++ b/src/biomechanics/mod.rs
+@@ -397,6 +397,10 @@
+                 ContactForceEventThreshold(100.0),
+             ));
+             world.entity_mut(e).remove::<Ccd>();
++            // PRIVATE actual16 selector; authored hard/soft flags remain unchanged.
++            world
++                .entity_mut(e)
++                .insert(CcdCompatibility::LegacyHeapModernTier);
+             if i > 0 {
+                 world.entity_mut(e).insert((
+                     ImpulseJoint::new(
+--- a/src/biomechanics/tests.rs
++++ b/src/biomechanics/tests.rs
+@@ -1082,3 +1082,43 @@
+         );
+     }
+ }
++
++#[test]
++fn private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap() {
++    use bevy::ecs::system::RunSystemOnce;
++    for enabled in [false, true] {
++        let mut app = lab::fixture(enabled, lab::Scenario::EjectionHigh);
++        for _ in 0..3 {
++            app.update();
++        }
++        let expected = if enabled { 16 } else { 11 };
++        app.world_mut().run_system_once(move |context:ReadRapierContext, parts:Query<(Entity,&OwnedBody,Option<&Ccd>,Option<&SoftCcd>,Option<&CcdCompatibility>)>| {
++            let context=context.single().unwrap();
++            let rows:Vec<_>=parts.iter().filter(|(_,owned,..)|owned.kind==crate::recovery::BodyKind::Ragdoll).collect();
++            assert_eq!(rows.len(),expected);
++            let mut marked=0;
++            for (entity,_,hard,soft,selector) in rows {
++                let handle=context.rigidbody_set.entity2body()[&entity];
++                let body=&context.rigidbody_set.bodies[handle];
++                if enabled {
++                    assert!(hard.is_none());
++                    assert_eq!(soft.unwrap().prediction,0.35);
++                    assert_eq!(selector.copied(),Some(CcdCompatibility::LegacyHeapModernTier));
++                    assert!(!body.is_ccd_enabled());
++                    assert_eq!(body.soft_ccd_prediction(),0.35);
++                    assert_eq!(body.ccd_compatibility(),bevy_rapier3d::rapier::dynamics::CcdCompatibility::LegacyHeapModernTier);
++                    marked+=1;
++                } else {
++                    assert!(hard.is_some_and(|flag|flag.enabled));
++                    assert!(selector.is_none());
++                    assert!(body.is_ccd_enabled());
++                    assert_eq!(body.ccd_compatibility(),bevy_rapier3d::rapier::dynamics::CcdCompatibility::Modern);
++                }
++            }
++            let executions=context.simulation.ccd_solver.private_legacy_heap_executions();
++            assert_eq!(marked,if enabled {16} else {0});
++            if enabled {assert!(executions>0);} else {assert_eq!(executions,0);}
++            eprintln!("PRIVATE_SELECTOR_WITNESS anatomy={enabled} bodies={expected} marked={marked} actual_heap_executions={executions}");
++        }).unwrap();
++    }
++}
+--- a/vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs
+@@ -753,3 +753,21 @@
+         Self::enabled()
+     }
+ }
++
++/// PRIVATE initialization selector, separate from Ccd and SoftCcd components.
++#[derive(Component, Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum CcdCompatibility {
++    /// Current backend algorithm.
++    #[default]
++    Modern,
++    /// Private scene-level heap/NLM reference with current automatic tiers.
++    LegacyHeapModernTier,
++}
++impl From<CcdCompatibility> for rapier::dynamics::CcdCompatibility {
++    fn from(value: CcdCompatibility) -> Self {
++        match value {
++            CcdCompatibility::Modern => Self::Modern,
++            CcdCompatibility::LegacyHeapModernTier => Self::LegacyHeapModernTier,
++        }
++    }
++}
+--- a/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
+@@ -4,7 +4,7 @@
+ use crate::plugin::context::{
+     RapierContextColliders, RapierContextEntityLink, RapierContextSimulation, RapierRigidBodySet,
+ };
+-use crate::plugin::{configuration::TimestepMode, RapierConfiguration};
++use crate::plugin::{RapierConfiguration, configuration::TimestepMode};
+ use crate::{dynamics::RigidBody, plugin::context::SimulationToRenderTime};
+ use crate::{prelude::*, utils};
+ use bevy::prelude::*;
+@@ -36,7 +36,11 @@
+     Option<&'a LockedAxes>,
+     Option<&'a ExternalForce>,
+     Option<&'a GravityScale>,
+-    (Option<&'a Ccd>, Option<&'a SoftCcd>),
++    (
++        Option<&'a Ccd>,
++        Option<&'a SoftCcd>,
++        Option<&'a CcdCompatibility>,
++    ),
+     Option<&'a Dominance>,
+     Option<&'a Sleeping>,
+     Option<&'a Damping>,
+@@ -683,7 +687,7 @@
+         locked_axes,
+         force,
+         gravity_scale,
+-        (ccd, soft_ccd),
++        (ccd, soft_ccd, compatibility),
+         dominance,
+         sleep,
+         damping,
+@@ -711,6 +715,9 @@
+             builder = builder.gravity_scale(gravity_scale.0);
+         }
+ 
++        if let Some(mode) = compatibility {
++            builder = builder.ccd_compatibility((*mode).into());
++        }
+         if let Some(ccd) = ccd {
+             builder = builder.ccd_enabled(ccd.enabled)
+         }
+@@ -786,7 +793,9 @@
+         };
+ 
+         let Ok((_, mut rigidbody_set)) = rigidbody_sets.get_mut(context_entity) else {
+-            log::error!("Could not find entity {context_entity} with rapier context while initializing {entity}");
++            log::error!(
++                "Could not find entity {context_entity} with rapier context while initializing {entity}"
++            );
+             continue;
+         };
+         let handle = rigidbody_set.bodies.insert(rb);
+--- a/vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs
+@@ -1068,6 +1068,17 @@
+     }
+ }
+ 
++/// PRIVATE reference-algorithm scene selector, independent of hard/soft CCD flags.
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum CcdCompatibility {
++    /// Current algorithm and eligibility, unchanged.
++    #[default]
++    Modern,
++    /// Private historical heap/NLM control flow with current automatic tiers.
++    LegacyHeapModernTier,
++}
++
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ #[derive(Clone, Debug, Copy, PartialEq)]
+ /// Information used for Continuous-Collision-Detection.
+@@ -1085,6 +1096,9 @@
+     /// Fast dynamic bodies always sweep *fixed* colliders; `true` upgrades this body to also
+     /// sweep kinematic and dynamic bodies.
+     pub ccd_enabled: bool,
++    /// PRIVATE independent scene reference selector.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub compatibility: CcdCompatibility,
+     /// The soft-CCD prediction distance for this rigid-body.
+     pub soft_ccd_prediction: Real,
+     /// Allow this body to exceed the angular speed cap.
+@@ -1100,6 +1114,7 @@
+             ccd_thickness: Real::MAX,
+             ccd_active: false,
+             ccd_enabled: false,
++            compatibility: CcdCompatibility::Modern,
+             soft_ccd_prediction: 0.0,
+             allow_fast_rotation: false,
+         }
+--- a/vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs
+@@ -600,6 +600,15 @@
+     /// Checks if full ("bullet") CCD is enabled: whether this body sweeps against all bodies
+     /// rather than only fixed colliders. Independent from whether CCD is *active* this frame
+     /// ([`RigidBody::is_ccd_active`]) and from the automatic fixed-collider CCD of fast dynamic bodies.
++    pub fn ccd_compatibility(&self) -> crate::dynamics::CcdCompatibility {
++        self.ccd.compatibility
++    }
++    /// PRIVATE reference selector; does not enable/disable any CCD tier.
++    pub fn set_ccd_compatibility(&mut self, mode: crate::dynamics::CcdCompatibility) {
++        self.ccd.compatibility = mode;
++    }
++
++    /// Existing full bullet-tier flag, independent of private compatibility mode.
+     pub fn is_ccd_enabled(&self) -> bool {
+         self.ccd.ccd_enabled
+     }
+@@ -1661,6 +1670,8 @@
+     /// built. Fast dynamic bodies always sweep fixed colliders; this also sweeps kinematic and
+     /// dynamic bodies. CCD prevents tunneling but may allow limited interpenetration of colliders.
+     pub ccd_enabled: bool,
++    /// PRIVATE independent reference scene selector.
++    pub ccd_compatibility: crate::dynamics::CcdCompatibility,
+     /// The maximum prediction distance Soft Continuous Collision-Detection.
+     ///
+     /// When set to 0, soft CCD is disabled. Soft-CCD helps prevent tunneling especially of
+@@ -1722,6 +1733,7 @@
+             can_sleep: true,
+             sleeping: false,
+             ccd_enabled: false,
++            ccd_compatibility: crate::dynamics::CcdCompatibility::Modern,
+             soft_ccd_prediction: 0.0,
+             allow_fast_rotation: false,
+             dominance_group: 0,
+@@ -2073,6 +2085,11 @@
+     ///     .ccd_enabled(true)
+     ///     .build();
+     /// ```
++    pub fn ccd_compatibility(mut self, mode: crate::dynamics::CcdCompatibility) -> Self {
++        self.ccd_compatibility = mode;
++        self
++    }
++    /// Enables the existing full bullet tier; unchanged by compatibility mode.
+     pub fn ccd_enabled(mut self, enabled: bool) -> Self {
+         self.ccd_enabled = enabled;
+         self
+@@ -2156,6 +2173,7 @@
+         rb.dominance = RigidBodyDominance(self.dominance_group);
+         rb.enabled = self.enabled;
+         rb.enable_ccd(self.ccd_enabled);
++        rb.ccd.compatibility = self.ccd_compatibility;
+         rb.set_soft_ccd_prediction(self.soft_ccd_prediction);
+         rb.set_allow_fast_rotation(self.allow_fast_rotation);
+ 
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs
+@@ -3,3 +3,6 @@
+ 
+ mod ccd_solver;
+ mod sweeps;
++
++mod legacy_heap;
++mod legacy_toi_entry;
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
+@@ -42,7 +42,7 @@
+ /// The target-selection rule for a fast body `rb1`: a non-bullet fast body only sweeps
+ /// against automatic targets (fixed geometry and soft-body meshes); a bullet sweeps against
+ /// every body type except other bullets.
+-fn tier_allows(rb1: &RigidBody, rb2: Option<&RigidBody>, co2: &Collider) -> bool {
++pub(super) fn tier_allows(rb1: &RigidBody, rb2: Option<&RigidBody>, co2: &Collider) -> bool {
+     if is_bullet(rb1) {
+         !rb2.map(is_bullet).unwrap_or(false)
+     } else {
+@@ -55,7 +55,7 @@
+ /// filtering (issue #754).
+ #[inline]
+ #[allow(clippy::too_many_arguments)]
+-fn pair_filtered_out_by_hooks(
++pub(super) fn pair_filtered_out_by_hooks(
+     hooks: &dyn PhysicsHooks,
+     bodies: &RigidBodySet,
+     colliders: &ColliderSet,
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
+@@ -31,6 +31,8 @@
+     /// the scene-change flag — re-scanning every collider each step dominated CCD on large scenes.
+     #[cfg_attr(feature = "serde-serialize", serde(skip))]
+     fixed_targets_cache: Option<FixedTargetsCache>,
++    #[cfg_attr(feature = "serde-serialize", serde(skip))]
++    private_legacy_heap_executions: u64,
+ }
+ 
+ /// The AABB loosening the cached fixed-target list was built with, paired with the list
+@@ -38,6 +40,10 @@
+ type FixedTargetsCache = (Real, Option<Vec<(ColliderHandle, Aabb)>>);
+ 
+ impl CCDSolver {
++    /// PRIVATE executed-path witness; no physical behavior.
++    pub fn private_legacy_heap_executions(&self) -> u64 {
++        self.private_legacy_heap_executions
++    }
+     /// Initializes a new CCD solver
+     pub fn new() -> Self {
+         Self::default()
+@@ -179,6 +185,45 @@
+         hooks: &dyn PhysicsHooks,
+         events: &dyn EventHandler,
+     ) {
++        if super::legacy_heap::enabled(bodies) {
++            self.private_legacy_heap_executions += 1;
++            #[cfg(feature = "std")]
++            if self.private_legacy_heap_executions <= 2 {
++                std::eprintln!(
++                    "PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution={} dt={} marked={} hard_flags_unchanged=true current_eligibility=true",
++                    self.private_legacy_heap_executions,
++                    params.dt,
++                    bodies
++                        .iter()
++                        .filter(|(_, b)| b.ccd_compatibility()
++                            == crate::dynamics::CcdCompatibility::LegacyHeapModernTier)
++                        .count()
++                );
++            }
++            let mut legacy = super::legacy_heap::LegacyHeapSolver;
++            let impacts = legacy.predict_impacts_at_next_positions(
++                params,
++                islands,
++                bodies,
++                colliders,
++                broad_phase,
++                narrow_phase,
++                events,
++                hooks,
++            );
++            if let super::legacy_heap::PredictedImpacts::Unsupported(reason) = &impacts {
++                #[cfg(feature = "std")]
++                if self.private_legacy_heap_executions <= 8 {
++                    std::eprintln!(
++                        "PRIVATE_LEGACY_HEAP_MODERN_TIER atomic_modern_fallback reason={reason} no_events_or_poses_committed=true"
++                    );
++                }
++            } else {
++                legacy.clamp_motions(params.dt, bodies, colliders, &impacts);
++                legacy.emit_sensor_events(&impacts, bodies, colliders, events);
++                return;
++            }
++        }
+         let dt = params.dt;
+         let linear_slop = params.allowed_linear_error();
+ 
+--- /dev/null
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs
+@@ -0,0 +1,480 @@
++// PRIVATE RESEARCH: Apache-2.0 Rapier0.31 CCD control flow adapted to current APIs.
++// Original source/archive/license hashes recorded in EXPERIMENT.json. This
++// GLOBAL scene compatibility path is not a per-body isolation mechanism.
++use super::legacy_toi_entry::{TOIEntry, eligible_origins};
++use crate::alloc_prelude::*;
++use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodyHandle, RigidBodySet};
++use crate::geometry::{BroadPhaseBvh, ColliderParent, ColliderSet, CollisionEvent, NarrowPhase};
++use crate::math::Real;
++use crate::parry::utils::SortedPair;
++use crate::pipeline::EventHandler;
++use crate::pipeline::PhysicsHooks;
++use crate::prelude::{ActiveEvents, CollisionEventFlags};
++use parry::utils::hashmap::HashMap;
++use std::collections::BinaryHeap;
++
++#[allow(dead_code)] // Preserve the historical after-end reference outcome.
++pub enum PredictedImpacts {
++    Impacts {
++        frozen: HashMap<RigidBodyHandle, Real>,
++        sensor_events: Vec<(
++            crate::geometry::ColliderHandle,
++            crate::geometry::ColliderHandle,
++        )>,
++    },
++    Unsupported(&'static str),
++    ImpactsAfterEndTime(Real),
++    NoImpacts,
++}
++
++/// Continuous Collision Detection solver that prevents fast objects from tunneling through geometry.
++///
++/// CCD (Continuous Collision Detection) solves the "tunneling problem" where fast-moving objects
++/// pass through thin walls because they move more than the wall's thickness in one timestep.
++///
++/// ## How it works
++///
++/// 1. Detects which bodies are moving fast enough to potentially tunnel
++/// 2. Predicts where/when they would impact during the timestep
++/// 3. Clamps their motion to stop just before impact
++/// 4. Next frame, normal collision detection handles the contact
++///
++/// ## When to use CCD
++///
++/// Enable CCD on bodies that:
++/// - Move very fast (bullets, projectiles)
++/// - Are small and hit thin geometry
++/// - Must NEVER pass through walls (gameplay-critical)
++///
++/// **Cost**: More expensive than regular collision detection. Only use when needed!
++///
++/// Enable via `RigidBodyBuilder::ccd_enabled(true)` or `body.enable_ccd(true)`.
++#[derive(Clone, Default)]
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++pub struct LegacyHeapSolver;
++
++impl LegacyHeapSolver {
++    /// Initializes a new CCD solver
++
++    /// Apply motion-clamping to the bodies affected by the given `impacts`.
++    ///
++    /// The `impacts` should be the result of a previous call to `self.predict_next_impacts`.
++    pub fn clamp_motions(
++        &self,
++        dt: Real,
++        bodies: &mut RigidBodySet,
++        colliders: &ColliderSet,
++        impacts: &PredictedImpacts,
++    ) {
++        if let PredictedImpacts::Impacts { frozen: tois, .. } = impacts {
++            for (handle, toi) in tois {
++                let rb = bodies.index_mut_internal(*handle);
++                let local_com = &rb.mprops.local_mprops.local_com;
++
++                let min_toi = (rb.ccd.ccd_thickness
++                    * 0.15
++                    * crate::utils::inv(
++                        rb.ccd_vels.linvel.length()
++                            + rb.ccd_vels.angvel.length() * legacy_max_dist(rb, colliders),
++                    ))
++                .min(dt);
++                // println!(
++                //     "Min toi: {}, Toi: {}, thick: {}, max_vel: {}",
++                //     min_toi,
++                //     toi,
++                //     rb.ccd.ccd_thickness,
++                //     rb.ccd.max_point_velocity(&rb.integrated_vels)
++                // );
++                let new_pos = rb
++                    .ccd_vels
++                    .integrate(toi.max(min_toi), &rb.pos.position, local_com);
++                rb.pos.next_position = new_pos;
++            }
++        }
++    }
++
++    pub fn emit_sensor_events(
++        &self,
++        impacts: &PredictedImpacts,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        events: &dyn EventHandler,
++    ) {
++        if let PredictedImpacts::Impacts { sensor_events, .. } = impacts {
++            for &(c1, c2) in sensor_events {
++                events.handle_collision_event(
++                    bodies,
++                    colliders,
++                    CollisionEvent::Started(c1, c2, CollisionEventFlags::SENSOR),
++                    None,
++                );
++                events.handle_collision_event(
++                    bodies,
++                    colliders,
++                    CollisionEvent::Stopped(c1, c2, CollisionEventFlags::SENSOR),
++                    None,
++                );
++            }
++        }
++    }
++
++    /// Outputs the set of bodies as well as their first time-of-impact event.
++    #[profiling::function]
++    pub fn predict_impacts_at_next_positions(
++        &mut self,
++        params: &IntegrationParameters,
++        islands: &IslandManager,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        _broad_phase: &mut BroadPhaseBvh,
++        narrow_phase: &NarrowPhase,
++        _events: &dyn EventHandler,
++        hooks: &dyn PhysicsHooks,
++    ) -> PredictedImpacts {
++        let dt = params.dt;
++        let mut frozen = HashMap::<_, Real>::default();
++        let mut all_toi = BinaryHeap::new();
++        let mut pairs_seen = HashMap::default();
++        let mut min_overstep = dt;
++
++        let dispatcher = narrow_phase.query_dispatcher();
++
++        /*
++         *
++         * First, collect all TOIs.
++         *
++         */
++        // TODO: don't iterate through all the colliders.
++        for handle in islands.active_bodies() {
++            let rb1 = &bodies[handle];
++
++            if rb1.ccd.ccd_active {
++                for ch1 in &rb1.colliders.0 {
++                    let co1 = &colliders[*ch1];
++
++                    for (ch2, _) in colliders.iter_enabled() {
++                        if *ch1 == ch2 {
++                            // Ignore self-intersection.
++                            continue;
++                        }
++
++                        let candidate = &colliders[ch2];
++                        let target_body = candidate.parent.and_then(|p| bodies.get(p.handle));
++                        if !eligible_origins(Some(rb1), target_body, co1, candidate)[0] {
++                            continue;
++                        }
++                        if pairs_seen
++                            .insert(
++                                SortedPair::new(ch1.into_raw_parts().0, ch2.into_raw_parts().0),
++                                (),
++                            )
++                            .is_none()
++                        {
++                            let co1 = &colliders[*ch1];
++                            let co2 = &colliders[ch2];
++
++                            let bh1 = co1.parent.map(|p| p.handle);
++                            let bh2 = co2.parent.map(|p| p.handle);
++
++                            // Ignore self-intersections and apply groups filter.
++                            if bh1 == bh2
++                                || !co1.flags.collision_groups.test(co2.flags.collision_groups)
++                            {
++                                continue;
++                            }
++
++                            let smallest_dist = narrow_phase
++                                .contact_pair(*ch1, ch2)
++                                .and_then(|p| p.find_deepest_contact())
++                                .map(|c| c.1.dist)
++                                .unwrap_or(0.0);
++
++                            let rb1 = bh1.map(|h| &bodies[h]);
++                            let rb2 = bh2.map(|h| &bodies[h]);
++
++                            if let Some(toi) = TOIEntry::try_from_colliders(
++                                dispatcher,
++                                hooks,
++                                bodies,
++                                colliders,
++                                *ch1,
++                                ch2,
++                                co1,
++                                co2,
++                                rb1,
++                                rb2,
++                                None,
++                                None,
++                                0.0,
++                                // NOTE: we use dt here only once we know that
++                                // there is at least one TOI before dt.
++                                min_overstep,
++                                smallest_dist,
++                            ) {
++                                if toi.toi > dt {
++                                    min_overstep = min_overstep.min(toi.toi);
++                                } else {
++                                    min_overstep = dt;
++                                    all_toi.push(toi);
++                                }
++                            }
++                        }
++                    }
++                }
++            }
++        }
++
++        /*
++         *
++         * If the smallest TOI is outside of the time interval, return.
++         *
++         */
++        if min_overstep == dt && all_toi.is_empty() {
++            return PredictedImpacts::NoImpacts;
++        } else if min_overstep > dt {
++            return PredictedImpacts::ImpactsAfterEndTime(min_overstep);
++        }
++
++        // NOTE: all fixed bodies (and kinematic bodies?) should be considered as "frozen", this
++        // may avoid some resweeps.
++        let mut pseudo_intersections_to_check = vec![];
++
++        while let Some(toi) = all_toi.pop() {
++            assert!(toi.toi <= dt);
++
++            let rb1 = toi.b1.and_then(|b| bodies.get(b));
++            let rb2 = toi.b2.and_then(|b| bodies.get(b));
++
++            let mut colliders_to_check = Vec::new();
++            let should_freeze1 = toi.origin1
++                && rb1.is_some()
++                && rb1.unwrap().ccd.ccd_active
++                && !frozen.contains_key(&toi.b1.unwrap());
++            let should_freeze2 = toi.origin2
++                && rb2.is_some()
++                && rb2.unwrap().ccd.ccd_active
++                && !frozen.contains_key(&toi.b2.unwrap());
++
++            if !should_freeze1 && !should_freeze2 {
++                continue;
++            }
++
++            if toi.is_pseudo_intersection_test {
++                // NOTE: this test is redundant with the previous `if !should_freeze && ...`
++                //       but let's keep it to avoid tricky regressions if we end up swapping both
++                //       `if` for some reason in the future.
++                if should_freeze1 || should_freeze2 {
++                    // This is only an intersection so we don't have to freeze and there is no
++                    // need to resweep. However, we will need to see if we have to generate
++                    // intersection events, so push the TOI for further testing.
++                    pseudo_intersections_to_check.push(toi);
++                }
++                continue;
++            }
++
++            if should_freeze1 {
++                let _ = frozen.insert(toi.b1.unwrap(), toi.toi);
++                colliders_to_check.extend_from_slice(&rb1.unwrap().colliders.0);
++            }
++
++            if should_freeze2 {
++                let _ = frozen.insert(toi.b2.unwrap(), toi.toi);
++                colliders_to_check.extend_from_slice(&rb2.unwrap().colliders.0);
++            }
++
++            let start_time = toi.toi;
++
++            // NOTE: the 1 and 2 indices (e.g., `ch1`, `ch2`) below are unrelated to the
++            //       ones we used above.
++            for ch1 in &colliders_to_check {
++                let co1 = &colliders[*ch1];
++
++                for (ch2, _) in colliders.iter_enabled() {
++                    let co2 = &colliders[ch2];
++
++                    let bh1 = co1.parent.map(|p| p.handle);
++                    let bh2 = co2.parent.map(|p| p.handle);
++
++                    // Ignore self-intersection and apply groups filter.
++                    if bh1 == bh2 || !co1.flags.collision_groups.test(co2.flags.collision_groups) {
++                        continue;
++                    }
++
++                    let frozen1 = bh1.and_then(|h| frozen.get(&h));
++                    let frozen2 = bh2.and_then(|h| frozen.get(&h));
++
++                    let rb1 = bh1.and_then(|h| bodies.get(h));
++                    let rb2 = bh2.and_then(|h| bodies.get(h));
++
++                    if (frozen1.is_some() || !rb1.map(|b| b.ccd.ccd_active).unwrap_or(false))
++                        && (frozen2.is_some() || !rb2.map(|b| b.ccd.ccd_active).unwrap_or(false))
++                    {
++                        // We already did a resweep.
++                        continue;
++                    }
++
++                    let smallest_dist = narrow_phase
++                        .contact_pair(*ch1, ch2)
++                        .and_then(|p| p.find_deepest_contact())
++                        .map(|c| c.1.dist)
++                        .unwrap_or(0.0);
++
++                    if let Some(toi) = TOIEntry::try_from_colliders(
++                        dispatcher,
++                        hooks,
++                        bodies,
++                        colliders,
++                        *ch1,
++                        ch2,
++                        co1,
++                        co2,
++                        rb1,
++                        rb2,
++                        frozen1.copied(),
++                        frozen2.copied(),
++                        start_time,
++                        dt,
++                        smallest_dist,
++                    ) {
++                        all_toi.push(toi);
++                    }
++                }
++            }
++        }
++
++        for (handle, toi) in &frozen {
++            let rb = &bodies[*handle];
++            let speed = rb.ccd_vels.linvel.length()
++                + rb.ccd_vels.angvel.length() * legacy_max_dist(rb, colliders);
++            let min_toi = (rb.ccd.ccd_thickness * 0.15 * crate::utils::inv(speed)).min(dt);
++            if min_toi > *toi {
++                return PredictedImpacts::Unsupported(
++                    "historical_min_progress_exceeds_frozen_cutoff",
++                );
++            }
++            if !rb
++                .ccd_vels
++                .integrate(
++                    toi.max(min_toi),
++                    &rb.pos.position,
++                    &rb.mprops.local_mprops.local_com,
++                )
++                .is_finite()
++            {
++                return PredictedImpacts::Unsupported("nonfinite_historical_clamp_pose");
++            }
++        }
++
++        let mut sensor_events = Vec::new();
++        let mut emitted_sensor_pairs = HashMap::default();
++        for toi in pseudo_intersections_to_check {
++            // See if the intersection is still active once the bodies
++            // reach their final positions.
++            // - If the intersection is still active, don't report it yet. It will be
++            //   reported by the narrow-phase at the next timestep/substep.
++            // - If the intersection isn't active anymore, and it wasn't intersecting
++            //   before, then we need to generate one interaction-start and one interaction-stop
++            //   events because it will never be detected by the narrow-phase because of tunneling.
++            let co1 = &colliders[toi.c1];
++            let co2 = &colliders[toi.c2];
++            // Current strict-before-solid-cutoff sensor semantics, independent
++            // of equal-time heap ordering. Min-progress conflicts fell back above.
++            let before_cutoff = (toi.origin1
++                && toi
++                    .b1
++                    .is_some_and(|h| toi.toi < frozen.get(&h).copied().unwrap_or(dt)))
++                || (toi.origin2
++                    && toi
++                        .b2
++                        .is_some_and(|h| toi.toi < frozen.get(&h).copied().unwrap_or(dt)));
++            if !before_cutoff {
++                continue;
++            }
++
++            if !co1.is_sensor() && !co2.is_sensor() {
++                // TODO: this happens if we found a TOI between two non-sensor
++                //       colliders with mismatching solver_flags. It is not clear
++                //       what we should do in this case: we could report a
++                //       contact started/contact stopped event for example. But in
++                //       that case, what contact pair should be pass to these events?
++                // For now we just ignore this special case. Let's wait for an actual
++                // use-case to come up before we determine what we want to do here.
++                continue;
++            }
++
++            let co_next_pos1 = if let Some(b1) = toi.b1 {
++                let co_parent1: &ColliderParent = co1.parent.as_ref().unwrap();
++                let rb1 = &bodies[b1];
++                let local_com1 = &rb1.mprops.local_mprops.local_com;
++                let frozen1 = frozen.get(&b1);
++                let pos1 = frozen1
++                    .map(|t| rb1.ccd_vels.integrate(*t, &rb1.pos.position, local_com1))
++                    .unwrap_or(rb1.pos.next_position);
++                pos1 * co_parent1.pos_wrt_parent
++            } else {
++                co1.pos.0
++            };
++
++            let co_next_pos2 = if let Some(b2) = toi.b2 {
++                let co_parent2: &ColliderParent = co2.parent.as_ref().unwrap();
++                let rb2 = &bodies[b2];
++                let local_com2 = &rb2.mprops.local_mprops.local_com;
++                let frozen2 = frozen.get(&b2);
++                let pos2 = frozen2
++                    .map(|t| rb2.ccd_vels.integrate(*t, &rb2.pos.position, local_com2))
++                    .unwrap_or(rb2.pos.next_position);
++                pos2 * co_parent2.pos_wrt_parent
++            } else {
++                co2.pos.0
++            };
++
++            let prev_coll_pos12 = co1.pos.inv_mul(&co2.pos);
++            let next_coll_pos12 = co_next_pos1.inv_mul(&co_next_pos2);
++
++            let intersect_before = dispatcher
++                .intersection_test(&prev_coll_pos12, co1.shape.as_ref(), co2.shape.as_ref())
++                .is_ok_and(|hit| hit.intersecting);
++
++            let intersect_after = dispatcher
++                .intersection_test(&next_coll_pos12, co1.shape.as_ref(), co2.shape.as_ref())
++                .is_ok_and(|hit| hit.intersecting);
++
++            if !intersect_before
++                && !intersect_after
++                && (co1.flags.active_events | co2.flags.active_events)
++                    .contains(ActiveEvents::COLLISION_EVENTS)
++            {
++                let key = SortedPair::new(toi.c1.into_raw_parts().0, toi.c2.into_raw_parts().0);
++                if emitted_sensor_pairs.insert(key, ()).is_none() {
++                    sensor_events.push((toi.c1, toi.c2));
++                }
++            }
++        }
++
++        PredictedImpacts::Impacts {
++            frozen,
++            sensor_events,
++        }
++    }
++}
++
++/// Historical body-origin bound, not Modern COM max_extent.
++pub(super) fn legacy_max_dist(rb: &crate::dynamics::RigidBody, colliders: &ColliderSet) -> Real {
++    rb.colliders()
++        .iter()
++        .filter_map(|h| colliders.get(*h))
++        .filter_map(|co| {
++            co.parent().and_then(|_| co.parent.as_ref()).map(|parent| {
++                let sphere = co.shape.compute_bounding_sphere(&parent.pos_wrt_parent);
++                sphere.center.length() + sphere.radius
++            })
++        })
++        .fold(0.0, Real::max)
++}
++
++pub(super) fn enabled(bodies: &RigidBodySet) -> bool {
++    bodies.iter().any(|(_, body)| {
++        body.is_enabled()
++            && body.ccd.compatibility == crate::dynamics::CcdCompatibility::LegacyHeapModernTier
++    })
++}
+--- /dev/null
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs
+@@ -0,0 +1,310 @@
++// PRIVATE RESEARCH: Apache-2.0 Rapier0.31 TOIEntry adapted without changing
++// historical pair travel admission, frozen-time motion or penetration semantics.
++use super::legacy_heap::legacy_max_dist;
++use super::sweeps::{pair_filtered_out_by_hooks, shape_never_ccd_swept, tier_allows};
++use crate::dynamics::RigidBodySet;
++use crate::dynamics::{RigidBody, RigidBodyHandle};
++use crate::geometry::{Collider, ColliderHandle, ColliderSet};
++use crate::math::{Real, Vector};
++use crate::parry::bounding_volume::{Aabb, BoundingVolume};
++use crate::pipeline::PhysicsHooks;
++use parry::query::{NonlinearRigidMotion, QueryDispatcher, ShapeCastOptions};
++
++#[derive(Copy, Clone, Debug)]
++pub struct TOIEntry {
++    pub toi: Real,
++    pub origin1: bool,
++    pub origin2: bool,
++    pub c1: ColliderHandle,
++    pub b1: Option<RigidBodyHandle>,
++    pub c2: ColliderHandle,
++    pub b2: Option<RigidBodyHandle>,
++    // We call this "pseudo" intersection because this also
++    // includes colliders pairs with mismatching solver_groups.
++    pub is_pseudo_intersection_test: bool,
++}
++
++impl TOIEntry {
++    fn new(
++        toi: Real,
++        origin1: bool,
++        origin2: bool,
++        c1: ColliderHandle,
++        b1: Option<RigidBodyHandle>,
++        c2: ColliderHandle,
++        b2: Option<RigidBodyHandle>,
++        is_pseudo_intersection_test: bool,
++    ) -> Self {
++        Self {
++            toi,
++            origin1,
++            origin2,
++            c1,
++            b1,
++            c2,
++            b2,
++            is_pseudo_intersection_test,
++        }
++    }
++
++    #[profiling::function]
++    pub fn try_from_colliders<QD: ?Sized + QueryDispatcher>(
++        query_dispatcher: &QD,
++        hooks: &dyn PhysicsHooks,
++        bodies: &RigidBodySet,
++        colliders: &ColliderSet,
++        ch1: ColliderHandle,
++        ch2: ColliderHandle,
++        co1: &Collider,
++        co2: &Collider,
++        rb1: Option<&RigidBody>,
++        rb2: Option<&RigidBody>,
++        frozen1: Option<Real>,
++        frozen2: Option<Real>,
++        start_time: Real,
++        end_time: Real,
++        smallest_contact_dist: Real,
++    ) -> Option<Self> {
++        assert!(start_time <= end_time);
++        let [origin1, origin2] = eligible_origins(rb1, rb2, co1, co2);
++        if !origin1 && !origin2 {
++            return None;
++        }
++        // Match the allowed origin's hook orientation, including resweeps that
++        // visit a previously frozen target's colliders in reverse order.
++        let rejected = if origin1 {
++            pair_filtered_out_by_hooks(
++                hooks,
++                bodies,
++                colliders,
++                co1,
++                co2,
++                ch1,
++                ch2,
++                co1.parent.as_ref()?.handle,
++                co2.parent.map(|p| p.handle),
++            )
++        } else {
++            pair_filtered_out_by_hooks(
++                hooks,
++                bodies,
++                colliders,
++                co2,
++                co1,
++                ch2,
++                ch1,
++                co2.parent.as_ref()?.handle,
++                co1.parent.map(|p| p.handle),
++            )
++        };
++        if rejected {
++            return None;
++        }
++
++        // Conservative scratch candidate bounds: unlike the old live-BVH
++        // endpoint union, this covers every rotation about the actual COM.
++        // It only rejects pairs whose full historical paths cannot meet.
++        if !motion_bound(co1, rb1, frozen1, end_time)
++            .intersects(&motion_bound(co2, rb2, frozen2, end_time))
++        {
++            return None;
++        }
++
++        let linvel1 = frozen1.is_none() as u32 as Real
++            * rb1
++                .map(|b| b.ccd_vels.linvel)
++                .unwrap_or(crate::math::Vector::ZERO);
++        let linvel2 = frozen2.is_none() as u32 as Real
++            * rb2
++                .map(|b| b.ccd_vels.linvel)
++                .unwrap_or(crate::math::Vector::ZERO);
++        let angvel1 = frozen1.is_none() as u32 as Real
++            * rb1
++                .map(|b| b.ccd_vels.angvel)
++                .unwrap_or(crate::math::Vector::ZERO);
++        let angvel2 = frozen2.is_none() as u32 as Real
++            * rb2
++                .map(|b| b.ccd_vels.angvel)
++                .unwrap_or(crate::math::Vector::ZERO);
++
++        #[cfg(feature = "dim2")]
++        let vel12 = (linvel2 - linvel1).length()
++            + angvel1.abs() * rb1.map(|b| legacy_max_dist(b, colliders)).unwrap_or(0.0)
++            + angvel2.abs() * rb2.map(|b| legacy_max_dist(b, colliders)).unwrap_or(0.0);
++        #[cfg(feature = "dim3")]
++        let vel12 = (linvel2 - linvel1).length()
++            + angvel1.length() * rb1.map(|b| legacy_max_dist(b, colliders)).unwrap_or(0.0)
++            + angvel2.length() * rb2.map(|b| legacy_max_dist(b, colliders)).unwrap_or(0.0);
++
++        // We may be slightly over-conservative by taking the `max(0.0)` here.
++        // But removing the `max` doesn't really affect performances so let's
++        // keep it since more conservatism is good at this stage.
++        let thickness = (co1.shape.0.ccd_thickness() + co2.shape.0.ccd_thickness())
++            + smallest_contact_dist.max(0.0);
++        let is_pseudo_intersection_test = co1.is_sensor()
++            || co2.is_sensor()
++            || !co1.flags.solver_groups.test(co2.flags.solver_groups);
++
++        if (end_time - start_time) * vel12 < thickness {
++            return None;
++        }
++
++        // Compute the TOI.
++        let identity = NonlinearRigidMotion::identity();
++        let mut motion1 = rb1.map(Self::body_motion).unwrap_or(identity);
++        let mut motion2 = rb2.map(Self::body_motion).unwrap_or(identity);
++
++        if let Some(t) = frozen1 {
++            motion1.freeze(t);
++        }
++
++        if let Some(t) = frozen2 {
++            motion2.freeze(t);
++        }
++
++        let motion_c1 = motion1.prepend(co1.parent.map(|p| p.pos_wrt_parent).unwrap_or(co1.pos.0));
++        let motion_c2 = motion2.prepend(co2.parent.map(|p| p.pos_wrt_parent).unwrap_or(co2.pos.0));
++
++        // println!("start_time: {}", start_time);
++
++        // If this is just an intersection test (i.e. with sensors)
++        // then we can stop the TOI search immediately if it starts with
++        // a penetration because we don't care about the whether the velocity
++        // at the impact is a separating velocity or not.
++        // If the TOI search involves two non-sensor colliders then
++        // we don't want to stop the TOI search at the first penetration
++        // because the colliders may be in a separating trajectory.
++        let stop_at_penetration = is_pseudo_intersection_test;
++
++        const USE_NONLINEAR_SHAPE_CAST: bool = true;
++
++        let toi = if USE_NONLINEAR_SHAPE_CAST {
++            query_dispatcher
++                .cast_shapes_nonlinear(
++                    &motion_c1,
++                    co1.shape.as_ref(),
++                    &motion_c2,
++                    co2.shape.as_ref(),
++                    start_time,
++                    end_time,
++                    stop_at_penetration,
++                )
++                .ok()??
++        } else {
++            let pos12 = motion_c1
++                .position_at_time(start_time)
++                .inv_mul(&motion_c2.position_at_time(start_time));
++            let vel12 = linvel2 - linvel1;
++            let options = ShapeCastOptions::with_max_time_of_impact(end_time - start_time);
++            let mut hit = query_dispatcher
++                .cast_shapes(
++                    &pos12,
++                    vel12,
++                    co1.shape.as_ref(),
++                    co2.shape.as_ref(),
++                    options,
++                )
++                .ok()??;
++            hit.time_of_impact += start_time;
++            hit
++        };
++
++        Some(Self::new(
++            toi.time_of_impact,
++            origin1,
++            origin2,
++            ch1,
++            co1.parent.map(|p| p.handle),
++            ch2,
++            co2.parent.map(|p| p.handle),
++            is_pseudo_intersection_test,
++        ))
++    }
++
++    fn body_motion(rb: &RigidBody) -> NonlinearRigidMotion {
++        if rb.ccd.ccd_active {
++            NonlinearRigidMotion::new(
++                rb.pos.position,
++                rb.mprops.local_mprops.local_com,
++                rb.ccd_vels.linvel,
++                rb.ccd_vels.angvel,
++            )
++        } else {
++            NonlinearRigidMotion::constant_position(rb.pos.next_position)
++        }
++    }
++}
++
++impl PartialOrd for TOIEntry {
++    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
++        Some(self.cmp(other))
++    }
++}
++
++impl Ord for TOIEntry {
++    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
++        (-self.toi)
++            .partial_cmp(&(-other.toi))
++            .unwrap_or(std::cmp::Ordering::Equal)
++    }
++}
++
++impl PartialEq for TOIEntry {
++    fn eq(&self, other: &Self) -> bool {
++        self.toi == other.toi
++    }
++}
++
++impl Eq for TOIEntry {}
++
++fn motion_bound(co: &Collider, rb: Option<&RigidBody>, frozen: Option<Real>, end: Real) -> Aabb {
++    let Some(rb) = rb else {
++        return co.compute_aabb();
++    };
++    let Some(parent) = co.parent.as_ref() else {
++        return co.compute_aabb();
++    };
++    if !rb.ccd.ccd_active {
++        return co
++            .shape
++            .compute_aabb(&(rb.pos.next_position * parent.pos_wrt_parent));
++    }
++    let sphere = co.shape.compute_bounding_sphere(&parent.pos_wrt_parent);
++    let radius = sphere.radius + (sphere.center - rb.mprops.local_mprops.local_com).length();
++    let start = rb
++        .pos
++        .position
++        .transform_point(rb.mprops.local_mprops.local_com);
++    let stop = start + rb.ccd_vels.linvel * frozen.unwrap_or(end).min(end);
++    Aabb::new(
++        start.min(stop) - Vector::splat(radius),
++        start.max(stop) + Vector::splat(radius),
++    )
++}
++
++/// Current origin/target eligibility; it neither enables flags nor broadens tiers.
++pub(super) fn eligible_origins(
++    rb1: Option<&RigidBody>,
++    rb2: Option<&RigidBody>,
++    co1: &Collider,
++    co2: &Collider,
++) -> [bool; 2] {
++    [
++        rb1.is_some_and(|b| {
++            b.is_dynamic()
++                && b.is_enabled()
++                && !b.is_sleeping()
++                && b.ccd.ccd_active
++                && !shape_never_ccd_swept(co1.shape.as_ref())
++                && tier_allows(b, rb2, co2)
++        }),
++        rb2.is_some_and(|b| {
++            b.is_dynamic()
++                && b.is_enabled()
++                && !b.is_sleeping()
++                && b.ccd.ccd_active
++                && !shape_never_ccd_swept(co2.shape.as_ref())
++                && tier_allows(b, rb1, co1)
++        }),
++    ]
++}

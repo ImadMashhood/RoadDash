@@ -1,0 +1,269 @@
+{
+  "source": "docs/testing/issue26-racer-ai/epic01-hills-baseline-full/screenshots/racer-ai.json",
+  "frames": 22311,
+  "elapsed": 368.78741455078125,
+  "completed": true,
+  "synthetic_segment": false,
+  "riders": [
+    {
+      "id": 0,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 1,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 18,
+      "closest_target_samples": [
+        {
+          "frame": 13860,
+          "elapsed": 227.97178649902344,
+          "target": 6,
+          "gap": 10.1484375,
+          "lateral": -4.038958311080933,
+          "plan_lane": 4.678589820861816,
+          "lane": 5.335394859313965,
+          "target_lane": 1.2964365482330322
+        },
+        {
+          "frame": 720,
+          "elapsed": 8.983367919921875,
+          "target": 2,
+          "gap": 15.777053833007812,
+          "lateral": -2.9098637104034424,
+          "plan_lane": 0.5191200971603394,
+          "lane": 1.6794219017028809,
+          "target_lane": -1.2304418087005615
+        },
+        {
+          "frame": 7200,
+          "elapsed": 116.99384307861328,
+          "target": 2,
+          "gap": 23.78173828125,
+          "lateral": -2.04474014043808,
+          "plan_lane": -2.2808666229248047,
+          "lane": 1.486680030822754,
+          "target_lane": -0.5580601096153259
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 3,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 4,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 11,
+      "closest_target_samples": [
+        {
+          "frame": 4680,
+          "elapsed": 74.98487091064453,
+          "target": 2,
+          "gap": 10.773193359375,
+          "lateral": 4.614528059959412,
+          "plan_lane": -5.370057582855225,
+          "lane": -5.14199161529541,
+          "target_lane": -0.5274635553359985
+        },
+        {
+          "frame": 4500,
+          "elapsed": 71.9842300415039,
+          "target": 2,
+          "gap": 14.53515625,
+          "lateral": 4.1678913831710815,
+          "plan_lane": -5.170008659362793,
+          "lane": -5.168482780456543,
+          "target_lane": -1.0005913972854614
+        },
+        {
+          "frame": 4140,
+          "elapsed": 65.98294830322266,
+          "target": 2,
+          "gap": 16.05517578125,
+          "lateral": 1.8719000816345215,
+          "plan_lane": -4.83276891708374,
+          "lane": -3.986968994140625,
+          "target_lane": -2.1150689125061035
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 6,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 7,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 14,
+      "closest_target_samples": [
+        {
+          "frame": 3060,
+          "elapsed": 47.98277282714844,
+          "target": 5,
+          "gap": 0.092529296875,
+          "lateral": -6.088391423225403,
+          "plan_lane": -0.8300859928131104,
+          "lane": -0.603667140007019,
+          "target_lane": -6.692058563232422
+        },
+        {
+          "frame": 2880,
+          "elapsed": 44.982818603515625,
+          "target": 5,
+          "gap": 1.29931640625,
+          "lateral": -7.0007611103355885,
+          "plan_lane": -0.5593438148498535,
+          "lane": 0.023803789168596268,
+          "target_lane": -6.976957321166992
+        },
+        {
+          "frame": 2700,
+          "elapsed": 41.98286437988281,
+          "target": 5,
+          "gap": 1.8306884765625,
+          "lateral": -5.706648886203766,
+          "plan_lane": -0.5499885082244873,
+          "lane": -0.3064197897911072,
+          "target_lane": -6.013068675994873
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 9,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 10,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 6,
+      "closest_target_samples": [
+        {
+          "frame": 720,
+          "elapsed": 8.983367919921875,
+          "target": 8,
+          "gap": 19.553756713867188,
+          "lateral": -1.8220155835151672,
+          "plan_lane": 3.962721347808838,
+          "lane": 0.4055977463722229,
+          "target_lane": -1.4164178371429443
+        },
+        {
+          "frame": 900,
+          "elapsed": 11.983322143554688,
+          "target": 8,
+          "gap": 22.428863525390625,
+          "lateral": 0.17020535469055176,
+          "plan_lane": 2.5492711067199707,
+          "lane": 3.2839038372039795,
+          "target_lane": 3.4541091918945312
+        },
+        {
+          "frame": 1260,
+          "elapsed": 17.983230590820312,
+          "target": 8,
+          "gap": 23.1544189453125,
+          "lateral": -3.4113058149814606,
+          "plan_lane": -0.5936894416809082,
+          "lane": 3.222598075866699,
+          "target_lane": -0.18870773911476135
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 12,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    },
+    {
+      "id": 13,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 7,
+      "closest_target_samples": [
+        {
+          "frame": 720,
+          "elapsed": 8.983367919921875,
+          "target": 14,
+          "gap": 14.292312622070312,
+          "lateral": -0.26459774374961853,
+          "plan_lane": -8.050080299377441,
+          "lane": 0.23252908885478973,
+          "target_lane": -0.032068654894828796
+        },
+        {
+          "frame": 900,
+          "elapsed": 11.983322143554688,
+          "target": 14,
+          "gap": 26.533859252929688,
+          "lateral": 1.581976294517517,
+          "plan_lane": -6.822223663330078,
+          "lane": 1.4206598997116089,
+          "target_lane": 3.002636194229126
+        },
+        {
+          "frame": 1620,
+          "elapsed": 23.983139038085938,
+          "target": 14,
+          "gap": 27.68231201171875,
+          "lateral": -0.28551268577575684,
+          "plan_lane": -5.115131855010986,
+          "lane": -3.233454465866089,
+          "target_lane": -3.5189671516418457
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "moving_target_samples": 0,
+      "closest_target_samples": []
+    }
+  ]
+}

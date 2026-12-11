@@ -1,0 +1,9 @@
+2026-12-03T15:56:23.644250Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-integrated62-mount-default/performance/performance-2576564.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+Crash report: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-animal-integrated62-mount-default/performance/panic-1796313402-2576564.log
+
+thread 'main' (2576564) panicked at vendor/parry3d-0.31.1/src/shape/compound.rs:171:17:
+Nested composite shapes are not allowed.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

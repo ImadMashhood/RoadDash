@@ -1,0 +1,5 @@
+input=Request { lane: -1.2830199, speed: 17.771713, desired: -1.2830199, cruise: 30.0, bounds: (-1.2830199, -1.2830199) } lead=Car { gap: 9.505867, lane: -1.5, speed: 17.733395, lateral_speed: 0.0, lateral_goal: None, half_width: 1.48, half_length: 8.464836 } plan=Plan { lane: -1.2830199, speed: 17.733395, avoiding: true }
+
+thread 'main' (2144762) panicked at /tmp/epic01-moving-headway-red.rs:9:2:
+deficient moving headway must open separation, not merely match the leader
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

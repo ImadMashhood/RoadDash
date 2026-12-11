@@ -1,0 +1,11 @@
+
+running 6 tests
+test online::transport::replication::retained_clock_tests::long_lived_fired_strikes_remain_valid ... ok
+test online::transport::replication::tests::rejects_nonfinite_zero_rotation_and_impossible_arrays ... ok
+test online::transport::replication::tests::visual_interpolation_advances_once_without_changing_authority ... ok
+test online::transport::replication::tests::leave_restores_authoritative_physics_and_offline_identity ... ok
+test online::transport::replication::tests::leave_restores_downed_npc_pose_and_solid_collision ... ok
+test online::transport::replication::tests::completed_session_keeps_monotonic_clock_and_aged_strikes_valid ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 604 filtered out; finished in 0.00s
+

@@ -1,0 +1,34 @@
+[
+  {
+    "mode": "common",
+    "stage": "physics20",
+    "returncode": 101,
+    "elapsed_s": 16.3667044530157,
+    "cpu_s": 40.860473,
+    "log": "/tmp/epic01-common-min-safe-common-physics20.log"
+  },
+  {
+    "mode": "common",
+    "stage": "matrix18",
+    "returncode": 0,
+    "elapsed_s": 14.27668796601938,
+    "cpu_s": 33.088708999999994,
+    "log": "/tmp/epic01-common-min-safe-common-matrix18.log"
+  },
+  {
+    "mode": "independent",
+    "stage": "physics20",
+    "returncode": 101,
+    "elapsed_s": 13.67774592404021,
+    "cpu_s": 44.595161000000004,
+    "log": "/tmp/epic01-common-min-safe-independent-physics20.log"
+  },
+  {
+    "mode": "independent",
+    "stage": "matrix18",
+    "returncode": 0,
+    "elapsed_s": 14.38942813500762,
+    "cpu_s": 33.796580999999996,
+    "log": "/tmp/epic01-common-min-safe-independent-matrix18.log"
+  }
+]

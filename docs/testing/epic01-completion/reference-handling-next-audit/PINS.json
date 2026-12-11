@@ -1,0 +1,25 @@
+{
+  "repository_read_sha256": {
+    "README.md": "a84825b5531b22eea43cd3353c8e68b0b4d94dd35b73bc0ae711ab0039a3796c",
+    "docs/research/ROAD_RASH_HANDLING.md": "0baa990c5eeb4d24721a91a52f163385209e5f409acb6d600e737a77e3bc0e15",
+    "docs/testing/epic01-completion/REFERENCE_CALIBRATION.md": "886c3030322750414b9b5297b934a7b2e4a2e24ad9167dfaf023209f0f75ce8e",
+    "docs/testing/epic01-completion/reference-calibration-oracle.json": "541f506b3813a2c2670c8e642abc6c69d1f7bda2b079b3b230287f55c62d8514",
+    "crates/rr_core/src/reference_calibration.rs": "3504825ff95318b37e451db3c724b3e238f57c35b6762e7c438b5f7b885d7256",
+    "crates/rr_content/src/reference_calibration.rs": "0b6b80f8929f9649182f15d7f9cf2d65e7a697be7b5e73bf355f0970798e56aa",
+    "crates/rr_content/examples/reference_calibration.rs": "dd427c8c4faa3602a166d4ee4402b3458ad08c3fca5bc79aa4ae667c15bb8749",
+    "tools/verify_reference_calibration.py": "45e777621bcb18639d5a647d259b512704aa00296240dde0dbfb3a5a387a5b89",
+    "crates/rr_core/src/steering.rs": "91bdbe59b2cb95518e87599cc11db989a7a7f50ab2c6d50ff531cb32d2719423",
+    "crates/rr_core/src/original_crash.rs": "dfcd8151aac0d30dec3f9af8ca184b0f7e0c0229a07ad6a79a61ab4ba3b20e84"
+  },
+  "known_local_verification_metadata": {
+    "path": "/home/imad/.local/share/roaddash-reference/1997-disc/verification.json",
+    "sha256": "53ce822cde1b5d37971c5961e9bd3b17159cba6b79f18032ab17598955a8a82b",
+    "expected": 341,
+    "matched": 341,
+    "date": "2026-10-31",
+    "reference_table_git_blob": "7ab9f9524c1281fe6b4e040e04e4744e671ae732",
+    "fresh_disc_rehash": false
+  },
+  "new_binary_or_proprietary_data_import": false,
+  "network_or_execution": false
+}

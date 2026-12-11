@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "output/testing/epic01-engine03-forward-port-audit/instrumentation",
+    "-p",
+    "test_preflight_runner.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "source_sha256": {
+    "run_pair.py": "22d924fd97737d35ef52a02ca48d32b5b32f887b09ce34cf51e44026eab181b0",
+    "seal_profile.py": "067d9cedbdc511c50c619a763d2edf247446be55c36d28ad6073e997de1cf6d1",
+    "test_preflight_runner.py": "41e1c8fabbf86123620069502dd099c0097474502c5fa5c2a140ef827dfbd54d",
+    "validate_receipts.py": "518184cdddab706bc887842f412f5b44afeb377a3e137072b14d7c9e86f0099a"
+  },
+  "reason": "actual ANSI error parsing and explicit identical logging env added",
+  "native_runs": 0
+}

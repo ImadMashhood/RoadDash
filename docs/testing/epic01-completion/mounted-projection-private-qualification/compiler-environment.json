@@ -1,0 +1,25 @@
+{
+  "command_cwd": "/home/imad/Documents/ChatGPT/RoadRash",
+  "manifest_path": "/tmp/epic01-mount9-diagnosis/overlay/Cargo.toml",
+  "rustc_vV": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo_version": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "selected_environment": {
+    "RUSTUP_TOOLCHAIN": null,
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_PROFILE_DEV_CODEGEN_UNITS": null,
+    "CARGO_INCREMENTAL": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "command_explicit_environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target"
+  },
+  "global_and_local_cargo_configs": [],
+  "root_toolchain": "[toolchain]\nchannel = \"1.97.1\"\ncomponents = [\"rustfmt\", \"clippy\"]\nprofile = \"minimal\"\n",
+  "manifest_profiles": "Private manifest exact5d profiles; Cargo.toml difference only absolute unchanged rootforkpaths; default features unchanged"
+}

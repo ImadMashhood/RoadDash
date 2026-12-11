@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near60-default/captures/01-closest-pass.png",
+    "sha256": "2d36f5b40e0c836dcc84137029f9ac515613fb1a9abea9bf2aa01aefd635ffc6",
+    "reviewed": true,
+    "observation": "Selectedcow/bike lateral pass visible with100bike/riderhealth.",
+    "scope": "static technical view, no human feel/art/continuous motion approval"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-bcf7b0c9/output/testing/epic01-animal-held-cow-near120-baseline/captures/03-braked-and-stopped-after-pass.png",
+    "sha256": "dfee4c649411255e71de79708ad1e2af2ab38f8f779eb5124504bc6205c74dd5",
+    "reviewed": true,
+    "observation": "Stoppedbike view with herdbehind and100bike/riderhealth.",
+    "scope": "static technical view, no human feel/art/continuous motion approval"
+  }
+]

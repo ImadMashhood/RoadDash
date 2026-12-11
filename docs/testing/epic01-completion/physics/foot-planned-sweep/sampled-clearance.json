@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE sampled arithmetic only; not a backend simulation or continuous proof",
+  "source_log": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/readiness-focused-checks/cast-trace.txt",
+  "source_sha256": "3334bc6fca6f4e7177b5016aa4a5ac6e5a4ca21faad6eeba356deb97e220fed9",
+  "shape": "captured/source-authored cuboid half_extents(.1,.06,.16), collider local COM at origin",
+  "motion": "installed Sweep::from_poses/transform_at: COM-linear translation + shortest-hemisphere normalized linear quaternion interpolation",
+  "arithmetic": "Python binary64 using round-trip debug f32 inputs; no hidden quaternion normalizing of endpoint data, only the actual Sweep nlerp normalization",
+  "ground": "fixed cuboid topY0, captured target poseY-.5 and authored halfY.5; horizontal extent500 covers this complete foot path",
+  "half_extents": [
+    0.1,
+    0.06,
+    0.16
+  ],
+  "start_quaternion_norm_squared": 1.0000000943025702,
+  "end_quaternion_norm_squared": 0.9999999932764876,
+  "linear_slop_m": 0.005,
+  "sample_count": 10001,
+  "start": {
+    "fraction": 0.0,
+    "minimum_y_m": 0.007094329269798055,
+    "clearance_above_ground_y0_m": 0.007094329269798055
+  },
+  "recorded_hit": {
+    "fraction": 0.39739984,
+    "minimum_y_m": 0.004185054607231231,
+    "clearance_above_ground_y0_m": 0.004185054607231231
+  },
+  "end": {
+    "fraction": 1.0,
+    "minimum_y_m": 0.00020557968951823158,
+    "clearance_above_ground_y0_m": 0.00020557968951823158
+  },
+  "sampled_minimum": {
+    "fraction": 1.0,
+    "minimum_y_m": 0.00020557968951823158,
+    "clearance_above_ground_y0_m": 0.00020557968951823158
+  },
+  "samples_below_floor": 0,
+  "first_sample_below_floor": null,
+  "samples_below_linear_slop": 7193,
+  "limitations": "Finite sampling cannot prove a clear sweep. Negative sampled clearance can establish an arithmetic OBB-plane intersection of this modeled planned path, subject to f32/debug/COM assumptions; Hit status itself is not used to fabricate clearance."
+}

@@ -1,0 +1,6 @@
+# Private candidate04: actual SDK binding
+Predeclared before execution. No main/native promotion.
+Unit-scale unparented root required. Actual backend current pose is used directly when local Transform matches it either directly or after exactly one SDK projection; a genuinely pending initialization/teleport is represented by the SDK-projected requested current Transform instead, not stale unrelated body state. This is explicitly pending setup scope, not proof of safe teleport trajectory.
+Requested target is projected through GlobalTransform exactly once. Authoritative requested rotation is returned unchanged. Both requested and projected final-body overlap checks remain; motion uses actual current to projected actual target.
+Equal actual endpoint quaternions use existing linear API, same shape/filter/directional options. Real rotation uses actual observed localCOM and installed RigidBodyPosition::pose_errors, preserving COM velocity semantics. No epsilon, shape/range/rise/query-policy or control correction; all prior vetoes unchanged. No current physical quaternion re-decomposition.
+Once-only failfast: unchanged one-tick -> original Assisted360 -> Dynamic360. Only if allgreen: pure/stationary and original/new mandatory safety controls. Actual failure stops qualification. Same10740 is downhill back-out, not uphill coverage.

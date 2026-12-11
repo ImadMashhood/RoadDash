@@ -1,0 +1,99 @@
+{
+  "status": "FAIL",
+  "phase": "focused",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+        "--config",
+        "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+        "--config",
+        "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+        "--config",
+        "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+        "--config",
+        "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\"",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "status": "PASS",
+      "cargo_incremental": "1",
+      "pid": 278633,
+      "exit_code": 0,
+      "wall_seconds": 3.2706350939988624,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "--config",
+        "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+        "--config",
+        "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+        "--config",
+        "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+        "--config",
+        "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+        "--config",
+        "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\"",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "FAIL",
+      "cargo_incremental": "1",
+      "pid": 278672,
+      "exit_code": 101,
+      "wall_seconds": 20.15513049799847,
+      "log_sha256": "1b399a901194c7b67b795e5e4d68cf3853fd99e1b76e8c08c8e5095740199959"
+    }
+  ],
+  "started": "2026-12-11T00:33:08.065122+00:00",
+  "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate",
+  "performance_claim": false,
+  "automatic_next_phase": false,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/target",
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/temp",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "1"
+  },
+  "once_new_copy_mtime_refresh_count": 350,
+  "prepin_format_exit": 0,
+  "source_manifest_sha256": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "source_file_count": 1229,
+  "vendor_config": {
+    "config_args": [
+      "--config",
+      "patch.crates-io.bevy_rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0\"",
+      "--config",
+      "patch.crates-io.cpal.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3\"",
+      "--config",
+      "patch.crates-io.rapier3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1\"",
+      "--config",
+      "patch.crates-io.parry3d.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1\"",
+      "--config",
+      "patch.crates-io.bevy_render.path=\"/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1\""
+    ],
+    "same_version_readonly_root_vendors": {
+      "bevy_rapier3d": "bevy_rapier3d-0.37.0",
+      "cpal": "cpal-0.17.3",
+      "rapier3d": "rapier3d-0.36.1",
+      "parry3d": "parry3d-0.31.1",
+      "bevy_render": "bevy_render-0.20.1"
+    },
+    "metadata_exit": 0,
+    "metadata_stderr": "",
+    "reason": "retain exact sourcebytes/lockversions while matching alreadyseeded sourcepackageidentity; doesnotselectRootbuildtarget"
+  },
+  "target_ownership": "Existing independently-inoded own target only; Root target never selected. No new seed/cache copies."
+}

@@ -1,5 +1,6 @@
 //! Opt-in native fixture. Scenario placement is never installed in normal play.
 use super::*;
+use crate::world::Art;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 #[derive(Resource, Default)]
 pub struct Survey {

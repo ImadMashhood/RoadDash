@@ -1,0 +1,9 @@
+
+running 1 test
+TRAP_ENDPOINT progress=-21.981934 lane=6.155283 preferred=Vec3(308.8447, 0.1, 0.0051158713) occupied=true alternative=Vec3(307.65, 0.1, 0.002602229) free=true route_points=Some(2)
+TRAP_CURVE_CONTROL shared=false legacy_linear=true current=false
+TRAP_CURVE_CONTROL shared=true legacy_linear=true current=false
+test game::racer_ai_tests::captured_trap_requires_a_clear_endpoint_before_the_existing_swept_search ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 634 filtered out; finished in 0.02s
+

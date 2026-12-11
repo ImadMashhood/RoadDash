@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-12-04T04:50:16.919645+00:00",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/road-dash",
+  "binary_sha256": "c7bee389e2bf50914e639318614049aa731d8ff87cf27dc2d3c52e608b9c69c2",
+  "source_manifest_sha256": "a55678db60032ea7488319a0ac61e184d75385b91468ecdc399b4575fefd2e86",
+  "source_file_count": 1199,
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/temporary-grace-native-source.tar.gz",
+  "source_archive_sha256": "dc2fc1ea65c754f334250128829b7e5febd1e8370a05f036b8cb35321cc33dff",
+  "base_source_commit": "9d0cb852f7ca1c6444f8b42f6dd85c28951c278a",
+  "uncommitted_source": true,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/docs/testing/epic01-completion/temporary-grace-native-build01/checks.json",
+  "prior_focused_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/docs/testing/epic01-completion/temporary-grace-shared-focused-attempt01/checks.json",
+  "frozen_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db",
+  "full_required_software_on_this_source": false,
+  "validation_scope": "Strict Clippy and2pure/6backendgrace/7oriented/44standup/13models pass on runtime-identical prior e1f; only read-only native sample fields added, fmt+release pass on exact source. Full integrated final stack pending.",
+  "performance_or_human_claim": false
+}

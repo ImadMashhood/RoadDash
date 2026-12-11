@@ -1,0 +1,40 @@
+{
+  "package": "bevy_render",
+  "version": "0.20.1",
+  "source_url": "https://crates.io/api/v1/crates/bevy_render/0.20.1/download",
+  "upstream_archive_sha256": "0c74591faf8ff1b84beb59e93f05b233a03c62d1cbc446874bd2231b72dde184",
+  "license": "MIT OR Apache-2.0",
+  "license_files": [
+    {
+      "path": "vendor/bevy_render-0.20.1/LICENSE-MIT",
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "path": "vendor/bevy_render-0.20.1/LICENSE-APACHE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    }
+  ],
+  "modified_upstream_files": [
+    {
+      "path": "src/render_resource/pipeline_cache.rs",
+      "upstream_sha256": "0f7901569b5f1492870ab17dec82dbea27919b073052ca6706571abb193b3205",
+      "modified_sha256": "d80f4d31a2ee7a5f9dd2908b808273bc5631cbb1ca3b60eaa8042c4f6edbab2b"
+    }
+  ],
+  "added_original_files": [
+    {
+      "path": "src/render_resource/pipeline_cache/creation_lifetime.rs",
+      "sha256": "9371a05c6e94752e8466995558c56c8333e504c8bb0b1ec5ea27f515de2bd970"
+    }
+  ],
+  "canonical_package_files_retained": 85,
+  "removed_upstream_files": [],
+  "manifest_features_dependencies_unchanged": true,
+  "modifications": "ADR256: scoped PipelineCache producer/job lifetime tracking and bounded post-run native wait. Original added helper code; no external game/reference implementation or media. No renderer/actor/physics/acceptance state changes.",
+  "verification": "Private original semantic module7tests and whole-library APIcheck passed; main helper/public docs integration remains pending root combined checks/native. Exact oldhash receipts retained under docs/testing/epic01-completion/shutdown.",
+  "limitations": [
+    "Not universal GPU/device idle or driver safety on timeout.",
+    "No concurrent new PipelineCache construction during drain; unrelated renderer resources/tasks untracked.",
+    "MIT/Apache declaration/license provenance only, not blanket legal clearance."
+  ]
+}

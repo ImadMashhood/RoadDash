@@ -1,0 +1,5 @@
+{
+  "command": "rustfmt --edition2024 --config skip_children=true <five private candidate files>",
+  "exit_code": 0,
+  "scope": "syntax/format only; Cargo/native not rerun after packaging"
+}

@@ -1,0 +1,20 @@
+{
+  "FINAL.json": "ccd1c638c657ca0389a6a794cf29f2be779ebf3938c9484ffc9f516ae1d385eb",
+  "PREPARATION.json": "6d695cc2a5eea69db3ea866951c37537c2aac80b358897c52360d8501edac076",
+  "PROMOTION.patch": "983a9854142e6ba34acd4b3fb3dc514148aedf0a305b90b444b1d48e97b4b0ec",
+  "README.md": "cacd183faa59a930e401470b12ee137d62ea682cfd265f957b65a9f58da56b00",
+  "SOURCE01.json": "b7f278f146406d2c6d92ac304389a2a421606b7a430602aa796011429da62aa5",
+  "candidate01.txt": "b3c5532529ff9d6230d17747634feea4767ae7da979e5fc23f12fff97cb43a12",
+  "clippy01.txt": "59a1097568cf763cf4f6e21e55f5d7dd4bd32bb22dd107bfa270b34afc661d9b",
+  "comparator-tests01.txt": "970d9b62f69d6056661b07a919e1dd553190d277cca8be50a6e37b28a24ddccc",
+  "comparison01.json": "3c42df2b1671eded196c90d87a5d943a36dcb291fa83fde263f93df5c212f52c",
+  "comparison02-final.json": "3c42df2b1671eded196c90d87a5d943a36dcb291fa83fde263f93df5c212f52c",
+  "fmt01.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "overlay/crates/rr_content/examples/reference_drive.rs": "4af21dea4f2d43911bc6896ca2961790bd95c398ae40ec35850fe47ce3604532",
+  "overlay/crates/rr_core/src/reference_calibration/drive/tests.rs": "f5c2b75a6cf0895ba54f32a20010e30c3bf1ba75cbd6e60573aaa93e59caeee3",
+  "overlay/crates/rr_core/src/reference_calibration/drive.rs": "c32d8f6da65cc88c025efe91f00a4166c3d0a3ee0bc7c923c89c1310c57c2f00",
+  "overlay/crates/rr_core/src/reference_calibration.rs": "c028dcf5e2e16235e8ba009738fed979e4ba3c0c91aec94eabae9f998a4cf47d",
+  "overlay/tools/compare_reference_drive.py": "f7ec924aecb63536e855a3fd49b84b253d280c325be7e0d4883ca3b1f69e4921",
+  "overlay/tools/test_compare_reference_drive.py": "15e18228ebb2fe82e19741af2abb24318df9f4783d203f1392d829b12560d674",
+  "tests01.txt": "5112f9179fb300001aae316e36f06206b81db49d39eb3124032084c1d1b97d12"
+}

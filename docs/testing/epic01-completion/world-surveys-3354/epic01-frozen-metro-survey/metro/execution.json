@@ -1,0 +1,179 @@
+{
+  "case": {
+    "key": "metro",
+    "track": "metro",
+    "flags": [
+      "--metro-survey"
+    ],
+    "timeout": 420
+  },
+  "before": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/road-dash",
+    "--metro-survey"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "metro",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-metro-survey/metro/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-metro-survey/metro/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-metro-survey/metro/performance"
+  },
+  "started_utc": "2026-12-04T00:40:17.081367+00:00",
+  "owned_group": 2895709,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "civic_sites": 14,
+      "farm_cows": 16,
+      "farm_props": 16,
+      "shoulder_triangles": 19818,
+      "grass_tufts": 78911,
+      "grass_batches": 479,
+      "grass_triangles": 1420398,
+      "crop_stems": 147552,
+      "crop_batches": 635,
+      "crop_triangles": 885312,
+      "buildings": 19108,
+      "chunks": 3074,
+      "render_triangles": 5350345,
+      "collision_triangles": 2697403,
+      "source_collision_batches": 2930,
+      "static_collision_batches": 2535,
+      "physical_routes": 2,
+      "crossing_cars": 58,
+      "street_props": 1552,
+      "parked_cars": 122,
+      "walking_pedestrians": 480,
+      "source_layout_sha256": "36ad931648350ba814849f266f67e6a1d6c4025dcb75e6ee1afe246ed23683f2"
+    },
+    "validated_pngs": [
+      "screenshots/metro-00.png",
+      "screenshots/metro-01.png",
+      "screenshots/metro-02.png",
+      "screenshots/metro-03.png",
+      "screenshots/metro-04.png",
+      "screenshots/metro-05.png",
+      "screenshots/metro-06.png",
+      "screenshots/metro-07.png",
+      "screenshots/metro-08.png",
+      "screenshots/metro-09.png",
+      "screenshots/metro-10.png",
+      "screenshots/metro-11.png",
+      "screenshots/metro-12.png",
+      "screenshots/metro-13.png"
+    ]
+  },
+  "passed": true,
+  "wall_seconds": 50.82593853992876,
+  "after": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 467,
+      "sha256": "a801d6489d51172f91824298739b416c8cd6a5a1aefd15b90eb6bfa3fd098c85"
+    },
+    "screenshots/metro-00.png": {
+      "bytes": 910470,
+      "sha256": "97cc45822e90d581f9e29c17715c53e4f6738a4b386dacabfd4578cf113400d5"
+    },
+    "screenshots/metro-01.png": {
+      "bytes": 954571,
+      "sha256": "604cd23047b38a1854d86741fb40df95a4012728e88cd67515f2c9297b77072d"
+    },
+    "screenshots/metro-02.png": {
+      "bytes": 1845235,
+      "sha256": "404d23b59f03434c24922858953e2fb11ecbc33f20638858ca8b7e719cd527b6"
+    },
+    "screenshots/metro-03.png": {
+      "bytes": 1679556,
+      "sha256": "07dad219a81e4b0dce04f022943058ea8191c1ae75bc4d3b0f656833c5b60652"
+    },
+    "screenshots/metro-04.png": {
+      "bytes": 1553476,
+      "sha256": "600d439032f2d683d03708f2742aec1506599b0b2b19a2d9d3235e808af7d43a"
+    },
+    "screenshots/metro-05.png": {
+      "bytes": 1774460,
+      "sha256": "fd10065ffde0c2f2d790ab01e070baebf39a995f1bc6664cd0435563511077cf"
+    },
+    "screenshots/metro-06.png": {
+      "bytes": 1672647,
+      "sha256": "ee875a7f6a77b2d642aa48a5749c54b62e7798c8f500399a9bd91d665a9e19b3"
+    },
+    "screenshots/metro-07.png": {
+      "bytes": 1541019,
+      "sha256": "eaf48eb65badc536b402eb129e39da4e3013d852d115d3c39d33d3a51ecd5fa4"
+    },
+    "screenshots/metro-08.png": {
+      "bytes": 1410223,
+      "sha256": "9a343f7c88c2b5ac70247dac041083321307f1fc5a09c726566f663fd492e30a"
+    },
+    "screenshots/metro-09.png": {
+      "bytes": 1722009,
+      "sha256": "6e36166997de6e52720be6cf024fa21a10a0f83f510fffa43e030919236859de"
+    },
+    "screenshots/metro-10.png": {
+      "bytes": 1385171,
+      "sha256": "ed44aecdef3c7b3e29dfbfab0704e95dd24269fb3d3da5f4bb4901fae4ea8676"
+    },
+    "screenshots/metro-11.png": {
+      "bytes": 1734985,
+      "sha256": "37b178ea10d362196e628bb21ec1ba5c4ad953ec94099bbc6c82120693df96c6"
+    },
+    "screenshots/metro-12.png": {
+      "bytes": 1339919,
+      "sha256": "7bf7c2dbb25dff126365aa9236f82ed495f3008eb50420d941ab28b085f6e31f"
+    },
+    "screenshots/metro-13.png": {
+      "bytes": 1640940,
+      "sha256": "6fc36a61230e743e6af7f5acce2951dc0e467e4764c6d150d072494a5f10e199"
+    },
+    "screenshots/farm-placements.json": {
+      "bytes": 8547,
+      "sha256": "8f87365ad55970a06a9151680be4f77a9c59ff3552c2296d53465a7b83a8ff19"
+    },
+    "screenshots/urban-extra-cars.json": {
+      "bytes": 5924,
+      "sha256": "66775d2bf83705ae799926d84f7b78ff91d36185a29625476157e45909f198dc"
+    },
+    "screenshots/pedestrian-crossings.json": {
+      "bytes": 5849,
+      "sha256": "deee61dbb999f010d60ad27b6b21af538dca2748d7eba5aacfda0b5650d2536b"
+    },
+    "screenshots/metro-pedestrians.json": {
+      "bytes": 196,
+      "sha256": "85e37cf400769eb4e895214351e6b992f34f8d390c5c780e8fc838d898b3ff40"
+    },
+    "screenshots/metro-street-life.json": {
+      "bytes": 812,
+      "sha256": "36618b413a57374d45afa5883d71cbdd4c206db680cb12ac282b09b0bc15c3e7"
+    },
+    "screenshots/metro-authored-facades.json": {
+      "bytes": 25478,
+      "sha256": "ed1fc43f2ad9ecb1cf342de25a43cb10e9f9dc20503058f68ce7bfc09819d9eb"
+    },
+    "screenshots/metro-survey.json": {
+      "bytes": 640,
+      "sha256": "a6eb2828016f63d0af7ff8ea9dd320674e4e5bb5c9eeebff6882e7d4a542aa71"
+    },
+    "screenshots/metro-performance.json": {
+      "bytes": 1371,
+      "sha256": "a8159674f2eeed84551784e221aab0ecc1fe7c9eb4b2dad1e527a727c31def67"
+    },
+    "performance/performance-2895709.jsonl": {
+      "bytes": 391886,
+      "sha256": "71e7c156ab13945bee91c4cc841d44151c3fb8925893fe3368240411a17f5d14"
+    }
+  }
+}

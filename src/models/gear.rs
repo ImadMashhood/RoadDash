@@ -52,6 +52,10 @@ impl Suit {
         Self::Serge,
         Self::Slash,
     ];
+    /// Stable cosmetic namespace; existing serde spellings/aliases stay intact.
+    pub fn id(self) -> &'static str {
+        rr_content::identity::SUITS[self as usize]
+    }
     pub fn name(self) -> &'static str {
         rr_core::cast::FULL_NAMES[self as usize]
     }
@@ -59,6 +63,9 @@ impl Suit {
 
 impl Helmet {
     pub const ALL: [Self; 3] = [Self::Classic, Self::Apex, Self::Rally];
+    pub fn id(self) -> &'static str {
+        rr_content::identity::HELMETS[self as usize]
+    }
     pub fn name(self) -> &'static str {
         ["Classic", "Apex", "Rally"][self as usize]
     }
@@ -69,6 +76,28 @@ impl Helmet {
 pub struct Gear {
     pub suit: Suit,
     pub helmet: Helmet,
+}
+
+/// The same resolved appearance feeds model presentation and content telemetry.
+pub(crate) fn selected_appearance(
+    palette: usize,
+    local: bool,
+    preview: bool,
+    selected: Gear,
+) -> (usize, Helmet) {
+    let suit = if local && preview && selected.suit != Suit::Player {
+        selected.suit as usize
+    } else {
+        palette
+    };
+    (
+        suit,
+        if local {
+            selected.helmet
+        } else {
+            Helmet::Classic
+        },
+    )
 }
 
 pub(super) struct HelmetModel {
@@ -333,22 +362,15 @@ pub(super) fn apply(
         };
         let rider = owner.and_then(|entity| riders.get(entity).ok());
         let local = rider.is_some_and(|rider| rider.id == local_slot && !rider.police);
-        let helmet = if local {
-            preferences.file.gear.helmet
-        } else {
-            Helmet::Classic
-        };
         let preview = race
             .as_ref()
             .is_none_or(|race| race.phase == crate::game::Phase::Garage)
             || online.as_ref().is_some_and(|online| online.lobby.is_some());
-        let palette_override = if local && preview {
-            (preferences.file.gear.suit != Suit::Player)
-                .then_some(preferences.file.gear.suit as usize)
-                .or_else(|| rider.map(|rider| rider.palette_index))
-        } else {
-            rider.map(|rider| rider.palette_index)
-        };
+        let (palette_override, helmet) = rider.map_or((None, Helmet::Classic), |rider| {
+            let (palette, helmet) =
+                selected_appearance(rider.palette_index, local, preview, preferences.file.gear);
+            (Some(palette), helmet)
+        });
         let appearance = (palette_override, helmet);
         if rig.gear == appearance {
             continue;

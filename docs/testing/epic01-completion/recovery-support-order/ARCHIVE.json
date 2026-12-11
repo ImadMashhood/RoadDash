@@ -1,0 +1,25 @@
+{
+  "status": "REJECTED; all four original safety negatives remain binding. No production source was modified.",
+  "archive_kind": "Text/JSON/patches ONLY; binaries deliberately excluded.",
+  "private_paths": "Preserved verbatim in original receipts. Paths are provenance and may not remain available. Archive-local files are authoritative for text evidence.",
+  "files": {
+    "CONTACT_OBSERVATIONS.md": "6745c168747a3ad30c32efc6eaea40f642342c4cb385365df62a72c85176f266",
+    "PLAN.md": "38d2ab8dc0c4e77f4c9273ef682f8f59d3f50a49bdaa88eb97987ea1f20202b2",
+    "README.md": "74c7fe0e9b0c46e5d5ec31196584b3efbd8d2a50f6b2051d3d33db6e80a66c76",
+    "RESULTS.md": "03132c80dfb7a48a99326f3b1108d65ce9878e7c2f939eb2b48cd817e8e8a207",
+    "candidate-build.jsonl": "c349ffd84d1c9da4a452d329c0a61b3b744d98f3176face9950eee6a87a43416",
+    "candidate-build.stderr.txt": "ea27a7e096b9691b2e3732dc8d300355ca1ea325c476c5817110978f60719cff",
+    "candidate-standup.rs.txt": "b1061178c0146225518eeaf44d9c9943c0c40d1d961858e99e043e07de9c6a6a",
+    "candidate-tests.txt": "936a43b30051c10816ff729077f5ff3de72a073ae88d1584450b26735feec9fd",
+    "candidate.patch": "3bba51fb8d4aaca1f9d61380aeec168bd87c80ad94f8c0ee5eba7831be7a152c",
+    "controlled-tests.patch": "72e4f77e89e976097edc8dd86bd569be0224f22d4e057164d979eb917dabca17",
+    "controlled-tests.rs.txt": "50c3dabfda3f0b3b801a7259603b8804084d85602bf554e7daab18782397bf8b",
+    "execution.json": "fa111dcc1dc59f04dc0a35700c01048243f588ef771ab987ce3748cc0285910d",
+    "metro-upright-snapshot.json": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0",
+    "old-build.jsonl": "6f32574eca57a2fa84427292cabe182a44b9f4091807ad1ee807ffcd8d0d4f41",
+    "old-build.stderr.txt": "9694180112c23cad2fa70e44d4564092b379a6031b2675416e0a151ae08ecfdf",
+    "old-tests.txt": "f6bfb87cc79871732029a61d95383efdf96f8fd8a70f295c090feffa390ab763",
+    "prepare-snapshot.py.txt": "aa72a799a43853fbd91d97c7dbe00e8878088ef78feca66f74aa23de98ab3098",
+    "private-manifest.json": "588608f3b30e0f6b3cb669a9527d3f4d7405978515c262fde64cd260c64bad3d"
+  }
+}

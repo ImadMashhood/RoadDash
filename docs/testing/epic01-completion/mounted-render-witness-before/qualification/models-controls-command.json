@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "models::tests::",
+    "-j",
+    "4",
+    "--",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "start": 1796389089.3746622,
+  "command_sha256": "1eb9fb006a279f8f90a0cd010ffd263c1ce8cf92802e4ce4572baca58d0f8b58",
+  "exit_code": 0,
+  "end": 1796389094.4702592
+}

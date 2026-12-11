@@ -1,0 +1,110 @@
+{
+  "base.json": {
+    "sha256": "04b8453104f551044a6ea0b32221651f88b9e37da2671cdc23f0133426897bf0",
+    "bytes": 151575
+  },
+  "build-attempt01-toolchain.txt": {
+    "sha256": "e1e7b72c1395f5972605727072c9afb2da8511848898d688f16c0cea3c364ca2",
+    "bytes": 585
+  },
+  "build-attempt02.txt": {
+    "sha256": "d57796dd87db1bdd3ab2ecec03b83a41284c1866727dc3896de7d88bcdd022ee",
+    "bytes": 137
+  },
+  "build-before.json": {
+    "sha256": "b3e65c6887698cacf7254be10e27a3f301ed06fbca4debb40fefe6d15e06e6e3",
+    "bytes": 152496
+  },
+  "decision-rows.json": {
+    "sha256": "e8f03160f5ee1d375089df80eeff6caed68cad1ddbcf56b44da2e021793cbcfe",
+    "bytes": 853765
+  },
+  "diagnosis.json": {
+    "sha256": "2b5b1184a66fe564f62f0efdd716da64566a682ab40eca7cdbf113ccd94b1ae6",
+    "bytes": 1378
+  },
+  "first_brake.json": {
+    "sha256": "7a1c674cb473afb532f3b2077fb479bc08fb1372abd1e5a789c9041dd4c7e5bf",
+    "bytes": 7484
+  },
+  "frozen-build.json": {
+    "sha256": "ec901b37caaa949d790294a5ecbea40bd18f57e3fa8e34abeb8aef684196c470",
+    "bytes": 950
+  },
+  "instrument.py": {
+    "sha256": "0416bdb7704ff5ab08c012ab470c76ab16766b87fc9a74db47cbf525b62f87cf",
+    "bytes": 5926
+  },
+  "native-raw/verge-first-brake-trace-01/docs/testing/props-in-game/native-hills-01.json": {
+    "sha256": "82c4e34db56d3595089ac87d2a68b68ab2f3671d0abb8a6430dda77571b8b89e",
+    "bytes": 3327
+  },
+  "native-raw/verge-first-brake-trace-01/native.txt": {
+    "sha256": "065662569760f87cb77ad243bea03ae620237712c4b856df85551c0150b78bd7",
+    "bytes": 674359
+  },
+  "native-raw/verge-first-brake-trace-01/performance/performance-3028007.jsonl": {
+    "sha256": "a344dd011a711b1c743fe60aede4f172a599367f00f82b702c7f789e5defeed3",
+    "bytes": 529357
+  },
+  "native-raw/verge-first-brake-trace-01/screenshots/verge-bounded-final-progress.png": {
+    "sha256": "ce533502bdd792dcddc3d3aec11b92817642be64750886150af40a3d7d9bb1b8",
+    "bytes": 1844416
+  },
+  "native-raw/verge-first-brake-trace-01/screenshots/verge-escape.json": {
+    "sha256": "178a4e64220a73f8f05251ed898cc25add6f147e0fb53e321000850d3cedd7b2",
+    "bytes": 323621
+  },
+  "native-raw/verge-first-brake-trace-01/screenshots/verge-verge-approach.png": {
+    "sha256": "f4e3dfa56f21ec376c85d74f3cbef580894a9a9449d0c66dde6726310f5f446d",
+    "bytes": 78017
+  },
+  "native-receipt/first-brake-trace-01/native.txt": {
+    "sha256": "065662569760f87cb77ad243bea03ae620237712c4b856df85551c0150b78bd7",
+    "bytes": 674359
+  },
+  "native-receipt/first-brake-trace-01/receipt.json": {
+    "sha256": "670e20bcc110532716f72410427150b78024992086aa9cab5c8742d2de0f7821",
+    "bytes": 3855
+  },
+  "native-receipt/first-brake-trace-01/source-files.json": {
+    "sha256": "546eca9a7a0ae71ba4fa843a7f393b1d5f7bcfefe5ef035816e8e5199478e320",
+    "bytes": 149171
+  },
+  "native-receipt/first-brake-trace-01/verge-escape.json": {
+    "sha256": "178a4e64220a73f8f05251ed898cc25add6f147e0fb53e321000850d3cedd7b2",
+    "bytes": 323621
+  },
+  "native-runner.txt": {
+    "sha256": "7701918aa6553174a5546f45da9f5e5fdbf52bafe69b274f38dd3186a9d96629",
+    "bytes": 150
+  },
+  "planner_route_clear.json": {
+    "sha256": "a66be95f7bc6c56d2d52512609e569d32e129e940287b1e4130dd4e57188fb47",
+    "bytes": 6354
+  },
+  "query-equivalence.json": {
+    "sha256": "7b975e33dfe197cea58c77670e829ba6bd758d33f4bcf00156a567b85b9c0ba5",
+    "bytes": 1892
+  },
+  "relative-sample-comparison.json": {
+    "sha256": "a8bdefc26b095fdc18224c31509a6ac400ffc8404861e369d8b48248e07a060e",
+    "bytes": 2742
+  },
+  "run_verge_decision_trace.py": {
+    "sha256": "7e9783616ce90e40c1ad26e204cd990edf8c76383e9738ace5f4e1f08cb7acff",
+    "bytes": 15765
+  },
+  "secondary_waypoint.json": {
+    "sha256": "a034cd4d049af970b97cb4f7e7f5fe87072c2b575df10205f520b21ade2baceb",
+    "bytes": 4340
+  },
+  "trace-evidence.tar.gz": {
+    "sha256": "936901c896e0a23fe74a15e1cceb73fd70ebbc970ad47a13d21b048222cb719a",
+    "bytes": 2307657
+  },
+  "trace-source.tar.gz": {
+    "sha256": "c5e8d0d43313c4800dcfa89212e9ff999761c0966b711a9b965c18391463282e",
+    "bytes": 55213
+  }
+}

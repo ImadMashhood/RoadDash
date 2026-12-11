@@ -1,0 +1,296 @@
+--- a/src/vehicle_tests.rs
++++ b/src/vehicle_tests.rs
+@@ -1769,3 +1769,293 @@
+         }
+     }
+ }
++
++// PRIVATE proposed addition inside src/vehicle_tests.rs. SOURCE ONLY / UNRUN.
++#[test]
++fn parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters() {
++    use bevy::ecs::system::RunSystemOnce;
++    use rr_core::surface::Surface;
++
++    for adapter in [
++        VehiclePhysicsAdapter::Dynamic,
++        VehiclePhysicsAdapter::Assisted,
++    ] {
++        let mut app = crate::game::tests::simulation();
++        let (owner, initial_conditions) = {
++            let world = app.world_mut();
++            let (entity, rider, recovery, pose) = world
++                .query::<(Entity, &Rider, &Recovery, &Transform)>()
++                .single(world)
++                .unwrap();
++            eprintln!(
++                "SURF03 warmup-before {adapter:?}: owner={entity:?} pose={pose:?} conditions={:?} stage={:?} crashed={} wasted={:?}",
++                rider.conditions(),
++                recovery.stage,
++                rider.crashed,
++                rider.wasted
++            );
++            assert_eq!(recovery.stage, RecoveryStage::Riding);
++            assert_eq!(rider.health, 100.);
++            assert_eq!(rider.crashed, 0.);
++            assert!(rider.wasted.is_none());
++            (entity, rider.conditions())
++        };
++        app.insert_resource(Track::hills().unwrap())
++            .insert_resource(adapter)
++            .init_resource::<Assets<Mesh>>()
++            .init_resource::<Assets<StandardMaterial>>();
++        // Remove only the simulation helper's surrogate plane BEFORE loading
++        // the real production scene; no actual Hills support/hazard is removed.
++        let fixture_ground: Vec<_> = {
++            let world = app.world_mut();
++            world
++                .query_filtered::<Entity, With<Ground>>()
++                .iter(world)
++                .collect()
++        };
++        assert_eq!(fixture_ground.len(), 1, "unexpected helper geometry");
++        for entity in fixture_ground {
++            app.world_mut().despawn(entity);
++        }
++        app.world_mut()
++            .run_system_once(crate::world::setup_world)
++            .unwrap();
++        app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
++        for warm_tick in 0..3 {
++            app.update();
++            let world = app.world();
++            let rider = world.get::<Rider>(owner).unwrap();
++            let recovery = world.get::<Recovery>(owner).unwrap();
++            let race = world.resource::<Race>();
++            eprintln!(
++                "SURF03 warmup-after {adapter:?} tick={warm_tick}: phase={:?} countdown={} pose={:?} conditions={:?} stage={:?} crashed={} wasted={:?}",
++                race.phase,
++                race.countdown,
++                world.get::<Transform>(owner),
++                rider.conditions(),
++                recovery.stage,
++                rider.crashed,
++                rider.wasted
++            );
++            // Production recovery/impact processing is Racing-gated; assert the
++            // actual warm-up stayed healthy instead of resetting health/stage.
++            assert_eq!(race.phase, Phase::Countdown);
++            assert_eq!(rider.conditions(), initial_conditions);
++            assert_eq!(recovery.stage, RecoveryStage::Riding);
++            assert_eq!(rider.crashed, 0.);
++            assert!(rider.wasted.is_none());
++        }
++
++        // Select ONCE from authored geometry, never retry a candidate after
++        // seeing a support/clearance/control failure. Same search for both modes.
++        // Existing sand-shoulder lane10 and six-second reverse bound are retained.
++        let (station, position, rotation, grade) = {
++            let track = app.world().resource::<Track>();
++            (5600..12000)
++                .step_by(20)
++                .filter_map(|station| {
++                    let station = station as f32;
++                    if ![-12., 0., 12.]
++                        .iter()
++                        .all(|d| track.surface_route(0, station + *d, 10.) == Surface::Sand)
++                    {
++                        return None;
++                    }
++                    let (p, q) = track.sample_route(0, station, 10.);
++                    let forward = (q * Vec3::Z).with_y(0.).normalize();
++                    let behind = p - forward * 8.;
++                    let ahead = p + forward * 8.;
++                    let back_y =
++                        crate::world_gen::hills::rendered_ground_height(track, behind.x, behind.z);
++                    let front_y =
++                        crate::world_gen::hills::rendered_ground_height(track, ahead.x, ahead.z);
++                    let grade = (front_y - back_y) / 16.;
++                    (grade.is_finite() && grade > 0.).then_some((station, p, q, grade))
++                })
++                .max_by(|a, b| a.3.total_cmp(&b.3))
++                .expect("authored uphill sand shoulder")
++        };
++        eprintln!(
++            "SURF03 selected-before-preflight {adapter:?}: route=0 station={station} lane=10 pose={position:?} rotation={rotation:?} actual_rendered_ground_grade={grade} selector=one_maximum_positive_grade_no_retry"
++        );
++        let initial_shape = app.world().get::<Collider>(owner).unwrap().clone();
++        let local_bounds = initial_shape
++            .raw
++            .compute_aabb(&bevy_rapier3d::rapier::math::Pose::IDENTITY);
++        let body_length = local_bounds.maxs.z - local_bounds.mins.z;
++        eprintln!(
++            "SURF03 actual-factory-bounds {adapter:?}: mins={:?} maxs={:?} body_length={body_length}",
++            local_bounds.mins, local_bounds.maxs
++        );
++        assert!(body_length.is_finite() && body_length > 0.);
++
++        // The same actual suspension ray origins/range/normal gate as vehicle::forces.
++        // This is a preflight witness, not a substitute plane or force.
++        let support = app
++            .world_mut()
++            .run_system_once(
++                move |context: ReadRapierContext, ground: Query<(), With<Ground>>| {
++                    let context = context.single().unwrap();
++                    let mut occupied = Vec::new();
++                    context.intersect_shape(
++                        position,
++                        rotation,
++                        initial_shape.raw.as_ref(),
++                        QueryFilter::default()
++                            .exclude_rigid_body(owner)
++                            .exclude_sensors(),
++                        |other, _| {
++                            occupied.push(other);
++                            occupied.len() < 8
++                        },
++                    );
++                    eprintln!("SURF03 actual-chassis-preflight {adapter:?}: station={station} pose={position:?} rotation={rotation:?} whole_scene_intersections={occupied:?}");
++                    assert!(
++                        occupied.is_empty(),
++                        "chosen actual factory chassis overlaps real scene: {occupied:?}"
++                    );
++                    let is_ground = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
++                        ground.contains(entity)
++                    };
++                    [-0.78, 0.78].map(|z| {
++                        let origin = position + rotation * Vec3::new(0., 0.9, z);
++                        let result = context.cast_ray_and_get_normal(
++                                origin,
++                                -Vec3::Y,
++                                1.35,
++                                true,
++                                QueryFilter::default()
++                                    .exclude_rigid_body(owner)
++                                    .exclude_sensors()
++                                    .predicate(&is_ground),
++                            );
++                        eprintln!("SURF03 actual-wheel-preflight {adapter:?}: station={station} wheel_z={z} origin={origin:?} result={result:?}");
++                        let (entity, hit) = result.expect("chosen real shoulder must support both wheel rays");
++                        assert!((rotation * Vec3::Y).dot(hit.normal) >= 0.2);
++                        (entity, origin, hit.time_of_impact, hit.normal)
++                    })
++                },
++            )
++            .unwrap();
++        {
++            let world = app.world_mut();
++            *world.get_mut::<Transform>(owner).unwrap() =
++                Transform::from_translation(position).with_rotation(rotation);
++            {
++                let mut rider = world.get_mut::<Rider>(owner).unwrap();
++                rider.progress = station;
++                rider.route = 0;
++                rider.lane = 10.;
++                rider.speed = 0.;
++                rider.motion_velocity = Vec3::ZERO;
++                rider.side_velocity = 0.;
++                rider.hop_velocity = 0.;
++            }
++            if let Some(mut velocity) = world.get_mut::<Velocity>(owner) {
++                *velocity = Velocity::zero();
++            }
++            if let Some(mut state) = world.get_mut::<BikeState>(owner) {
++                *state = BikeState {
++                    position,
++                    ..default()
++                };
++            }
++            world.resource_mut::<Race>().phase = Phase::Racing;
++            world
++                .resource_mut::<ButtonInput<KeyCode>>()
++                .press(KeyCode::KeyS);
++        }
++        assert_eq!(app.world().get::<Rider>(owner).unwrap().speed, 0.);
++        let forward = (rotation * Vec3::Z).with_y(0.).normalize();
++        let mut first_supported = None;
++        let mut final_position = position;
++        let mut max_abs_speed = 0.0f32;
++        for tick in 0..360 {
++            app.update();
++            let world = app.world();
++            let rider = world.get::<Rider>(owner).unwrap();
++            let pose = world.get::<Transform>(owner).unwrap();
++            let stage = world.get::<Recovery>(owner).unwrap().stage;
++            if tick == 0
++                || (tick + 1) % 60 == 0
++                || stage != RecoveryStage::Riding
++                || rider.health != 100.
++                || !pose.translation.is_finite()
++                || !pose.rotation.is_finite()
++                || !rider.speed.is_finite()
++                || !rider.motion_velocity.is_finite()
++            {
++                eprintln!(
++                    "SURF03 observed-before-guards {adapter:?}: station={station} tick={tick} pose={pose:?} speed={} motion={:?} conditions={:?} stage={stage:?} grounded={:?}",
++                    rider.speed,
++                    rider.motion_velocity,
++                    rider.conditions(),
++                    world.get::<BikeState>(owner).map(|b| b.grounded)
++                );
++            }
++            assert_eq!(
++                world.get::<Recovery>(owner).unwrap().stage,
++                RecoveryStage::Riding
++            );
++            assert!(pose.translation.is_finite() && pose.rotation.is_finite());
++            assert!(rider.speed.is_finite() && rider.motion_velocity.is_finite());
++            assert_eq!(rider.health, 100., "no crash or damage while backing");
++            max_abs_speed = max_abs_speed.max(rider.speed.abs());
++            if adapter == VehiclePhysicsAdapter::Dynamic {
++                let state = world.get::<BikeState>(owner).unwrap();
++                assert!(state.position.is_finite() && state.velocity.is_finite());
++                if state.grounded.iter().all(|g| *g) {
++                    first_supported.get_or_insert(tick);
++                }
++            }
++            final_position = pose.translation;
++        }
++        let (backend_position, backend_velocity) = app
++            .world_mut()
++            .run_system_once(move |context: ReadRapierContext| {
++                let context = context.single().unwrap();
++                let handle = context
++                    .rigidbody_set
++                    .entity2body()
++                    .get(&owner)
++                    .expect("actual production bike backend");
++                let body = context
++                    .rigidbody_set
++                    .bodies
++                    .get(*handle)
++                    .expect("live production bike backend");
++                (
++                    Vec3::from_array(body.translation().to_array()),
++                    Vec3::from_array(body.linvel().to_array()),
++                )
++            })
++            .unwrap();
++        let backend_signed_displacement = (backend_position - position).dot(forward);
++        let signed_displacement = (final_position - position).dot(forward);
++        eprintln!(
++            "SURF03 {adapter:?}: route0 station={station} lane10 authored_grade={grade} support={support:?} shape_length={body_length} signed_displacement={signed_displacement} max_abs_speed={max_abs_speed} dynamic_first_both_supported={first_supported:?} backend_position={backend_position:?} backend_velocity={backend_velocity:?} engine_reverse_reference={}",
++            rr_core::reverse::MAX_SPEED
++        );
++        assert!(backend_position.is_finite() && backend_velocity.is_finite());
++        if adapter == VehiclePhysicsAdapter::Dynamic {
++            assert!(
++                first_supported.is_some(),
++                "actual dynamic wheel support never observed"
++            );
++        }
++        assert!(
++            backend_signed_displacement < -body_length,
++            "actual backend did not back clear of parked footprint: {adapter:?} {backend_signed_displacement}"
++        );
++        // Meaningful back-out clears the original parked body's length. This
++        // geometry-derived distance is not a newly tuned target speed.
++        assert!(
++            signed_displacement < -body_length,
++            "did not back clear of its original parked footprint: {adapter:?} {signed_displacement}"
++        );
++        assert!(
++            app.world().get::<Rider>(owner).unwrap().speed < 0.,
++            "did not remain in reverse"
++        );
++    }
++}

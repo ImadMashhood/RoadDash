@@ -1,0 +1,10 @@
+
+running 5 tests
+test recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach ... ok
+test recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin ... ok
+test recovery::standup::tests::imported_hills_envelope_uses_local_terrain_roof_and_only_resident_ids ... ok
+test recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged ... ok
+test recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.57s
+

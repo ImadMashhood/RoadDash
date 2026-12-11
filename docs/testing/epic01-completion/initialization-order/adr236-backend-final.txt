@@ -1,0 +1,10 @@
+   Compiling rapier3d v0.36.1 (/tmp/rr-chart-unit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.39s
+     Running unittests src/lib.rs (target/debug/deps/rapier3d-4b02aa561c0a47d7)
+
+running 2 tests
+test dynamics::solver::joint_constraint::joint_constraint_helper::test::mixed_chart_simd_rows_match_independent_scalar_rows ... ok
+test dynamics::solver::joint_constraint::joint_constraint_helper::test::recentered_angle_slope_is_one_everywhere ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 80 filtered out; finished in 0.00s
+

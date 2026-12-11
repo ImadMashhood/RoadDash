@@ -1,0 +1,678 @@
+--- a/src/game.rs
++++ b/src/game.rs
+@@ -817,6 +817,7 @@
+ }
+ 
+ mod driving;
++mod oriented_escape;
+ mod racer_perception;
+ mod racing;
+ mod traffic_driving;
+--- a/src/game/driving.rs
++++ b/src/game/driving.rs
+@@ -1265,7 +1265,7 @@
+                     free
+                 };
+                 let wants = truck_queue || (target > 4.0 && r.drive_intent.throttle);
+-                if let Some((go, reverse)) = r.ai_escape.tick_with_goals(
++                if let Some((mut go, reverse)) = r.ai_escape.tick_with_goals(
+                     dt,
+                     position.to_array(),
+                     progress,
+@@ -1279,6 +1279,31 @@
+                     endpoint_clear,
+                     |a, b| clear(Vec2::from_array(a), Vec2::from_array(b)),
+                 ) {
++                    let waypoint = r.ai_escape.current_waypoint();
++                    let both_grounded = bike_states
++                        .get(entity)
++                        .is_ok_and(|state| state.grounded.iter().all(|supported| *supported));
++                    let actual_solid = |other, _: &bevy_rapier3d::rapier::geometry::Collider| {
++                        owned.get(other).map_or(true, |part| part.owner != entity)
++                    };
++                    go = super::oriented_escape::admit(
++                        &ctx,
++                        &track,
++                        entity,
++                        route,
++                        progress,
++                        both_grounded,
++                        body_heading.to_array(),
++                        waypoint,
++                        &mut r.ai_escape,
++                        go,
++                        reverse,
++                        QueryFilter::default()
++                            .exclude_rigid_body(entity)
++                            .exclude_sensors()
++                            .predicate(&actual_solid),
++                        |other| ground.contains(other),
++                    );
+                     r.ai_drive.cancel_reverse();
+                     r.ai_escape.reverse = reverse && go;
+                     r.drive_intent.throttle = go && !reverse;
+@@ -1299,6 +1324,8 @@
+                         r.drive_intent.throttle = false;
+                         r.drive_intent.brake = true;
+                     }
++                } else {
++                    r.ai_escape.oriented.clear();
+                 }
+             }
+             if trace_ai {
+--- /dev/null
++++ b/src/game/oriented_escape.rs
+@@ -0,0 +1,485 @@
++//! Bounded actual-shape admission for AI departure from a blocked turn.
++use super::*;
++use bevy_rapier3d::parry::{
++    query,
++    shape::{Shape, SharedShape},
++};
++use rr_core::escape::oriented::{MAX_DISTANCE, turn_angle};
++const MAX_COLLIDERS: usize = 64;
++#[derive(Clone, Copy)]
++struct ContactBudget {
++    prediction: f32,
++    own_skin: f32,
++    other_max_skin: f32,
++}
++impl ContactBudget {
++    fn actual(
++        ctx: &RapierContext<'_>,
++        ego: &bevy_rapier3d::rapier::geometry::Collider,
++    ) -> Option<Self> {
++        let prediction = ctx.simulation.integration_parameters.prediction_distance();
++        let own_skin = ego.contact_skin();
++        if !prediction.is_finite() || prediction < 0. || !own_skin.is_finite() || own_skin < 0. {
++            return None;
++        }
++        let mut other_max_skin = 0f32;
++        // One actual parameter scan per escape admission call, not one per arc.
++        // Must be measured/shared before any field-performance claim.
++        for (_, other) in ctx.colliders.colliders.iter() {
++            if !other.is_enabled() || other.is_sensor() {
++                continue;
++            }
++            let skin = other.contact_skin();
++            if !skin.is_finite() || skin < 0. {
++                return None;
++            }
++            other_max_skin = other_max_skin.max(skin);
++        }
++        let budget = Self {
++            prediction,
++            own_skin,
++            other_max_skin,
++        };
++        budget.broad().is_finite().then_some(budget)
++    }
++    fn broad(self) -> f32 {
++        self.prediction + self.own_skin + self.other_max_skin
++    }
++}
++fn guard_shape(shape: &dyn Shape, budget: f32, depth: usize) -> Option<SharedShape> {
++    if !budget.is_finite() || budget < 0. || depth > 8 {
++        return None;
++    }
++    if let Some(cuboid) = shape.as_cuboid() {
++        let h = cuboid.half_extents;
++        return Some(SharedShape::round_cuboid(h.x, h.y, h.z, budget));
++    }
++    let compound = shape.as_compound()?;
++    let mut children = Vec::new();
++    for (pose, child) in compound.shapes() {
++        children.push((*pose, guard_shape(child.as_ref(), budget, depth + 1)?));
++    }
++    Some(SharedShape::compound(children))
++}
++
++fn motion_clear(
++    ctx: &RapierContext<'_>,
++    shape: &dyn Shape,
++    motion: &query::NonlinearRigidMotion,
++    travel_bound: f32,
++    filter: QueryFilter<'_>,
++    budget: ContactBudget,
++) -> bool {
++    let pose = motion.start;
++    if !pose.translation.is_finite()
++        || !pose.rotation.is_normalized()
++        || !travel_bound.is_finite()
++        || travel_bound < 0.
++        || travel_bound > MAX_DISTANCE
++    {
++        return false;
++    }
++    let local = shape.compute_local_aabb();
++    let reach = local.mins.abs().max(local.maxs.abs()).length();
++    if !reach.is_finite() {
++        return false;
++    }
++    let extent = Vec3::splat(travel_bound + reach + budget.broad());
++    let bounds = bevy::shape::Aabb3d {
++        min: (pose.translation - extent).into(),
++        max: (pose.translation + extent).into(),
++    };
++    ctx.with_query_pipeline(filter, |pipeline| {
++        let mut count = 0;
++        for (_, other) in pipeline.intersect_aabb_conservative(bounds) {
++            count += 1;
++            if count > MAX_COLLIDERS {
++                return false;
++            }
++            let fixed = query::NonlinearRigidMotion::constant_position(*other.position());
++            match query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true) {
++                Ok(None) => {}
++                Ok(Some(_)) | Err(_) => return false,
++            }
++            let margin = budget.prediction + budget.own_skin + other.contact_skin();
++            if !margin.is_finite() || margin < 0. {
++                return false;
++            }
++            if margin > 0. {
++                let Some(guard) = guard_shape(shape, margin, 0) else {
++                    return false;
++                };
++                match query::cast_shapes_nonlinear(
++                    motion,
++                    guard.as_ref(),
++                    &fixed,
++                    other.shape(),
++                    0.,
++                    1.,
++                    true,
++                ) {
++                    Ok(None) => {}
++                    Ok(Some(_)) | Err(_) => return false,
++                }
++            }
++        }
++        true
++    })
++}
++fn positive_obstruction(
++    ctx: &RapierContext<'_>,
++    shape: &dyn Shape,
++    motion: &query::NonlinearRigidMotion,
++    filter: QueryFilter<'_>,
++    budget: ContactBudget,
++) -> bool {
++    let pose = motion.start;
++    let local = shape.compute_local_aabb();
++    let reach = local.mins.abs().max(local.maxs.abs()).length();
++    if !pose.translation.is_finite() || !pose.rotation.is_normalized() || !reach.is_finite() {
++        return false;
++    }
++    let extent = Vec3::splat(reach + budget.broad());
++    let bounds = bevy::shape::Aabb3d {
++        min: (pose.translation - extent).into(),
++        max: (pose.translation + extent).into(),
++    };
++    ctx.with_query_pipeline(filter, |pipeline| {
++        let mut count = 0;
++        let mut blocked = false;
++        for (_, other) in pipeline.intersect_aabb_conservative(bounds) {
++            count += 1;
++            if count > MAX_COLLIDERS {
++                return false;
++            }
++            let fixed = query::NonlinearRigidMotion::constant_position(*other.position());
++            match query::cast_shapes_nonlinear(motion, shape, &fixed, other.shape(), 0., 1., true) {
++                Ok(None) => {}
++                Ok(Some(_)) => blocked = true,
++                Err(_) => return false,
++            }
++            let margin = budget.prediction + budget.own_skin + other.contact_skin();
++            if !margin.is_finite() || margin < 0. {
++                return false;
++            }
++            if margin > 0. {
++                let Some(guard) = guard_shape(shape, margin, 0) else {
++                    return false;
++                };
++                match query::cast_shapes_nonlinear(
++                    motion,
++                    guard.as_ref(),
++                    &fixed,
++                    other.shape(),
++                    0.,
++                    1.,
++                    true,
++                ) {
++                    Ok(None) => {}
++                    Ok(Some(_)) => blocked = true,
++                    Err(_) => return false,
++                }
++            }
++        }
++        blocked
++    })
++}
++fn angle(from: Vec3, to: [f32; 2]) -> Option<f32> {
++    turn_angle([from.x, from.z], to)
++}
++fn supports(
++    ctx: &RapierContext<'_>,
++    motion: &query::NonlinearRigidMotion,
++    length: f32,
++    owner: Entity,
++    is_ground: &impl Fn(Entity) -> bool,
++) -> bool {
++    let samples = (length / 3.).ceil().max(1.) as usize; // Existing escapegrid3m, no new widening.
++    for i in 0..=samples {
++        let pose = motion.position_at_time(i as f32 / samples as f32);
++        let predicate = |e, _: &bevy_rapier3d::rapier::geometry::Collider| is_ground(e);
++        for z in [-0.78, 0.78] {
++            let origin = pose.translation + pose.rotation * Vec3::new(0., 0.9, z);
++            let Some((_, hit)) = ctx.cast_ray_and_get_normal(
++                origin,
++                Vec3::NEG_Y,
++                1.35,
++                true,
++                QueryFilter::default()
++                    .exclude_rigid_body(owner)
++                    .exclude_sensors()
++                    .predicate(&predicate),
++            ) else {
++                return false;
++            };
++            if (pose.rotation * Vec3::Y).dot(hit.normal) < 0.2 {
++                return false;
++            }
++        }
++    }
++    true
++}
++// Query failure cannot authorize a new action or an unchecked handoff from
++// an existing departure. Original actions remain original when none is active.
++fn unresolved_query(memory: &mut rr_core::escape::Memory, fallback: [f32; 2], go: bool) -> bool {
++    let permitted = memory.oriented.on_unavailable_query(go);
++    if memory.oriented.departing {
++        memory.heading = Some(fallback);
++    }
++    permitted
++}
++#[allow(clippy::too_many_arguments)]
++pub(super) fn admit(
++    ctx: &RapierContext<'_>,
++    track: &Track,
++    owner: Entity,
++    route: usize,
++    progress: f32,
++    grounded: bool,
++    fallback_heading: [f32; 2],
++    goal: Option<[f32; 2]>,
++    memory: &mut rr_core::escape::Memory,
++    go: bool,
++    reverse: bool,
++    filter: QueryFilter<'_>,
++    is_ground: impl Fn(Entity) -> bool,
++) -> bool {
++    memory.oriented.synchronize(owner.to_bits(), goal, reverse);
++    if reverse {
++        return go;
++    }
++    let Some(handle) = ctx.colliders.entity2collider().get(&owner) else {
++        return unresolved_query(memory, fallback_heading, go);
++    };
++    let Some(body) = ctx.colliders.colliders.get(*handle) else {
++        return unresolved_query(memory, fallback_heading, go);
++    };
++    let Some(contact_budget) = ContactBudget::actual(ctx, body) else {
++        return unresolved_query(memory, fallback_heading, go);
++    };
++    let pose = *body.position();
++    let heading = (pose.rotation * Vec3::Z).with_y(0.).normalize_or_zero();
++    let hold = Some(heading.xz().to_array());
++    let Some(goal) = goal else {
++        memory.oriented.clear();
++        return go;
++    };
++    let delta = Vec2::from_array(goal) - pose.translation.xz();
++    let distance = delta.length();
++    let Some(direct_angle) = angle(heading, delta.to_array()) else {
++        return unresolved_query(memory, fallback_heading, go);
++    };
++    let direct =
++        query::NonlinearRigidMotion::new(pose, Vec3::ZERO, Vec3::ZERO, Vec3::Y * direct_angle);
++    let rotation_clear = motion_clear(ctx, body.shape(), &direct, 0., filter, contact_budget);
++    // Existing original actions stay unchanged unless this owner is already
++    // departing, or a real queried obstacle positively blocks the desired turn.
++    if rotation_clear && !memory.oriented.departing {
++        return go;
++    }
++    if !rotation_clear && !positive_obstruction(ctx, body.shape(), &direct, filter, contact_budget)
++    {
++        return unresolved_query(memory, heading.xz().to_array(), go);
++    }
++    let chord = distance.min(3.);
++    if !grounded
++        || !pose.translation.is_finite()
++        || !pose.rotation.is_normalized()
++        || !distance.is_finite()
++        || distance > MAX_DISTANCE
++        || distance <= f32::EPSILON
++        || !go
++    {
++        memory.heading = hold;
++        return false;
++    }
++    let straight = query::NonlinearRigidMotion::new(pose, Vec3::ZERO, heading * chord, Vec3::ZERO);
++    let motion = if rotation_clear {
++        query::NonlinearRigidMotion::new(pose, Vec3::ZERO, heading * chord, Vec3::Y * direct_angle)
++    } else {
++        straight
++    };
++    let end = motion.position_at_time(1.).translation;
++    let goal3 = Vec3::new(goal[0], pose.translation.y, goal[1]);
++    let (end_station, _, _) = track.project_route(route, end, progress);
++    let (goal_station, _, _) = track.project_route(route, goal3, progress);
++    let safe = end.is_finite()
++        && end_station >= progress
++        && end_station <= goal_station.min(progress + 22.)
++        && motion_clear(ctx, body.shape(), &motion, chord, filter, contact_budget)
++        && supports(ctx, &motion, chord, owner, &is_ground);
++    if !safe {
++        memory.heading = hold;
++        return false;
++    }
++    memory.oriented.departing = !rotation_clear;
++    if !rotation_clear {
++        memory.heading = hold;
++    }
++    go
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use bevy::ecs::system::RunSystemOnce;
++    #[test]
++    fn missing_backend_body_stops_active_departure_without_changing_original_control() {
++        let mut app = crate::game::tests::simulation();
++        let owner = app.world_mut().spawn_empty().id();
++        app.world_mut()
++            .run_system_once(move |read: ReadRapierContext, track: Res<Track>| {
++                let ctx = read.single().unwrap();
++                for active in [false, true] {
++                    let mut memory = rr_core::escape::Memory::default();
++                    memory
++                        .oriented
++                        .synchronize(owner.to_bits(), Some([0., 10.]), false);
++                    memory.oriented.departing = active;
++                    memory.heading = Some([1., 0.]);
++                    let permitted = admit(
++                        &ctx,
++                        &track,
++                        owner,
++                        0,
++                        0.,
++                        true,
++                        [0., 1.],
++                        Some([0., 10.]),
++                        &mut memory,
++                        true,
++                        false,
++                        QueryFilter::default(),
++                        |_| false,
++                    );
++                    assert_eq!(permitted, !active);
++                    assert_eq!(
++                        memory.heading,
++                        Some(if active { [0., 1.] } else { [1., 0.] })
++                    );
++                    assert_eq!(memory.oriented.departing, active);
++                }
++            })
++            .unwrap();
++    }
++    #[test]
++    fn unsupported_guard_cannot_authorize_continued_departure() {
++        let unsupported = SharedShape::ball(1.);
++        assert!(guard_shape(unsupported.as_ref(), 0.02, 0).is_none());
++        let mut memory = rr_core::escape::Memory::default();
++        memory.oriented.departing = true;
++        assert!(!unresolved_query(&mut memory, [0., 1.], true));
++        assert_eq!(memory.heading, Some([0., 1.]));
++        assert!(memory.oriented.departing);
++    }
++    #[test]
++    fn actual_positive_gap_prediction_band_is_not_misreported_as_clear() {
++        let mut app = crate::game::tests::simulation();
++        app.insert_resource(crate::vehicle::VehiclePhysicsAdapter::Dynamic);
++        let owner = app
++            .world_mut()
++            .spawn((
++                Rider::new(4),
++                Recovery::default(),
++                Transform::from_xyz(20., 10., 20.),
++                Visibility::Visible,
++                recovery::bike_body(),
++            ))
++            .id();
++        app.world_mut()
++            .run_system_once(crate::vehicle::attach)
++            .unwrap();
++        let prediction = app
++            .world_mut()
++            .run_system_once(|read: ReadRapierContext| {
++                read.single()
++                    .unwrap()
++                    .simulation
++                    .integration_parameters
++                    .prediction_distance()
++            })
++            .unwrap();
++        assert!(prediction.is_finite() && prediction > 0.);
++        crate::verification::query_warmup::install(&mut app);
++        assert!(!crate::verification::query_warmup::ready(app.world_mut()).unwrap());
++        app.update();
++        assert!(crate::verification::query_warmup::ready(app.world_mut()).unwrap());
++        let aabb = app
++            .world_mut()
++            .run_system_once(move |read: ReadRapierContext| {
++                let ctx = read.single().unwrap();
++                ctx.colliders
++                    .colliders
++                    .get(*ctx.colliders.entity2collider().get(&owner).unwrap())
++                    .unwrap()
++                    .compute_aabb()
++            })
++            .unwrap();
++        let wall = app
++            .world_mut()
++            .spawn((
++                Collider::cuboid(0.01, 2., 2.),
++                Transform::from_xyz(
++                    aabb.maxs.x + prediction * 0.5 + 0.01,
++                    (aabb.mins.y + aabb.maxs.y) * 0.5,
++                    (aabb.mins.z + aabb.maxs.z) * 0.5,
++                ),
++            ))
++            .id();
++        app.update();
++        app.world_mut()
++            .run_system_once(move |read: ReadRapierContext| {
++                let ctx = read.single().unwrap();
++                let ego = ctx
++                    .colliders
++                    .colliders
++                    .get(*ctx.colliders.entity2collider().get(&owner).unwrap())
++                    .unwrap();
++                let other = ctx
++                    .colliders
++                    .colliders
++                    .get(*ctx.colliders.entity2collider().get(&wall).unwrap())
++                    .unwrap();
++                let motion = query::NonlinearRigidMotion::constant_position(*ego.position());
++                let fixed = query::NonlinearRigidMotion::constant_position(*other.position());
++                assert!(matches!(
++                    query::cast_shapes_nonlinear(
++                        &motion,
++                        ego.shape(),
++                        &fixed,
++                        other.shape(),
++                        0.,
++                        1.,
++                        true
++                    ),
++                    Ok(None)
++                ));
++                let contact = query::contact(
++                    ego.position(),
++                    ego.shape(),
++                    other.position(),
++                    other.shape(),
++                    prediction,
++                )
++                .unwrap()
++                .unwrap();
++                assert!(
++                    contact.dist > 0.,
++                    "positive-gap prediction control must remain nonpenetrating"
++                );
++                let budget = ContactBudget::actual(&ctx, ego).unwrap();
++                assert!(
++                    !motion_clear(
++                        &ctx,
++                        ego.shape(),
++                        &motion,
++                        0.,
++                        QueryFilter::default().exclude_rigid_body(owner),
++                        budget
++                    ),
++                    "rawgeometricNone cannot stand in for actual solver prediction-band admission"
++                );
++            })
++            .unwrap();
++    }
++}
+--- a/crates/rr_core/src/escape.rs
++++ b/crates/rr_core/src/escape.rs
+@@ -1,5 +1,6 @@
+ //! Bounded obstacle-aware rejoin planning; callers supply real swept-body clearance.
+ use std::{cmp::Reverse, collections::BinaryHeap};
++pub mod oriented;
+ const DRIVE_ALIGNMENT: f32 = 0.65;
+ pub fn route(
+     start: [f32; 2],
+@@ -101,6 +102,7 @@
+     blocked: f32,
+     path: Vec<[f32; 2]>,
+     pub heading: Option<[f32; 2]>,
++    pub oriented: oriented::State,
+     pub reverse: bool,
+     backward: bool,
+ }
+@@ -133,6 +135,7 @@
+             return false;
+         }
+         self.path.clear();
++        self.oriented.clear();
+         self.heading = None;
+         self.reverse = false;
+         self.best_progress = Some(progress);
+@@ -143,6 +146,11 @@
+     pub fn current_goal(&self) -> Option<[f32; 2]> {
+         self.path.last().copied()
+     }
++    /// Steering follows the next waypoint; final-endpoint observers stay unchanged.
++    pub fn current_waypoint(&self) -> Option<[f32; 2]> {
++        self.path.first().copied()
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub fn tick(
+         &mut self,
+--- /dev/null
++++ b/crates/rr_core/src/escape/oriented.rs
+@@ -0,0 +1,88 @@
++//! Identity and command math for a bounded AI departure from a blocked turn.
++pub const MAX_DISTANCE: f32 = 65.;
++fn unit(v: [f32; 2]) -> Option<[f32; 2]> {
++    let length = v[0].hypot(v[1]);
++    (v.into_iter().all(f32::is_finite) && length.is_finite() && length > f32::EPSILON)
++        .then(|| v.map(|x| x / length))
++}
++pub fn turn_angle(from: [f32; 2], to: [f32; 2]) -> Option<f32> {
++    let a = unit(from)?;
++    let b = unit(to)?;
++    Some((a[1] * b[0] - a[0] * b[1]).atan2(a[0] * b[0] + a[1] * b[1]))
++}
++#[derive(Clone, Debug, Default)]
++pub struct State {
++    owner: Option<u64>,
++    goal: Option<[f32; 2]>,
++    pub departing: bool,
++}
++impl State {
++    pub fn synchronize(&mut self, owner: u64, goal: Option<[f32; 2]>, reverse: bool) {
++        if reverse || goal.is_none() || self.owner != Some(owner) || self.goal != goal {
++            self.departing = false;
++        }
++        self.owner = Some(owner);
++        self.goal = goal;
++    }
++    /// Query loss may preserve an original action, but never extend a departure
++    /// or authorize an unchecked handoff from one.
++    pub fn on_unavailable_query(&self, original_go: bool) -> bool {
++        original_go && !self.departing
++    }
++    pub fn clear(&mut self) {
++        *self = Self::default();
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn active() -> State {
++        let mut state = State::default();
++        state.synchronize(7, Some([10., 20.]), false);
++        state.departing = true;
++        state
++    }
++    #[test]
++    fn retained_departure_requires_same_owner_goal_and_forward_mode() {
++        let mut state = active();
++        state.synchronize(7, Some([10., 20.]), false);
++        assert!(state.departing);
++        for (owner, goal, reverse) in [
++            (8, Some([10., 20.]), false),
++            (7, Some([11., 20.]), false),
++            (7, None, false),
++            (7, Some([10., 20.]), true),
++        ] {
++            let mut changed = active();
++            changed.synchronize(owner, goal, reverse);
++            assert!(!changed.departing);
++        }
++        state.clear();
++        assert!(!state.departing);
++        assert_eq!(state.owner, None);
++        assert_eq!(state.goal, None);
++    }
++    #[test]
++    fn unavailable_queries_cannot_continue_a_departure_or_override_original_stop() {
++        let state = active();
++        assert!(!state.on_unavailable_query(true));
++        assert!(!state.on_unavailable_query(false));
++        let inactive = State::default();
++        assert!(inactive.on_unavailable_query(true));
++        assert!(!inactive.on_unavailable_query(false));
++    }
++    #[test]
++    fn turn_math_rejects_nonfinite_and_zero_vectors_and_preserves_sign() {
++        assert_eq!(turn_angle([0., 1.], [0., 2.]), Some(0.));
++        assert!(
++            (turn_angle([0., 1.], [1., 0.]).unwrap() - std::f32::consts::FRAC_PI_2).abs() < 1e-6
++        );
++        assert!(
++            (turn_angle([0., 1.], [-1., 0.]).unwrap() + std::f32::consts::FRAC_PI_2).abs() < 1e-6
++        );
++        for vector in [[0., 0.], [f32::NAN, 1.], [f32::INFINITY, 1.]] {
++            assert_eq!(turn_angle(vector, [0., 1.]), None);
++            assert_eq!(turn_angle([0., 1.], vector), None);
++        }
++    }
++}

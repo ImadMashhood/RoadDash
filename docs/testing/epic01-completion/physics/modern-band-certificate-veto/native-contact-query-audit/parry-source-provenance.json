@@ -1,0 +1,21 @@
+{
+  "license": "Apache-2.0 declared by original crate Cargo.toml; included unmodified standardApachetext from installedRapier LICENSE because originalParry crate omitslicensefile",
+  "upstream_vcs": {
+    "git": {
+      "sha1": "3383f51cbbe9af70565427e7a66c605e1557c1fc",
+      "dirty": true
+    },
+    "path_in_vcs": "crates/parry3d"
+  },
+  "source_files": {
+    "src/query/gjk/mod.rs": "e25e020c5418f97e1def7ae47a1cd4d5a60bd54e97480876e152009accdf0c8f",
+    "src/query/gjk/gjk.rs": "fb1695a730a9755cc0c8403d38f02e63f4a7750b2df120d7381415dbc1506892",
+    "src/query/gjk/voronoi_simplex3.rs": "e98dff10973194683a5f54dd2ab7c373b9a7e8f565d15607e9e8226da00b4950"
+  },
+  "crate_sha256": "7b626edc0b497dba4bdf6e1e0797895294ed9f61dac2bd28cb5d34d37ad2ca7e",
+  "source_matches_archive": {
+    "src/query/gjk/mod.rs": true,
+    "src/query/gjk/gjk.rs": true,
+    "src/query/gjk/voronoi_simplex3.rs": true
+  }
+}

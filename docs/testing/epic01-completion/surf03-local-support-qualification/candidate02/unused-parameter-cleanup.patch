@@ -1,0 +1,11 @@
+--- candidate02-before-cleanup
++++ candidate02-after-cleanup
+@@ -1902,7 +1902,7 @@
+ }
+ fn support_motion_hit(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+-    owner: Entity,
++    _owner: Entity,
+     from: Transform,
+     to: Transform,
+     shape: &Collider,

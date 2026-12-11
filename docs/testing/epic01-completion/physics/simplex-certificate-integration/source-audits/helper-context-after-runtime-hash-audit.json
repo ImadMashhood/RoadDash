@@ -1,0 +1,8 @@
+{
+  "runtime_sources_checked": 613,
+  "runtime_source_hash_differences": [],
+  "all_runtime_sources_unchanged": true,
+  "production_app_manifest": "Cargo.production-D.toml",
+  "production_app_lock": "Cargo.production-D.lock",
+  "test_workspace_only": "Cargo.toml+Cargo.lock include private unitmembership,opt3,3testdevdeps"
+}

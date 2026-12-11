@@ -127,6 +127,27 @@ pub(crate) fn pickup_kind(
     position: Vec3,
     weapon: rr_core::weapons::Weapon,
 ) {
+    let root = pickup_physical(commands, position, weapon);
+    commands.entity(root).remove::<PendingPickup>();
+    club(commands, art, root);
+}
+#[derive(Component)]
+pub(crate) struct PendingPickup;
+pub(crate) fn attach_pickups(
+    mut commands: Commands,
+    art: Res<Art>,
+    pending: Query<Entity, With<PendingPickup>>,
+) {
+    for root in &pending {
+        club(&mut commands, &art, root);
+        commands.entity(root).remove::<PendingPickup>();
+    }
+}
+fn pickup_physical(
+    commands: &mut Commands,
+    position: Vec3,
+    weapon: rr_core::weapons::Weapon,
+) -> Entity {
     let root = commands
         .spawn((
             Name::new("Original club pickup"),
@@ -137,8 +158,10 @@ pub(crate) fn pickup_kind(
             Visibility::Visible,
         ))
         .id();
-    club(commands, art, root);
+    commands.entity(root).insert(PendingPickup);
+    root
 }
+
 fn supported(
     position: Vec3,
     fallback_y: f32,
@@ -167,7 +190,6 @@ fn supported(
 #[allow(clippy::too_many_arguments)]
 pub fn inventory(
     mut commands: Commands,
-    art: Res<Art>,
     rules: Res<WeaponRules>,
     race: Res<Race>,
     track: Res<crate::track::Track>,
@@ -195,9 +217,8 @@ pub fn inventory(
             .enumerate()
             {
                 let (p, _) = track.sample_route(0, distance, lane);
-                pickup_kind(
+                pickup_physical(
                     &mut commands,
-                    &art,
                     supported(p, track.terrain_height(p.x, p.z), &context),
                     rr_core::weapons::Weapon::ALL[index % 5],
                 );
@@ -240,9 +261,8 @@ pub fn inventory(
                 rider.strike = None;
             }
             if count < 12 {
-                pickup_kind(
+                pickup_physical(
                     &mut commands,
-                    &art,
                     supported(
                         t.translation,
                         track.terrain_height(t.translation.x, t.translation.z),
@@ -543,7 +563,7 @@ mod tests {
         app.add_systems(
             FixedUpdate,
             align
-                .after(crate::game::drive)
+                .after(crate::game::DriveSet::Complete)
                 .before(crate::combat::schedule),
         );
         let owner = app

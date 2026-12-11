@@ -1,0 +1,3665 @@
+{
+  "above_before_contact": false,
+  "capture_wait_render_frames": 1,
+  "captures": [
+    {
+      "entity": 4294915574,
+      "label": "initial",
+      "render": 31,
+      "tick": 147
+    },
+    {
+      "entity": 4294915463,
+      "label": "wasted",
+      "render": 32,
+      "tick": 148
+    },
+    {
+      "entity": 4294915411,
+      "label": "results",
+      "render": 88,
+      "tick": 204
+    },
+    {
+      "entity": 8589882741,
+      "label": "retry",
+      "render": 132,
+      "tick": 248
+    }
+  ],
+  "case": "Bike",
+  "descending_airborne_fixed_ticks": 0,
+  "error": null,
+  "expected_rig_parts": 16,
+  "final_retry_clean": true,
+  "finite": true,
+  "initial": {
+    "health": [
+      0.0,
+      100.0
+    ],
+    "label": "synthetic one-time initial condition; production outcome thereafter",
+    "position": [
+      21.910053253173828,
+      8.622062683105469,
+      -174.329833984375
+    ],
+    "real_waterline": null,
+    "rig_enabled": true,
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "max_actual_rig_parts": 16,
+  "natural_descent_before_contact": false,
+  "normal_results_seen": true,
+  "passed": true,
+  "post_retry_clean_checks": 30,
+  "preparation_query_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 2.450000049,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 147,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 2,
+    "requested_fixed_elapsed": 2.433333382,
+    "requested_sim_tick": 146
+  },
+  "real_keyboard_retry_render": 118,
+  "reset100_100_and_cleanup": true,
+  "retry_release": true,
+  "samples": [
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 148,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 149,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 150,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 151,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 152,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 153,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 154,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 155,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 156,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 157,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 158,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 159,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 160,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 161,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 162,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 163,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 164,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 165,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 166,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 167,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 168,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 169,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 170,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 171,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 172,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 173,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 174,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 175,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 176,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 177,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 178,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 179,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 180,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 181,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 182,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 183,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 184,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 185,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 186,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 187,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 188,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 189,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 190,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 191,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 192,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 193,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 194,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 195,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 196,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 197,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 198,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 199,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 200,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 201,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Racing",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 202,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 203,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 204,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 205,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 206,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 207,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 208,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 209,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 210,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 211,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 212,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 213,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 214,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 215,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 216,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 217,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 218,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 219,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 220,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 221,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 222,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 223,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 224,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 225,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 226,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 227,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 228,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 229,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 230,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 231,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 232,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 233,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 234,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 235,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 236,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 237,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 238,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 239,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 240,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 241,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 242,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 243,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 244,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 245,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        0.0,
+        96.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 16,
+      "phase": "Finished",
+      "position": [
+        21.910053253173828,
+        8.622062683105469,
+        -174.329833984375
+      ],
+      "stage": "Falling",
+      "tick": 246,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00045772548764944077,
+        0.007323607802391052
+      ],
+      "wasted": "Bike",
+      "wreck": 4294915560
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 247,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 248,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 249,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 250,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 251,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 252,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 253,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 254,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 255,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 256,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 257,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 258,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 259,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 260,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 261,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 262,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 263,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 264,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 265,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 266,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 267,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 268,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 269,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 270,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 271,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 272,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 273,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 274,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 275,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 276,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 277,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    },
+    {
+      "actual_water_contact": null,
+      "condition": [
+        100.0,
+        100.0
+      ],
+      "grounded": [
+        false,
+        false
+      ],
+      "parts": 0,
+      "phase": "Countdown",
+      "position": [
+        21.910053253173828,
+        8.622343063354492,
+        -174.329833984375
+      ],
+      "stage": "Riding",
+      "tick": 278,
+      "velocity": [
+        -0.0009154509752988815,
+        -0.00022886274382472038,
+        0.007323607802391052
+      ],
+      "wasted": null,
+      "wreck": null
+    }
+  ],
+  "screenshot_acknowledgements": [
+    {
+      "entity": 4294915463,
+      "height": 900,
+      "tick": 158,
+      "width": 1440
+    },
+    {
+      "entity": 4294915574,
+      "height": 900,
+      "tick": 158,
+      "width": 1440
+    },
+    {
+      "entity": 4294915411,
+      "height": 900,
+      "tick": 207,
+      "width": 1440
+    },
+    {
+      "entity": 8589882741,
+      "height": 900,
+      "tick": 251,
+      "width": 1440
+    }
+  ],
+  "splash_positions": [],
+  "terminal_actor_ids": [
+    4294915570,
+    4294915569,
+    4294915568,
+    4294915567,
+    4294915566,
+    4294915565,
+    4294915564,
+    4294915563,
+    4294915562,
+    4294915561,
+    4294915560,
+    4294915571,
+    4294915559,
+    4294915558,
+    4294915557,
+    4294915556,
+    4294915555
+  ],
+  "terminal_tick": 148,
+  "wasted_text_seen": true
+}

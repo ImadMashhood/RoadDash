@@ -1,0 +1,59 @@
+
+running 37 tests
+test vehicle::tests::a_low_sidewalk_step_is_supported_without_a_wipeout ... ok
+test vehicle::tests::abandoned_bike_keeps_the_selected_presets_dry_mass ... ok
+test vehicle::tests::a_held_turn_builds_steering_and_a_parked_bike_cannot_strafe ... ok
+test vehicle::tests::abandoned_motorcycle_tips_onto_its_side_after_knockoff ... ok
+test vehicle::tests::ai_backing_intent_uses_the_existing_reverse_adapter ... ok
+test vehicle::tests::analog_trigger_values_reach_the_chassis_force_model ... ok
+test vehicle::tests::assisted_adapter_can_back_up_without_nitro_or_finishing_the_race ... ok
+test vehicle::tests::assisted_reverse_can_leave_authored_hills_sand_shoulder ... ok
+test vehicle::tests::brake_backs_dynamic_bike_away_from_a_solid_wall_and_throttle_returns_forward ... ok
+test vehicle::tests::ai_routes_out_of_a_three_sided_trap_with_physical_motion ... ok
+test vehicle::tests::crossing_recycle_has_no_140_metre_kinematic_velocity ... ok
+test vehicle::tests::cross_traffic_contacts_trigger_a_wipeout_in_both_adapters ... ok
+test vehicle::tests::dynamic_bike_physically_traverses_a_solid_low_wreck ... ok
+test vehicle::tests::disabled_player_nitro_matches_normal_throttle_on_both_adapters ... ok
+preset0 speed 30.56738 grounded [true, true] height 0.0000019669533 rpm 5835.6133
+test vehicle::tests::dynamic_grid_can_launch_without_ai_sideswipe_or_melee_knockouts ... ok
+preset1 speed 31.01717 grounded [true, true] height 0.0000027418137 rpm 5923.098
+test vehicle::tests::dynamic_physics_matches_at_render_rates ... ok
+preset2 speed 31.201967 grounded [true, true] height 0.0000024437904 rpm 5958.863
+test vehicle::tests::dynamic_remount_does_not_reapply_precrash_momentum ... ok
+test vehicle::tests::dynamic_chassis_accelerates_and_brakes_with_two_supported_wheels ... ok
+test vehicle::tests::either_full_lean_arrives_within_six_tenths_and_straightens_without_input ... ok
+test vehicle::tests::handling_import_rejects_invalid_presets ... ok
+test vehicle::tests::herd_cattle_knock_fast_approaches_off_both_adapters ... ok
+test vehicle::tests::landing_on_an_upright_bike_wipes_out_the_descending_rider ... ok
+test vehicle::tests::finished_bikes_brake_to_a_solid_stop ... ok
+test vehicle::tests::low_speed_inverted_chassis_self_rights_without_inverted_wheel_lift ... ok
+test vehicle::tests::leaning_chassis_recovers_and_a_moving_bike_climbs_a_sidewalk_edge ... ok
+test vehicle::tests::neutral_assistance_never_magnets_a_stationary_bike_to_lane_zero ... ok
+test vehicle::tests::neutral_player_heading_is_not_pulled_back_to_the_road ... ok
+test vehicle::tests::mounted_bikes_jump_downed_bodies_without_horizontal_collision_loss ... ok
+test vehicle::tests::oncoming_120_against_60_transfers_60_into_the_wreck ... ok
+test vehicle::tests::remount_hands_off_at_live_wreck_not_old_chassis_or_road_height ... ok
+test vehicle::tests::queued_ai_physically_passes_a_stopped_car_without_escape_or_recovery ... ok
+Dynamic one_second_coast_from30=[26.823803, 26.823803, 26.823803, 26.823803, 23.864048]
+Assisted one_second_coast_from30=[25.999947, 25.999947, 25.999947, 25.999947, 22.962234]
+test vehicle::tests::sand_coasting_and_ai_traversal_use_live_shared_adapter_rules ... ok
+test vehicle::tests::reverse_heading_mirrors_keys_and_crosses_zero_in_both_adapters ... ok
+test vehicle::tests::stronger_full_lean_turns_both_directions_without_increasing_visual_bank ... ok
+surface=Asphalt adapter=Dynamic two_seconds=12.600 twenty_seconds=49.482
+test vehicle::tests::supported_bike_recovers_from_contact_yaw_without_changing_steering_bank ... ok
+test vehicle::tests::ten_minute_aggressive_turning_soak_and_numeric_benchmarks ... ignored, 600 simulated seconds; run explicitly for the Part 03 receipt
+surface=Dirt adapter=Dynamic two_seconds=12.576 twenty_seconds=49.482
+surface=Gravel adapter=Dynamic two_seconds=12.557 twenty_seconds=49.482
+surface=Grass adapter=Dynamic two_seconds=12.562 twenty_seconds=31.147
+surface=Sand adapter=Dynamic two_seconds=7.595 twenty_seconds=26.442
+Dynamic sand reverse after6s=-2.4799
+surface=Asphalt adapter=Assisted two_seconds=22.000 twenty_seconds=55.000
+surface=Dirt adapter=Assisted two_seconds=16.500 twenty_seconds=55.000
+surface=Gravel adapter=Assisted two_seconds=14.300 twenty_seconds=55.000
+surface=Grass adapter=Assisted two_seconds=14.960 twenty_seconds=32.000
+surface=Sand adapter=Assisted two_seconds=6.579 twenty_seconds=29.945
+Assisted sand reverse after6s=-2.4809
+test vehicle::tests::sand_penalty_compares_real_adapters_and_exits_without_velocity_clamps ... ok
+
+test result: ok. 36 passed; 0 failed; 1 ignored; 0 measured; 566 filtered out; finished in 24.47s
+

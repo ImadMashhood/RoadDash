@@ -1,0 +1,11 @@
+
+running 4 tests
+test reachable_preferred_is_preserved ... ok
+test actual_geometry_blocks_wall_crossing_and_preserves_open_segment ... ok
+counterexample: selected=[18.0, 0.0] empty route; alternative=[[0.0, 18.0]]; actual route callbacks=1370; independent preferred callbacks=1370
+test free_preferred_endpoint_can_hide_reachable_alternative ... ok
+original repeated NONE at actual 60Hz ticks=[181, 302, 423, 544]; same1attempt,2s retry and1024expansion limit
+test original_repeats_unreachable_preferred_across_real_retry_clock ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

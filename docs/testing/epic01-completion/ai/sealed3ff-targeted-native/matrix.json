@@ -1,0 +1,35 @@
+{
+  "matrix_contract_satisfied": true,
+  "source_commit": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+  "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+  "source_manifest_sha256": "06e7e86aeb747be3b5fde913f2fadab03082a0b2002f1eb7bd4f4d51412a5227",
+  "cases": [
+    {
+      "case": "sealed-escape-retry",
+      "raw_passed": true,
+      "raw_exit_code": 0,
+      "physical_guards_pass": true,
+      "contract_satisfied": true,
+      "unavailable_escape_seen": true,
+      "all_three_candidates_unavailable": true,
+      "snapshot_count": 6,
+      "runtime_errors": [],
+      "raw_report_sha256": "57ebfe67968828dbbb766d26ca87179b1a064df6a3b0a0e929639078b8362c75",
+      "raw_receipt_sha256": "1e767db1c7374b43c187aec4a4390087cb649dbe8d8bc8ceac0bf6d85ce165e7"
+    },
+    {
+      "case": "escape-retry",
+      "raw_passed": false,
+      "raw_exit_code": 1,
+      "physical_guards_pass": true,
+      "contract_satisfied": true,
+      "unavailable_escape_seen": false,
+      "all_three_candidates_unavailable": false,
+      "snapshot_count": 0,
+      "runtime_errors": [],
+      "raw_report_sha256": "a2e46c16c63703139ff06065a77c04445b80c796d068fe0995cc6e07349aef84",
+      "raw_receipt_sha256": "f79500bfe83cfacdceddb21323d287f15a2aeb3ee6996debe6b4a7a474a8223e"
+    }
+  ],
+  "limits": "Complementary synthetic verification cases: original open-rear scene supplies contact-free progress; additional rear closure supplies all-three-goals unavailable ordinary-hold then resume coverage. Original raw passed=false and exit1 are preserved. No exact missing historical replay, full-course, performance, human-feel or recovery reliability claim."
+}

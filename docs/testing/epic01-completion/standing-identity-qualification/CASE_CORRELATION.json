@@ -1,0 +1,618 @@
+{
+  "identity-baseline": {
+    "source_manifest_sha256": "c11009cb99b7ec84a827fe814cc7771254cc728576c8b0d11366f5caa1ec8928",
+    "binary_sha256": "6ec6dbb1f3bb916e0784bbc180e17eb36977a38651bafc4c076621eac44be245",
+    "native_exit_code": 0,
+    "native_completed": true,
+    "foreign_count": 0,
+    "expected_physical_parts": {
+      "horse": 10,
+      "cowboy": 11
+    },
+    "real_contact_tick": 158,
+    "knockdown_tick": 159,
+    "natural_restoration_tick": 1240,
+    "standing_precontact_records": [
+      {
+        "tick": 151,
+        "main_frame": 152,
+        "extract_sequence": 152,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 152,
+        "main_frame": 153,
+        "extract_sequence": 153,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 153,
+        "main_frame": 154,
+        "extract_sequence": 154,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 154,
+        "main_frame": 155,
+        "extract_sequence": 155,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 155,
+        "main_frame": 156,
+        "extract_sequence": 156,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 156,
+        "main_frame": 157,
+        "extract_sequence": 157,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 157,
+        "main_frame": 158,
+        "extract_sequence": 158,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 158,
+        "main_frame": 159,
+        "extract_sequence": 159,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      }
+    ],
+    "first_fall": {
+      "tick": 159,
+      "main_frame": 160,
+      "extract_sequence": 160,
+      "camera_main_entity": 4294951945,
+      "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "nine_main_entities": [
+        8589885787,
+        8589885788,
+        8589885789,
+        8589885790,
+        8589885791,
+        8589885792,
+        8589885793,
+        8589885794,
+        8589885795
+      ],
+      "pipelines_per_skin": [
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ]
+      ],
+      "all_prepared_mesh_material_allocated": true,
+      "all_cpu_bounds_complete": true
+    },
+    "exact_same_ready_primary_pipeline": true,
+    "images": [
+      {
+        "file": "identity-baseline/images/00-pre-contact.png",
+        "sha256": "9326fa1c9240c6851c2b0b3a154e953668122fc98d4e335275b45c23132ef7d0",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "pre-contact",
+        "request_tick": 144,
+        "ack_tick": 146
+      },
+      {
+        "file": "identity-baseline/images/01-separated-physical-bodies.png",
+        "sha256": "247640ef89c33727d7374da3f10d4fa1db1b3cfacc5ba702df144fa28bac9756",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "separated-physical-bodies",
+        "request_tick": 159,
+        "ack_tick": 161
+      },
+      {
+        "file": "identity-baseline/images/02-rider-recovered.png",
+        "sha256": "fc4ca204e3a6dabe5c929eb063847106bc46106cfb37280b9c60af659ca876f1",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "rider-recovered",
+        "request_tick": 449,
+        "ack_tick": 451
+      },
+      {
+        "file": "identity-baseline/images/03-natural-animal-restoration.png",
+        "sha256": "5dcccf3ab14b0209012993031c9089e0890386b4d1c28887f1b55912e0634589",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "natural-animal-restoration",
+        "request_tick": 1240,
+        "ack_tick": 1242
+      }
+    ],
+    "drops": {
+      "main_dropped": 0,
+      "render_dropped": 0,
+      "main_prelude_older_rows_dropped": 7,
+      "render_prelude_older_rows_dropped": 7
+    }
+  },
+  "identity-default": {
+    "source_manifest_sha256": "c11009cb99b7ec84a827fe814cc7771254cc728576c8b0d11366f5caa1ec8928",
+    "binary_sha256": "6ec6dbb1f3bb916e0784bbc180e17eb36977a38651bafc4c076621eac44be245",
+    "native_exit_code": 0,
+    "native_completed": true,
+    "foreign_count": 0,
+    "expected_physical_parts": {
+      "horse": 10,
+      "cowboy": 16
+    },
+    "real_contact_tick": 174,
+    "knockdown_tick": 175,
+    "natural_restoration_tick": 1256,
+    "standing_precontact_records": [
+      {
+        "tick": 167,
+        "main_frame": 168,
+        "extract_sequence": 168,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 168,
+        "main_frame": 169,
+        "extract_sequence": 169,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 169,
+        "main_frame": 170,
+        "extract_sequence": 170,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 170,
+        "main_frame": 171,
+        "extract_sequence": 171,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 171,
+        "main_frame": 172,
+        "extract_sequence": 172,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 172,
+        "main_frame": 173,
+        "extract_sequence": 173,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 173,
+        "main_frame": 174,
+        "extract_sequence": 174,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      },
+      {
+        "tick": 174,
+        "main_frame": 175,
+        "extract_sequence": 175,
+        "camera_main_entity": 4294951945,
+        "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+        "pipelines": [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        "standing_skinned": true
+      }
+    ],
+    "first_fall": {
+      "tick": 175,
+      "main_frame": 176,
+      "extract_sequence": 176,
+      "camera_main_entity": 4294951945,
+      "camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "nine_main_entities": [
+        8589885790,
+        8589885791,
+        8589885792,
+        8589885793,
+        8589885794,
+        8589885795,
+        8589885796,
+        8589885797,
+        8589885798
+      ],
+      "pipelines_per_skin": [
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ],
+        [
+          {
+            "pipeline_id": "CachedRenderPipelineId(68)",
+            "pipeline_object_available": true,
+            "pipeline_state": "Ok",
+            "view": "RetainedViewEntity { main_entity: MainEntity(15350v0), auxiliary_entity: None, subview_index: 0 }",
+            "view_main_entity": 4294951945
+          }
+        ]
+      ],
+      "all_prepared_mesh_material_allocated": true,
+      "all_cpu_bounds_complete": true
+    },
+    "exact_same_ready_primary_pipeline": true,
+    "images": [
+      {
+        "file": "identity-default/images/00-pre-contact.png",
+        "sha256": "b64072b13cc27f377dde235c8c6b4d298cc21f3b69be71aa8c8e2cc2c3014278",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "pre-contact",
+        "request_tick": 160,
+        "ack_tick": 162
+      },
+      {
+        "file": "identity-default/images/01-separated-physical-bodies.png",
+        "sha256": "01de9ef44b02233f5ad7d6a92502dcd1c9387df70a2c1fe3362be0a63800755d",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "separated-physical-bodies",
+        "request_tick": 175,
+        "ack_tick": 177
+      },
+      {
+        "file": "identity-default/images/02-rider-recovered.png",
+        "sha256": "9641fb2c819ff0209c004d5e72f85320c8c6445a813d2e409719e374fffff01f",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "rider-recovered",
+        "request_tick": 405,
+        "ack_tick": 407
+      },
+      {
+        "file": "identity-default/images/03-natural-animal-restoration.png",
+        "sha256": "2ad383191ab4fef500835e1191f13d1c4ff8135003b2e28c7ca372630db67c69",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "natural-animal-restoration",
+        "request_tick": 1256,
+        "ack_tick": 1258
+      }
+    ],
+    "drops": {
+      "main_dropped": 0,
+      "render_dropped": 0,
+      "main_prelude_older_rows_dropped": 7,
+      "render_prelude_older_rows_dropped": 7
+    }
+  }
+}

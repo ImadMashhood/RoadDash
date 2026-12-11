@@ -1,0 +1,9 @@
+# Private candidate02 — documented directional MOVEMENT mode only
+
+Before first compiler/test: preserve candidate01 and reason-only diagnostic as failed immutable evidence. Candidate02 independently copies candidate01 and changes ONLY movement casts (linear ShapeCastOptions.stop_at_penetration and nonlinear argument) true→false, using installed API directional initial-contact handling; support-placement casts remain true. Separate patch records unused owner→_owner. No query/trajectory math, tolerance, target distance, range, collider, offset, .35 rule, controls, forces, rig, hop/bridge/contact routing or new state/observer changes. See exact installed primary source paths/hashes/line ranges in INSTALLED_API_CONTRACT.json. Earlier Ground hit is NOT labeled a proven falsepositive.
+
+Staged once-only fail-fast: unchanged revision03 single-tick test; same10740 Assisted360 with already qualified actual fullbody initial footing; corrected same10740 Dynamic360. New output directories; raw exit and all assertions preserved. No native/GPU and no main promotion. If any fails, retain and STOP before other controls or tweaks.
+
+Only if all3GREEN: run mandatory original sand/entry/exit/AI/reverse, wall/lowprop/downed-hop, queue/trap, bridge/fall and recovery/model controls. Actual roof-underpass positive and actor/ownwreck/steep-step/missing support negatives still required before promotion. Do not infer them from these first3 tests. No true uphill reverse or human-feel closure from downhill10740 back-out; negative-site selection remains separately predeclared/unrun.
+
+All ROOT canonical/vendor/crate/assets fences and original candidate snapshots checked; source copies are isolated and compiled on exclusively granted ROOT target. Source/binary/actual feature/profile receipts recorded; main target requires source+crate mtime refresh on return. Functional CPU qualification, no performance/timing claim.

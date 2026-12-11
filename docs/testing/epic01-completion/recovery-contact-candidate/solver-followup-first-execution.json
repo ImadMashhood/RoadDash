@@ -1,0 +1,23 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "road-dash",
+    "--lib",
+    "recovery::standup::tests::",
+    "--",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "result": "34 passed;1 failed",
+  "only_failure": "current_solver_cannot_certify_wrong_owner_or_current_own_wreck_support",
+  "original17_and_archived5_pass": true,
+  "dynamic_solver_support_study_pass": true,
+  "initial_compile_errors": "two generic type inferences fixed explicitly without policy/assertion changes",
+  "failed_negative_premise_under_investigation": true,
+  "promotion_claim": false,
+  "test_source_sha256": "229eac71198bbda2b405cc4b444b3ced6e6803982bba85760f233bb20264af79"
+}

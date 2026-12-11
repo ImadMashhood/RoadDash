@@ -1,0 +1,27 @@
+{
+  "adr": "ADR233",
+  "package": "bevy_rapier3d",
+  "version": "0.37.0",
+  "archive_sha256": "549d1806101690b7b3076189dfaa6e2aec392d601dfea3249c6c18fb1105dafa",
+  "source_vcs": "475caa3ff4646fd9a796b67d14116256f4962bc7 (upstream archive records dirty=true)",
+  "license": "Apache-2.0; original source notices and vendored LICENSE retained",
+  "modified_file": "src/plugin/plugin.rs",
+  "before_sha256": "c57daf2d2221bb3708e930326bf4e8d7e3ed5166b5f097808a874ffee15f5205",
+  "after_sha256": "24dedf2a2316d442aaa2a73f24bffe85145378de0824a4654ca6e960670e8265",
+  "change": "Invoke existing public Bevy mark_dirty_trees API before manual sync_simple_transforms/propagate_parent_transforms, after KCC writes Transform. No Bevy implementation copied.",
+  "new_regression": "runtime::physics_tests::idle_and_animated_children_preserve_immediate_fixed_kcc_writeback",
+  "before_execution": "same new regression compiled independently against matched existing old Bevy/Rapier artifacts; fails idle-child tick0, effective.x=.1 while root.x remains0; bare case passes",
+  "before_artifacts": {
+    "bevy": "libbevy-ce661f5e5f6f41f1.rlib",
+    "bevy_rapier3d": "libbevy_rapier3d-6763bf8d61123920.rlib"
+  },
+  "after_execution": {
+    "artifact": "target/debug/deps/road_dash-89d3f9659bd90ae0",
+    "kcc_regression": "1passed; no assertion/tolerance change",
+    "models": "13passed including full recovery timing and both180tick zero-error trajectories",
+    "headless_authority": "1passed, both rigs actual startup/inventory/crash/recovery withoutArt",
+    "recovery": "23passed",
+    "static_parity": "1passed,240/240bit-identical rotations",
+    "logs": "../logs/actor-*.txt and local after.txt/static-parity.txt"
+  }
+}

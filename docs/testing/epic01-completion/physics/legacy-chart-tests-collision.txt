@@ -1,0 +1,41 @@
+
+running 16 tests
+test collision_tests::crash_envelope_dissipates_solver_energy_and_reverse_com_without_launching ... ok
+RIDE_OVER wreck=true: rise=1.261155, target_displacement=0.932464
+test collision_tests::detached_body_contacts_never_script_a_new_mounted_wipeout ... ok
+test collision_tests::downed_contact_lift_uses_pre_solver_relative_motion_for_both_bodies ... ok
+RIDE_OVER wreck=false: rise=1.261155, target_displacement=0.932464
+test collision_tests::actual_dynamic_wreck_contacts_hop_and_move_the_target_without_ejection ... ok
+test collision_tests::live_pedestrians_crash_bikes_while_runners_and_wrecks_keep_ride_over ... ok
+test collision_tests::downed_margin_catches_near_miss_but_not_remote_or_own_bodies ... ok
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=0 solid_height_m=1.2 max_torso_height_m=1.5108 max_torso_pitch_rad=1.3954 cleared_front_above_roof=false duration_ticks=180
+test collision_tests::neutral_mounted_heading_ignores_repeated_contact_spin_at_each_render_rate ... ok
+test collision_tests::parking_speed_vehicle_contacts_never_trigger_scripted_wipeouts ... ok
+COLLISION_ENTRY id=0 direction=-1 rider_kmh=120 car_kmh=40 retained_kmh=80 bodies=12
+COLLISION_ENTRY id=0 direction=1 rider_kmh=120 car_kmh=40 retained_kmh=80 bodies=12
+COLLISION_ENTRY id=1 direction=-1 rider_kmh=120 car_kmh=40 retained_kmh=80 bodies=12
+COLLISION_ENTRY id=1 direction=1 rider_kmh=120 car_kmh=40 retained_kmh=80 bodies=12
+test collision_tests::player_and_ai_use_80_kmh_entry_for_both_120_40_car_directions ... ok
+REAL_CAR_TRAJECTORY direction=-1 forward_travel_8_ticks_m=3.6828797
+REAL_CAR_TRAJECTORY direction=1 forward_travel_8_ticks_m=2.5352972
+test collision_tests::real_rear_and_oncoming_car_contacts_detach_without_reverse_rider_travel ... ok
+test collision_tests::rear_contact_threshold_and_mass_weighted_push_do_not_add_vertical_speed ... ok
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=60 solid_height_m=1.2 max_torso_height_m=1.5311 max_torso_pitch_rad=1.5136 cleared_front_above_roof=false duration_ticks=180
+test collision_tests::rear_knockoffs_work_without_hops_in_both_entity_orders_and_preserve_head_on_crashes ... ok
+test collision_tests::solid_contacts_interrupt_both_stagger_phases_without_launch_or_baseline_change ... ok
+test collision_tests::static_wall_uses_normal_closing_speed_instead_of_touch_or_total_speed ... ok
+test collision_tests::vehicle_observations_preserve_both_world_velocities_and_collider_heights ... ok
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=-60 solid_height_m=1.2 max_torso_height_m=1.5316 max_torso_pitch_rad=0.7774 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=0 solid_height_m=2.5 max_torso_height_m=1.5108 max_torso_pitch_rad=1.5266 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=60 solid_height_m=2.5 max_torso_height_m=1.5344 max_torso_pitch_rad=1.5103 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=false rider_kmh=100 car_kmh=-60 solid_height_m=2.5 max_torso_height_m=1.5316 max_torso_pitch_rad=1.2319 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=0 solid_height_m=1.2 max_torso_height_m=3.9668 max_torso_pitch_rad=1.5167 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=60 solid_height_m=1.2 max_torso_height_m=1.4579 max_torso_pitch_rad=1.5125 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=-60 solid_height_m=1.2 max_torso_height_m=1.7076 max_torso_pitch_rad=1.4703 cleared_front_above_roof=true duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=0 solid_height_m=2.5 max_torso_height_m=1.5109 max_torso_pitch_rad=0.1024 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=60 solid_height_m=2.5 max_torso_height_m=1.4579 max_torso_pitch_rad=1.5173 cleared_front_above_roof=false duration_ticks=180
+CAR_HEIGHT_TRAJECTORY active=true rider_kmh=100 car_kmh=-60 solid_height_m=2.5 max_torso_height_m=1.6520 max_torso_pitch_rad=1.5221 cleared_front_above_roof=false duration_ticks=180
+test collision_tests::measured_solid_car_height_trajectories_keep_passive_control_and_finite_recovery ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 587 filtered out; finished in 5.06s
+

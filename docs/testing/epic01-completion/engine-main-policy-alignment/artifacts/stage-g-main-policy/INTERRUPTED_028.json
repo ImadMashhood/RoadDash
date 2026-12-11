@@ -1,0 +1,43 @@
+{
+  "classification": "external/unknown SIGTERM interruption, not compiler outcome",
+  "actual_wrapper_signal_receipts": [
+    {
+      "number": 15,
+      "name": "SIGTERM",
+      "observed_utc": "2026-12-04T14:18:53.349151+00:00",
+      "sender_unknown": true,
+      "forwarded_to_owned_group": true
+    }
+  ],
+  "actual_Cargo_exit": -15,
+  "cargo_owned_before_exec": {
+    "pid": 3367787,
+    "uid": 1000,
+    "pgrp": 3367787,
+    "session": 3367787,
+    "start_ticks": 60634532,
+    "recorded_utc": "2026-12-04T14:17:44.661387+00:00",
+    "phase": "BEFOREos.execvpe Cargo",
+    "command": [
+      "cargo",
+      "+1.97.1",
+      "build",
+      "--locked",
+      "--release",
+      "--bin",
+      "road-dash",
+      "--jobs",
+      "1"
+    ],
+    "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy",
+    "owner_token_sha256": "b4c3d3cb0d5fd7a059c12a51a1ae0bf62000c9e418de8c137821e4c7630e9d97"
+  },
+  "recorded_start_utc": "2026-12-04T14:17:44.592684+00:00",
+  "finished_utc": "2026-12-04T14:18:59.468695+00:00",
+  "observed_wall_seconds": 68.7442825930193,
+  "post_source_sha256": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "source_unchanged": true,
+  "owned_group_members_now": [],
+  "sender_or_timeout_cause": "UNKNOWN; no Root attribution or TTL assertion",
+  "autoretry_started": false
+}

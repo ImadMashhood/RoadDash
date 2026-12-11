@@ -1,0 +1,835 @@
+{
+  "date": "2026-12-02",
+  "canonical_source": "README.md",
+  "epic": "https://github.com/ImadMashhood/RoadDash/issues/198",
+  "method": "Read-only source/acceptance/evidence inspection plus exact assignment/ID/link validation. Historical reports and peer focused results are attributed, not rerun by this audit. Parent owns final integrated strict/native checks.",
+  "counts": {
+    "epic_requirements": 81,
+    "separate_blockers": 2,
+    "workstreams": 5,
+    "completed_by_this_audit": 0
+  },
+  "requirements": [
+    {
+      "id": "HILLS-ESCAPE-RETRY-01",
+      "category": "native-evidence",
+      "observed": "Unavailable route already yields normal planning; core escape regression exists.",
+      "remaining": "Replay the reported queued racer in native gameplay and verify resumption when traffic clears.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-slope-infill/REPORT.md",
+        "docs/testing/hills-contact-and-scenery/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "HILLS-VERGE-ESCAPE-01",
+      "category": "native-evidence",
+      "observed": "Paved Hills escape goal and authored 831.19 m fixture exist.",
+      "remaining": "Replay Diamond's reported off-carriageway stop with solid world geometry.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-herd-verge-tuning/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-SHARED-SCAN-01",
+      "category": "performance",
+      "observed": "Shared per-tick discovery and conservative exact sweeps exist.",
+      "remaining": "Record final-source matched scan/cast cost and physical/native queue safety; full-course timing remains open.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/shared-rival-obstacles/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-HARD-01",
+      "category": "human",
+      "observed": "Medium preference migration and 175 km/h Hard drive policy exist.",
+      "remaining": "Matched human finishes must establish a competitive Hard field and bounded corner safety.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hard-ai-combat/REPORT.md",
+        "docs/testing/race-performance-hard-world/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-METRO-01",
+      "category": "native-evidence",
+      "observed": "Shared modern-map policy and two-car physical fixtures exist.",
+      "remaining": "Final-source split-aware race/recovery, full-course difficulty/combat/performance; old driver blockage is historical, not proof today.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/metropolis-race-flow/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-ENGAGE-01",
+      "category": "human",
+      "observed": "Nearby target retention corrected in this pass; real contact-time fixtures exist.",
+      "remaining": "Final-tree physical catch-up and ordinary native confirmed-contact counts plus human fight balance.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/rival-pace-combat/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RACE-03",
+      "category": "human",
+      "observed": "Safe shared drive/launch policy exists without position rubber band.",
+      "remaining": "Human full-course lead-pack catchability and grid safety evidence.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RACE-04",
+      "category": "superseded",
+      "observed": "Full-throttle launch persists; the historical 155 km/h ceiling is explicitly superseded by bike-class pace.",
+      "remaining": "Retain history and validate current safe launch/full-race policy; do not restore the rejected ceiling.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-COMBAT-02",
+      "category": "human",
+      "observed": "Five persistent fighters, retaliation and physical hit validation exist; target retention corrected here.",
+      "remaining": "Ordinary-map confirmed contact frequency, full-race queue balance and user difficulty approval.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hard-ai-combat/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-09",
+      "category": "human",
+      "observed": "Free drivable-line selection and local incident planning have physical/bounded native evidence.",
+      "remaining": "All-map full-race progress, clearance, quiet cost and human lane behavior review.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-10",
+      "category": "superseded",
+      "observed": "Role-free historical proposal is superseded by the later RFU-COMBAT-02 five-fighter policy.",
+      "remaining": "Annotate the supersession while preserving ID/history; assess current policy rather than implementing contradictory roles.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-11",
+      "category": "superseded",
+      "observed": "Historical universal 50/50 incident response is superseded by nonfighter retaliation in RFU-COMBAT-02.",
+      "remaining": "Preserve incident/replay requirements and history; validate current deterministic response/full-race balance.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-01",
+      "category": "native-evidence",
+      "observed": "Passing/escape fixtures and limited station-3040 native improvement exist.",
+      "remaining": "Remaining multi-rider stops, all-map native progress and quiet planner cost are unresolved.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue26-racer-ai/REPORT.md",
+        "docs/testing/issue26-racer-ai/native-queue-3040-after/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-02",
+      "category": "native-evidence",
+      "observed": "Opposite-lane outbound/return clearance is implemented and physically tested.",
+      "remaining": "Full-route oncoming/rear merge clearance and remaining native queues need replay evidence.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue26-racer-ai/REPORT.md",
+        "docs/testing/issue26-racer-ai/native-queue-3040-after/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-06",
+      "category": "native-evidence",
+      "observed": "Queue/retaliation safeguards and physical scenarios exist.",
+      "remaining": "Demonstrate progress in passable native multi-rider queues while preserving legitimate sealed-corridor yielding.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue26-racer-ai/REPORT.md",
+        "docs/testing/issue26-racer-ai/native-queue-3040-after/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-AI-08",
+      "category": "performance",
+      "observed": "Decision/survey receipts and deterministic rule/physical fixtures exist.",
+      "remaining": "Final-source full-race receipts and measured quiet cost, not opening-only samples.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue26-racer-ai/REPORT.md",
+        "docs/testing/issue26-racer-ai/native-queue-3040-after/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-QUEUE-02",
+      "category": "human",
+      "observed": "Committed passing and four-rider physical regressions exist.",
+      "remaining": "Dedicated rendered multi-rider queue observation and human balance review.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/traffic-stall/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "CAST-AI-01",
+      "category": "human",
+      "observed": "Stable cast IDs, names, loadouts and reverse/escape fixtures exist.",
+      "remaining": "Native full-race dossier/behavior correspondence and human balance.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-NORMAL-01",
+      "category": "human",
+      "observed": "Medium/Hard settings and bounded race fixtures exist.",
+      "remaining": "Reproducible remount gain and practical full-course human comeback.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/normal-impact-audio/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "AI-11",
+      "category": "superseded",
+      "observed": "Historical role-free wording conflicts with the later five-fighter policy.",
+      "remaining": "Keep full-race threat/recovery/difficulty acceptance; annotate current RFU-COMBAT-02 ownership without deleting history.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RACE-HEALTH-01",
+      "category": "human",
+      "observed": "Independent condition, river water contact, splash and wasted outcome are implemented.",
+      "remaining": "Native outcome/readability review and retry/award integrity under real races.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-race-outcomes/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "FEEL-DOWNED-01",
+      "category": "human",
+      "observed": "Swept ride-over margins, cooldown/audio and bounded hop policy exist.",
+      "remaining": "Native contact/playtest acceptance and preserved horizontal-speed/recovery controls.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/menu-combat-polish/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-SURF-01",
+      "category": "human",
+      "observed": "Both-adapter matched flat-grade sand slowdown evidence exists.",
+      "remaining": "Human authored-terrain feel and wider hardware/performance acceptance.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/sand-speed/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-SURF-02",
+      "category": "human",
+      "observed": "Authored sand/road precedence and branch-aware classification exist.",
+      "remaining": "Human terrain/road-edge review; do not classify by rendered texture pixels.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/sand-speed/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-SURF-03",
+      "category": "human",
+      "observed": "Entry/exit/reverse and AI traversal fixtures exist.",
+      "remaining": "Steep-uphill parked reverse and human predictable recovery/feel.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/sand-speed/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "FOOT-SPAWN-01",
+      "category": "implementation",
+      "observed": "Production get-up still lacks the requested complete collision-clear origin policy.",
+      "remaining": "Reproduce genuine invalid placement; implement bounded validation/search retaining roof/car support and explicit deep-invalid handling.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/roads-walkability/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "CRASHREF-004",
+      "category": "implementation",
+      "observed": "Pinned comparison and bounded original/current fixtures exist.",
+      "remaining": "Complete caller/condition/reciprocal-contact tables and original-vs-modern bounce/drag trajectories with user comparison.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/research/ORIGINAL_CRASH_CALCULATIONS.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "V2-01-005",
+      "category": "implementation",
+      "observed": "Measured contact classification/height/velocity and solid-car trajectory fixture exist.",
+      "remaining": "Contact-driven energy-bounded nose-down/vault across car profiles, whole-body clearance, angular/recovery traces and approval.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "V2-01-006",
+      "category": "human",
+      "observed": "Swerve/countersteer/release and both-phase solid interruption exist.",
+      "remaining": "Full obstacle/terrain/multi-rider trajectory matrix and recorded gameplay approval.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/part01-runtime/README.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "V2-01-007",
+      "category": "implementation",
+      "observed": "Reference observations and passive controls exist; bodyless support observation corrected here.",
+      "remaining": "Finish original calibration and justified before/after bounded-change evaluation; preserve passive control.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P06-006",
+      "category": "implementation",
+      "observed": "Condition/contact/recovery rules are partially implemented.",
+      "remaining": "Complete independent stamina/balance/police/bad-landing thresholds and authoritative single CrashStarted contract.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "CROSS-IMPACT-01",
+      "category": "human",
+      "observed": "Solid actor and species ragdolls exist; child contact ownership/whole-body disable corrected here.",
+      "remaining": "Final domain/both-adapter/native regression plus full-course contact/cleanup/balance review.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/crossing-impacts-combat/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-NPC-02",
+      "category": "human",
+      "observed": "Physical/swept pedestrian hit path and near-miss fixtures exist.",
+      "remaining": "Native drive-through coverage at speed and one-knockdown-per-hit/readability review.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-SKY-05",
+      "category": "performance",
+      "observed": "Spatial cloud material and expanded Hills banks exist.",
+      "remaining": "Three-map moving-camera route coverage and matched release GPU/frame budget.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-cloud-field/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-HILLS-02",
+      "category": "human",
+      "observed": "Imported city street furnishing/walkers and support reservations exist.",
+      "remaining": "Native full street traversal, crossing/access review and current density acceptance.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-HILLS-03",
+      "category": "human",
+      "observed": "Authored grounded mounted crossings and collision fixtures exist.",
+      "remaining": "Native town crossing visibility, frontage clearance and paired recovery review.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-MOUNT-01",
+      "category": "human",
+      "observed": "Hoof support and cattle gait drivers exist; offline recovery phase corrected here.",
+      "remaining": "Close native hoof/terrain and four-beat motion review across complete patrols.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/feedback-animals/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-MOUNT-02",
+      "category": "human",
+      "observed": "Separate quadruped/cowboy ragdolls and cleanup exist; child ownership/disable corrected here.",
+      "remaining": "Native close-impact, pair restoration, cleanup and unchanged rider recovery review.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/feedback-animals/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-MOUNT-03",
+      "category": "human",
+      "observed": "Reserved later-desert mounted patrol sites exist.",
+      "remaining": "Later-course native grounded motion, clearance and full-course art acceptance.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/feedback-animals/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-WILD-06",
+      "category": "performance",
+      "observed": "Visible solid authored herd crossings and baked paths exist.",
+      "remaining": "Native encounters, contacts, paired recovery and matched full-route cost.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RIVER-02",
+      "category": "human",
+      "observed": "Raised bank-intersecting river uses resident canyon geometry.",
+      "remaining": "Native bridge/under-bridge views confirming water height and no hidden fall support.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-GROUND-01",
+      "category": "performance",
+      "observed": "Visual-only bounded grass batches and denser near presentation exist.",
+      "remaining": "Native near/far path readability and matched release frame cost on both modern maps.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-GROUND-02",
+      "category": "performance",
+      "observed": "Authored sand palette, dust pool and restrained alpha/fades exist.",
+      "remaining": "Temporal native dust onset/pavement exclusion and matched frame cost.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-GROUND-03",
+      "category": "performance",
+      "observed": "Procedural fine terrain detail and local-palette fixed-footprint dust exist.",
+      "remaining": "Temporal western/desert acceptance and matched final-source frame cost.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-HILLS-04",
+      "category": "human",
+      "observed": "Later-course dressing, landmarks and encounters have implementation/evidence.",
+      "remaining": "Full-course station survey and human pacing review with matched release cost.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-HILLS-05",
+      "category": "human",
+      "observed": "Deterministic alternating Hills-city walker density policy exists.",
+      "remaining": "Native street traversal/full-course balance; clarify visible spawn distance through review.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-TRAFFIC-03",
+      "category": "human",
+      "observed": "Same-direction ordinary/heavy vehicle encounters and pass policy exist.",
+      "remaining": "Native full-fleet overtakes, collision clearance and road-risk balance.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-HILLS-06",
+      "category": "human",
+      "observed": "Six ordinary moving opening-city cars have stable integrated identities.",
+      "remaining": "Native opening activity, race risk and matched Hills cost.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RAIL-01",
+      "category": "human",
+      "observed": "Road-relative rails and grounded support tests/native functional evidence exist.",
+      "remaining": "Full-course close-view human acceptance and broad hardware/performance.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/guardrails/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RAIL-02",
+      "category": "human",
+      "observed": "Practical openings have bidirectional body sweep/controller-return evidence.",
+      "remaining": "Full-course native traversal and human acceptance without exceptional rescue.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/guardrails/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RACE-TIMING-LINES-01",
+      "category": "native-evidence",
+      "observed": "Timing planes/decoration, Valley controller finish, Hills both-route gates and solid finisher rear-contact fixtures exist.",
+      "remaining": "Final native forward-start-to-finish/run-out matrix for every built-in point-to-point map and both valid routes.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-race-polish-and-planning/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "PERF-START-01",
+      "category": "performance",
+      "observed": "Per-tick query reuse, asset/scene readiness and settle window exist.",
+      "remaining": "Sustained source-matched cache controls with authoritative-state agreement; later historical trajectories diverged.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/hills-weaving-startup/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-ENGINE-01",
+      "category": "platform",
+      "observed": "Exact manifest/lock/toolchain and native audio backend pins exist.",
+      "remaining": "Successful current Linux/Windows locked feature matrix and CI receipts.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-ENGINE-02",
+      "category": "implementation",
+      "observed": "Migrated runtime exists; bodyless/fixed-child support observation corrected here.",
+      "remaining": "Resolve #68/#83 unchanged bounds plus final all-map/LOD/native parity and recovery gates.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-ENGINE-03",
+      "category": "performance",
+      "observed": "Engine candidate and frozen comparison reports exist.",
+      "remaining": "Matched old/new final-source cold load, warm CPU/GPU frames, visual parity and no material regression.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-RENDER-01",
+      "category": "performance",
+      "observed": "Camera overlap policy is presentation-only with distance regression.",
+      "remaining": "Moving rear-grid/follower native visibility and measured render budget.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "ARCH-001",
+      "category": "implementation",
+      "observed": "Real pure core/content crates, adapter modules and host authority exist.",
+      "remaining": "Complete client/sim/physics/server/content/tools responsibility separation and authoritative hit/result contracts.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "ARCH-002",
+      "category": "implementation",
+      "observed": "Validated ContentId, versioned catalogs/profiles and migration protection exist.",
+      "remaining": "Complete all bike/rider/weapon/track/physics/cosmetic identity coverage and protocol/save migration contract.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "ARCH-003",
+      "category": "implementation",
+      "observed": "Subsystem-specific intent/outcome paths exist.",
+      "remaining": "Implement shared tick/ID AttackIntent/AttackResolved/CrashStarted/RecoveryCompleted/RaceFinished/PoliceBusted single-result contracts.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "ARCH-007",
+      "category": "implementation",
+      "observed": "60 Hz controls, pre-fixed capture, visual interpolation and staggered planning exist.",
+      "remaining": "Complete 5–15 Hz perception/cadence coverage and explicit adapter-observed authoritative event contract.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-003",
+      "category": "implementation",
+      "observed": "Subsystem plugins and pure crates are real; game.rs still shares several responsibilities.",
+      "remaining": "Finish client/server/vehicle/combat/race/AI/content/network/tools responsibility separation.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-004",
+      "category": "implementation",
+      "observed": "Pure domain rules and typed content already avoid Bevy/Rapier.",
+      "remaining": "Complete adapter/presentation/subsystem isolation and authoritative server boundary.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-006",
+      "category": "implementation",
+      "observed": "Contexts, stable IDs/schema and edge buffering exist; modal interaction corrected here.",
+      "remaining": "Complete authoritative intent/event/catalog integration across all outcomes.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-007",
+      "category": "implementation",
+      "observed": "offline/devtools/debug_physics/parallel feature choices exist.",
+      "remaining": "Implement real netplay compile boundary and reproducible quality modes; empty feature labels are insufficient.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-009",
+      "category": "platform",
+      "observed": "Ubuntu/Windows checks/content/license audit jobs are configured.",
+      "remaining": "Successful current remote Windows build and workspace/audit matrix; migration acceptance remains separate.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-PERF-01",
+      "category": "performance",
+      "observed": "Historical cold-asset/warm loading and exact Hills projection gains are recorded.",
+      "remaining": "Final combined-source cold-boot/presentation readiness, repeated stage timings, recovery and broader hardware.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue25-projection/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "RFU-PERF-04",
+      "category": "performance",
+      "observed": "Measured exact spatial pruning and conservative culling exist.",
+      "remaining": "Evaluate remaining bake/cache/stream/instance options against actual bottlenecks and long-route collision/streaming controls.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/issue25-projection/REPORT.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "V2-01-008",
+      "category": "exit-gate",
+      "observed": "Scoped automated corrections and native fixture reports exist.",
+      "remaining": "Resolve physical blockers and vault/swerve criteria; explicit retained-feel/user acceptance before next major part.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RIGHTS-006",
+      "category": "platform",
+      "observed": "Workspace/CI/debug metrics and historical Fedora native scene receipts exist.",
+      "remaining": "Current native/platform/session acceptance; architecture/CI/hardware gates are not closed by configuration.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RIGHTS-008",
+      "category": "human",
+      "observed": "Drive/brake/two-wheel rays and camera/steering fixtures exist.",
+      "remaining": "Full session handling evidence and real test-ride feedback.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "RIGHTS-009",
+      "category": "human",
+      "observed": "Lean/grip and three handling presets have numeric fixtures.",
+      "remaining": "Human distinct-preset and acceptable handling evidence.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-010",
+      "category": "platform",
+      "observed": "100 pause/crash/reset automated fixture and Linux smoke exist.",
+      "remaining": "Actual Windows launch/input/audio and native cycle acceptance; simulation is not Windows hardware evidence.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-011",
+      "category": "exit-gate",
+      "observed": "Fixed tick independence is numerically exercised and CI configured.",
+      "remaining": "Both-platform native runtime and successful current required CI matrix.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P01-018",
+      "category": "platform",
+      "observed": "Fedora/RTX3080 native receipts exist historically; current parent checks are separate.",
+      "remaining": "Actual Windows hardware/input/audio and clean-install receipt with measured adapter.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P03-010",
+      "category": "human",
+      "observed": "Ignored simulated ten-minute aggressive soak and stability fixtures exist.",
+      "remaining": "Run actual aggressive native soak, ten real rides and physical controller feedback.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P03-011",
+      "category": "human",
+      "observed": "Three preset implementations and numerical stability evidence exist.",
+      "remaining": "Beginner finish plus distinct/fun/stable human handling acceptance.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P03-020",
+      "category": "implementation",
+      "observed": "Verified retail calibration tables and pinned original arithmetic research exist.",
+      "remaining": "Complete drive/brake/gear/nitro/surface/fixed-point numerical calibration; source reuse permission remains unresolved.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/research/ROAD_RASH_HANDLING.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "P04-004",
+      "category": "human",
+      "observed": "Independent interpolated visual/camera poses and high-refresh numeric tests exist.",
+      "remaining": "Measured native 120–144 Hz turn/impact/jump jitter and readability review.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P04-008",
+      "category": "human",
+      "observed": "Collision-aware camera, control paths and persisted comfort settings exist.",
+      "remaining": "External tester using both actual input devices with clipping/comfort/responsiveness evidence.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P04-009",
+      "category": "exit-gate",
+      "observed": "Keyboard/gamepad code paths and scripted native recovery/finish fixtures exist.",
+      "remaining": "Human finishable comfortable responsive races on both devices without unintended auto steering.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": true
+    },
+    {
+      "id": "P04-014",
+      "category": "platform",
+      "observed": "Gilrs discovery/default mapping and synthetic device tests exist.",
+      "remaining": "Exercise real unmapped controller buttons/axes/reconnect; intake a licensed mapping only if needed.",
+      "recommended_state": "open",
+      "existing_evidence": [
+        "docs/testing/PART_04.md"
+      ],
+      "epic_owned": true
+    },
+    {
+      "id": "REG-RAGDOLL-01",
+      "category": "known-failure",
+      "observed": "Source-built physics stream reproduces 0.166241 m anchor/0.190463 rad excess in high ejection.",
+      "remaining": "Pass existing wall/high-speed bounds without weakening assertions or unauthorized rig tuning; paired lab/native controls.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": false
+    },
+    {
+      "id": "REG-STATIC-01",
+      "category": "known-failure",
+      "observed": "Source-built physics stream reproduces 1.611353 m/2.058868 rad trajectory divergence.",
+      "remaining": "Pass unchanged standalone contact/CCD/support parity without removing resident hazards or relaxing thresholds.",
+      "recommended_state": "open",
+      "existing_evidence": [],
+      "epic_owned": false
+    }
+  ]
+}

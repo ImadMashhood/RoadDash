@@ -1,0 +1,32 @@
+{
+  "status": "PRIVATE_FOUR_FUNCTIONAL_TESTS_PASS",
+  "compiled_body_byte_equal_proposed": true,
+  "finite_comparisons": 90783,
+  "SDK_dense_segments": 245,
+  "extra_SDK_controls": [
+    "moved",
+    "replaced",
+    "compound gaps",
+    "trimesh",
+    "height separation",
+    "positive unfiltered hits for all six filter classes",
+    "ground/sensor/dynamic/kinematic/owned/eligible filters"
+  ],
+  "limitations": [
+    "standalone exact SDK dependency graph, not full app build",
+    "no future cutoff/raster tuning included",
+    "query eligibility mapped by user_data in filter fixture rather than live ECS owner entities",
+    "partial geometry fixtures, not all production routes",
+    "dead-code warnings in standalone extraction; not workspace clippy"
+  ],
+  "files": {
+    "/home/imad/Documents/ChatGPT/RoadRash/src/ai_work.rs": "de7502b0b19654b6ad6e1beeeee33efa00b931a8f630608a280c0ff503d45f82",
+    "output/testing/epic01-ai-production-attribution-private/shared-scan-guard-source/src/ai_work.rs": "c6b0616d565e5d51defe77e6de108c12690700561fa715a5c220510fe7355563",
+    "output/testing/epic01-ai-production-attribution-private/shared-scan-guard-source/src/ai_work/shared_scan_finite_tests.rs": "e3471cc06c9472e13ef24b7199020f11f9ec846cfb531ef25a39dcedc0b0d831",
+    "output/testing/epic01-ai-production-attribution-private/occupancy-probe/guard_sdk_tests.rs": "0dd81dd8b8741776d5e6b1be0b39e1ee159b4df8907382268464c733882e0bdb",
+    "output/testing/epic01-ai-production-attribution-private/occupancy-probe/guard-sdk-tests": "add17716527591b74c5558462af9b49e64924e21bacec405cd1aee41aba1d00f",
+    "output/testing/epic01-ai-production-attribution-private/occupancy-probe/GUARD_SDK_COMPILE03.json": "b3292a2b9acb314a066e51c3fecfc0509c8e8c9815c77a34f6345b83021ba9ce",
+    "output/testing/epic01-ai-production-attribution-private/occupancy-probe/guard-sdk-result03.txt": "e1df1c2678bb73025a836441417c1b519825585e63b3e5c3ad3183d8a2048f17",
+    "output/testing/epic01-ai-production-attribution-private/occupancy-probe/GUARD_WITH_SDK_TESTS.patch": "3980f2e70d855bddcca0441459052f8164880ac7a3fa4780cec9a7d4f5e13124"
+  }
+}

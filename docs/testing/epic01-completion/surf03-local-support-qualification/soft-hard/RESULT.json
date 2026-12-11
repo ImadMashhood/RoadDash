@@ -1,0 +1,147 @@
+{
+  "planned": [
+    "wall",
+    "ceiling"
+  ],
+  "cases": [
+    {
+      "case": "wall",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-soft-hard-private/soft-hard-binary",
+        "vehicle::tests::surf08_soft_deferral_preserves_hard_wall_safety",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2672598361968994,
+      "test_summary": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.19s"
+      ],
+      "status": "PASS_soft_hard_enabled_body_safety_ack_still_outer_checked",
+      "outcome": {
+        "collision_starts": 0,
+        "enabled_body_checks": 24,
+        "hard_collision_starts": 1,
+        "hard_swept_contacts": 22,
+        "hopped": false,
+        "pair_filter_limit": "ReleaseHooksrejectssolver/CCD; acceptedmarginreactionmayemitnocollisionevent",
+        "part_displacement": 0.0,
+        "passed": true,
+        "past_target": -0.73197340965271,
+        "peak_delta": 0.0,
+        "runover_cues": 0,
+        "swept_contacts": 0
+      },
+      "preflight": true,
+      "actual_target_soft_defer_count": 1,
+      "existing_originalray_ack": [
+        {
+          "existing": {
+            "marker": "SURF08_EXISTING",
+            "data": {
+              "dynamic": false,
+              "hop_height": 0.0,
+              "hop_velocity": 0.0,
+              "owner": 4294967229,
+              "slot": 0,
+              "tick": 121
+            }
+          },
+          "rays": [
+            {
+              "marker": "SURF08_ORIGINAL_FINAL_RAY",
+              "data": {
+                "active": true,
+                "destination_before": [
+                  316.6532287597656,
+                  0.0,
+                  15.023807525634766
+                ],
+                "dynamic": false,
+                "hop_height": 0.0,
+                "hop_velocity": 0.0,
+                "owner": 4294967229,
+                "range": 1.2,
+                "slot": 0,
+                "start": [
+                  316.6532287597656,
+                  0.699999988079071,
+                  15.023807525634766
+                ],
+                "tick": 121
+              }
+            }
+          ]
+        }
+      ],
+      "actual_rotating_soft_segments": 1,
+      "passed": true
+    },
+    {
+      "case": "ceiling",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-soft-hard-private/soft-hard-binary",
+        "vehicle::tests::surf08_soft_deferral_preserves_hard_ceiling_safety",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "seconds": 0.2659282684326172,
+      "test_summary": [
+        "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.21s"
+      ],
+      "status": "FAIL_actual_ordinary_case_guard",
+      "outcome": null,
+      "preflight": true,
+      "actual_target_soft_defer_count": 1,
+      "existing_originalray_ack": [
+        {
+          "existing": {
+            "marker": "SURF08_EXISTING",
+            "data": {
+              "dynamic": false,
+              "hop_height": 0.0,
+              "hop_velocity": 0.0,
+              "owner": 4294967229,
+              "slot": 0,
+              "tick": 121
+            }
+          },
+          "rays": [
+            {
+              "marker": "SURF08_ORIGINAL_FINAL_RAY",
+              "data": {
+                "active": true,
+                "destination_before": [
+                  316.6532287597656,
+                  0.0,
+                  15.023807525634766
+                ],
+                "dynamic": false,
+                "hop_height": 0.0,
+                "hop_velocity": 0.0,
+                "owner": 4294967229,
+                "range": 1.2,
+                "slot": 0,
+                "start": [
+                  316.6532287597656,
+                  0.699999988079071,
+                  15.023807525634766
+                ],
+                "tick": 121
+              }
+            }
+          ]
+        }
+      ],
+      "actual_rotating_soft_segments": 1,
+      "passed": false
+    }
+  ],
+  "failfast": true,
+  "native": false,
+  "complete": false,
+  "binary_after_sha256": "25d1c72b66fb81cda70f5ae1aeab67c70628e0290d2c3c25802ccaf206f38c83"
+}

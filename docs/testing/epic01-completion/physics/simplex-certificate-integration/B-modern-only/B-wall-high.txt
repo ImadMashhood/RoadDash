@@ -1,0 +1,17 @@
+
+running 1 test
+test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.009747991, final_anchor_error_m: 3.6428464e-6, max_limit_excess_rad: 0.052673936, max_speed_mps: 22.637201, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 101.501656, max_elbow_flex_rad: 2.1970193, max_knee_flex_rad: 1.7582808, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 503.156215 }
+BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.16175804, final_anchor_error_m: 4.304579e-6, max_limit_excess_rad: 0.031487882, max_speed_mps: 75.94922, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 178.40416, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.4362738, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 684.989138 }
+
+thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (2528428) panicked at src/biomechanics/tests.rs:149:9:
+assertion failed: r.max_anchor_error_m < 0.05
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 649 filtered out; finished in 1.24s
+

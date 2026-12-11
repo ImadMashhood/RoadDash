@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "files": {
+    "DELAYED_LOOPBACK_CONTROL.md": {
+      "bytes": 3323,
+      "sha256": "14db7689ae5dbb261489ed32dd20eb5608c507a646a8a788e23c478df5887f77"
+    },
+    "MAIN_CHECKS.json": {
+      "bytes": 874,
+      "sha256": "4e4bdd660cf5b007e7bc394a88b02c44ac4484eb5069892d6da8eafde457f2e0"
+    },
+    "PREPARATION.json": {
+      "bytes": 1433,
+      "sha256": "38c82ee10fecc26b339a308783184680e15b732a9cf2745b39b2b4e88519f50b"
+    },
+    "PROMOTION.json": {
+      "bytes": 5967,
+      "sha256": "5b1fb2823d585976f8f3d3691a33119e222ee5f527b42facede96b27cda391cc"
+    },
+    "RESULT.md": {
+      "bytes": 2163,
+      "sha256": "52b3e1d755ed9373289f2da3a5bdf3969bf583506a64f13fc89f145f9698a246"
+    },
+    "actual-windows-excerpt.txt": {
+      "bytes": 978,
+      "sha256": "f736b1af743a5a9906ff4932d9ed6ba3c7df3b404357b26a1e4b40b1d3db2f68"
+    },
+    "delayed_loopback_control.rs": {
+      "bytes": 6341,
+      "sha256": "8ab6f7683ab26e5da67cff812ecb81c8c5a937acc8843b1a67734afbe9f87649"
+    },
+    "diagnostic-only.patch": {
+      "bytes": 2947,
+      "sha256": "39bdd6a7f406aadec47fb72a715b9ea9952eb67c5780738213051fcf18b0ec9f"
+    },
+    "discovery-diagnostic.rs": {
+      "bytes": 12008,
+      "sha256": "b83429e74bb1ed438806ff6a810f5bbf5d98b211f9971e2165f29494176ba9c9"
+    },
+    "discovery-production-timeout-candidate.rs": {
+      "bytes": 12015,
+      "sha256": "4292e35eac8978ef5951af862343b9b7daf4ba4237d3a340265015dd02a3b7c1"
+    },
+    "main-discovery-after.rs": {
+      "bytes": 12311,
+      "sha256": "2b9005a1b2de0f0147e29a5a63867e7ee6a1b480491ccec0e50b6f2da6114067"
+    },
+    "main-test-only.patch": {
+      "bytes": 3610,
+      "sha256": "46eeedd2b398c01e8e319611fc5e2ca0977bd3e313403858e0115b520c87e65b"
+    },
+    "production-default-from-diagnostic.patch": {
+      "bytes": 414,
+      "sha256": "9d1ea0f24e1f18131e6a94cd00e28412479b8a75e051bb8984afb937bc58387e"
+    },
+    "qualification/RESULT.md": {
+      "bytes": 2999,
+      "sha256": "6c9c0989367867f3926d9e8b1e183ba0a0bcc61821a745af34d8ef7efc01d9a3"
+    },
+    "qualification/compiler.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/delayed_owned_loopback_response_respects_actual_request_expiry.txt": {
+      "bytes": 647,
+      "sha256": "b3cefe0d486447c7ca77c874de48431484564281ab7e1e1de833c97eb4b60d18"
+    },
+    "qualification/harness.rs": {
+      "bytes": 12685,
+      "sha256": "54df601781548eacac60cabf799e30cb50c286727822860ef094d81a9bf1f7f4"
+    },
+    "qualification/original250ms_diagnostic.txt": {
+      "bytes": 370,
+      "sha256": "f891b9ed6d4f6740d95ede3e94da777d67fd43efda3bb0fff9bfcc01dbb90aa6"
+    },
+    "qualification/production_default_diagnostic.txt": {
+      "bytes": 378,
+      "sha256": "b2c4d4834c4acd42dbef361c2404242d47b9d08bfe7b584fb91384562208ddf9"
+    },
+    "qualification/receipt.json": {
+      "bytes": 7263,
+      "sha256": "83012204dc41c83b467578f5caed7b04c35e944ebb3ea9db1f3e2f2331d4f635"
+    }
+  },
+  "qualification_has_no_windows_reproduction_claim": true,
+  "main_runtime_unchanged": true
+}

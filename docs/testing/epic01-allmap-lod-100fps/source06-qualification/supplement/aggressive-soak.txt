@@ -1,0 +1,7 @@
+
+running 1 test
+test vehicle::tests::ten_minute_aggressive_turning_soak_and_numeric_benchmarks ... PART03_BENCHMARKS {"fixed_hz":60,"scenarios":[{"brake_distance_from_10s_speed_m":45.51968765258789,"neutral_yaw_rate":0.0,"preset":0,"steady_slip_angle":1.1523206921992823e-7,"zero_to_100_seconds":4.583333492279053},{"brake_distance_from_10s_speed_m":44.53110122680664,"neutral_yaw_rate":0.0,"preset":1,"steady_slip_angle":1.2821571715448954e-7,"zero_to_100_seconds":4.150000095367432},{"brake_distance_from_10s_speed_m":47.92380905151367,"neutral_yaw_rate":0.0,"preset":2,"steady_slip_angle":-5.3413145906233694e-8,"zero_to_100_seconds":3.9166667461395264}],"soak_simulated_seconds":600}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 843 filtered out; finished in 51.16s
+

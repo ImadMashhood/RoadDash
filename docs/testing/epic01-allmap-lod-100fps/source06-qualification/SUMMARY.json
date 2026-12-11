@@ -1,0 +1,94 @@
+{
+  "software_required_commands": "PASS_ACROSS_EXACT_SOURCE_PHASES",
+  "source_manifest_sha256": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "source_files": 1222,
+  "application": {
+    "passed": 840,
+    "ignored": 4
+  },
+  "core": {
+    "passed": 270,
+    "ignored": 2
+  },
+  "content_passed": 74,
+  "offline_application": {
+    "passed": 807,
+    "ignored": 4
+  },
+  "python_passed": 36,
+  "required_prior_commands": {
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "workspace": "PASS",
+    "debug-build": "PASS",
+    "offline-check": "PASS",
+    "offline-tests": "PASS",
+    "audit": "PASS",
+    "python": "PASS",
+    "tree-source-bake": "PASS"
+  },
+  "release": "PASS",
+  "corrected_exact_soak": "PASS_ONE_TEST_600_SIMULATED_SECONDS",
+  "supplement_commands": {
+    "aggressive-soak": "PASS",
+    "actual-mounted-layout": "PASS",
+    "actual-impact-motion": "PASS"
+  },
+  "production_triangle_bytes": 280,
+  "retained_triangles": 603,
+  "extra_metadata_bytes_vs144byte_before": 82008,
+  "original_phase1_status": "FAIL",
+  "original_phase1_release": "INTERRUPTED_PROFILE_SUPERSESSION_NOT_PASS",
+  "original_phase1_soak": "ZERO_MATCH_NOT_COVERAGE",
+  "binary_sha256": "2d51b2bbedf021316651970e38cb21c2bfd843f42f46334977e0ddcd4a38319a",
+  "native": {
+    "overall": "FAIL",
+    "passed": 7,
+    "failed": 1,
+    "cases": [
+      {
+        "key": "hills-default",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "hills-baseline",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "metro-default",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "metro-baseline",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "valley-default",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "valley-baseline",
+        "status": "PASS",
+        "exit_code": 0
+      },
+      {
+        "key": "city-default",
+        "status": "FAIL",
+        "exit_code": 1
+      },
+      {
+        "key": "city-baseline",
+        "status": "PASS",
+        "exit_code": 0
+      }
+    ]
+  },
+  "hills_survey": "FAIL_ORIGINAL_CENSUS_GATE_AFTER_26_CAPTURES",
+  "fps_100": "UNVERIFIED",
+  "new_checklist_closures": 0
+}

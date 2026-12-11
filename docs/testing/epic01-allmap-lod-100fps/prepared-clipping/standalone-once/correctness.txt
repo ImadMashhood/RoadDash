@@ -1,0 +1,19 @@
+
+running 12 tests
+test prepared_differential::actual_source_fixture_prepared_result_and_all_permutations_match ... ok
+test prepared_differential::dense_edges_windings_signed_zeros_and_degenerate_inputs_match_exactly ... PREPARED_DENSE_WORK PreparedWork { queries: 80700, contained_hits: 25111, clipped_queries: 55585, side_tests: 584138 }
+ok
+test prepared_differential::deterministic_random_finite_and_ieee_patterns_match_bits_errors_and_empty ... PREPARED_RANDOM_WORK PreparedWork { queries: 100000, contained_hits: 321, clipped_queries: 78732, side_tests: 717812 }
+ok
+test prepared_differential::private_prepared_kernel_microbench ... ignored, Private bounded optimized diagnostic; not a frame-time or quiet CPU benchmark
+test prepared_differential::unsupported_and_overflow_error_order_always_delegates_to_original ... ok
+test tests::actual_source_rendered_foot_and_rebased_asphalt ... ok
+test tests::affine_slopes_and_partial_overlap ... ok
+test tests::both_windings_and_large_f32_world_coordinates ... ok
+test tests::explicit_unsupported_nonfinite_and_arithmetic_overflow ... ok
+test tests::inclusive_edge_point_and_vertical_foot ... ok
+test tests::independent_dense_sample_is_a_lower_bound_and_analytic_maximum ... ok
+test tests::raised_triangle_inside_foot_corners_are_insufficient ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

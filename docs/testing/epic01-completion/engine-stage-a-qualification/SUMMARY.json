@@ -1,0 +1,14 @@
+{
+  "scope": "Completed private StageA query-correctness-only experiment, not engine qualification/performance",
+  "source_sha256": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "binary_sha256": "d21e18330099bd801ddeaa2abd0f3271cd17506a046c1b5a2806d29340939a22",
+  "original_assertions_passed": 3,
+  "original_assertions_failed": 1,
+  "finite_lab_rows": 18,
+  "all18_non_timing_rows_exact_original9a": true,
+  "all9_baseline_non_timing_rows_exact_original9a": true,
+  "high_speed_anchor_m": 0.1662408,
+  "unchanged_original_threshold_m": 0.05,
+  "native_gpu_performance_or_full_no_regression_claim": false,
+  "original_packet_and_raw_not_rewritten": true
+}

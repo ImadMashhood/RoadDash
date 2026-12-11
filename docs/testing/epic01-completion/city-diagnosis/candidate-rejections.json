@@ -1,0 +1,512 @@
+[
+  {
+    "x": 0.0,
+    "z": 0.0,
+    "line": 33,
+    "rejections": [
+      {
+        "line": 36,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.6,
+    "z": 0.0,
+    "line": 37,
+    "rejections": [
+      {
+        "line": 40,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": -0.6,
+    "z": 0.0,
+    "line": 41,
+    "rejections": [
+      {
+        "line": 44,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": 0.6,
+    "line": 45,
+    "rejections": [
+      {
+        "line": 47,
+        "kind": "cast_block",
+        "time_of_impact": 0.40507093,
+        "entity": "148173v0",
+        "normal2": [
+          -0.28554672,
+          -0.6540636,
+          -0.700474
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": -0.6,
+    "line": 48,
+    "rejections": [
+      {
+        "line": 51,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.42426407,
+    "z": 0.42426407,
+    "line": 52,
+    "rejections": [
+      {
+        "line": 54,
+        "kind": "cast_block",
+        "time_of_impact": 1.9588071e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -0.42426407,
+    "z": 0.42426407,
+    "line": 55,
+    "rejections": [
+      {
+        "line": 58,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.42426407,
+    "z": -0.42426407,
+    "line": 59,
+    "rejections": [
+      {
+        "line": 62,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": -0.42426407,
+    "z": -0.42426407,
+    "line": 63,
+    "rejections": [
+      {
+        "line": 66,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 1.2,
+    "z": 0.0,
+    "line": 67,
+    "rejections": [
+      {
+        "line": 69,
+        "kind": "cast_block",
+        "time_of_impact": 5.3243424e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -1.2,
+    "z": 0.0,
+    "line": 70,
+    "rejections": [
+      {
+        "line": 73,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": 1.2,
+    "line": 74,
+    "rejections": [
+      {
+        "line": 76,
+        "kind": "cast_block",
+        "time_of_impact": 0.7098736,
+        "entity": "148173v0",
+        "normal2": [
+          -0.2856663,
+          -0.6540148,
+          -0.7004708
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": -1.2,
+    "line": 77,
+    "rejections": [
+      {
+        "line": 80,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 0.84852815,
+    "z": 0.84852815,
+    "line": 81,
+    "rejections": [
+      {
+        "line": 83,
+        "kind": "cast_block",
+        "time_of_impact": 1.9588073e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -0.84852815,
+    "z": 0.84852815,
+    "line": 84,
+    "rejections": [
+      {
+        "line": 86,
+        "kind": "cast_block",
+        "time_of_impact": 0.37975663,
+        "entity": "148173v0",
+        "normal2": [
+          -0.28554672,
+          -0.6540636,
+          -0.700474
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.84852815,
+    "z": -0.84852815,
+    "line": 87,
+    "rejections": [
+      {
+        "line": 89,
+        "kind": "contact_block",
+        "dist": -0.1286493,
+        "entity": "148173v0",
+        "normal2": [
+          0.1572863,
+          -0.8804391,
+          0.44731182
+        ]
+      }
+    ]
+  },
+  {
+    "x": -0.84852815,
+    "z": -0.84852815,
+    "line": 90,
+    "rejections": [
+      {
+        "line": 93,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 2.0,
+    "z": 0.0,
+    "line": 94,
+    "rejections": [
+      {
+        "line": 96,
+        "kind": "cast_block",
+        "time_of_impact": 5.3243424e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -2.0,
+    "z": 0.0,
+    "line": 97,
+    "rejections": [
+      {
+        "line": 99,
+        "kind": "cast_block",
+        "time_of_impact": 0.56027716,
+        "entity": "148173v0",
+        "normal2": [
+          -0.2855161,
+          -0.65409815,
+          -0.70045424
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": 2.0,
+    "line": 100,
+    "rejections": [
+      {
+        "line": 102,
+        "kind": "cast_block",
+        "time_of_impact": 1.902454e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": -2.0,
+    "line": 103,
+    "rejections": [
+      {
+        "line": 106,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 1.4142135,
+    "z": 1.4142135,
+    "line": 107,
+    "rejections": [
+      {
+        "line": 109,
+        "kind": "cast_block",
+        "time_of_impact": 1.9588342e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -1.4142135,
+    "z": 1.4142135,
+    "line": 110,
+    "rejections": [
+      {
+        "line": 112,
+        "kind": "cast_block",
+        "time_of_impact": 4.2048592e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": 1.4142135,
+    "z": -1.4142135,
+    "line": 113,
+    "rejections": [
+      {
+        "line": 115,
+        "kind": "contact_block",
+        "dist": -0.1286493,
+        "entity": "148173v0",
+        "normal2": [
+          0.1572863,
+          -0.8804391,
+          0.44731182
+        ]
+      }
+    ]
+  },
+  {
+    "x": -1.4142135,
+    "z": -1.4142135,
+    "line": 116,
+    "rejections": [
+      {
+        "line": 119,
+        "kind": "standing_block"
+      }
+    ]
+  },
+  {
+    "x": 3.0,
+    "z": 0.0,
+    "line": 120,
+    "rejections": [
+      {
+        "line": 122,
+        "kind": "cast_block",
+        "time_of_impact": 5.3243424e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -3.0,
+    "z": 0.0,
+    "line": 123,
+    "rejections": [
+      {
+        "line": 125,
+        "kind": "cast_block",
+        "time_of_impact": 0.56027716,
+        "entity": "148173v0",
+        "normal2": [
+          -0.2855161,
+          -0.65409815,
+          -0.70045424
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": 3.0,
+    "line": 126,
+    "rejections": [
+      {
+        "line": 128,
+        "kind": "cast_block",
+        "time_of_impact": 1.902454e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": 0.0,
+    "z": -3.0,
+    "line": 129,
+    "rejections": [
+      {
+        "line": 131,
+        "kind": "cast_block",
+        "time_of_impact": 0.19728859,
+        "entity": "148173v0",
+        "normal2": [
+          -0.30416545,
+          -0.64875996,
+          -0.6975627
+        ]
+      }
+    ]
+  },
+  {
+    "x": 2.1213202,
+    "z": 2.1213202,
+    "line": 132,
+    "rejections": [
+      {
+        "line": 134,
+        "kind": "cast_block",
+        "time_of_impact": 1.9588615e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": -2.1213202,
+    "z": 2.1213202,
+    "line": 135,
+    "rejections": [
+      {
+        "line": 137,
+        "kind": "cast_block",
+        "time_of_impact": 4.2051168e-05,
+        "entity": "148173v0",
+        "normal2": [
+          0.12924731,
+          0.9672848,
+          0.21830067
+        ]
+      }
+    ]
+  },
+  {
+    "x": 2.1213202,
+    "z": -2.1213202,
+    "line": 138,
+    "rejections": [
+      {
+        "line": 140,
+        "kind": "contact_block",
+        "dist": -0.1286493,
+        "entity": "148173v0",
+        "normal2": [
+          0.1572863,
+          -0.8804391,
+          0.44731182
+        ]
+      }
+    ]
+  },
+  {
+    "x": -2.1213202,
+    "z": -2.1213202,
+    "line": 141,
+    "rejections": [
+      {
+        "line": 143,
+        "kind": "cast_block",
+        "time_of_impact": 0.20625761,
+        "entity": "148173v0",
+        "normal2": [
+          -0.28551438,
+          -0.65407246,
+          -0.7004788
+        ]
+      }
+    ]
+  }
+]

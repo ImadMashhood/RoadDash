@@ -1,0 +1,11 @@
+{
+  "status": "pure Python checks only, NO native execution",
+  "checks": {
+    "valid_extra_protocol": true,
+    "missing_extra_protocol_rejected": true,
+    "completed_negative_rejected": true,
+    "owned_keys_requested_OFF_negative_rejected": true,
+    "transition_overflow_count_negative_rejected": true,
+    "declared_reverse_m_negative_rejected": true
+  }
+}

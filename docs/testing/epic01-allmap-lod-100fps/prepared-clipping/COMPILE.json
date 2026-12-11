@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "start": 1796930745.056499,
+  "source_pins_sha256": "8b11ab78cfa23897041ae28aae66c7f6a9a7768d861cb1f708762192d650955d",
+  "ROOT_target_access": false,
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/actual-target",
+  "source_mtime_refresh_ns": 1796930745015971628,
+  "exit_code": 0,
+  "seconds": 516.3029654026031,
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ]
+}

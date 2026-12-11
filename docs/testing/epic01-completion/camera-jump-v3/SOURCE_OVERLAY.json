@@ -1,0 +1,73 @@
+{
+  "base": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a",
+  "full_source_sha256": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "source_files": 1214,
+  "changes": [
+    {
+      "path": "Cargo.toml",
+      "sha256": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+      "base_sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f"
+    },
+    {
+      "path": "src/bin/private_camera_schedule.rs",
+      "sha256": "c0bf4b1c02cd8e0a9be3b39371bb38a88c79744c7fb3d9381c5ce745ab477fa7",
+      "base_sha256": null
+    },
+    {
+      "path": "src/game.rs",
+      "sha256": "2ea578173ff7bd9d709263da53362c9276de485f0efe18fedf982e46a3660208",
+      "base_sha256": "c4a2f148716e6aec5ee2675ba6442330cded97ac4ab965f2c320dfb46d7e248a"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "017cd739b4036dd521c7305ca9c02c2d4236b0f11f47e9fd7978adb1eab38073",
+      "base_sha256": "ad2da358b0a3509684170154b18bb0fa6f8adb697c404d4fbfdee925df837e67"
+    },
+    {
+      "path": "src/private_camera_cases.rs",
+      "sha256": "fbf149b99de917dbfd83e7300a18be4e1f4dbfa3540658ce420ef8be3629eff4",
+      "base_sha256": null
+    },
+    {
+      "path": "src/private_camera_probe.rs",
+      "sha256": "1972793d898d15170e638e9393cae8e78fa307c3c06584253b59dad30ca4be01",
+      "base_sha256": null
+    },
+    {
+      "path": "src/private_camera_tests.rs",
+      "sha256": "19528a6853c8e7f7116e5283420e247baa61e0b9a42df8b0c31e23c20f35384a",
+      "base_sha256": null
+    },
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "base_sha256": null
+    },
+    {
+      "path": "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "base_sha256": null
+    },
+    {
+      "path": "docs/testing/part02-authoring/fold-fixtures.json",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "base_sha256": null
+    },
+    {
+      "path": "docs/testing/polish-12/pass07/roughness-fixture.json",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "base_sha256": null
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "sha256": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "base_sha256": null
+    },
+    {
+      "path": "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js",
+      "sha256": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276",
+      "base_sha256": null
+    }
+  ],
+  "whole_runtime_equivalence_claim": false
+}

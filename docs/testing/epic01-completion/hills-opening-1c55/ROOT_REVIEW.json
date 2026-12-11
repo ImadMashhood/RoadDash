@@ -1,0 +1,454 @@
+{
+  "reviewed_utc": "2026-12-04T10:42:46.981851+00:00",
+  "requirement": "RFU-HILLS-06",
+  "source_manifest_sha256": "1c55c1395b195d4621b7f68d53c3357201ac1464a67b0427b836027e1b10596d",
+  "binary_sha256": "1312078bdc8f151e78525694fcb255002f227a92405ad6dd96f509f1d9ef5e73",
+  "native_exit_code": 0,
+  "validator_data_integrity_passed": true,
+  "numeric_samples": 600,
+  "cohort_stats": {
+    "38": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.0038794279098510742,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 101.06404876708984,
+      "station_max_m": 879.7833251953125
+    },
+    "39": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.02574443817138672,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 80.30000305175781,
+      "station_max_m": 1143.7366943359375
+    },
+    "40": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003876328468322754,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 141.0621795654297,
+      "station_max_m": 919.7833251953125
+    },
+    "41": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.003885984420776367,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 181.05935668945312,
+      "station_max_m": 959.7833251953125
+    },
+    "42": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 599,
+      "negative_station_steps": 0,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.025704622268676758,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 150.3000030517578,
+      "station_max_m": 1186.3375244140625
+    },
+    "43": {
+      "samples": 600,
+      "known_motion": 599,
+      "positive_station_steps": 0,
+      "negative_station_steps": 599,
+      "zero_station_steps": 0,
+      "unknown_motion": [
+        {
+          "tick": 305,
+          "reason": "no_adjacent_same_owner_sample"
+        }
+      ],
+      "max_abs_rolling_gap_m": 0.035012006759643555,
+      "non_ground_active_pair_rows": [],
+      "max_backend_root_distance_m": 0.0,
+      "station_min_m": 221.05654907226562,
+      "station_max_m": 999.7833251953125
+    }
+  },
+  "reviewer": "root agent via full-resolution view_image, both original20/30s PNGs",
+  "pixel_observations": [
+    "Both images show loaded street/buildings and solid-looking normally spaced ordinary vehicles on the road.",
+    "20s includes a readable green pickup moving away;30s includes a readable pale van toward the camera plus separately spaced further vehicles.",
+    "Exact identities/directions derive from same-request typed root observations and unchanged factory; pixels alone do not label TrafficId."
+  ],
+  "capture_facts": [
+    {
+      "target_race_seconds": 20.0,
+      "actual_race_elapsed": 20.01653289794922,
+      "actual_player_station": 4.370176315307617,
+      "cohort": [
+        {
+          "authoritative_root_position": [
+            -260.30645751953125,
+            3.8583221435546875,
+            558.91552734375
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951893,
+          "id": 38,
+          "propagated_root_position": [
+            -260.30645751953125,
+            3.8583221435546875,
+            558.91552734375
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.015417713671922684,
+            0.06605884432792664,
+            0.0006572484271600842
+          ],
+          "route": 0,
+          "signed_controller_speed": -13.0,
+          "station": 619.7735595703125
+        },
+        {
+          "authoritative_root_position": [
+            -171.154052734375,
+            5.212532043457031,
+            401.8271484375
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951892,
+          "id": 39,
+          "propagated_root_position": [
+            -171.154052734375,
+            5.212532043457031,
+            401.8271484375
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.1174980029463768,
+            0.7567673921585083,
+            -0.0037253806367516518
+          ],
+          "route": 1,
+          "signed_controller_speed": 18.0,
+          "station": 439.15582275390625
+        },
+        {
+          "authoritative_root_position": [
+            -281.33648681640625,
+            3.5647659301757812,
+            592.94140625
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951891,
+          "id": 40,
+          "propagated_root_position": [
+            -281.33648681640625,
+            3.5647659301757812,
+            592.94140625
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.01222952175885439,
+            0.08752388507127762,
+            0.000521334819495678
+          ],
+          "route": 0,
+          "signed_controller_speed": -13.0,
+          "station": 659.7735595703125
+        },
+        {
+          "authoritative_root_position": [
+            -302.36572265625,
+            3.2744674682617188,
+            626.9658203125
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951890,
+          "id": 41,
+          "propagated_root_position": [
+            -302.36572265625,
+            3.2744674682617188,
+            626.9658203125
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.010133784264326096,
+            0.10165037959814072,
+            0.0004320043954066932
+          ],
+          "route": 1,
+          "signed_controller_speed": -13.0,
+          "station": 699.7735595703125
+        },
+        {
+          "authoritative_root_position": [
+            -207.05535888671875,
+            4.697113037109375,
+            461.8017578125
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951889,
+          "id": 42,
+          "propagated_root_position": [
+            -207.05535888671875,
+            4.697113037109375,
+            461.8017578125
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            0.05523724853992462,
+            -0.20121365785598755,
+            0.00235488242469728
+          ],
+          "route": 0,
+          "signed_controller_speed": 18.0,
+          "station": 509.1728515625
+        },
+        {
+          "authoritative_root_position": [
+            -323.3958435058594,
+            2.9886703491210938,
+            660.9912109375
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951888,
+          "id": 43,
+          "propagated_root_position": [
+            -323.3958435058594,
+            2.9886703491210938,
+            660.9912109375
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.008650442585349083,
+            0.11166594922542572,
+            0.000368808425264433
+          ],
+          "route": 1,
+          "signed_controller_speed": -13.0,
+          "station": 739.7735595703125
+        }
+      ]
+    },
+    {
+      "target_race_seconds": 30.0,
+      "actual_race_elapsed": 30.016380310058594,
+      "actual_player_station": 4.370175838470459,
+      "cohort": [
+        {
+          "authoritative_root_position": [
+            -191.95355224609375,
+            4.819305419921875,
+            448.32275390625
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951893,
+          "id": 38,
+          "propagated_root_position": [
+            -191.95355224609375,
+            4.819305419921875,
+            448.32275390625
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.1010001078248024,
+            -0.5097765326499939,
+            0.004305806010961533
+          ],
+          "route": 0,
+          "signed_controller_speed": -13.0,
+          "station": 489.7686767578125
+        },
+        {
+          "authoritative_root_position": [
+            -264.8775329589844,
+            3.8835678100585938,
+            555.35498046875
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951892,
+          "id": 39,
+          "propagated_root_position": [
+            -264.8775329589844,
+            3.8835678100585938,
+            555.35498046875
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            0.015482917428016663,
+            0.06581106781959534,
+            0.0006599511834792793
+          ],
+          "route": 1,
+          "signed_controller_speed": 18.0,
+          "station": 619.1484985351562
+        },
+        {
+          "authoritative_root_position": [
+            -212.9844970703125,
+            4.5240936279296875,
+            482.3505859375
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951891,
+          "id": 40,
+          "propagated_root_position": [
+            -212.9844970703125,
+            4.5240936279296875,
+            482.3505859375
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.03730021417140961,
+            -0.08114512264728546,
+            0.0015900111757218838
+          ],
+          "route": 0,
+          "signed_controller_speed": -13.0,
+          "station": 529.7686767578125
+        },
+        {
+          "authoritative_root_position": [
+            -234.01589965820312,
+            4.2279205322265625,
+            516.37841796875
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951890,
+          "id": 41,
+          "propagated_root_position": [
+            -234.01589965820312,
+            4.2279205322265625,
+            516.37841796875
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.022872285917401314,
+            0.015904832631349564,
+            0.00097502744756639
+          ],
+          "route": 1,
+          "signed_controller_speed": -13.0,
+          "station": 569.7686767578125
+        },
+        {
+          "authoritative_root_position": [
+            -301.6888732910156,
+            3.37115478515625,
+            614.9150390625
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951889,
+          "id": 42,
+          "propagated_root_position": [
+            -301.6888732910156,
+            3.37115478515625,
+            614.9150390625
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            0.010616403073072433,
+            0.09851477295160294,
+            0.0004525737022049725
+          ],
+          "route": 0,
+          "signed_controller_speed": 18.0,
+          "station": 689.16552734375
+        },
+        {
+          "authoritative_root_position": [
+            -255.04632568359375,
+            3.932098388671875,
+            550.4052734375
+          ],
+          "collider_disabled": false,
+          "collider_present": true,
+          "entity": 4294951888,
+          "id": 43,
+          "propagated_root_position": [
+            -255.04632568359375,
+            3.932098388671875,
+            550.4052734375
+          ],
+          "reported_velocity": null,
+          "rigid_body_disabled": false,
+          "root_center_ndc_guide_only_not_pixel_identity": [
+            -0.0164943914860487,
+            0.058821503072977066,
+            0.0007030945271253586
+          ],
+          "route": 1,
+          "signed_controller_speed": -13.0,
+          "station": 609.7686767578125
+        }
+      ]
+    }
+  ],
+  "scope": "Fixed-camera opening cohort observation only. Original player-arrival v1 remains FAILED. No human driving/performance/full-route/controller/hardware acceptance."
+}

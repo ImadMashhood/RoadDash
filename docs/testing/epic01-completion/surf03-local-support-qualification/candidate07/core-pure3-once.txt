@@ -1,0 +1,8 @@
+
+running 3 tests
+test contact::surf03_checked_reference_tests::actual_clear_and_qualified_reference_proposes_but_does_not_certify ... ok
+test contact::surf03_checked_reference_tests::invalid_and_unverified_reference_never_generates_a_height_estimate ... ok
+test contact::surf03_checked_reference_tests::signed_reference_proposal_retains_exact_local_step_bounds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 238 filtered out; finished in 0.00s
+

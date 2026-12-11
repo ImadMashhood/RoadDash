@@ -1,0 +1,55 @@
+{
+  "observers-cow-gait60": {
+    "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+    "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+    "native_exit_code": 0,
+    "original_native_case_completed": true,
+    "decoded_original_image_count": 4,
+    "supplementary_image_count": 32,
+    "foreign_count": 0,
+    "real_pair_tick": null,
+    "natural_restoration_tick": null,
+    "rider_recovered": false,
+    "v1_motion": {
+      "rows_count": 265,
+      "two_periods_observed_ready": false,
+      "errors": [
+        "original global readiness lost; not bypassed"
+      ]
+    }
+  },
+  "observers-cow-hit60": {
+    "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+    "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+    "native_exit_code": 1,
+    "original_native_case_completed": false,
+    "decoded_original_image_count": 3,
+    "supplementary_image_count": 0,
+    "foreign_count": 0,
+    "real_pair_tick": 146,
+    "natural_restoration_tick": null,
+    "rider_recovered": true,
+    "v1_motion": {
+      "rows_count": null,
+      "two_periods_observed_ready": null,
+      "errors": null
+    }
+  },
+  "observers-cow-yield60": {
+    "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+    "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+    "native_exit_code": 1,
+    "original_native_case_completed": false,
+    "decoded_original_image_count": 4,
+    "supplementary_image_count": 0,
+    "foreign_count": 1,
+    "real_pair_tick": 178,
+    "natural_restoration_tick": 1260,
+    "rider_recovered": true,
+    "v1_motion": {
+      "rows_count": null,
+      "two_periods_observed_ready": null,
+      "errors": null
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+    "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rapier3d",
+      "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "3",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "alloc",
+      "default",
+      "dim3",
+      "f32",
+      "parallel",
+      "std"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/rapier3d-4757d71ab42f4420"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/rapier3d-4757d71ab42f4420",
+    "fresh": false
+  },
+  "binary_sha256": "8cd145d2ca411669d1d5d3369629991788ab9c5e5f65b40e4438695730c7cadb",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-helper-tests",
+    "band_certificate",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "actual_matched8": true,
+  "actual_passed8": true,
+  "math_graph": "actualbackendunit asserts Rotation exactSSE2type_name andalign16; captured path emitsSome",
+  "feature_flags": [
+    "alloc",
+    "default",
+    "dim3",
+    "f32",
+    "parallel",
+    "std"
+  ]
+}

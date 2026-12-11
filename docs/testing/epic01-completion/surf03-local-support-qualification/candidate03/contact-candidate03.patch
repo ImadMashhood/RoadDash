@@ -1,0 +1,89 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/frozen-source/crates/rr_core/src/contact.rs	2026-12-04 09:33:57.263573196 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/crates/rr_core/src/contact.rs	2026-12-04 10:28:08.787398747 -0600
+@@ -258,11 +258,24 @@
+     }
+ }
+ 
+-/// Preserve an already clear Assisted body's measured vertical support gap.
+-/// This is observed local geometry, not a constant skin or suspension tuning.
+-pub fn assisted_existing_clearance(root: f32, support: f64) -> Option<f64> {
+-    let gap = f64::from(root) - support;
+-    (root.is_finite() && support.is_finite() && gap >= 0.).then_some(gap)
++/// Propose a nonnegative support-gap estimate ONLY after independent actual
++/// whole-body clearance AND qualified current Ground support were observed.
++/// A finite negative query-root offset is not physical penetration depth.
++/// Clamping it proposes a height; this NEVER certifies a safe destination or
++/// motion. The adapter must still perform unchanged actual pose/path checks.
++pub fn assisted_existing_clearance(
++    root: f32,
++    support: f64,
++    actual_body_clear: bool,
++    current_ground_qualified: bool,
++) -> Option<f64> {
++    let estimate = f64::from(root) - support;
++    (actual_body_clear
++        && current_ground_qualified
++        && root.is_finite()
++        && support.is_finite()
++        && estimate.is_finite())
++    .then(|| estimate.max(0.))
+ }
+ /// Existing local +0.7/1.2 envelope and unchanged0.35 climb, measured from
+ /// actual physical support. Outward rounding is at most one representable step.
+@@ -281,3 +294,56 @@
+         && rise >= f64::from(0.7f32) - f64::from(1.2f32))
+     .then_some(height)
+ }
++
++#[cfg(test)]
++mod surf03_checked_reference_tests {
++    use super::*;
++    #[test]
++    fn actual_clear_and_qualified_reference_proposes_but_does_not_certify() {
++        let root = 104.19828796386719f32;
++        let support = 104.19829976558685f64;
++        assert_eq!(
++            assisted_existing_clearance(root, support, true, true),
++            Some(0.)
++        );
++        assert_eq!(
++            assisted_existing_clearance(root, support, false, true),
++            None
++        );
++        assert_eq!(
++            assisted_existing_clearance(root, support, true, false),
++            None
++        );
++        let positive =
++            assisted_existing_clearance(104.19841766357422, 104.1984035372734, true, true).unwrap();
++        assert_eq!(positive, 0.000014126300811767578);
++    }
++    #[test]
++    fn invalid_and_unverified_reference_never_generates_a_height_estimate() {
++        for root in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
++            assert_eq!(assisted_existing_clearance(root, 0., true, true), None);
++        }
++        for support in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
++            assert_eq!(assisted_existing_clearance(0., support, true, true), None);
++        }
++        assert_eq!(assisted_existing_clearance(1., 0., false, false), None);
++    }
++    #[test]
++    fn signed_reference_proposal_retains_exact_local_step_bounds() {
++        assert_eq!(
++            assisted_local_supported_height(0., 0., f64::from(0.35f32)),
++            Some(0.35)
++        );
++        assert_eq!(
++            assisted_local_supported_height(0., 0., f64::from(0.35f32.next_up())),
++            None
++        );
++        assert_eq!(assisted_local_supported_height(0., 0., -0.5), Some(-0.5));
++        assert_eq!(
++            assisted_local_supported_height(0., 0., f64::from((-0.5f32).next_down().next_down())),
++            None
++        );
++        assert_eq!(assisted_local_supported_height(0., -1., 0.), None);
++        assert_eq!(assisted_local_supported_height(0., 0., f64::NAN), None);
++    }
++}

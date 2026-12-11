@@ -1,0 +1,17 @@
+{
+  "src/npc.rs": {
+    "frozen_sha256": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c",
+    "main_read_sha256": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c",
+    "same_bytes": true
+  },
+  "src/npc/respawn_diagnostic.rs": {
+    "frozen_sha256": "4e75a78aee67c6d5806573968fcd0b86d52b52b890a43cf5e10de4f55b605ce4",
+    "main_read_sha256": "4e75a78aee67c6d5806573968fcd0b86d52b52b890a43cf5e10de4f55b605ce4",
+    "same_bytes": true
+  },
+  "src/verification/animal_contacts.rs": {
+    "frozen_sha256": "827451fa409d003e7997e67352de0c010e05e51114f6b461237a5379989c5299",
+    "main_read_sha256": "827451fa409d003e7997e67352de0c010e05e51114f6b461237a5379989c5299",
+    "same_bytes": true
+  }
+}

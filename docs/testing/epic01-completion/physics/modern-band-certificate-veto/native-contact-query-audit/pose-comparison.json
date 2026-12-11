@@ -1,0 +1,123 @@
+{
+  "status": "OFFLINE emulation of pinned SSE2 graph; not a new native contact query",
+  "captured_actual_slerp": {
+    "before_rotation": [
+      0.13118526339530945,
+      -0.7688481211662292,
+      0.1537463366985321,
+      0.606650710105896
+    ],
+    "before_translation": [
+      0.22274978458881378,
+      1.956648588180542,
+      -13.6095609664917
+    ],
+    "body": "RigidBodyHandle(Index { index: 4, generation: 0 })",
+    "case": "jointed_spin_corner",
+    "final_rotation": [
+      0.1259699910879135,
+      -0.7715713381767273,
+      0.14733299612998962,
+      0.6058897376060486
+    ],
+    "final_translation": [
+      0.22727882862091064,
+      1.9579689502716064,
+      -13.656973838806152
+    ],
+    "layout": "additive_parented_fixed",
+    "moving_collider": "ColliderHandle(Index { index: 4, generation: 0 })",
+    "moving_shape": "Cuboid(Cuboid { half_extents: Vec3(0.45, 0.18, 0.18) })",
+    "normal1": [
+      -0.05399322509765625,
+      0.9981800317764282,
+      -0.026855409145355225
+    ],
+    "normal2": [
+      0.05399322509765625,
+      -0.9981800317764282,
+      0.026855409145355225
+    ],
+    "point1": [
+      0.41744616627693176,
+      2.1999833583831787,
+      -14.025237083435059
+    ],
+    "point2": [
+      6.392208099365234,
+      2.1999998092651367,
+      -14.02523136138916
+    ],
+    "policy": "CertifiedBufferSeparation",
+    "sample_fraction": 0.0625,
+    "sample_model": "glamx Pose3::lerp = SLERP rotation + origin LERP; actual existing guard unchanged",
+    "sample_rotation": [
+      0.1308595985174179,
+      -0.7690199613571167,
+      0.15334583818912506,
+      0.6066044569015503
+    ],
+    "sample_translation": [
+      0.2230328619480133,
+      1.9567312002182007,
+      -13.612524032592773
+    ],
+    "signed_distance": -0.32258009910583496,
+    "target_collider": "ColliderHandle(Index { index: 2, generation: 0 })",
+    "target_rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "target_shape": "Cuboid(Cuboid { half_extents: Vec3(20.0, 0.025, 20.0) })",
+    "target_translation": [
+      0.0,
+      2.2249999046325684,
+      0.0
+    ],
+    "tick": 299,
+    "tier": "automatic"
+  },
+  "signed_dot_binary64": -0.32258039868415267,
+  "reported_signed_distance": -0.32258009910583496,
+  "native_graph_emulated_slerp_corner_aabb": {
+    "min": [
+      -0.1108112633228302,
+      1.7134790420532227,
+      -14.103367805480957
+    ],
+    "max": [
+      0.5568770170211792,
+      2.1999833583831787,
+      -13.12168025970459
+    ]
+  },
+  "native_graph_emulated_nlerp_q": [
+    0.1308595985174179,
+    -0.7690200209617615,
+    0.15334583818912506,
+    0.6066045165061951
+  ],
+  "native_graph_emulated_nlerp_c": [
+    0.2230328619480133,
+    1.9567312002182007,
+    -13.612524032592773
+  ],
+  "native_graph_emulated_nlerp_corner_aabb": {
+    "min": [
+      -0.11081132292747498,
+      1.7134790420532227,
+      -14.103368759155273
+    ],
+    "max": [
+      0.5568770170211792,
+      2.1999833583831787,
+      -13.121679306030273
+    ]
+  },
+  "ceiling_bottom_binary32": 2.1999998092651367,
+  "slerp_sample_vertical_gap": 1.6450881958007812e-05,
+  "nlerp_sample_vertical_gap": 1.6450881958007812e-05,
+  "limits": "Single captured first failing sample, not peak reconstruction or whole-trajectory geometry proof. Tiny positive gaps require outward interval confirmation; raw contact guard remains veto. No native Nlerp contact query executed."
+}

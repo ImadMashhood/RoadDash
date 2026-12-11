@@ -1,0 +1,121 @@
+{
+  "four_passed": false,
+  "source_unchanged": true,
+  "binary_unchanged": true,
+  "comparisons": {
+    "old": {
+      "all18exact": 0,
+      "baseline9exact": 0
+    },
+    "original_new": {
+      "all18exact": 1,
+      "baseline9exact": 1
+    },
+    "A": {
+      "all18exact": 1,
+      "baseline9exact": 1
+    },
+    "B": {
+      "all18exact": 2,
+      "baseline9exact": 1
+    },
+    "C": {
+      "all18exact": 3,
+      "baseline9exact": 3
+    },
+    "D": {
+      "all18exact": 12,
+      "baseline9exact": 9
+    },
+    "current_main": {
+      "all18exact": 1,
+      "baseline9exact": 0
+    }
+  },
+  "highspeed": {
+    "scenario": "ejection_high",
+    "mode": "biomechanical",
+    "profiles": {
+      "old": {
+        "max_anchor_error_m": 0.0039207176,
+        "max_limit_excess_rad": 0.009397507,
+        "max_speed_mps": 75.19065,
+        "peak_angular_radps": 119.07739,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      },
+      "original_new": {
+        "max_anchor_error_m": 0.1662408,
+        "max_limit_excess_rad": 0.19046322,
+        "max_speed_mps": 75.89174,
+        "peak_angular_radps": 158.09372,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      },
+      "A": {
+        "max_anchor_error_m": 0.1662408,
+        "max_limit_excess_rad": 0.19046322,
+        "max_speed_mps": 75.89174,
+        "peak_angular_radps": 158.09372,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      },
+      "B": {
+        "max_anchor_error_m": 0.1086325,
+        "max_limit_excess_rad": 0.026190996,
+        "max_speed_mps": 75.47551,
+        "peak_angular_radps": 310.02225,
+        "final_max_speed_mps": 0.038044207,
+        "final_max_angular_radps": 0.7902786,
+        "sleeping_bodies": 0,
+        "resting_ragdolls": 0
+      },
+      "C": {
+        "max_anchor_error_m": 0.16160429,
+        "max_limit_excess_rad": 0.031046808,
+        "max_speed_mps": 75.94922,
+        "peak_angular_radps": 153.85689,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      },
+      "D": {
+        "max_anchor_error_m": 0.1086325,
+        "max_limit_excess_rad": 0.026190996,
+        "max_speed_mps": 75.47551,
+        "peak_angular_radps": 310.02225,
+        "final_max_speed_mps": 0.038044207,
+        "final_max_angular_radps": 0.7902786,
+        "sleeping_bodies": 0,
+        "resting_ragdolls": 0
+      },
+      "E": {
+        "max_anchor_error_m": 0.16175804,
+        "max_limit_excess_rad": 0.031487882,
+        "max_speed_mps": 75.94922,
+        "peak_angular_radps": 178.40416,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      },
+      "current_main": {
+        "max_anchor_error_m": 0.0012447992,
+        "max_limit_excess_rad": 0.00742501,
+        "max_speed_mps": 75.0,
+        "peak_angular_radps": 112.012764,
+        "final_max_speed_mps": 0.0,
+        "final_max_angular_radps": 0.0,
+        "sleeping_bodies": 16,
+        "resting_ragdolls": 1
+      }
+    }
+  }
+}

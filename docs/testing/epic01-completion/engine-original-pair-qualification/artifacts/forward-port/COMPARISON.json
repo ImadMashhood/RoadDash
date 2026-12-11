@@ -1,0 +1,139 @@
+{
+  "old_ref": "3732f179c6885e848960d3a5424e08a34ad27650",
+  "first_forward_port_ref": "9a6618ebdd414f4471daf14fd938f9c892ab8e11",
+  "port_parent": "5be7d2ac665665ee738a64884216653a11c84cb4",
+  "old_to_parent_changes": [
+    "README.md",
+    "docs/DECISIONS.md",
+    "docs/KNOWN_ISSUES.md",
+    "docs/PROGRESS.md",
+    "docs/roadmap/TASK_PLACEMENT.json"
+  ],
+  "prefix_equality": {
+    "content": {
+      "old_count": 32,
+      "new_count": 32,
+      "git_object_byte_identity_for_all_paths": true,
+      "different_paths": [],
+      "old_tree_inventory_sha256": "c5d894c2bb07caf1188dfa457a8000a360b7e39420606b2c2553a7eea080b399",
+      "new_tree_inventory_sha256": "c5d894c2bb07caf1188dfa457a8000a360b7e39420606b2c2553a7eea080b399"
+    },
+    "art": {
+      "old_count": 4343,
+      "new_count": 4343,
+      "git_object_byte_identity_for_all_paths": true,
+      "different_paths": [],
+      "old_tree_inventory_sha256": "9ad2fd48bfcaf955133c43cd56233a87e6244176c9ef8bde3fc91413552e9dd1",
+      "new_tree_inventory_sha256": "9ad2fd48bfcaf955133c43cd56233a87e6244176c9ef8bde3fc91413552e9dd1"
+    },
+    "crates": {
+      "old_count": 66,
+      "new_count": 66,
+      "git_object_byte_identity_for_all_paths": true,
+      "different_paths": [],
+      "old_tree_inventory_sha256": "7168b5f89adff865305c0216cc9bca4a1ee50e70cee781b47a9f6547c78e4f94",
+      "new_tree_inventory_sha256": "7168b5f89adff865305c0216cc9bca4a1ee50e70cee781b47a9f6547c78e4f94"
+    },
+    "assets": {
+      "old_count": 59,
+      "new_count": 59,
+      "git_object_byte_identity_for_all_paths": false,
+      "different_paths": [
+        "assets/shaders/crops.wesl",
+        "assets/shaders/crops.wgsl",
+        "assets/shaders/grass_wind.wesl",
+        "assets/shaders/grass_wind.wgsl",
+        "assets/shaders/hills_clouds.wesl",
+        "assets/shaders/hills_clouds.wgsl",
+        "assets/shaders/metropolis_facade.wesl",
+        "assets/shaders/metropolis_facade.wgsl",
+        "assets/shaders/solar_disc.wesl",
+        "assets/shaders/solar_disc.wgsl"
+      ],
+      "old_tree_inventory_sha256": "d3de7236d69993c3aff4b853cbe9668f41f12b47b72199a190ddb52cb038f45e",
+      "new_tree_inventory_sha256": "406ecc6246219995443ac735ee810221bf19bff7e3f634c2816f338b05394fd8"
+    }
+  },
+  "selected_producer_file_sha256": {
+    "src/world_gen/hills/city_slice.rs": {
+      "byte_equal": true,
+      "old_sha256": "9263f6194b8c1d5f8c85d6b99b419d018bba80e9974ab5ae724e2ab08c93a206",
+      "new_sha256": "9263f6194b8c1d5f8c85d6b99b419d018bba80e9974ab5ae724e2ab08c93a206"
+    },
+    "src/world_gen/hills/mounted.rs": {
+      "byte_equal": true,
+      "old_sha256": "e38e53e386328d3b7472f0ad252df7fd797ba4777804ab30dea449528f2dce82",
+      "new_sha256": "e38e53e386328d3b7472f0ad252df7fd797ba4777804ab30dea449528f2dce82"
+    },
+    "src/world_gen/hills/wildlife.rs": {
+      "byte_equal": true,
+      "old_sha256": "3fd673a286334b4f96ed2f89e7025d786e9c841f83d75ae3a7d0da872c6ba53f",
+      "new_sha256": "3fd673a286334b4f96ed2f89e7025d786e9c841f83d75ae3a7d0da872c6ba53f"
+    },
+    "src/world_gen/hills/countryside.rs": {
+      "byte_equal": true,
+      "old_sha256": "e2f5a58c9f365da9b3373b227ea4d8109de7d58859eafe04b0cd91d2e518bf3f",
+      "new_sha256": "e2f5a58c9f365da9b3373b227ea4d8109de7d58859eafe04b0cd91d2e518bf3f"
+    },
+    "src/world_gen/hills/geometry.rs": {
+      "byte_equal": true,
+      "old_sha256": "6df6da0bed818200fba1cb42201cd868e9f27be57d0b2feaeb387d4447261864",
+      "new_sha256": "6df6da0bed818200fba1cb42201cd868e9f27be57d0b2feaeb387d4447261864"
+    },
+    "src/world_gen/hills/dressing.rs": {
+      "byte_equal": true,
+      "old_sha256": "a117b41a28dae6058dd0ad35c458ce97f86f9ffcd73936170ae4e849e7bc6e78",
+      "new_sha256": "a117b41a28dae6058dd0ad35c458ce97f86f9ffcd73936170ae4e849e7bc6e78"
+    },
+    "src/world_gen/hills/woodland.rs": {
+      "byte_equal": true,
+      "old_sha256": "960cf0fde41e36c27c4934cf16b38bb08e71d54f258321db0b9af15af47ad38b",
+      "new_sha256": "960cf0fde41e36c27c4934cf16b38bb08e71d54f258321db0b9af15af47ad38b"
+    },
+    "src/world_gen/metropolis/navigation.rs": {
+      "byte_equal": true,
+      "old_sha256": "1505068173f57d4cad85710d2a25efc6be7446fc1f4a458f3c6dab08149afe6c",
+      "new_sha256": "1505068173f57d4cad85710d2a25efc6be7446fc1f4a458f3c6dab08149afe6c"
+    },
+    "src/track/hills.rs": {
+      "byte_equal": true,
+      "old_sha256": "4600be6a2e086b8665f95aa8b197474b0866c14b84f138530682d7acd0f44db5",
+      "new_sha256": "4600be6a2e086b8665f95aa8b197474b0866c14b84f138530682d7acd0f44db5"
+    },
+    "src/track/metropolis.rs": {
+      "byte_equal": true,
+      "old_sha256": "4a857af66fa0ab5407e024dda4b47cffda325312f48c5c0d592607bbd83a4ce6",
+      "new_sha256": "4a857af66fa0ab5407e024dda4b47cffda325312f48c5c0d592607bbd83a4ce6"
+    },
+    "content/world/metropolis.json": {
+      "byte_equal": true,
+      "old_sha256": "3b7e9485f7317b95ef4b24793cef44de14cf419fb8944455655ece9046775150",
+      "new_sha256": "3b7e9485f7317b95ef4b24793cef44de14cf419fb8944455655ece9046775150"
+    },
+    "content/handling.json": {
+      "byte_equal": true,
+      "old_sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b",
+      "new_sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    "content/tracks/hills.json": {
+      "byte_equal": true,
+      "old_sha256": "4497ade5c3ff0dd103055d4c99ce287293770129168f97292a08ac490a19f037",
+      "new_sha256": "4497ade5c3ff0dd103055d4c99ce287293770129168f97292a08ac490a19f037"
+    }
+  },
+  "versions": {
+    "3732f179": {
+      "bevy": "0.17.3",
+      "bevy_rapier3d": "0.32.0",
+      "parry3d": "0.25.3",
+      "rapier3d": "0.31.0"
+    },
+    "9a6618eb": {
+      "bevy": "0.20.1",
+      "bevy_rapier3d": "0.37.0",
+      "parry3d": "0.31.1",
+      "rapier3d": "0.36.1"
+    }
+  },
+  "no_native_or_build_executed": true
+}

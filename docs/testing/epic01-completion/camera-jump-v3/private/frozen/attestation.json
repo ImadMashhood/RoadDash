@@ -1,0 +1,98 @@
+{
+  "status": "PRIVATE_V3_SOFTWARE_PASSED_NATIVE_UNRUN",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/frozen/road-dash",
+  "binary_sha256": "1eeb72248cd3e8cd85f62b71eea96e1ca2e1d286b7c5ec0883b831c0cf0dd46b",
+  "binary_bytes": 265552496,
+  "source_manifest_sha256": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "logical_compile_files": 1214,
+  "actual_ROOT_fork_files": 832,
+  "source_recipe": "e877 private diagnostic +approved opt-in postgenuinegroundedJump1s preview andproducerphase correction; sameinheritedbuildpathrelocation",
+  "source_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/frozen/source-receipt.json",
+  "source_receipt_sha256": "29d5bb21c78157014a8b6544077138a3a45a3581aafd8ea2aef4ad9751084afa",
+  "checks": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/frozen/checks.json",
+  "checks_sha256": "8285c9f399c7af130ff7ce63af679b6cadc0c9d16b0d753d9f0975b2abfa3b24",
+  "passed_commands": [
+    "fmt",
+    "lockedbincheck",
+    "strictworkspacealltargetsClippy",
+    "9privatecamera",
+    "13models",
+    "lockedreleasebin"
+  ],
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/imad/.cache/roaddash-camera-tmp",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "profiles": {
+    "dev": {
+      "opt-level": 1,
+      "package": {
+        "*": {
+          "opt-level": 3
+        }
+      }
+    }
+  },
+  "features": {
+    "default": [
+      "offline",
+      "devtools",
+      "parallel_physics",
+      "netplay"
+    ],
+    "offline": [],
+    "netplay": [
+      "dep:mainline",
+      "dep:igd-next",
+      "dep:futures-lite",
+      "dep:getrandom",
+      "dep:flate2",
+      "dep:cpal"
+    ],
+    "devtools": [],
+    "parallel_physics": [
+      "bevy_rapier3d/parallel"
+    ],
+    "debug_physics": [
+      "bevy_rapier3d/debug-render-3d"
+    ],
+    "hanabi-experiment": [
+      "dep:bevy_hanabi"
+    ]
+  },
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/frozen/full1214-source.tar.gz",
+  "source_archive_sha256": "4d7a09ae5350f8d377956e4709e0b8485a14a7fcdf2757ee67b81f4c39b58d70",
+  "runner": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/run_two_profile_cases.py",
+  "runner_sha256": "48c71cf09a95a256f44a5c7ceba4169ed24e98ae40507c6031a3fd25b90062e4",
+  "auxiliary_files": {
+    "validate_run.py": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1",
+    "focus_audit.py": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+    "review_frames.py": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63",
+    "run_two_profile_cases.py": "48c71cf09a95a256f44a5c7ceba4169ed24e98ae40507c6031a3fd25b90062e4",
+    "runner-provenance.json": "4bc8430d10a3407d8f1960739061782707dbb0b7ba8490c977e551b0fbce9fc9",
+    "prelanding-baselines.json": "baaf92bc99ed5242216c62baf530eec872318dc075c720e7e33c46a4158e3649",
+    "compare_prelanding.py": "eebab843cd342c4047ca24a30350d55f283cdf588c0a9a1119ae88f6ab7802da"
+  },
+  "recompile_witness": {
+    "release_command_started_unix": 1796386089.8276098,
+    "release_binary_mtime_ns": 1796386305520442852,
+    "release_binary_mtime_after_start": true,
+    "actual_test_executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e",
+    "test_mtime_ns": 1796386084240518940
+  },
+  "original_e877_a412_preserved": true,
+  "no_main_source_change": true,
+  "native_status": "UNRUN; coordinatorGPUwindow only aftermounted6+animal4",
+  "no_autoretry": true,
+  "physical_refresh_human_jitter_or_rowclosure_claim": false,
+  "concurrent_parent_native_scope": "mounted6functional only; no timing/performance claims",
+  "created_unix": 1796386341.9565718,
+  "handoff": "sharedtarget release/debug artifacts may nowbe private; root must perform ownmtime+debug/release rebuild beforeworkspace Run/finalization; childdoesNOTrestoretarget"
+}

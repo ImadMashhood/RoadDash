@@ -1,0 +1,28 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.28s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 6 tests
+test game::crossing_walkers::tests::actual_hills_factory_crossing_controller_is_observed_at_production_drive_phase ... FAILED
+test game::crossing_walkers::tests::adjacent_actual_displacement_forecasts_despite_zero_writeback_velocity ... ok
+test game::crossing_walkers::tests::inactive_and_race_reset_prune_history_without_reusing_old_motion ... ok
+test game::crossing_walkers::tests::one_world_snapshot_is_reusable_for_multiple_riders_and_full_owner_generations ... ok
+test game::crossing_walkers::tests::projected_bounds_use_actual_offset_compound_and_rotated_shape ... ok
+test game::crossing_walkers::tests::stale_zero_teleported_and_new_trip_motion_remain_conservative ... ok
+
+failures:
+
+---- game::crossing_walkers::tests::actual_hills_factory_crossing_controller_is_observed_at_production_drive_phase stdout ----
+
+thread 'game::crossing_walkers::tests::actual_hills_factory_crossing_controller_is_observed_at_production_drive_phase' (3089382) panicked at src/game/crossing_walkers_tests.rs:312:5:
+assertion `left == right` failed
+  left: 12
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    game::crossing_walkers::tests::actual_hills_factory_crossing_controller_is_observed_at_production_drive_phase
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 776 filtered out; finished in 13.11s
+
+error: test failed, to rerun pass `-p road-dash --lib`

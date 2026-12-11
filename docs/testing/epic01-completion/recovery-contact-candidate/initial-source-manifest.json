@@ -1,0 +1,30 @@
+{
+  "base_commit": "7b3b47b6a6770b79fae7dea640b598214bd46229",
+  "status": "SOURCE_REVIEW_ONLY_UNCOMPILED_UNRUN",
+  "patch": "/tmp/epic01-grounded-start-review.patch",
+  "patch_sha256": "1c7ab75b07f08c6815c0e2f58d6b97d4df272ac6e59f020422e67db53f870864",
+  "archived_test_source_prefix_sha256": "50c3dabfda3f0b3b801a7259603b8804084d85602bf554e7daab18782397bf8b",
+  "archived_tests_preserved_byte_for_byte_as_prefix": true,
+  "files": {
+    "src/recovery.rs": "335df4eaa6489af14cb40f46279941951db86ec93f6a800dfcbf90ad27b4509f",
+    "src/recovery/standup.rs": "ac5b906bef98ac84ba5dc9fe62de541fd43fbcedad7f27267cdfb210e4f220fd",
+    "src/recovery/standup/tests.rs": "6c0ebfd7d9d56b5ca965af20503c100bd309625d27359381b5e83679da3655ac",
+    "src/recovery/standup/tests/support_order_tests.rs": "b5ee552b617ad5730efa5a249456ae981914b702995dd507c3ec7d53e6759f4b",
+    "src/recovery/standup/tests/metro_upright_snapshot.json": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0",
+    "src/recovery/standup/tests/support_order_tests/grounding_tests.rs": "2d2885f02c93c3db642d0172e01f5c13f05c434e87a37e724aa922448a88e8db"
+  },
+  "candidate_version": "ADR254 testing candidate, finite/unit backend pose guard and bilateral authored foot dimensions",
+  "original17_test_file_retained_byte_prefix": true,
+  "archived5_test_source_prefix_unchanged": true,
+  "main_applied_for_root_verification_not_promoted": true,
+  "main_exact_candidate_file_matches": {
+    "src/recovery.rs": true,
+    "src/recovery/standup.rs": true,
+    "src/recovery/standup/tests.rs": true,
+    "src/recovery/standup/tests/support_order_tests.rs": true,
+    "src/recovery/standup/tests/metro_upright_snapshot.json": true,
+    "src/recovery/standup/tests/support_order_tests/grounding_tests.rs": true
+  },
+  "additional_pose_guard_tests": 1,
+  "validation": "scoped rustfmt; no Cargo, compiler, tests or native execution"
+}

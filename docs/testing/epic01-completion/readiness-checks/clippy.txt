@@ -1,0 +1,26 @@
+    Checking rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1)
+    Checking bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: type `world_gen::metropolis::geometry::PavementSupport` is more private than the item `environment::patrol`
+    --> src/environment.rs:998:1
+     |
+ 998 | / pub fn patrol(
+ 999 | |     race: Res<Race>,
+1000 | |     track: Res<Track>,
+1001 | |     pavement: Option<Res<crate::world_gen::metropolis::geometry::PavementSupport>>,
+...    |
+1017 | |     >,
+1018 | | ) {
+     | |_^ function `environment::patrol` is reachable at visibility `pub`
+     |
+note: but type `world_gen::metropolis::geometry::PavementSupport` is only usable at visibility `pub(crate)`
+    --> src/world_gen/metropolis/geometry.rs:178:1
+     |
+ 178 | pub(crate) struct PavementSupport {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `-D private-interfaces` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(private_interfaces)]`
+
+error: could not compile `road-dash` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 1 previous error

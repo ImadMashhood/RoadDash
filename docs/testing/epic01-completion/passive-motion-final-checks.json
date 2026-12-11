@@ -1,0 +1,122 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.578488774015568,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-fmt.txt",
+    "utc": "2026-12-03T07:08:08.604782+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 8.269624151987955,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-clippy.txt",
+    "utc": "2026-12-03T07:08:16.874870+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 166.76830992900068,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-workspace.txt",
+    "utc": "2026-12-03T07:11:03.643685+00:00"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.444059483008459,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-models.txt",
+    "utc": "2026-12-03T07:11:06.088702+00:00"
+  },
+  {
+    "name": "kcc",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "idle_and_animated_children_preserve_immediate_fixed_kcc_writeback",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.04705992399249226,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-kcc.txt",
+    "utc": "2026-12-03T07:11:06.136184+00:00"
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 24.029972641030326,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-build.txt",
+    "utc": "2026-12-03T07:11:30.166664+00:00"
+  },
+  {
+    "name": "offline-check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 0,
+    "seconds": 4.333586322027259,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-offline-check.txt",
+    "utc": "2026-12-03T07:11:34.500869+00:00"
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.8839271949836984,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-audit.txt",
+    "utc": "2026-12-03T07:11:35.385222+00:00"
+  },
+  {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 88.61146698601078,
+    "log": "docs/testing/epic01-completion/logs/passive-motion-final-release.txt",
+    "utc": "2026-12-03T07:13:03.997190+00:00"
+  }
+]

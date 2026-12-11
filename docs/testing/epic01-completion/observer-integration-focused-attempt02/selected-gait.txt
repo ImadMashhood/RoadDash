@@ -1,0 +1,10 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.32s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 3 tests
+test verification::animal_contacts::cow_gait::tests::unrelated_global_scene_does_not_fabricate_selected_binding_loss ... ok
+test verification::animal_contacts::cow_gait::tests::selected_current_typed_owner_failure_is_observed_even_when_global_is_unready ... ok
+test verification::animal_contacts::cow_gait::tests::actual_camera_must_be_unique_unparented_nonphysical_primary_target ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 794 filtered out; finished in 0.00s
+

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_file_count": 1222,
+  "source_manifest_sha256": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release",
+    "--target-dir",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target"
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0",
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/temp"
+  },
+  "reason": "Independent original-source release after explicit supersession of dev incremental1 release profile; earlier phase remains interrupted/not passed.",
+  "start": 1796933976.0578108,
+  "script_sha256": "a909f919b3882c9cf68e02bb473ef69caf8c64200f8921f694b181f36088039b",
+  "performance_claim": false,
+  "pid": 136172,
+  "exit_code": 0,
+  "wall_seconds": 151.27960872650146,
+  "binary_sha256": "2d51b2bbedf021316651970e38cb21c2bfd843f42f46334977e0ddcd4a38319a",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash"
+}

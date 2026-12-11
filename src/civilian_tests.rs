@@ -2,7 +2,6 @@ use super::*;
 
 #[test]
 fn hills_opening_cars_have_clear_spawns_and_slow_leader_encounters() {
-    let track = Track::hills().unwrap();
     assert_eq!(HILLS_HEAVY_END + HILLS_OPENING_CARS, 44);
     assert_eq!(hills_car_start(0), Some(350.));
     assert_eq!(hills_car_start(3), Some(2650.));
@@ -11,14 +10,8 @@ fn hills_opening_cars_have_clear_spawns_and_slow_leader_encounters() {
     let starts: Vec<_> = (HILLS_HEAVY_END..HILLS_HEAVY_END + HILLS_OPENING_CARS)
         .map(|i| hills_car_start(i).unwrap())
         .collect();
-    assert_eq!(starts, [500., 570., 640., 710., 780., 850.]);
-    for &station in &starts {
-        let lane = (track.half_width(station) * 0.48).min(3.1);
-        let (a, _) = track.street_sample(0, station, lane);
-        let (b, _) = track.street_sample(0, station + 70., lane);
-        assert!(a.distance(b) > 8., "opening car envelopes overlap");
-    }
-    assert!(starts[0] - crate::heavy_traffic::selection(24).unwrap().1 > 20.);
+    assert_eq!(starts, [880., 80., 920., 960., 150., 1000.]);
+    // Real fleet/grid collider checks below replace synthetic station+70.
     assert!(crate::heavy_traffic::selection(33).unwrap().1 - hills_car_start(3).unwrap() > 20.);
 }
 
@@ -512,5 +505,493 @@ fn civilian_does_not_begin_pass_into_open_route_endpoint() {
                 "new pass borrowed road beyond authored endpoint"
             );
         }
+    }
+}
+
+#[derive(Clone)]
+struct InitialFleetCar {
+    entity: Entity,
+    id: u32,
+    route: usize,
+    progress: f32,
+    lane: f32,
+    cruise: f32,
+    pose: Transform,
+    shape: Collider,
+    model_index: usize,
+    model_id: Option<String>,
+    heavy: Option<crate::heavy_traffic::Kind>,
+}
+
+fn fleet_shape_signature(shape: &dyn bevy_rapier3d::parry::shape::Shape) -> String {
+    match shape.as_typed_shape() {
+        bevy_rapier3d::parry::shape::TypedShape::Compound(compound) => {
+            let children: Vec<_> = compound
+                .shapes()
+                .iter()
+                .map(|(pose, child)| {
+                    (
+                        pose.translation.to_array(),
+                        pose.rotation.to_array(),
+                        fleet_shape_signature(child.as_ref()),
+                    )
+                })
+                .collect();
+            format!("compound:{children:?}")
+        }
+        primitive => format!("{primitive:?}"),
+    }
+}
+
+fn initial_hills_fleet_scene() -> App {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = crate::world_gen::hills::bridge::fleet_collision_test_scene();
+    // Collision-only freezes authored actors while retaining real generated
+    // resident-road/terrain/bridge query geometry. No surrogate ground plane.
+    for mut config in app
+        .world_mut()
+        .query::<&mut RapierConfiguration>()
+        .iter_mut(app.world_mut())
+    {
+        config.simulation_mode = SimulationMode::CollisionOnly;
+    }
+    app.init_resource::<GameContent>()
+        .init_resource::<racing::DriveFrame>()
+        .insert_resource(Race {
+            phase: Phase::Countdown,
+            ..default()
+        })
+        .insert_resource(Persistence(false))
+        .add_message::<AudioCue>();
+    app.world_mut().run_system_once(setup_race).unwrap();
+    // Emit the genuine authored heavy tires, without GLB loading or a renderer.
+    // Their transforms supply physical rolling locations; compound AABB corners
+    // mix unrelated chassis/trailer heights and are not wheel contacts.
+    app.world_mut()
+        .run_system_once(
+            |mut commands: Commands, cars: Query<(Entity, &crate::actors::PendingTraffic)>| {
+                let art = crate::world::Art {
+                    props: None,
+                    models: None,
+                    cube: Handle::default(),
+                    sphere: Handle::default(),
+                    wheel: Handle::default(),
+                    dark: Handle::default(),
+                    metal: Handle::default(),
+                    white: Handle::default(),
+                    colors: vec![Handle::default(); 15],
+                    helmets: vec![],
+                    bike_colors: vec![],
+                };
+                for (owner, pending) in &cars {
+                    if let Some(kind) = pending.heavy {
+                        crate::heavy_traffic::attach(
+                            &mut commands,
+                            &art,
+                            owner,
+                            kind,
+                            pending.index,
+                        );
+                    }
+                }
+            },
+        )
+        .unwrap();
+    for _ in 0..2 {
+        app.update();
+    }
+    {
+        let mut frame = app.world_mut().resource_mut::<racing::DriveFrame>();
+        frame.eligible = true;
+        frame.active = false;
+    }
+    // Ordinary countdown invocation establishes the actual controller's
+    // stored cruise/lane ratio; it does not advance any car's station.
+    app.world_mut()
+        .run_system_once(traffic_driving::drive)
+        .unwrap();
+    // Production updates the trailer's visible pose AND owning compound before
+    // SyncBackend. A still-straight -7.5m placeholder is not the initial fleet.
+    app.world_mut()
+        .run_system_once(crate::heavy_traffic::update)
+        .unwrap();
+    app.update();
+    app
+}
+
+fn actual_initial_fleet(app: &mut App) -> Vec<InitialFleetCar> {
+    let mut cars: Vec<_> = app
+        .world_mut()
+        .query::<(
+            Entity,
+            &crate::online::TrafficId,
+            &Traffic,
+            &TrafficYield,
+            &Transform,
+            &Collider,
+            &crate::actors::PendingTraffic,
+        )>()
+        .iter(app.world())
+        .map(|(entity, id, car, state, pose, shape, presentation)| {
+            assert_eq!(presentation.index, id.0 as usize);
+            assert!(state.start_progress.is_some());
+            InitialFleetCar {
+                entity,
+                id: id.0,
+                route: car.route,
+                progress: car.progress,
+                lane: car.lane,
+                cruise: state
+                    .cruise
+                    .expect("real countdown captures authored cruise"),
+                pose: *pose,
+                shape: shape.clone(),
+                model_index: presentation.index,
+                model_id: presentation.heavy.is_none().then(|| {
+                    crate::vehicle_profiles::traffic_model_id(presentation.index).to_owned()
+                }),
+                heavy: presentation.heavy,
+            }
+        })
+        .collect();
+    cars.sort_by_key(|car| car.id);
+    assert_eq!(
+        cars.iter().map(|car| car.id).collect::<Vec<_>>(),
+        (0..44).collect::<Vec<_>>()
+    );
+    cars
+}
+
+#[test]
+fn actual_hills_fleet_initial_envelopes_clear_every_neighbor_and_rider_grid() {
+    use bevy_rapier3d::rapier::{math::Pose, parry::query::distance};
+    let mut app = initial_hills_fleet_scene();
+    let cars = actual_initial_fleet(&mut app);
+    let riders: Vec<_> = app
+        .world_mut()
+        .query::<(&Rider, &Transform, &Collider)>()
+        .iter(app.world())
+        .map(|(r, t, c)| (r.id, *t, c.clone()))
+        .collect();
+    assert_eq!(riders.len(), 15);
+    let mut grid_ids = riders.iter().map(|r| r.0).collect::<Vec<_>>();
+    grid_ids.sort_unstable();
+    assert_eq!(grid_ids, (0..15).collect::<Vec<_>>());
+    let mut violations = Vec::new();
+    for (index, car) in cars.iter().enumerate() {
+        let pose = Pose::from_parts(car.pose.translation, car.pose.rotation);
+        for other in cars.iter().skip(index + 1) {
+            let separation = distance(
+                &pose,
+                car.shape.raw.as_ref(),
+                &Pose::from_parts(other.pose.translation, other.pose.rotation),
+                other.shape.raw.as_ref(),
+            )
+            .expect("actual authored fleet shape pair must support exact distance");
+            if !separation.distance.is_finite() || separation.distance <= 0. {
+                violations.push(format!(
+                    "traffic{} @{} route{} vs traffic{} @{} route{} distance{}",
+                    car.id,
+                    car.progress,
+                    car.route,
+                    other.id,
+                    other.progress,
+                    other.route,
+                    separation.distance
+                ));
+            }
+        }
+        for (id, other, shape) in &riders {
+            let separation = distance(
+                &pose,
+                car.shape.raw.as_ref(),
+                &Pose::from_parts(other.translation, other.rotation),
+                shape.raw.as_ref(),
+            )
+            .expect("actual vehicle/grid shape pair must support exact distance");
+            if !separation.distance.is_finite() || separation.distance <= 0. {
+                violations.push(format!(
+                    "traffic{} @{} vs grid{} distance{}",
+                    car.id, car.progress, id, separation.distance
+                ));
+            }
+        }
+    }
+    assert!(
+        violations.is_empty(),
+        "actual initial authored envelope conflicts: {violations:?}"
+    );
+}
+
+#[derive(Clone)]
+struct InitialRollingPoint {
+    label: String,
+    datum: Vec3,
+    physical_bottom: Vec3,
+}
+
+fn initial_rolling_points(
+    app: &mut App,
+    cars: &[InitialFleetCar],
+) -> std::collections::HashMap<Entity, Vec<InitialRollingPoint>> {
+    use std::collections::HashMap;
+    let mut points: HashMap<Entity, Vec<InitialRollingPoint>> = HashMap::new();
+    let tires: Vec<_> = app
+        .world_mut()
+        .query_filtered::<(Entity, &GlobalTransform), With<crate::heavy_traffic::HeavyTire>>()
+        .iter(app.world())
+        .map(|(entity, global)| (entity, *global))
+        .collect();
+    for (tire, global) in tires {
+        let mut owner = tire;
+        while !cars.iter().any(|car| car.entity == owner) {
+            owner = app
+                .world()
+                .get::<ChildOf>(owner)
+                .expect("every authored heavy tire descends from its Traffic root")
+                .parent();
+        }
+        // world.rs creates Cylinder::new(0.40, 0.20). heavy_traffic::wheel
+        // scales its actual radius/width and rotates its axle onto local X.
+        // All heavy wheel centres have local Y == radius: these are genuine
+        // rolling-datum points, not the full compound AABB's invented bottom.
+        for axle in [-0.10, 0., 0.10] {
+            let datum = global.affine().transform_point3(Vec3::new(-0.40, axle, 0.));
+            points.entry(owner).or_default().push(InitialRollingPoint {
+                label: format!("tire{tire:?}/axle{axle}"),
+                datum,
+                physical_bottom: datum,
+            });
+        }
+    }
+    for car in cars {
+        if let Some(kind) = car.heavy {
+            let tires = if kind == crate::heavy_traffic::Kind::Semi {
+                18
+            } else {
+                4
+            };
+            assert_eq!(
+                points.get(&car.entity).map_or(0, Vec::len),
+                tires * 3,
+                "traffic{} must use every actual heavy tire",
+                car.id
+            );
+            continue;
+        }
+        // The shipped ordinary-traffic control is one real raised cuboid.
+        // Sample its actual bottom face, then subtract its authored local
+        // clearance to obtain the street-sampler datum. This must not silently
+        // stand in for an opt-in hull with unknown rolling/contact metadata.
+        let compound = car.shape.raw.as_compound().expect("stock traffic compound");
+        assert_eq!(
+            compound.shapes().len(),
+            1,
+            "this stock-fleet fixture does not claim authored-hull wheel support"
+        );
+        let (part_pose, part) = &compound.shapes()[0];
+        let half = part
+            .as_cuboid()
+            .expect("stock physical cuboid")
+            .half_extents;
+        for x in [-half.x, 0., half.x] {
+            for z in [-half.z, 0., half.z] {
+                let bottom = part_pose.transform_point(Vec3::new(x, -half.y, z));
+                assert!(
+                    bottom.y > 0.,
+                    "stock body retains authored ground clearance"
+                );
+                points
+                    .entry(car.entity)
+                    .or_default()
+                    .push(InitialRollingPoint {
+                        label: format!("stock-bottom({x},{z})"),
+                        datum: car.pose.transform_point(bottom.with_y(0.)),
+                        physical_bottom: car.pose.transform_point(bottom),
+                    });
+            }
+        }
+    }
+    points
+}
+
+#[test]
+fn actual_hills_fleet_footprints_have_paved_ground_support_including_import_seam() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = initial_hills_fleet_scene();
+    let cars = actual_initial_fleet(&mut app);
+    let points = initial_rolling_points(&mut app, &cars);
+    let imported = app
+        .world()
+        .resource::<crate::world_gen::hills::city_slice::CitySlice>();
+    assert!(
+        imported.surfaces > 0 && imported.buildings > 0,
+        "the fixture must include the actual imported city, not a replacement road plane"
+    );
+    assert_eq!(
+        (imported.source_start, imported.source_finish),
+        (10500., 11500.)
+    );
+    let pavement: std::collections::HashSet<_> = app
+        .world_mut()
+        .query_filtered::<Entity, (
+            With<crate::world::Ground>,
+            Or<(
+                With<crate::environment::RoadChunk>,
+                With<crate::world_gen::hills::bridge::BridgeDeck>,
+            )>,
+        )>()
+        .iter(app.world())
+        .collect();
+    assert!(!pavement.is_empty());
+    app.world_mut().run_system_once(move |context: ReadRapierContext| {
+        let context = context.single().unwrap();
+        // This is the unchanged rolling-relief authoring bound already tested
+        // by heavy_traffic::tests::full_truck_and_tractor_geometry_stays_in_the_
+        // carriageway_on_both_routes (wheel_error < 0.2). Solver allowed_linear_
+        // error is not a contact requirement for prescribed kinematic roots.
+        // Hills ribbons are deliberately +0.025 above their sampler datum;
+        // imported street_sample already includes its road offset.
+        const MAX_ROLLING_RELIEF: f32 = 0.2;
+        let mut violations = Vec::new();
+        let mut probes = 0;
+        for car in &cars {
+            let bounds = car.shape.raw.compute_local_aabb();
+            let height = bounds.maxs.y - bounds.mins.y;
+            assert!(height.is_finite() && height > 0.);
+            let footprints = &points[&car.entity];
+            assert!(!footprints.is_empty());
+            for point in footprints {
+                probes += 1;
+                let origin = point.datum + Vec3::Y * height;
+                let predicate = |entity, _: &bevy_rapier3d::rapier::geometry::Collider| {
+                    pavement.contains(&entity)
+                };
+                let hit = context.cast_ray_and_get_normal(
+                    origin, Vec3::NEG_Y, height + MAX_ROLLING_RELIEF, true,
+                    QueryFilter::only_fixed().exclude_sensors().predicate(&predicate),
+                );
+                match hit {
+                    Some((_, hit)) if hit.normal.y > 0. => {
+                        let gap = point.datum.y - hit.point.y;
+                        println!("HILLS_INITIAL_SUPPORT id={} station={} route={} point={} rolling_gap_m={} physical_gap_m={} normal={:?}",
+                            car.id, car.progress, car.route, point.label, gap,
+                            point.physical_bottom.y - hit.point.y, hit.normal);
+                        if !gap.is_finite() || gap.abs() >= MAX_ROLLING_RELIEF {
+                            violations.push(format!("traffic{} @{} {} rolling gap{gap}",
+                                car.id, car.progress, point.label));
+                        }
+                    }
+                    _ => violations.push(format!("traffic{} @{} {} lacks actual paved support",
+                        car.id, car.progress, point.label)),
+                }
+            }
+        }
+        assert_eq!(probes, (44 - 8 - 6) * 9 + (8 * 18 + 6 * 4) * 3);
+        assert!(violations.is_empty(),
+            "all-fleet actual rolling/physical-footprint support conflicts: {violations:?}");
+    }).unwrap();
+}
+
+#[test]
+fn real_hills_traffic_reset_preserves_all44_entities_models_routes_cruises_and_shapes() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = initial_hills_fleet_scene();
+    let before = actual_initial_fleet(&mut app);
+    let entity_count = app.world().entities().count_spawned();
+    for original in &before {
+        let mut car = app.world_mut().get_mut::<Traffic>(original.entity).unwrap();
+        car.progress += 217.;
+        car.lane = -original.lane;
+        car.speed = -original.cruise * 0.5;
+        let mut state = app
+            .world_mut()
+            .get_mut::<TrafficYield>(original.entity)
+            .unwrap();
+        state.last_elapsed = 12.;
+        state.honk_remaining = 3.;
+        state.passing.phase = rr_core::civilian::Phase::Pass;
+        state.passing.blend = 1.;
+    }
+    // Synthetic prior-state corruption exercises the real existing countdown
+    // clock-rewind reset branch. It is not a native motion/performance receipt.
+    app.world_mut().resource_mut::<Race>().elapsed = 0.;
+    app.world_mut()
+        .run_system_once(traffic_driving::drive)
+        .unwrap();
+    // Compare the same complete production phase as the initial snapshot:
+    // trailer geometry update followed by backend transform normalization.
+    app.world_mut()
+        .run_system_once(crate::heavy_traffic::update)
+        .unwrap();
+    app.update();
+    let after = actual_initial_fleet(&mut app);
+    assert_eq!(app.world().entities().count_spawned(), entity_count);
+    for (original, restored) in before.iter().zip(&after) {
+        assert_eq!(restored.entity, original.entity);
+        assert_eq!(
+            (
+                restored.id,
+                restored.route,
+                restored.progress,
+                restored.lane,
+                restored.cruise
+            ),
+            (
+                original.id,
+                original.route,
+                original.progress,
+                original.lane,
+                original.cruise
+            )
+        );
+        assert_eq!(
+            (restored.model_index, &restored.model_id, restored.heavy),
+            (original.model_index, &original.model_id, original.heavy)
+        );
+        // Articulated traffic rebuilds its compound during its ordinary update;
+        // compare geometry rather than requiring the same allocation.
+        assert_eq!(
+            fleet_shape_signature(restored.shape.raw.as_ref()),
+            fleet_shape_signature(original.shape.raw.as_ref()),
+            "reset changed authored collider geometry for traffic{}",
+            original.id
+        );
+        assert_eq!(restored.pose, original.pose);
+        let car = app.world().get::<Traffic>(restored.entity).unwrap();
+        assert_eq!(car.speed, original.cruise);
+        let state = app.world().get::<TrafficYield>(restored.entity).unwrap();
+        assert_eq!(state.passing.phase, rr_core::civilian::Phase::Follow);
+        assert_eq!(state.passing.blend, 0.);
+        assert_eq!(state.honk_remaining, 0.);
+        assert_eq!(state.start_progress, Some(original.progress));
+        assert!(
+            app.world()
+                .get::<ColliderDisabled>(restored.entity)
+                .is_none()
+        );
+    }
+}
+
+#[test]
+fn actual_opening_cohort_retains_the_six_original_identity_route_model_and_cruise_contracts() {
+    let mut app = initial_hills_fleet_scene();
+    let cars = actual_initial_fleet(&mut app);
+    for (id, route, cruise, model) in [
+        (38, 0, -13., "PROP-CAF780D9A6D0"),
+        (39, 1, 18., "PROP-924E1D8366D6"),
+        (40, 0, -13., "PROP-DDEC0485A258"),
+        (41, 1, -13., "PROP-54B144E9C32A"),
+        (42, 0, 18., "PROP-1BE4037C3DC3"),
+        (43, 1, -13., "PROP-CB7672FE1584"),
+    ] {
+        let actual = &cars[id as usize];
+        assert_eq!(
+            (actual.id, actual.route, actual.cruise),
+            (id, route, cruise)
+        );
+        assert_eq!(actual.model_id.as_deref(), Some(model));
+        assert_eq!(actual.heavy, None);
+        assert_eq!(actual.progress, hills_car_start(id as usize).unwrap());
     }
 }

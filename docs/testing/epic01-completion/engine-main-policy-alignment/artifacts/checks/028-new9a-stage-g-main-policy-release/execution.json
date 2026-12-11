@@ -1,0 +1,52 @@
+{
+  "label": "new9a-stage-g-main-policy",
+  "operation": "release",
+  "status": "failure_or_interruption_retained",
+  "started_utc": "2026-12-04T14:17:44.592684+00:00",
+  "scope": "Approved StageG existing-main compatibility-policy release; not a bad-query repair; no native/performance",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "runner_sha256": "46b73cd9f7478342573028807095ddcabc29a7a545f8796c90f1371b3a56e9ba",
+  "source_manifest_sha256_before": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "flags": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "received_signals": [
+    {
+      "number": 15,
+      "name": "SIGTERM",
+      "observed_utc": "2026-12-04T14:18:53.349151+00:00",
+      "sender_unknown": true,
+      "forwarded_to_owned_group": true
+    }
+  ],
+  "native_or_performance_launched": false,
+  "cargo_pid": 3367787,
+  "owned_leader_identity": {
+    "pid": 3367787,
+    "uid": 1000,
+    "pgrp": 3367787,
+    "session": 3367787,
+    "start_ticks": 60634532
+  },
+  "exit_code": -15,
+  "wall_seconds": 68.7442825930193,
+  "source_manifest_sha256_after": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T14:18:59.468695+00:00"
+}

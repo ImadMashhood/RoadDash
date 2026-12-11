@@ -1,0 +1,11 @@
+{
+  "status": "PROPOSED_UNAPPLIED_UNCOMPILED",
+  "base_D_source_sha256": "75a33aa780cae444cc9a1714451f111446e7b460255cb9302283ce5548937890",
+  "base_D_binary_sha256": "a4afd018ce99816dfaaaf1730d32611b5f666e1c99d0a2106340f954ebcef4ab",
+  "file": "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/joint.rs",
+  "before_sha256": "b956da81a92f65e14878530e9d47d71bc1aa161281f09523475fa77665ec4caa",
+  "proposed_after_sha256": "841d5ae57c594edb4824831ae0cbae6a803b3612648887ce72c54a56be0144a9",
+  "patch_sha256": "2e6c5ac9bf1ad45cf191b8cac7e6f459407d7b1c34251b127db519c46d41d0ea",
+  "actual_order_witness_sha256": "6dc3cf4be210ac9433890aa07fca073647f94a0ef6aa2ea63aba449131aa7109",
+  "main_sort_snippet_exact": true
+}

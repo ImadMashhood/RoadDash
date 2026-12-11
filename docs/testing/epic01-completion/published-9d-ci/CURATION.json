@@ -1,0 +1,17 @@
+{
+  "scope": "published9d actual connector CI failure; private proposals not executed or applied by this agent",
+  "files_sha256": {
+    "receipt.json": "e7ae8428e2ddbb00b4d0400d8ffd3b922a5e9247f773fd91b25d76fbee794f70",
+    "remaining-51.json": "2c605430fc1b5712e3d10f86b27526501f39758302629fb84a8a04f8620c4f44",
+    "NEXT_SOFTWARE.md": "bf31d5826bdab7ddf4b9773ce8d3a50e2dd59d9791f06f73c55ea2260385a4f2",
+    "windows-platform-heading.patch": "8ab6c66f38a7cbea0fecea66096f309a0fa262f60b31309c78571eea3d645ab4",
+    "HILLS05_CHRONOLOGY.md": "7ec89b28c23c1e44c908d3a6ac7142245994ddca6c115116f5c77831f35d51a3",
+    "HILLS05_PROPOSED_IDENTITIES.json": "8daae8fd879afd5c0bb9ffa971b4d8fa419bbe073eaf164cb2b6380a89ddff1a",
+    "COW_MOTION_NEXT.md": "154e593fbf7c26d461b281747b48d0898ea2dcb014330e1c2c21d7637613fcf9"
+  },
+  "windows_patch_base_city_slice_sha256": "e7208c52320f979b9e61ec70645a33136d4167a4109a4d433d91a2694f03f9ae",
+  "windows_patch_rustfmt_only": true,
+  "windows_patch_followup": "Parent subsequently applied and began combined attempt04; no pass inferred here",
+  "hills05_candidate_applied": false,
+  "hills05_user_choice_pending": true
+}

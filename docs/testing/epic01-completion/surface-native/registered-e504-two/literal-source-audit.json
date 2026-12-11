@@ -1,0 +1,37 @@
+{
+  "history": {
+    "95c8904b": [
+      "- [ ] **RFU-SURF-01** Give sand the strongest driveable-surface speed penalty. Reason: issue29 reports insufficient sand slowdown; part: 01; dependencies: shared handling/Surface contract; acceptance: lower matched-grade acceleration and sustained speed than asphalt, dirt, gravel and grass, with stronger coasting slowdown; verification: both physical adapters, same bike/input/grade, native authored terrain and player-feel review. [Implementation/evidence](docs/testing/sand-speed/REPORT.md).",
+      "- [ ] **RFU-SURF-02** Align sand classification with authored ground on Hills and Metropolis. Reason: rendered sand was Dirt and lane coordinates can differ from pavement; part: 01; dependencies: RFU-SURF-01, terrain authoring; acceptance: sand only where authored, asphalt precedence at blended edges and both branches, no texture-pixel inference; verification: surface/schema tests and native surface/road support captures. [Evidence](docs/testing/sand-speed/REPORT.md).",
+      "- [ ] **RFU-SURF-03** Preserve predictable sand entry, exit and reverse. Reason: a hard speed clamp or excessive resistance can trap riders; part: 01; dependencies: RFU-SURF-01/02; acceptance: gradual energy loss, recoverable road pace, forward/reverse and AI traversal with accepted rigs unchanged; verification: adapter entry/exit/reverse regressions, native both-rig recovery and player-feel review. [Evidence](docs/testing/sand-speed/REPORT.md)."
+    ],
+    "fc258d3d": [
+      "- [ ] **RFU-SURF-01** Give sand the strongest driveable-surface speed penalty. Reason: issue29 reports insufficient sand slowdown; part: 01; dependencies: shared handling/Surface contract; acceptance: lower matched-grade acceleration and sustained speed than asphalt, dirt, gravel and grass, with stronger coasting slowdown; verification: both physical adapters, same bike/input/grade, native authored terrain and player-feel review. [Implementation/evidence](docs/testing/sand-speed/REPORT.md).",
+      "- [ ] **RFU-SURF-02** Align sand classification with authored ground on Hills and Metropolis. Reason: rendered sand was Dirt and lane coordinates can differ from pavement; part: 01; dependencies: RFU-SURF-01, terrain authoring; acceptance: sand only where authored, asphalt precedence at blended edges and both branches, no texture-pixel inference; verification: surface/schema tests and native surface/road support captures. [Evidence](docs/testing/sand-speed/REPORT.md).",
+      "- [ ] **RFU-SURF-03** Preserve predictable sand entry, exit and reverse. Reason: a hard speed clamp or excessive resistance can trap riders; part: 01; dependencies: RFU-SURF-01/02; acceptance: gradual energy loss, recoverable road pace, forward/reverse and AI traversal with accepted rigs unchanged; verification: adapter entry/exit/reverse regressions, native both-rig recovery and player-feel review. [Evidence](docs/testing/sand-speed/REPORT.md)."
+    ],
+    "deaa8c5f": [
+      "- [ ] **RFU-SURF-01** Give sand the strongest driveable-surface speed penalty. Reason: issue29 reports insufficient sand slowdown; part: 01; dependencies: shared handling/Surface contract; acceptance: lower matched-grade acceleration and sustained speed than asphalt, dirt, gravel and grass, with stronger coasting slowdown; verification: both physical adapters, same bike/input/grade, native authored terrain and player-feel review. [Implementation/evidence](docs/testing/sand-speed/REPORT.md). Integrated flat-grade adapter and exact-binary native functional checks pass; human feel and broader hardware/performance acceptance remain open.",
+      "- [ ] **RFU-SURF-02** Align sand classification with authored ground on Hills and Metropolis. Reason: rendered sand was Dirt and lane coordinates can differ from pavement; part: 01; dependencies: RFU-SURF-01, terrain authoring; acceptance: sand only where authored, asphalt precedence at blended edges and both branches, no texture-pixel inference; verification: surface/schema tests and native surface/road support captures. [Evidence](docs/testing/sand-speed/REPORT.md). Integrated schema, branch-road and both-map native classification checks pass; human terrain-edge review remains open.",
+      "- [ ] **RFU-SURF-03** Preserve predictable sand entry, exit and reverse. Reason: a hard speed clamp or excessive resistance can trap riders; part: 01; dependencies: RFU-SURF-01/02; acceptance: gradual energy loss, recoverable road pace, forward/reverse and AI traversal with accepted rigs unchanged; verification: adapter entry/exit/reverse regressions, native both-rig recovery and player-feel review. [Evidence](docs/testing/sand-speed/REPORT.md). Integrated adapter reverse/entry/exit/AI and both-rig native recovery checks pass; steep-uphill parking reverse and human feel remain open."
+    ]
+  },
+  "source": {
+    "src/track.rs": {
+      "current": "99f76decc5bbdc8fbca98f102b5a9c8e81223aca349ad86a383908b6c8c6f20b",
+      "frozen": "99f76decc5bbdc8fbca98f102b5a9c8e81223aca349ad86a383908b6c8c6f20b",
+      "equal": true
+    },
+    "src/surface_survey.rs": {
+      "current": "ec21e74304b6549d7f366823a5f3cf96b6fd2b67323aac3d7856b2e3313f9fb0",
+      "frozen": "ec21e74304b6549d7f366823a5f3cf96b6fd2b67323aac3d7856b2e3313f9fb0",
+      "equal": true
+    },
+    "crates/rr_core/src/surface.rs": {
+      "current": "4cc19287ece4d4d6f934b0d99d9ae35a5c9351efbcad36162ce40c9ef42067fd",
+      "frozen": "4cc19287ece4d4d6f934b0d99d9ae35a5c9351efbcad36162ce40c9ef42067fd",
+      "equal": true
+    }
+  },
+  "interpretation": "OriginalSURF02 requires technical schema/branch/authoredsurface support captures, not human terrain-edge review; that caveat is appended later. OriginalSURF01/03 explicitly include player-feel review and remainopen. Fresh native two-map tests sample route0; authored branch/asphalt precedence evidence is separately supplied by existing current passing tests."
+}

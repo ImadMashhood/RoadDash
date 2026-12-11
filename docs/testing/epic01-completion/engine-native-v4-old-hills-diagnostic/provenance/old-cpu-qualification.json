@@ -1,0 +1,11 @@
+{
+  "rustc_version": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "target_cpu": "x86-64",
+  "build_profile": "release",
+  "checks_passed": true,
+  "source_manifest_sha256": "07727cd1397db1d18d3f7b8cf47fcab87ac79da3e3aa84d18cc0d3813f944e10",
+  "binary_sha256": "7b38c071e0c582eb9baba77fa260e261ae667c5a841e6f89c8fc4ad688c69444",
+  "checks_scope": "PRIVATE v4 existing8diagnostic+9newtypedassociation controls,fmtall+lockedrelease; original4physical/18lab not rerun; no native/performance claim",
+  "actual_qualification_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/007-old-final/execution.json",
+  "actual_qualification_sha256": "c377bdecd7184e76559da2c8cd865bdd3fc7f4a5228776c38c4891e9aeb7d670"
+}

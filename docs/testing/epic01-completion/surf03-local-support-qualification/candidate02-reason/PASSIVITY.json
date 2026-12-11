@@ -1,0 +1,9 @@
+{
+  "old": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/staged-once/assisted.json",
+  "old_sha256": "e771ffa047c48f5f21f11906ff16e85d475b654953f8a8055bf1390890100066",
+  "diagnostic": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-reason-private/diagnostic-once/assisted.json",
+  "diagnostic_sha256": "e771ffa047c48f5f21f11906ff16e85d475b654953f8a8055bf1390890100066",
+  "entire_three_row_JSON_byte_identical": true,
+  "all_three_exported_rows_value_identical": true,
+  "scope": "Only existing exported3rows/admission/outcome; originalcaseFAILED atindex2, no forced360continuation. No hidden/substep/fullphysics or walltiming equality; diagnostic-default-off binary not separately run."
+}

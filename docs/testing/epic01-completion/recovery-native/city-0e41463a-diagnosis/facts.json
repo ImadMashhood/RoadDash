@@ -1,0 +1,823 @@
+{
+  "first_failed_placement": {
+    "fixed_tick": 983,
+    "race_elapsed_s": 12.04998779296875,
+    "recovery_elapsed_s": 2.516664981842041
+  },
+  "terminal": {
+    "fixed_tick": 1163,
+    "race_elapsed_s": 15.049942016601562,
+    "recovery_elapsed_s": 5.516683578491211,
+    "cause": "RecoveryBlocked",
+    "stage": "Falling"
+  },
+  "elapsed_failed_watch_ticks": 180,
+  "first_remount_confirmed": true,
+  "second_remount_completed": false,
+  "original_timeout_preserved": "src/verification.rs:1169 render smoke test timed out during recovery",
+  "buffer_timestamp_status": "not stored; separate from fresh terminal",
+  "buffer_route_rejects": {
+    "actual_contact": 21,
+    "actual_sweep": 0,
+    "all_logged_actual_contact_blockers": "current own wreck37536v1"
+  },
+  "terminal_support_ray": {
+    "backend_torso_pose": {
+      "finite": true,
+      "rotation_xyzw": [
+        0.38418063521385193,
+        -0.21873342990875244,
+        0.08741963654756546,
+        0.8927030563354492
+      ],
+      "translation": [
+        -0.05446784198284149,
+        0.8754400610923767,
+        3857.114501953125
+      ]
+    },
+    "direction": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "event": "fresh_terminal_original_support_ray",
+    "filter": "EXCLUDE_DYNAMIC | EXCLUDE_SENSORS; exclude exact owner and direct OwnedBody(owner,Ragdoll) collider entities, identical to place",
+    "fixed_tick": 1163,
+    "hit": {
+      "collider": {
+        "collider_handle": "ColliderHandle(Index { index: 347, generation: 0 })",
+        "enabled": true,
+        "id": {
+          "bits": 4294946857,
+          "entity": "20438v0"
+        },
+        "ownership": {
+          "class": "no_direct_owned_body_metadata"
+        },
+        "parent": {
+          "body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "next_pose": {
+              "finite": true,
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translation": [
+                0.0,
+                -0.014999999664723873,
+                2580.0
+              ]
+            },
+            "pose": {
+              "finite": true,
+              "rotation_xyzw": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "translation": [
+                0.0,
+                -0.014999999664723873,
+                2580.0
+              ]
+            },
+            "sleeping": false,
+            "type": "Fixed",
+            "velocity_finite": true
+          },
+          "entity": {
+            "bits": 4294946857,
+            "entity": "20438v0"
+          },
+          "handle": "RigidBodyHandle(Index { index: 347, generation: 0 })",
+          "ownership": {
+            "class": "no_direct_owned_body_metadata"
+          }
+        },
+        "pose": {
+          "finite": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translation": [
+            0.0,
+            -0.014999999664723873,
+            2580.0
+          ]
+        },
+        "sensor": false,
+        "shape": {
+          "half_extents": [
+            7.0,
+            0.03999999910593033,
+            2840.0
+          ],
+          "kind": "cuboid"
+        },
+        "world_aabb": {
+          "max": [
+            7.0,
+            0.02499999850988388,
+            5420.0
+          ],
+          "min": [
+            -7.0,
+            -0.054999999701976776,
+            -260.0
+          ]
+        }
+      },
+      "computed_floor_y": 0.02499997615814209,
+      "feature": "Face(4)",
+      "finite": true,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "point": [
+        -0.05446784198284149,
+        0.02499997615814209,
+        3857.114501953125
+      ],
+      "production_height_guard_passes": true,
+      "production_normal_guard_passes": true,
+      "subshape": 0,
+      "time_of_impact": 1.0504400730133057,
+      "torso_to_computed_floor_m": 0.8504400849342346
+    },
+    "max_time_of_impact": 4.0,
+    "observation_phase": "recover/RecoveryBlocked check, before setting wasted; latest completed backend snapshot",
+    "origin": [
+      -0.05446784198284149,
+      1.0754400491714478,
+      3857.114501953125
+    ],
+    "owner": {
+      "bits": 4294934667,
+      "entity": "32628v0"
+    },
+    "provenance": "fresh diagnostic recomputation at terminal; NOT the prior rejected placement decision",
+    "solid": true,
+    "torso": [
+      -0.05446784198284149,
+      0.8754400610923767,
+      3857.114501953125
+    ],
+    "torso_collider": {
+      "bits": 8589791486,
+      "entity": "143105v1"
+    },
+    "torso_input": "current ECS torso Transform translation supplied by recover"
+  },
+  "terminal_capture_completeness": {
+    "absence_proof_requires_untruncated_complete_snapshot": true,
+    "bodies_emitted": 17,
+    "bodies_total": 17,
+    "bodies_truncated": 0,
+    "event": "end",
+    "geometric_points_emitted": 54,
+    "geometric_points_total": 57,
+    "geometric_points_truncated": 3,
+    "manifolds_emitted": 19,
+    "manifolds_total": 19,
+    "manifolds_truncated": 0,
+    "owner": {
+      "bits": 4294934667,
+      "entity": "32628v0"
+    },
+    "pairs_emitted": 42,
+    "pairs_total": 42,
+    "pairs_truncated": 0,
+    "requested_invalid": 0,
+    "requested_total": 17,
+    "solver_points_emitted": 38,
+    "solver_points_total": 38,
+    "solver_points_truncated": 0
+  },
+  "terminal_active_wreck_pairs": [
+    {
+      "collider1": {
+        "bits": 8589786746,
+        "entity": "147845v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.006820376962423325,
+        0.9842296838760376,
+        0.17676401138305664
+      ],
+      "geometric_min_signed_distance": -0.010225186124444008,
+      "solver_points": 1
+    },
+    {
+      "collider1": {
+        "bits": 8589787047,
+        "entity": "147544v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.005421534180641174,
+        0.9845867156982422,
+        0.1748138964176178
+      ],
+      "geometric_min_signed_distance": 0.0024265542160719633,
+      "solver_points": 3
+    },
+    {
+      "collider1": {
+        "bits": 8589787049,
+        "entity": "147542v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.0025451406836509705,
+        -0.9846277236938477,
+        -0.17464816570281982
+      ],
+      "geometric_min_signed_distance": -0.04733523726463318,
+      "solver_points": 2
+    },
+    {
+      "collider1": {
+        "bits": 8589791483,
+        "entity": "143108v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.00510406494140625,
+        0.9845417737960815,
+        0.17507609724998474
+      ],
+      "geometric_min_signed_distance": -4.3898820877075195e-05,
+      "solver_points": 3
+    },
+    {
+      "collider1": {
+        "bits": 8589791486,
+        "entity": "143105v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.004729457199573517,
+        0.9844183921813965,
+        0.17577943205833435
+      ],
+      "geometric_min_signed_distance": -0.003148387186229229,
+      "solver_points": 1
+    },
+    {
+      "collider1": {
+        "bits": 8589791487,
+        "entity": "143104v1"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        0.0031261146068573,
+        0.9846302270889282,
+        0.17462435364723206
+      ],
+      "geometric_min_signed_distance": -0.3064359724521637,
+      "solver_points": 4
+    },
+    {
+      "collider1": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "collider2": {
+        "bits": 8589897050,
+        "entity": "37541v1"
+      },
+      "normal_toward_collider1": [
+        0.005103858187794685,
+        0.9845415353775024,
+        0.17507654428482056
+      ],
+      "geometric_min_signed_distance": 0.0015302598476409912,
+      "solver_points": 3
+    },
+    {
+      "collider1": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "collider2": {
+        "bits": 8589897051,
+        "entity": "37540v1"
+      },
+      "normal_toward_collider1": [
+        -0.02799888700246811,
+        -0.277147114276886,
+        -0.9604194760322571
+      ],
+      "geometric_min_signed_distance": -0.024116015061736107,
+      "solver_points": 4
+    },
+    {
+      "collider1": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "collider2": {
+        "bits": 8589897052,
+        "entity": "37539v1"
+      },
+      "normal_toward_collider1": [
+        -0.9995754957199097,
+        1.613987478776835e-06,
+        0.029136545956134796
+      ],
+      "geometric_min_signed_distance": -0.08266477286815643,
+      "solver_points": 2
+    },
+    {
+      "collider1": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "collider2": {
+        "bits": 8589897053,
+        "entity": "37538v1"
+      },
+      "normal_toward_collider1": [
+        0.005104146432131529,
+        0.9845415949821472,
+        0.1750759482383728
+      ],
+      "geometric_min_signed_distance": -0.24844294786453247,
+      "solver_points": 3
+    },
+    {
+      "collider1": {
+        "bits": 4294946857,
+        "entity": "20438v0"
+      },
+      "collider2": {
+        "bits": 8589897055,
+        "entity": "37536v1"
+      },
+      "normal_toward_collider1": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "geometric_min_signed_distance": -1.6458332538604736e-05,
+      "solver_points": 2
+    }
+  ],
+  "a556_vs_0e_critical_source": {
+    "src/recovery.rs": {
+      "same_bytes": true,
+      "sha256": "d9ed6860b5c5a856c01ccbf11344f726540648196ceaf27bcdef8b11f1d024b6"
+    },
+    "src/recovery/standup.rs": {
+      "same_bytes": true,
+      "sha256": "419affc36a159afa7cb12ef87cb12473f260bc3a4b7e9d3fc3560081b23b933f"
+    },
+    "crates/rr_core/src/recovery.rs": {
+      "same_bytes": true,
+      "sha256": "2604271f558d04ba0464acbe1885ab0d078c43e75ca5b9b3a9a0c957eead8701"
+    },
+    "src/verification.rs": {
+      "same_bytes": true,
+      "sha256": "d2810b62ee0fd5f80202076442c9be3607fc2b751d382cccd0836766dcf40629"
+    },
+    "src/vehicle.rs": {
+      "same_bytes": true,
+      "sha256": "6b6baeb7180f7437095c7e7abe94e5ec14f800be4fd4d4709813af7b952b64e4"
+    },
+    "src/biomechanics/velocity.rs": {
+      "same_bytes": true,
+      "sha256": "5934e4066556bfaf7d1997cdaa95ba0dfdd8cdc936fa8158462111425968b35e"
+    },
+    "src/biomechanics/muscles.rs": {
+      "same_bytes": true,
+      "sha256": "b86609bd7cd4c11cdb04c53f71234dd05d9dbd837474c475a1580a1d975588e9"
+    },
+    "content/biomechanics.json": {
+      "same_bytes": true,
+      "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+    },
+    "content/velocity_muscles.json": {
+      "same_bytes": true,
+      "sha256": "2294b1cdb327d835dd457954eab612f5163513bb10dda1a0eda27987fc501ce0"
+    }
+  },
+  "controlled_replay": {
+    "fixtures": [
+      {
+        "external_captured_count": 2,
+        "fixed_tick": null,
+        "fixture": "last-rejected-buffer-UNTIMESTAMPED",
+        "owned_count": 17,
+        "result": {
+          "actual_rejected_query_count": 3,
+          "collector_reliable": true,
+          "current_observed": null,
+          "current_option_wrapper": null,
+          "old_before_grace_place": null,
+          "same_admission": true
+        }
+      },
+      {
+        "external_captured_count": 2,
+        "fixed_tick": 1163,
+        "fixture": "fresh-terminal-tick1163",
+        "owned_count": 17,
+        "result": {
+          "actual_rejected_query_count": 3,
+          "collector_reliable": true,
+          "current_observed": null,
+          "current_option_wrapper": null,
+          "old_before_grace_place": null,
+          "same_admission": true
+        }
+      }
+    ],
+    "scope": "actual backend geometry; captured17+2slabs only; CollisionOnly, not natural physics/full world; untimestamped buffer distinct from terminal1163; terminal rotation inherited source identity not directly logged"
+  },
+  "native_pass_or_safe_correction_proven": false,
+  "no_new_placement_or_rig_difference_between_these_sources": true,
+  "last_perf_sample": {
+    "frames": 59,
+    "fixture_complete": false,
+    "player_progress_m": 3816.427978515625,
+    "race_elapsed_s": 15.966594696044922,
+    "racing": false,
+    "rider_pace": [
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 14,
+        "lane_m": 1.7144700288772583,
+        "plan_avoiding": true,
+        "plan_lane_m": -0.4637603759765625,
+        "plan_speed_mps": 26.144418716430664,
+        "progress_m": 300.1724853515625,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 26.20796775817871,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Approach",
+        "combat_target": 2,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 1,
+        "lane_m": -0.24502001702785492,
+        "plan_avoiding": false,
+        "plan_lane_m": 0.2970675230026245,
+        "plan_speed_mps": 47.90871047973633,
+        "progress_m": 546.801025390625,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 44.476741790771484,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 2,
+        "lane_m": -1.4236093759536743,
+        "plan_avoiding": true,
+        "plan_lane_m": -0.5999999046325684,
+        "plan_speed_mps": 57.71699523925781,
+        "progress_m": 572.9209594726562,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 44.90737533569336,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 3,
+        "lane_m": 5.368348121643066,
+        "plan_avoiding": true,
+        "plan_lane_m": 5.599999904632568,
+        "plan_speed_mps": 54.6473503112793,
+        "progress_m": 373.2644958496094,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 24.525680541992188,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Approach",
+        "combat_target": 2,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 4,
+        "lane_m": -5.376581192016602,
+        "plan_avoiding": true,
+        "plan_lane_m": -5.360795021057129,
+        "plan_speed_mps": 48.61111068725586,
+        "progress_m": 544.6494750976562,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 43.72768020629883,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Approach",
+        "combat_target": 7,
+        "effective_brake": 0.0,
+        "effective_throttle": 0.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 5,
+        "lane_m": -2.542330265045166,
+        "plan_avoiding": true,
+        "plan_lane_m": -0.4637603759765625,
+        "plan_speed_mps": 22.667016983032227,
+        "progress_m": 358.5791015625,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 22.558298110961914,
+        "static_guard_until_s": 0.0,
+        "throttle": false,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 6,
+        "lane_m": 2.9413726329803467,
+        "plan_avoiding": true,
+        "plan_lane_m": 3.2495975494384766,
+        "plan_speed_mps": 56.694000244140625,
+        "progress_m": 470.4181213378906,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 44.70166778564453,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 7,
+        "lane_m": 4.12312650680542,
+        "plan_avoiding": true,
+        "plan_lane_m": 4.123118877410889,
+        "plan_speed_mps": 21.538536071777344,
+        "progress_m": 359.5621032714844,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 21.572559356689453,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 8,
+        "lane_m": 1.4462395906448364,
+        "plan_avoiding": true,
+        "plan_lane_m": -5.599999904632568,
+        "plan_speed_mps": 56.45005798339844,
+        "progress_m": 340.0234069824219,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 25.74776840209961,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 9,
+        "lane_m": 1.9031462669372559,
+        "plan_avoiding": true,
+        "plan_lane_m": -0.4637603759765625,
+        "plan_speed_mps": 24.224836349487305,
+        "progress_m": 322.5623779296875,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 24.236738204956055,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 10,
+        "lane_m": -5.364506244659424,
+        "plan_avoiding": true,
+        "plan_lane_m": -5.599999904632568,
+        "plan_speed_mps": 51.70000076293945,
+        "progress_m": 448.3066711425781,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 42.677223205566406,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 1.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 11,
+        "lane_m": 0.14718246459960938,
+        "plan_avoiding": true,
+        "plan_lane_m": 0.5895203351974487,
+        "plan_speed_mps": 54.28499984741211,
+        "progress_m": 378.5692443847656,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 42.55314254760742,
+        "static_guard_until_s": 0.0,
+        "throttle": true,
+        "wasted": null
+      },
+      {
+        "brake": true,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 1.0,
+        "effective_throttle": 0.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 12,
+        "lane_m": -5.447386264801025,
+        "plan_avoiding": true,
+        "plan_lane_m": -5.447385787963867,
+        "plan_speed_mps": 29.427440643310547,
+        "progress_m": 304.52386474609375,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 41.9090690612793,
+        "static_guard_until_s": 0.0,
+        "throttle": false,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Approach",
+        "combat_target": 8,
+        "effective_brake": 0.0,
+        "effective_throttle": 0.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 13,
+        "lane_m": 5.288753509521484,
+        "plan_avoiding": true,
+        "plan_lane_m": -0.005196094512939453,
+        "plan_speed_mps": 26.578834533691406,
+        "progress_m": 328.6224365234375,
+        "recovery_stage": "Riding",
+        "route": 0,
+        "speed_mps": 26.52952766418457,
+        "static_guard_until_s": 0.0,
+        "throttle": false,
+        "wasted": null
+      },
+      {
+        "brake": false,
+        "combat_decision": "Race",
+        "combat_target": null,
+        "effective_brake": 0.0,
+        "effective_throttle": 0.0,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": null,
+        "id": 0,
+        "lane_m": 0.0,
+        "plan_avoiding": null,
+        "plan_lane_m": null,
+        "plan_speed_mps": null,
+        "progress_m": 3816.427978515625,
+        "recovery_stage": "Falling",
+        "route": 0,
+        "speed_mps": 0.0,
+        "static_guard_until_s": 0.0,
+        "throttle": false,
+        "wasted": "RecoveryBlocked"
+      }
+    ]
+  },
+  "limits": [
+    "terminal geometric points54/57:3truncated; no absence proof",
+    "captured17+two contacting slabs: no complete noncontact world census",
+    "CollisionOnly geometry replay is not natural crash/recovery/feel proof",
+    "terminal placement rotation not directly logged; inherited City/source identity stated",
+    "no gate/timeout/physics change, no native failure erased"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "endpoint_retry_backend_tests",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/qualification-candidate",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/target",
+  "jobs": 1,
+  "incremental": 0,
+  "rustflags": null,
+  "started_utc": "2026-12-04T18:31:48.926015+00:00",
+  "source_count": 1212,
+  "source_before": "cdfbc58224665e3642a6f2da98a67719801887c3f15894e6acaad04b8fd96e92",
+  "pid": 3474201,
+  "exit": 101,
+  "ended_utc": "2026-12-04T18:38:37.939044+00:00",
+  "source_after": "cdfbc58224665e3642a6f2da98a67719801887c3f15894e6acaad04b8fd96e92",
+  "source_unchanged": true,
+  "log_sha256": "8a3fb2c2323749b3efd6c9a5264a8d39aff2d99cbc1d17be9ca24753f581a64a"
+}

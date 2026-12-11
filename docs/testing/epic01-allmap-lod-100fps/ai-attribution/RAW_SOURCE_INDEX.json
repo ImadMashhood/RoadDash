@@ -1,0 +1,101 @@
+{
+  "scope": "ExactalreadyacceptedindividualnativeJSONLinputs; bad originalCityB2 excluded, independentacceptedcontinuationused",
+  "inputs": {
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/valley-1/logs/performance-98259.jsonl": {
+      "sha256": "a920f335f78799b94be5672545adb9c91704370f9dc8181a518fcc96c9a9553a",
+      "windows_selected": 17,
+      "actual_fixed_steps": 1301,
+      "render_frames": 1301
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/metro-1/logs/performance-97836.jsonl": {
+      "sha256": "83a2e06c75d443020739c06edee2f4f3b0a463202c582cd8a47c0fb6f91e01f6",
+      "windows_selected": 34,
+      "actual_fixed_steps": 1456,
+      "render_frames": 1456
+    },
+    "uncapped-matched-primary-attempt03/04-baseline-repeat2/hills-1/logs/performance-97051.jsonl": {
+      "sha256": "f66a1213b40a08bd51706b4b00d9defbc72f896883a9627dabf09fb0a2277704",
+      "windows_selected": 57,
+      "actual_fixed_steps": 1528,
+      "render_frames": 1528
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/city-1/logs/performance-96229.jsonl": {
+      "sha256": "bdd6b47159b038e7ebccd22bfb72192ce880de681dac282b3d504cc7103288e1",
+      "windows_selected": 42,
+      "actual_fixed_steps": 1460,
+      "render_frames": 1460
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/valley-1/logs/performance-95860.jsonl": {
+      "sha256": "b1e275d98f1f87e1bbbcc9157cd2976d52e3dbc579c3d4b44774b305b5fd5387",
+      "windows_selected": 18,
+      "actual_fixed_steps": 1356,
+      "render_frames": 1356
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/metro-1/logs/performance-95443.jsonl": {
+      "sha256": "27d540c9924fb20a76fbde8b602cd26f9fccc42d326931ba82a17e515bb85884",
+      "windows_selected": 34,
+      "actual_fixed_steps": 1485,
+      "render_frames": 1485
+    },
+    "uncapped-matched-primary-attempt03/03-source04-repeat2/hills-1/logs/performance-94686.jsonl": {
+      "sha256": "bc16ab23c85c04ebd2191702d5083bdc6134a587ae7bc6979123e8fd2eb42170",
+      "windows_selected": 57,
+      "actual_fixed_steps": 1509,
+      "render_frames": 1509
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/logs/performance-93959.jsonl": {
+      "sha256": "92fdf779a593eddcf827f5de0d92c8d0b87608a5e117714a24d25bd0097bcb7b",
+      "windows_selected": 48,
+      "actual_fixed_steps": 1496,
+      "render_frames": 1496
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/valley-1/logs/performance-93424.jsonl": {
+      "sha256": "a0e776598bf287ad57a4a5f867852dfdb5b3fba329e21b462f5d5c9275fc5904",
+      "windows_selected": 19,
+      "actual_fixed_steps": 1364,
+      "render_frames": 1364
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/metro-1/logs/performance-92959.jsonl": {
+      "sha256": "9f20b2b6ca8a5f59096cf280b8390a4d473aa61ce952dfcb07fedf187c4d2165",
+      "windows_selected": 35,
+      "actual_fixed_steps": 1485,
+      "render_frames": 1485
+    },
+    "uncapped-matched-primary-attempt03/02-source04-repeat1/hills-1/logs/performance-92172.jsonl": {
+      "sha256": "60affbddbe393a3ecb64b7445e5535d347592de8ae995b8c449c71749e4cc7a1",
+      "windows_selected": 56,
+      "actual_fixed_steps": 1516,
+      "render_frames": 1516
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/city-1/logs/performance-91292.jsonl": {
+      "sha256": "a8457db7edc976893bbcfd95a4a94bf51756080a04e065c89915ce5489eee788",
+      "windows_selected": 45,
+      "actual_fixed_steps": 1468,
+      "render_frames": 1468
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/valley-1/logs/performance-90674.jsonl": {
+      "sha256": "f93e5f6bb99477e0936dd73bed89cf4d51dc1b982164dbcbff2b04cb9903eb0e",
+      "windows_selected": 18,
+      "actual_fixed_steps": 1335,
+      "render_frames": 1335
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/metro-1/logs/performance-90127.jsonl": {
+      "sha256": "5172d333cd7fd3ccf33be0b18dfc06190ed037581ffea6cfdce354e8d5b7c030",
+      "windows_selected": 33,
+      "actual_fixed_steps": 1455,
+      "render_frames": 1455
+    },
+    "uncapped-matched-primary-attempt03/01-baseline-repeat1/hills-1/logs/performance-89152.jsonl": {
+      "sha256": "dd91135348a2b2864eb676f475b06eb761c07a5fc0eade21b4f59947af9ceba6",
+      "windows_selected": 60,
+      "actual_fixed_steps": 1536,
+      "render_frames": 1536
+    },
+    "uncapped-matched-city-b2-continuation/native/city-1/logs/performance-99444.jsonl": {
+      "sha256": "0e1cc6fffbb7c78f4ab59e205233f409aea57df633453c5c373ce03b60f54424",
+      "windows_selected": 47,
+      "actual_fixed_steps": 1474,
+      "render_frames": 1474
+    }
+  }
+}

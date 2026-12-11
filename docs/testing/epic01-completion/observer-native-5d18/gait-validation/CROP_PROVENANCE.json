@@ -1,0 +1,69 @@
+{
+  "crop_box": [
+    580,
+    300,
+    900,
+    600
+  ],
+  "resampling": false,
+  "source": "32 exact decoded PNG hashes in validation.json",
+  "purpose": "Technical visual review of unscaled selected-Cow crops; labels in added margins only; original PNGs unchanged.",
+  "sheets": [
+    {
+      "file": "output/testing/epic01-cow-gait-5d18-validation/actual-cow-frames-00-07.png",
+      "sha256": "4e0c38ed5d97fc2a613f1ca1d6fbde51ec5465c648c07e7f1ed05d901521ad90",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "file": "output/testing/epic01-cow-gait-5d18-validation/actual-cow-frames-08-15.png",
+      "sha256": "21e3dd45aaa522326fd0b9caea2db9564be14a275460a6645f95f54734225706",
+      "indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "file": "output/testing/epic01-cow-gait-5d18-validation/actual-cow-frames-16-23.png",
+      "sha256": "27a72086200721df964151b05f73d0dfbef9b19b38e48b8c9408539248f9a0b5",
+      "indices": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "file": "output/testing/epic01-cow-gait-5d18-validation/actual-cow-frames-24-31.png",
+      "sha256": "574bb114a955690fdd21fc09c67a6e1e1dc3c4fb09dad9b46707398e3d2b1bbd",
+      "indices": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    }
+  ]
+}

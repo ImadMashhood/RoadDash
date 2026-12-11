@@ -1,0 +1,171 @@
+{
+  "active_fixed_ticks": 867,
+  "adapter": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "name": "NVIDIA GeForce RTX 3080"
+  },
+  "colliders": 2777,
+  "comfort": {
+    "anti_nausea": false,
+    "deadzone": 0.15000000596046448,
+    "fov_degrees": 75.0,
+    "shake": 0.5,
+    "smoothing": 10.0,
+    "speed_fov": true,
+    "speed_lines": false
+  },
+  "entities": 149887,
+  "exceptional_recovery": {
+    "counts_first_and_hill": [
+      0,
+      0
+    ],
+    "extended_hills_fixture": false,
+    "penalties_seconds": [
+      0.0,
+      0.0
+    ],
+    "stationary_seconds": [
+      0.0,
+      0.0
+    ],
+    "unassisted_both": true
+  },
+  "fixed_recovery_stages": [
+    true,
+    true,
+    true
+  ],
+  "fixed_ticks": 1166,
+  "gamepads_connected": 1,
+  "last_gameplay_ms": 0.30072301626205444,
+  "last_physics_ms": 1.1904969215393066,
+  "measurement": "bounded wall-clock sample, not GPU timing or a hardware certification",
+  "recovery_at_run_capture": {
+    "farm_distance_and_height_delta_m": [
+      3.3359627723693848,
+      0.7301384806632996
+    ],
+    "hill_distance_and_height_delta_m": [
+      3.2999069690704346,
+      0.7023492455482483
+    ]
+  },
+  "render_frames": 1167,
+  "render_running_captured": true,
+  "route": 0,
+  "second_crash_initialization": {
+    "backend_velocity_mps": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+    "motion_velocity_mps": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "requested_speed_mps": 30.0
+  },
+  "target_hz": 60.0,
+  "track": {
+    "closed": false,
+    "collision_triangles": 0,
+    "gates": 9,
+    "id": "city-run-5300",
+    "length_m": 5300.0,
+    "race_finish_m": 4300.0,
+    "race_length_m": 4300.0,
+    "race_start_m": 0.0,
+    "render_triangles": 0
+  },
+  "vehicle": {
+    "active_content": {
+      "cosmetics": {
+        "helmet": "helmet-classic",
+        "suit": "suit-player"
+      },
+      "physics": {
+        "adapter": "bike-dynamic-01",
+        "bike": "prototype-bike-01",
+        "handling": "balanced",
+        "rig": "rider-eleven-body-01"
+      },
+      "rider": "rider-you",
+      "schema_version": 1,
+      "track": "city-run-5300",
+      "weapon": null
+    },
+    "bike_id": "prototype-bike-01",
+    "conditions": {
+      "balance": 100.0,
+      "bike_durability": 54.81604766845703,
+      "fight_stamina": 2500.0,
+      "rider_condition": 77.81707000732422
+    },
+    "crash_state": "Riding",
+    "dt": 0.01666666753590107,
+    "gear": 1,
+    "grip_force_n": 6520.201171875,
+    "grounded": [
+      true,
+      true
+    ],
+    "handling_id": "balanced",
+    "health": 100.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": 0.0,
+    "lean": 0.0,
+    "physics_adapter_id": "bike-dynamic-01",
+    "position": [
+      0.0,
+      0.025859713554382324,
+      4301.0
+    ],
+    "preset": "balanced",
+    "protocol_schema_version": 5,
+    "racer_slot": 0,
+    "raw_steer": 0.0,
+    "rider_id": 0,
+    "rider_rig_id": "rider-eleven-body-01",
+    "rpm": 1200.0,
+    "slip": 0.0,
+    "slip_angle": 0.0,
+    "speed_mps": 0.0,
+    "spring_force_n": [
+      2173.400390625,
+      2173.400390625
+    ],
+    "stable_rider_id": "rider-you",
+    "steering_force": 0.0,
+    "surface_mu": 1.5,
+    "suspension_m": [
+      0.04000002145767212,
+      0.04000002145767212
+    ],
+    "tick": 867,
+    "tire_force_n": [
+      0.0,
+      0.0
+    ],
+    "track_id": "city-run-5300",
+    "velocity": [
+      0.0,
+      0.09521695971488953,
+      0.0
+    ],
+    "weapon_id": null,
+    "yaw_rate": 0.0
+  },
+  "wall_frame_average_ms": 23.18443489074707,
+  "wall_frame_p95_ms": 28.644927978515625
+}

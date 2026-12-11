@@ -1,0 +1,31 @@
+{
+  "status": "CANDIDATE02_FROZEN_BEFORE_FIRST_CARGO",
+  "source_hashes": {
+    "src/game/driving.rs": "13d42671311963531bc4abc20c15734737017aacde162c7bb35df15297536f21",
+    "src/vehicle_tests.rs": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+    "crates/rr_core/src/contact.rs": "ed31a669246f18c8f636766c89e57007dea9518f735e98551c3392943a4591d7",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "semantic_delta": "ONLY linear/nonlinear movement casts true\u2192false documented directional behavior; support-placement remains true; unused owner\u2192_owner separate warning-only patch",
+  "original_candidate01_immutable": true,
+  "diagnostic_observer_not_in_candidate02": true,
+  "same_compound_initial_final_overlap_and_rays_required": true,
+  "all915_root_vendor_crates_stable": true,
+  "staged_failfast_cases": [
+    {
+      "filter": "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+      "status": "UNRUN"
+    },
+    {
+      "filter": "vehicle::tests::surf03_stage_a_assisted_same_10740",
+      "status": "UNRUN"
+    },
+    {
+      "filter": "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+      "status": "UNRUN"
+    }
+  ],
+  "later_original_and_new_negatives": "UNRUN until first3GREEN; candidate cannotpromote without them",
+  "no_native_gpu_or_main_promotion": true
+}

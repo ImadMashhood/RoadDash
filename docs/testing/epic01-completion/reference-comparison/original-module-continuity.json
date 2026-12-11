@@ -1,0 +1,19 @@
+{
+  "scope": "Independent Rust comparison core+adapter source bytes remain identical to initial published mathematical comparison. This transfers math implementation identity, not whole integration/game/SDK parity.",
+  "files": [
+    {
+      "path": "crates/rr_core/src/original_crash.rs",
+      "original_comparison_commit": "bd7dac58a5eb97200806a9d196bc60a80f473ae9",
+      "old_sha256": "dfcd8151aac0d30dec3f9af8ca184b0f7e0c0229a07ad6a79a61ab4ba3b20e84",
+      "current_sha256": "dfcd8151aac0d30dec3f9af8ca184b0f7e0c0229a07ad6a79a61ab4ba3b20e84",
+      "exact": true
+    },
+    {
+      "path": "src/original_crash.rs",
+      "original_comparison_commit": "bd7dac58a5eb97200806a9d196bc60a80f473ae9",
+      "old_sha256": "713a35511d1b7f527dcd64cb8f7a412d710ae7b92da7f0db4ecd504ae0f3bea5",
+      "current_sha256": "713a35511d1b7f527dcd64cb8f7a412d710ae7b92da7f0db4ecd504ae0f3bea5",
+      "exact": true
+    }
+  ]
+}

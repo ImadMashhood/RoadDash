@@ -1,0 +1,23 @@
+[
+  {
+    "case": "actor-biomechanical",
+    "flags": [
+      "--actor-smoke-test"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "6e193098bef85892374978aa3379fff0a9d2b300a7823570318412d2a78f911b",
+    "timing_claim": false
+  },
+  {
+    "case": "actor-baseline",
+    "flags": [
+      "--actor-smoke-test",
+      "--ragdoll-baseline"
+    ],
+    "exit_code": 0,
+    "complete": true,
+    "binary_sha256": "6e193098bef85892374978aa3379fff0a9d2b300a7823570318412d2a78f911b",
+    "timing_claim": false
+  }
+]

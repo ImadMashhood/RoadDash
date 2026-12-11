@@ -1,0 +1,339 @@
+{
+  "binary_sha256": "c03d3405b6b32735e8b25bc8ddeee035c60c96007c6c32036e65abd35d3d9f5e",
+  "source_manifest_sha256": "60ce5937c2b3d57fc481aa1e7aa965d8ed0ac25e244e1bc17457d53b57e75a70",
+  "git_head": "b35f1f0153622458f0b072701f8c209758253ff4",
+  "raw_log": "output/testing/epic01-shutdown-city-default-city-recovery-default/native.txt",
+  "raw_log_sha256": "f799ff5c93d97e0e78f619dd927ef6637563cf2d057109f8a0ead9c783833f2b",
+  "raw_perf": "output/testing/epic01-shutdown-city-default-city-recovery-default/logs/performance-2644835.jsonl",
+  "raw_perf_sha256": "290a30b03a1d381a49bdfe4d019609b714c1d8f00aa35082948bbbcb7b09d0e2",
+  "execution_receipt": "docs/testing/epic01-completion/recovery-native/epic01-shutdown-city-default-city-recovery-default/execution.json",
+  "execution_receipt_sha256": "75a8f4f9be4454bd6061ba3006383392f32176caf49523f137326587a08bcbd7",
+  "remount_and_initialization": [
+    {
+      "line": 12,
+      "text": "Native remount 1: pickup error 0.0000 m"
+    },
+    {
+      "line": 13,
+      "text": "Native second crash initialized: motion=Some([0.0, 0.0, 30.0]) backend=Some([0.0, 0.0, 30.0])"
+    }
+  ],
+  "terminal_header": {
+    "decision_phase": "recover/RecoveryBlocked check, before setting wasted; backend is latest completed physics snapshot",
+    "event": "recovery_terminal_contacts",
+    "fixed_elapsed_s": 19.33333372,
+    "fixed_tick": 1159,
+    "fixed_tick_source": "optional runtime::SimulationClock; null means unavailable, not estimated",
+    "last_rejected_placement_trace": {
+      "fixed_elapsed_s": null,
+      "time_status": "existing last-rejected STANDUP buffer has no stored timestamp; it may predate this fresh terminal observation and is not retimed"
+    },
+    "limits": {
+      "bodies": 32,
+      "compound_children_per_node": 8,
+      "compound_depth": 2,
+      "manifolds_per_pair": 4,
+      "pairs": 128,
+      "solver_and_geometric_points_per_manifold": 4
+    },
+    "owner": {
+      "bits": 4294934667,
+      "entity": "32628v0"
+    },
+    "race_elapsed_s": 15.033275604248047,
+    "recovery_elapsed_s": 5.500016689300537,
+    "schema": 2
+  },
+  "original_ray_guards": {
+    "height": true,
+    "normal": true,
+    "drop_m": 0.2091991901397705
+  },
+  "cache_exception_applicable": false,
+  "terminal_rig": [
+    {
+      "entity": "148179v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.055701681196424824,
+      "angular_radps": 0.4943856724818061,
+      "sleeping": false,
+      "position": [
+        0.8192291259765625,
+        0.14504635334014893,
+        3858.427734375
+      ]
+    },
+    {
+      "entity": "148178v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.05078582965040289,
+      "angular_radps": 0.214546697694472,
+      "sleeping": false,
+      "position": [
+        0.9356434941291809,
+        0.12314637750387192,
+        3858.033935546875
+      ]
+    },
+    {
+      "entity": "148177v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.0556992246476939,
+      "angular_radps": 0.5592737477247484,
+      "sleeping": false,
+      "position": [
+        0.003303028643131256,
+        0.5864548683166504,
+        3857.854248046875
+      ]
+    },
+    {
+      "entity": "148176v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.054977110210655426,
+      "angular_radps": 0.5802310558498712,
+      "sleeping": false,
+      "position": [
+        -0.029942873865365982,
+        0.9947915077209473,
+        3857.614990234375
+      ]
+    },
+    {
+      "entity": "148175v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.06585083908936361,
+      "angular_radps": 0.22726856801182788,
+      "sleeping": false,
+      "position": [
+        0.3024700880050659,
+        0.1976204663515091,
+        3857.67626953125
+      ]
+    },
+    {
+      "entity": "148174v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.03312772442046258,
+      "angular_radps": 0.38339153120180264,
+      "sleeping": false,
+      "position": [
+        0.24174284934997559,
+        0.1487981379032135,
+        3857.2333984375
+      ]
+    },
+    {
+      "entity": "148173v0",
+      "kind": "wreck",
+      "shape": "compound",
+      "linear_mps": 0.03279823415116146,
+      "angular_radps": 0.024488113070901714,
+      "sleeping": false,
+      "position": [
+        0.5623638033866882,
+        0.7517514228820801,
+        3857.291015625
+      ]
+    },
+    {
+      "entity": "148172v0",
+      "kind": "ragdoll",
+      "shape": "cuboid",
+      "linear_mps": 0.07655190885661753,
+      "angular_radps": 0.7317562590011513,
+      "sleeping": false,
+      "position": [
+        0.2655195891857147,
+        0.2579847276210785,
+        3858.247314453125
+      ]
+    },
+    {
+      "entity": "148171v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.09555224965282527,
+      "angular_radps": 0.6092017948539955,
+      "sleeping": false,
+      "position": [
+        -0.7277297377586365,
+        0.08545611798763275,
+        3858.722412109375
+      ]
+    },
+    {
+      "entity": "148170v0",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.045254561140156316,
+      "angular_radps": 0.6735770839563967,
+      "sleeping": false,
+      "position": [
+        0.9810810685157776,
+        0.08644533902406693,
+        3857.7822265625
+      ]
+    },
+    {
+      "entity": "144020v1",
+      "kind": "ragdoll",
+      "shape": "cuboid",
+      "linear_mps": 0.10659919458501449,
+      "angular_radps": 0.3027535725904781,
+      "sleeping": false,
+      "position": [
+        0.2239319086074829,
+        0.2998744547367096,
+        3858.060302734375
+      ]
+    },
+    {
+      "entity": "144019v1",
+      "kind": "ragdoll",
+      "shape": "cuboid",
+      "linear_mps": 0.041746205011526566,
+      "angular_radps": 0.13823540163846743,
+      "sleeping": false,
+      "position": [
+        0.32906386256217957,
+        0.23419919610023499,
+        3858.486328125
+      ]
+    },
+    {
+      "entity": "143964v1",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.06347673595440759,
+      "angular_radps": 0.20948395080884838,
+      "sleeping": false,
+      "position": [
+        0.5510786771774292,
+        0.20004835724830627,
+        3858.974853515625
+      ]
+    },
+    {
+      "entity": "143108v1",
+      "kind": "ragdoll",
+      "shape": "cuboid",
+      "linear_mps": 0.03952990952145936,
+      "angular_radps": 0.8034511415345794,
+      "sleeping": false,
+      "position": [
+        -0.07947390526533127,
+        1.1062129735946655,
+        3857.48583984375
+      ]
+    },
+    {
+      "entity": "142629v1",
+      "kind": "ragdoll",
+      "shape": "cuboid",
+      "linear_mps": 0.02553281219305088,
+      "angular_radps": 0.0374633615772283,
+      "sleeping": false,
+      "position": [
+        0.20825470983982086,
+        0.16939127445220947,
+        3857.01025390625
+      ]
+    },
+    {
+      "entity": "141112v1",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.04238609172877383,
+      "angular_radps": 0.2113377538319257,
+      "sleeping": false,
+      "position": [
+        -0.4805634021759033,
+        0.1251208782196045,
+        3858.7880859375
+      ]
+    },
+    {
+      "entity": "34421v1",
+      "kind": "ragdoll",
+      "shape": "capsule",
+      "linear_mps": 0.06624067243236463,
+      "angular_radps": 0.3385590524861169,
+      "sleeping": false,
+      "position": [
+        -0.07244937121868134,
+        0.15480144321918488,
+        3858.826171875
+      ]
+    }
+  ],
+  "max_ragdoll_linear_mps": 0.10659919458501449,
+  "max_ragdoll_angular_radps": 0.8034511415345794,
+  "rejection_counts": {
+    "standing_block": 12,
+    "cast_block": 18,
+    "contact_block": 3
+  },
+  "candidate_count": 33,
+  "final_player": {
+    "brake": false,
+    "combat_decision": "Race",
+    "combat_target": null,
+    "effective_brake": 0.0,
+    "effective_throttle": 0.0,
+    "escape_active": false,
+    "escape_reverse": false,
+    "finished": null,
+    "id": 0,
+    "lane_m": 0.0,
+    "plan_avoiding": null,
+    "plan_lane_m": null,
+    "plan_speed_mps": null,
+    "progress_m": 3816.427978515625,
+    "recovery_stage": "Falling",
+    "route": 0,
+    "speed_mps": 0.0,
+    "static_guard_until_s": 0.0,
+    "throttle": false,
+    "wasted": "RecoveryBlocked"
+  },
+  "final_clock": {
+    "elapsed_s": 102.76666666666667,
+    "race_elapsed_s": 15.949928283691406,
+    "player_progress_m": 3816.427978515625,
+    "fixture_complete": false,
+    "racing": false
+  },
+  "limits": {
+    "absence_proof_requires_untruncated_complete_snapshot": true,
+    "bodies_emitted": 17,
+    "bodies_total": 17,
+    "bodies_truncated": 0,
+    "event": "end",
+    "geometric_points_emitted": 38,
+    "geometric_points_total": 40,
+    "geometric_points_truncated": 2,
+    "manifolds_emitted": 14,
+    "manifolds_total": 14,
+    "manifolds_truncated": 0,
+    "owner": {
+      "bits": 4294934667,
+      "entity": "32628v0"
+    },
+    "pairs_emitted": 54,
+    "pairs_total": 54,
+    "pairs_truncated": 0,
+    "requested_invalid": 0,
+    "requested_total": 17,
+    "solver_points_emitted": 27,
+    "solver_points_total": 27,
+    "solver_points_truncated": 0
+  },
+  "interpretation": "Original support/cache guards pass; recorded rejection is own-wreck standing/actual-shape route collision. No universal rigid-route infeasibility or query-artifact conclusion; old buffer predates fresh terminal snapshot."
+}

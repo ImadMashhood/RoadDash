@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "src/game/oriented_escape.rs:query::cast_shapes_nonlinear": true,
+    "src/game/oriented_escape.rs:ctx.cast_ray_and_get_normal": true,
+    "src/game/driving.rs:pipeline.cast_shape": true,
+    "src/game/driving.rs:ctx.cast_shape": true,
+    "src/game/driving.rs:ctx.intersect_shape": true,
+    "pure_route_search_source_unchanged": true,
+    "pure_traffic_planner_source_unchanged": true,
+    "no_ai_trace_next_assignment_added": true
+  },
+  "all_passed": true,
+  "no_cargo_or_native": true,
+  "not_typechecked": true,
+  "intersection_callback_note": "Existing callback only gained read-only first-hit metadata; input arguments/free=false/false stop result preserved."
+}

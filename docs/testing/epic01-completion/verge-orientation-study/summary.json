@@ -1,0 +1,57 @@
+{
+  "scope": "Temporary headless real-vehicle/controller study, no production policy/native/performance/requirement closure",
+  "source_manifest_sha256": "b81f0aa804fc78a3978027dcb9f95e5f2a50de9c9bae31044c2e7f9eab0bd661",
+  "cases": [
+    {
+      "radius": null,
+      "setup_valid": true,
+      "contact": true,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "reached22m": false,
+      "observed_rows": 7
+    },
+    {
+      "radius": 8.0,
+      "setup_valid": true,
+      "contact": true,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "reached22m": false,
+      "observed_rows": 50
+    },
+    {
+      "radius": 16.0,
+      "setup_valid": true,
+      "contact": false,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "reached22m": true,
+      "observed_rows": 373
+    },
+    {
+      "radius": 32.0,
+      "setup_valid": true,
+      "contact": false,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "reached22m": true,
+      "observed_rows": 368
+    }
+  ],
+  "results_uncompressed_sha256": "7c11d786b1a14b5144d426842e16e1e3d037f4a523b3926b3eaf335ef1d1c934",
+  "results_gzip_sha256": "4421be6ceb901bf823655e604483c8c7c8f7effbcd3c18f873cabf1b035af69c",
+  "source_restored_exactly": true
+}

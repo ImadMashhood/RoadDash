@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 05s
+     Running unittests src/lib.rs (target/debug/deps/rr_content-fa273950bfe7c3ae)
+
+running 2 tests
+test identity::tests::cosmetics_cannot_change_physics_and_mismatched_namespace_or_schema_is_rejected ... ok
+test identity::tests::all_authored_families_resolve_without_using_display_names_or_enum_serialization ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+

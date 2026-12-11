@@ -1,0 +1,7 @@
+{
+  "status": "BEFORE_ANY_CARGO_OR_TEST",
+  "failure": "writing /tmp driver hit user tmpfs quota25.682GiB; /homephysical278GiBfree",
+  "effect": "noRustsource/pinbyteslost; all6sourcepins verified exact",
+  "repair": "drivers and compiler TMPDIR under ownedphysical candidate07 directory; no artifactdeletion/version/feature/RUSTFLAGSchange",
+  "quota": "Disk quotas for user imad (uid 1000): \n     Filesystem   space   quota   limit   grace   files   quota   limit   grace\n          tmpfs  30824K  25682M  25682M              76       0       0        \n          tmpfs  25682M  25682M  25682M           19933       0       0        \n"
+}

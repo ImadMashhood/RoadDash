@@ -1,0 +1,100 @@
+{
+  "fetched_at_utc": "2026-12-04T05:07:16.418Z",
+  "repository": "ImadMashhood/RoadDash",
+  "commit": "9d0cb852f7ca1c6444f8b42f6dd85c28951c278a",
+  "run": {
+    "id": 47259694012,
+    "name": "Rust",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 305,
+    "jobs_url": "https://api.github.com/repos/ImadMashhood/RoadDash/actions/runs/47259694012/jobs",
+    "logs_url": "https://api.github.com/repos/ImadMashhood/RoadDash/actions/runs/47259694012/logs",
+    "workflow_id": 402185286,
+    "url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47259694012"
+  },
+  "scope": "Published commit only; not uncommitted protocol5/AI/NPC candidate. Windows CI is not physical Windows/controller/GPU proof.",
+  "jobs": [
+    {
+      "id": 144795797536,
+      "name": "check (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795797813,
+      "name": "Features / ubuntu-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795797817,
+      "name": "Features / windows-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795797825,
+      "name": "Features / ubuntu-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795797832,
+      "name": "check (windows-latest)",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run cargo test --workspace --locked",
+        "Offline-only regression suite"
+      ]
+    },
+    {
+      "id": 144795797852,
+      "name": "Features / ubuntu-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795797922,
+      "name": "Features / windows-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795798022,
+      "name": "Features / windows-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795798034,
+      "name": "Features / ubuntu-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 144795798146,
+      "name": "Features / windows-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    }
+  ],
+  "totals": {
+    "success": 9,
+    "failure": 1
+  },
+  "failure_excerpts": [
+    "2026-12-04T04:05:42.9995247Z ---- world_gen::hills::city_slice::tests::inspection_exports_actual_city_furnishing_and_final_pavement stdout ----\r\n2026-12-04T04:05:42.9995619Z \r\n2026-12-04T04:05:42.9996065Z thread 'world_gen::hills::city_slice::tests::inspection_exports_actual_city_furnishing_and_final_pavement' (6284) panicked at src\\world_gen\\hills\\city_slice.rs:1100:13:\r\n2026-12-04T04:05:42.9996765Z assertion `left == right` failed: unchanged heading/physical rotation\r\n2026-12-04T04:05:42.9997099Z   left: [0, 3191714630, 0, 1065062813]\r\n2026-12-04T04:05:42.9997312Z  right: [0, 3191714632, 0, 1065062814]\r\n2026-12-04T04:05:42.9997633Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\r\n2026-12-04T04:05:42.9997923Z \r\n2026-12-04T04:05:42.9997927Z \r\n2026-12-04T04:05:42.9997995Z failures:\r",
+    "2026-12-04T04:24:38.8430537Z ---- world_gen::hills::city_slice::tests::inspection_exports_actual_city_furnishing_and_final_pavement stdout ----\r\n2026-12-04T04:24:38.8430886Z \r\n2026-12-04T04:24:38.8437460Z thread 'world_gen::hills::city_slice::tests::inspection_exports_actual_city_furnishing_and_final_pavement' (8252) panicked at src\\world_gen\\hills\\city_slice.rs:1100:13:\r\n2026-12-04T04:24:38.8438172Z assertion `left == right` failed: unchanged heading/physical rotation\r\n2026-12-04T04:24:38.8438547Z   left: [0, 3191714630, 0, 1065062813]\r\n2026-12-04T04:24:38.8438765Z  right: [0, 3191714632, 0, 1065062814]\r\n2026-12-04T04:24:38.8439100Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\r\n2026-12-04T04:24:38.8439364Z \r\n2026-12-04T04:24:38.8439367Z \r\n2026-12-04T04:24:38.8439435Z failures:\r"
+  ]
+}

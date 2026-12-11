@@ -1,0 +1,7 @@
+
+running 1 test
+test world_gen::hills::mounted_support::precompute_tests::actual_ground_pose_corpus_preserves_every_winner_deficit_and_height_bit ... MOUNT_SUPPORT_PARITY heights=110 witnesses=221760 old={"foot_triangle_requests":381024,"cell_candidate_visits":3180897,"clipped_pairs":1268174,"correction_passes":132,"kernel_calls":1268174,"memoized_pair_results":0} candidate={"foot_triangle_requests":381024,"cell_candidate_visits":3180897,"clipped_pairs":1268174,"correction_passes":132,"kernel_calls":1226704,"memoized_pair_results":41470} triangle_bytes=280 retained=603
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 843 filtered out; finished in 8.79s
+

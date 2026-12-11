@@ -55,7 +55,6 @@ pub struct AuthoredModels {
     textures: Vec<Handle<Image>>,
     standing_frames: [Transform; 16],
     seated_frames: [Transform; 16],
-    preview_helmet: Option<bevy_rapier3d::prelude::Collider>,
 }
 #[derive(Component)]
 pub struct AuthoredHuman;
@@ -109,46 +108,6 @@ impl AuthoredModels {
         // The original rider is the selected production and playtest model.
         let preview_parts: Vec<rr_content::riding_model::MeshData> = Vec::new();
         let preview_texture: Option<Handle<Image>> = None;
-        let preview_helmet = preview_parts
-            .iter()
-            .find(|part| part.group == "standing")
-            .and_then(|part| {
-                let origin = human::SPECS[1].0;
-                let points: Vec<_> = part
-                    .positions
-                    .iter()
-                    .zip(&part.joints)
-                    .zip(&part.weights)
-                    .filter_map(|((position, joints), weights)| {
-                        let p = Vec3::from_array(*position);
-                        let head_weight: f32 = joints
-                            .iter()
-                            .zip(weights)
-                            .filter_map(|(&joint, &weight)| (joint == 1).then_some(weight))
-                            .sum();
-                        (head_weight > 0.8 && p.y >= standing_frames[1].translation.y)
-                            .then_some(p - origin)
-                    })
-                    .collect();
-                let lo = points
-                    .iter()
-                    .copied()
-                    .fold(Vec3::splat(f32::INFINITY), Vec3::min);
-                let hi = points
-                    .iter()
-                    .copied()
-                    .fold(Vec3::splat(f32::NEG_INFINITY), Vec3::max);
-                let size = hi - lo;
-                if !size.cmpge(Vec3::splat(0.12)).all()
-                    || !size.cmple(Vec3::splat(0.55)).all()
-                    || lo.abs().max(hi.abs()).max_element() > 0.55
-                {
-                    return None;
-                }
-                let collider = bevy_rapier3d::prelude::Collider::convex_hull(&points)?;
-                eprintln!("Local rider preview helmet hitbox: {size:?}");
-                Some(collider)
-            });
         let hand_contacts = hands::config();
         let mut parts = Vec::new();
         let decoded = decoded
@@ -341,23 +300,9 @@ impl AuthoredModels {
             )),
             standing_frames,
             seated_frames,
-            preview_helmet,
         }
     }
-    pub(crate) fn preview_helmet_collider(&self) -> Option<bevy_rapier3d::prelude::Collider> {
-        self.preview_helmet.clone()
-    }
 
-    pub(crate) fn physical_frames(&self, physical: &[Transform]) -> Option<[Transform; 16]> {
-        let input: [Transform; 11] = physical.get(..11)?.try_into().ok()?;
-        let source: [Transform; 11] = self.standing_frames[..11].try_into().unwrap();
-        let legacy = human::SPECS.map(|s| Transform::from_translation(s.0));
-        Some(articulation::extend(
-            connected_pose(input, source, legacy),
-            self.standing_frames,
-            Some(physical),
-        ))
-    }
     /// The same standing shell and visor used by the rider, centered for inspection.
     pub fn helmet_display(
         &self,
@@ -769,6 +714,30 @@ impl Plugin for RoadModelPlugin {
 /// GPU skinning uses all joint GlobalTransforms; this never writes body transforms.
 #[derive(Component)]
 struct RagdollOwner(Entity);
+/// Authoritative landing pose adapter from validated authoring frames only.
+/// It needs neither AuthoredModels, scene readiness, meshes nor GPU resources.
+pub(crate) fn physical_landing_frames(physical: &[Transform]) -> Option<[Transform; 16]> {
+    static BIND: std::sync::OnceLock<[Transform; 16]> = std::sync::OnceLock::new();
+    let bind = *BIND.get_or_init(|| {
+        let bindings = rr_content::riding_model::Bindings::from_json(include_str!(
+            "../assets/models/rider-bindings.json"
+        ))
+        .expect("validated source bind frames");
+        articulation::bind_frames(
+            bindings
+                .standing
+                .map(|m| Transform::from_matrix(Mat4::from_cols_array_2d(&m))),
+        )
+    });
+    let input: [Transform; 11] = physical.get(..11)?.try_into().ok()?;
+    let source: [Transform; 11] = bind[..11].try_into().unwrap();
+    let legacy = human::SPECS.map(|s| Transform::from_translation(s.0));
+    Some(articulation::extend(
+        connected_pose(input, source, legacy),
+        bind,
+        Some(physical),
+    ))
+}
 pub fn ragdoll(
     commands: &mut Commands,
     art: &world::Art,

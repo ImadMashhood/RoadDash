@@ -1,0 +1,33 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.28s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 26 tests
+test game::racer_ai_tests::all_maps_reuse_plans_but_reject_a_new_resident_wall_between_search_ticks ... ok
+test game::racer_ai_tests::captured_hills_fence_rejects_outside_and_unwinding_paths_with_full_shared_query_parity ... ok
+test game::racer_ai_tests::captured_trap_requires_a_clear_endpoint_before_the_existing_swept_search ... ok
+test game::racer_ai_tests::close_rider_pairs_and_chains_make_bounded_progress_without_mutual_stopping ... ok
+test game::racer_ai_tests::disabled_police_setup_and_retry_leave_no_officer_or_patrol_hud ... ok
+test game::racer_ai_tests::faster_target_escapes_before_punch_alignment_without_a_false_attack ... ok
+test game::racer_ai_tests::hills_rival_physically_clears_two_solid_oncoming_cars ... ok
+test game::racer_ai_tests::hills_rivals_get_out_from_behind_a_stopped_semitrailer ... ok
+test game::racer_ai_tests::hills_trace_pair_reports_actual_authored_outcomes_without_forcing_contact ... ok
+test game::racer_ai_tests::hills_two_close_rivals_pass_a_stationary_player_without_contact ... ok
+test game::racer_ai_tests::launch_checks_a_stationary_rider_before_using_the_clear_road_fast_path ... ok
+test game::racer_ai_tests::launch_grid_holds_its_line_and_accelerates_without_police ... ok
+test game::racer_ai_tests::live_stop_plan_holds_the_real_hills_grade_clear_of_a_semitrailer_then_resumes ... ok
+test game::racer_ai_tests::medium_pace_recovers_more_ground_after_one_early_crash ... ok
+test game::racer_ai_tests::metropolis_rival_physically_clears_two_solid_oncoming_cars ... ok
+test game::racer_ai_tests::native_roster_pair_seven_and_five_can_align_and_fight_with_both_ai_controllers ... ok
+test game::racer_ai_tests::opted_in_officer_remains_solid_traffic_without_becoming_a_rival_combat_target ... ok
+test game::racer_ai_tests::physical_fighter_closes_twenty_metres_and_lands_a_hit_with_normal_engine_force ... ok
+test game::racer_ai_tests::physical_rival_reaches_competitive_unboosted_pace_at_all_render_rates ... ok
+test game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events ... ok
+test game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit ... ok
+test game::racer_ai_tests::racer_avoids_actual_incoming_civilian_lane_change ... ok
+test game::racer_ai_tests::reverse_escape_hands_back_to_a_reopened_lane_before_a_real_rear_semitrailer ... ok
+test game::racer_ai_tests::rider_physically_passes_in_opposite_lane_and_returns ... ok
+test game::racer_ai_tests::role_free_rider_chain_physically_passes_a_stationary_human_player ... ok
+test game::racer_ai_tests::sidewalk_flee_goal_rejects_solid_outer_wall_before_physical_contact ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 738 filtered out; finished in 47.08s
+

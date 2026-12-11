@@ -1,0 +1,273 @@
+{
+  "source": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "binary": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+  "cases": [
+    {
+      "case": "city-recovery-baseline",
+      "status": "passed",
+      "baseline": true,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "city-recovery-default",
+      "status": "failed_evidence_retained",
+      "baseline": false,
+      "launcher_exit_code": 101,
+      "failures": [
+        "native_or_original_runner_nonzero_exit",
+        "runtime_error_or_panic",
+        "original_smoke_pass_marker_missing",
+        "missing_or_invalid_original_smoke_metrics"
+      ],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": null,
+      "exceptional_recovery": null,
+      "runtime_error_lines": [
+        "thread 'Compute Task Pool (4)' (3061838) panicked at src/verification.rs:1169:5:"
+      ]
+    },
+    {
+      "case": "hills-recovery-baseline",
+      "status": "passed",
+      "baseline": true,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "hills-recovery-default",
+      "status": "passed",
+      "baseline": false,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "metro-recovery-baseline",
+      "status": "passed",
+      "baseline": true,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "metro-recovery-default",
+      "status": "passed",
+      "baseline": false,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "valley-recovery-baseline",
+      "status": "passed",
+      "baseline": true,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    },
+    {
+      "case": "valley-recovery-default",
+      "status": "passed",
+      "baseline": false,
+      "launcher_exit_code": 0,
+      "failures": [],
+      "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "source_manifest_sha256_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+      "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "binary_sha256_after": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234",
+      "source_file_count": 1199,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "runtime_error_lines": []
+    }
+  ],
+  "passed": 7,
+  "failed": 1,
+  "all_passed": false,
+  "source_binary_fences_all_match": true,
+  "images_reviewed": 0,
+  "human_or_performance_claim": false,
+  "requirement_closures": []
+}

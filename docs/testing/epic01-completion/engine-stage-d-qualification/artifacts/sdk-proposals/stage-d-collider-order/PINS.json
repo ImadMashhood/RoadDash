@@ -1,0 +1,19 @@
+{
+  "status": "PROPOSED_NOT_APPLIED_NOT_COMPILED",
+  "base_stage_C_source_sha256": "94c92c21215fc1325306bd4370a6ebddf513743c740b711dbfa675797e87247d",
+  "file": "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs",
+  "before_sha256": "01afc817ef29c45bb999d2243824801de90ebb57bcb3321f7e91923edc22a387",
+  "proposed_after_sha256": "7b48090183130b0ec8a4af717babe0db299874310797a3bee69c2e8eca6c3bc3",
+  "patch_sha256": "2e0b97ecfa143efbfdcde58036a1cd3db4d8efbc45a817543ffc8e059182a85e",
+  "current_main_collider_file_sha256": "2fa2b67aae9ea762c88e8951b9730d90bdbfe3f5722d8c2a4d57c30854e94d52",
+  "reference_artifacts": {
+    "ARTIFACT_BINDING.json": "74aa0d34c61f595cd504dda204ef9d4f9b7fc75048e569f74e45ea4ba8bd3cd9",
+    "SELECTED_D0_SOURCE_MAP.json": "73c5cc40ea979f629f62115b2985036a8b4a2ba51a9bebf7144062232ccb3c06",
+    "CALIBRATION_STATUS.json": "101f0598eeb46544e169daa8f152cc2a787e71284d9a9ce1f03e113fb520b666",
+    "lab-calibration/execution.json": "86b03a916e34e45f625cdd710b93d436569db3cfe7e05c556a928f38dc46d0be",
+    "lab-calibration/actual-current-sdk-lab.json": "6f8aecf623ffd91e23936d07af449c3ad76f22f73b2fee9674b737c41b1f2ac1",
+    "backend-order/execution.json": "9ccdf7867f49379988983f7318b53ba5ad21061e6f67a254e941ae9c416c6bcc",
+    "backend-order/actual-main-first-backend.json": "4ffecd8ce70e6c2f8d74298e2f03c3038a9d13ff6630966e747603c6e557815e",
+    "backend-order/C_COMPARISON.json": "cefb3e967f60bf4ccfd6210c52bd754c23822e4ec6a5f50f42af9c4c2b6c5da5"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "failed_evidence_retained",
+  "launcher_exit_code": 101,
+  "interruption_signal": null,
+  "outer_timeout": null,
+  "cleanup": {
+    "owned_process_group": 315235,
+    "term_sent": false,
+    "kill_sent": false,
+    "group_still_present": false
+  },
+  "source_manifest_sha256": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "source_manifest_sha256_after": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "binary_sha256": "e0872139209bcd030e915de11e27af822ef520b7e3eb7fb6ec8cd29e0792192c",
+  "binary_sha256_after": "e0872139209bcd030e915de11e27af822ef520b7e3eb7fb6ec8cd29e0792192c",
+  "runtime_package_before": {
+    "status": "PASS",
+    "files": 4553,
+    "runtime_files_sha256": "47c19655de83364bc1663e9f59b3a12ab3080735afb86cc084a12bf15e0fb01f",
+    "actual_selected_sources": {
+      "default": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/assets",
+      "props": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/props/mesh_assets",
+      "architecture": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/buildings/mesh_assets"
+    }
+  },
+  "runtime_package_after": {
+    "status": "PASS",
+    "files": 4553,
+    "runtime_files_sha256": "47c19655de83364bc1663e9f59b3a12ab3080735afb86cc084a12bf15e0fb01f",
+    "actual_selected_sources": {
+      "default": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/assets",
+      "props": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/props/mesh_assets",
+      "architecture": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-supported-candidate/art/buildings/mesh_assets"
+    }
+  },
+  "runtime_error_lines": [
+    "thread 'Compute Task Pool (5)' (315247) panicked at src/verification.rs:1170:5:"
+  ],
+  "original_game_validation_failures_before_fences": [
+    "native_or_original_runner_nonzero_exit",
+    "runtime_error_or_panic",
+    "original_smoke_pass_marker_missing",
+    "missing_or_invalid_original_smoke_metrics"
+  ],
+  "functional_wall_seconds": 95.82203872199898,
+  "positive_events": 0,
+  "coverage_pass": false,
+  "classification": "ACTUAL_ORIGINAL_CITY_RECOVERY_FAIL101 with0candidate coverage; complete runtime package valid; no physics/default qualification or cure",
+  "root_gpu_lease_returned": "All own native/wrapper children exited and owned group absent"
+}

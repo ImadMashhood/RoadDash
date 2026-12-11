@@ -1,0 +1,37 @@
+    Blocking waiting for file lock on build directory
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 11s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-3e11f0f2311b1634)
+
+running 4 tests
+
+thread 'recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach' (1747051) panicked at src/recovery/standup/tests.rs:179:45:
+reachable local stand-up location
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin' (1747052) panicked at src/recovery/standup/tests.rs:46:18:
+called `Option::unwrap()` on a `None` value
+test recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin ... FAILED
+test recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach ... FAILED
+
+thread 'recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged' (1747054) panicked at src/recovery/standup/tests.rs:46:18:
+called `Option::unwrap()` on a `None` value
+test recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged ... FAILED
+
+thread 'recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport' (1747053) panicked at src/recovery/standup/tests.rs:269:5:
+assertion failed: app.world().get_entity(wreck).is_err()
+test recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport ... FAILED
+
+failures:
+
+failures:
+    recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach
+    recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin
+    recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport
+    recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 579 filtered out; finished in 0.31s
+
+error: test failed, to rerun pass `--lib`

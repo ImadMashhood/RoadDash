@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-04T10:57:46.630663+00:00",
+  "authorization": "Parent explicitly approved private StageA only before preparation",
+  "scope": "Three existing simplex self.swap calls; NO dispatcher/chart/adapter/CCD-buffer changes",
+  "candidate": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-a-simplex",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex",
+  "original_profile": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a",
+  "original_binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a/road-dash",
+  "original_source_sha256": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+  "original_binary_sha256": "18aa49f18ffa1594d6985c1bd18f26576b779e9b7758ee4749bad3ba5c369753",
+  "proposal_patch_sha256": "c706b115b6a30279258a8913246044fa048ecbc40ed37e9aa071e276622b5f89",
+  "runner_sha256": "c620097abb2a5b8c461b223168cd6e4a01862eea8931934db675da4a9d7da3d3",
+  "versions_flags_tests_physical_numeric_parameters": "unchanged",
+  "native_gpu_or_performance_allowed": false
+}

@@ -1,0 +1,11 @@
+
+running 1 test
+crawling entry threshold=1.8 tick=653 ids=2/3 pos=Vec3(141.14915, -2.4437904e-6, 282.7666)/Vec3(142.45679, -2.2649765e-6, 284.0022) v=Vec3(-38.03425, 2.0418134e-5, 19.51917)/Vec3(-38.68733, 1.8616787e-5, 19.466259) lanes=-1.1097839/-2.7996366 targets=Some(3)/Some(2) plans=Some(Plan { lane: -1.7482569, speed: 42.531044, avoiding: false })/Some(Plan { lane: -2.7978888, speed: 43.436993, avoiding: true }) steering=-0.044425186/0
+crawling queue car=false obstruction=133.25818 nearest=1.6474086 obstruction_clearance=2.2727041 max_lane=7.2552414 sustained_ticks=[439, 305, 166, 0] results=[(1, 1067.1162, 44.157475, 2.2628), (2, 1203.3005, 44.98338, -1.2415125), (3, 1198.749, 44.674877, 1.0427756), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=672 ids=2/3 pos=Vec3(128.91266, -2.3245811e-6, 288.71417)/Vec3(130.03189, -2.4437904e-6, 289.923) v=Vec3(-39.22576, 2.1814687e-5, 18.014002)/Vec3(-39.75257, 2.046628e-5, 17.929688) lanes=-1.2448785/-2.8060477 targets=Some(3)/Some(2) plans=Some(Plan { lane: -1.7555537, speed: 42.919403, avoiding: false })/Some(Plan { lane: -2.8056743, speed: 43.725445, avoiding: true }) steering=-0.033791818/0
+crawling queue car=true obstruction=155.00526 nearest=11.551626 obstruction_clearance=2.4305284 max_lane=6.759806 sustained_ticks=[516, 240, 483, 0] results=[(1, 976.42285, 44.186466, 2.3110306), (2, 1015.6067, 44.983154, -1.242362), (3, 1124.7559, 44.673607, -1.9054072), (4, 1192.1997, 44.962543, 1.2436464)]
+crawling nearest detail: tick=243 ids=2/3 pos=Vec3(302.11462, -2.3245811e-6, 63.774548)/Vec3(301.26672, -1.9073486e-6, 75.29501) v=Vec3(-1.1370813, 1.8814773e-5, 6.4064116)/Vec3(-2.3881333, 1.5489542e-5, 6.2761397) lanes=6.169984/4.4321623 targets=None/None plans=Some(Plan { lane: -2.3304214, speed: 6.556125, avoiding: true })/Some(Plan { lane: 4.263071, speed: 54.64735, avoiding: true }) steering=-0.25540918/0.2670278
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 604 filtered out; finished in 6.26s
+

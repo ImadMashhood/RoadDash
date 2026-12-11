@@ -1,0 +1,10 @@
+{
+  "Root06_hash": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "all1222_Root06_inputs_verified_before_private_Cargo_path_relocation": true,
+  "vendor837_Root06_bytes_match_readonly_frozen_SDK": true,
+  "privateCargo_sha256": "e4ae29f0dd0e978c66f6904bf82752bc7204f5f9bf818c3c836ae4fb8b715e30",
+  "no_StageE_kernel_in_this_experiment": true,
+  "source": "cp -a --reflink=always from ownE thenreplaceownsrc/crateswithcurrentRoot06 exact; all1222inputs exactbeforeCargo pathonlyrelocation",
+  "root_writes": false,
+  "E_source_target_writes": false
+}

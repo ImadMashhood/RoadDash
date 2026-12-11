@@ -1,0 +1,14 @@
+
+running 1 test
+
+thread 'game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result' (1838886) panicked at src/game.rs:3655:9:
+assertion failed: saw_runout
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result ... FAILED
+
+failures:
+
+failures:
+    game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 4.20s

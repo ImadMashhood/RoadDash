@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh eight diagnostic CPU controls and release per profile only; original4/18 are historical and NOT rerun by v3 qualification; no native/performance acceptance",
+  "summary_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-cpu/SUMMARY.json",
+  "summary_sha256": "825cf4cd69f638d01846bb908eb036e2ca937193585086bcdefaaedb75a3b9ab",
+  "patch_sha256": "0b377c58d98b2c52ceaf6310ccc9ba77c04653c6207c3876f84bbfe92c90a599",
+  "profiles": {
+    "old": {
+      "attestation": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v3-api1/attestation.json",
+      "sha256": "a94f5fa9818fa81c0a292c90d4e31c7618baa43794979dbdf72a008d9fad5efc",
+      "source_sha256": "ec003d1509938185624c7eb3b0d4d54de467569a36e098892076dfa70d9030d7",
+      "binary_sha256": "7681be861fc0e6597676adbb896b5366a48b315cf4c15a5610f8fa2bf6c69d0b"
+    },
+    "G": {
+      "attestation": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v3-api1/attestation.json",
+      "sha256": "79ee6535244664a850b0c5da14142a263d4a20dfaf0b16161555debfb17a0ad7",
+      "source_sha256": "8189f60be21f89e02026c35744826c0e871ea879bcc1b1cd18f9fcc92e13d52c",
+      "binary_sha256": "fa63207f6a45f46fc2cbf40fe37c98cff988448700e8cd79aeb2051efae1915d"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "trace_row_count": 256,
+  "selected_full_owner": 4294951942,
+  "source": "545c7ea5e00776190ed3f6bc66234c7bdd690e51502d5eb0016de3ce0b4ff6ce",
+  "first_brake_row": 54,
+  "first_brake_fixed_elapsed": 13.250000265,
+  "first_brake_next_equals_final": true,
+  "first_brake_final_goal_distance": 21.603721618652344,
+  "first_brake_planner_proxy_clear": false,
+  "first_brake_go_before_admit": false,
+  "first_brake_admit_go": false,
+  "first_brake_action_query_executed": false,
+  "route_clear_fixed_elapsed": 14.750000295,
+  "secondary_waypoint_fixed_elapsed": 15.250000305,
+  "secondary_planner_proxy_clear": true,
+  "secondary_next_distance": 4.242640495300293,
+  "secondary_dot_recomputed_from_logged_values": 0.23045243489604939,
+  "secondary_original_alignment_threshold": 0.65,
+  "failed_native_status_retained": true,
+  "report": {
+    "observed_fixed_ticks": 2400,
+    "physical_distance": 2.998997926712036,
+    "paved_sustained_ticks": 0,
+    "two_wheel_grounded_ticks": 2400,
+    "nonsupport_contact_ticks": 0,
+    "foreign_overlap_ticks": 0,
+    "healthy_riding": true,
+    "capture_requirements_met": false,
+    "errors": [
+      "bounded physical paved progress or sustained support not attained",
+      "bounded-final-progress capture lost readiness/dimensions"
+    ]
+  },
+  "raw_native_sha256": "065662569760f87cb77ad243bea03ae620237712c4b856df85551c0150b78bd7"
+}

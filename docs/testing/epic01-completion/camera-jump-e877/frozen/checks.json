@@ -1,0 +1,193 @@
+{
+  "scope": "private diagnostic case + build-path-only Cargo relocation; NOT main/world/native/performance/hardware acceptance",
+  "status": "passed",
+  "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+  "commands": [
+    {
+      "label": "fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382466.3468397,
+      "exit_code": 0,
+      "functional_wall_seconds": 3.098339483025484,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    },
+    {
+      "label": "check",
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "--bin",
+        "road-dash",
+        "-j",
+        "2"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382469.582447,
+      "exit_code": 0,
+      "functional_wall_seconds": 37.01486400596332,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    },
+    {
+      "label": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "-j",
+        "2",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382506.8682218,
+      "exit_code": 0,
+      "functional_wall_seconds": 35.93016844801605,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    },
+    {
+      "label": "camera-controls",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "private_camera",
+        "-j",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382543.0379567,
+      "exit_code": 0,
+      "functional_wall_seconds": 279.3343545809621,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    },
+    {
+      "label": "models13",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--lib",
+        "models::tests::",
+        "-j",
+        "2",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382822.5204096,
+      "exit_code": 0,
+      "functional_wall_seconds": 2.9537893320666626,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    },
+    {
+      "label": "release",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--bin",
+        "road-dash",
+        "-j",
+        "2"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/checkout",
+      "before": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      },
+      "started_unix": 1796382825.60705,
+      "exit_code": 0,
+      "functional_wall_seconds": 456.49797728599515,
+      "after": {
+        "source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+        "checked_compile_files": 1214,
+        "checked_actual_ROOT_fork_files": 832,
+        "mismatches": []
+      }
+    }
+  ],
+  "passed": true,
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/imad/.cache/roaddash-camera-tmp",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  }
+}

@@ -1,0 +1,18 @@
+
+running 1 test
+AI-INCOMING-PAIR tick=0 gap=0.1000061 lanes=0/-3.5 speeds=31.97414/31.973797 selected=None/None plans=Some(Plan { lane: -1.36, speed: 54.090237, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=30 gap=0.25624084 lanes=-0.34207526/-3.326907 speeds=34.04908/34.5045 selected=Some(5)/None plans=Some(Plan { lane: -1.585376, speed: 34.525833, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=60 gap=0.49139404 lanes=-0.7969962/-3.0940406 speeds=36.449863/36.91375 selected=Some(5)/None plans=Some(Plan { lane: -1.3506615, speed: 37.249134, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-NATIVE-PAIR 7/5 start_lanes=0/-3.5 attempts=1 confirmed=true gap=0.599823 lane=-2.078351 minimum_lateral=2.078351 speeds=37.46444/37.923008 plans=Some(Plan { lane: -1.2662959, speed: 38.24503, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=0 gap=0.1000061 lanes=-0.6/-6.7 speeds=31.97414/31.973797 selected=None/None plans=Some(Plan { lane: -1.36, speed: 54.090237, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=30 gap=0.11642456 lanes=-0.6969193/-6.0959635 speeds=34.424385/34.559383 selected=None/None plans=Some(Plan { lane: 8.85, speed: 54.090237, avoiding: true })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=60 gap=0.17616272 lanes=-0.6082069/-5.1491632 speeds=36.748524/36.95059 selected=None/None plans=Some(Plan { lane: -0.6133906, speed: 54.090237, avoiding: true })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=90 gap=0.26660156 lanes=-0.58402103/-4.3933654 speeds=38.788322/39.001663 selected=Some(5)/None plans=Some(Plan { lane: -0.58510315, speed: 39.121113, avoiding: true })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=120 gap=0.34698486 lanes=-0.5789742/-3.7940207 speeds=40.27611/40.41643 selected=Some(5)/None plans=Some(Plan { lane: -0.57919985, speed: 40.72057, avoiding: true })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=150 gap=0.4119568 lanes=-0.6073228/-3.3532887 speeds=41.22717/41.363865 selected=Some(5)/None plans=Some(Plan { lane: -1.6150017, speed: 41.76343, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-INCOMING-PAIR tick=180 gap=0.4779358 lanes=-0.87036985/-3.0814486 speeds=42.01174/42.141373 selected=Some(5)/None plans=Some(Plan { lane: -1.338357, speed: 42.636494, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-NATIVE-PAIR 7/5 start_lanes=-0.6/-6.7 attempts=1 confirmed=true gap=0.49743652 lane=-2.083478 minimum_lateral=2.083478 speeds=42.21513/42.34374 plans=Some(Plan { lane: -1.2805324, speed: 42.791718, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+test game::racer_ai_tests::native_roster_pair_seven_and_five_can_align_and_fight_with_both_ai_controllers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 0.32s
+

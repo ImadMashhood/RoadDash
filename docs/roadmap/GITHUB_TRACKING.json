@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "date": "2026-12-02",
+  "schema_version": 3,
+  "date": "2026-12-10",
   "canonical_source": "README.md",
   "repository": "ImadMashhood/RoadDash",
   "project": {
@@ -13,94 +13,42 @@
     "verified_item_count": 18
   },
   "counts": {
-    "verified_complete": 260,
-    "open_requirements": 392,
-    "work_packages": 18,
+    "verified_complete": 300,
+    "open_requirements": 353,
+    "work_packages": 16,
     "phase_epics": 16,
-    "blocking_bug_tickets": 2,
-    "consolidated_issues": 141
+    "blocking_bug_tickets": 0,
+    "consolidated_issues": 141,
+    "completed_in_epic01_pass": 40
   },
   "work_packages": [
-    {
-      "key": "01/REG-RAGDOLL",
-      "part": "01",
-      "task_ids": [
-        "REG-RAGDOLL-01"
-      ],
-      "number": 68,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
-      "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
-      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
-      "project_fields": {
-        "Status": "Todo",
-        "Phase": "01 Corrections",
-        "Execution": "Now"
-      },
-      "role": "blocker"
-    },
-    {
-      "key": "01/REG-STATIC",
-      "part": "01",
-      "task_ids": [
-        "REG-STATIC-01"
-      ],
-      "number": 83,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
-      "title": "[Part 01] Resolve the tracked Metropolis standalone static-chunk contact parity regression",
-      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMI",
-      "project_fields": {
-        "Status": "Todo",
-        "Phase": "01 Corrections",
-        "Execution": "Now"
-      },
-      "role": "blocker"
-    },
     {
       "key": "epic/01",
       "part": "01",
       "task_ids": [
+        "PERF-LOD-100-01",
         "CROSS-IMPACT-01",
-        "HILLS-ESCAPE-RETRY-01",
-        "HILLS-VERGE-ESCAPE-01",
-        "RACE-TIMING-LINES-01",
-        "AI-SHARED-SCAN-01",
         "AI-HARD-01",
-        "RFU-RACE-HEALTH-01",
         "FEEL-DOWNED-01",
-        "AI-METRO-01",
         "PERF-START-01",
-        "AI-ENGAGE-01",
-        "RFU-ENGINE-01",
         "RFU-ENGINE-02",
         "RFU-ENGINE-03",
         "RFU-RACE-03",
         "RFU-RACE-04",
-        "RFU-RENDER-01",
         "RFU-COMBAT-02",
-        "RFU-NPC-02",
         "RFU-SKY-05",
-        "RFU-HILLS-02",
-        "RFU-HILLS-03",
-        "RFU-MOUNT-01",
-        "RFU-MOUNT-02",
-        "RFU-MOUNT-03",
         "RFU-WILD-06",
-        "RFU-RIVER-02",
         "RFU-GROUND-01",
         "RFU-GROUND-02",
         "RFU-GROUND-03",
         "RFU-HILLS-04",
         "RFU-HILLS-05",
         "RFU-TRAFFIC-03",
-        "RFU-HILLS-06",
         "RFU-AI-09",
         "RFU-AI-10",
         "RFU-AI-11",
         "RFU-SURF-01",
-        "RFU-SURF-02",
         "RFU-SURF-03",
-        "RFU-RAIL-01",
-        "RFU-RAIL-02",
         "RFU-PERF-01",
         "RFU-PERF-04",
         "RFU-AI-01",
@@ -109,37 +57,19 @@
         "RFU-AI-08",
         "AI-QUEUE-02",
         "CAST-AI-01",
-        "FOOT-SPAWN-01",
         "AI-NORMAL-01",
         "AI-11",
         "CRASHREF-004",
         "V2-01-005",
         "V2-01-006",
-        "V2-01-007",
         "V2-01-008",
-        "ARCH-001",
-        "ARCH-002",
-        "ARCH-003",
-        "ARCH-007",
-        "RIGHTS-006",
-        "RIGHTS-008",
-        "RIGHTS-009",
-        "P01-003",
-        "P01-004",
-        "P01-006",
-        "P01-007",
-        "P01-009",
-        "P01-010",
-        "P01-011",
-        "P01-018",
         "P03-010",
         "P03-011",
         "P03-020",
         "P04-004",
         "P04-008",
         "P04-009",
-        "P04-014",
-        "P06-006"
+        "P04-014"
       ],
       "title": "[Epic 01] Core corrections, race AI and crash response",
       "source_issue_numbers": [
@@ -183,10 +113,50 @@
       "epic": true,
       "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhN2oqE",
       "project_fields": {
-        "Status": "Todo",
+        "Status": "In Progress",
         "Phase": "01 Corrections",
         "Execution": "Now"
-      }
+      },
+      "completed_task_ids": [
+        "AI-SHARED-SCAN-01",
+        "ARCH-001",
+        "ARCH-002",
+        "ARCH-003",
+        "ARCH-007",
+        "P01-003",
+        "P01-004",
+        "P01-006",
+        "P01-007",
+        "AI-ENGAGE-01",
+        "P06-006",
+        "RFU-ENGINE-01",
+        "P01-010",
+        "RFU-RENDER-01",
+        "P01-009",
+        "HILLS-ESCAPE-RETRY-01",
+        "RIGHTS-006",
+        "RIGHTS-008",
+        "RIGHTS-009",
+        "RFU-NPC-02",
+        "RFU-RACE-HEALTH-01",
+        "RFU-RIVER-02",
+        "P01-011",
+        "P01-018",
+        "FOOT-SPAWN-01",
+        "RFU-RAIL-01",
+        "RFU-RAIL-02",
+        "RFU-SURF-02",
+        "RACE-TIMING-LINES-01",
+        "RFU-HILLS-02",
+        "RFU-HILLS-03",
+        "HILLS-VERGE-ESCAPE-01",
+        "RFU-HILLS-06",
+        "V2-01-007",
+        "RFU-MOUNT-03",
+        "RFU-MOUNT-01",
+        "RFU-MOUNT-02",
+        "AI-METRO-01"
+      ]
     },
     {
       "key": "epic/02",
@@ -907,17 +877,7 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "AI-ENGAGE-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "AI-HARD-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "AI-METRO-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -933,11 +893,6 @@
       "package_key": "epic/01"
     },
     "AI-QUEUE-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "AI-SHARED-SCAN-01": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -972,21 +927,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/199",
       "package_key": "epic/02"
     },
-    "ARCH-001": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "ARCH-002": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "ARCH-003": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "ARCH-004": {
       "issue_number": 204,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/204",
@@ -1001,11 +941,6 @@
       "issue_number": 199,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/199",
       "package_key": "epic/02"
-    },
-    "ARCH-007": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "ARCH-008": {
       "issue_number": 207,
@@ -1267,11 +1202,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/210",
       "package_key": "epic/13"
     },
-    "FOOT-SPAWN-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "FX-SAND-PLUME-01": {
       "issue_number": 212,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/212",
@@ -1337,11 +1267,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
     },
-    "HILLS-ESCAPE-RETRY-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "HILLS-HERD-03": {
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
@@ -1376,11 +1301,6 @@
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "HILLS-VERGE-ESCAPE-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "KIT-03": {
       "issue_number": 201,
@@ -1462,46 +1382,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/210",
       "package_key": "epic/13"
     },
-    "P01-003": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-004": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-007": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-009": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-010": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-011": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "P01-018": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "P02-004": {
       "issue_number": 201,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/201",
@@ -1576,11 +1456,6 @@
       "issue_number": 204,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/204",
       "package_key": "epic/07"
-    },
-    "P06-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "P06-008": {
       "issue_number": 200,
@@ -2042,11 +1917,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/212",
       "package_key": "epic/15"
     },
-    "RACE-TIMING-LINES-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RAG-05": {
       "issue_number": 200,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
@@ -2071,16 +1941,6 @@
       "issue_number": 200,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
       "package_key": "epic/03"
-    },
-    "REG-RAGDOLL-01": {
-      "issue_number": 68,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
-      "package_key": "01/REG-RAGDOLL"
-    },
-    "REG-STATIC-01": {
-      "issue_number": 83,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
-      "package_key": "01/REG-STATIC"
     },
     "RFU-AI-01": {
       "issue_number": 198,
@@ -2142,11 +2002,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "RFU-ENGINE-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-ENGINE-02": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
@@ -2192,16 +2047,6 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "RFU-HILLS-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-HILLS-03": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-HILLS-04": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
@@ -2212,30 +2057,10 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "RFU-HILLS-06": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-HILLS-WOODLAND-01": {
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "RFU-MOUNT-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-MOUNT-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-MOUNT-03": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-MOVE-01": {
       "issue_number": 200,
@@ -2256,11 +2081,6 @@
       "issue_number": 200,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/200",
       "package_key": "epic/03"
-    },
-    "RFU-NPC-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-PERF-01": {
       "issue_number": 198,
@@ -2307,25 +2127,10 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
     },
-    "RFU-RACE-HEALTH-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RFU-RACE-RESULTS-01": {
       "issue_number": 212,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/212",
       "package_key": "epic/15"
-    },
-    "RFU-RAIL-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-RAIL-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-RAIL-03": {
       "issue_number": 202,
@@ -2341,16 +2146,6 @@
       "issue_number": 203,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/203",
       "package_key": "epic/06"
-    },
-    "RFU-RENDER-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-RIVER-02": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RFU-SKY-01": {
       "issue_number": 203,
@@ -2378,11 +2173,6 @@
       "package_key": "epic/01"
     },
     "RFU-SURF-01": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RFU-SURF-02": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -2507,25 +2297,10 @@
       "url": "https://github.com/ImadMashhood/RoadDash/issues/213",
       "package_key": "epic/16"
     },
-    "RIGHTS-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
     "RIGHTS-007": {
       "issue_number": 201,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/201",
       "package_key": "epic/04"
-    },
-    "RIGHTS-008": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "RIGHTS-009": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
     },
     "RIGHTS-010": {
       "issue_number": 206,
@@ -2603,11 +2378,6 @@
       "package_key": "epic/01"
     },
     "V2-01-006": {
-      "issue_number": 198,
-      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
-      "package_key": "epic/01"
-    },
-    "V2-01-007": {
       "issue_number": 198,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
       "package_key": "epic/01"
@@ -2856,6 +2626,11 @@
       "issue_number": 202,
       "url": "https://github.com/ImadMashhood/RoadDash/issues/202",
       "package_key": "epic/05"
+    },
+    "PERF-LOD-100-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01"
     }
   },
   "previous_counts": {
@@ -6435,5 +6210,358 @@
     "individual_project_items_verified": 18,
     "superseded_issues_closed": 141,
     "archived_project_items_verified": 141
+  },
+  "completed_task_ownership": {
+    "ARCH-001": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-002": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-003": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "ARCH-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-003": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-004": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "AI-ENGAGE-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "REG-STATIC-01": {
+      "issue_number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "package_key": "01/REG-STATIC",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P06-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-ENGINE-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-010": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RENDER-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-02",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-009": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "HILLS-ESCAPE-RETRY-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RIGHTS-006": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RIGHTS-008": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RIGHTS-009": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-NPC-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RACE-HEALTH-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "RFU-RIVER-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "REG-RAGDOLL-01": {
+      "issue_number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "package_key": "01/REG-RAGDOLL",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/REPORT.md"
+    },
+    "P01-011": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/platform/V4.md"
+    },
+    "P01-018": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/platform/V4.md"
+    },
+    "FOOT-SPAWN-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/FOOT-SPAWN-ACCEPTANCE.md"
+    },
+    "RFU-RAIL-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/GUARDRAIL-ACCEPTANCE.md"
+    },
+    "RFU-RAIL-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/GUARDRAIL-ACCEPTANCE.md"
+    },
+    "RFU-SURF-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/SURFACE-CLASSIFICATION-ACCEPTANCE.md"
+    },
+    "RACE-TIMING-LINES-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/timing-acceptance/README.md"
+    },
+    "RFU-HILLS-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/hills-furnishing-correction/ACCEPTANCE.md"
+    },
+    "RFU-HILLS-03": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-03",
+      "evidence": "docs/testing/epic01-completion/MOUNTED-CROSSING-ACCEPTANCE.md"
+    },
+    "HILLS-VERGE-ESCAPE-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/HILLS-VERGE-ACCEPTANCE.md"
+    },
+    "RFU-HILLS-06": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/hills-opening-1c55/ACCEPTANCE.md"
+    },
+    "V2-01-007": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/reference-comparison/ROOT_ACCEPTANCE.md"
+    },
+    "RFU-MOUNT-03": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/desert-mounted-d0/ROOT_ACCEPTANCE.md"
+    },
+    "RFU-MOUNT-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/desert-mounted-d0/ROOT_MOUNT01_ACCEPTANCE.md"
+    },
+    "RFU-MOUNT-02": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/standing-identity-main-c801/ROOT_ACCEPTANCE.md"
+    },
+    "AI-METRO-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-04",
+      "evidence": "docs/testing/epic01-completion/metro-flow-c801/ROOT_ACCEPTANCE.md"
+    },
+    "AI-SHARED-SCAN-01": {
+      "issue_number": 198,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/198",
+      "package_key": "epic/01",
+      "completed_date": "2026-12-10",
+      "evidence": "docs/testing/epic01-allmap-lod-100fps/source08-ai-shared-scan/ROOT_ACCEPTANCE.md"
+    }
+  },
+  "completed_work_packages": [
+    {
+      "key": "01/REG-STATIC",
+      "part": "01",
+      "task_ids": [],
+      "number": 83,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/83",
+      "title": "[Part 01] Resolve the tracked Metropolis standalone static-chunk contact parity regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjJMI",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      },
+      "role": "blocker",
+      "completed_task_ids": [
+        "REG-STATIC-01"
+      ],
+      "implementation_state": "verified on focused branch; see integration PR"
+    },
+    {
+      "key": "01/REG-RAGDOLL",
+      "part": "01",
+      "task_ids": [],
+      "number": 68,
+      "url": "https://github.com/ImadMashhood/RoadDash/issues/68",
+      "title": "[REG-RAGDOLL-01] Resolve wall-impact and high-speed ejection bounds regression",
+      "project_item_id": "PVTI_lAHOAqCU8c4BuJvMzhNjEYw",
+      "project_fields": {
+        "Status": "Todo",
+        "Phase": "01 Corrections",
+        "Execution": "Now"
+      },
+      "role": "blocker",
+      "completed_task_ids": [
+        "REG-RAGDOLL-01"
+      ],
+      "implementation_state": "verified on focused branch; see integration PR"
+    }
+  ],
+  "scope_exceptions": [
+    {
+      "date": "2026-12-02",
+      "epic_issue": 198,
+      "source": "explicit user reply in current implementation chat",
+      "user_reply": "thats fine ignore that",
+      "excluded_checks": [
+        "real Windows hardware launch/input/audio",
+        "human gamepad playtests and physical controller mapping/feedback"
+      ],
+      "affected_ids": [
+        "P01-010",
+        "P01-011",
+        "P01-018",
+        "P03-010",
+        "P04-008",
+        "P04-009",
+        "P04-014"
+      ],
+      "status": "waived for current completion scope; not verified; original IDs/acceptance retained",
+      "remaining_scope": "all other software, physics, native, performance and human acceptance gates"
+    }
+  ],
+  "post_consolidation_requirements": {
+    "PERF-LOD-100-01": {
+      "introduced_date": "2026-12-10",
+      "reason": "Explicit user request for all-map LOD rebuild and100FPS after the2026-12-02 ticket consolidation.",
+      "issue_number": 198,
+      "part": "01"
+    }
   }
 }

@@ -1,0 +1,58 @@
+{
+  "status": "required software checks finished with only enabled #68 failure; native14 unrun",
+  "first_check": {
+    "command": "cargo check --locked --all-targets",
+    "exit_code": 101,
+    "unique_errors": 4,
+    "cause": "SystemState get/get_mut now returns Result; corrected fixture access, no production policy change"
+  },
+  "human_cases": [
+    "human-hit60",
+    "human-hit120",
+    "human-near60",
+    "human-near120"
+  ],
+  "health_cases": [
+    "health-bike",
+    "health-rider",
+    "health-river"
+  ],
+  "rigs": [
+    "default anatomy16",
+    "--ragdoll-baseline11"
+  ],
+  "task_closures": [],
+  "limitations": [
+    "Source-only draft reviews remain historical initial status; no native pass, PNG completion or impact-speed guarantee is claimed.",
+    "No collider, force, rig, production control or dependency change."
+  ],
+  "followup_checks": [
+    {
+      "command": "cargo check --locked --all-targets",
+      "exit_code": 101,
+      "cause": "fixture finish call borrowed mutable state before reading its error flags; corrected evaluation order only"
+    },
+    {
+      "command": "cargo check --locked --all-targets",
+      "exit_code": 0
+    }
+  ],
+  "application_tests": {
+    "passed": 637,
+    "failed": 1,
+    "ignored": 4
+  },
+  "standalone_core": {
+    "passed": 211,
+    "ignored": 1
+  },
+  "standalone_content": {
+    "passed": 66
+  },
+  "evidence": [
+    "../followup-checks/checks.json",
+    "../followup-continuation-checks/checks.json",
+    "../outcomes-binary.json"
+  ],
+  "terminal_contact_recorder": "ROADDASH_CAPTURE_RECOVERY_CONTACTS=1; bounded terminal-only observation; no admission change"
+}

@@ -1,0 +1,79 @@
+{
+  "preparation_only": false,
+  "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "source_file_count": 1209,
+  "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "helper_sha256": "f1a17fe6bea70b138f5609b2595b66f302ec648089a3f627c37140c9fcf71489",
+  "original_ai_runner_sha256": "5a2a7dee4b9ae057ca91845b49e2f50433cec2e73ff718837cd78125eea882b2",
+  "attestation_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+  "build_receipt_sha256": "d3d18780a18a288bfe72e1e22fc5f2e5666bfcfe09ab55f176b0082766f16c86",
+  "coordinator_sha256": "b8103426783f151e6656b0b9a247f98131cde339b15904d2c55491dd3c189600",
+  "command": [
+    "/usr/bin/python3",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+    "--mode",
+    "metro1",
+    "--track",
+    "metro",
+    "--tag",
+    "current-c801-metro1-timing-attempt01",
+    "--attestation",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json",
+    "--source-receipt",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-attempt13-phase2/checks.json",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/road-dash",
+    "--execute"
+  ],
+  "original_native_validation": [
+    "race",
+    "metro",
+    "route1",
+    "36000frames",
+    "timing-lines",
+    "require-complete"
+  ],
+  "synthetic_segment_or_authority_window": false,
+  "environment": "All inherited ROADDASH_* removed; original helper sets Dynamic/seed25/offline/terminal-only captures and isolated state. Production quality/executor/cache defaults unset.",
+  "original_child_timeout_seconds": 1800,
+  "original_helper_outer_timeout_seconds": 1850,
+  "process_ownership": "exec replaces this coordinator with the pinned original helper; no extra surviving coordinator. Helper owns its fresh process group, records PID and performs TERM10s then KILL/reap10s on timeout/interruption. No process-name matching.",
+  "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing",
+  "final_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/recovery-native/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/execution.json",
+  "coordinator_preflight_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro1-c801-preparation/current-c801-metro1-timing-attempt01-execution",
+  "no_runtime_assertions_or_threshold_changes": true,
+  "performance_human_or_closure_claim": false,
+  "scope": "One original unteleported Metro route1 timing/flow/recovery case. Route0/other branches, human balance and matched costs remain independent."
+}
+RECOVERY_CASE_START metro-route1-timing owned_group 3388437
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 20
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 40
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 60
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 80
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 100
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 120
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 140
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 160
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 180
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 200
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 220
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 240
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 260
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 280
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 300
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 320
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 340
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 360
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 380
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 400
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 420
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 440
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 460
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 480
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 500
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 520
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 540
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 560
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 580
+RECOVERY_CASE_PROGRESS metro-route1-timing functional_wall_seconds 600
+RECOVERY_CASE_END metro-route1-timing passed []

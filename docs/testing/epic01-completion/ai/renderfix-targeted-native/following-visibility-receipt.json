@@ -1,0 +1,28 @@
+{
+  "case": "following-visibility",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-road-dash",
+    "--smoke-test"
+  ],
+  "binary_sha256": "392224e63534b8e9e31e72e35f67231989c73b3b5e2291200f97bf1f6d7c34d6",
+  "git_head": "b1aa4f6dbec77ac402d0ab904a351a24ea9abda4",
+  "captured_utc": "2026-12-03T03:08:26.671628+00:00",
+  "returncode": 0,
+  "wall_seconds": 30.93084678798914,
+  "runtime_errors": [],
+  "passed": true,
+  "raw_folder": "output/testing/epic01-completion/renderfix-following-visibility",
+  "raw_report_sha256": "5a9e425d0e85de7c47344aafafe48af05e692b5e4156e48fc3d9ca253710c949",
+  "quality": "high production default",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "following-visibility",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-following-visibility/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-following-visibility/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-following-visibility/performance"
+  },
+  "limits": "Opt-in synthetic initial placement; production rider motion thereafter. Not an exact missing historical replay, normal race, human acceptance or broad GPU/frame benchmark."
+}

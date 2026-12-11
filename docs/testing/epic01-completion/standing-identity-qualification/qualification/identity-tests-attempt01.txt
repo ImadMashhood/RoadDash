@@ -1,0 +1,12 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-identity-skin-private/qualification/source)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3m 00s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 4 tests
+test world_gen::hills::mounted::standing_identity_tests::actual_pure_factory_without_render_asset_resources_keeps_original_plain_path ... ok
+test world_gen::hills::mounted::standing_identity_tests::preflight_invalid_second_handle_does_not_half_configure_first_root_or_allocate_bind ... ok
+test world_gen::hills::mounted::standing_identity_tests::same_root_world_skin_transforms_vertices_once_and_preserves_rigid_bounds ... ok
+test world_gen::hills::mounted::standing_identity_tests::visible_identity_skin_preserves_every_old_attribute_handle_entity_and_physical_field ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 812 filtered out; finished in 8.30s
+

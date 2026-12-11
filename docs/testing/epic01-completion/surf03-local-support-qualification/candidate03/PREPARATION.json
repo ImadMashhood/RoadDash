@@ -1,0 +1,26 @@
+{
+  "status": "CANDIDATE03_FROZEN_BEFORE_COMPILER",
+  "source_hashes": {
+    "src/game/driving.rs": "e405c339ed735adb6728d949fd24fe0fe90a3a974937d3c4ca9fd7ab67bc2c2d",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "bca9856e9a9718653ad998386768c52bd37aea678091783c04dff9bb0845f30c",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "all915ROOTvendor_crates_unchanged": true,
+  "independent_CoW_core": true,
+  "movement_function_byte_identical_candidate02": true,
+  "observer_absent": true,
+  "planned_stages": [
+    "one-tickONCE",
+    "Assisted360ONCE",
+    "Dynamic360ONCE",
+    "newpure3cases",
+    "stationary1800after3ordinarysettlingticks",
+    "originalsafety/hop/lowprop/bridge/sand/queue/recovery/models",
+    "newactualroof/actor/ownwreck/steepstep/missing-support controls"
+  ],
+  "fail_fast": true,
+  "stationary_predeclared": "Noinput/same10740qualifiedfullbody initialsetup, after3ordinaryframes immutable pose anchor;1800furtheractualfixedticks, within immediatelyadjacentf32representations eachXYZ plus originalbody/health/support/racing/inputguards; stopontruefailure, noYresets",
+  "no_negative_site_native_human_performance_claim": true
+}

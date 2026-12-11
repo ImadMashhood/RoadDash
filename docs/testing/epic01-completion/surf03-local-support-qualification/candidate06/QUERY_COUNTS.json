@@ -1,0 +1,29 @@
+{
+  "scope": "newrepresentationqualifiedGroundpredicates ONLY; notallgamequerywork/noFPSclaim",
+  "cases": {
+    "one-tick": {
+      "references": 2,
+      "selected": 2,
+      "rejected": 0,
+      "totals": {
+        "overlap_predicates": 34,
+        "broad_candidates": 96,
+        "narrow_pairs": 96,
+        "unknown_pairs": 0
+      },
+      "max_predicates_per_ref": 17
+    },
+    "assisted360": {
+      "references": 466,
+      "selected": 212,
+      "rejected": 254,
+      "totals": {
+        "overlap_predicates": 7922,
+        "broad_candidates": 22664,
+        "narrow_pairs": 22664,
+        "unknown_pairs": 0
+      },
+      "max_predicates_per_ref": 17
+    }
+  }
+}

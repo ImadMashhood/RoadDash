@@ -1,0 +1,174 @@
+{
+  "scope": "actual e877 diagnostic FAIL, source/binary/whole15s/480 retained; no rootcameraV2 duplicatepack",
+  "raw_source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877",
+  "file_copies": [
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/matrix.json",
+      "copy": "native/matrix.json",
+      "compression": "none byte-identical",
+      "original_bytes": 189731,
+      "original_sha256": "e51488a72677c6ef86d8c76781e196567943d3b85e14761b4fc9c56deb98f2bb",
+      "stored_sha256": "e51488a72677c6ef86d8c76781e196567943d3b85e14761b4fc9c56deb98f2bb"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/execution.json",
+      "copy": "native/jump-120/execution.json",
+      "compression": "none byte-identical",
+      "original_bytes": 173795,
+      "original_sha256": "641e781ef5dde81941440eaff6ad7e65581df374991bc6a8e88f7cae8c3e12d8",
+      "stored_sha256": "641e781ef5dde81941440eaff6ad7e65581df374991bc6a8e88f7cae8c3e12d8"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/native.txt",
+      "copy": "native/jump-120/native.txt",
+      "compression": "none byte-identical",
+      "original_bytes": 474,
+      "original_sha256": "75f2d18606cf2e7651f87612213590fe91a47c15ba833ebd6cb8874068616d0c",
+      "stored_sha256": "75f2d18606cf2e7651f87612213590fe91a47c15ba833ebd6cb8874068616d0c"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.start",
+      "copy": "native/jump-120/camera.json.start",
+      "compression": "none byte-identical",
+      "original_bytes": 32,
+      "original_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.stop",
+      "copy": "native/jump-120/camera.json.stop",
+      "compression": "none byte-identical",
+      "original_bytes": 21,
+      "original_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json",
+      "copy": "native/jump-120/camera.json.gz",
+      "compression": "gzip lossless original bytes",
+      "original_bytes": 54289244,
+      "original_sha256": "c20ad8175261789630cfeb5b81945a440d17dc3209a611817010555cb54f3884",
+      "stored_sha256": "c66b3d07fc11290c3a3b24bad04aec2b2f8689b84e79a9318f65414abca37c4d"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.case.json",
+      "copy": "native/jump-120/camera.json.case.json.gz",
+      "compression": "gzip lossless original bytes",
+      "original_bytes": 1836608,
+      "original_sha256": "ce6327f118323483b4d80facd8f00a3e6a9acc8337f62bb8229e0b964c0fec79",
+      "stored_sha256": "28c14616b82cc8740af6514217897fe3071f7418812b64a873793479e5262372"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/logs/performance-3280271.jsonl",
+      "copy": "native/jump-120/logs/performance-3280271.jsonl",
+      "compression": "none byte-identical",
+      "original_bytes": 376421,
+      "original_sha256": "c3cceb71b18ee5c6665cc2d54dbcaa975b4ed199a63cbadcee16ae34613f989c",
+      "stored_sha256": "c3cceb71b18ee5c6665cc2d54dbcaa975b4ed199a63cbadcee16ae34613f989c"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/attestation.json",
+      "copy": "frozen/attestation.json",
+      "compression": "none byte-identical",
+      "original_bytes": 3731,
+      "original_sha256": "1f8915d02eb668037ef76219c6e8ef6c817ebaa844d64366195f6e648d790452",
+      "stored_sha256": "1f8915d02eb668037ef76219c6e8ef6c817ebaa844d64366195f6e648d790452"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/checks.json",
+      "copy": "frozen/checks.json",
+      "compression": "none byte-identical",
+      "original_bytes": 6453,
+      "original_sha256": "d6a1caf6bda4f6eebb96c6a2218dbea23f2390d7febad26d40e18fcfabf7ceec",
+      "stored_sha256": "d6a1caf6bda4f6eebb96c6a2218dbea23f2390d7febad26d40e18fcfabf7ceec"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/source-receipt.json",
+      "copy": "frozen/source-receipt.json.gz",
+      "compression": "gzip lossless original bytes",
+      "original_bytes": 303517,
+      "original_sha256": "0f78855d41c772408be77543883330f6aa75533fb88e00304eb96da2ad49d0d2",
+      "stored_sha256": "fcf45def62307d9de36b290b3a28563236489a2ad81550fe9273edf666003343"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-analysis-e877/ANALYSIS.json",
+      "copy": "analysis/ANALYSIS.json",
+      "compression": "none byte-identical",
+      "original_bytes": 8911,
+      "original_sha256": "3023457e14fcedb79fb326f0508e5bf30d7668f530ffdaeb39c6e348ca3d88df",
+      "stored_sha256": "3023457e14fcedb79fb326f0508e5bf30d7668f530ffdaeb39c6e348ca3d88df"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-analysis-e877/STEERING_FACTS.json",
+      "copy": "analysis/STEERING_FACTS.json",
+      "compression": "none byte-identical",
+      "original_bytes": 3251,
+      "original_sha256": "daa7ee100a4aa824742dff1fdab696a5c21ce158d72cfb151c58cd810b9cefa7",
+      "stored_sha256": "daa7ee100a4aa824742dff1fdab696a5c21ce158d72cfb151c58cd810b9cefa7"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-analysis-e877/REVIEW.md",
+      "copy": "analysis/REVIEW.md",
+      "compression": "none byte-identical",
+      "original_bytes": 6296,
+      "original_sha256": "c4133132533056a3fae1a134659697db2870de632f52aa975e6c9fb805beefad",
+      "stored_sha256": "c4133132533056a3fae1a134659697db2870de632f52aa975e6c9fb805beefad"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.frames/000151.png",
+      "copy": "selected/01-active75-000151.png",
+      "compression": "none byte-identical",
+      "original_bytes": 1262597,
+      "original_sha256": "e11ed81bcfd6c4d9e9293f4ed02dc437be09c39c309a97cdc56d56a732e25181",
+      "stored_sha256": "e11ed81bcfd6c4d9e9293f4ed02dc437be09c39c309a97cdc56d56a732e25181"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.frames/000480.png",
+      "copy": "selected/02-active239-000480.png",
+      "compression": "none byte-identical",
+      "original_bytes": 1292013,
+      "original_sha256": "82d6e0550ee12011d7ea4d994d50785f595137330dc1b93b5d1b4f7daee51231",
+      "stored_sha256": "82d6e0550ee12011d7ea4d994d50785f595137330dc1b93b5d1b4f7daee51231"
+    }
+  ],
+  "PNG_manifest": "PNG_480_MANIFEST.json.gz",
+  "selected_original_acknowledgements": [
+    {
+      "ack_tick": 127,
+      "height": 900,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.frames/000151.png",
+      "probe_frame": 150,
+      "requested_active_tick": 75,
+      "requested_frame": 151,
+      "requested_tick": 126,
+      "width": 1440
+    },
+    {
+      "ack_tick": 292,
+      "height": 900,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.frames/000480.png",
+      "probe_frame": 479,
+      "requested_active_tick": 239,
+      "requested_frame": 480,
+      "requested_tick": 290,
+      "width": 1440
+    }
+  ],
+  "not_copied": "478otherPNGbytes stay at original immutable raw directory; all480bytehashes retained",
+  "source_archive_reference": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/full1214-source.tar.gz",
+  "source_archive_sha256": "acbb41534cee592272c6b57ba33ba3c285b6a2d9dd78d25206b8a1d6bb39d654",
+  "direct_old_policy_record_status": "UNKNOWN; formerobserverproducerphasebug; neverbackfilled",
+  "row_closure": false,
+  "physical_refresh_claim": false,
+  "human_jitter_or_readability_approval": false,
+  "selected_static_view_review": {
+    "tool": "view_image",
+    "reviewed": [
+      "selected/01-active75-000151.png",
+      "selected/02-active239-000480.png"
+    ],
+    "observed": "loaded Hills road/scenery, visible rider/bike, truck ahead; bothframes beforecontact294",
+    "not_established": "continuous jitter/humanreadability/hardwareHz/contactat295/pixelTrafficId"
+  },
+  "README_sha256": "70cca6ba1f5c591c4f181fc79ffba8ca6c70c8bdfd9a38c5a674145f30f1fd41"
+}
