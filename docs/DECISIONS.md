@@ -6999,3 +6999,16 @@ Private controls compare 90783 finite certificates with the literal original, 24
 Investigate the camera fixture using equal total render time and explicit fixed-tick/authoritative-pose diagnostics. Rounded constant frame durations produce different five-second totals and can change the fixed-tick count. Preserve the existing finite, per-frame continuity and final1.5m limits; do not retune the approved runtime camera or physics to repair a fixture. Record observed local and subsequent CI results before calling either platform regression fixed.
 
 Local Source08 focus now runs exactly299fixed ticks at60/120/144Hz with bit-identical final rider positions; all original camera limits pass. The seven isolated Python receipt fixtures pass with the real CLI/validator and fake only the child game launch. Windows CI remains pending. Read-only primary-source inspection of [Rust1.97.1 Windows time](https://github.com/rust-lang/rust/blob/1.97.1/library/std/src/sys/time/windows.rs) confirms Instant duration addition uses stored Duration arithmetic; do not confuse its precision with FILETIME/SystemTime's100ns intervals. No upstream implementation was imported.
+
+
+## ADR292 — Keep scalar road-offset memo unintegrated after measured frame selection
+
+2026-12-10. Exact route/station-bit scalar reuse preserves current08 native scene
+identity and all1200listed-state ticks, reducing eligible calculations64.29%.
+Neither the four-case same-ELF experiment nor direct unmodified08 confirmation
+establishes a median-frame gain; the direct tail result is worse. Automatic
+workloads vary, preventing attribution of whole adapter CPU differences solely
+to this memo. Keep the current production path/default and preserve the complete
+source/evidence archive under [evaluation](testing/epic01-allmap-lod-100fps/scalar-offset-evaluation/README.md).
+No hazards, cadence, physics, art or dependency changes are justified by lower
+operation counts. Focus subsequent performance work on measured larger costs.

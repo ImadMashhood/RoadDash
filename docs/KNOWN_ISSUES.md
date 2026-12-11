@@ -1,5 +1,7 @@
 # Known issues and remaining acceptance
 
+2026-12-10 Published Source08 PR CI now passes all ten Linux/Windows jobs, resolving the software verification gap for its camera/process fixtures; hardware acceptance is separate. A behavior-preserving64.29%scalar-reuse candidate is rejected for default promotion after no median-frame gain and worse direct tail timings; lower work counts are not FPS acceptance. Current production remains Source08 with7/8native recoveries, City-default original timeout and Hills census failure.100FPS/full-course/reference/human gates remain open. [CI evidence](testing/epic01-allmap-lod-100fps/published-source08-ci/README.md), [rejected candidate](testing/epic01-allmap-lod-100fps/scalar-offset-evaluation/README.md).
+
 2026-12-10 Source08 completes all Linux checks and the shared-scan technical gate; fresh native recovery remains7/8with City-default timeout. NaN/invalid grid certification is now guarded without changing valid certificates. Camera timing and Python process fixtures pass locally, but committed Windows CI is still required.100FPS/full-route, Hills census, reference, general recovery and unwaived human gates stay open.
 
 2026-12-10 Source08 guard and portable fixture corrections are applied for verification; full checks and Windows CI are pending. Existing f347 failures remain. Source07 measured frame gain is published as89572189, with all Linux software checks and7/8native recoveries;100FPS, City recovery and all unmet Epic gates stay open.
