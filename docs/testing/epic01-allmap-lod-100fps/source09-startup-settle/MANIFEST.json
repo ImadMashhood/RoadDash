@@ -1,0 +1,232 @@
+{
+  "prior-normal02/OFF/menu.json": {
+    "sha256": "9f9ad322e3e1413b34f99fb834fcae8f1774559c7ef5f8abcdd31564e0e24a04",
+    "bytes": 2039725,
+    "original": "output/testing/epic01-map-lod-100fps/hills-normal-dormant-private/normal-functional/normal-functional-off-on02/OFF/menu.json"
+  },
+  "prior-normal02/ON/menu.json": {
+    "sha256": "719932cf934ab2b0cabc8c35c18119ace09640944ba7fe665b5e522efb29c694",
+    "bytes": 2039729,
+    "original": "output/testing/epic01-map-lod-100fps/hills-normal-dormant-private/normal-functional/normal-functional-off-on02/ON/menu.json"
+  },
+  "prior-normal02/RESULT_SUMMARY.json": {
+    "sha256": "20063763540e0c31fbda3b6cbc434c1ec0f9044da200f29cfb43aa67a6af04d7",
+    "bytes": 3531,
+    "original": "output/testing/epic01-map-lod-100fps/hills-normal-dormant-private/normal-functional/normal-functional-off-on02/RESULT_SUMMARY.json"
+  },
+  "software/SOURCE09_DELTA_REVIEW.json": {
+    "sha256": "29451e087750941dd6b406028826ab70782acd4ac626bce608a6d3d052f78fd0",
+    "bytes": 904,
+    "original": "output/testing/epic01-allmap-lod-100fps/SOURCE09_DELTA_REVIEW.json"
+  },
+  "software/audit.txt": {
+    "sha256": "f99c30fd146c4a0caf783983ac37b25e3e93e7bf9bff527e007fa188d18f5c21",
+    "bytes": 222,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/audit.txt"
+  },
+  "software/checks.json": {
+    "sha256": "bb5177efab154ea0e6ff53c44ddfb5a59078816783dc061193a7a2eb5d10544e",
+    "bytes": 6151,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/checks.json"
+  },
+  "software/clippy.txt": {
+    "sha256": "b31258367879ef9f69cc94b2fd1538bc32e012d31a3f289ebf5bbffc9ecab6c5",
+    "bytes": 141,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/clippy.txt"
+  },
+  "software/debug-build.txt": {
+    "sha256": "95c74add3e15a462042c09d61a1769bef10b070abc719aa709afc0270a6e665e",
+    "bytes": 141,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/debug-build.txt"
+  },
+  "software/fmt.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/fmt.txt"
+  },
+  "software/offline-check.txt": {
+    "sha256": "ff8c1f527cd7059b7b72144a1fed1ab18f0338987e2abce19df948633746a5d9",
+    "bytes": 141,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/offline-check.txt"
+  },
+  "software/offline-tests.txt": {
+    "sha256": "65e0c10b8bed0e9ee4681fda106f21da8f16ab3308f2a232b4b7ffe97bdb5320",
+    "bytes": 86844,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/offline-tests.txt"
+  },
+  "software/python.txt": {
+    "sha256": "08cd335c0081d1365e48c655813358d61af7b89b973c50f068f0ac7a50141229",
+    "bytes": 135,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/python.txt"
+  },
+  "software/release.txt": {
+    "sha256": "caa49097fe01f07b67d526b919720c25d48cbfd4823075e514485f21144ebe28",
+    "bytes": 133,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/release.txt"
+  },
+  "software/run_checks_source09.py": {
+    "sha256": "6e11777b1f5bd26c5e3d62fac84725dfa571e62c35c9c4e50fa5aa24bc15a256",
+    "bytes": 4824,
+    "original": "output/testing/epic01-allmap-lod-100fps/run_checks_source09.py"
+  },
+  "software/source.json": {
+    "sha256": "3268de373cb91ae8afc494a65210982b7b7e74cb26943973fa6ca4b0ff1e3cb8",
+    "bytes": 176089,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/source.json"
+  },
+  "software/workspace.txt": {
+    "sha256": "a2f40cfb6c3e48b6a62fd5d6587f15a59b164ac84c288c140fd8ef979eae55d0",
+    "bytes": 124679,
+    "original": "output/testing/epic01-allmap-lod-100fps/checks-source09-attempt01/workspace.txt"
+  },
+  "startup/FIXTURE02.json": {
+    "sha256": "f80f2452e686d29f5af3000904706d8f8c7c3c6e91c12cf044c982f8a015a3df",
+    "bytes": 347,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/FIXTURE02.json"
+  },
+  "startup/PATCH_STARTUP01.patch": {
+    "sha256": "41cefe0c578d661cad6de5c929185eb1296c80741ad823bf595eb7f0a9b7d317",
+    "bytes": 10741,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/PATCH_STARTUP01.patch"
+  },
+  "startup/PATCH_STARTUP02.patch": {
+    "sha256": "77af18838132a2da15531d460856438ae4325394cc42e9be5dabf1d23cfeb7ef",
+    "bytes": 12222,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/PATCH_STARTUP02.patch"
+  },
+  "startup/PATCH_STARTUP03.patch": {
+    "sha256": "766a88a1a4602b5412bf319f2effd36d7d2529664a70791ca9870c28aef76b11",
+    "bytes": 12284,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/PATCH_STARTUP03.patch"
+  },
+  "startup/PROTOCOL01.md": {
+    "sha256": "8bd50dc48163312a99f0e908e134580d0a6295ed7009746f2d904c3d18d3f407",
+    "bytes": 2888,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/PROTOCOL01.md"
+  },
+  "startup/PROTOCOL02.md": {
+    "sha256": "6e98a53e7dc6f98076d69b861d10831bf988bf64fdad7c8479b778230a6c7ee0",
+    "bytes": 3471,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/PROTOCOL02.md"
+  },
+  "startup/QUIESCENCE03.json": {
+    "sha256": "a1ff4435ce9b5a661602f84e7b00157084c336c459c2ed985b9597d776f1726b",
+    "bytes": 113,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/QUIESCENCE03.json"
+  },
+  "startup/RED02_CLASSIFICATION.json": {
+    "sha256": "001b6e28f1f2d946b153dae8528a5523bbce371628edc0af477623e34577ba4c",
+    "bytes": 751,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/RED02_CLASSIFICATION.json"
+  },
+  "startup/REPORT03.json": {
+    "sha256": "8981490d79402a279327b0ea3acb63dd77057ab4c116bd822804bf4fcbda2bf9",
+    "bytes": 2441,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/REPORT03.json"
+  },
+  "startup/REPORT03.md": {
+    "sha256": "a3dbd811fa03803e22f1b27225ce556e2dde7d90b3fdb90d60dda39537598f8b",
+    "bytes": 2389,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/REPORT03.md"
+  },
+  "startup/ROOT_ONLY_RUNTIME03.patch": {
+    "sha256": "766a88a1a4602b5412bf319f2effd36d7d2529664a70791ca9870c28aef76b11",
+    "bytes": 12284,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/ROOT_ONLY_RUNTIME03.patch"
+  },
+  "startup/green02/AFTER.json": {
+    "sha256": "9ae76708ae7693d85d76ea8885507c006127ce2cb31f0d76a8b13dedba690670",
+    "bytes": 131,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green02/AFTER.json"
+  },
+  "startup/green02/BEFORE.json": {
+    "sha256": "0c99481286849f0a666fa48a15a0995aad86de8e06534c9c055e1fc96fea5ab0",
+    "bytes": 156375,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green02/BEFORE.json"
+  },
+  "startup/green02/build.log": {
+    "sha256": "5d217c3af9c0c1e506155352f0df2ef3ab018a9d18888aedfaadbf07c01f2f1c",
+    "bytes": 4922,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green02/build.log"
+  },
+  "startup/green03/AFTER.json": {
+    "sha256": "3fe901bfe1e9e1019339801df98fe1e6813e2e6a4237b8f616f6b2909478f994",
+    "bytes": 130,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green03/AFTER.json"
+  },
+  "startup/green03/ARTIFACTS.json": {
+    "sha256": "3bf2a25c87f072b5895fe33936901756e1582fb2b4af8a7d92961ae26e5cfe06",
+    "bytes": 326,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green03/ARTIFACTS.json"
+  },
+  "startup/green03/BEFORE.json": {
+    "sha256": "56a806f5f6a18a9fd7dd2558dd51ebb4619a58780709e2dbcbb05ea1ec3c16a2",
+    "bytes": 156375,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green03/BEFORE.json"
+  },
+  "startup/green03/build.log": {
+    "sha256": "c2319f6974ca79fa570d5b9bf7b55fe9f4eb1e81fcdf2186a19fa39fdbe8645b",
+    "bytes": 4922,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/green03/build.log"
+  },
+  "startup/lint02/AFTER.json": {
+    "sha256": "d46c71dd18621869dfd199e11a0ca3d106f3b4881a4e93631162b902c33a926a",
+    "bytes": 132,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint02/AFTER.json"
+  },
+  "startup/lint02/BEFORE.json": {
+    "sha256": "39302f6d72d9e0eb6427f17108386c08605ecf766dda9c310dc225410cd9c30f",
+    "bytes": 156361,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint02/BEFORE.json"
+  },
+  "startup/lint02/build.log": {
+    "sha256": "748334ddc6019802175b87dc78e7165a7152d8da23acc144f3a635db95ce407e",
+    "bytes": 4528,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint02/build.log"
+  },
+  "startup/lint03/AFTER.json": {
+    "sha256": "2f11c03cac5e6ef97fd8b7589c86edb7a7a4082ebd388586ff5ff95c79d02da6",
+    "bytes": 133,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint03/AFTER.json"
+  },
+  "startup/lint03/BEFORE.json": {
+    "sha256": "94b7ded03954154cb66da1aef38139303a86123aa4f2a77d45fbde503b2352d3",
+    "bytes": 156361,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint03/BEFORE.json"
+  },
+  "startup/lint03/build.log": {
+    "sha256": "c22bc7b24f5e1a2b4890f7f155c74ec227ac3fcb7592f2c2e7e1cd430bf2916c",
+    "bytes": 3110,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/lint03/build.log"
+  },
+  "startup/red01/AFTER.json": {
+    "sha256": "8379f19726197a5cf04577b78fd342f1de0478b571e244b15cbf0c95758c4372",
+    "bytes": 132,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red01/AFTER.json"
+  },
+  "startup/red01/BEFORE.json": {
+    "sha256": "ec1e5f0067c5d34ef3f7db1a542cb90a20d9308651acf0a7f604919e6825558e",
+    "bytes": 156373,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red01/BEFORE.json"
+  },
+  "startup/red01/build.log": {
+    "sha256": "01a7d11281377492d5ccace11d220e208a175b113935df9a5d4d5cc72fb46b06",
+    "bytes": 1689,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red01/build.log"
+  },
+  "startup/red02/AFTER.json": {
+    "sha256": "7fc471eb06443f170b8de53db7274236e96f3a13efb4c7678ebe1b5d861b77ce",
+    "bytes": 133,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red02/AFTER.json"
+  },
+  "startup/red02/BEFORE.json": {
+    "sha256": "3bb3c4e836e7decb6a4f407e2c799b4b0c962965f09fa22f9a5b4aa9eb67d876",
+    "bytes": 156373,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red02/BEFORE.json"
+  },
+  "startup/red02/build.log": {
+    "sha256": "6aed8c029acd1690a899a6c1a134ae356dfae413270e897cd5644be2a4e8b6cc",
+    "bytes": 5688,
+    "original": "output/testing/epic01-map-lod-100fps/startup-gate-private/red02/build.log"
+  }
+}

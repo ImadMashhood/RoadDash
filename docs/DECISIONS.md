@@ -7036,3 +7036,29 @@ evidence. A safe kernel microbenchmark improvement alone is insufficient reason
 to add runtime complexity. No new requirement ID or closure, physics tuning,
 content/dependency change, full-route or100FPS acceptance follows.
 [Exact candidate evidence](testing/epic01-allmap-lod-100fps/stage-e-evaluation/README.md).
+
+## ADR294 — Admit the menu from completed scene frames and reset each loading cycle
+
+2026-12-10. A genuine normal-UI tree experiment reaches its first MainMenu with
+all2815scene roots and material/tangent queues ready, but seven previous completed
+frames contain24450meshes and the last frame/boundary contains25060. Preserve
+this failed case. The tree bridge cannot retire scenery before the initial menu;
+the pair alone does not establish feature causality.
+
+The installed Main schedule runs Update, SpawnScene, PostUpdate, then Last.
+The previous Update loading predicate could request MainMenu before deferred
+scene expansion later in that same frame. Move the unchanged readiness predicate
+to Last and reset its existing local settling/log state on a fresh Loading state.
+Keep the original eight-frame threshold and every asset/instance/material gate.
+No input, time, simulation, camera, collision or accepted rig changes follow.
+
+Actual SDK WorldAsset regression fixtures reproduce the late expansion and reused
+reload window with the old registration; the same corrected fixtures pass with
+the Last/reset delta. An initial fixture aligned the late expansion too early;
+retain that attempt and the unexecuted trigger-eight proposal separately. Lint
+corrections only annotate the fixture observer and initialize its test image in
+one expression. All nine Root-source software checks pass, including850application/817offline
+and270core/74content/36Python tests; native first-menu checks remain pending. This is partial PERF-START-01 work, not a ticket closure,
+tree dormancy qualification, faster loading claim or100FPS acceptance.
+
+[Exact Source09 software and regression evidence](testing/epic01-allmap-lod-100fps/source09-startup-settle/README.md).
