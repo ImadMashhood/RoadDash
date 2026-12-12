@@ -1,0 +1,173 @@
+{
+  "scope": "Byte-preserved diagnostic evidence; source07 software continuation pending, no full-route or100FPS acceptance. Original preflight failure and restoration retained.",
+  "files": {
+    "HILLS_PRIMARY_AND_SEPARATE_GPU.json": {
+      "sha256": "a45c17dc407e397678f304eed4d686ec374352d00480230a74d8b4e7f1e4af1c",
+      "bytes": 29021
+    },
+    "analyse_hills_primary.py": {
+      "sha256": "09bffd2488840d824aae1c43547aff6cfb6f9992806d7a79d74dad594022ed8a",
+      "bytes": 5307
+    },
+    "launcher.rs": {
+      "sha256": "bc0f11dbbda2c910823503e1216109bf3083fe6a102308b9c007222f6a361705",
+      "bytes": 15878
+    },
+    "production-pilots/hills-06-07-quiet01/JOURNAL.json": {
+      "sha256": "52cdd8908148a802001d079f8acc2ee9880db44b1bf886e67d06f42be7b2594c",
+      "bytes": 1338
+    },
+    "production-pilots/hills-06-07-quiet01/PLAN.json": {
+      "sha256": "95fa2632cdf3e0f4fe5e58bb71feefdd292ebb89b4f83469e4f445a1874c2c27",
+      "bytes": 9905
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/ANALYSIS.json": {
+      "sha256": "2dab92aba7de61496e78be2f9da4959cd3379b7ab1aa433ba046508c49f7a80a",
+      "bytes": 3281
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/logs/performance-187551.jsonl": {
+      "sha256": "b4d52b4be123257cf58d617e4272aa231165b5c456b90017d845d5763968e21e",
+      "bytes": 872239
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/native.txt": {
+      "sha256": "18b5c197f88650b42f7b4694ab89bfbc21a3ab8bd7a2df63452dec35bc7ad1bf",
+      "bytes": 7017
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/production.json": {
+      "sha256": "2052b25dbe50557bbfb9d8c18e1956481a6a2033a776024d505fdb66de6a5617",
+      "bytes": 1254084
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/screenshots/racer-ai.json": {
+      "sha256": "6f1ed1221cfded97616ea5cbedc9d46eb83cf07b940535c4e5d85e9bfdaee1e2",
+      "bytes": 124981
+    },
+    "production-pilots/hills-06-07-quiet02/06-a/window.json": {
+      "sha256": "58f9f85fe51f3af90f4af3738342dcf9ecfe8a68fc823e13c0680ebf3da209f8",
+      "bytes": 5532
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/ANALYSIS.json": {
+      "sha256": "a02c18b2b615eb22de199cd13e94616f755ca91cbf8e1a0b8f8670b58e27e508",
+      "bytes": 3229
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/logs/performance-190233.jsonl": {
+      "sha256": "5a2091637c4029d029ce2d11d1a2ec350fc9454ef672b93f3968837e42032561",
+      "bytes": 894364
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/native.txt": {
+      "sha256": "08a76c2b33042857c87168ca6773c0a6de1a269ac353d109462c9c67126f54a1",
+      "bytes": 8474
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/production.json": {
+      "sha256": "95e807897312152976e562487bc7cb232286d296f0fd65a4d3f89cf14fa7444c",
+      "bytes": 1248818
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/screenshots/racer-ai.json": {
+      "sha256": "341e8d2813b44f0d7b06e49725dc33c9d026587450b10c2f5261ea4a53178018",
+      "bytes": 125101
+    },
+    "production-pilots/hills-06-07-quiet02/06-b/window.json": {
+      "sha256": "814ef5184bf40ae9423a100d447cd371bfced391207c3b3e0bef6308322a366e",
+      "bytes": 5532
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/ANALYSIS.json": {
+      "sha256": "cf9eb3aa11d7a3b31aa1026dff2eb4ed9243af9587e48ff3e823e8ff86f7fba6",
+      "bytes": 3200
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/logs/performance-188619.jsonl": {
+      "sha256": "e81523d47792b840884cb146bb90b43ac35837dc4b1b9f42159c52d465bce58d",
+      "bytes": 581719
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/native.txt": {
+      "sha256": "a233a57fac2e5a962effb01c9ddeef76a60c82960f29369de31e76b9673fee06",
+      "bytes": 6981
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/production.json": {
+      "sha256": "f2e397eabac12e58abe3af5b313de9e60d7571348c388dee9175641a9de8b772",
+      "bytes": 1187065
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/screenshots/racer-ai.json": {
+      "sha256": "b6bc042430ef7ce4c29ca8272e87c79b1b6294fa0b517db3c8a8f0c16a2f4057",
+      "bytes": 122603
+    },
+    "production-pilots/hills-06-07-quiet02/07-a/window.json": {
+      "sha256": "6beba631d912c974db1cae8038dd2fd9634305fca24eeaeff095393b31ba1181",
+      "bytes": 5532
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/ANALYSIS.json": {
+      "sha256": "ee417b4f6455ce100775b2e6cbe1263619c5662c03737c42c3ef1adc56602cfd",
+      "bytes": 3235
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/logs/performance-189424.jsonl": {
+      "sha256": "6f96ee232c4bd5377efa3cc07491e20947ac6eb1807c0defb4ba1feb4557f7fd",
+      "bytes": 591637
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/native.txt": {
+      "sha256": "527eab924abe085ad6e368d8fd54b124e17af48983ba65f63c326606d8ded7e1",
+      "bytes": 7091
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/production.json": {
+      "sha256": "17c354a40787bbdb954eb3c654a0eced00f07d88e7e12819998290ba28df84a2",
+      "bytes": 1182752
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/screenshots/racer-ai.json": {
+      "sha256": "3dee45f5103f84752fb18b682ff1a9246835155a545f4d916f1f7c9c753b9076",
+      "bytes": 122531
+    },
+    "production-pilots/hills-06-07-quiet02/07-b/window.json": {
+      "sha256": "10354dcbcd496b62403b38e3dcc49b3c0cc880f96025a2e6ae377805a6eb6ebe",
+      "bytes": 5532
+    },
+    "production-pilots/hills-06-07-quiet02/JOURNAL.json": {
+      "sha256": "61cc12230e0fbf75105dc7e38ce8981d6f6ee0f5a32955dc556d5e5943d02493",
+      "bytes": 49177
+    },
+    "production-pilots/hills-06-07-quiet02/PLAN.json": {
+      "sha256": "48e95e204e4cb05a748ce90e4d888e706c869128d21ce43c1bda2fc733d788ae",
+      "bytes": 9962
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/ANALYSIS.json": {
+      "sha256": "e14f77b024805a1c58be919f3444170b461dbb56bd375dd2ec014265e9ad907e",
+      "bytes": 3197
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/logs/performance-191481.jsonl": {
+      "sha256": "76ecdddee0072e5231b2b1e17da1c09196291c1a7eb6ce4f12cff2aa5a30c76a",
+      "bytes": 739887
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/native.txt": {
+      "sha256": "cac42bf6f114ec306b8540aa03791f13c24e4aca836c370bdcc4a9e4dd248159",
+      "bytes": 7077
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/production.json": {
+      "sha256": "a67460d742f98a6b953908437466558338fa1c8e6e56f1bf6ade0e65c0f102b5",
+      "bytes": 1186510
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/screenshots/racer-ai.json": {
+      "sha256": "f289d2c38de273ad43c010b4e3984f07b2c7fe7f870062139e896451a2491e19",
+      "bytes": 122463
+    },
+    "production-pilots/hills-07-gpu-attribution01/07-gpu/window.json": {
+      "sha256": "1bd4eaa948e66bf2da326fa1b6ebda9bcbc5ed7464f6dd1be7505ce44d8af436",
+      "bytes": 5532
+    },
+    "production-pilots/hills-07-gpu-attribution01/JOURNAL.json": {
+      "sha256": "ca8bd36a97796add485c87926a5f07c64d286b0b62a2339c1c3454085df2d745",
+      "bytes": 13248
+    },
+    "production-pilots/hills-07-gpu-attribution01/PLAN.json": {
+      "sha256": "babccf05d9e1be481a52ef51ddde788270c9ec4d892aa49b4d9096d83640667e",
+      "bytes": 9832
+    },
+    "production-pilots/prepared-06-07-10s-window04/PLAN.json": {
+      "sha256": "6ee1f614410700b23d7d85eb0f4d37e8f2088e140b3d590bcf6aa269d8fc8db4",
+      "bytes": 9963
+    },
+    "production-pilots/prepared-hills-07-gpu-attribution01/PLAN.json": {
+      "sha256": "83da7f307886c82b5346a7e5ed33aaa4cc0cd748a319402493408f1f86043940",
+      "bytes": 9833
+    },
+    "run_hills_production_pilot.py": {
+      "sha256": "c97761394ad237b0ac925b46d913f00fecd2b263defaba5a934c173b4fb0d4b5",
+      "bytes": 14799
+    }
+  }
+}

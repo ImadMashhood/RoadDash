@@ -1,0 +1,44 @@
+{
+  "ordered_query_calls": {
+    "src/game/oriented_escape.rs:query::cast_shapes_nonlinear": {
+      "identical_ordered_argument_lists": true,
+      "count": 5,
+      "canonical_sha256": "0ced852f53969427bbc9b2e134a1ecb4bf992bce978899819a7ec30fb569607e"
+    },
+    "src/game/oriented_escape.rs:ctx.cast_ray_and_get_normal": {
+      "identical_ordered_argument_lists": true,
+      "count": 1,
+      "canonical_sha256": "277b066fd3c4c7f614fa51a97a58c463207222caf506ace555ad9c4d56ab73e3"
+    },
+    "src/game/oriented_escape.rs:pipeline.intersect_aabb_conservative": {
+      "identical_ordered_argument_lists": true,
+      "count": 2,
+      "canonical_sha256": "db57cdb955e36205f71afcbeb6a4d1ba3e2c586339ea8dc35db9f81bd0d38434"
+    },
+    "src/game/driving.rs:ctx.cast_shape": {
+      "identical_ordered_argument_lists": true,
+      "count": 3,
+      "canonical_sha256": "2d7a28f90da7699fb2a5b71b7c42e537602898c462828b73488ed2fadf8f2fb5"
+    },
+    "src/game/driving.rs:ctx.intersect_shape": {
+      "identical_ordered_argument_lists": true,
+      "count": 1,
+      "canonical_sha256": "f66c9fab4afd0bbe063e36e14f8dd9d91dd3aace5b24b424135e48adbbd55bcb"
+    },
+    "src/game/driving.rs:ctx.cast_ray_and_get_normal": {
+      "identical_ordered_argument_lists": true,
+      "count": 1,
+      "canonical_sha256": "f1e4034089caf71b820d6e21919136fa1e684d74b854179494c4cb2cb8f32401"
+    }
+  },
+  "query_pipeline_filter_closure_prefix_unchanged": true,
+  "query_pipeline_closure_body_observational_only": "Result arms split only to record returned Some/Err; all original false returns retained",
+  "copied_verifier_validate_unchanged": true,
+  "validate_sha256": "c56fbd62e9af14bd31768a4e6c91237863a41c30732af597156c7509e168aa61",
+  "runner_changes": [
+    "private root/evidence/output paths",
+    "explicit retained trace env flag"
+  ],
+  "no_extra_queries": true,
+  "no_authoritative_writes": true
+}

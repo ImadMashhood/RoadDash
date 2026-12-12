@@ -1,0 +1,21 @@
+{
+  "status": "BEHAVIOR_SOURCE_FROZEN_BEFORE_CARGO",
+  "production_hashes_unchanged_from_green_gate": true,
+  "vehicle_tests_sha256": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+  "private_setup_change": "ONLY Assisted original360case now uses approved and actual qualified fullshape initial footing, since old wheel-neutral setup is blocked. All360tick/health/geometry/displacement assertions preserved. Dynamic uses original qualified wheel setup.",
+  "old_setup_failure_and_sources_preserved": true,
+  "cases": [
+    {
+      "label": "assisted",
+      "filter": "vehicle::tests::surf03_stage_a_assisted_same_10740",
+      "status": "UNRUN"
+    },
+    {
+      "label": "dynamic",
+      "filter": "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+      "status": "UNRUN"
+    }
+  ],
+  "fail_fast": true,
+  "later_controls": "UNRUN until actual pair GREEN; no promotion without all remaining positives/negatives"
+}

@@ -1,0 +1,171 @@
+{
+  "active_fixed_ticks": 1202,
+  "adapter": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "name": "NVIDIA GeForce RTX 3080"
+  },
+  "colliders": 3267,
+  "comfort": {
+    "anti_nausea": false,
+    "deadzone": 0.15000000596046448,
+    "fov_degrees": 75.0,
+    "shake": 0.5,
+    "smoothing": 10.0,
+    "speed_fov": true,
+    "speed_lines": false
+  },
+  "entities": 21578,
+  "exceptional_recovery": {
+    "counts_first_and_hill": [
+      0,
+      0
+    ],
+    "extended_hills_fixture": false,
+    "penalties_seconds": [
+      0.0,
+      0.0
+    ],
+    "stationary_seconds": [
+      0.0,
+      0.0
+    ],
+    "unassisted_both": true
+  },
+  "fixed_recovery_stages": [
+    true,
+    true,
+    true
+  ],
+  "fixed_ticks": 1412,
+  "gamepads_connected": 1,
+  "last_gameplay_ms": 0.2879590094089508,
+  "last_physics_ms": 1.1762501001358032,
+  "measurement": "bounded wall-clock sample, not GPU timing or a hardware certification",
+  "recovery_at_run_capture": {
+    "farm_distance_and_height_delta_m": [
+      6.474610805511475,
+      0.7300519347190857
+    ],
+    "hill_distance_and_height_delta_m": [
+      33.62557601928711,
+      0.20914459228515625
+    ]
+  },
+  "render_frames": 1413,
+  "render_running_captured": true,
+  "route": 0,
+  "second_crash_initialization": {
+    "backend_velocity_mps": [
+      2.8608040809631348,
+      0.023178504779934883,
+      29.863279342651367
+    ],
+    "limits": "Fixture initial state; not a solver-observed impact-speed measurement.",
+    "motion_velocity_mps": [
+      2.8608040809631348,
+      0.023178504779934883,
+      29.863279342651367
+    ],
+    "requested_speed_mps": 30.0
+  },
+  "target_hz": 60.0,
+  "track": {
+    "closed": false,
+    "collision_triangles": 1202511,
+    "gates": 9,
+    "id": "valley-run-01",
+    "length_m": 6847.3076171875,
+    "race_finish_m": 5847.3076171875,
+    "race_length_m": 5847.3076171875,
+    "race_start_m": 0.0,
+    "render_triangles": 1404221
+  },
+  "vehicle": {
+    "active_content": {
+      "cosmetics": {
+        "helmet": "helmet-classic",
+        "suit": "suit-player"
+      },
+      "physics": {
+        "adapter": "bike-dynamic-01",
+        "bike": "prototype-bike-01",
+        "handling": "balanced",
+        "rig": "rider-eleven-body-01"
+      },
+      "rider": "rider-you",
+      "schema_version": 1,
+      "track": "valley-run-01",
+      "weapon": null
+    },
+    "bike_id": "prototype-bike-01",
+    "conditions": {
+      "balance": 100.0,
+      "bike_durability": 55.418113708496094,
+      "fight_stamina": 2500.0,
+      "rider_condition": 78.13119506835938
+    },
+    "crash_state": "Riding",
+    "dt": 0.01666666753590107,
+    "gear": 1,
+    "grip_force_n": 4971.00390625,
+    "grounded": [
+      true,
+      true
+    ],
+    "handling_id": "balanced",
+    "health": 100.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": -0.00038813159335404634,
+    "lean": 0.0,
+    "physics_adapter_id": "bike-dynamic-01",
+    "position": [
+      295.12091064453125,
+      50.3259162902832,
+      2243.7080078125
+    ],
+    "preset": "balanced",
+    "protocol_schema_version": 4,
+    "racer_slot": 0,
+    "raw_steer": 0.0,
+    "rider_id": 0,
+    "rider_rig_id": "rider-eleven-body-01",
+    "rpm": 1200.0,
+    "slip": 0.0,
+    "slip_angle": 0.0,
+    "speed_mps": 0.024170223623514175,
+    "spring_force_n": [
+      1652.8790283203125,
+      1661.12353515625
+    ],
+    "stable_rider_id": "rider-you",
+    "steering_force": 0.0,
+    "surface_mu": 1.5,
+    "suspension_m": [
+      0.01397395133972168,
+      0.014386177062988281
+    ],
+    "tick": 1202,
+    "tire_force_n": [
+      0.0,
+      0.0
+    ],
+    "track_id": "valley-run-01",
+    "velocity": [
+      0.018289906904101372,
+      0.03226771578192711,
+      -0.015801234170794487
+    ],
+    "weapon_id": null,
+    "yaw_rate": -1.1234379648783488e-8
+  },
+  "wall_frame_average_ms": 12.292254447937012,
+  "wall_frame_p95_ms": 15.923797607421875
+}

@@ -1,0 +1,59 @@
+{
+  "SDK_typecheck": "UNRUN",
+  "candidate_apply": "UNRUN",
+  "patch_dry_run_exit": 0,
+  "E_selected_sources_unchanged": true,
+  "proposed_new_file_absent_in_E": true,
+  "rustfmt_checks": [
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/mod.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "src/biomechanics/mod.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "rustfmt_exit": 0,
+      "stderr": ""
+    }
+  ]
+}

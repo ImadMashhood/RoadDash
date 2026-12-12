@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "held-mount-near60-default",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-mount-near60-baseline",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-mount-near120-default",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-mount-near120-baseline",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    }
+  ],
+  "all_four_pass": true,
+  "decoded_images": 16,
+  "visually_reviewed": 0
+}

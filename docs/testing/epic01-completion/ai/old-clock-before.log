@@ -1,0 +1,21 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 37.48s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+
+thread 'combat::tests::completed_strike_releases_once_and_cannot_cancel_a_later_moving_target' (1813549) panicked at src/combat.rs:757:9:
+assertion `left == right` failed: a retained old animation clock canceled a fresh encounter after race cooldown
+  left: None
+ right: Some(9)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test combat::tests::completed_strike_releases_once_and_cannot_cancel_a_later_moving_target ... FAILED
+
+failures:
+
+failures:
+    combat::tests::completed_strike_releases_once_and_cannot_cancel_a_later_moving_target
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,52 @@
+{
+  "case": 3,
+  "binary_sha256": "c03986f06abec35c0b5662dc6f660f0d8763eb2310aefd32842930d6cc9c8fa3",
+  "git_head": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "returncode": 0,
+  "wall_seconds": 31.794649883988313,
+  "passed": true,
+  "runtime_errors": [],
+  "terminal_failure": false,
+  "remount_lines": [
+    "Native remount 1: pickup error 0.0000 m",
+    "Native remount 2: pickup error 0.0000 m"
+  ],
+  "last_player": {
+    "brake": true,
+    "combat_decision": "Race",
+    "combat_target": null,
+    "effective_brake": 1.0,
+    "effective_throttle": 0.0,
+    "escape_active": false,
+    "escape_reverse": false,
+    "finished": 13.866626739501953,
+    "id": 0,
+    "lane_m": 0.0,
+    "plan_avoiding": null,
+    "plan_lane_m": null,
+    "plan_speed_mps": null,
+    "progress_m": 4301.0,
+    "recovery_stage": "Riding",
+    "route": 0,
+    "speed_mps": 0.0,
+    "static_guard_until_s": 0.0,
+    "throttle": false,
+    "wasted": null
+  },
+  "last_race_elapsed": 13.883293151855469,
+  "last_sim_elapsed": 18.233333333333334,
+  "raw_folder": "output/testing/epic01-completion/finala86-city-capture-3",
+  "capture_policy": "Only ROADDASH_CAPTURE_STANDUP_FAILURE=1; no immediate standup trace flag; original 6000-frame bound, no forced rescue/placement change",
+  "overrides": {
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_QUALITY": "medium",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/finala86-city-capture-3/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/finala86-city-capture-3/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/finala86-city-capture-3/performance"
+  },
+  "performance_claim": false
+}

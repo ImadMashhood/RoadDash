@@ -1,0 +1,90 @@
+{
+  "Err": [
+    "unsupported authored footprint sample 0/-0.36/-1.05",
+    [
+      {
+        "acceptance_ray": {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "ground_only": true,
+          "maximum_toi": 1.35,
+          "origin": [
+            -542.7470092773438,
+            4.1379547119140625,
+            1063.08642578125
+          ],
+          "result": null
+        },
+        "backend_collider_count": 2707,
+        "backend_ground_count": 1079,
+        "backend_parent_ground_count": 1079,
+        "diagnostic_only_probes": {
+          "long_ground_down_128": null,
+          "long_ground_up_128": null,
+          "long_unfiltered_down_128": null,
+          "short_unfiltered_down_1_35": null
+        },
+        "ecs_ground_count": 1079,
+        "failed_preflight": "unsupported authored footprint",
+        "foot": [
+          -542.7525634765625,
+          3.238128900527954,
+          1063.103271484375
+        ],
+        "limits": "Bounded diagnosis before setup/start is armed. These extra probes never admit a pose, replace support, relocate the candidate, or change the unchanged 1.35m acceptance/filter/normal limits.",
+        "original_1200_centerline": [
+          -542.739990234375,
+          3.2587900161743164,
+          1064.2130126953125
+        ],
+        "original_1200_rotation": [
+          -0.009714169427752495,
+          -0.15882423520088196,
+          -0.0015627584652975202,
+          0.9872578382492065
+        ],
+        "path_first_pose": {
+          "rotation_xyzw": [
+            -0.009714169427752495,
+            -0.15882423520088196,
+            -0.0015627584652975202,
+            0.9872578382492065
+          ],
+          "translation": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ]
+        },
+        "projected_1200_centerline": {
+          "distance": 0.0,
+          "lane": 0.0,
+          "resampled": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ],
+          "station": 1200.0
+        },
+        "proposed_pose": {
+          "rotation_xyzw": [
+            -0.009714169427752495,
+            -0.15882423520088196,
+            -0.0015627584652975202,
+            0.9872578382492065
+          ],
+          "translation": [
+            -542.739990234375,
+            3.2587900161743164,
+            1064.2130126953125
+          ]
+        },
+        "sample": 0,
+        "terrain_at_foot": 1.2450131177902222
+      }
+    ]
+  ]
+}

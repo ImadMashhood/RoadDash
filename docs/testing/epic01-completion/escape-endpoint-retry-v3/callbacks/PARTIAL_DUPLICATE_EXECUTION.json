@@ -1,0 +1,42 @@
+{
+  "receipts": [
+    {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/partial_duplicate_probe.rs",
+        "--extern",
+        "rr_core=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/librr_core_original.rlib",
+        "-L",
+        "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/target/debug/deps",
+        "-o",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/partial-original"
+      ],
+      "compile_exit": 0,
+      "rlib_sha256": "059436e49483b7dc2f614efcd3fcd691925aea01f9bfdac695b2489e01b2855b",
+      "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/temp",
+      "run_exit": 0,
+      "output_sha256": "34d0f201d1c0de8573b5e964974ab4f6cb979f545f458a5e7c7378380e423405"
+    },
+    {
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/partial_duplicate_probe.rs",
+        "--extern",
+        "rr_core=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/librr_core_current_v2.rlib",
+        "-L",
+        "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/target/debug/deps",
+        "-o",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/retry-duplicate-review/partial-current_v2"
+      ],
+      "compile_exit": 0,
+      "rlib_sha256": "59bf9a8c0c93bdd1151c1a974f88dd32fd327f7ed75e96383c2a1873e14449b7",
+      "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-metro-stop-probe-c801/temp",
+      "run_exit": 0,
+      "output_sha256": "d819f62ab39254ea3bb090838b0cca03ab1592eaa8bcdcd026c51bc8e20c9369"
+    }
+  ],
+  "source_sha256": "da43914df10c4d81f7167abf9c34184aa542fde815302560e1d09bc9a0677f6f",
+  "scope": "actual old/current public planner, synthetic geometry; alternative independently reached by actual route; no refinement applied"
+}

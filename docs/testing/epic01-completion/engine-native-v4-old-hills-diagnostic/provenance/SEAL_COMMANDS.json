@@ -1,0 +1,56 @@
+[
+  {
+    "label": "old",
+    "command": [
+      "/usr/bin/python3",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/seal_profile.py",
+      "--root",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v4-association",
+      "--binary",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v4-association-007-old-final/road-dash",
+      "--base-ref",
+      "3732f179c6885e848960d3a5424e08a34ad27650",
+      "--repo-root",
+      "/home/imad/Documents/ChatGPT/RoadRash",
+      "--toolchain",
+      "1.97.1",
+      "--target-cpu",
+      "x86-64",
+      "--shared-qualification-sha256",
+      "1f7b8ed02b2197058b54a588ad7d73c227b1e90cc4a4567f8e3fb371e77c6648",
+      "--qualification-report",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/old-cpu-qualification.json",
+      "--out",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/old-native-seal.json"
+    ],
+    "started_utc": "2026-12-04T19:11:28.338753+00:00",
+    "exit": 0
+  },
+  {
+    "label": "G",
+    "command": [
+      "/usr/bin/python3",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/seal_profile.py",
+      "--root",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association",
+      "--binary",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v4-association-008-G-home-temp/road-dash",
+      "--base-ref",
+      "9a6618ebdd414f4471daf14fd938f9c892ab8e11",
+      "--repo-root",
+      "/home/imad/Documents/ChatGPT/RoadRash",
+      "--toolchain",
+      "1.97.1",
+      "--target-cpu",
+      "x86-64",
+      "--shared-qualification-sha256",
+      "1f7b8ed02b2197058b54a588ad7d73c227b1e90cc4a4567f8e3fb371e77c6648",
+      "--qualification-report",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/G-cpu-qualification.json",
+      "--out",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-fresh-native-preflight/G-native-seal.json"
+    ],
+    "started_utc": "2026-12-04T19:11:40.620169+00:00",
+    "exit": 0
+  }
+]

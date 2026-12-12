@@ -1,0 +1,10 @@
+{
+  "original_wrapper_exit": 1,
+  "native_exit": 1,
+  "outer_tool_exit": 1,
+  "outer_error": "AttributeError: int object has no attribute pid at cleanup_owned_group(pid)",
+  "native_attempts": 1,
+  "native_timeout": false,
+  "native_relaunched": false,
+  "corrective_bookkeeping_only": "Separate verify_after.py confirms exact group absent, noTERM/KILL, unchanged4487media/440aliases/1209source/binary; original runner receipt remains primary."
+}

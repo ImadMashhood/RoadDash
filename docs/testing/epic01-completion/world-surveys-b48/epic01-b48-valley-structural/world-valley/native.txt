@@ -1,0 +1,6 @@
+2026-12-04T01:03:30.821644Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-valley-structural/world-valley/performance/performance-2913423.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+2026-12-04T01:03:30.831736Z  WARN bevy_winit::winit_windows: Can't select current monitor on window creation or cannot find current monitor!
+World survey: 15 sections, 657 roots, 1080p city p95 20.29 ms (target <=16.7)

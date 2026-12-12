@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Generate a local review player from ACTUAL acknowledged PNGs; no image synthesis."""
+import argparse,html,json,os
+from pathlib import Path
+from validate_run import validate
+from focus_audit import audit_row
+p=argparse.ArgumentParser();p.add_argument('probe',type=Path);p.add_argument('case',type=Path);p.add_argument('output',type=Path);p.add_argument('--allow-incomplete',action='store_true');a=p.parse_args();probe=json.loads(a.probe.read_text());case=json.loads(a.case.read_text());validation=validate(probe,case)
+if not validation['functional_observation_passed'] and not a.allow_incomplete:raise SystemExit('functional validation failed; use explicitly labeled --allow-incomplete review if desired')
+rows={r['frame']:r for r in probe['rows']};frames=[]
+for ack in sorted(case['acknowledgements'],key=lambda x:x['requested_frame']):
+ if not Path(ack['path']).is_file():continue
+ frames.append({'src':os.path.relpath(ack['path'],a.output.resolve().parent),'request':ack,'observed':rows.get(ack['probe_frame']),'focus_audit':audit_row(rows[ack['probe_frame']]) if ack['probe_frame'] in rows else None})
+if not frames:raise SystemExit('no actual frames; no placeholder frames generated')
+data=json.dumps(frames).replace('<','\\u003c');heading=html.escape(f"{case['case']} — {case['software_clock_hz']} Hz SOFTWARE clock; physical display rate unverified")
+page='''<!doctype html><meta charset="utf-8"><title>RoadDash camera review</title><style>body{background:#171a20;color:#edf0f5;font:16px system-ui;margin:20px}img{max-width:100%;max-height:70vh}button{padding:8px;margin:4px}input{width:70%}pre{white-space:pre-wrap}small{color:#c8d0da}</style><h1>HEADING</h1><p>Actual PNGs, no interpolated/duplicated frames. Playback is 24 frames/s for inspection; use frame-step. This viewer does not verify 120/144 Hz hardware or approve readability.</p><p id="status"></p><button id="prev">Previous</button><button id="play">Play/pause at 24fps</button><button id="next">Next</button><input id="seek" type="range" min="0"><br><img id="image"><pre id="metadata"></pre><script>const frames=DATA;let i=0,timer=null;const seek=document.querySelector('#seek');seek.max=frames.length-1;function show(){const f=frames[i];seek.value=i;document.querySelector('#image').src=f.src;document.querySelector('#status').textContent=`Actual captured frame ${i+1}/${frames.length}`;const r=f.observed;document.querySelector('#metadata').textContent=JSON.stringify({request:f.request,tick:r?.tick,active_tick:r?.active_tick,independent_input_anchors:r?.input_anchors_before_camera,focus_audit:f.focus_audit,fixed_tick_delta:r?.fixed_tick_delta,virtual_render_delta_s:r?.virtual_render_delta_s,actual_wall_delta_s:r?.wall_delta_s,production_camera:r?.production_decision,actual_final_camera:r?.camera},null,2);}document.querySelector('#prev').onclick=()=>{i=Math.max(0,i-1);show()};document.querySelector('#next').onclick=()=>{i=Math.min(frames.length-1,i+1);show()};seek.oninput=()=>{i=Number(seek.value);show()};document.querySelector('#play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>{i=(i+1)%frames.length;show()},1000/24)};show();</script>'''.replace('HEADING',heading).replace('DATA',data)
+a.output.write_text(page);print(f'{len(frames)} actual frames indexed; no readability/physical-refresh approval')

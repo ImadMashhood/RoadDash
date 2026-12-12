@@ -1,0 +1,138 @@
+{
+  "recorded_utc": "2026-12-04T12:37:43.413206+00:00",
+  "scope": "Actual ROOT privateV3 release artifact, selected lab/SDK equivalent to D0; no native/currentfull-game equivalence assumed",
+  "source_manifest_sha256": "72ac49a6978d2d82cd1d62b4e92d5a0ef3dc634cbe88ac5913e82b42db7c4f55",
+  "root_rlib": "/home/imad/Documents/ChatGPT/RoadRash/target/release/deps/libroad_dash-98347b213f2ad722.rlib",
+  "root_rlib_sha256": "bfd2e3fbdc85391dd0473d9ffe8430561b19b5ab3465232022c2cdf3c3b72bfb",
+  "ordinary_library_fingerprint": "/home/imad/Documents/ChatGPT/RoadRash/target/release/.fingerprint/road-dash-98347b213f2ad722/lib-road_dash",
+  "ordinary_fingerprint_u64": 13330193196923244847,
+  "binary_fingerprint": "/home/imad/Documents/ChatGPT/RoadRash/target/release/.fingerprint/road-dash-418128fb37a15e86/bin-road-dash",
+  "binary_declared_same_library_fingerprint": true,
+  "root_release_binary_equals_attested_v3_frozen_binary": "1eeb72248cd3e8cd85f62b71eea96e1ca2e1d286b7c5ec0883b831c0cf0dd46b",
+  "library_marker_mtime_within_attested_release_command": true,
+  "library_metadata": {
+    "rustc": 12019306335353385202,
+    "features": "[\"default\", \"devtools\", \"netplay\", \"offline\", \"parallel_physics\"]",
+    "declared_features": "[\"debug_physics\", \"default\", \"devtools\", \"hanabi-experiment\", \"netplay\", \"offline\", \"parallel_physics\"]",
+    "target": 17648453933037076213,
+    "profile": 2040997289075261528,
+    "path": 10763286916239946207,
+    "deps": [
+      [
+        2181188294858658443,
+        "rr_core",
+        false,
+        11976737769774380616
+      ],
+      [
+        6207408077333983623,
+        "cpal",
+        false,
+        18156641238637244559
+      ],
+      [
+        6557439603276904804,
+        "serde",
+        false,
+        16723696779953123964
+      ],
+      [
+        8160210889872729633,
+        "serde_json",
+        false,
+        16804299244466389262
+      ],
+      [
+        9090520973410485560,
+        "futures_lite",
+        false,
+        12580198946296279232
+      ],
+      [
+        9535516871851446783,
+        "bevy_post_process",
+        false,
+        14698118831408776270
+      ],
+      [
+        11781923031873723529,
+        "bevy",
+        false,
+        11693888815376090453
+      ],
+      [
+        11839235665982651900,
+        "mainline",
+        false,
+        14399257691907492025
+      ],
+      [
+        14504259536296172254,
+        "rr_content",
+        false,
+        920607422614404312
+      ],
+      [
+        16003655569342211399,
+        "bevy_rapier3d",
+        false,
+        11694923514427111884
+      ],
+      [
+        16096353056231309054,
+        "flate2",
+        false,
+        14779793396817396130
+      ],
+      [
+        16674453253140366487,
+        "igd_next",
+        false,
+        10180271273718225566
+      ],
+      [
+        18408407127522236545,
+        "getrandom",
+        false,
+        7137637443439751442
+      ]
+    ],
+    "local": [
+      {
+        "CheckDepInfo": {
+          "dep_info": "release/.fingerprint/road-dash-98347b213f2ad722/dep-lib-road_dash",
+          "checksum": false
+        }
+      }
+    ],
+    "rustflags": [],
+    "config": 9396254390672932401,
+    "compile_kind": 0
+  },
+  "release_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "-j",
+    "2"
+  ],
+  "release_cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-profile-v3-candidate-attempt01/checkout",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/imad/.cache/roaddash-camera-tmp",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "D0_frozen_binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/road-dash",
+  "D0_frozen_binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+  "source_receipt_sha256": "29d5bb21c78157014a8b6544077138a3a45a3581aafd8ea2aef4ad9751084afa",
+  "checks_sha256": "8285c9f399c7af130ff7ce63af679b6cadc0c9d16b0d753d9f0975b2abfa3b24"
+}

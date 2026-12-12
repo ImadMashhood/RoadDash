@@ -1,0 +1,684 @@
+{
+  "status": "PARTIAL: translated Python source calculation, NOT Rust factory or native proof",
+  "prior": {
+    "manifest_population": 480,
+    "calculated_corridor_ids": [
+      "metro-walker-015",
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-033",
+      "metro-walker-034",
+      "metro-walker-035",
+      "metro-walker-051",
+      "metro-walker-052",
+      "metro-walker-053",
+      "metro-walker-069",
+      "metro-walker-070",
+      "metro-walker-071",
+      "metro-walker-087",
+      "metro-walker-088",
+      "metro-walker-089",
+      "metro-walker-105",
+      "metro-walker-106",
+      "metro-walker-107",
+      "metro-walker-123",
+      "metro-walker-124",
+      "metro-walker-125",
+      "metro-walker-141",
+      "metro-walker-142",
+      "metro-walker-143",
+      "metro-walker-159",
+      "metro-walker-160",
+      "metro-walker-161",
+      "metro-walker-177",
+      "metro-walker-178",
+      "metro-walker-179",
+      "metro-walker-195",
+      "metro-walker-196",
+      "metro-walker-197",
+      "metro-walker-213",
+      "metro-walker-214",
+      "metro-walker-215",
+      "metro-walker-231",
+      "metro-walker-232",
+      "metro-walker-249",
+      "metro-walker-250",
+      "metro-walker-267",
+      "metro-walker-268",
+      "metro-walker-285",
+      "metro-walker-286",
+      "metro-walker-303",
+      "metro-walker-304",
+      "metro-walker-321",
+      "metro-walker-322",
+      "metro-walker-339",
+      "metro-walker-340",
+      "metro-walker-357",
+      "metro-walker-358",
+      "metro-walker-374",
+      "metro-walker-375"
+    ],
+    "calculated_retained_ids": [
+      "metro-walker-015",
+      "metro-walker-017",
+      "metro-walker-034",
+      "metro-walker-051",
+      "metro-walker-053",
+      "metro-walker-070",
+      "metro-walker-087",
+      "metro-walker-089",
+      "metro-walker-106",
+      "metro-walker-123",
+      "metro-walker-125",
+      "metro-walker-142",
+      "metro-walker-159",
+      "metro-walker-161",
+      "metro-walker-178",
+      "metro-walker-195",
+      "metro-walker-197",
+      "metro-walker-214",
+      "metro-walker-231",
+      "metro-walker-249",
+      "metro-walker-267",
+      "metro-walker-285",
+      "metro-walker-303",
+      "metro-walker-321",
+      "metro-walker-339",
+      "metro-walker-357",
+      "metro-walker-374"
+    ],
+    "calculated_crossing_ids": [
+      "metro-walker-017"
+    ],
+    "both_arithmetic_models_agree_on_candidates": true,
+    "both_arithmetic_models_agree_on_retained": true,
+    "counterfactual_policies": {
+      "alternating_half": [
+        "metro-walker-015",
+        "metro-walker-017",
+        "metro-walker-034",
+        "metro-walker-051",
+        "metro-walker-053",
+        "metro-walker-070",
+        "metro-walker-087",
+        "metro-walker-089",
+        "metro-walker-106",
+        "metro-walker-123",
+        "metro-walker-125",
+        "metro-walker-142",
+        "metro-walker-159",
+        "metro-walker-161",
+        "metro-walker-178",
+        "metro-walker-195",
+        "metro-walker-197",
+        "metro-walker-214",
+        "metro-walker-231",
+        "metro-walker-249",
+        "metro-walker-267",
+        "metro-walker-285",
+        "metro-walker-303",
+        "metro-walker-321",
+        "metro-walker-339",
+        "metro-walker-357",
+        "metro-walker-374"
+      ],
+      "crossing_priority_quarter": [
+        "metro-walker-016",
+        "metro-walker-017",
+        "metro-walker-051",
+        "metro-walker-070",
+        "metro-walker-089",
+        "metro-walker-124",
+        "metro-walker-143",
+        "metro-walker-177",
+        "metro-walker-197",
+        "metro-walker-231",
+        "metro-walker-267",
+        "metro-walker-304",
+        "metro-walker-340",
+        "metro-walker-375"
+      ]
+    }
+  },
+  "current": {
+    "manifest_population": 480,
+    "calculated_corridor_ids": [
+      "metro-walker-015",
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-033",
+      "metro-walker-034",
+      "metro-walker-035",
+      "metro-walker-051",
+      "metro-walker-052",
+      "metro-walker-053",
+      "metro-walker-069",
+      "metro-walker-070",
+      "metro-walker-071",
+      "metro-walker-087",
+      "metro-walker-088",
+      "metro-walker-089",
+      "metro-walker-105",
+      "metro-walker-106",
+      "metro-walker-107",
+      "metro-walker-123",
+      "metro-walker-124",
+      "metro-walker-125",
+      "metro-walker-141",
+      "metro-walker-142",
+      "metro-walker-143",
+      "metro-walker-159",
+      "metro-walker-160",
+      "metro-walker-161",
+      "metro-walker-177",
+      "metro-walker-178",
+      "metro-walker-179",
+      "metro-walker-195",
+      "metro-walker-196",
+      "metro-walker-197",
+      "metro-walker-213",
+      "metro-walker-214",
+      "metro-walker-215",
+      "metro-walker-231",
+      "metro-walker-232",
+      "metro-walker-249",
+      "metro-walker-250",
+      "metro-walker-267",
+      "metro-walker-268",
+      "metro-walker-285",
+      "metro-walker-286",
+      "metro-walker-303",
+      "metro-walker-304",
+      "metro-walker-321",
+      "metro-walker-322",
+      "metro-walker-339",
+      "metro-walker-340",
+      "metro-walker-357",
+      "metro-walker-358",
+      "metro-walker-374",
+      "metro-walker-375"
+    ],
+    "calculated_retained_ids": [
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-051",
+      "metro-walker-071",
+      "metro-walker-105",
+      "metro-walker-125",
+      "metro-walker-160",
+      "metro-walker-179",
+      "metro-walker-214",
+      "metro-walker-250",
+      "metro-walker-286",
+      "metro-walker-304",
+      "metro-walker-340",
+      "metro-walker-375"
+    ],
+    "calculated_crossing_ids": [
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-304"
+    ],
+    "both_arithmetic_models_agree_on_candidates": true,
+    "both_arithmetic_models_agree_on_retained": true,
+    "counterfactual_policies": {
+      "alternating_half": [
+        "metro-walker-015",
+        "metro-walker-017",
+        "metro-walker-034",
+        "metro-walker-051",
+        "metro-walker-053",
+        "metro-walker-070",
+        "metro-walker-087",
+        "metro-walker-089",
+        "metro-walker-106",
+        "metro-walker-123",
+        "metro-walker-125",
+        "metro-walker-142",
+        "metro-walker-159",
+        "metro-walker-161",
+        "metro-walker-178",
+        "metro-walker-195",
+        "metro-walker-197",
+        "metro-walker-214",
+        "metro-walker-231",
+        "metro-walker-249",
+        "metro-walker-267",
+        "metro-walker-285",
+        "metro-walker-303",
+        "metro-walker-321",
+        "metro-walker-339",
+        "metro-walker-357",
+        "metro-walker-374"
+      ],
+      "crossing_priority_quarter": [
+        "metro-walker-016",
+        "metro-walker-017",
+        "metro-walker-051",
+        "metro-walker-071",
+        "metro-walker-105",
+        "metro-walker-125",
+        "metro-walker-160",
+        "metro-walker-179",
+        "metro-walker-214",
+        "metro-walker-250",
+        "metro-walker-286",
+        "metro-walker-304",
+        "metro-walker-340",
+        "metro-walker-375"
+      ]
+    }
+  },
+  "density_change": {
+    "manifest_population": 480,
+    "calculated_corridor_ids": [
+      "metro-walker-015",
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-033",
+      "metro-walker-034",
+      "metro-walker-035",
+      "metro-walker-051",
+      "metro-walker-052",
+      "metro-walker-053",
+      "metro-walker-069",
+      "metro-walker-070",
+      "metro-walker-071",
+      "metro-walker-087",
+      "metro-walker-088",
+      "metro-walker-089",
+      "metro-walker-105",
+      "metro-walker-106",
+      "metro-walker-107",
+      "metro-walker-123",
+      "metro-walker-124",
+      "metro-walker-125",
+      "metro-walker-141",
+      "metro-walker-142",
+      "metro-walker-143",
+      "metro-walker-159",
+      "metro-walker-160",
+      "metro-walker-161",
+      "metro-walker-177",
+      "metro-walker-178",
+      "metro-walker-179",
+      "metro-walker-195",
+      "metro-walker-196",
+      "metro-walker-197",
+      "metro-walker-213",
+      "metro-walker-214",
+      "metro-walker-215",
+      "metro-walker-231",
+      "metro-walker-232",
+      "metro-walker-249",
+      "metro-walker-250",
+      "metro-walker-267",
+      "metro-walker-268",
+      "metro-walker-285",
+      "metro-walker-286",
+      "metro-walker-303",
+      "metro-walker-304",
+      "metro-walker-321",
+      "metro-walker-322",
+      "metro-walker-339",
+      "metro-walker-340",
+      "metro-walker-357",
+      "metro-walker-358",
+      "metro-walker-374",
+      "metro-walker-375"
+    ],
+    "calculated_retained_ids": [
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-051",
+      "metro-walker-071",
+      "metro-walker-105",
+      "metro-walker-125",
+      "metro-walker-160",
+      "metro-walker-179",
+      "metro-walker-214",
+      "metro-walker-250",
+      "metro-walker-286",
+      "metro-walker-304",
+      "metro-walker-340",
+      "metro-walker-375"
+    ],
+    "calculated_crossing_ids": [
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-304"
+    ],
+    "both_arithmetic_models_agree_on_candidates": true,
+    "both_arithmetic_models_agree_on_retained": true,
+    "counterfactual_policies": {
+      "alternating_half": [
+        "metro-walker-015",
+        "metro-walker-017",
+        "metro-walker-034",
+        "metro-walker-051",
+        "metro-walker-053",
+        "metro-walker-070",
+        "metro-walker-087",
+        "metro-walker-089",
+        "metro-walker-106",
+        "metro-walker-123",
+        "metro-walker-125",
+        "metro-walker-142",
+        "metro-walker-159",
+        "metro-walker-161",
+        "metro-walker-178",
+        "metro-walker-195",
+        "metro-walker-197",
+        "metro-walker-214",
+        "metro-walker-231",
+        "metro-walker-249",
+        "metro-walker-267",
+        "metro-walker-285",
+        "metro-walker-303",
+        "metro-walker-321",
+        "metro-walker-339",
+        "metro-walker-357",
+        "metro-walker-374"
+      ],
+      "crossing_priority_quarter": [
+        "metro-walker-016",
+        "metro-walker-017",
+        "metro-walker-051",
+        "metro-walker-071",
+        "metro-walker-105",
+        "metro-walker-125",
+        "metro-walker-160",
+        "metro-walker-179",
+        "metro-walker-214",
+        "metro-walker-250",
+        "metro-walker-286",
+        "metro-walker-304",
+        "metro-walker-340",
+        "metro-walker-375"
+      ]
+    }
+  },
+  "manifest_changes": {
+    "old_population": 480,
+    "new_population": 480,
+    "added_ids": [],
+    "removed_ids": [],
+    "changed_rows": [
+      {
+        "id": "metro-walker-304",
+        "prior": {
+          "id": "metro-walker-304",
+          "position": [
+            325.0353955060848,
+            7557.696153245
+          ],
+          "heading": -0.5652045359369001,
+          "extent": 9.0,
+          "route": 0,
+          "station": 11128
+        },
+        "current": {
+          "id": "metro-walker-304",
+          "position": [
+            325.0353955060848,
+            7557.696153245
+          ],
+          "heading": -0.5652045359369001,
+          "extent": 9.0,
+          "route": 0,
+          "station": 11128,
+          "crossing_end": [
+            337.53368575661693,
+            7565.62286383726
+          ]
+        },
+        "changed_fields": [
+          "crossing_end"
+        ]
+      },
+      {
+        "id": "metro-walker-305",
+        "prior": {
+          "id": "metro-walker-305",
+          "position": [
+            70.89246218602771,
+            8002.912585058547
+          ],
+          "heading": -0.39868934943622863,
+          "extent": 9.0,
+          "route": 0,
+          "station": 11640
+        },
+        "current": {
+          "id": "metro-walker-305",
+          "position": [
+            70.89246218602771,
+            8002.912585058547
+          ],
+          "heading": -0.39868934943622863,
+          "extent": 9.0,
+          "route": 0,
+          "station": 11640,
+          "crossing_end": [
+            84.53170697908094,
+            8008.658105180796
+          ]
+        },
+        "changed_fields": [
+          "crossing_end"
+        ]
+      },
+      {
+        "id": "metro-walker-349",
+        "prior": {
+          "id": "metro-walker-349",
+          "position": [
+            231.7265719343112,
+            3302.475348802218
+          ],
+          "heading": 0.22231313380117293,
+          "extent": 6.0,
+          "route": 0,
+          "station": 6680
+        },
+        "current": {
+          "id": "metro-walker-349",
+          "position": [
+            231.7265719343112,
+            3302.475348802218
+          ],
+          "heading": 0.22231313380117293,
+          "extent": 6.0,
+          "route": 0,
+          "station": 6680,
+          "crossing_end": [
+            220.04168798647464,
+            3321.5855163694628
+          ]
+        },
+        "changed_fields": [
+          "crossing_end"
+        ]
+      },
+      {
+        "id": "metro-walker-365",
+        "prior": {
+          "id": "metro-walker-365",
+          "position": [
+            186.1838306356766,
+            2826.967024515074
+          ],
+          "heading": -0.13353852109849781,
+          "extent": 6.0,
+          "route": 0,
+          "station": 6200
+        },
+        "current": {
+          "id": "metro-walker-365",
+          "position": [
+            186.1838306356766,
+            2826.967024515074
+          ],
+          "heading": -0.13353852109849781,
+          "extent": 6.0,
+          "route": 0,
+          "station": 6200,
+          "crossing_end": [
+            200.8520658477882,
+            2828.9375259137464
+          ]
+        },
+        "changed_fields": [
+          "crossing_end"
+        ]
+      },
+      {
+        "id": "metro-walker-366",
+        "prior": {
+          "id": "metro-walker-366",
+          "position": [
+            220.04168798647464,
+            3321.5855163694628
+          ],
+          "heading": 0.23079509934648498,
+          "extent": 4.0,
+          "route": 0,
+          "station": 6696,
+          "crossing_end": [
+            231.7265719343112,
+            3302.475348802218
+          ]
+        },
+        "current": {
+          "id": "metro-walker-366",
+          "position": [
+            220.04168798647464,
+            3321.5855163694628
+          ],
+          "heading": 0.23079509934648498,
+          "extent": 4.0,
+          "route": 0,
+          "station": 6696
+        },
+        "changed_fields": [
+          "crossing_end"
+        ]
+      }
+    ],
+    "traffic_paths_exact_json_equal": true
+  },
+  "calculated_identity_comparison": {
+    "current_is_subset_of_actual_calculated_prior": false,
+    "intersection": [
+      "metro-walker-017",
+      "metro-walker-051",
+      "metro-walker-125",
+      "metro-walker-214"
+    ],
+    "new_not_in_prior": [
+      "metro-walker-016",
+      "metro-walker-071",
+      "metro-walker-105",
+      "metro-walker-160",
+      "metro-walker-179",
+      "metro-walker-250",
+      "metro-walker-286",
+      "metro-walker-304",
+      "metro-walker-340",
+      "metro-walker-375"
+    ],
+    "prior_removed": [
+      "metro-walker-015",
+      "metro-walker-034",
+      "metro-walker-053",
+      "metro-walker-070",
+      "metro-walker-087",
+      "metro-walker-089",
+      "metro-walker-106",
+      "metro-walker-123",
+      "metro-walker-142",
+      "metro-walker-159",
+      "metro-walker-161",
+      "metro-walker-178",
+      "metro-walker-195",
+      "metro-walker-197",
+      "metro-walker-231",
+      "metro-walker-249",
+      "metro-walker-267",
+      "metro-walker-285",
+      "metro-walker-303",
+      "metro-walker-321",
+      "metro-walker-339",
+      "metro-walker-357",
+      "metro-walker-374"
+    ],
+    "literal_prior_even_half": [
+      "metro-walker-015",
+      "metro-walker-034",
+      "metro-walker-053",
+      "metro-walker-087",
+      "metro-walker-106",
+      "metro-walker-125",
+      "metro-walker-159",
+      "metro-walker-178",
+      "metro-walker-197",
+      "metro-walker-231",
+      "metro-walker-267",
+      "metro-walker-303",
+      "metro-walker-339",
+      "metro-walker-374"
+    ],
+    "literal_prior_odd_half": [
+      "metro-walker-017",
+      "metro-walker-051",
+      "metro-walker-070",
+      "metro-walker-089",
+      "metro-walker-123",
+      "metro-walker-142",
+      "metro-walker-161",
+      "metro-walker-195",
+      "metro-walker-214",
+      "metro-walker-249",
+      "metro-walker-285",
+      "metro-walker-321",
+      "metro-walker-357"
+    ],
+    "current_equals_literal_even_ordered": false,
+    "current_equals_literal_even_set": false,
+    "missing_from_literal_even": [
+      "metro-walker-015",
+      "metro-walker-034",
+      "metro-walker-053",
+      "metro-walker-087",
+      "metro-walker-106",
+      "metro-walker-159",
+      "metro-walker-178",
+      "metro-walker-197",
+      "metro-walker-231",
+      "metro-walker-267",
+      "metro-walker-303",
+      "metro-walker-339",
+      "metro-walker-374"
+    ],
+    "added_against_literal_even": [
+      "metro-walker-016",
+      "metro-walker-017",
+      "metro-walker-051",
+      "metro-walker-071",
+      "metro-walker-105",
+      "metro-walker-160",
+      "metro-walker-179",
+      "metro-walker-214",
+      "metro-walker-250",
+      "metro-walker-286",
+      "metro-walker-304",
+      "metro-walker-340",
+      "metro-walker-375"
+    ]
+  },
+  "limits": [
+    "Python float64 and explicitly rounded scalar f32 calculations are not glam/SIMD/Rust factory execution.",
+    "Current and historical manifests and selector code are pinned separately; counts are not identity proof.",
+    "Factory/native confirmation requires exact source-local Rust diagnostic output, not a geometry reimplementation."
+  ]
+}

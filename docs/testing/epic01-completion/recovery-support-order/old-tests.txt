@@ -1,0 +1,19 @@
+
+running 5 tests
+test recovery::standup::tests::support_order_tests::support_order_airborne_with_eligible_raised_neighbor_must_remain_rejected ... ok
+test recovery::standup::tests::support_order_tests::support_order_captured_deep_interlock_must_remain_blocked ... ok
+test recovery::standup::tests::support_order_tests::support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor ... 
+thread 'recovery::standup::tests::support_order_tests::support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor' (2334088) panicked at src/recovery/standup/support_order_tests.rs:227:28:
+old source must reject; reordered support may admit ONLY after all existing geometric rules pass
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test recovery::standup::tests::support_order_tests::support_order_no_original_support_must_remain_rejected ... ok
+test recovery::standup::tests::support_order_tests::support_order_shared_floor_wall_must_remain_solid ... ok
+
+failures:
+
+failures:
+    recovery::standup::tests::support_order_tests::support_order_captured_upright_owned_shapes_reach_clear_supported_neighbor
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 642 filtered out; finished in 0.36s
+

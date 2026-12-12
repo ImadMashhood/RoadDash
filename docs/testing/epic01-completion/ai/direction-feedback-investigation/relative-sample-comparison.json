@@ -1,0 +1,91 @@
+{
+  "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1e8ccd3b/output/testing/epic01-completion/verge-straight-departure-default/screenshots/verge-escape.json",
+  "trace": "/tmp/epic01-verge-decision-trace/native-raw/verge-first-brake-trace-01/screenshots/verge-escape.json",
+  "join": "ALL samples by since_setup; no selected phase/subset",
+  "count": 163,
+  "fields": [
+    "backend_position",
+    "backend_rotation",
+    "backend_velocity",
+    "backend_angular_velocity",
+    "progress",
+    "lane",
+    "speed",
+    "drive_intent",
+    "actual_escape_goal",
+    "escape_active",
+    "physical_distance",
+    "grounded"
+  ],
+  "mismatch_counts": {
+    "backend_position": 0,
+    "backend_rotation": 0,
+    "backend_velocity": 0,
+    "backend_angular_velocity": 0,
+    "progress": 0,
+    "lane": 0,
+    "speed": 0,
+    "drive_intent": 0,
+    "actual_escape_goal": 0,
+    "escape_active": 0,
+    "physical_distance": 0,
+    "grounded": 0
+  },
+  "original_startup": {
+    "active_physics_contexts": 1,
+    "after_fixed_elapsed": 2.250000045,
+    "after_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "Dynamic",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "after_race_elapsed": 46.516666412353516,
+    "after_tick": 135,
+    "backend_dynamic_enabled_ccd": true,
+    "before_fixed_elapsed": 2.233333378,
+    "before_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "KinematicPositionBased",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "before_race_elapsed": 0.0,
+    "before_tick": 134,
+    "elapsed_assignment_count": 1,
+    "reference_elapsed": 46.5,
+    "requests": 1,
+    "target_setup_written": false
+  },
+  "trace_startup": {
+    "active_physics_contexts": 1,
+    "after_fixed_elapsed": 2.33333338,
+    "after_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "Dynamic",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "after_race_elapsed": 46.516666412353516,
+    "after_tick": 140,
+    "backend_dynamic_enabled_ccd": true,
+    "before_fixed_elapsed": 2.316666713,
+    "before_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "KinematicPositionBased",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "before_race_elapsed": 0.0,
+    "before_tick": 139,
+    "elapsed_assignment_count": 1,
+    "reference_elapsed": 46.5,
+    "requests": 1,
+    "target_setup_written": false
+  },
+  "scope": "all recorded authoritative fields match at163relative samples; startup fixed tick differs135vs140; not full solver/frame/native replay equivalence"
+}

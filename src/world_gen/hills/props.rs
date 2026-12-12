@@ -9,6 +9,10 @@ pub(super) struct Model {
     indices: Vec<[u32; 3]>,
 }
 impl Model {
+    pub(super) fn positions(&self) -> &[Vec3] {
+        &self.vertices
+    }
+
     fn front_quad(&mut self, p: Vec3, size: Vec2, color: [f32; 3]) {
         let k = self.vertices.len() as u32;
         for (x, y) in [(-1., -1.), (-1., 1.), (1., 1.), (1., -1.)] {

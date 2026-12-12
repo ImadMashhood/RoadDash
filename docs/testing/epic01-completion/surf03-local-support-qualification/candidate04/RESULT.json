@@ -1,0 +1,128 @@
+{
+  "status": "VETOED_ASSISTED_BACKOUT_PROGRESS",
+  "compile": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 129.51700687408447
+  },
+  "staged": {
+    "results": [
+      {
+        "label": "one-tick",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/candidate04-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 13.788567781448364,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/one-tick-once.txt",
+        "log_sha256": "d2b46de525f47af185db02b3971e20eb62111412b860c93b542dd3c3759c327d",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/staged-once/assisted-full-shape-one-tick.json",
+        "receipt_sha256": "a03f47a76200b627e18b27995966ff7014601a78af9c1edd77033f891afd6a61",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "assisted360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/candidate04-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_assisted_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 101,
+        "seconds": 23.95459294319153,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/assisted360-once.txt",
+        "log_sha256": "060e7d6e0f0c5874da71c793b58826a704e688e8f1869ba140280085caaab738",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/staged-once/assisted.json",
+        "receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+        "binary_sha256_before_after": true
+      }
+    ],
+    "unrun": [
+      "dynamic360"
+    ],
+    "fail_fast": true
+  },
+  "measurement_rows": 360,
+  "all_recorded_rows_valid": true,
+  "same10740_downhill_only": true,
+  "minimum_unchanged_backout_m": 2.240000009536743,
+  "root_fences": {
+    "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "root_source_count": 1209,
+    "root_mismatches": [],
+    "candidate_pin_mismatches": [],
+    "root_vendor_crates_readonly_source_count": 915,
+    "cargo_lock_unchanged": true
+  },
+  "source_pins": {
+    "src/game/driving.rs": "9e1e1d73cab554a064484279c5e5b91d2826c217a30599051bc9e8f7aed88b6f",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "bca9856e9a9718653ad998386768c52bd37aea678091783c04dff9bb0845f30c",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "dynamic_and_later_controls": "UNRUN_failfast",
+  "observer": "No reason-only observer compiled/executed; do not infer hold cause",
+  "concurrency": "authorized independent-target Metro metadata compilation overlapped CPU compile; functional only/no performance claim",
+  "no_main_native_promotion": true,
+  "target_returned": true,
+  "completed_unix": 1796406253.9900434,
+  "observed_outcome": {
+    "status": "FAILED_backout_progress",
+    "ecs_signed_displacement": -0.16843578219413757,
+    "backend_signed_displacement": -0.16843578219413757,
+    "actual_backend_signed_final_speed": 0.04558498412370682,
+    "negative_final_speed": false,
+    "completed_ticks": 360
+  },
+  "last_position_change_measurement_index": 33,
+  "final_ecs_position": [
+    -378.9635314941406,
+    104.18164825439453,
+    9413.412109375
+  ],
+  "final_controller": {
+    "bike": null,
+    "conditions": {
+      "balance": 100.0,
+      "bike_durability": 100.0,
+      "fight_stamina": 2500.0,
+      "rider_condition": 100.0
+    },
+    "crashed": 0.0,
+    "finite": true,
+    "healthy_riding": true,
+    "hop_height": 0.0,
+    "hop_velocity": 0.0,
+    "intent": {
+      "brake": true,
+      "brake_amount": 1.0,
+      "nitro": false,
+      "steer": 0.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "lane": 9.999716758728027,
+    "motion_velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "progress": 10739.830078125,
+    "recovery": "Riding",
+    "speed": -2.480875015258789,
+    "wasted": "None"
+  }
+}

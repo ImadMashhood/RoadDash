@@ -24,13 +24,26 @@ fn camera_app(fps: u32) -> (App, Entity) {
 #[test]
 fn interpolated_camera_is_finite_and_continuous_at_120_and_144_hz() {
     let mut end = vec![];
+    let mut diagnostics = vec![];
     for fps in [60, 120, 144] {
         let (mut app, camera) = camera_app(fps);
+        let start_ticks = app
+            .world()
+            .resource::<crate::runtime::SimulationClock>()
+            .ticks;
         app.world_mut()
             .resource_mut::<ButtonInput<KeyCode>>()
             .press(KeyCode::KeyW);
         let mut previous = app.world().get::<Transform>(camera).unwrap().translation;
         for tick in 0..fps * 5 {
+            // Constant rounded frame durations straddle a fixed-tick boundary
+            // differently at each cadence. Distribute integer nanoseconds so
+            // every run covers exactly five seconds, including zero-tick frames.
+            let elapsed_ns = u64::from(tick) * 1_000_000_000 / u64::from(fps);
+            let next_ns = u64::from(tick + 1) * 1_000_000_000 / u64::from(fps);
+            app.insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
+                Duration::from_nanos(next_ns - elapsed_ns),
+            ));
             if tick == fps * 2 {
                 app.world_mut()
                     .resource_mut::<ButtonInput<KeyCode>>()
@@ -53,8 +66,28 @@ fn interpolated_camera_is_finite_and_continuous_at_120_and_144_hz() {
             previous = pose.translation;
         }
         end.push(previous);
+        let ticks = app
+            .world()
+            .resource::<crate::runtime::SimulationClock>()
+            .ticks
+            - start_ticks;
+        let world = app.world_mut();
+        let body = world
+            .query_filtered::<&Transform, With<Rider>>()
+            .single(world)
+            .unwrap()
+            .translation;
+        diagnostics.push((fps, ticks, body, previous));
     }
-    assert!(end[0].distance(end[1]) < 1.5 && end[1].distance(end[2]) < 1.5);
+    println!("CAMERA_CADENCE_DIAGNOSTIC {diagnostics:?}");
+    assert!(
+        diagnostics.iter().all(|row| row.1 == diagnostics[0].1),
+        "unequal fixed history: {diagnostics:?}"
+    );
+    assert!(
+        end[0].distance(end[1]) < 1.5 && end[1].distance(end[2]) < 1.5,
+        "camera endpoints differ: {diagnostics:?}"
+    );
 }
 #[test]
 fn camera_sphere_stays_in_front_of_solid_obstacles_and_comfort_fov_is_clamped() {

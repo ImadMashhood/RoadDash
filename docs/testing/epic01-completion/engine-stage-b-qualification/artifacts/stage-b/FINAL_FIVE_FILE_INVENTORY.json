@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-04T11:33:23.442472+00:00",
+  "phase": "afterapprovedcallsitecorrection and completequalification",
+  "pre_apply_decision": "FIFTH_FILE_DECISION_BEFORE_APPLY.json",
+  "modified_rapier_files": [
+    "src/dynamics/joint/generic_joint.rs",
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs",
+    "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+    "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint.rs"
+  ],
+  "anatomy_selector_lines": 2,
+  "source_sha256": "47b8c75691c80078a4769c5c1691532a3576d310435dce9840c7822e9ce99007"
+}

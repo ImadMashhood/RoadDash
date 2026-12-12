@@ -1,0 +1,12 @@
+
+running 1 test
+test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0042477613, final_anchor_error_m: 1.6508915e-5, max_limit_excess_rad: 0.035595536, max_speed_mps: 24.198263, peak_speed_part: 13, peak_angular_part: 15, peak_angular_radps: 73.01649, max_elbow_flex_rad: 1.8448431, max_knee_flex_rad: 2.185709, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 923.744919 }
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0012447992, final_anchor_error_m: 1.5590078e-5, max_limit_excess_rad: 0.00742501, max_speed_mps: 75.0, peak_speed_part: 1, peak_angular_part: 15, peak_angular_radps: 112.012764, max_elbow_flex_rad: 2.3779361, max_knee_flex_rad: 2.4270248, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 723.239317 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 651 filtered out; finished in 1.65s
+

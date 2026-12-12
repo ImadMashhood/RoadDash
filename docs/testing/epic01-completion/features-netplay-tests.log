@@ -1,0 +1,33 @@
+
+running 28 tests
+test online::transport::admission_tests::failed_quickplay_candidates_fall_back_then_host ... ok
+test online::transport::discovery::tests::untrusted_dht_cannot_target_local_reserved_or_multicast_networks ... ok
+test online::transport::admission_tests::proximity_voice_reaches_only_a_nearby_admitted_peer_over_the_race_wire ... ok
+test online::transport::discovery::tests::cancellation_does_not_wait_for_unresponsive_discovery ... ok
+test online::transport::audio::tests::runovers_use_legacy_wire_cues_and_round_trip_their_material ... ok
+test online::transport::nat::tests::explicit_handoff_keeps_finite_lease_for_child_only ... ok
+test online::transport::admission_tests::untrusted_lobby_cannot_enable_local_authority_or_duplicate_slots ... ok
+test online::transport::matchmaking::tests::invalid_candidates_do_not_spend_probe_budget ... ok
+test online::transport::replication::tests::rejects_nonfinite_zero_rotation_and_impossible_arrays ... ok
+test online::transport::matchmaking::tests::unreachable_is_not_a_match ... ok
+test online::transport::nat::tests::lease_renews_and_removes_only_its_allocated_port_even_after_failure ... ok
+test online::transport::replication::tests::leave_restores_authoritative_physics_and_offline_identity ... ok
+test online::transport::wire::tests::final_reload_message_is_delivered_before_eof ... ok
+test online::transport::replication::tests::leave_restores_downed_npc_pose_and_solid_collision ... ok
+test online::transport::replication::retained_clock_tests::long_lived_fired_strikes_remain_valid ... ok
+test online::transport::replication::tests::visual_interpolation_advances_once_without_changing_authority ... ok
+test online::transport::verification::tests::host_finish_does_not_stop_other_humans_or_award_local_save ... ok
+test online::transport::voice::tests::speech_frame_is_bounded_and_proximity_fades ... ok
+test online::transport::wire::compression_tests::compressed_roundtrip_and_bomb_limit ... ok
+test online::transport::wire::tests::fragment_roundtrip_preserves_order ... ok
+test online::transport::world_state::tests::capture_omits_far_actors_without_changing_authoritative_entities ... ok
+test online::transport::replication::tests::completed_session_keeps_monotonic_clock_and_aged_strikes_valid ... ok
+test online::transport::world_state::tests::interest_hides_stale_parts_reenters_and_restores_offline_visibility ... ok
+test online::transport::world_state::tests::on_foot_interest_tracks_runner_instead_of_abandoned_bike ... ok
+test online::transport::wire::tests::oversized_and_malformed_frames_disconnect ... ok
+test online::transport::admission_tests::empty_quickplay_on_supported_maps_preserves_automatic_start_without_relaunch ... ok
+test online::transport::matchmaking::tests::real_handshake_rejects_wrong_identity_full_and_slow_hosts ... ok
+test online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.43s
+

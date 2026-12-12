@@ -1,0 +1,6 @@
+Raw Rapier0.36.1, unchanged physics; differing ECS-observed collider insertion orders:
+first 24: distance 0.008528574 with=(Vec3(2.7764428, 2.2110984, 0.41115943), Vec3(-1.5659294, -0.08796473, 0.66809106)) without=(Vec3(2.784607, 2.2086341, 0.41126046), Vec3(-1.0822994, -0.18228102, 0.67535686))
+max 1.6199229
+
+Identical collider insertion order in both representations:
+max 0

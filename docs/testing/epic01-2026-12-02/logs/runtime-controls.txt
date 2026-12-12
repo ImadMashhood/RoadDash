@@ -1,0 +1,15 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 46.65s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-3a6b146a2bd8ffee)
+
+running 8 tests
+test controls::tests::bindings_are_validated_and_remappable ... ok
+test controls::interaction_buffer_tests::on_foot_interaction_survives_zero_tick_frames_and_consumes_once ... ok
+test controls::interaction_buffer_tests::modal_settings_cancel_a_pending_interaction_even_without_a_fixed_tick ... ok
+test controls::device_tests::on_foot_uses_both_stick_axes_without_trigger_throttle ... ok
+test controls::device_tests::on_foot_context_does_not_deliver_mounted_attacks ... ok
+test controls::device_tests::gamepad_has_analog_triggers_steering_freelook_and_disconnect_fallback ... ok
+test controls::device_tests::settings_pause_countdown_and_suppress_driving_until_closed ... ok
+test controls::rebind_tests::panel_rebinding_changes_live_keyboard_and_pad_without_leaking_input ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.02s

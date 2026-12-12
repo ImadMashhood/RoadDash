@@ -1,0 +1,35 @@
+{
+  "date_utc": "2026-12-04T14:34:32.788751+00:00",
+  "authorized_change": "RFU-MOUNT-02 only moved from Part01open toPart00verified after root acceptance",
+  "counts": {
+    "epic01_original_verified": 36,
+    "epic01_original_remaining": 45,
+    "including_two_separate_regressions": 38,
+    "global_verified": 298,
+    "global_open": 354,
+    "unique_ids_preserved": 652
+  },
+  "checks": [
+    {
+      "command": "python3 tools/sync_progress.py --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m unittest tools.test_roadmap -v",
+      "exit_code": 0,
+      "passed": 8
+    },
+    {
+      "command": "python3 tools/audit.py",
+      "exit_code": 0,
+      "dependency_declarations": 576,
+      "runtime_asset_records": 298,
+      "reference_observations": 30
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "cargo_native_runtime_edits_or_commit": false
+}

@@ -1,0 +1,24 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v4-association)
+    Finished `release` profile [optimized] target(s) in 4m 21s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v4-association/release/deps/road_dash-f84043e6e25730b8)
+
+running 16 tests
+test engine_pair_probe::association::association_tests::extraction_carries_exact_main_sequence_without_gpu_frame_claim ... ok
+test engine_pair_probe::association::association_tests::real_specialization_cache_does_not_make_entity_visible ... ok
+test engine_pair_probe::pair_diagnostic_tests::actual_camera_activation_is_observed_without_mutation ... ok
+test engine_pair_probe::pair_diagnostic_tests::diagnostic_changes_are_bounded_and_unchanged_state_is_silent ... ok
+test engine_pair_probe::association::association_tests::actual_camera_ids_keep_light_subviews_from_consuming_camera_cap ... ok
+test engine_pair_probe::association::association_tests::actual_material_mesh_and_primary_membership_are_observed ... ok
+test engine_pair_probe::association::association_tests::hidden_and_shared_material_owners_are_not_collapsed ... ok
+test engine_pair_probe::association::association_tests::another_view_membership_is_not_primary_membership ... ok
+test engine_pair_probe::pair_diagnostic_tests::exhausted_startup_budget_cannot_hide_first_post_setup_snapshot ... ok
+test engine_pair_probe::pair_diagnostic_tests::disabled_diagnostics_never_invoke_formatting_capture ... ok
+test engine_pair_probe::association::association_tests::stale_entity_generation_is_not_a_membership_match ... ok
+test engine_pair_probe::association::association_tests::actual_same_state_updates_extract_and_cache_without_spending_change_budget ... ok
+test engine_pair_probe::association::association_tests::owner_and_view_caps_preserve_actual_omission_counts ... ok
+test engine_pair_probe::pair_diagnostic_tests::preference_opt_in_preserves_normal_and_smoke_defaults ... ok
+test engine_pair_probe::pair_diagnostic_tests::diagnostic_flag_requires_explicit_functional_mode ... ok
+test engine_pair_probe::pair_diagnostic_tests::opted_in_smoke_loads_actual_preferences_and_default_smoke_does_not ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 460 filtered out; finished in 0.00s
+

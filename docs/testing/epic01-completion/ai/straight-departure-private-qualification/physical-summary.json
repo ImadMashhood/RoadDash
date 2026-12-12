@@ -1,0 +1,39 @@
+{
+  "scope": "IMMUTABLE attempt08-10 private source, not yet cleaned production patch; actual authored factory and controller, not whole-world native replay",
+  "cases": [
+    {
+      "integrated_policy": false,
+      "setup_valid": true,
+      "original_static_contact": true,
+      "contact": true,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "bounded": true,
+      "reached22m": false,
+      "rows": 7,
+      "departure_rows": 0,
+      "final_station": 831.2518310546875,
+      "forward_travelled_m": 0.04632071405649185
+    },
+    {
+      "integrated_policy": true,
+      "setup_valid": true,
+      "original_static_contact": false,
+      "contact": false,
+      "overlap": false,
+      "finite": true,
+      "healthy_norescue": true,
+      "both_supported_all": true,
+      "driver_contract": true,
+      "bounded": true,
+      "reached22m": true,
+      "rows": 387,
+      "departure_rows": 93,
+      "final_station": 853.2357788085938,
+      "forward_travelled_m": 24.036346435546875
+    }
+  ]
+}

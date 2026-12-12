@@ -1,0 +1,9 @@
+{
+  "status": "MATCH",
+  "scope": "Compare resolved targets first collected mid-run after some captures; does not retroactively supply pre-first-capture target hashes",
+  "logical_files": 3430,
+  "unique_physical_files": 2992,
+  "midrun_capture_count": 20,
+  "mismatches": [],
+  "finished_unix": 1796935263.0485685
+}

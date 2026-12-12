@@ -1,0 +1,104 @@
+{
+  "curated_utc": "2026-12-04T05:12:44.482893+00:00",
+  "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-physical-execution",
+  "all_failures_retained": true,
+  "does_not_overwrite_preparation_unrun_history": true,
+  "files": {
+    "README.md": {
+      "bytes": 3990,
+      "sha256": "b5b4f32f3b2f40cd469e2c267c43235138762ef23e60aad48de9ffe7dda1dba7"
+    },
+    "attempt01-captured-brake/candidate-changed-source.tar.gz": {
+      "bytes": 23893,
+      "sha256": "95680cbfe370e140450ac423c390e70d1c25f53080f5fe168735a81a7c5e53b6"
+    },
+    "attempt01-captured-brake/cargo.txt": {
+      "bytes": 2353,
+      "sha256": "ef8bdb6b96a9abfe5d7d2294f58daa0680b5e59fcce508be71bb49cc3a24d788"
+    },
+    "attempt01-captured-brake/execution.json": {
+      "bytes": 305061,
+      "sha256": "011ca3d1a599f5cce9ad682d443269335fb079749d63b0183fbbb3651e761cd0"
+    },
+    "attempt02-captured-brake/candidate-changed-source.tar.gz": {
+      "bytes": 23893,
+      "sha256": "57bd1a0ff991eca4ad48ad10c82202e072cbee5307eead001f9fbe784af817c4"
+    },
+    "attempt02-captured-brake/cargo.txt": {
+      "bytes": 572,
+      "sha256": "19435e11284ab211272c156262dd6d13f858ee86ede85810bd79d85a4e04fc8d"
+    },
+    "attempt02-captured-brake/execution.json": {
+      "bytes": 305060,
+      "sha256": "93fb53ef015563fabb819e7319809ace887a1bd4cd863066307459625be827c4"
+    },
+    "attempt02-captured-brake/physical-results.json": {
+      "bytes": 3975432,
+      "sha256": "3355b9857d92947c515985f42ed723b9fc51c3b0a2e75ecdf5180408f20c175a"
+    },
+    "attempt02-captured-brake/physical-results.owned-setup.json": {
+      "bytes": 4088,
+      "sha256": "c53ef471ee4483b91d003842b9ab29bdb22cea35d5fed11dcf5c06716a7db803"
+    },
+    "attempt02-captured-brake/physical-results.owned-warmup.json": {
+      "bytes": 1267,
+      "sha256": "689357de1a16d2c140f08ac11c402fd492d7331f063147dcac790fabb08af642"
+    },
+    "attempt02-captured-brake/physical-results.unowned-setup.json": {
+      "bytes": 4089,
+      "sha256": "2a359b42d3db4f01e1edf098cb644d737880685cb7f07e74881d14306a6b0e21"
+    },
+    "attempt02-captured-brake/physical-results.unowned-warmup.json": {
+      "bytes": 1267,
+      "sha256": "689357de1a16d2c140f08ac11c402fd492d7331f063147dcac790fabb08af642"
+    },
+    "attempt02-captured-brake/summary.json": {
+      "bytes": 2989,
+      "sha256": "9c777ee03dd8ea68ca12e6c36179a2455b148b740277a8025328b1e7dd48e02a"
+    },
+    "authorized-city-slice-test-only.diff": {
+      "bytes": 2708,
+      "sha256": "6da179d6f95d09321ad6d2874b339b5b68aca0f585ee451326449f5eae0beb63"
+    },
+    "authorized-main-delta.json": {
+      "bytes": 1154,
+      "sha256": "0f200a2a9a9f95cf37cd546e1e674a0efcf6c62ae8c04a7bc293993a30b462a9"
+    },
+    "base.json": {
+      "bytes": 152058,
+      "sha256": "efaa348d7a30f0fa49f4dd6f28c58df3b00e961c655764fc2ab22fb3fbcda6c0"
+    },
+    "copied-test-fixtures.json": {
+      "bytes": 1241,
+      "sha256": "18b6f1ca76b5cfb8d431713035c1681cc8c267893594f11e8f3529519ebd14cb"
+    },
+    "handoff-witnesses.json": {
+      "bytes": 9395,
+      "sha256": "22b15998dfabd525dfa6d35705a8607b47a1094fbe2e588f1eab4c59e400c6bc"
+    },
+    "overlay-source/captured-brake.json": {
+      "bytes": 15131,
+      "sha256": "d91f0cd15f8d1052c120bd5c5a4e97f55dd18e5a45230b5212e9827d2432d224"
+    },
+    "overlay-source/install_private_overlay.py": {
+      "bytes": 1460,
+      "sha256": "275a79073b3f4bcc8440226596fafe2cc6d5cd963aeae5d6433bec50025cdce1"
+    },
+    "overlay-source/physical_feedback_private.rs": {
+      "bytes": 18089,
+      "sha256": "e4a25da3cfd14d68910954eb049ef30c30a768f428bbf7a0574b9fb3fcda1e94"
+    },
+    "overlay-source/verification_helper.rs": {
+      "bytes": 1168,
+      "sha256": "50118347c87d62c7edafa84e5dc92aa5db052e03471020da5f6243b7a7a129fc"
+    },
+    "preparation-diskquota-failure.json": {
+      "bytes": 457,
+      "sha256": "6f5346e2cc80ede785753068d92bf7ae7645b4425f7ebae154ed5a724b1ac053"
+    },
+    "run_check.py": {
+      "bytes": 2503,
+      "sha256": "27295e3462885a2c33636dc86d0ee4f8d7e624ed9c68d28dd18cd2eed7dd9b19"
+    }
+  }
+}

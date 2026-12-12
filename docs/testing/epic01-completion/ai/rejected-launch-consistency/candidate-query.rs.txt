@@ -1,0 +1,63 @@
+#[test]
+fn captured_trap_corner_uses_the_same_launch_speed_for_both_forecast_axes() {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = simulation();
+    app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+    let (origin, rotation) = app.world().resource::<Track>().sample(-8., -2.);
+    for (offset, size) in [
+        (Vec3::new(0., 1.5, 9.), Vec3::new(16., 3., 2.)),
+        (Vec3::new(-7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+        (Vec3::new(7., 1.5, -1.), Vec3::new(2., 3., 22.)),
+    ] {
+        app.world_mut().spawn((
+            world::Obstacle,
+            RigidBody::Fixed,
+            Collider::cuboid(size.x / 2., size.y / 2., size.z / 2.),
+            Transform::from_translation(origin + rotation * offset).with_rotation(rotation),
+        ));
+    }
+    for _ in 0..4 {
+        app.update();
+    }
+    app.world_mut().run_system_once(move |context: ReadRapierContext, track: Res<Track>, ground: Query<(), With<world::Ground>>, work: Local<crate::ai_work::Work>| {
+        let context=context.single().unwrap();
+        let captured=origin+rotation*Vec3::new(-8.464977,-0.10000216,-13.704858);
+        let (progress,lane,_)=track.project_route(0,captured,-21.981934);
+        let goal=ai_free_bounds(&track,0,progress).1;
+        let relevant=|e,_:&bevy_rapier3d::rapier::geometry::Collider|!ground.contains(e);
+        let filter=QueryFilter{flags:QueryFilterFlags::EXCLUDE_DYNAMIC|QueryFilterFlags::EXCLUDE_KINEMATIC,..default()}.exclude_sensors().predicate(&relevant);
+        context.with_query_pipeline(filter,|pipeline| {
+            let witness=origin+rotation*Vec3::new(0.,1.,4.);
+            assert!(pipeline.cast_shape(witness,Quat::IDENTITY,rotation*Vec3::Z,
+                &bevy_rapier3d::parry::shape::Ball::new(0.65),ShapeCastOptions{max_time_of_impact:8.,..default()}).is_some(),
+                "query fixture must contain the actual front wall before reporting clearance");
+        });
+        let bounds=bevy::shape::Aabb3d::new(captured,Vec3::splat(100.));
+        let clear=|shared:bool,old_stationary_curve:bool| {
+            work.begin_tick();work.begin_rider();
+            if shared {work.prepare_shared(||Some(bounds),|bounds,scene|context.with_query_pipeline(filter,|pipeline|scene.refresh(bounds,pipeline.intersect_aabb_conservative(bounds))));}
+            context.with_query_pipeline(filter,|pipeline| {
+                let probe=bevy_rapier3d::parry::shape::Ball::new(0.65);
+                let mut previous=captured+Vec3::Y*0.85;
+                for step in 1..=24 {
+                    let t=step as f32*0.5;
+                    let predicted=if old_stationary_curve {rr_core::traffic_avoidance::lane_at(lane,goal,0.,t)}
+                        else {rr_core::traffic_avoidance::static_lanes(lane,goal,0.,1.,0.,t)[0]};
+                    let next=track.sample_route(0,progress+t,predicted).0+Vec3::Y*0.85;
+                    if !shared||!work.shared_clear(previous,next) {
+                        let delta=next-previous;
+                        if pipeline.cast_shape(previous,Quat::IDENTITY,delta.normalize_or_zero(),&probe,ShapeCastOptions{max_time_of_impact:delta.length(),..default()}).is_some(){return false;}
+                    }
+                    previous=next;
+                }
+                true
+            })
+        };
+        for shared in [false,true] {
+            let old=clear(shared,true);let aligned=clear(shared,false);
+            println!("TRAP_LAUNCH_QUERY shared={shared} progress={progress} lane={lane} goal={goal} old={old} aligned={aligned}");
+            assert!(!old,"stationary lateral curve should reproduce the captured blocked turnout");
+            assert!(aligned,"same one-metre-per-second forward/lateral forecast should clear the real corner");
+        }
+    }).unwrap();
+}

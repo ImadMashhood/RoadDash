@@ -1,0 +1,18 @@
+
+running 1 test
+test tests::compressed_queue_reposition_is_only_for_close_stopped_leaders ... FAILED
+
+failures:
+
+---- tests::compressed_queue_reposition_is_only_for_close_stopped_leaders stdout ----
+
+thread 'tests::compressed_queue_reposition_is_only_for_close_stopped_leaders' (2189644) panicked at crates/rr_core/src/traffic_avoidance.rs:1373:13:
+Car { gap: 4.7, lane: 1.0, speed: -0.59813726, lateral_speed: 0.0, lateral_goal: None, half_width: 0.36, half_length: 1.05 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::compressed_queue_reposition_is_only_for_close_stopped_leaders
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.00s
+

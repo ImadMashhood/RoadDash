@@ -257,3 +257,155 @@ mod rider_landing_tests {
         assert_eq!(rider_landing(0.9, 3., 0.), None);
     }
 }
+
+/// Existing local +0.7/1.2 envelope and unchanged0.35 climb, measured from
+/// actual physical support. Outward rounding is at most one representable step.
+pub const ASSISTED_LOCAL_MAX_RISE: f32 = 0.35;
+
+pub fn assisted_local_supported_height(root: f32, gap: f64, support: f64) -> Option<f32> {
+    let desired = support + gap;
+    if !root.is_finite() || !gap.is_finite() || gap < 0. || !desired.is_finite() {
+        return None;
+    }
+    let mut height = desired as f32;
+    if f64::from(height) < desired {
+        height = height.next_up();
+    }
+    let rise = f64::from(height) - f64::from(root);
+    (height.is_finite()
+        && rise <= f64::from(ASSISTED_LOCAL_MAX_RISE)
+        && rise >= f64::from(0.7f32) - f64::from(1.2f32))
+    .then_some(height)
+}
+
+#[cfg(test)]
+mod assisted_ground_height_tests {
+    use super::*;
+
+    #[test]
+    fn signed_reference_proposal_retains_exact_local_step_bounds() {
+        assert_eq!(
+            assisted_local_supported_height(0., 0., f64::from(0.35f32)),
+            Some(0.35)
+        );
+        assert_eq!(
+            assisted_local_supported_height(0., 0., f64::from(0.35f32.next_up())),
+            None
+        );
+        assert_eq!(assisted_local_supported_height(0., 0., -0.5), Some(-0.5));
+        assert_eq!(
+            assisted_local_supported_height(0., 0., f64::from((-0.5f32).next_down().next_down())),
+            None
+        );
+        assert_eq!(assisted_local_supported_height(0., -1., 0.), None);
+        assert_eq!(assisted_local_supported_height(0., 0., f64::NAN), None);
+    }
+}
+
+/// Exact stationary request in the physical SDK frame. This never certifies
+/// Ground, a body endpoint, or movement; the adapter still queries each tick.
+pub fn assisted_stationary_query_request(
+    current_position: [f32; 3],
+    current_q: [f32; 4],
+    requested_position: [f32; 3],
+    requested_q: [f32; 4],
+) -> bool {
+    current_position
+        .into_iter()
+        .chain(current_q)
+        .chain(requested_position)
+        .chain(requested_q)
+        .all(f32::is_finite)
+        && current_position[0].to_bits() == requested_position[0].to_bits()
+        && current_position[2].to_bits() == requested_position[2].to_bits()
+        && current_q.map(f32::to_bits) == requested_q.map(f32::to_bits)
+}
+/// Clip an anchored ROOT-reference observation start to a subset of the original
+/// current-root window. All rounding is downward in range, never a metric skin.
+pub fn assisted_anchored_query_range(current: f32, origin: f32, shift_y: f32) -> Option<f32> {
+    if !current.is_finite() || !origin.is_finite() || !shift_y.is_finite() {
+        return None;
+    }
+    let fresh = current + 0.7f32;
+    let shifted_anchor = origin - shift_y;
+    let shifted_fresh = fresh - shift_y;
+    if !fresh.is_finite() || origin > fresh || shifted_anchor > shifted_fresh {
+        return None;
+    }
+    let bound = f64::from(1.2f32)
+        .min(f64::from(origin) - (f64::from(current) - 0.5))
+        .min(f64::from(origin) - (f64::from(fresh) - f64::from(1.2f32)))
+        .min(f64::from(shifted_anchor) - (f64::from(shifted_fresh) - f64::from(1.2f32)));
+    if !bound.is_finite() || bound <= 0. {
+        return None;
+    }
+    let mut maximum = bound as f32;
+    if f64::from(maximum) > bound {
+        maximum = maximum.next_down();
+    }
+    (maximum.is_finite() && maximum > 0. && maximum <= 1.2 && f64::from(maximum) <= bound)
+        .then_some(maximum)
+}
+#[cfg(test)]
+mod surf07_origin_tests {
+    use super::*;
+    #[test]
+    fn moving_or_one_bit_changed_request_cannot_be_stationary() {
+        let p = [-378.88965, 104.23866, 9413.563];
+        let q = [0., 0., 0., 1.];
+        assert!(assisted_stationary_query_request(p, q, p, q));
+        let mut moved = p;
+        moved[0] = moved[0].next_up();
+        assert!(!assisted_stationary_query_request(p, q, moved, q));
+        let mut rotated = q;
+        rotated[1] = f32::from_bits(1);
+        assert!(!assisted_stationary_query_request(p, q, p, rotated));
+        assert!(!assisted_stationary_query_request(
+            p,
+            q,
+            [f32::NAN, 0., 0.],
+            q
+        ));
+    }
+    #[test]
+    fn range_is_a_subset_of_reference_and_actual_shifted_windows() {
+        for current in [-1000., -1., 0., 1., f32::from_bits(0x42d07a32), 10000.] {
+            let origin = current + 0.65;
+            if let Some(m) =
+                assisted_anchored_query_range(current, origin, f32::from_bits(0x3d23d710))
+            {
+                let fresh = current + 0.7f32;
+                assert!(m <= 1.2);
+                assert!(f64::from(origin) - f64::from(m) >= f64::from(current) - 0.5);
+                assert!(f64::from(origin) - f64::from(m) >= f64::from(fresh) - f64::from(1.2f32));
+                assert!(
+                    f64::from(origin - f32::from_bits(0x3d23d710)) - f64::from(m)
+                        >= f64::from(fresh - f32::from_bits(0x3d23d710)) - f64::from(1.2f32)
+                );
+            }
+            assert_eq!(
+                assisted_anchored_query_range(current, (current + 0.7f32).next_up(), 0.),
+                None
+            );
+        }
+        assert_eq!(assisted_anchored_query_range(f32::NAN, 0., 0.), None);
+        assert_eq!(assisted_anchored_query_range(100., 90., 0.), None);
+    }
+}
+
+#[cfg(test)]
+mod assisted_invalid_support_tests {
+    use super::*;
+    #[test]
+    fn invalid_support_or_gap_never_proposes_an_authoritative_height() {
+        for root in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
+            assert_eq!(assisted_local_supported_height(root, 0., 0.), None);
+        }
+        for support in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            assert_eq!(assisted_local_supported_height(0., 0., support), None);
+        }
+        for gap in [-1., f64::NAN, f64::INFINITY] {
+            assert_eq!(assisted_local_supported_height(0., gap, 0.), None);
+        }
+    }
+}

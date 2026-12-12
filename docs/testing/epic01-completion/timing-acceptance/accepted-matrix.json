@@ -1,0 +1,347 @@
+{
+  "requirement": "RACE-TIMING-LINES-01",
+  "date": "2026-12-03",
+  "literal_technical_accepted": true,
+  "coordinator_reviewed": true,
+  "same_snapshot_all_six": false,
+  "fresh_3354_all_six": false,
+  "identical_trajectories_claimed": false,
+  "scope": "Five strict3ff/d283 native route passes plus b785/c0ff Metro1 strict pass, unchanged timing/braking/entirecontent and current3354 eight independent guards. Not a current six-case native matrix.",
+  "positive_cases": [
+    {
+      "case": "hills-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-hills0-quiet-sequence/hills-route0-timing-racer-ai.json",
+      "raw_report_sha256": "ef144df3ace799a61a9efb83f627c27f659a2d64676aef92ef0d3307a156405c",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 367.23779296875,
+        "on_foot": false,
+        "place": 7,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 114,
+          "tick": 22331
+        }
+      },
+      "proof": {
+        "finish_frame": 22219,
+        "finish_place": 7,
+        "finish_retained": true,
+        "finish_seconds": 367.23779296875,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 367.23779296875,
+          "on_foot": false,
+          "place": 7,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 114,
+            "tick": 22331
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 602
+      },
+      "frames": 22438,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 426.5008428879664
+    },
+    {
+      "case": "hills-route1-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/hills-route1-timing-racer-ai.json",
+      "raw_report_sha256": "133da49315769263023e04df46c6b2a6dceb445d2628acfe407c2980b1241035",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 332.82952880859375,
+        "on_foot": false,
+        "place": 7,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 102,
+          "tick": 20302
+        }
+      },
+      "proof": {
+        "finish_frame": 20154,
+        "finish_place": 7,
+        "finish_retained": true,
+        "finish_seconds": 332.82952880859375,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 332.82952880859375,
+          "on_foot": false,
+          "place": 7,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 102,
+            "tick": 20302
+          }
+        },
+        "route": 1,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 616
+      },
+      "frames": 20373,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 373.09116219199495
+    },
+    {
+      "case": "metro-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/metro-route0-timing-racer-ai.json",
+      "raw_report_sha256": "f156c3a9e1dfac478d127ff37360594add92aed74f285e1d85d73f4ddb6802a1",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": false,
+      "original_semantic_failures": [
+        "ordinary_engagement_missing"
+      ],
+      "official": {
+        "elapsed_seconds": 322.43206787109375,
+        "on_foot": false,
+        "place": 11,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 87,
+          "tick": 19700
+        }
+      },
+      "proof": {
+        "finish_frame": 19530,
+        "finish_place": 11,
+        "finish_retained": true,
+        "finish_seconds": 322.43206787109375,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 322.43206787109375,
+          "on_foot": false,
+          "place": 11,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 87,
+            "tick": 19700
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 744
+      },
+      "frames": 19754,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 558.6926905
+    },
+    {
+      "case": "valley-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-legacy-quiet-sequence/valley-route0-timing-racer-ai.json",
+      "raw_report_sha256": "f67bf8f069007f8114e35ccb848db728c1dbfffca8b6a00fd95f957e193731d3",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 227.3885955810547,
+        "on_foot": false,
+        "place": 12,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 48,
+          "tick": 13932
+        }
+      },
+      "proof": {
+        "finish_frame": 13826,
+        "finish_place": 12,
+        "finish_retained": true,
+        "finish_seconds": 227.3885955810547,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 227.3885955810547,
+          "on_foot": false,
+          "place": 12,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 48,
+            "tick": 13932
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 623
+      },
+      "frames": 13947,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 213.9102325279964
+    },
+    {
+      "case": "city-route0-timing",
+      "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+      "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+      "report": "docs/testing/epic01-completion/ai/sealed3ff-legacy-quiet-sequence/city-route0-timing-racer-ai.json",
+      "raw_report_sha256": "e69cf52d7ef33d69bb588f934822785d2252308dc421d74c37f9b805cb17757f",
+      "hash_matches_original_index": true,
+      "current_exact_timing_validator_passes": true,
+      "original_timing_contract_passed": true,
+      "original_combined_wrapper_passed": true,
+      "original_semantic_failures": [],
+      "official": {
+        "elapsed_seconds": 140.29319763183594,
+        "on_foot": false,
+        "place": 15,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 30,
+          "tick": 8798
+        }
+      },
+      "proof": {
+        "finish_frame": 8599,
+        "finish_place": 15,
+        "finish_retained": true,
+        "finish_seconds": 140.29319763183594,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 140.29319763183594,
+          "on_foot": false,
+          "place": 15,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 30,
+            "tick": 8798
+          }
+        },
+        "route": 0,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 597
+      },
+      "frames": 8720,
+      "exit_code": 0,
+      "runtime_errors": [],
+      "functional_wall_seconds_historical": 257.2542705539963
+    },
+    {
+      "case": "metro-route1-timing",
+      "historical_source": "b785f4a405185fd367dba3ecf5117c732fb2f96b",
+      "source_manifest_sha256": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+      "binary_sha256": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+      "execution": "docs/testing/epic01-completion/recovery-native/epic01-epic01-query-metro1-metro-route1-timing/execution.json",
+      "report": "docs/testing/issue26-racer-ai/epic01-epic01-query-metro1-metro-route1-timing/screenshots/racer-ai.json",
+      "raw_report_sha256": "cbfbbbaa761f1c54c3b2d01298d89374d532de06c8749955c2198b172daee528",
+      "current_exact_timing_validator_passes": true,
+      "strict_original_receipt_passes": true,
+      "execution_passed": true,
+      "proof": {
+        "finish_frame": 18693,
+        "finish_place": 6,
+        "finish_retained": true,
+        "finish_seconds": 318.4854736328125,
+        "maximum_rescues": 0,
+        "official_finish": {
+          "elapsed_seconds": 318.4854736328125,
+          "on_foot": false,
+          "place": 6,
+          "racer": 0,
+          "stamp": {
+            "epoch": 0,
+            "sequence": 95,
+            "tick": 18846
+          }
+        },
+        "route": 1,
+        "runout_complete": true,
+        "solid_after_finish": true,
+        "start_frame": 744
+      },
+      "frames": 18879,
+      "functional_wall_seconds_historical": 528.5333951389184,
+      "before_after_hashes_equal": true
+    }
+  ],
+  "retained_original_matrix": {
+    "path": "docs/testing/epic01-completion/all-timing-routes.json",
+    "sha256": "2974e0271836c3e3b2095d8d0e5d88bbd3ce0880e2702d5721f6cb9fd8e4e39f",
+    "original_all_six_timing_contracts_passed": false,
+    "original_timing_passes": 5,
+    "original_timing_cases": 6
+  },
+  "retained_failed_metro1": {
+    "case": "metro-route1-timing",
+    "historical_source": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+    "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+    "report": "docs/testing/epic01-completion/ai/sealed3ff-continuation-quiet-sequence/metro-route1-timing-racer-ai.json",
+    "raw_report_sha256": "045ab2df1a223c7a42de4adfed7893544dd2a2a778fdfadc7c49dfc2f0e46561",
+    "hash_matches_original_index": true,
+    "current_exact_timing_validator_passes": false,
+    "original_timing_contract_passed": false,
+    "original_combined_wrapper_passed": false,
+    "original_semantic_failures": [
+      "process_exit_1",
+      "raw_authoritative_timing_proof_invalid_or_incomplete",
+      "runner_timing_proof_incomplete",
+      "authoritative_required_proof_incomplete",
+      "authoritative_wasted_exit_reason",
+      "authoritative_slot_zero_wasted_sample",
+      "ordinary_window_incomplete_without_natural_finish"
+    ],
+    "official": null,
+    "proof": {
+      "finish_frame": null,
+      "finish_place": null,
+      "finish_retained": false,
+      "finish_seconds": null,
+      "maximum_rescues": 0,
+      "official_finish": null,
+      "route": null,
+      "runout_complete": false,
+      "solid_after_finish": false,
+      "start_frame": 765
+    },
+    "frames": 34391,
+    "exit_code": 1,
+    "runtime_errors": [],
+    "functional_wall_seconds_historical": 999.8611608509673
+  },
+  "retained_metro0_combat_failure": {
+    "path": "docs/testing/epic01-completion/ai/sealed3ff-remaining-quiet-sequence/metro-route0-timing-racer-ai.json",
+    "timing_passed": true,
+    "original_combined_wrapper_passed": false,
+    "failure": "ordinary_engagement_missing"
+  },
+  "other_gates": "Current broad engine/recovery/combat/native reliability, human balance and performance remain open in their owning requirements. No new requirement IDs or next part."
+}

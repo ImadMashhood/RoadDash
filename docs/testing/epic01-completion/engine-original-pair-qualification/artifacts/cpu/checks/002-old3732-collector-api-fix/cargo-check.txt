@@ -1,0 +1,23 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732)
+warning: type `engine_pair_probe::Probe` is more private than the item `hills_revision_survey::run`
+   --> src/hills_revision_survey.rs:74:1
+    |
+ 74 | / pub fn run(
+ 75 | |     mut commands: Commands,
+ 76 | |     mut state: ResMut<Survey>,
+ 77 | |     mut pair_probe: Option<ResMut<crate::engine_pair_probe::Probe>>,
+...   |
+135 | |     mut exit: MessageWriter<AppExit>,
+136 | | ) {
+    | |_^ function `hills_revision_survey::run` is reachable at visibility `pub`
+    |
+note: but type `engine_pair_probe::Probe` is only usable at visibility `pub(crate)`
+   --> src/engine_pair_probe.rs:37:1
+    |
+ 37 | pub(crate) struct Probe {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: `#[warn(private_interfaces)]` on by default
+
+warning: `road-dash` (lib) generated 1 warning
+warning: `road-dash` (lib test) generated 1 warning (1 duplicate)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 23.59s

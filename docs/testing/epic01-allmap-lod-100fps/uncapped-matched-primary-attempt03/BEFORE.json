@@ -1,0 +1,70 @@
+{
+  "order": [
+    [
+      "baseline",
+      1
+    ],
+    [
+      "source04",
+      1
+    ],
+    [
+      "source04",
+      2
+    ],
+    [
+      "baseline",
+      2
+    ]
+  ],
+  "tracks": [
+    "hills",
+    "metro",
+    "valley",
+    "city"
+  ],
+  "frames": 1800,
+  "seed": 25,
+  "runs_per_binary_map": 2,
+  "gpu_profile": false,
+  "pins": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/coordinator.py": "3d94de67adfe72c544bd0ba69b92d5a0b12baa371eaf38459f1dc4ca8549d8e3",
+    "/home/imad/Documents/ChatGPT/RoadRash/tools/run_performance_profiles.py": "403582fe2291a4b3dfd818340c8bc861371ff935307bb849f2cb58733c8c41fd",
+    "/home/imad/Documents/ChatGPT/RoadRash/tools/summarize_performance.py": "f9b76cb29a5a7a71bd6a09e1f87397bee058678a077eb806b3d8c88da2bd0775",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/launcher.rs": "cb50a1b12bd47e011f2617f40388cb8a418639d683aee077b2c8f2e075e89139",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/LAUNCHER_PAIR.json": "e41c45ca6a18be839fdabf8ad2da0e3af210a0d1bc620df296baec9491d40137",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/runner_bridge.py": "8b2536f6dc17dd2d9681aaaaed8417a3f7bf2962d1fab7524b56dfe8673976cb",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile02-baseline/uncapped-road-dash": "7bf6d0dee50814e822e6a3fd6ae7f4c379bdafcdbf798ffcf93ad65de3b0a1fc",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/GRAPH.json": "0d58013244381769694c0cd1b5d2b0e0ca22c4c11527297e3294ffc100d58364",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/libroad_dash-2728bab4e4ad1884.rlib": "5e70974c3faec370fb11997be5af7c7db4746ed4d100e1774cf0fe42e84bd2a1",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/libroad_dash-2728bab4e4ad1884.rmeta": "98f67478c7a650d21bf90225c6579657e4e8799a2dad0266164b13dce290b546",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash": "c0bf37da2e479303ac5a635746560d17e8f7344b8ddc81d8f3c74961af961f5b",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash.json": "6de11632c671dc07f1ddd8e55fbe1d3109e0a5111cc0720a015c7658cf08ecc0",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/librr_core-10d1c070ddf0bd61.rlib": "c3ea73e0353f02126037b0415790acb0fa1d1d2bfc49f840e576611eb1ec3274",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/librr_core-10d1c070ddf0bd61.rmeta": "97bbe28a6d2e1a719af0f5347164e16c6c0fa1aaa99849a79ba46aabd8413368",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core": "9510930a1459a700df6718935ba2aa5f0ac4e2cdce546c6b8ae163c49446bd5b",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core.json": "9f14be85b96165a51cff663a5ce261614f774548bbe30bed78eee845f91ca270",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/librr_content-0d0693838e8059fb.rlib": "8d58ac455086aa9d5f62b5faa22e509dd6e1bf89dedd66bbc5bdb2902a74868b",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/deps/librr_content-0d0693838e8059fb.rmeta": "e362384a410d5d5af9cecef88c88e55cd13d66b9d8babd5d61d277d359ed75fe",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content": "785e4e350161fbc0ddeb7159fede0f0d7577b9b9da50c350bd20fc1e3c0f2389",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-baseline/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content.json": "212a987741fcdded5111d746d41c2f4a762714bd6eb0d1cf133585ee32f83b27",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile01-source04/uncapped-road-dash": "3cc8d72810fe1395de49b3379445edc4fe1c8dd5e63798302c4337e876dc9f43",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/GRAPH.json": "9dc742d08a388b16334e14a70c6fb6108e841be837728104309271dec2c99c8d",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/libroad_dash-2728bab4e4ad1884.rlib": "3e67550be53612598b2927d70f4298de233653269a5183178beaa89b5cd7ea63",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/libroad_dash-2728bab4e4ad1884.rmeta": "8d26eac537b78fda70cc94e28f6b5d5decca50a3a108454e56a4bf27da3bb3e0",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash": "c0bf37da2e479303ac5a635746560d17e8f7344b8ddc81d8f3c74961af961f5b",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/road-dash-2728bab4e4ad1884/lib-road_dash.json": "6de11632c671dc07f1ddd8e55fbe1d3109e0a5111cc0720a015c7658cf08ecc0",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/librr_core-10d1c070ddf0bd61.rlib": "c8037d03ea5028fc1d40b58832bd3e0fa6091bbccb65fcfadceeb04483a90156",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/librr_core-10d1c070ddf0bd61.rmeta": "d82144322771e9c453d6ce93b4b4cc0699a4226d803df663540388a71c418338",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core": "9510930a1459a700df6718935ba2aa5f0ac4e2cdce546c6b8ae163c49446bd5b",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/rr_core-10d1c070ddf0bd61/lib-rr_core.json": "9f14be85b96165a51cff663a5ce261614f774548bbe30bed78eee845f91ca270",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/librr_content-0d0693838e8059fb.rlib": "6316ee5fe2ad95c153192278341efd93def581c67b17a7b44730e9e9e291eea1",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/deps/librr_content-0d0693838e8059fb.rmeta": "5dc8862a4d7299d86fbf3031b92160b4f58aabaa0f35b830cd8306fcfd919117",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content": "785e4e350161fbc0ddeb7159fede0f0d7577b9b9da50c350bd20fc1e3c0f2389",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/.fingerprint/rr_content-0d0693838e8059fb/lib-rr_content.json": "212a987741fcdded5111d746d41c2f4a762714bd6eb0d1cf133585ee32f83b27"
+  },
+  "preflight_contaminants": [],
+  "cache": "fresh processes, OS/driver caches retained; not certified cold",
+  "acceptance": "Per-run raw p95 <=10ms assessed literally; short opening not full-course/hardware certification",
+  "started_utc": "2026-12-10T18:56:14Z"
+}

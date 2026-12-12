@@ -1,0 +1,54 @@
+{
+  "status": "FAILED_RETAINED",
+  "plan_sha256": "95fa2632cdf3e0f4fe5e58bb71feefdd292ebb89b4f83469e4f445a1874c2c27",
+  "cases": [],
+  "indexer": {
+    "processes": [
+      {
+        "original": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "R"
+        },
+        "stop_sent": true,
+        "restore": "VERIFIED_RESUMED",
+        "verified_stopped": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "T"
+        },
+        "continue_sent": true,
+        "restored_identity": {
+          "pid": 2579,
+          "uid": 1000,
+          "exe": "/usr/libexec/kf6/baloo_file",
+          "start_ticks": 2285,
+          "state": "R"
+        }
+      }
+    ],
+    "status_before": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    },
+    "status_while_paused": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    },
+    "status_after": {
+      "error": "TimeoutExpired",
+      "bound_seconds": 5,
+      "stdout": "None",
+      "stderr": "None"
+    }
+  },
+  "error": "ValueError('too many values to unpack (expected 3, got 4)')"
+}

@@ -1,0 +1,10 @@
+{
+  "published_commit": "fea84b951a9b0b6a916fe13c6d1b3586e1cd45ab",
+  "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+  "source_file_count": 1208,
+  "all_canonical_source_files_equal_published_commit": true,
+  "build_auxiliary_inputs_verified": 6,
+  "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+  "receipt": "completion-corrections-mounted-presentation-frozen-binary.json",
+  "limits": "Exact canonical tested source and six build inputs; CI, hidden full native state, human/hardware/performance separate. Current target is private diagnostic; use attested frozen binary until rebuilt."
+}

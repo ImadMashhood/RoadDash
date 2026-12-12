@@ -1,0 +1,9 @@
+# Stage E proposal: pending impulse joints only
+
+UNAPPLIED/UNCOMPILED. Actual D bodies/colliders are canonical and initial captured numeric fields match calibrated current SDK, but D anatomy impulse-joint handles follow11..15,1..10 whereas main follows1..15. D collider-only sorting indirectly changed pending joint archetype order; C had canonical joints. This direct remaining registration witness precedes any CCD-cause hypothesis.
+
+Propose one existing adapter file, two collect/sort lines plus unchanged loop consuming sorted pending joints. Exact main sort snippet, original builder/body-resolution/limit/motor/disabled/context/error/deferred-insert logic untouched. Multibody joints unchanged. Stable Entity.index identity is the goal, not historical archetype order. No dirty trees, CCD/certificate, dispatcher/shape/math, numeric rig/solver/substep/force/content/AI changes. D and prior binaries/sources remain immutable.
+
+If approved: ONE isolated CoW D derivative and own jobs1 target, same compiler/flags/lock/packages. Same4 original optimized assertions and18 typed lab rows, all fields except headless_wall_ms compared to old/original/A/B/C/D/current. Include all9 baseline and awake/angular adverse changes. Actual first-sync body/collider/joint orders and original creation fields must be observed, not inferred from source. No promised equality/current performance claim. If E is all-three-order-equivalent but still fails, capture bounded actual CCD branch/input/result before any certificate proposal. No CCD diagnostic instrumentation applied/prepared yet; deferred per root direction.
+
+D3/4 failure at0.1086325 m and adverse310.02225 rad/s/0sleep/0rest remain. All18 D comparison and order evidence curated separately. Current baseline versus D is NOT9bitexact: eight f64 energy values differ, high-speed peak_speed_part differs; all literal differences retained without excluded metrics or tolerance.

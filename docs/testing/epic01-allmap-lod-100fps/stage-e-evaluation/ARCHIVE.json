@@ -1,0 +1,22 @@
+{
+  "files": 110,
+  "uncompressed_file_bytes": 21594823,
+  "uncompressed_tar_bytes": 21688320,
+  "uncompressed_tar_sha256": "dca6b51cf7dd09b9a25d59357578d672f1546a4ba102d791593a978b0091ce40",
+  "compressed_bytes": 2967102,
+  "compressed_sha256": "2a4499b482990cedd7285c9a84872f3a9202b822362838a8be775929847ef7be",
+  "manifest_sha256": "a2de3b479996dbaa7901403a0083a9940a0a4937bbbfc6718d2fdc79b6b30f08",
+  "deterministic": true,
+  "compression": "gzip9 mtime0; sorted safe regular tar members mode0644 uid/gid0 uname/gnameempty mtime0; no links, absolute paths or parent traversal",
+  "exact_decompression_and_original_file_verification": "PASS_ALL_110",
+  "original_private_files_modified": false,
+  "suffixes": {
+    ".rs": 9,
+    ".py": 11,
+    ".json": 53,
+    ".md": 4,
+    ".patch": 3,
+    ".txt": 23,
+    ".jsonl": 7
+  }
+}

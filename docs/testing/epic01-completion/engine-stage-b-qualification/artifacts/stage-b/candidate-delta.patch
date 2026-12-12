@@ -1,0 +1,388 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -45,3 +45,6 @@
+ 
+ # StageA same-version query correctness; no physics tuning.
+ parry3d = { path = "vendor/parry3d-0.31.1" }
++
++# StageB per-anatomical old coordinate semantics; defaults remain Modern.
++rapier3d = { path = "vendor/rapier3d-0.36.1" }
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4566,8 +4566,6 @@
+ [[package]]
+ name = "rapier3d"
+ version = "0.36.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317"
+ dependencies = [
+  "approx",
+  "arrayvec",
+--- a/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
+@@ -1,3 +1,4 @@
++// RoadDash ADR236: modified for explicit per-joint angular coordinate compatibility.
+ #![allow(clippy::bad_bit_mask)] // Clippy will complain about the bitmasks due to JointAxesMask::FREE_FIXED_AXES being 0.
+ #![allow(clippy::unnecessary_cast)] // Casts are needed for switching between f32/f64.
+ 
+@@ -270,6 +271,17 @@
+     Disabled,
+ }
+ 
++/// Angular limit coordinate convention; motors and numeric limits are unchanged.
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
++pub enum AngularCoordinateChart {
++    /// Current wrapped/recentered atan2 limit coordinates.
++    #[default]
++    Modern,
++    /// Rapier0.31 3D sine-half coordinates and their matching Jacobian/bias.
++    LegacySineHalf,
++}
++
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ #[derive(Copy, Clone, Debug, PartialEq)]
+ /// A generic joint.
+@@ -282,6 +294,9 @@
+     pub locked_axes: JointAxesMask,
+     /// The degrees-of-freedoms limited by this joint.
+     pub limit_axes: JointAxesMask,
++    /// Explicit limit chart. Absent serialized fields retain current semantics.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub angular_coordinate_chart: AngularCoordinateChart,
+     /// The degrees-of-freedoms motorised by this joint.
+     pub motor_axes: JointAxesMask,
+     /// The coupled degrees of freedom of this joint.
+@@ -320,6 +335,7 @@
+             local_frame2: Pose::IDENTITY,
+             locked_axes: JointAxesMask::empty(),
+             limit_axes: JointAxesMask::empty(),
++            angular_coordinate_chart: AngularCoordinateChart::Modern,
+             motor_axes: JointAxesMask::empty(),
+             coupled_axes: JointAxesMask::empty(),
+             limits: [JointLimits::default(); SPATIAL_DIM],
+--- a/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs
+@@ -1,3 +1,4 @@
++// RoadDash ADR236: modified for explicit per-joint angular coordinate compatibility.
+ #[cfg(not(feature = "std"))]
+ use simba::scalar::ComplexField;
+ 
+@@ -681,17 +682,22 @@
+         mb2: LinkOrBodyRef,
+         _limited_axis: usize,
+         limits: [Real; 2],
++        chart: crate::dynamics::AngularCoordinateChart,
+         softness: SpringCoefficients<Real>,
+         writeback_id: WritebackId,
+     ) -> GenericJointConstraint {
+         // See `AngularLimitParams`: the row measures the wrapped angle from the middle of
+         // the allowed range; the measure's gradient is the plain joint axis (like the
+         // angular motor row).
+-        let limit = AngularLimitParams::new(limits[0], limits[1]);
++        let limit = AngularLimitParams::with_chart(limits[0], limits[1], chart);
+         #[cfg(feature = "dim2")]
+         let ang_jac: AngVector = 1.0;
+         #[cfg(feature = "dim3")]
+-        let ang_jac = self.basis.col(_limited_axis);
++        let ang_jac = if limit.legacy_sine_half != 0.0 {
++            self.ang_basis.col(_limited_axis)
++        } else {
++            self.basis.col(_limited_axis)
++        };
+ 
+         let mut constraint = self.lock_jacobians_generic(
+             jacobians,
+@@ -707,8 +713,17 @@
+             ang_jac,
+         );
+ 
+-        let ang_limits = [-limit.half_range, limit.half_range];
+-        let ang = self.recentered_angle(_limited_axis, &limit);
++        let old = limit.legacy_sine_half != 0.0;
++        let ang_limits = if old {
++            limit.old_sine_limits
++        } else {
++            [-limit.half_range, limit.half_range]
++        };
++        let ang = if old {
++            self.ang_err.xyz()[_limited_axis]
++        } else {
++            self.recentered_angle(_limited_axis, &limit)
++        };
+         let min_enabled = ang <= ang_limits[0];
+         let max_enabled = ang_limits[1] <= ang;
+         let impulse_bounds = [
+@@ -718,7 +733,11 @@
+ 
+         let erp_inv_dt = softness.erp_inv_dt(params.dt);
+         // See `limit_angular`: the bias is capped so deep violations don't catapult.
+-        let max_bias = params.max_corrective_velocity();
++        let max_bias = if old {
++            Real::INFINITY
++        } else {
++            params.max_corrective_velocity()
++        };
+         let rhs_bias = (((ang - ang_limits[1]).max(0.0) - (ang_limits[0] - ang).max(0.0))
+             * erp_inv_dt)
+             .clamp(-max_bias, max_bias);
+--- a/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
+@@ -1,3 +1,4 @@
++// RoadDash ADR236: modified for explicit per-joint angular coordinate compatibility.
+ use crate::dynamics::solver::joint_constraint::joint_velocity_constraint::{
+     JointConstraint, WritebackId,
+ };
+@@ -50,7 +51,11 @@
+             joint: joint.data,
+             ang_limits: core::array::from_fn(|ang_axis| {
+                 let limits = &joint.data.limits[crate::math::DIM + ang_axis];
+-                AngularLimitParams::new(limits.min, limits.max)
++                AngularLimitParams::with_chart(
++                    limits.min,
++                    limits.max,
++                    joint.data.angular_coordinate_chart,
++                )
+             }),
+             constraint_id: *out_constraint_id,
+             prev_dof_impulses: joint.impulses,
+@@ -299,7 +304,11 @@
+                 // The per-lane scalar `sin`/`cos` run once per assembly rebuild, not per substep.
+                 let per_lane = array![|ii| {
+                     let limits = &joint[ii].data.limits[DIM + ang_axis];
+-                    AngularLimitParams::new(limits.min, limits.max)
++                    AngularLimitParams::with_chart(
++                        limits.min,
++                        limits.max,
++                        joint[ii].data.angular_coordinate_chart,
++                    )
+                 }];
+                 AngularLimitParams {
+                     center: [
+@@ -307,6 +316,11 @@
+                         array![|ii| per_lane[ii].center[1]].into(),
+                     ],
+                     half_range: array![|ii| per_lane[ii].half_range].into(),
++                    old_sine_limits: [
++                        array![|ii| per_lane[ii].old_sine_limits[0]].into(),
++                        array![|ii| per_lane[ii].old_sine_limits[1]].into(),
++                    ],
++                    legacy_sine_half: array![|ii| per_lane[ii].legacy_sine_half].into(),
+                 }
+             }),
+             softness: SpringCoefficients {
+--- a/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
+@@ -1,3 +1,4 @@
++// RoadDash ADR236: modified for explicit per-joint angular coordinate compatibility.
+ //! Per-row construction helpers shared by the joint constraint builders:
+ //! jacobian bases, lock/limit/motor row assembly, and the Gram-Schmidt
+ //! orthogonalization of a joint's rows.
+@@ -7,14 +8,14 @@
+ use crate::dynamics::solver::joint_constraint::joint_velocity_constraint::{
+     JointConstraint, WritebackId,
+ };
+-use crate::dynamics::{IntegrationParameters, JointIndex};
++use crate::dynamics::{AngularCoordinateChart, IntegrationParameters, JointIndex};
+ use crate::math::{DIM, Real};
+ use crate::utils;
+ #[cfg(feature = "dim3")]
+ use crate::utils::OrthonormalBasis;
+ use crate::utils::{
+     AngularInertiaOps, ComponentMul, CrossProductMatrix, DotProduct, IndexMut2, MatrixColumn,
+-    PoseOps, RotationOps, ScalarType, SimdLength,
++    PoseOps, RotationOps, ScalarType, SimdLength, SimdSelect,
+ };
+ 
+ #[cfg(not(feature = "std"))]
+@@ -39,11 +40,30 @@
+     /// tested against. Larger than π when the joint is effectively free, which no wrapped
+     /// angle can trigger.
+     pub half_range: N,
++    pub old_sine_limits: [N; 2],
++    /// Numeric lane mask: zero Modern, one LegacySineHalf.
++    pub legacy_sine_half: N,
+ }
+ 
+ impl AngularLimitParams<Real> {
+     /// The row parameters of an angular limit allowing `[min, max]` (radians).
++    #[cfg(test)]
+     pub fn new(min: Real, max: Real) -> Self {
++        Self::with_chart(min, max, AngularCoordinateChart::Modern)
++    }
++    pub fn with_chart(min: Real, max: Real, chart: AngularCoordinateChart) -> Self {
++        let legacy_sine_half =
++            if cfg!(feature = "dim3") && chart == AngularCoordinateChart::LegacySineHalf {
++                1.0
++            } else {
++                0.0
++            };
++        // Modern free/infinite bounds must not evaluate unused sine(infinity).
++        let old_sine_limits = if legacy_sine_half != 0.0 {
++            [(min * 0.5).sin(), (max * 0.5).sin()]
++        } else {
++            [0.0; 2]
++        };
+         let half_range = (max - min) * 0.5;
+ 
+         // A range of a full turn or more is indistinguishable from "no limit" for an angle
+@@ -53,6 +73,8 @@
+         if half_range >= Real::PI() || half_range.is_nan() {
+             return Self {
+                 center: [1.0, 0.0],
++                old_sine_limits,
++                legacy_sine_half,
+                 half_range: 10.0, // Value greater than π means it’s unconstrained.
+             };
+         }
+@@ -68,6 +90,8 @@
+             // Negative for an empty range (`min > max`), which makes both rows active and
+             // pulls the joint to the center — the only sensible reading of such a range.
+             half_range,
++            old_sine_limits,
++            legacy_sine_half,
+         }
+     }
+ }
+@@ -513,8 +537,16 @@
+         cfm_coeff: N,
+     ) -> JointConstraint<N, LANES> {
+         let zero = N::zero();
+-        let ang = self.recentered_angle(_limited_axis, &limit);
+-        let ang_limits = [-limit.half_range, limit.half_range];
++        let old = limit.legacy_sine_half.simd_gt(zero);
++        let modern_ang = self.recentered_angle(_limited_axis, &limit);
++        #[cfg(feature = "dim3")]
++        let ang = self.ang_err.imag()[_limited_axis].select(old, modern_ang);
++        #[cfg(feature = "dim2")]
++        let ang = modern_ang;
++        let ang_limits = [
++            limit.old_sine_limits[0].select(old, -limit.half_range),
++            limit.old_sine_limits[1].select(old, limit.half_range),
++        ];
+         let min_enabled = ang.simd_le(ang_limits[0]);
+         let max_enabled = ang_limits[1].simd_le(ang);
+ 
+@@ -527,12 +559,17 @@
+         #[cfg(feature = "dim2")]
+         let ang_jac = N::AngVector::one();
+         #[cfg(feature = "dim3")]
+-        let ang_jac = self.basis.column(_limited_axis).into();
++        let ang_jac = self
++            .ang_basis
++            .column(_limited_axis)
++            .select(old, self.basis.column(_limited_axis))
++            .into();
+         let rhs_wo_bias = N::zero();
+         // Like the contact solver, cap the bias so a deep limit violation recovers over a
+         // few steps instead of catapulting the bodies (the erp gain is ~1/dt and the wrapped
+         // angular error can approach π).
+-        let max_bias = N::splat(_params.max_corrective_velocity());
++        let max_bias =
++            N::splat(Real::INFINITY).select(old, N::splat(_params.max_corrective_velocity()));
+         let rhs_bias = (((ang - ang_limits[1]).simd_max(zero)
+             - (ang_limits[0] - ang).simd_max(zero))
+             * erp_inv_dt)
+@@ -844,4 +881,91 @@
+             }
+         }
+     }
++
++    #[test]
++    fn mixed_chart_simd_rows_match_independent_scalar_rows() {
++        use crate::math::{SIMD_WIDTH, SimdPose, SimdReal};
++        use crate::na::SimdValue;
++        let params = IntegrationParameters::default();
++        let charts: [AngularCoordinateChart; SIMD_WIDTH] = core::array::from_fn(|i| {
++            if i % 2 == 0 {
++                AngularCoordinateChart::Modern
++            } else {
++                AngularCoordinateChart::LegacySineHalf
++            }
++        });
++        let frames: [Pose; SIMD_WIDTH] = core::array::from_fn(|i| {
++            Pose::from_rotation(Rotation::from_axis_angle(Vector::X, 1.3 + i as Real * 0.1))
++        });
++        let per_lane = charts.map(|chart| AngularLimitParams::with_chart(-0.4, 0.4, chart));
++        let packed = AngularLimitParams {
++            center: [
++                core::array::from_fn::<_, SIMD_WIDTH, _>(|i| per_lane[i].center[0]).into(),
++                core::array::from_fn::<_, SIMD_WIDTH, _>(|i| per_lane[i].center[1]).into(),
++            ],
++            half_range: core::array::from_fn::<_, SIMD_WIDTH, _>(|i| per_lane[i].half_range).into(),
++            old_sine_limits: [
++                core::array::from_fn::<_, SIMD_WIDTH, _>(|i| per_lane[i].old_sine_limits[0]).into(),
++                core::array::from_fn::<_, SIMD_WIDTH, _>(|i| per_lane[i].old_sine_limits[1]).into(),
++            ],
++            legacy_sine_half: core::array::from_fn::<_, SIMD_WIDTH, _>(|i| {
++                per_lane[i].legacy_sine_half
++            })
++            .into(),
++        };
++        let zero = crate::na::Vector3::repeat(SimdReal::splat(0.0));
++        let wide = JointConstraintHelper::<SimdReal>::new(
++            &SimdPose::from([crate::na::Isometry3::<Real>::identity(); SIMD_WIDTH]),
++            &SimdPose::from(frames.map(|frame| -> crate::na::Isometry3<Real> { frame.into() })),
++            &zero,
++            &zero,
++            0,
++        )
++        .limit_angular(
++            &params,
++            [0; SIMD_WIDTH],
++            &JointSolverBody::invalid(),
++            &JointSolverBody::invalid(),
++            0,
++            packed,
++            WritebackId::Limit(0),
++            SimdReal::splat(1.0),
++            SimdReal::splat(1.0),
++        );
++        for lane in 0..SIMD_WIDTH {
++            let scalar = JointConstraintHelper::<Real>::new(
++                &Pose::IDENTITY,
++                &frames[lane],
++                &Vector::ZERO,
++                &Vector::ZERO,
++                0,
++            )
++            .limit_angular(
++                &params,
++                [0],
++                &JointSolverBody::invalid(),
++                &JointSolverBody::invalid(),
++                0,
++                per_lane[lane],
++                WritebackId::Limit(0),
++                1.0,
++                1.0,
++            );
++            assert!((wide.rhs.extract(lane) - scalar.rhs).abs() < 1e-6);
++            assert_eq!(
++                wide.impulse_bounds[0].extract(lane),
++                scalar.impulse_bounds[0]
++            );
++            assert_eq!(
++                wide.impulse_bounds[1].extract(lane),
++                scalar.impulse_bounds[1]
++            );
++            for axis in 0..3 {
++                assert!((wide.ang_jac1[axis].extract(lane) - scalar.ang_jac1[axis]).abs() < 1e-6);
++            }
++        }
++        // This fixture actually distinguishes the conventions; a broadcast mode
++        // would not accidentally pass the lane/scalar agreement above.
++        assert!((wide.rhs.extract(0) - wide.rhs.extract(1)).abs() > 0.1);
++    }
+ }
+--- a/src/biomechanics/mod.rs
++++ b/src/biomechanics/mod.rs
+@@ -167,6 +167,8 @@
+     .local_anchor1(s[part].anchor - s[parent].position)
+     .local_anchor2(s[part].anchor - s[part].position)
+     .build();
++    j.raw.angular_coordinate_chart =
++        bevy_rapier3d::rapier::dynamics::AngularCoordinateChart::LegacySineHalf;
+     for (i, axis) in AXES.into_iter().enumerate() {
+         if c.hinge && i > 0 {
+             continue;

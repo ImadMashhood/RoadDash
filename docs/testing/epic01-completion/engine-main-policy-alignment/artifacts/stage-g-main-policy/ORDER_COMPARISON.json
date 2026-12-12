@@ -1,0 +1,949 @@
+{
+  "baseline": {
+    "observed900step_peak_f32_matches_G_lab": true,
+    "G_initial_pose_mismatches": [],
+    "all_profiles_actual_orders": {
+      "old": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "collider": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 11
+      },
+      "original_new": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "collider": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 11,
+        "floor_collider_handle": 0
+      },
+      "A": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "collider": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 11,
+        "floor_collider_handle": 0
+      },
+      "B": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "collider": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 11,
+        "floor_collider_handle": 0
+      },
+      "C": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 10
+      },
+      "D": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "E": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "G": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "current_main": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      }
+    },
+    "G_vs_main_initial_numeric_differences": [],
+    "G_vs_main_integration_parameters_equal": true,
+    "G_has_physical_parents": false,
+    "actual_KCC_count": 0
+  },
+  "biomechanical": {
+    "observed900step_peak_f32_matches_G_lab": true,
+    "G_initial_pose_mismatches": [],
+    "all_profiles_actual_orders": {
+      "old": {
+        "actual_orders": {
+          "body": [
+            0,
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "collider": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            0
+          ],
+          "joint": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 1,
+        "floor_collider_handle": 5
+      },
+      "original_new": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            0
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "A": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            0
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "B": {
+        "actual_orders": {
+          "body": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            0
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "C": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "collider": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "D": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "E": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "G": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      },
+      "current_main": {
+        "actual_orders": {
+          "body": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "collider": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "joint": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        "floor_body_handle": 0,
+        "floor_collider_handle": 0
+      }
+    },
+    "G_vs_main_initial_numeric_differences": [],
+    "G_vs_main_integration_parameters_equal": true,
+    "G_has_physical_parents": false,
+    "actual_KCC_count": 0
+  }
+}

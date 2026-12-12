@@ -1,0 +1,38 @@
+{
+  "REVIEW.md": {
+    "sha256": "89de078ebbb4ef1cc8c9207e93d5d91d4688f71a60b61b4418272e5a8d794390",
+    "bytes": 3382
+  },
+  "base.json": {
+    "sha256": "8bc3c502a2ff6f70bed29f4e310a72888164a7d3d46be9b3577cc0e5122050e3",
+    "bytes": 421
+  },
+  "candidate/src/game/driving.rs": {
+    "sha256": "ec6c59a6eefefcc75071467dc47e3298fedc202cf093ed0b440824c4de86307d",
+    "bytes": 84741
+  },
+  "candidate/src/game/oriented_escape.rs": {
+    "sha256": "2bd0bcd97271cb49942ff4ea0ee867d7d0c21a982e4fc54ecf8f03810e5a1a82",
+    "bytes": 25461
+  },
+  "candidate-source.tar.gz": {
+    "sha256": "2604595c9550368f3de7388c4b241f836a3b9864bd7ab1570034db92c18e559f",
+    "bytes": 23451
+  },
+  "parameters.rs": {
+    "sha256": "add04da51ce3a32e420900270677d5e1f609bb75a21c7629191d53e383645d60",
+    "bytes": 2496
+  },
+  "private.patch": {
+    "sha256": "05a0a7e2b08c48a3e862c350fed8d4c6df360ff50261450c1cadc370fd9d17c9",
+    "bytes": 12387
+  },
+  "scope.json": {
+    "sha256": "c68803f1aedea5135a7caad209985a40663a182681b013a3981663cf8c653534",
+    "bytes": 856
+  },
+  "tests.rs": {
+    "sha256": "e3fb94fbc272645ee2c16a6e3c37beb6cbd0a42a5439f283b1e9f584141bc1a3",
+    "bytes": 5509
+  }
+}

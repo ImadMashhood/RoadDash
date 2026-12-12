@@ -1,0 +1,7 @@
+
+running 1 test
+STATIC_PARITY bit-identical rotations=240/240
+test world_gen::metropolis::geometry::tests::standalone_static_chunks_keep_contact_ccd_and_support_trajectories ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 606 filtered out; finished in 0.29s
+

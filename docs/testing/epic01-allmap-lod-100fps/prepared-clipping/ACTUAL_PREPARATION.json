@@ -1,0 +1,14 @@
+{
+  "status": "SOURCE_ONLY_NO_COMPILER_NO_TARGET_COPY",
+  "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/actual-source",
+  "source_input_count": 381,
+  "StageCsource_and_target_untouched": true,
+  "source_pins_sha256": "8b11ab78cfa23897041ae28aae66c7f6a9a7768d861cb1f708762192d650955d",
+  "seam": "existingtestonlyPreparedGroundinjection; counternamesnowclipped_queries/side_tests, no originalfallbackclaim",
+  "Core_production_sources_unchanged": true,
+  "production_original_kernel_call_preserved": true,
+  "copied_reviewed_source_pins": {
+    "foot_support.rs": "c987734f5c5d027edef6b7c54826bae7816320ef6504315f42bc9c09367bb1b4",
+    "prepared_differential.rs": "833d081985720ab360d636a0ff1a21ce2107e293fa8dd234c13dc138b027cacc"
+  }
+}

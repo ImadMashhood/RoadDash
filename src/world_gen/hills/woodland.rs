@@ -43,6 +43,7 @@ fn noise(seed: u32) -> f32 {
 pub(super) struct TreeSpacing {
     occupied: HashMap<IVec2, Vec<(Vec2, f32)>>,
     individual_meshes: HashMap<(&'static str, usize), Handle<Mesh>>,
+    authored_far_meshes: HashMap<&'static str, Handle<Mesh>>,
 }
 
 impl TreeSpacing {
@@ -343,7 +344,7 @@ pub(super) fn single_tree_lods(
     for (tier, (start_margin, end_margin)) in [
         (0. ..0., 27. ..35.),
         (27. ..35., 70. ..85.),
-        (70. ..85., 420. ..480.),
+        (70. ..85., 1250. ..1550.),
     ]
     .into_iter()
     .enumerate()
@@ -376,6 +377,67 @@ pub(super) fn single_tree_lods(
             .id();
         commands.entity(parent).add_child(child);
     }
+}
+
+/// The authored roadside scenes retain their original near and middle detail.
+/// Their last range fades into this resident, source-derived crown rather than
+/// disappearing at the generic small-prop distance.
+pub(super) fn authored_tree_range() -> VisibilityRange {
+    VisibilityRange {
+        start_margin: 0. ..0.,
+        end_margin: 420. ..480.,
+        use_aabb: false,
+    }
+}
+
+/// Convert the baked base-normalized tree back into the original GLB's local
+/// coordinate system. Sharing its fitted transform also shares the exact LOD
+/// origin; merely scaling the normalized proxy would give the two fades
+/// different distances for trees with an off-centre source pivot.
+fn authored_far_model(prop: &rr_content::props::Prop, family: &str) -> Model {
+    let template = &tree_lods::named(family)[2];
+    let size = Vec3::from_array(prop.size);
+    let center = Vec3::from_array(prop.center) - Vec3::Y * size.y * 0.5;
+    let mut model = Model::default();
+    model.append(
+        &template.positions,
+        &template.colors,
+        &template.triangles,
+        Transform::from_translation(center).with_scale(size),
+    );
+    model
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) fn authored_tree_far_lod(
+    commands: &mut Commands,
+    meshes: &mut Assets<Mesh>,
+    material: &Handle<StandardMaterial>,
+    spacing: &mut TreeSpacing,
+    parent: Entity,
+    prop: &rr_content::props::Prop,
+    family: &'static str,
+    transform: Transform,
+) {
+    let mesh = spacing
+        .authored_far_meshes
+        .entry(family)
+        .or_insert_with(|| meshes.add(authored_far_model(prop, family).mesh()));
+    let child = commands
+        .spawn((
+            Name::new(format!("Hills resident far tree {family}")),
+            Mesh3d(mesh.clone()),
+            MeshMaterial3d(material.clone()),
+            transform,
+            NotShadowCaster,
+            VisibilityRange {
+                start_margin: authored_tree_range().end_margin,
+                end_margin: 1250. ..1550.,
+                use_aabb: false,
+            },
+        ))
+        .id();
+    commands.entity(parent).add_child(child);
 }
 
 pub(super) fn spawn(
@@ -501,6 +563,55 @@ pub(super) fn spawn(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn authored_far_trees_share_the_near_origin_and_grounded_fit_for_every_family() {
+        let catalog = rr_content::props::Catalog::from_json(crate::props::JSON).unwrap();
+        for family in tree_lods::CONIFERS
+            .into_iter()
+            .chain(tree_lods::BROADLEAVES)
+        {
+            let prop = catalog.records.iter().find(|p| p.name == family).unwrap();
+            let template = &tree_lods::named(family)[2];
+            let model = authored_far_model(prop, family);
+            assert_eq!(model.positions().len(), template.positions.len());
+            assert!(template.triangles.len() < tree_lods::named(family)[0].triangles.len());
+            let base = Vec3::new(3.1, -0.12, -7.9);
+            let rotation = Quat::from_euler(EulerRot::YXZ, 1.2, 0.03, -0.05);
+            let size = Vec3::new(6., 9.7, 6.);
+            let transform = crate::props::PropArt::fitted_transform(prop, base, rotation, size);
+            for (&position, &normalized) in model.positions().iter().zip(&template.positions) {
+                let actual = transform.transform_point(position);
+                let expected = base + rotation * (Vec3::from_array(normalized) * size);
+                assert!(
+                    actual.abs_diff_eq(expected, 0.00001),
+                    "{family}: {actual} != {expected}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn authored_tree_far_transition_has_no_distance_gap_or_double_full_coverage() {
+        let near = authored_tree_range();
+        let far = VisibilityRange {
+            start_margin: near.end_margin.clone(),
+            end_margin: 1250. ..1550.,
+            use_aabb: false,
+        };
+        assert!(!near.use_aabb && !far.use_aabb);
+        for distance in (0..15500).map(|i| i as f32 / 10.) {
+            assert!(near.is_visible_at_all(distance) || far.is_visible_at_all(distance));
+            if (420. ..=480.).contains(&distance) {
+                let outgoing = ((480. - distance) / 60.).clamp(0., 1.);
+                let incoming = ((distance - 420.) / 60.).clamp(0., 1.);
+                assert!((incoming + outgoing - 1.).abs() < f32::EPSILON * 2.);
+            }
+        }
+        assert!(far.is_visible_at_all(1000.));
+        assert!(far.is_culled(1550.));
+    }
+
     #[test]
     fn backdrop_places_thousands_of_grounded_trees_with_bounded_geometry() {
         let track = Track::hills().unwrap();

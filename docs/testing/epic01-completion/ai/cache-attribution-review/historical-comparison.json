@@ -1,0 +1,55 @@
+{
+  "historical_on_off": {
+    "common_rows_all": 300,
+    "common_rows_5to50": 225,
+    "first_observed": {
+      "frame": 1080,
+      "id": 1,
+      "elapsed": 14.9832763671875,
+      "differences": {
+        "progress": [
+          489.6119079589844,
+          489.61187744140625
+        ],
+        "lane": [
+          0.09774564206600189,
+          0.09785561263561249
+        ],
+        "speed": [
+          47.473243713378906,
+          47.47319412231445
+        ],
+        "plan": [
+          {
+            "avoiding": true,
+            "lane": 0.09899116307497025,
+            "speed": 54.10447311401367
+          },
+          {
+            "avoiding": true,
+            "lane": 0.0991431325674057,
+            "speed": 54.10447311401367
+          }
+        ]
+      }
+    },
+    "absolute_first_racing_tick_mod6": "NOT RECORDED: no authority_digest/clock field in these historical reports",
+    "binary_hashes": [
+      "03bb0bec36416343cac1719e3230b17304010812e7b0011b5ddbb61325f791b5",
+      "03bb0bec36416343cac1719e3230b17304010812e7b0011b5ddbb61325f791b5"
+    ]
+  },
+  "same_mode_repeat": {
+    "common_rows_all": 300,
+    "common_rows_5to50": 225,
+    "first_observed": null,
+    "absolute_first_racing_tick_mod6": "NOT RECORDED: no authority_digest/clock field in these historical reports",
+    "binary_hashes": [
+      "03bb0bec36416343cac1719e3230b17304010812e7b0011b5ddbb61325f791b5",
+      "03bb0bec36416343cac1719e3230b17304010812e7b0011b5ddbb61325f791b5"
+    ]
+  },
+  "22311_is_separate_ordinary_no_attack_race": true,
+  "fresh24000_pair": "UNRUN percurrentdocs; noauthoritymismatchreceipt located",
+  "source_proof_limits": "sampled PostUpdate records every180frames, not first fixed-tick/field cause; no new codebug proven"
+}

@@ -1,0 +1,229 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/revision03-preserved/src/game/driving.rs	1969-12-31 18:00:00.000000000 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/source/src/game/driving.rs	2026-12-04 09:33:57.259573216 -0600
+@@ -1803,13 +1803,60 @@
+                     }
+                 }
+             }
+-            transform.translation = destination;
+-            transform.rotation =
++            let mut final_rotation =
+                 q * Quat::from_rotation_y(rr_core::reverse::assisted_heading(
+                     r.drive_intent.steer,
+                     r.speed,
+                 )) * Quat::from_rotation_z(r.lean.clamp(-0.6, 0.6))
+                     * Quat::from_rotation_x(-r.hop_velocity * 0.025);
++            // PRIVATE candidate: existing low-prop classification above already
++            // owns newly queued hops. Downed/soft contact retains its original path.
++            if !dynamic
++                && active
++                && suspended_bridge_pose.is_none()
++                && recovery.stage == RecoveryStage::Riding
++                && r.hop_height == 0.
++                && r.hop_velocity == 0.
++                && let (Ok(ctx), Ok(shape)) = (context.single(), shapes.get(entity))
++            {
++                let is_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| {
++                    let _ = c;
++                    ground.contains(e)
++                };
++                let legacy_soft = |e| soft_targets.contains(entity, e);
++                let legacy = Transform {
++                    translation: destination,
++                    rotation: final_rotation,
++                    ..*transform
++                };
++                match assisted_local_ground_step(
++                    &ctx,
++                    entity,
++                    *transform,
++                    legacy,
++                    shape,
++                    &is_ground,
++                    &legacy_soft,
++                ) {
++                    LocalGroundStep::Existing => {}
++                    LocalGroundStep::Supported(pose) => {
++                        destination = pose.translation;
++                        final_rotation = pose.rotation;
++                        r.motion_velocity = (destination - transform.translation) / dt;
++                    }
++                    LocalGroundStep::Blocked => {
++                        destination = transform.translation;
++                        final_rotation = transform.rotation;
++                        let (progress, lane, _) =
++                            track.project_route(r.route, destination, r.progress);
++                        r.progress = progress;
++                        r.lane = lane;
++                        r.motion_velocity = Vec3::ZERO;
++                    }
++                }
++            }
++            transform.translation = destination;
++            transform.rotation = final_rotation;
+         }
+     }
+     frame.crossings = crossings;
+@@ -1824,3 +1871,163 @@
+         metrics.ai_work.merge(work.finish(drive_started));
+     }
+ }
++
++// PRIVATE candidate: novel actual-Ground adjustment only, not ordinary contact policy.
++#[derive(Clone, Copy)]
++enum LocalGroundStep {
++    Existing,
++    Supported(Transform),
++    Blocked,
++}
++fn support_pose_overlap(
++    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
++    owner: Entity,
++    pose: Transform,
++    shape: &Collider,
++) -> bool {
++    let mut blocked = false;
++    ctx.intersect_shape(
++        pose.translation,
++        pose.rotation,
++        shape.raw.as_ref(),
++        QueryFilter::default()
++            .exclude_rigid_body(owner)
++            .exclude_sensors(),
++        |_, _| {
++            blocked = true;
++            false
++        },
++    );
++    blocked
++}
++fn support_motion_hit(
++    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
++    owner: Entity,
++    from: Transform,
++    to: Transform,
++    shape: &Collider,
++    filter: QueryFilter<'_>,
++) -> Option<Entity> {
++    if from.rotation == to.rotation {
++        let delta = to.translation - from.translation;
++        if delta == Vec3::ZERO {
++            return None;
++        }
++        ctx.cast_shape(
++            from.translation,
++            from.rotation,
++            delta,
++            shape.raw.as_ref(),
++            ShapeCastOptions {
++                max_time_of_impact: 1.,
++                target_distance: 0.,
++                stop_at_penetration: true,
++                ..default()
++            },
++            filter,
++        )
++        .map(|v| v.0)
++    } else {
++        let mut relative = to.rotation * from.rotation.inverse();
++        if relative.w < 0. {
++            relative = -relative;
++        }
++        let motion = bevy_rapier3d::geometry::NonlinearMotion {
++            translation: from.translation,
++            rotation: from.rotation,
++            local_center: Vec3::ZERO,
++            linear_velocity: to.translation - from.translation,
++            angular_velocity: relative.to_scaled_axis(),
++        };
++        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter)
++            .map(|v| v.0)
++    }
++}
++fn assisted_local_ground_step(
++    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
++    owner: Entity,
++    from: Transform,
++    legacy: Transform,
++    shape: &Collider,
++    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
++    legacy_soft: &impl Fn(Entity) -> bool,
++) -> LocalGroundStep {
++    let all = QueryFilter::default()
++        .exclude_rigid_body(owner)
++        .exclude_sensors();
++    // Current body must already be legitimately clear. No deep-interlock rescue.
++    if support_pose_overlap(ctx, owner, from, shape) {
++        return LocalGroundStep::Existing;
++    }
++    // Preserve the existing intentional-contact path before a new guard can hold
++    // it. This is the unchanged soft-target classification, NOT a floor provider
++    // or an entity exclusion from the actual support-adjustment safety queries.
++    let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
++    if support_motion_hit(ctx, owner, from, legacy, shape, all.predicate(&not_ground))
++        .is_some_and(legacy_soft)
++    {
++        return LocalGroundStep::Existing;
++    }
++    let support = |pose: Transform| -> Option<f64> {
++        let start = pose.translation + Vec3::Y * 0.7;
++        let (_, hit) = ctx.cast_shape(
++            start,
++            pose.rotation,
++            Vec3::NEG_Y,
++            shape.raw.as_ref(),
++            ShapeCastOptions {
++                max_time_of_impact: 1.2,
++                target_distance: 0.,
++                stop_at_penetration: true,
++                ..default()
++            },
++            all.predicate(ground),
++        )?;
++        let details = hit.details?;
++        if hit.status != bevy_rapier3d::parry::query::ShapeCastStatus::Converged
++            || !hit.time_of_impact.is_finite()
++            || hit.time_of_impact < 0.
++            || hit.time_of_impact > 1.2
++            || (pose.rotation * Vec3::Y).dot(details.normal1) < 0.2
++        {
++            return None;
++        }
++        Some(f64::from(start.y) - f64::from(hit.time_of_impact))
++    };
++    let Some(current_support) = support(from) else {
++        return LocalGroundStep::Existing;
++    };
++    let Some(clearance) =
++        rr_core::contact::assisted_existing_clearance(from.translation.y, current_support)
++    else {
++        return LocalGroundStep::Existing;
++    };
++    let probe = Transform {
++        translation: legacy.translation.with_y(from.translation.y),
++        ..legacy
++    };
++    let Some(next_support) = support(probe) else {
++        return LocalGroundStep::Blocked;
++    };
++    let Some(height) = rr_core::contact::assisted_local_supported_height(
++        from.translation.y,
++        clearance,
++        next_support,
++    ) else {
++        return LocalGroundStep::Blocked;
++    };
++    // An unchanged existing floor result stays on the original contact path.
++    if height == legacy.translation.y {
++        return LocalGroundStep::Existing;
++    }
++    let candidate = Transform {
++        translation: legacy.translation.with_y(height),
++        ..legacy
++    };
++    if support_pose_overlap(ctx, owner, candidate, shape)
++        || support_motion_hit(ctx, owner, from, candidate, shape, all).is_some()
++    {
++        return LocalGroundStep::Blocked;
++    }
++    LocalGroundStep::Supported(candidate)
++}

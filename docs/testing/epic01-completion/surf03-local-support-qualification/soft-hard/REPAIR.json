@@ -1,0 +1,8 @@
+{
+  "first_compile": "test-only callback false; returns unit instead bool, no cases ran",
+  "repair": "remove only return semicolon",
+  "before_run_diagnostics": "fixture-only signed contact against actual hard collider at prediction0; not used to admit/mutate any result",
+  "semantic_runtime_delta": false,
+  "second_compile": "diagnostic used wrong public context field collider_set; corrected to installed ctx.colliders; no cases ran",
+  "third_compile": "compilePASS/UNRUN; signed-contact diagnostic omitted from result tuple. Return third tuple field, no query/predicate change"
+}

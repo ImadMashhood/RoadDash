@@ -1,0 +1,1108 @@
+--- a/vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs
+@@ -1068,6 +1068,17 @@
+     }
+ }
+ 
++/// per-body opt-in buffer certificate; hard/soft flags unchanged.
++#[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum CcdCompatibility {
++    /// Current algorithm and eligibility, unchanged.
++    #[default]
++    Modern,
++    /// Private checked static-cuboid whole-sweep separation certificate.
++    CertifiedBufferSeparation,
++}
++
+ #[cfg_attr(feature = "serde-serialize", derive(Serialize, Deserialize))]
+ #[derive(Clone, Debug, Copy, PartialEq)]
+ /// Information used for Continuous-Collision-Detection.
+@@ -1085,6 +1096,9 @@
+     /// Fast dynamic bodies always sweep *fixed* colliders; `true` upgrades this body to also
+     /// sweep kinematic and dynamic bodies.
+     pub ccd_enabled: bool,
++    /// per-body buffer-certificate policy.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub compatibility: CcdCompatibility,
+     /// The soft-CCD prediction distance for this rigid-body.
+     pub soft_ccd_prediction: Real,
+     /// Allow this body to exceed the angular speed cap.
+@@ -1100,6 +1114,7 @@
+             ccd_thickness: Real::MAX,
+             ccd_active: false,
+             ccd_enabled: false,
++            compatibility: CcdCompatibility::Modern,
+             soft_ccd_prediction: 0.0,
+             allow_fast_rotation: false,
+         }
+--- a/vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs
+@@ -12,7 +12,7 @@
+ use crate::geometry::{
+     ColliderHandle, ColliderMassProps, ColliderParent, ColliderPosition, ColliderSet, ColliderShape,
+ };
+-use crate::math::{AngVector, Pose, Real, Rotation, Vector, rotation_from_angle};
++use crate::math::{rotation_from_angle, AngVector, Pose, Real, Rotation, Vector};
+ use crate::utils::CrossProduct;
+ 
+ #[cfg(feature = "dim2")]
+@@ -595,6 +595,15 @@
+     /// sweeps another bullet, so two bullets can still tunnel through each other.
+     pub fn enable_ccd(&mut self, enabled: bool) {
+         self.ccd.ccd_enabled = enabled;
++    }
++
++    /// Returns the per-body buffer-certificate policy, independent of CCD tier flags.
++    pub fn ccd_compatibility(&self) -> crate::dynamics::CcdCompatibility {
++        self.ccd.compatibility
++    }
++    /// buffer-certificate policy; does not enable/disable any CCD tier.
++    pub fn set_ccd_compatibility(&mut self, mode: crate::dynamics::CcdCompatibility) {
++        self.ccd.compatibility = mode;
+     }
+ 
+     /// Checks if full ("bullet") CCD is enabled: whether this body sweeps against all bodies
+@@ -1661,6 +1670,9 @@
+     /// built. Fast dynamic bodies always sweep fixed colliders; this also sweeps kinematic and
+     /// dynamic bodies. CCD prevents tunneling but may allow limited interpenetration of colliders.
+     pub ccd_enabled: bool,
++    /// per-body buffer-certificate policy.
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub ccd_compatibility: crate::dynamics::CcdCompatibility,
+     /// The maximum prediction distance Soft Continuous Collision-Detection.
+     ///
+     /// When set to 0, soft CCD is disabled. Soft-CCD helps prevent tunneling especially of
+@@ -1722,6 +1734,7 @@
+             can_sleep: true,
+             sleeping: false,
+             ccd_enabled: false,
++            ccd_compatibility: crate::dynamics::CcdCompatibility::Modern,
+             soft_ccd_prediction: 0.0,
+             allow_fast_rotation: false,
+             dominance_group: 0,
+@@ -2059,6 +2072,12 @@
+         self
+     }
+ 
++    /// Selects the per-body buffer-certificate policy without enabling a CCD tier.
++    pub fn ccd_compatibility(mut self, mode: crate::dynamics::CcdCompatibility) -> Self {
++        self.ccd_compatibility = mode;
++        self
++    }
++
+     /// Enables full ("bullet") Continuous Collision Detection: fast dynamic bodies already sweep
+     /// **fixed** colliders automatically; this upgrades the body to also sweep **kinematic and
+     /// dynamic** bodies at extra cost — for projectiles and fast small
+@@ -2156,6 +2175,7 @@
+         rb.dominance = RigidBodyDominance(self.dominance_group);
+         rb.enabled = self.enabled;
+         rb.enable_ccd(self.ccd_enabled);
++        rb.ccd.compatibility = self.ccd_compatibility;
+         rb.set_soft_ccd_prediction(self.soft_ccd_prediction);
+         rb.set_allow_fast_rotation(self.allow_fast_rotation);
+ 
+--- a/vendor/rapier3d-0.36.1/src/dynamics/mod.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/mod.rs
+@@ -9,7 +9,7 @@
+ #[cfg(feature = "alloc")]
+ pub use self::island_manager::IslandManager;
+ #[cfg(feature = "alloc")]
+-pub(crate) use self::island_manager::{INVALID_ISLAND, ImpulseJointIslandEvent, PersistentIslands};
++pub(crate) use self::island_manager::{ImpulseJointIslandEvent, PersistentIslands, INVALID_ISLAND};
+ 
+ #[cfg(feature = "alloc")]
+ pub(crate) use self::joint::JointGraphEdge;
+@@ -53,3 +53,14 @@
+ mod rigid_body_set;
+ #[cfg(feature = "alloc")]
+ mod soft_body;
++
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++pub use self::ccd::private_buffer_certificate_coverage;
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs
+@@ -3,3 +3,25 @@
+ 
+ mod ccd_solver;
+ mod sweeps;
++
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++mod band_certificate;
++
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++pub use sweeps::private_buffer_certificate_coverage;
+--- a/vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs
+@@ -569,11 +569,19 @@
+ ///
+ /// It is a generally cheaper variant of regular CCD (that can be enabled with
+ /// [`Ccd`]) since it relies on predictive constraints instead of shape-cast and substeps.
++#[cfg_attr(
++    feature = "serde-serialize",
++    derive(serde::Serialize, serde::Deserialize)
++)]
+ #[derive(Copy, Clone, Debug, Default, PartialEq, Component, Reflect)]
+ #[reflect(Component, Default, PartialEq)]
+ pub struct SoftCcd {
+-    /// The soft CCD prediction distance.
++    /// The soft CCD prediction distance, unchanged by compatibility selection.
+     pub prediction: f32,
++    /// independent algorithm policy; does not enable hard CCD or alter prediction.
++    #[reflect(default)]
++    #[cfg_attr(feature = "serde-serialize", serde(default))]
++    pub compatibility: CcdCompatibility,
+ }
+ 
+ /// The dominance groups of a [`RigidBody`].
+@@ -753,3 +761,36 @@
+         Self::enabled()
+     }
+ }
++
++/// typed policy value; carried on existing SoftCcd, not a new component.
++#[derive(Reflect, Clone, Copy, Debug, Default, PartialEq, Eq)]
++#[cfg_attr(
++    feature = "serde-serialize",
++    derive(serde::Serialize, serde::Deserialize)
++)]
++pub enum CcdCompatibility {
++    /// Current backend algorithm.
++    #[default]
++    Modern,
++    /// Private checked buffer-only solid-hit certificate.
++    CertifiedBufferSeparation,
++}
++impl From<CcdCompatibility> for rapier::dynamics::CcdCompatibility {
++    fn from(value: CcdCompatibility) -> Self {
++        match value {
++            CcdCompatibility::Modern => Self::Modern,
++            CcdCompatibility::CertifiedBufferSeparation => Self::CertifiedBufferSeparation,
++        }
++    }
++}
++
++impl From<rapier::dynamics::CcdCompatibility> for CcdCompatibility {
++    fn from(value: rapier::dynamics::CcdCompatibility) -> Self {
++        match value {
++            rapier::dynamics::CcdCompatibility::Modern => Self::Modern,
++            rapier::dynamics::CcdCompatibility::CertifiedBufferSeparation => {
++                Self::CertifiedBufferSeparation
++            }
++        }
++    }
++}
+--- a/vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs
+@@ -51,6 +51,7 @@
+         },
+         SoftCcd {
+             prediction: rb.soft_ccd_prediction(),
++            compatibility: rb.ccd_compatibility().into(),
+         },
+         Dominance::group(rb.dominance_group()),
+         Sleeping {
+--- /dev/null
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs
+@@ -0,0 +1,555 @@
++//! Conservative whole-sweep certificate for supported solid CCD buffer hits.
++//! Ideal Bernstein positivity is followed by outward-rounded native-operation intervals;
++//! uncertainty retains the original hit. Geometry and backend bindings are checked by the caller.
++#[derive(Clone, Copy, Debug)]
++struct I {
++    lo: f64,
++    hi: f64,
++}
++type P = [I; 4];
++impl I {
++    fn point(x: f32) -> Self {
++        Self {
++            lo: x as f64,
++            hi: x as f64,
++        }
++    }
++    fn hull(self, b: Self) -> Self {
++        Self {
++            lo: self.lo.min(b.lo),
++            hi: self.hi.max(b.hi),
++        }
++    }
++    // One outward f32 neighbour absorbs f64 operation error AND conversion rounding.
++    // Nonfinite range => fail closed; zero/subnormal ranges include flushed zero.
++    fn out(lo: f64, hi: f64) -> Option<Self> {
++        if !lo.is_finite() || !hi.is_finite() || lo > hi {
++            return None;
++        }
++        let l = (lo as f32).next_down();
++        let h = (hi as f32).next_up();
++        if !l.is_finite() || !h.is_finite() {
++            return None;
++        }
++        let mut r = Self {
++            lo: l as f64,
++            hi: h as f64,
++        };
++        let m = f32::MIN_POSITIVE as f64;
++        if r.lo < m && r.hi > -m {
++            r.lo = r.lo.min(0.);
++            r.hi = r.hi.max(0.);
++        }
++        Some(r)
++    }
++    fn add(self, b: Self) -> Option<Self> {
++        Self::out(self.lo + b.lo, self.hi + b.hi)
++    }
++    fn neg(self) -> Self {
++        Self {
++            lo: -self.hi,
++            hi: -self.lo,
++        }
++    }
++    fn sub(self, b: Self) -> Option<Self> {
++        self.add(b.neg())
++    }
++    fn mul(self, b: Self) -> Option<Self> {
++        let a = [
++            self.lo * b.lo,
++            self.lo * b.hi,
++            self.hi * b.lo,
++            self.hi * b.hi,
++        ];
++        Self::out(
++            a.iter().copied().fold(f64::INFINITY, f64::min),
++            a.iter().copied().fold(f64::NEG_INFINITY, f64::max),
++        )
++    }
++    fn div(self, b: Self) -> Option<Self> {
++        if b.lo <= 0. && b.hi >= 0. {
++            return None;
++        }
++        let a = [
++            self.lo / b.lo,
++            self.lo / b.hi,
++            self.hi / b.lo,
++            self.hi / b.hi,
++        ];
++        Self::out(
++            a.iter().copied().fold(f64::INFINITY, f64::min),
++            a.iter().copied().fold(f64::NEG_INFINITY, f64::max),
++        )
++    }
++    fn sqrt(self) -> Option<Self> {
++        if self.lo < 0. {
++            None
++        } else {
++            Self::out(self.lo.sqrt(), self.hi.sqrt())
++        }
++    }
++}
++fn z() -> I {
++    I::point(0.)
++}
++fn one() -> I {
++    I::point(1.)
++}
++fn sum3(a: I, b: I, c: I) -> Option<I> {
++    Some(
++        a.add(b)?
++            .add(c)?
++            .hull(a.add(b.add(c)?)?)
++            .hull(a.add(c)?.add(b)?),
++    )
++}
++fn dot3(a: [I; 3], b: [I; 3]) -> Option<I> {
++    sum3(a[0].mul(b[0])?, a[1].mul(b[1])?, a[2].mul(b[2])?)
++}
++fn dot4pair(a: [I; 4], b: [I; 4]) -> Option<I> {
++    let v = [
++        a[0].mul(b[0])?,
++        a[1].mul(b[1])?,
++        a[2].mul(b[2])?,
++        a[3].mul(b[3])?,
++    ];
++    v[0].add(v[2])?.add(v[1].add(v[3])?)
++}
++fn dot4(a: [I; 4]) -> Option<I> {
++    let v = [
++        a[0].mul(a[0])?,
++        a[1].mul(a[1])?,
++        a[2].mul(a[2])?,
++        a[3].mul(a[3])?,
++    ];
++    // Audited SSE2 grouping (x+z)+(y+w), plus scalar grouping.
++    Some(
++        v[0].add(v[2])?
++            .add(v[1].add(v[3])?)?
++            .hull(v[0].add(v[1])?.add(v[2])?.add(v[3])?),
++    )
++}
++fn rotate(q: [I; 4], v: [I; 3]) -> Option<[I; 3]> {
++    let b = [q[0], q[1], q[2]];
++    let two = I::point(2.);
++    let scale = q[3].mul(q[3])?.sub(dot3(b, b)?)?;
++    let d = dot3(v, b)?.mul(two)?;
++    let w = q[3].mul(two)?;
++    let cross = [
++        b[1].mul(v[2])?.sub(b[2].mul(v[1])?)?,
++        b[2].mul(v[0])?.sub(b[0].mul(v[2])?)?,
++        b[0].mul(v[1])?.sub(b[1].mul(v[0])?)?,
++    ];
++    let mut r = [z(); 3];
++    for j in 0..3 {
++        r[j] = v[j].mul(scale)?.add(b[j].mul(d)?)?.add(cross[j].mul(w)?)?;
++    }
++    Some(r)
++}
++#[derive(Clone, Copy)]
++pub(super) struct Input {
++    pub c1: [f32; 3],
++    pub c2: [f32; 3],
++    pub q1: [f32; 4],
++    pub q2: [f32; 4],
++    pub moving_half: [f32; 3],
++    pub fixed_center: [f32; 3],
++    pub fixed_half: [f32; 3],
++    pub incoming_fraction: f32,
++}
++fn pose_corner(i: &Input, v: [I; 3], t: I, final_pose: bool) -> Option<[I; 3]> {
++    let mut q = i.q1.map(I::point);
++    if final_pose {
++        q = i.q2.map(I::point);
++    } else {
++        // The sign branch must match actual native dot, not an ideal dot guess.
++        let dot = dot4pair(i.q1.map(I::point), i.q2.map(I::point))?;
++        if dot.lo < 0. && dot.hi >= 0. {
++            return None;
++        }
++        if dot.hi < 0. {
++            q = q.map(I::neg);
++        }
++        let s = one().sub(t)?;
++        for j in 0..4 {
++            q[j] = q[j].mul(s)?.add(I::point(i.q2[j]).mul(t)?)?;
++        }
++        let len = dot4(q)?.sqrt()?;
++        for x in &mut q {
++            *x = x.div(len)?;
++        }
++    }
++    // Sweep::transform_at has an explicit local-center subtraction even at zero.
++    let shift = rotate(q, [z(); 3])?;
++    let r = rotate(q, v)?;
++    let mut p = [z(); 3];
++    for j in 0..3 {
++        let c = if final_pose {
++            I::point(i.c2[j])
++        } else {
++            I::point(i.c1[j])
++                .mul(one().sub(t)?)?
++                .add(I::point(i.c2[j]).mul(t)?)?
++        };
++        p[j] = c.sub(shift[j])?.add(r[j])?;
++    }
++    Some(p)
++}
++// Polynomial operations use outward intervals too; they enclose IDEAL coefficients.
++fn padd(a: P, b: P) -> Option<P> {
++    let mut r = [z(); 4];
++    for j in 0..4 {
++        r[j] = a[j].add(b[j])?;
++    }
++    Some(r)
++}
++fn pneg(a: P) -> P {
++    a.map(I::neg)
++}
++fn pmul(a: P, b: P) -> Option<P> {
++    let mut r = [z(); 4];
++    for j in 0..4 {
++        for k in 0..4 - j {
++            r[j + k] = r[j + k].add(a[j].mul(b[k])?)?;
++        }
++    }
++    Some(r)
++}
++fn pscale(a: P, b: I) -> Option<P> {
++    let mut r = a;
++    for x in &mut r {
++        *x = x.mul(b)?;
++    }
++    Some(r)
++}
++fn bernstein_positive(
++    i: &Input,
++    corner: [f32; 3],
++    axis: usize,
++    side: f32,
++    plane: I,
++) -> Option<bool> {
++    let mut q1 = i.q1;
++    let dot = dot4pair(q1.map(I::point), i.q2.map(I::point))?;
++    if dot.lo < 0. && dot.hi >= 0. {
++        return None;
++    }
++    if dot.hi < 0. {
++        q1 = q1.map(|v| -v);
++    }
++    let mut q = [[z(); 4]; 4];
++    for j in 0..4 {
++        q[j][0] = I::point(q1[j]);
++        q[j][1] = I::point(i.q2[j]).sub(q[j][0])?;
++    }
++    let mut d = [z(); 4];
++    for x in q {
++        d = padd(d, pmul(x, x)?)?;
++    }
++    let mut b2 = [z(); 4];
++    for x in &q[..3] {
++        b2 = padd(b2, pmul(*x, *x)?)?;
++    }
++    let mut vd = [z(); 4];
++    for j in 0..3 {
++        vd = padd(vd, pscale(q[j], I::point(corner[j]))?)?;
++    }
++    let (j, k) = match axis {
++        0 => (1, 2),
++        1 => (2, 0),
++        _ => (0, 1),
++    };
++    let cross = padd(
++        pscale(q[j], I::point(corner[k]))?,
++        pneg(pscale(q[k], I::point(corner[j]))?),
++    )?;
++    let rot = padd(
++        padd(
++            pscale(padd(pmul(q[3], q[3])?, pneg(b2))?, I::point(corner[axis]))?,
++            pscale(pmul(q[axis], vd)?, I::point(2.))?,
++        )?,
++        pscale(pmul(cross, q[3])?, I::point(2.))?,
++    )?;
++    let c = [
++        I::point(i.c1[axis]).sub(plane)?,
++        I::point(i.c2[axis]).sub(I::point(i.c1[axis]))?,
++        z(),
++        z(),
++    ];
++    let p = pscale(padd(pmul(c, d)?, rot)?, I::point(side))?;
++    // Change variable t=incoming_fraction*u; power -> degree-three Bernstein.
++    let mut a = p;
++    let mut power = one();
++    for j in 0..4 {
++        a[j] = a[j].mul(power)?;
++        power = power.mul(I::point(i.incoming_fraction))?;
++    }
++    let third = I::point(1.).div(I::point(3.))?;
++    let coeff = [
++        a[0],
++        a[0].add(a[1].mul(third)?)?,
++        a[0].add(a[1].mul(I::point(2.))?.mul(third)?)?
++            .add(a[2].mul(third)?)?,
++        a[0].add(a[1])?.add(a[2])?.add(a[3])?,
++    ];
++    let good = coeff.iter().all(|v| v.lo > 0.);
++    Some(good)
++}
++// Algorithm resource limits only. Unknown preserves Modern; no geometric tolerance.
++const MAX_NODES_PER_CORNER: usize = 16_384;
++const MAX_DYADIC_DEPTH: u32 = 24;
++fn native_adaptive(
++    i: &Input,
++    corner: [I; 3],
++    axis: usize,
++    side: f32,
++    plane: I,
++    t: I,
++    depth: u32,
++    nodes: &mut usize,
++    max_depth: &mut u32,
++    lower: &mut f64,
++) -> bool {
++    if *nodes >= MAX_NODES_PER_CORNER {
++        return false;
++    }
++    *nodes += 1;
++    *max_depth = (*max_depth).max(depth);
++    if let Some(distance) = pose_corner(i, corner, t, false)
++        .and_then(|p| p[axis].sub(plane))
++        .and_then(|p| p.mul(I::point(side)))
++    {
++        if distance.lo > 0. {
++            *lower = (*lower).min(distance.lo);
++            return true;
++        }
++        // A wholly nonpositive range is a definite veto for this plane.
++        if distance.hi <= 0. {
++            return false;
++        }
++    }
++    if depth >= MAX_DYADIC_DEPTH {
++        return false;
++    }
++    let mid = (t.lo + t.hi) * 0.5;
++    if mid <= t.lo || mid >= t.hi {
++        return false;
++    }
++    native_adaptive(
++        i,
++        corner,
++        axis,
++        side,
++        plane,
++        I { lo: t.lo, hi: mid },
++        depth + 1,
++        nodes,
++        max_depth,
++        lower,
++    ) && native_adaptive(
++        i,
++        corner,
++        axis,
++        side,
++        plane,
++        I { lo: mid, hi: t.hi },
++        depth + 1,
++        nodes,
++        max_depth,
++        lower,
++    )
++}
++/// Proposal only. Some(plane) certifies the specifically audited native graph;
++/// None means RETAIN the original Modern hit. No queries, poses, events or state writes.
++pub(super) fn certify(i: Input) -> Option<(usize, f32)> {
++    if !(i.incoming_fraction > 0. && i.incoming_fraction <= 1.) {
++        return None;
++    }
++    for x in
++        i.c1.into_iter()
++            .chain(i.c2)
++            .chain(i.q1)
++            .chain(i.q2)
++            .chain(i.moving_half)
++            .chain(i.fixed_center)
++            .chain(i.fixed_half)
++    {
++        if !x.is_finite() || x.is_subnormal() {
++            return None;
++        }
++    }
++    if i.moving_half
++        .iter()
++        .chain(i.fixed_half.iter())
++        .any(|v| *v <= 0.)
++    {
++        return None;
++    }
++    for axis in 0..3 {
++        for side in [-1., 1.] {
++            let plane = if side > 0. {
++                I::point(i.fixed_center[axis]).add(I::point(i.fixed_half[axis]))?
++            } else {
++                I::point(i.fixed_center[axis]).sub(I::point(i.fixed_half[axis]))?
++            };
++            let mut okay = true;
++            for mask in 0..8 {
++                let corner = std::array::from_fn(|j| {
++                    if mask & (1 << j) == 0 {
++                        -i.moving_half[j]
++                    } else {
++                        i.moving_half[j]
++                    }
++                });
++                if !bernstein_positive(&i, corner, axis, side, plane)? {
++                    okay = false;
++                    break;
++                }
++                let mut nodes = 0usize;
++                let mut max_depth = 0u32;
++                let mut certified_lower = f64::INFINITY;
++                okay = native_adaptive(
++                    &i,
++                    corner.map(I::point),
++                    axis,
++                    side,
++                    plane,
++                    I {
++                        lo: 0.,
++                        hi: i.incoming_fraction as f64,
++                    },
++                    0,
++                    &mut nodes,
++                    &mut max_depth,
++                    &mut certified_lower,
++                );
++                // final_transform uses raw q2 instead of normalized q2; include explicitly
++                // only if full incoming interval reaches t=1.
++                if okay && i.incoming_fraction == 1. {
++                    let p = pose_corner(&i, corner.map(I::point), one(), true)?;
++                    if p[axis].sub(plane)?.mul(I::point(side))?.lo <= 0. {
++                        okay = false;
++                    }
++                }
++                if !okay {
++                    break;
++                }
++            }
++            if okay {
++                return Some((axis, side));
++            }
++        }
++    }
++    None
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    fn scene() -> Input {
++        Input {
++            c1: [0., 2., 0.],
++            c2: [1., 2., 0.],
++            q1: [0., 0., 0., 1.],
++            q2: [0., 0., 0., 1.],
++            moving_half: [0.1; 3],
++            fixed_center: [0., -0.5, 0.],
++            fixed_half: [10., 0.5, 10.],
++            incoming_fraction: 1.,
++        }
++    }
++    #[test]
++    fn obvious_clear_translation() {
++        assert!(certify(scene()).is_some());
++    }
++    #[test]
++    fn physical_floor_crossing_keeps_hit() {
++        let mut i = scene();
++        i.c2[1] = -1.;
++        assert!(certify(i).is_none());
++    }
++    #[test]
++    fn rotating_bar_endpoint_clear_is_not_enough() {
++        let mut i = scene();
++        i.c1 = [0., 0.8, 0.];
++        i.c2 = i.c1;
++        i.moving_half = [1., 0.1, 0.1];
++        i.q1 = [0., 0., 0.38268343, 0.9238795];
++        i.q2 = [0., 0., 0.9238795, 0.38268343];
++        assert!(certify(i).is_none());
++    }
++    #[test]
++    fn unsupported_is_fail_closed() {
++        let mut i = scene();
++        i.incoming_fraction = 0.0;
++        assert!(certify(i).is_none());
++        i = scene();
++        i.c1[0] = f32::NAN;
++        assert!(certify(i).is_none());
++    }
++}
++
++#[cfg(test)]
++mod captured_probe {
++    use super::*;
++    #[test]
++    fn captured_ankle_reports_certificate_or_unknown() {
++        assert_eq!(
++            core::any::type_name::<crate::math::Rotation>(),
++            "glam::f32::sse2::quat::Quat"
++        );
++        assert_eq!(core::mem::align_of::<crate::math::Rotation>(), 16);
++        let i = Input {
++            c1: [0.17871533, 0.17747663, 75.68757],
++            c2: [0.17267178, 0.16657566, 75.96262],
++            q1: [0.6907167, 0.023951333, 0.036108244, 0.7218262],
++            q2: [0.66158956, -0.0052461955, 0.003680192, 0.74983877],
++            moving_half: [0.1, 0.06, 0.16],
++            fixed_center: [0.0, -0.5, 0.0],
++            fixed_half: [500.0, 0.5, 500.0],
++            incoming_fraction: 1.0,
++        };
++        std::println!("CAPTURED_ANKLE_CERTIFICATE {:?}", certify(i));
++    }
++}
++
++#[cfg(test)]
++mod finite_edges {
++    use super::*;
++    fn input() -> Input {
++        Input {
++            c1: [0., 2., 0.],
++            c2: [1., 2., 0.],
++            q1: [0., 0., 0., 1.],
++            q2: [0., 0., 0., 1.],
++            moving_half: [0.1; 3],
++            fixed_center: [0., -0.5, 0.],
++            fixed_half: [10., 0.5, 10.],
++            incoming_fraction: 1.,
++        }
++    }
++    #[test]
++    fn subnormal_and_infinite_input_retain_hit() {
++        let mut i = input();
++        i.c1[0] = f32::from_bits(1);
++        assert!(certify(i).is_none());
++        i = input();
++        i.q2[0] = f32::INFINITY;
++        assert!(certify(i).is_none());
++    }
++    #[test]
++    fn degenerate_normalization_retain_hit() {
++        let mut i = input();
++        i.q1 = [0.; 4];
++        i.q2 = [0.; 4];
++        assert!(certify(i).is_none());
++    }
++    #[test]
++    fn touching_floor_retains_hit() {
++        let mut i = input();
++        i.moving_half = [0.125; 3];
++        i.c1[1] = 0.125;
++        i.c2[1] = 0.125;
++        assert!(certify(i).is_none());
++    }
++}
+--- a/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs
+@@ -447,6 +447,7 @@
+             .into_inner();
+         if let Some(rb) = rigidbody_set.bodies.get_mut(handle.0) {
+             rb.set_soft_ccd_prediction(soft_ccd.prediction);
++            rb.set_ccd_compatibility(soft_ccd.compatibility.into());
+         }
+     }
+ 
+@@ -671,7 +672,7 @@
+     #[cfg(feature = "dim3")] gyroscopic_forces: Query<&GyroscopicForces>,
+ ) {
+     let mut pending: Vec<_> = rigid_bodies.iter().collect();
+-    pending.sort_unstable_by_key(|entry| entry.0.0.index_u32());
++    pending.sort_unstable_by_key(|entry| entry.0 .0.index_u32());
+     for (
+         (entity, entity_context_link),
+         rb,
+@@ -715,7 +716,9 @@
+         }
+ 
+         if let Some(soft_ccd) = soft_ccd {
+-            builder = builder.soft_ccd_prediction(soft_ccd.prediction)
++            builder = builder
++                .soft_ccd_prediction(soft_ccd.prediction)
++                .ccd_compatibility(soft_ccd.compatibility.into())
+         }
+ 
+         if let Some(dominance) = dominance {
+@@ -891,7 +894,13 @@
+                     angular_damping: 2.0,
+                 },
+                 GravityScale(3.0),
+-                (Ccd::enabled(), SoftCcd { prediction: 4.0 }),
++                (
++                    Ccd::enabled(),
++                    SoftCcd {
++                        prediction: 4.0,
++                        ..Default::default()
++                    },
++                ),
+                 Dominance::group(5),
+                 LockedAxes::ROTATION_LOCKED,
+                 AdditionalMassProperties::Mass(6.0),
+--- a/src/biomechanics/mod.rs
++++ b/src/biomechanics/mod.rs
+@@ -371,7 +371,10 @@
+                 ActiveEvents::COLLISION_EVENTS | ActiveEvents::CONTACT_FORCE_EVENTS,
+             ));
+             world.entity_mut(e).insert((
+-                SoftCcd { prediction: 0.35 },
++                SoftCcd {
++                    prediction: 0.35,
++                    compatibility: CcdCompatibility::CertifiedBufferSeparation,
++                },
+                 ContactForceEventThreshold(100.0),
+             ));
+             world.entity_mut(e).remove::<Ccd>();
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
+@@ -13,8 +13,8 @@
+ #[cfg(feature = "dim2")]
+ use parry::query::sweep_toi::CORE_FRACTION;
+ use parry::query::sweep_toi::{
+-    Sweep, SweepCompositeFastShape, SweepToiStatus, ToiProxy, sweep_time_of_impact,
+-    sweep_time_of_impact_composite,
++    sweep_time_of_impact, sweep_time_of_impact_composite, Sweep, SweepCompositeFastShape,
++    SweepToiStatus, ToiProxy,
+ };
+ use parry::query::{NonlinearRigidMotion, QueryDispatcher};
+ use parry::shape::{Shape, TypedShape};
+@@ -326,6 +326,7 @@
+     dt: Real,
+     linear_slop: Real,
+     is_pseudo: bool,
++    allow_buffer_certificate: bool,
+ ) -> Option<Real> {
+     let target_pose = target_collider_pose(co2, rb2);
+ 
+@@ -378,6 +379,10 @@
+             max_fraction,
+             linear_slop,
+             is_pseudo,
++            fast,
++            co2,
++            rb2,
++            allow_buffer_certificate,
+         ) {
+             best = Some(fraction);
+             max_fraction = fraction;
+@@ -396,7 +401,12 @@
+     max_fraction: Real,
+     linear_slop: Real,
+     is_pseudo: bool,
++    fast: &FastColliderInfo,
++    co2: &Collider,
++    rb2: Option<&RigidBody>,
++    allow_buffer_certificate: bool,
+ ) -> Option<Real> {
++    let _ = (fast, co2, rb2, allow_buffer_certificate);
+     let output = match target {
+         TargetKind::Proxy(target_proxy) => {
+             let target_sweep = Sweep::constant(target_pose, Vector::ZERO);
+@@ -449,6 +459,33 @@
+         };
+     }
+ 
++    if 0.0 <= output.fraction && output.fraction < max_fraction {
++        #[cfg(all(
++            feature = "std",
++            feature = "dim3",
++            feature = "f32",
++            target_arch = "x86_64",
++            target_feature = "sse2",
++            not(target_feature = "fma"),
++            not(feature = "enhanced-determinism")
++        ))]
++        if allow_buffer_certificate
++            && output.status == SweepToiStatus::Hit
++            && linear_slop > 0.0
++            && certified_buffer_hit(
++                fast,
++                sub,
++                co2,
++                rb2,
++                target_pose,
++                max_fraction,
++                output.fraction,
++            )
++        {
++            return None;
++        }
++    }
++    // Preserve original Modern handling when proof is absent/unknown, including t=0.
+     if 0.0 < output.fraction && output.fraction < max_fraction {
+         return Some(output.fraction);
+     }
+@@ -615,6 +652,7 @@
+                 dt,
+                 linear_slop,
+                 is_pseudo,
++                pseudo_mode == PseudoHitMode::Record,
+             ) {
+                 if is_pseudo {
+                     pseudo_hits.push(PseudoHit {
+@@ -720,3 +758,175 @@
+ ) -> Vec<T> {
+     handles.iter().map(|h| f(*h, hooks)).collect()
+ }
++
++// candidate counters: selected Hit, checked capability, certified discard,
++// geometric/interval unknown, capability unsupported. Not gameplay state.
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++static BUFFER_COVERAGE: [std::sync::atomic::AtomicU64; 6] =
++    [const { std::sync::atomic::AtomicU64::new(0) }; 6];
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++/// Returns process-global diagnostic counts: selected hits, checked capabilities,
++/// certificates, unknown geometry, unsupported bindings, and positive discards.
++/// Certificates include zero-fraction hits already ignored by Modern; the final
++/// count includes only strictly positive discards. Isolate concurrent tests when
++/// comparing deltas. These observations never affect simulation decisions.
++pub fn private_buffer_certificate_coverage() -> [u64; 6] {
++    BUFFER_COVERAGE
++        .each_ref()
++        .map(|v| v.load(std::sync::atomic::Ordering::Relaxed))
++}
++#[cfg(all(
++    feature = "std",
++    feature = "dim3",
++    feature = "f32",
++    target_arch = "x86_64",
++    target_feature = "sse2",
++    not(target_feature = "fma"),
++    not(feature = "enhanced-determinism")
++))]
++fn certified_buffer_hit(
++    fast: &FastColliderInfo,
++    sub: &FastSubShape,
++    co2: &Collider,
++    rb2: Option<&RigidBody>,
++    target_pose: &Pose,
++    max_fraction: Real,
++    hit_fraction: Real,
++) -> bool {
++    use super::band_certificate::{certify, Input};
++    use crate::dynamics::CcdCompatibility;
++    use std::sync::atomic::Ordering::Relaxed;
++    // Policy does NOT change active eligibility, tiers, hard flags or solver values.
++    if fast.body.ccd.compatibility != CcdCompatibility::CertifiedBufferSeparation
++        || fast.body.ccd.ccd_enabled
++    {
++        return false;
++    }
++    BUFFER_COVERAGE[0].fetch_add(1, Relaxed);
++    let make_input = || -> Option<Input> {
++        // Pinned glam scalar-math Quat alignment=4; SSE2 Quat alignment=16.
++        // Source-graph audit is pinned to0.33.12 and compile cfg excludes FMA/other architectures.
++        if core::mem::align_of::<crate::math::Rotation>() != 16
++            || core::any::type_name::<crate::math::Rotation>() != "glam::f32::sse2::quat::Quat"
++        {
++            return None;
++        }
++        let moving = fast.collider.shape.as_cuboid()?;
++        let fixed = co2.shape.as_cuboid()?;
++        let body2 = rb2?;
++        if !body2.is_fixed() || fast.body.colliders.0.len() != 1 {
++            return None;
++        }
++        let same_pose = |a: &Pose, b: &Pose| {
++            a.translation.to_array().map(f32::to_bits) == b.translation.to_array().map(f32::to_bits)
++                && a.rotation.to_array().map(f32::to_bits)
++                    == b.rotation.to_array().map(f32::to_bits)
++        };
++        let identity = Pose::IDENTITY;
++        let parent = fast.collider.parent.as_ref()?;
++        if !same_pose(&parent.pos_wrt_parent, &identity)
++            || fast.body.mprops.local_mprops.local_com != Vector::ZERO
++            || sub.sweep.local_center != Vector::ZERO
++        {
++            return None;
++        }
++        if !same_pose(&body2.pos.position, &body2.pos.next_position)
++            || !same_pose(co2.position(), target_pose)
++            || target_pose.rotation.to_array() != [0.0, 0.0, 0.0, 1.0]
++        {
++            return None;
++        }
++        // Bind the ACTUAL queried collider Sweep to the body Sweep used at commit.
++        if sub.sweep.c1.to_array().map(f32::to_bits)
++            != fast
++                .body
++                .pos
++                .position
++                .translation
++                .to_array()
++                .map(f32::to_bits)
++            || sub.sweep.c2.to_array().map(f32::to_bits)
++                != fast
++                    .body
++                    .pos
++                    .next_position
++                    .translation
++                    .to_array()
++                    .map(f32::to_bits)
++            || sub.sweep.q1.to_array().map(f32::to_bits)
++                != fast.body.pos.position.rotation.to_array().map(f32::to_bits)
++            || sub.sweep.q2.to_array().map(f32::to_bits)
++                != fast
++                    .body
++                    .pos
++                    .next_position
++                    .rotation
++                    .to_array()
++                    .map(f32::to_bits)
++            || !sub.sweep.q1.is_normalized()
++            || !sub.sweep.q2.is_normalized()
++        {
++            return None;
++        }
++        Some(Input {
++            c1: sub.sweep.c1.to_array(),
++            c2: sub.sweep.c2.to_array(),
++            q1: sub.sweep.q1.to_array(),
++            q2: sub.sweep.q2.to_array(),
++            moving_half: moving.half_extents.to_array(),
++            fixed_center: target_pose.translation.to_array(),
++            fixed_half: fixed.half_extents.to_array(),
++            incoming_fraction: max_fraction,
++        })
++    };
++    let Some(input) = make_input() else {
++        BUFFER_COVERAGE[4].fetch_add(1, Relaxed);
++        return false;
++    };
++    BUFFER_COVERAGE[1].fetch_add(1, Relaxed);
++    if certify(input).is_some() {
++        BUFFER_COVERAGE[2].fetch_add(1, Relaxed);
++        if hit_fraction > 0.0 {
++            let n = BUFFER_COVERAGE[5].fetch_add(1, Relaxed);
++            static TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++            if n < 16
++                && *TRACE.get_or_init(|| {
++                    std::env::var_os("ROADDASH_TRACE_BUFFER_CERTIFICATE").is_some_and(|v| v == "1")
++                })
++            {
++                std::eprintln!(
++                    "RAGDOLL_BUFFER_CERTIFICATE positive_discard=true body_user_data={} moving_collider_user_data={} target_collider_user_data={} hit_fraction={} incoming_fraction={} sweep={:?} target_pose={:?} moving_half={:?} fixed_half={:?}",
++                    fast.body.user_data,
++                    fast.collider.user_data,
++                    co2.user_data,
++                    hit_fraction,
++                    max_fraction,
++                    sub.sweep,
++                    target_pose,
++                    input.moving_half,
++                    input.fixed_half
++                );
++            }
++        }
++        true
++    } else {
++        BUFFER_COVERAGE[3].fetch_add(1, Relaxed);
++        false
++    }
++}

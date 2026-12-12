@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-12-04T11:51:04.555843+00:00",
+  "status": "PROPOSAL_ONLY_NOT_APPLIED",
+  "base": "new9a-stage-b-chart",
+  "base_source_sha256": "47b8c75691c80078a4769c5c1691532a3576d310435dce9840c7822e9ce99007",
+  "base_binary_sha256": "670445c69b07c6496166b542395e499c50024a13bcac380b5186b974c8e828a6",
+  "only_modified_adapter_file": "src/plugin/systems/rigid_body.rs",
+  "pristine_file_sha256": "8d09543c7d4e24dd81a735605d288210c6ffb2c0a11481837ff2873d1b50bc5d",
+  "proposed_file_sha256": "0adf47f726de861b89a736ae931ff524e99a86a51e91e64bfb59d9ecae4069c2",
+  "patch_sha256": "6c6858c8a2f4d81e7d1bd4ad437a361e24e1fac61f4dea033d723bc3e75b8655",
+  "proven_main_reference_file_sha256": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f",
+  "sort_key": "actual living Entity.index_u32(), never opaque to_bits()",
+  "purpose": "deterministic pending body registration independent of archetype iteration; not solve a numeric rig change",
+  "numeric_or_other_builder_fields_changed": false,
+  "constructor_fields_and_body_builder_body_unchanged": true,
+  "no_dirty_tree_collider_joint_sort_or_ccd_policy_import": true,
+  "baseline_effects": "Global registration order changes are expected for both rigs; baseline bitexactC is NOT presumed. Preserve/report all9rows and actual mappings.",
+  "old_archetype_order_restored_claim": false,
+  "actual_effect_or_gate_pass": "UNRUN"
+}

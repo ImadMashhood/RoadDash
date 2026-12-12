@@ -1,0 +1,10 @@
+{
+  "scope": "the actual normal-menu PLAN pinned all1424 canonical Source08 source/auxiliary inputs; actual final RESULT reported zero pin mismatches",
+  "canonical_source_count": 1224,
+  "canonical_source_plus_aux_count": 1424,
+  "all_expected_inputs_in_actual_plan": true,
+  "actual_result_zero_pin_mismatches": true,
+  "actual_art_stats_match": true,
+  "no_exclusive_quiet_timing_lease": true,
+  "concurrent_CPU_work_permitted_not_asserted_observed": true
+}

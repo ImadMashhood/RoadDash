@@ -1,0 +1,8 @@
+{
+  "initial_reconstructed_sha256": "a70b353398669a03830106db53e5e8921c678393f39addcba2e545bee0a9a059",
+  "initial_expected_pre_review_sha256": "a70b353398669a03830106db53e5e8921c678393f39addcba2e545bee0a9a059",
+  "accepted_helper_sha256": "fc1726345265da54d62ad968884f2db0c4a751a518cba8591f71b9de8b57992f",
+  "change": "QueryFilter::predicate accepts sizedimplFn; wrap borrowed dynFn in a sized local closure. Source-onlyAPIrepair, not previouslycompiledfailure. No geometry/margin/force change.",
+  "original_admission_failure": "/tmp/epic01-surf03-steep-reverse/diagnosis/first-failure/native-actual-once.txt",
+  "external_probe_compile01_failure": "/tmp/epic01-surf03-steep-reverse/external-probe/compiler-attempt01.jsonl"
+}

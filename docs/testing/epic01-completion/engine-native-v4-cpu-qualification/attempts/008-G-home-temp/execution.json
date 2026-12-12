@@ -1,0 +1,89 @@
+{
+  "stem": "new9a-stage-g-main-policy",
+  "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy-native-v4-association",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy-native-v4-association",
+  "flags": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v4-association/008-G-home-temp/temp",
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-g-main-policy-native-v4-association",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "source_sha256": "2b29aa05661bc3a1897b89576c16e7d28b273e031ec8e3f20462553823e1a805",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "started_utc": "2026-12-04T18:55:01.088218+00:00",
+      "pid": 3483119,
+      "exit": 0,
+      "wall_seconds": 4.419459471013397
+    },
+    {
+      "name": "association-controls",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "engine_pair_probe"
+      ],
+      "started_utc": "2026-12-04T18:55:05.508298+00:00",
+      "pid": 3483187,
+      "exit": 0,
+      "wall_seconds": 1.8918312209425494
+    },
+    {
+      "name": "material-control",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "pair_pending_identity_snapshot"
+      ],
+      "started_utc": "2026-12-04T18:55:07.400662+00:00",
+      "pid": 3483246,
+      "exit": 0,
+      "wall_seconds": 0.732781557017006
+    },
+    {
+      "name": "release",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "build",
+        "--locked",
+        "--release",
+        "--bin",
+        "road-dash"
+      ],
+      "started_utc": "2026-12-04T18:55:08.134389+00:00",
+      "pid": 3483265,
+      "exit": 0,
+      "wall_seconds": 324.89239180402365
+    }
+  ],
+  "scope": "PRIVATE v4 typed associations+existing8 controls+release; no native/physical/performance claim",
+  "all_commands_passed": true,
+  "source_unchanged": true,
+  "base_unchanged": true,
+  "changed_source_files": [
+    "src/engine_pair_association.rs",
+    "src/engine_pair_probe.rs",
+    "src/material_detail.rs"
+  ],
+  "finished_utc": "2026-12-04T19:00:57.380959+00:00",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy-native-v4-association-008-G-home-temp/road-dash",
+  "binary_sha256": "ef306fbd61bc24a83f9f6c6fea331624e668d452134dd03ccd9d257fc6b3f037"
+}

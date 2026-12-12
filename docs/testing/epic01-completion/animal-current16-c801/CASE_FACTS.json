@@ -1,0 +1,1583 @@
+[
+  {
+    "key": "mount-hit60-default",
+    "case": "animal-mount-hit60",
+    "baseline": false,
+    "mode": "hit",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3399350,
+    "finished_utc": "2026-12-04T15:38:57.169110+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 159,
+      "natural_restoration": 1240,
+      "independent_cleanup_outcome": true,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 146,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 144,
+        "width": 1440
+      },
+      {
+        "ack_tick": 161,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 159,
+        "width": 1440
+      },
+      {
+        "ack_tick": 393,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 391,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1242,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-default/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1240,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-hit60-baseline",
+    "case": "animal-mount-hit60",
+    "baseline": true,
+    "mode": "hit",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3400108,
+    "finished_utc": "2026-12-04T15:41:07.933724+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 158,
+      "natural_restoration": 1239,
+      "independent_cleanup_outcome": true,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 145,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 143,
+        "width": 1440
+      },
+      {
+        "ack_tick": 160,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 158,
+        "width": 1440
+      },
+      {
+        "ack_tick": 450,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 448,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1241,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit60-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1239,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-hit60-default",
+    "case": "animal-cow-hit60",
+    "baseline": false,
+    "mode": "hit",
+    "speed": 60,
+    "passed": false,
+    "native_exit_code": 1,
+    "wrapper_exit": 1,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [
+      "native exit is not zero",
+      "requested original native case incomplete",
+      "independent_cleanup_outcome",
+      "original_part_entities_retired",
+      "restored_root_and_child_colliders_valid",
+      "natural_restoration missing real fixed tick",
+      "four distinct expected capture stages"
+    ],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3401315,
+    "finished_utc": "2026-12-04T15:42:59.652569+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 143,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": false,
+      "restored_root_and_child_colliders_valid": false,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": {
+      "bike": {
+        "position": [
+          -486.212158203125,
+          94.02311706542969,
+          7734.03564453125
+        ],
+        "rotation": [
+          -0.032594699412584305,
+          0.10894419997930527,
+          0.0035758386366069317,
+          0.993506908416748
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.002524202223867178,
+        -0.0012460025027394295,
+        -0.011340520344674587
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.599998474121094,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.349891662597656,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7877502441406,
+          94.94151306152344,
+          7740.52490234375
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1230,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 131,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-default/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 129,
+        "width": 1440
+      },
+      {
+        "ack_tick": 145,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 143,
+        "width": 1440
+      },
+      {
+        "ack_tick": 784,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 782,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-hit60-baseline",
+    "case": "animal-cow-hit60",
+    "baseline": true,
+    "mode": "hit",
+    "speed": 60,
+    "passed": false,
+    "native_exit_code": 1,
+    "wrapper_exit": 1,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [
+      "native exit is not zero",
+      "requested original native case incomplete",
+      "independent_cleanup_outcome",
+      "original_part_entities_retired",
+      "restored_root_and_child_colliders_valid",
+      "natural_restoration missing real fixed tick",
+      "four distinct expected capture stages"
+    ],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3402086,
+    "finished_utc": "2026-12-04T15:44:27.295348+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 165,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": false,
+      "restored_root_and_child_colliders_valid": false,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": {
+      "bike": {
+        "position": [
+          -486.1100769042969,
+          94.14464569091797,
+          7735.7734375
+        ],
+        "rotation": [
+          -0.032370612025260925,
+          0.1097593754529953,
+          0.003567737527191639,
+          0.9934245944023132
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.0024701885413378477,
+        -0.0013359293807297945,
+        -0.011263261549174786
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.73332977294922,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.499889373779297,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7188415527344,
+          95.11719512939453,
+          7741.60986328125
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1260,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 152,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 150,
+        "width": 1440
+      },
+      {
+        "ack_tick": 167,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 165,
+        "width": 1440
+      },
+      {
+        "ack_tick": 443,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit60-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 441,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-near60-default",
+    "case": "animal-mount-near60",
+    "baseline": false,
+    "mode": "near",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3402791,
+    "finished_utc": "2026-12-04T15:45:57.194662+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 140,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-default/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 138,
+        "width": 1440
+      },
+      {
+        "ack_tick": 152,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 150,
+        "width": 1440
+      },
+      {
+        "ack_tick": 166,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-default/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 164,
+        "width": 1440
+      },
+      {
+        "ack_tick": 258,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-default/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 256,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-near60-baseline",
+    "case": "animal-mount-near60",
+    "baseline": true,
+    "mode": "near",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3403413,
+    "finished_utc": "2026-12-04T15:47:24.009705+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 128,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 126,
+        "width": 1440
+      },
+      {
+        "ack_tick": 140,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 138,
+        "width": 1440
+      },
+      {
+        "ack_tick": 154,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 152,
+        "width": 1440
+      },
+      {
+        "ack_tick": 246,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near60-baseline/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 244,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-near60-default",
+    "case": "animal-cow-near60",
+    "baseline": false,
+    "mode": "near",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3404014,
+    "finished_utc": "2026-12-04T15:48:47.628277+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 136,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-default/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 134,
+        "width": 1440
+      },
+      {
+        "ack_tick": 147,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 145,
+        "width": 1440
+      },
+      {
+        "ack_tick": 164,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-default/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 162,
+        "width": 1440
+      },
+      {
+        "ack_tick": 249,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-default/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 247,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-near60-baseline",
+    "case": "animal-cow-near60",
+    "baseline": true,
+    "mode": "near",
+    "speed": 60,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3404739,
+    "finished_utc": "2026-12-04T15:50:25.775752+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 154,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-baseline/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 152,
+        "width": 1440
+      },
+      {
+        "ack_tick": 165,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 163,
+        "width": 1440
+      },
+      {
+        "ack_tick": 182,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-baseline/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 180,
+        "width": 1440
+      },
+      {
+        "ack_tick": 267,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near60-baseline/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 265,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-hit120-default",
+    "case": "animal-mount-hit120",
+    "baseline": false,
+    "mode": "hit",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3405540,
+    "finished_utc": "2026-12-04T15:52:27.817215+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 133,
+      "natural_restoration": 1214,
+      "independent_cleanup_outcome": true,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 127,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 125,
+        "width": 1440
+      },
+      {
+        "ack_tick": 135,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 133,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1216,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/02-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1214,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1430,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-default/captures/03-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 1428,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-hit120-baseline",
+    "case": "animal-mount-hit120",
+    "baseline": true,
+    "mode": "hit",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3406675,
+    "finished_utc": "2026-12-04T15:53:49.361933+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 140,
+      "natural_restoration": 1221,
+      "independent_cleanup_outcome": true,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 134,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 132,
+        "width": 1440
+      },
+      {
+        "ack_tick": 142,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 140,
+        "width": 1440
+      },
+      {
+        "ack_tick": 741,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 739,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1223,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-hit120-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1221,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-hit120-default",
+    "case": "animal-cow-hit120",
+    "baseline": false,
+    "mode": "hit",
+    "speed": 120,
+    "passed": false,
+    "native_exit_code": 1,
+    "wrapper_exit": 1,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [
+      "native exit is not zero",
+      "requested original native case incomplete",
+      "independent_cleanup_outcome",
+      "original_part_entities_retired",
+      "restored_root_and_child_colliders_valid",
+      "natural_restoration missing real fixed tick",
+      "four distinct expected capture stages"
+    ],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3407271,
+    "finished_utc": "2026-12-04T15:55:11.965808+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": true,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 147,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": false,
+      "restored_root_and_child_colliders_valid": false,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": {
+      "bike": {
+        "position": [
+          -486.58013916015625,
+          94.14610290527344,
+          7735.89990234375
+        ],
+        "rotation": [
+          -0.032362762838602066,
+          0.10981274396181107,
+          0.0035688031930476427,
+          0.9934189319610596
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.0024472041986882687,
+        -0.0011778288753703237,
+        -0.011267542839050293
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.53333282470703,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.1832275390625,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -479.0429992675781,
+          95.21513366699219,
+          7742.65869140625
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1230,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 141,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-default/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 139,
+        "width": 1440
+      },
+      {
+        "ack_tick": 149,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-default/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 147,
+        "width": 1440
+      },
+      {
+        "ack_tick": 552,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-default/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 550,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-hit120-baseline",
+    "case": "animal-cow-hit120",
+    "baseline": true,
+    "mode": "hit",
+    "speed": 120,
+    "passed": false,
+    "native_exit_code": 1,
+    "wrapper_exit": 1,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [
+      "native exit is not zero",
+      "requested original native case incomplete",
+      "independent_contact_outcome",
+      "runtime errors or foreign interference"
+    ],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3407803,
+    "finished_utc": "2026-12-04T15:56:32.325418+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": true,
+      "rider_recovered": true,
+      "animal_knockdown": 146,
+      "natural_restoration": 1227,
+      "independent_cleanup_outcome": true,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 32,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 140,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/00-pre-contact.png",
+        "height": 900,
+        "label": "pre-contact",
+        "ready_through_ack": true,
+        "request_tick": 138,
+        "width": 1440
+      },
+      {
+        "ack_tick": 148,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/01-separated-physical-bodies.png",
+        "height": 900,
+        "label": "separated-physical-bodies",
+        "ready_through_ack": true,
+        "request_tick": 146,
+        "width": 1440
+      },
+      {
+        "ack_tick": 759,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/02-rider-recovered.png",
+        "height": 900,
+        "label": "rider-recovered",
+        "ready_through_ack": true,
+        "request_tick": 757,
+        "width": 1440
+      },
+      {
+        "ack_tick": 1229,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-hit120-baseline/captures/03-natural-animal-restoration.png",
+        "height": 900,
+        "label": "natural-animal-restoration",
+        "ready_through_ack": true,
+        "request_tick": 1227,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-near120-default",
+    "case": "animal-mount-near120",
+    "baseline": false,
+    "mode": "near",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3408373,
+    "finished_utc": "2026-12-04T15:58:01.693129+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 128,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-default/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 126,
+        "width": 1440
+      },
+      {
+        "ack_tick": 134,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 132,
+        "width": 1440
+      },
+      {
+        "ack_tick": 141,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-default/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 139,
+        "width": 1440
+      },
+      {
+        "ack_tick": 325,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-default/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 323,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "mount-near120-baseline",
+    "case": "animal-mount-near120",
+    "baseline": true,
+    "mode": "near",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3408943,
+    "finished_utc": "2026-12-04T15:59:28.839082+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 148,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 146,
+        "width": 1440
+      },
+      {
+        "ack_tick": 154,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 152,
+        "width": 1440
+      },
+      {
+        "ack_tick": 161,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 159,
+        "width": 1440
+      },
+      {
+        "ack_tick": 345,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-mount-near120-baseline/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 343,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-near120-default",
+    "case": "animal-cow-near120",
+    "baseline": false,
+    "mode": "near",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3409522,
+    "finished_utc": "2026-12-04T16:00:55.199940+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 136,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 134,
+        "width": 1440
+      },
+      {
+        "ack_tick": 142,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 140,
+        "width": 1440
+      },
+      {
+        "ack_tick": 150,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 148,
+        "width": 1440
+      },
+      {
+        "ack_tick": 324,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-default/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 322,
+        "width": 1440
+      }
+    ]
+  },
+  {
+    "key": "cow-near120-baseline",
+    "case": "animal-cow-near120",
+    "baseline": true,
+    "mode": "near",
+    "speed": 120,
+    "passed": true,
+    "native_exit_code": 0,
+    "wrapper_exit": 0,
+    "timeout": false,
+    "original_case_checks": [],
+    "original_summary_failures": [],
+    "fences_before": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "fences_after": {
+      "source_manifest_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+      "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65"
+    },
+    "native_child_pid": 3410108,
+    "finished_utc": "2026-12-04T16:02:19.646280+00:00",
+    "original_report_facts": {
+      "independent_contact_outcome": false,
+      "rider_fell": false,
+      "rider_recovered": false,
+      "animal_knockdown": null,
+      "natural_restoration": null,
+      "independent_cleanup_outcome": false,
+      "original_part_entities_retired": true,
+      "restored_root_and_child_colliders_valid": true,
+      "finite": true,
+      "errors": []
+    },
+    "retained_foreign_event_rows": 0,
+    "foreign_reporting_limits": [
+      "source-only until actual runner receipt; a process crash is never completion",
+      "no target pose/phase/health, injected hit/contact, foreign retirement or per-tick speed/control writes; near uses two genuine brake input edges after full pass",
+      "one initial player pose/motion; one optional real KeyboardInput E edge with authoritative distance guard",
+      "mounted forecast uses same production supported root and per-phase leg bindings; actual near proof includes current animated child colliders; no analytic intrastep articulation claim",
+      "all original animals/traffic remain; live interference invalidates clean attribution",
+      "40simulation-second measurement plus15s bounded final capture drain;180wall watchdog; no forced cleanup or rescue",
+      "raw source/binary/GPU/window provenance must be retained by runner"
+    ],
+    "physical_sample_first_retired": null,
+    "capture_stage_metadata": [
+      {
+        "ack_tick": 131,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-baseline/captures/00-pre-pass.png",
+        "height": 900,
+        "label": "pre-pass",
+        "ready_through_ack": true,
+        "request_tick": 129,
+        "width": 1440
+      },
+      {
+        "ack_tick": 137,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-baseline/captures/01-closest-pass.png",
+        "height": 900,
+        "label": "closest-pass",
+        "ready_through_ack": true,
+        "request_tick": 135,
+        "width": 1440
+      },
+      {
+        "ack_tick": 145,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-baseline/captures/02-clear-pass.png",
+        "height": 900,
+        "label": "clear-pass",
+        "ready_through_ack": true,
+        "request_tick": 143,
+        "width": 1440
+      },
+      {
+        "ack_tick": 319,
+        "dimensions_match": true,
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-animal-current-c801-original16-attempt01-cow-near120-baseline/captures/03-braked-and-stopped-after-pass.png",
+        "height": 900,
+        "label": "braked-and-stopped-after-pass",
+        "ready_through_ack": true,
+        "request_tick": 317,
+        "width": 1440
+      }
+    ]
+  }
+]

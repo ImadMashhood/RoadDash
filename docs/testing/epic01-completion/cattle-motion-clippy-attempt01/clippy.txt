@@ -1,0 +1,49 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0063]: missing field `padding` in initializer of `bevy_rapier3d::rapier3d::math::Pose3`
+   --> src/environment/crossing_motion/tests.rs:184:17
+    |
+184 |                 Pose {
+    |                 ^^^^ missing `padding`
+
+error[E0600]: cannot apply unary operator `!` to type `bevy_rapier3d::parry3d::query::ShapeIntersection`
+   --> src/environment/crossing_motion/tests.rs:192:21
+    |
+192 | /                     !bevy_rapier3d::parry::query::intersection_test(
+193 | |                         &pose,
+194 | |                         c.shape(),
+195 | |                         other.position(),
+...   |
+198 | |                     .unwrap()
+    | |_____________________________^ cannot apply unary operator `!`
+    |
+note: `bevy_rapier3d::parry3d::query::ShapeIntersection` does not implement `std::ops::Not`
+   --> vendor/parry3d-0.31.1/src/query/intersection_test/intersection_test.rs:5:1
+    |
+  5 | pub struct ShapeIntersection {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `bevy_rapier3d::parry3d::query::ShapeIntersection` is defined in another crate
+
+error: usage of `contains_key` followed by `insert` on a `BTreeMap`
+   --> src/environment/crossing_motion.rs:228:17
+    |
+228 | /                 if !envelopes.contains_key(&band.to_bits()) {
+229 | |                     envelopes.insert(band.to_bits(), prediction_envelope(current.shape(), band)?);
+230 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#map_entry
+    = note: `-D clippy::map-entry` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::map_entry)]`
+help: try
+    |
+228 ~                 if let std::collections::btree_map::Entry::Vacant(e) = envelopes.entry(band.to_bits()) {
+229 +                     e.insert(prediction_envelope(current.shape(), band)?);
+230 +                 }
+    |
+
+error: could not compile `road-dash` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+Some errors have detailed explanations: E0063, E0600.
+For more information about an error, try `rustc --explain E0063`.
+error: could not compile `road-dash` (lib test) due to 2 previous errors

@@ -1,0 +1,99 @@
+{
+  "preparation_contract_passed": true,
+  "preparation_validation_failures": [],
+  "preparation_revision": 3,
+  "preparation_query_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 2.750000055,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 165,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 2,
+    "requested_fixed_elapsed": 2.733333388,
+    "requested_sim_tick": 164
+  },
+  "preparation_actor_isolation": null,
+  "case": "health-rider",
+  "rig": "baseline",
+  "key": "health-rider-baseline",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+    "--smoke-test",
+    "--ragdoll-baseline"
+  ],
+  "source_commit": "1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5",
+  "source_manifest_sha256_before": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "source_manifest_sha256_after": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "binary_sha256_before": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "binary_sha256_after": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "raw_folder": "output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline",
+  "native_exit_code": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "wrapper_interrupt_signal": null,
+  "launch_or_wait_error": null,
+  "process_group_cleanup": [],
+  "wall_seconds": 22.006709833978675,
+  "native_log_sha256": "33c427be8de0483934130bdef4ed08818bf9a417512b783e6914a4aadf8f9ebc",
+  "runtime_errors": [],
+  "actual_high_quality_verified": true,
+  "raw_report_sha256": "4b3c4de03f35b1bed467ceccafbf72f37e8b7f0e40c4720e32d7bc5dc2de46e3",
+  "module_passed": true,
+  "semantic_failures": [],
+  "passed": true,
+  "images": [
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/race-health-initial.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1754772,
+      "sha256": "d6f2defba8f74aeabd3d24a8e5ed5ab7f8da59e6716c472aca7c7d3c9d37f6db"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/race-health-wasted.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1794601,
+      "sha256": "d571c1b11fda8185861a6687ea9256d416ee906ceccd613d90efbf8ba75a2381"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/race-health-results.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1391361,
+      "sha256": "bcb9102978f292b23dd5009ad62d95d4efbfed67d8f1c9dc883990a3d60fb37e"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/race-health-retry.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1681323,
+      "sha256": "9c72fbb657e4c907c8733daf1e77dd8b78bc9dc9a00301e8f5b2f2c3034a3ee2"
+    }
+  ],
+  "inherited_roaddash_overrides": "all removed before explicit settings",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "health-rider",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-rider-baseline/performance"
+  },
+  "captured_utc": "2026-12-03T22:39:34.739524+00:00",
+  "performance_claim": false
+}

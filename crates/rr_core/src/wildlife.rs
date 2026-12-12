@@ -77,3 +77,38 @@ mod tests {
         }
     }
 }
+
+/// Skip exactly one existing four-phase patrol interval, preventing catch-up
+/// when an authored crossing is blocked. Units/period match the original patrol.
+pub fn held_patrol_phase(phase: f32, speed: f32, extent: f32, dt: f32) -> Option<f32> {
+    if !dt.is_finite()
+        || dt < 0.
+        || !speed.is_finite()
+        || !extent.is_finite()
+        || extent <= 0.
+        || !phase.is_finite()
+    {
+        return None;
+    }
+    let next = (phase - dt * speed / extent).rem_euclid(4.);
+    next.is_finite().then_some(next)
+}
+
+#[cfg(test)]
+mod held_patrol_tests {
+    use super::*;
+    #[test]
+    fn skipped_time_is_exact_original_expression_and_invalid_clock_never_mutates_state() {
+        let phase = 0.74_f32;
+        for dt in [0., 1. / 60., 1. / 30.] {
+            assert_eq!(
+                held_patrol_phase(phase, 0.88, 24., dt),
+                Some((phase - dt * 0.88 / 24.).rem_euclid(4.))
+            );
+        }
+        for dt in [-1., f32::NAN, f32::INFINITY] {
+            assert!(held_patrol_phase(phase, 0.88, 24., dt).is_none());
+        }
+        assert!(held_patrol_phase(phase, 0.88, 0., 1. / 60.).is_none());
+    }
+}

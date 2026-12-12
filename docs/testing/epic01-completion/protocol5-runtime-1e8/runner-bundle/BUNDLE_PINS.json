@@ -1,0 +1,9 @@
+{
+  "files": {
+    "run_validation.py": "d80f5a0b058f6d55f1964e842a2511c98f4a6d3eb2ee513ace0732e204cd78b7",
+    "owned_runner.py": "fab8407574b0f276c93ab9f5d7b073faba96fc68ab22bb3f6544537de0b9b4bd",
+    "runners/test_online_admission.py": "1556cb64ac3163edd49667b611644b113c6299876a8a7fa25ed452b0c9875214",
+    "runners/test_online_pair.py": "ff6451e6ec9fcab5cb38123356dede7aa97b7057ef7dde3556dcf4f1e7482c36"
+  },
+  "validation": "AST parsed; exact original runner copies verified; no execution/process/socket/build"
+}

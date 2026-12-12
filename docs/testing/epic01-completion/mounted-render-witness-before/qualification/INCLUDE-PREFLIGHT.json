@@ -1,0 +1,866 @@
+{
+  "literal_include_count": 172,
+  "missing": [],
+  "rows": [
+    {
+      "file": "src/animation.rs",
+      "include": "../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "src/animation.rs",
+      "include": "../content/hand-contacts.json",
+      "sha256": "fa5cecd69f0cf7f54168fc973f12dbb3f254a38cf93dd27f341a8e2fde6b6be7"
+    },
+    {
+      "file": "src/combat.rs",
+      "include": "../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "src/controls.rs",
+      "include": "../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/controls.rs",
+      "include": "../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/controls.rs",
+      "include": "../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/environment.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/environment.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/game.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/game.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/game.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/material_detail.rs",
+      "include": "../content/world/material_profiles.json",
+      "sha256": "0bbb742a05ad8367b6d6ea794e86497d6541e6724f1f5d576146b0779b1ecd95"
+    },
+    {
+      "file": "src/material_detail.rs",
+      "include": "../docs/testing/polish-12/pass07/roughness-fixture.json",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112"
+    },
+    {
+      "file": "src/models.rs",
+      "include": "../assets/models/riding.rdmesh",
+      "sha256": "9f59524e9b1bb42f68408160144b29c042b3e662a24159abd57c3dc17a47ad87"
+    },
+    {
+      "file": "src/models.rs",
+      "include": "../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models.rs",
+      "include": "../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/props.rs",
+      "include": "../content/props.json",
+      "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+    },
+    {
+      "file": "src/racer_ai_tests.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/racer_ai_tests.rs",
+      "include": "../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/recovery.rs",
+      "include": "../content/recovery.json",
+      "sha256": "c8e9969b2cbca825bad5ea01a87fe9edab66293bd813c09c7aa0d609046419b9"
+    },
+    {
+      "file": "src/settings.rs",
+      "include": "../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/sky.rs",
+      "include": "../content/world/art.json",
+      "sha256": "d4996f59cf7879276f1f3ae299bc8efe7c73db869e9588333431ed74aa0e8e33"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/rev.wav",
+      "sha256": "1a3f2d60fd9ef9ef8dd2d437b765e7b2c0da69b52df7a0d1893bdb635c4068e6"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/idle.wav",
+      "sha256": "735859ba6f5d615f2e70c5886e37acb87a187810a7c1488e1906a8ba58d641ed"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/recorded/wind.wav",
+      "sha256": "cb062d6a05bdc93c4ca169b7a147a56d1a0f74942d7e5112ddff19b5eb560be9"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/skid.wav",
+      "sha256": "80aded4c1206a63f390059645ff237643f9ecf9b25383563bc86caf9be99ad24"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/gravel.wav",
+      "sha256": "a53efa8842005a170176cda7c9ff295f297f0057b7c34ed028227de42adea086"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/recorded/city.wav",
+      "sha256": "6633d82d3b1a08b77fc312e1c015d727feae394d82483bdff40c9c07473d0dad"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/recorded/farm.wav",
+      "sha256": "32311daeac551ab483e32b12369551daeb0bc5e5988e077625ec717f2e970f9d"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/recorded/desert.wav",
+      "sha256": "63a3625900fed3cd56637af81c2d4068d1e0fe18c189a89ce7da8b65ffd4dc92"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/rev.wav",
+      "sha256": "1a3f2d60fd9ef9ef8dd2d437b765e7b2c0da69b52df7a0d1893bdb635c4068e6"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/air_brake.wav",
+      "sha256": "36b9c5983cd9c1d49c0693358fc1dce25028ca9599f562b2dfe39897cbe52298"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/demo/gravel.wav",
+      "sha256": "a53efa8842005a170176cda7c9ff295f297f0057b7c34ed028227de42adea086"
+    },
+    {
+      "file": "src/sound.rs",
+      "include": "../assets/audio/recorded/wind.wav",
+      "sha256": "cb062d6a05bdc93c4ca169b7a147a56d1a0f74942d7e5112ddff19b5eb560be9"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/handling.json",
+      "sha256": "5659d5f1842a6e76c7c65dd5500dc1784cd4974a023d9e04539f96eb3253303f"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/handling.json",
+      "sha256": "5659d5f1842a6e76c7c65dd5500dc1784cd4974a023d9e04539f96eb3253303f"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/track.rs",
+      "include": "../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/vehicle.rs",
+      "include": "../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "src/vehicle_profiles.rs",
+      "include": "../content/props.json",
+      "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+    },
+    {
+      "file": "src/vehicle_tests.rs",
+      "include": "../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "src/weapons.rs",
+      "include": "../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "src/biomechanics/mod.rs",
+      "include": "../../content/biomechanics.json",
+      "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+    },
+    {
+      "file": "src/biomechanics/mod.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/biomechanics/reactions.rs",
+      "include": "../../content/crash_motion.json",
+      "sha256": "dcfa79f73fe7cc6116d6ae533d462622d2a6733679ad4a535d72ec3750cb756c"
+    },
+    {
+      "file": "src/biomechanics/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/biomechanics/velocity.rs",
+      "include": "../../content/velocity_muscles.json",
+      "sha256": "2294b1cdb327d835dd457954eab612f5163513bb10dda1a0eda27987fc501ce0"
+    },
+    {
+      "file": "src/destruction/mod.rs",
+      "include": "../../content/world/destruction.json",
+      "sha256": "8776e7d0cad68e7c8b1062730567bb5f62188bda8395509aab96dc943c1bc8ee"
+    },
+    {
+      "file": "src/models/hands.rs",
+      "include": "../../content/hand-contacts.json",
+      "sha256": "fa5cecd69f0cf7f54168fc973f12dbb3f254a38cf93dd27f341a8e2fde6b6be7"
+    },
+    {
+      "file": "src/models/hands.rs",
+      "include": "../../docs/testing/part02-authoring/fold-fixtures.json",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf"
+    },
+    {
+      "file": "src/models/hands.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models/hands.rs",
+      "include": "../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "src/models/tests.rs",
+      "include": "../../assets/models/rider-bindings.json",
+      "sha256": "07c23b90d2ee71f44958ea8ea659ffb9e1f287d68f95ea3bcda7aa1fecc49a11"
+    },
+    {
+      "file": "src/online/transport.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/online/transport.rs",
+      "include": "../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/online/transport.rs",
+      "include": "../../content/tracks/hills.json",
+      "sha256": "f9b240e4c965d07b2d69ab000ba079bd12b262645d3cda92b965bdbeeb5ebbc3"
+    },
+    {
+      "file": "src/polish/road.rs",
+      "include": "../../assets/textures/polish/asphalt004.png",
+      "sha256": "c9f0c5d549f566a3c96a55451cae2b0c3846922d8acd04f9e24bb00a7061e051"
+    },
+    {
+      "file": "src/polish/road.rs",
+      "include": "../../assets/textures/polish/asphalt_track.png",
+      "sha256": "49165092919b9ee2c2369ddea8192acd0bffc9f1579fae3d64518f76d0ce2111"
+    },
+    {
+      "file": "src/recovery/tests.rs",
+      "include": "../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/sound/engine_signal.rs",
+      "include": "../../assets/audio/demo/street-low.pcm",
+      "sha256": "1a3feaadb995cbd110791fbe7605fb9bb891262dc293a167f03ccf2d30e70daf"
+    },
+    {
+      "file": "src/sound/engine_signal.rs",
+      "include": "../../assets/audio/demo/street-high.pcm",
+      "sha256": "9e127c96c362eee5334e9017b2d510963cc0368c7b554d1795fb69183c3e4427"
+    },
+    {
+      "file": "src/sound/engine_signal.rs",
+      "include": "../../assets/audio/demo/street-coast.pcm",
+      "sha256": "1b3b59eb23aa05d2c94bbbe658572c71cd8616b7a2e9686e56e705b69d06ed6c"
+    },
+    {
+      "file": "src/track/hills.rs",
+      "include": "../../content/tracks/hills.json",
+      "sha256": "f9b240e4c965d07b2d69ab000ba079bd12b262645d3cda92b965bdbeeb5ebbc3"
+    },
+    {
+      "file": "src/track/hills.rs",
+      "include": "../../content/tracks/hills-east.json",
+      "sha256": "0cf40c399d38327e4074b8695baf61362ac2b16fcfe325dcb0cde2d45190bb19"
+    },
+    {
+      "file": "src/track/metropolis.rs",
+      "include": "../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "src/track/metropolis.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/verification/actor_contacts.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/verification/actor_contacts.rs",
+      "include": "../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/verification/animal_contacts.rs",
+      "include": "../../content/biomechanics.json",
+      "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+    },
+    {
+      "file": "src/verification/animal_contacts.rs",
+      "include": "../../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "src/verification/animal_contacts.rs",
+      "include": "../../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/world_gen/dressing.rs",
+      "include": "../../content/world/dressing.json",
+      "sha256": "fbad4e10cbcc85acc6fb05ea2772e163ecadcb4dbed2a09732125237baa18d29"
+    },
+    {
+      "file": "src/world_gen/dressing.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/frontage.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/layout.rs",
+      "include": "../../content/world/valley_construction_v1.json",
+      "sha256": "1d8de6fc39a721eae2241d80285473f0c8c6089bb819fc468069b8618feee644"
+    },
+    {
+      "file": "src/world_gen/layout.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/mod.rs",
+      "include": "../../content/world/valley_world_v1.json",
+      "sha256": "b4527023dcfd7bbfbb0ba01f2ba7204797ee46ae24afc5427cb9e41c388544bd"
+    },
+    {
+      "file": "src/world_gen/mod.rs",
+      "include": "../../content/world/building_archetypes_v1.json",
+      "sha256": "c9d1ff8e3c0644fdf77fe50fabdd06a5fc42f7c242d486bdd103c0af871a5b60"
+    },
+    {
+      "file": "src/world_gen/mod.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/report.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/tests.rs",
+      "include": "../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/architecture/identity.rs",
+      "include": "../../../art/buildings/mesh_assets/far_facades/MANIFEST.json",
+      "sha256": "d853a3127523d15192960fcbc3d8ee3c58293fbe7902704a809b366340e935b1"
+    },
+    {
+      "file": "src/world_gen/architecture/mod.rs",
+      "include": "../../../art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+      "sha256": "936e08ae334ceb78ff6c4f39991313f6525d4b2c33c56a42d17f481031ad3501"
+    },
+    {
+      "file": "src/world_gen/architecture/mod.rs",
+      "include": "../../../content/world/architecture_rules.json",
+      "sha256": "fe7afd69547f49c9ba9ef398306c73bc014ca210399724f531450dba79ac8099"
+    },
+    {
+      "file": "src/world_gen/architecture/tests.rs",
+      "include": "../../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/world_gen/city/mod.rs",
+      "include": "../../../content/world/city_settings.json",
+      "sha256": "c86c0183c9e6fba5045f3728bbe031600921afcec6556b8cc9e7ddd0b598c66c"
+    },
+    {
+      "file": "src/world_gen/city/mod.rs",
+      "include": "../../../content/world/city5300.json",
+      "sha256": "52d6d4f61f00acccc540470a5cdc36074eb4760b43df56ef5823c32f0aa7b83f"
+    },
+    {
+      "file": "src/world_gen/city/mod.rs",
+      "include": "../../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/world_gen/city/tests.rs",
+      "include": "../../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/world_gen/city/tests.rs",
+      "include": "../../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "src/world_gen/city/visuals.rs",
+      "include": "../../../art/buildings/mesh_assets/catalog_designs.json",
+      "sha256": "02ac778d994cd01a9d7338c32c5f33316fba86c77406f9f6bfd99670a34c9c43"
+    },
+    {
+      "file": "src/world_gen/hills/city_slice.rs",
+      "include": "../../../crates/rr_content/src/hills_furnishing_actual_fixture.json",
+      "sha256": "4c997d0c4ff0ba4956b39fe46ca0eed08e1cf2a046a1650b881c337605c23e17"
+    },
+    {
+      "file": "src/world_gen/metropolis/geometry.rs",
+      "include": "../../../assets/metropolis/facades.rgba",
+      "sha256": "6252ef6a9fa52dcdd714cefc83a92e5665e8faaa42ca30c4398a4e74634f7cb8"
+    },
+    {
+      "file": "src/world_gen/metropolis/geometry.rs",
+      "include": "../../../assets/metropolis/facades-packed.rgba",
+      "sha256": "6f42adabc85306eef4a1ee5bb8e89c4369441707a73fcea6b51501a7fe4cc2e4"
+    },
+    {
+      "file": "src/world_gen/metropolis/geometry.rs",
+      "include": "../../../assets/metropolis/facades-packed.rgba",
+      "sha256": "6f42adabc85306eef4a1ee5bb8e89c4369441707a73fcea6b51501a7fe4cc2e4"
+    },
+    {
+      "file": "src/world_gen/metropolis/geometry.rs",
+      "include": "../../../docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1"
+    },
+    {
+      "file": "src/world_gen/metropolis/geometry.rs",
+      "include": "../../../docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518"
+    },
+    {
+      "file": "src/world_gen/hills/woodland/tree_lods.rs",
+      "include": "../../../../content/hills_tree_lods.json",
+      "sha256": "30c69b611825f44529eb1b2a6d352ea2c6f9b25b611d2b9ef2c8c46ecad0aa7c"
+    },
+    {
+      "file": "src/verification/animal_contacts/query_tests.rs",
+      "include": "query_fixture.json",
+      "sha256": "915f5cb40486d25f54cfbd28e7557a95dbbbc63beecc744b8f2f942b4fb4413a"
+    },
+    {
+      "file": "src/verification/animal_contacts/legal_yield/tests.rs",
+      "include": "../../../../content/input.json",
+      "sha256": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+    },
+    {
+      "file": "src/recovery/standup/tests.rs",
+      "include": "valley_snapshot.json",
+      "sha256": "dc189341842bc149cf6333ddeed722ae9e3f9c1ca6e7f1bb3a5ed35698a43fd3"
+    },
+    {
+      "file": "src/recovery/standup/tests.rs",
+      "include": "../../../content/tracks/valley.json",
+      "sha256": "3639338194a736c4757c76c3a4b7253ccbfbb1514ec64fa10125e8abc4b2e661"
+    },
+    {
+      "file": "src/recovery/standup/tests/support_order_tests.rs",
+      "include": "metro_upright_snapshot.json",
+      "sha256": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0"
+    },
+    {
+      "file": "src/recovery/standup/tests/support_order_tests/grounding_tests.rs",
+      "include": "../metro_upright_snapshot.json",
+      "sha256": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0"
+    },
+    {
+      "file": "src/environment/crossing_motion/tests.rs",
+      "include": "../../../content/tracks/city5300.json",
+      "sha256": "f569fee37b7738ed0aa0dc21ac9a1015d6834a9522c8acc70a7b4a2da59d4d9c"
+    },
+    {
+      "file": "crates/rr_content/src/biomechanics.rs",
+      "include": "../../../content/biomechanics.json",
+      "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+    },
+    {
+      "file": "crates/rr_content/src/city.rs",
+      "include": "../../../content/world/city5300.json",
+      "sha256": "52d6d4f61f00acccc540470a5cdc36074eb4760b43df56ef5823c32f0aa7b83f"
+    },
+    {
+      "file": "crates/rr_content/src/construction.rs",
+      "include": "../../../content/world/valley_construction_v1.json",
+      "sha256": "1d8de6fc39a721eae2241d80285473f0c8c6089bb819fc468069b8618feee644"
+    },
+    {
+      "file": "crates/rr_content/src/crash_motion.rs",
+      "include": "../../../content/crash_motion.json",
+      "sha256": "dcfa79f73fe7cc6116d6ae533d462622d2a6733679ad4a535d72ec3750cb756c"
+    },
+    {
+      "file": "crates/rr_content/src/crash_thresholds.rs",
+      "include": "../../../content/crash_thresholds.json",
+      "sha256": "4da20a24166edbd00c6270c60b2d6b1cbeb5a1028bac8885cdb9d17767f046d8"
+    },
+    {
+      "file": "crates/rr_content/src/crash_thresholds.rs",
+      "include": "../../../content/crash_thresholds.json",
+      "sha256": "4da20a24166edbd00c6270c60b2d6b1cbeb5a1028bac8885cdb9d17767f046d8"
+    },
+    {
+      "file": "crates/rr_content/src/destruction.rs",
+      "include": "../../../content/world/destruction.json",
+      "sha256": "8776e7d0cad68e7c8b1062730567bb5f62188bda8395509aab96dc943c1bc8ee"
+    },
+    {
+      "file": "crates/rr_content/src/facade_atlas.rs",
+      "include": "../../../art/buildings/mesh_assets/far_facades/MANIFEST.json",
+      "sha256": "d853a3127523d15192960fcbc3d8ee3c58293fbe7902704a809b366340e935b1"
+    },
+    {
+      "file": "crates/rr_content/src/facade_atlas.rs",
+      "include": "../../../art/buildings/mesh_assets/storey_kit/MANIFEST.json",
+      "sha256": "936e08ae334ceb78ff6c4f39991313f6525d4b2c33c56a42d17f481031ad3501"
+    },
+    {
+      "file": "crates/rr_content/src/furnishing_audit.rs",
+      "include": "hills_furnishing_actual_fixture.json",
+      "sha256": "4c997d0c4ff0ba4956b39fe46ca0eed08e1cf2a046a1650b881c337605c23e17"
+    },
+    {
+      "file": "crates/rr_content/src/hand_contacts.rs",
+      "include": "../../../content/hand-contacts.json",
+      "sha256": "fa5cecd69f0cf7f54168fc973f12dbb3f254a38cf93dd27f341a8e2fde6b6be7"
+    },
+    {
+      "file": "crates/rr_content/src/handling.rs",
+      "include": "../../../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "crates/rr_content/src/handling.rs",
+      "include": "../../../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "crates/rr_content/src/identity.rs",
+      "include": "../../../content/handling.json",
+      "sha256": "f10a5dfb2aa49cef57d2499325c010ae90ea8c70ead53c3a14fd30006401146b"
+    },
+    {
+      "file": "crates/rr_content/src/identity.rs",
+      "include": "../../../content/tracks/handling.json",
+      "sha256": "5659d5f1842a6e76c7c65dd5500dc1784cd4974a023d9e04539f96eb3253303f"
+    },
+    {
+      "file": "crates/rr_content/src/lib.rs",
+      "include": "../../../content/catalog.json",
+      "sha256": "ef7a065bf9b0a9341c45c4ac16e2ac0897e58ecfb136b77a64353b76997c9f51"
+    },
+    {
+      "file": "crates/rr_content/src/lib.rs",
+      "include": "../../../content/catalog.json",
+      "sha256": "ef7a065bf9b0a9341c45c4ac16e2ac0897e58ecfb136b77a64353b76997c9f51"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis_facades.json",
+      "sha256": "c6a50dca9492d77e5b12629be58cfe304672b2d883da76c19b26bc5a2ac60d9f"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../assets/metropolis/PROVENANCE.json",
+      "sha256": "29a8f28484a0e9c2280ca040dd997cf9a86f3da4e2521955b77a68e5a4a707d5"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis.rs",
+      "include": "../../../content/world/metropolis.json",
+      "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6"
+    },
+    {
+      "file": "crates/rr_content/src/metropolis_palette.rs",
+      "include": "../../../content/world/metropolis_facades.json",
+      "sha256": "c6a50dca9492d77e5b12629be58cfe304672b2d883da76c19b26bc5a2ac60d9f"
+    },
+    {
+      "file": "crates/rr_content/src/motion.rs",
+      "include": "../../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "crates/rr_content/src/motion.rs",
+      "include": "../../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "crates/rr_content/src/motion.rs",
+      "include": "../../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "crates/rr_content/src/police.rs",
+      "include": "../../../content/police.json",
+      "sha256": "dc2643d0d2baa2f38ca38d5d32c6488f83d10bf3088a6f9255c25d13256ed1ca"
+    },
+    {
+      "file": "crates/rr_content/src/police.rs",
+      "include": "../../../content/police.json",
+      "sha256": "dc2643d0d2baa2f38ca38d5d32c6488f83d10bf3088a6f9255c25d13256ed1ca"
+    },
+    {
+      "file": "crates/rr_content/src/props.rs",
+      "include": "../../../content/props.json",
+      "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+    },
+    {
+      "file": "crates/rr_content/src/props.rs",
+      "include": "../../../content/props.json",
+      "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+    },
+    {
+      "file": "crates/rr_content/src/recovery.rs",
+      "include": "../../../content/recovery.json",
+      "sha256": "c8e9969b2cbca825bad5ea01a87fe9edab66293bd813c09c7aa0d609046419b9"
+    },
+    {
+      "file": "crates/rr_content/src/rivals.rs",
+      "include": "../../../content/rival_profiles.json",
+      "sha256": "e17dd357acd767d7afc0d58da5087c3b6a556c6f67eaab472c3069baac1b6865"
+    },
+    {
+      "file": "crates/rr_content/src/track.rs",
+      "include": "../../../content/tracks/handling.json",
+      "sha256": "5659d5f1842a6e76c7c65dd5500dc1784cd4974a023d9e04539f96eb3253303f"
+    },
+    {
+      "file": "crates/rr_content/src/track.rs",
+      "include": "../../../content/tracks/hills.json",
+      "sha256": "f9b240e4c965d07b2d69ab000ba079bd12b262645d3cda92b965bdbeeb5ebbc3"
+    },
+    {
+      "file": "crates/rr_content/src/track.rs",
+      "include": "../../../content/tracks/hills-east.json",
+      "sha256": "0cf40c399d38327e4074b8695baf61362ac2b16fcfe325dcb0cde2d45190bb19"
+    },
+    {
+      "file": "crates/rr_content/src/velocity_muscles.rs",
+      "include": "../../../content/velocity_muscles.json",
+      "sha256": "2294b1cdb327d835dd457954eab612f5163513bb10dda1a0eda27987fc501ce0"
+    },
+    {
+      "file": "crates/rr_content/src/weapon_models.rs",
+      "include": "../../../assets/weapons/catalog.json",
+      "sha256": "3eedf039c1ff36005fef5acb7b761ce73172b3a74549d39388465e92742b3425"
+    },
+    {
+      "file": "crates/rr_content/src/weapon_models.rs",
+      "include": "../../../assets/weapons/catalog.json",
+      "sha256": "3eedf039c1ff36005fef5acb7b761ce73172b3a74549d39388465e92742b3425"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../content/weapons.json",
+      "sha256": "2584c3e8186fa8d517295629a914c0c6729250f33e4fe458219f51a8f03833b3"
+    },
+    {
+      "file": "crates/rr_content/src/weapons.rs",
+      "include": "../../../assets/models/motion.json",
+      "sha256": "297118561723216a3e72f38995e90e021bd00217246f7ed9a933dcb961d70a36"
+    },
+    {
+      "file": "crates/rr_content/src/world.rs",
+      "include": "../../../content/world/valley_world_v1.json",
+      "sha256": "b4527023dcfd7bbfbb0ba01f2ba7204797ee46ae24afc5427cb9e41c388544bd"
+    },
+    {
+      "file": "crates/rr_content/src/world.rs",
+      "include": "../../../content/world/building_archetypes_v1.json",
+      "sha256": "c9d1ff8e3c0644fdf77fe50fabdd06a5fc42f7c242d486bdd103c0af871a5b60"
+    },
+    {
+      "file": "crates/rr_content/src/world_art.rs",
+      "include": "../../../content/world/art.json",
+      "sha256": "d4996f59cf7879276f1f3ae299bc8efe7c73db869e9588333431ed74aa0e8e33"
+    }
+  ]
+}

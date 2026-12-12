@@ -1,0 +1,16 @@
+{
+  "python_sources": {
+    "analyze.py": "f47291f5ee43eea00e96fb11193def1364b0533114fe6eaca0a9d5d79d73c334",
+    "focus_audit.py": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+    "prepare_clone.py": "1932151c4e24c28bdd189004f7422fb6e2fdafd48777f99c0b64f357c9e8e782",
+    "rebase_e07.py": "98464e238cc595d5d735d396cae45faf418fd00b07a4d9f5032a4176369e92ee",
+    "refresh_clone_mtimes.py": "1150e4c7bcadd381c0712947f713218841c6bdd9981f3e132fc4c299bba73c9f",
+    "review_frames.py": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63",
+    "run_six.py": "9931c14d69bf6ac8646a1cf45168374c60995b4c839675fe46a10a35cb839c27",
+    "stage.py": "5886f6984d1ec243ea099d5cccaf9e348f2b603319471b2757058f14cd18be4a",
+    "test_controls.py": "ed855d99f925f756d110cd274c6d7dec6938ec52cf8a068cf5fe48fda0ac2e3e",
+    "validate_run.py": "2d490e59026fe435bc35a01f1be7c2f3e3540f9648ebf68ea41c5ff7994dde77"
+  },
+  "native_executed": false,
+  "limits": "Runner preparation only; source/binary attestation checked separately at native execution."
+}

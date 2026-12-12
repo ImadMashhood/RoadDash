@@ -1,0 +1,20 @@
+{
+  "status": "prepared",
+  "source_manifest_sha256": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "changed": [
+    "src/biomechanics/mod.rs",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs",
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/mod.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs"
+  ],
+  "added": [
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs"
+  ],
+  "same_lock_toml_assets_all_other_files": true,
+  "base_unchanged": true
+}

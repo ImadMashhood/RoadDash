@@ -1,0 +1,10 @@
+{
+  "original_compile": "qualification-once/COMPILE.json FAIL101",
+  "original_inputs": "compile01-inputs",
+  "correction_only": [
+    "installedBevy20set_executor(SingleThreadedExecutor::new)",
+    "capturedserialreference siblingmodulequalifiedoneleveldeeper"
+  ],
+  "runtime_candidate_changed": false,
+  "acceptance_changed": false
+}

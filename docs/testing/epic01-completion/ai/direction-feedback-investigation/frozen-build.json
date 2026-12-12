@@ -1,0 +1,25 @@
+{
+  "binary": "/tmp/epic01-verge-decision-trace/bin/road-dash",
+  "binary_sha256": "a6cdfa457156e40be67476c662892aebda2b42169f39b267d0f034e7ed9a0bcf",
+  "source_manifest_sha256": "545c7ea5e00776190ed3f6bc66234c7bdd690e51502d5eb0016de3ce0b4ff6ce",
+  "source_file_count": 1199,
+  "main_source_before_after_build": "1e8ccd3b0d41ca13d2346b879aedb448838fa5ea212ef02c5ecf19e322a1702c",
+  "main_unchanged_during_build": true,
+  "candidate_unchanged_during_build": true,
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--bin",
+    "road-dash"
+  ],
+  "exit_code": 0,
+  "jobs": 2,
+  "finished_utc": "2026-12-04T04:33:21.531595+00:00",
+  "private_inputs": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-verge-trace-isolated-inputs",
+  "input_copy": "cp -a --reflink=always (independent btrfs COW copies), no live main assets/art/vendor/docs/tools links",
+  "native_executed": false
+}

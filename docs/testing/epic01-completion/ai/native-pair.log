@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 05s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-89d3f9659bd90ae0)
+
+running 1 test
+AI-NATIVE-PAIR 7/5 start_lanes=0/-3.5 attempts=1 confirmed=true gap=0.17955017 lane=-2.0799074 minimum_lateral=2.0799074 speeds=37.802902/37.923008 plans=Some(Plan { lane: -1.2662959, speed: 38.06652, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+AI-NATIVE-PAIR 7/5 start_lanes=-0.6/-6.7 attempts=1 confirmed=true gap=0.36108398 lane=-2.0774155 minimum_lateral=2.0774155 speeds=40.838676/40.970142 plans=Some(Plan { lane: -1.4798996, speed: 41.36951, avoiding: false })/Some(Plan { lane: -2.72, speed: 59.016945, avoiding: false })
+test game::racer_ai_tests::native_roster_pair_seven_and_five_can_align_and_fight_with_both_ai_controllers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 587 filtered out; finished in 0.34s
+

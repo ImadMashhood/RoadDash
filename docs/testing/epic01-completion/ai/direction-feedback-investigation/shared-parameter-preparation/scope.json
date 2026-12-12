@@ -1,0 +1,19 @@
+{
+  "main_source_before_after": "1e8ccd3b0d41ca13d2346b879aedb448838fa5ea212ef02c5ecf19e322a1702c",
+  "main_unchanged": true,
+  "candidate_files": {
+    "src/game/driving.rs": "ec6c59a6eefefcc75071467dc47e3298fedc202cf093ed0b440824c4de86307d",
+    "src/game/oriented_escape.rs": "2bd0bcd97271cb49942ff4ea0ee867d7d0c21a982e4fc54ecf8f03810e5a1a82"
+  },
+  "unchanged_query_and_guard_functions": {
+    "guard_shape": true,
+    "motion_clear": true,
+    "positive_obstruction": true,
+    "angle": true,
+    "supports": true,
+    "unresolved_query": true
+  },
+  "admit_only_adds_parameter_argument_and_replaces_budget_lookup": true,
+  "patch_sha256": "05a0a7e2b08c48a3e862c350fed8d4c6df360ff50261450c1cadc370fd9d17c9",
+  "status": "PRIVATE uncompiled/unrun candidate. No main/Cargo/native changes, no measured performance gain or broader requirement closure."
+}

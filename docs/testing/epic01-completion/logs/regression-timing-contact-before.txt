@@ -1,0 +1,18 @@
+
+running 1 test
+landing-contact LandingObservation { tick: 4433, racer: 0, support: 4294967230, incoming: [-0.11947631, -9.658336, 54.71191], support_velocity: [0.0, 0.0, 0.0], support_normal: [-0.0, 1.0000004, -9.313226e-10], normal_closing_mps: 9.658336, downward_relative_mps: 9.658336, crash: false }
+landing-contact LandingObservation { tick: 4434, racer: 0, support: 4294967230, incoming: [-0.201416, -10.150428, 55.00488], support_velocity: [0.0, 0.0, 0.0], support_normal: [-0.0, 1.0000001, 1.8626451e-9], normal_closing_mps: 10.150428, downward_relative_mps: 10.150428, crash: false }
+landing-contact LandingObservation { tick: 4435, racer: 0, support: 4294967230, incoming: [-0.25177002, -10.64797, 54.70825], support_velocity: [0.0, 0.0, 0.0], support_normal: [-0.0, 1.0000002, -0.0], normal_closing_mps: 10.64797, downward_relative_mps: 10.64797, crash: false }
+landing-contact LandingObservation { tick: 4454, racer: 0, support: 4294967230, incoming: [-4.5085144, -21.132751, 54.810787], support_velocity: [0.0, 0.0, 0.0], support_normal: [1.1641532e-10, 1.0, -0.0], normal_closing_mps: 21.132751, downward_relative_mps: 21.132751, crash: true }
+
+thread 'game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result' (1841128) panicked at src/game.rs:3655:9:
+assertion failed: saw_runout
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result ... FAILED
+
+failures:
+
+failures:
+    game::tests::point_to_point_driving_crosses_timing_lines_and_awards_one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 3.54s

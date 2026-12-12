@@ -1,0 +1,85 @@
+{
+  "run_id": 47170868640,
+  "jobs": [
+    {
+      "id": 144483537170,
+      "name": "check (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537621,
+      "name": "Features / windows-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537639,
+      "name": "Features / windows-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537704,
+      "name": "check (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537766,
+      "name": "Features / ubuntu-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537839,
+      "name": "Features / ubuntu-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537845,
+      "name": "Features / ubuntu-latest / default-debug",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537907,
+      "name": "Features / ubuntu-latest / offline-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483537984,
+      "name": "Features / windows-latest / netplay-serial",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144483538162,
+      "name": "Features / windows-latest / offline-debug-parallel",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "verification": {
+    "source_commit": "b785f4a405185fd367dba3ecf5117c732fb2f96b",
+    "default_app_tests": {
+      "passed": 687,
+      "failed": 0,
+      "ignored": 4
+    },
+    "core_tests": {
+      "passed": 211,
+      "failed": 0,
+      "ignored": 1
+    },
+    "content_tests": {
+      "passed": 66,
+      "failed": 0,
+      "ignored": 0
+    },
+    "original_high_speed_guard": "passed in both Linux and Windows default and offline jobs",
+    "note": "Counts and original test name parsed from completed job logs; all ten jobs succeeded. Hardware launch/input/audio not implied."
+  }
+}

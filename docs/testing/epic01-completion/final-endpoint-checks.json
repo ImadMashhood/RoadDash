@@ -1,0 +1,109 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.59051161800744,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-fmt.txt",
+    "utc": "2026-12-03T06:31:02.746640+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 11.777542874973733,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-clippy.txt",
+    "utc": "2026-12-03T06:31:14.524844+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 166.82497435301775,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-workspace.txt",
+    "utc": "2026-12-03T06:34:01.350378+00:00"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.3846490839496255,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-models.txt",
+    "utc": "2026-12-03T06:34:03.735837+00:00"
+  },
+  {
+    "name": "kcc",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "idle_and_animated_children_preserve_immediate_fixed_kcc_writeback",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.049424130003899336,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-kcc.txt",
+    "utc": "2026-12-03T06:34:03.785766+00:00"
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 22.254553515987936,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-build.txt",
+    "utc": "2026-12-03T06:34:26.040798+00:00"
+  },
+  {
+    "name": "offline-check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 0,
+    "seconds": 6.694538320996799,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-offline-check.txt",
+    "utc": "2026-12-03T06:34:32.736256+00:00"
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py"
+    ],
+    "exit_code": 1,
+    "seconds": 1.091202315990813,
+    "log": "docs/testing/epic01-completion/logs/final-endpoint-audit.txt",
+    "utc": "2026-12-03T06:34:33.827947+00:00"
+  }
+]

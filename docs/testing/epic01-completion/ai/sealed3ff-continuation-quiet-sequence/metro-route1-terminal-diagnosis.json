@@ -1,0 +1,1111 @@
+{
+  "source_commit": "3ffb711141a6604fb578c6b209ae23ecdcdc5b52",
+  "binary_sha256": "d283c7bc0ad0e5187e657b557e58e9fd529ce94e98e0c7b500a1daa7e527deab",
+  "native_log_sha256": "c4e2c6407e5fa929b78559be81c16636af090a37515ae837f8032611f66917ff",
+  "actual_terminal_sample": {
+    "attack_serial": 0,
+    "brake": 0.0,
+    "brake_held": false,
+    "combat_desired_speed": 45.69444274902344,
+    "confirmed_incidents": 0,
+    "decision": "Race",
+    "effective_brake": 0.0,
+    "effective_throttle": 1.0,
+    "elapsed": 570.0715942382812,
+    "escape_active": false,
+    "escape_reverse": false,
+    "finished": null,
+    "frame": 34391,
+    "hit_chain": 0,
+    "id": 0,
+    "lane": -4.901193141937256,
+    "passing": false,
+    "plan": {
+      "avoiding": true,
+      "lane": -4.902241230010986,
+      "speed": 10.243440628051758
+    },
+    "progress": 6559.07763671875,
+    "recovery": "Falling",
+    "route": 1,
+    "speed": 0.0,
+    "target": null,
+    "throttle": 1.0,
+    "throttle_held": true,
+    "wasted": "RecoveryBlocked"
+  },
+  "terminal_header": "STANDUP terminal_failure owner=20075v0 buffered_lines=58",
+  "begin": "STANDUP begin owner=20075v0 torso=Vec3(206.74184, 59.93269, 3192.6692) rotation=Quat(-0.009817039, 0.08014626, 0.0007893766, 0.99673444) own_wreck=Some(65622v3)",
+  "owned_shape_count": 17,
+  "owned_shapes": [
+    {
+      "entity": "77201v2",
+      "rotation_xyzw": [
+        -0.28734657,
+        -0.25252497,
+        0.2533201,
+        0.8885337
+      ],
+      "translation": [
+        206.65376,
+        60.413548,
+        3192.4954
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.039000005, -0.0), b: Vec3(0.0, 0.039000005, 0.0) }, radius: 0.17099999 })"
+    },
+    {
+      "entity": "65537v3",
+      "rotation_xyzw": [
+        0.036734093,
+        0.07049396,
+        0.0026743854,
+        0.996832
+      ],
+      "translation": [
+        206.94865,
+        58.64077,
+        3192.6157
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.071, -0.0), b: Vec3(0.0, 0.071, 0.0) }, radius: 0.099 })"
+    },
+    {
+      "entity": "77200v2",
+      "rotation_xyzw": [
+        -0.044052072,
+        0.07137522,
+        0.02494888,
+        0.99616396
+      ],
+      "translation": [
+        206.74184,
+        59.93269,
+        3192.6692
+      ],
+      "typed_shape_debug": "Cuboid(Cuboid { half_extents: Vec3(0.25, 0.29, 0.16) })"
+    },
+    {
+      "entity": "77203v2",
+      "rotation_xyzw": [
+        0.0010214802,
+        -0.0069415253,
+        -0.039933093,
+        0.99917775
+      ],
+      "translation": [
+        206.27667,
+        59.932594,
+        3192.6965
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.09200001, -0.0), b: Vec3(0.0, 0.09200001, 0.0) }, radius: 0.107999995 })"
+    },
+    {
+      "entity": "65539v3",
+      "rotation_xyzw": [
+        0.025487494,
+        0.07649185,
+        -0.10835565,
+        0.9908372
+      ],
+      "translation": [
+        206.45605,
+        58.64666,
+        3192.6846
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.071, -0.0), b: Vec3(0.0, 0.071, 0.0) }, radius: 0.099 })"
+    },
+    {
+      "entity": "65659v3",
+      "rotation_xyzw": [
+        0.14723086,
+        -0.013706714,
+        -0.055314712,
+        0.98745906
+      ],
+      "translation": [
+        206.18103,
+        59.2721,
+        3192.6687
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.026, -0.0), b: Vec3(0.0, 0.026, 0.0) }, radius: 0.053999998 })"
+    },
+    {
+      "entity": "77202v2",
+      "rotation_xyzw": [
+        0.015120605,
+        0.06935644,
+        0.013709435,
+        0.9973831
+      ],
+      "translation": [
+        206.77252,
+        59.484947,
+        3192.6665
+      ],
+      "typed_shape_debug": "Cuboid(Cuboid { half_extents: Vec3(0.22, 0.14, 0.15) })"
+    },
+    {
+      "entity": "65657v3",
+      "rotation_xyzw": [
+        0.0052537825,
+        0.07037644,
+        0.0049063787,
+        0.99749464
+      ],
+      "translation": [
+        206.94644,
+        59.120094,
+        3192.636
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.1075, -0.0), b: Vec3(0.0, 0.1075, 0.0) }, radius: 0.1125 })"
+    },
+    {
+      "entity": "65622v3",
+      "rotation_xyzw": [
+        0.0068625114,
+        0.10892232,
+        0.15269521,
+        0.98222864
+      ],
+      "translation": [
+        206.38843,
+        58.160976,
+        3193.7405
+      ],
+      "typed_shape_debug": "Compound(Compound { shapes: [(Pose3 { rotation: Quat(0.0, 0.0, 0.0, 1.0), translation: Vec3(0.0, 0.85, 0.0), padding: 0 }, SharedShape ( Arc<Cuboid(Cuboid { half_extents: Vec3(0.22, 0.65, 1.12) })> ))], bvh: Bvh { nodes: BvhNodeVec([BvhNodeWide { left: BvhNode { mins: Vec3(-0.22, 0.20000005, -1.12), children: 0, maxs: Vec3(0.22, 1.5, 1.12), data: BvhNodeData(3221225473) }, right: BvhNode { mins: Vec3(0.0, 0.0, 0.0), children: 0, maxs: Vec3(0.0, 0.0, 0.0), data: BvhNodeData(0) } }]), parents: [BvhNodeIndex(0)], leaf_node_indices: {0: BvhNodeIndex(0)}, optimization: BvhIncrementalOptimizationState { rebuild_frame_index: 0, rebuild_start_index: 0 }, free_wide_nodes: [] }, aabbs: [Aabb { mins: Vec3(-0.22, 0.20000005, -1.12), maxs: Vec3(0.22, 1.5, 1.12) }], aabb: Aabb { mins: Vec3(-0.22, 0.20000005, -1.12), maxs: Vec3(0.22, 1.5, 1.12) }, flags: CompoundFlags(0), pseudo_normals: None })"
+    },
+    {
+      "entity": "77205v2",
+      "rotation_xyzw": [
+        -0.009707301,
+        0.20130973,
+        -0.079289675,
+        0.976265
+      ],
+      "translation": [
+        207.14456,
+        59.92095,
+        3192.5598
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.09200001, -0.0), b: Vec3(0.0, 0.09200001, 0.0) }, radius: 0.107999995 })"
+    },
+    {
+      "entity": "77204v2",
+      "rotation_xyzw": [
+        6.408804e-05,
+        -0.0069631906,
+        -0.03994974,
+        0.9991775
+      ],
+      "translation": [
+        206.20409,
+        59.527103,
+        3192.6953
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.05550001, -0.0), b: Vec3(0.0, 0.05550001, 0.0) }, radius: 0.0945 })"
+    },
+    {
+      "entity": "76571v3",
+      "rotation_xyzw": [
+        0.009027068,
+        0.053393655,
+        -0.0053135892,
+        0.99851865
+      ],
+      "translation": [
+        206.95668,
+        58.45467,
+        3192.6843
+      ],
+      "typed_shape_debug": "Cuboid(Cuboid { half_extents: Vec3(0.1, 0.06, 0.16) })"
+    },
+    {
+      "entity": "65727v3",
+      "rotation_xyzw": [
+        -0.030082282,
+        0.203032,
+        -0.07500689,
+        0.97583145
+      ],
+      "translation": [
+        207.12228,
+        59.50989,
+        3192.5728
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.05550001, -0.0), b: Vec3(0.0, 0.05550001, 0.0) }, radius: 0.0945 })"
+    },
+    {
+      "entity": "76570v3",
+      "rotation_xyzw": [
+        0.21844254,
+        0.18362772,
+        -0.027753284,
+        0.95801544
+      ],
+      "translation": [
+        207.08748,
+        59.26084,
+        3192.551
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.026, -0.0), b: Vec3(0.0, 0.026, 0.0) }, radius: 0.053999998 })"
+    },
+    {
+      "entity": "65535v3",
+      "rotation_xyzw": [
+        0.02816777,
+        0.07020124,
+        0.055736575,
+        0.9955762
+      ],
+      "translation": [
+        206.76094,
+        59.684227,
+        3192.6755
+      ],
+      "typed_shape_debug": "Cuboid(Cuboid { half_extents: Vec3(0.18, 0.09, 0.125) })"
+    },
+    {
+      "entity": "77143v3",
+      "rotation_xyzw": [
+        -0.02758496,
+        0.10659373,
+        -0.20005211,
+        0.973579
+      ],
+      "translation": [
+        206.42567,
+        58.469685,
+        3192.7622
+      ],
+      "typed_shape_debug": "Cuboid(Cuboid { half_extents: Vec3(0.1, 0.06, 0.16) })"
+    },
+    {
+      "entity": "65623v3",
+      "rotation_xyzw": [
+        0.0006477529,
+        0.079180315,
+        -0.106483154,
+        0.99115664
+      ],
+      "translation": [
+        206.55919,
+        59.115273,
+        3192.689
+      ],
+      "typed_shape_debug": "Capsule(Capsule { segment: Segment { a: Vec3(-0.0, -0.1075, -0.0), b: Vec3(0.0, 0.1075, 0.0) }, radius: 0.1125 })"
+    }
+  ],
+  "candidates": [
+    {
+      "offset_x": 0.0,
+      "offset_z": 0.0,
+      "candidate_point": [
+        206.74184,
+        59.93269,
+        3192.6692
+      ],
+      "support_hit_point": [
+        206.74184,
+        58.263237,
+        3192.6692
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8694539,
+      "derived_floor_y_from_printed_values": 58.2632361,
+      "derived_torso_floor_gap": 1.6694539000000006,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.6,
+      "offset_z": 0.0,
+      "candidate_point": [
+        207.33412,
+        59.93269,
+        3192.5732
+      ],
+      "support_hit_point": [
+        207.33412,
+        58.26182,
+        3192.5732
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8708673,
+      "derived_floor_y_from_printed_values": 58.2618227,
+      "derived_torso_floor_gap": 1.6708672999999976,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -0.6,
+      "offset_z": 0.0,
+      "candidate_point": [
+        206.14955,
+        59.93269,
+        3192.7651
+      ],
+      "support_hit_point": [
+        206.14955,
+        58.26465,
+        3192.7651
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8680403,
+      "derived_floor_y_from_printed_values": 58.26464970000001,
+      "derived_torso_floor_gap": 1.6680402999999941,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": 0.6,
+      "candidate_point": [
+        206.83769,
+        59.944508,
+        3193.2615
+      ],
+      "support_hit_point": [
+        206.83769,
+        58.27521,
+        3193.2615
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8692956,
+      "derived_floor_y_from_printed_values": 58.2752124,
+      "derived_torso_floor_gap": 1.669295599999998,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": -0.6,
+      "candidate_point": [
+        206.64598,
+        59.92087,
+        3192.077
+      ],
+      "support_hit_point": [
+        206.64598,
+        60.108353,
+        3192.077
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012519595,
+      "derived_floor_y_from_printed_values": 60.108350405,
+      "derived_torso_floor_gap": -0.1874804050000023,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.42426407,
+      "offset_z": 0.42426407,
+      "candidate_point": [
+        207.22842,
+        59.941048,
+        3193.02
+      ],
+      "support_hit_point": [
+        207.22842,
+        58.270702,
+        3193.02
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8703454,
+      "derived_floor_y_from_printed_values": 58.27070260000001,
+      "derived_torso_floor_gap": 1.670345399999995,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -0.42426407,
+      "offset_z": 0.42426407,
+      "candidate_point": [
+        206.39081,
+        59.941048,
+        3193.1558
+      ],
+      "support_hit_point": [
+        206.39081,
+        58.2727,
+        3193.1558
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8683454,
+      "derived_floor_y_from_printed_values": 58.2727026,
+      "derived_torso_floor_gap": 1.6683453999999998,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.42426407,
+      "offset_z": -0.42426407,
+      "candidate_point": [
+        207.09286,
+        59.92433,
+        3192.1826
+      ],
+      "support_hit_point": [
+        207.09286,
+        60.111664,
+        3192.1826
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012670186,
+      "derived_floor_y_from_printed_values": 60.111659814,
+      "derived_torso_floor_gap": -0.1873298140000017,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -0.42426407,
+      "offset_z": -0.42426407,
+      "candidate_point": [
+        206.25525,
+        59.92433,
+        3192.3184
+      ],
+      "support_hit_point": [
+        206.25525,
+        60.111984,
+        3192.3184
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012346589,
+      "derived_floor_y_from_printed_values": 60.111983411,
+      "derived_torso_floor_gap": -0.18765341099999944,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 1.2,
+      "offset_z": 0.0,
+      "candidate_point": [
+        207.92642,
+        59.93269,
+        3192.4775
+      ],
+      "support_hit_point": [
+        207.92642,
+        58.375412,
+        3192.4775
+      ],
+      "support_normal": [
+        -0.00086613436,
+        0.9997981,
+        -0.02007579
+      ],
+      "support_ray_toi": 1.7572776,
+      "derived_floor_y_from_printed_values": 58.3754124,
+      "derived_torso_floor_gap": 1.557277599999999,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -1.2,
+      "offset_z": 0.0,
+      "candidate_point": [
+        205.55725,
+        59.93269,
+        3192.8608
+      ],
+      "support_hit_point": [
+        205.55725,
+        58.26606,
+        3192.8608
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8666317,
+      "derived_floor_y_from_printed_values": 58.266058300000005,
+      "derived_torso_floor_gap": 1.6666316999999964,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": 1.2,
+      "candidate_point": [
+        206.93355,
+        59.956326,
+        3193.8535
+      ],
+      "support_hit_point": [
+        206.93355,
+        58.287186,
+        3193.8535
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8691423,
+      "derived_floor_y_from_printed_values": 58.2871837,
+      "derived_torso_floor_gap": 1.6691422999999972,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": -1.2,
+      "candidate_point": [
+        206.55013,
+        59.909054,
+        3191.4849
+      ],
+      "support_hit_point": [
+        206.55013,
+        60.09651,
+        3191.4849
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012541058,
+      "derived_floor_y_from_printed_values": 60.096512942000004,
+      "derived_torso_floor_gap": -0.18745894200000635,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.84852815,
+      "offset_z": 0.84852815,
+      "candidate_point": [
+        207.71501,
+        59.9494,
+        3193.371
+      ],
+      "support_hit_point": [
+        207.71501,
+        58.278175,
+        3193.371
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8712286,
+      "derived_floor_y_from_printed_values": 58.2781714,
+      "derived_torso_floor_gap": 1.6712285999999992,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -0.84852815,
+      "offset_z": 0.84852815,
+      "candidate_point": [
+        206.03976,
+        59.9494,
+        3193.6423
+      ],
+      "support_hit_point": [
+        206.03976,
+        58.28217,
+        3193.6423
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8672336,
+      "derived_floor_y_from_printed_values": 58.2821664,
+      "derived_torso_floor_gap": 1.6672335999999959,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.84852815,
+      "offset_z": -0.84852815,
+      "candidate_point": [
+        207.44391,
+        59.915977,
+        3191.696
+      ],
+      "support_hit_point": [
+        207.44391,
+        58.244305,
+        3191.696
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8716737,
+      "derived_floor_y_from_printed_values": 58.2443033,
+      "derived_torso_floor_gap": 1.6716736999999995,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -0.84852815,
+      "offset_z": -0.84852815,
+      "candidate_point": [
+        205.76866,
+        59.915977,
+        3191.9673
+      ],
+      "support_hit_point": [
+        205.76866,
+        60.10377,
+        3191.9673
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012208398,
+      "derived_floor_y_from_printed_values": 60.103768602,
+      "derived_torso_floor_gap": -0.18779160200000433,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 2.0,
+      "offset_z": 0.0,
+      "candidate_point": [
+        208.71614,
+        59.93269,
+        3192.3496
+      ],
+      "support_hit_point": [
+        208.71614,
+        58.373528,
+        3192.3496
+      ],
+      "support_normal": [
+        -0.00086497696,
+        0.999798,
+        -0.020075832
+      ],
+      "support_ray_toi": 1.7591624,
+      "derived_floor_y_from_printed_values": 58.3735276,
+      "derived_torso_floor_gap": 1.5591623999999982,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -2.0,
+      "offset_z": 0.0,
+      "candidate_point": [
+        204.76753,
+        59.93269,
+        3192.9888
+      ],
+      "support_hit_point": [
+        204.76753,
+        58.267944,
+        3192.9888
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8647472,
+      "derived_floor_y_from_printed_values": 58.2679428,
+      "derived_torso_floor_gap": 1.6647472000000008,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": 2.0,
+      "candidate_point": [
+        207.06134,
+        59.972084,
+        3194.643
+      ],
+      "support_hit_point": [
+        207.06134,
+        58.30315,
+        3194.643
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.868936,
+      "derived_floor_y_from_printed_values": 58.30314800000001,
+      "derived_torso_floor_gap": 1.668935999999995,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": -2.0,
+      "candidate_point": [
+        206.42233,
+        59.893295,
+        3190.6953
+      ],
+      "support_hit_point": [
+        206.42233,
+        60.080723,
+        3190.6953
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.0125714615,
+      "derived_floor_y_from_printed_values": 60.0807235385,
+      "derived_torso_floor_gap": -0.18742853850000074,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 1.4142135,
+      "offset_z": 1.4142135,
+      "candidate_point": [
+        208.3638,
+        59.960545,
+        3193.839
+      ],
+      "support_hit_point": [
+        208.3638,
+        58.403133,
+        3193.839
+      ],
+      "support_normal": [
+        -0.00086613436,
+        0.9997981,
+        -0.02007579
+      ],
+      "support_ray_toi": 1.7574135,
+      "derived_floor_y_from_printed_values": 58.40313150000001,
+      "derived_torso_floor_gap": 1.5574134999999956,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -1.4142135,
+      "offset_z": 1.4142135,
+      "candidate_point": [
+        205.57172,
+        59.960545,
+        3194.291
+      ],
+      "support_hit_point": [
+        205.57172,
+        58.29479,
+        3194.291
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8657564,
+      "derived_floor_y_from_printed_values": 58.294788600000004,
+      "derived_torso_floor_gap": 1.6657563999999994,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 1.4142135,
+      "offset_z": -1.4142135,
+      "candidate_point": [
+        207.91196,
+        59.904835,
+        3191.0474
+      ],
+      "support_hit_point": [
+        207.91196,
+        58.346684,
+        3191.0474
+      ],
+      "support_normal": [
+        -0.00086613436,
+        0.9997981,
+        -0.02007579
+      ],
+      "support_ray_toi": 1.7581531,
+      "derived_floor_y_from_printed_values": 58.3466819,
+      "derived_torso_floor_gap": 1.5581530999999984,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -1.4142135,
+      "offset_z": -1.4142135,
+      "candidate_point": [
+        205.11987,
+        59.904835,
+        3191.4993
+      ],
+      "support_hit_point": [
+        205.11987,
+        58.23834,
+        3191.4993
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8664957,
+      "derived_floor_y_from_printed_values": 58.2383393,
+      "derived_torso_floor_gap": 1.6664956999999987,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 3.0,
+      "offset_z": 0.0,
+      "candidate_point": [
+        209.7033,
+        59.93269,
+        3192.19
+      ],
+      "support_hit_point": [
+        209.7033,
+        58.371178,
+        3192.19
+      ],
+      "support_normal": [
+        -0.00086497696,
+        0.999798,
+        -0.020075832
+      ],
+      "support_ray_toi": 1.7615145,
+      "derived_floor_y_from_printed_values": 58.37117550000001,
+      "derived_torso_floor_gap": 1.5615144999999941,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -3.0,
+      "offset_z": 0.0,
+      "candidate_point": [
+        203.78038,
+        59.93269,
+        3193.1484
+      ],
+      "support_hit_point": [
+        203.78038,
+        58.270294,
+        3193.1484
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8623964,
+      "derived_floor_y_from_printed_values": 58.2702936,
+      "derived_torso_floor_gap": 1.6623963999999987,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": 3.0,
+      "candidate_point": [
+        207.2211,
+        59.99178,
+        3195.6301
+      ],
+      "support_hit_point": [
+        207.2211,
+        58.32311,
+        3195.6301
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8686728,
+      "derived_floor_y_from_printed_values": 58.3231072,
+      "derived_torso_floor_gap": 1.668672799999996,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 0.0,
+      "offset_z": -3.0,
+      "candidate_point": [
+        206.26257,
+        59.8736,
+        3189.7083
+      ],
+      "support_hit_point": [
+        206.26257,
+        60.060986,
+        3189.7083
+      ],
+      "support_normal": [
+        -0.0027809471,
+        0.99980503,
+        -0.01954336
+      ],
+      "support_ray_toi": 0.012614862,
+      "derived_floor_y_from_printed_values": 60.06098513800001,
+      "derived_torso_floor_gap": -0.18738513800000334,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 2.1213202,
+      "offset_z": 2.1213202,
+      "candidate_point": [
+        209.17479,
+        59.974472,
+        3194.4238
+      ],
+      "support_hit_point": [
+        209.17479,
+        58.415573,
+        3194.4238
+      ],
+      "support_normal": [
+        -0.00086497696,
+        0.999798,
+        -0.020075832
+      ],
+      "support_ray_toi": 1.758898,
+      "derived_floor_y_from_printed_values": 58.415574,
+      "derived_torso_floor_gap": 1.5588979999999992,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -2.1213202,
+      "offset_z": 2.1213202,
+      "candidate_point": [
+        204.98666,
+        59.974472,
+        3195.1018
+      ],
+      "support_hit_point": [
+        204.98666,
+        58.310562,
+        3195.1018
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.8639103,
+      "derived_floor_y_from_printed_values": 58.3105617,
+      "derived_torso_floor_gap": 1.6639102999999977,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": 2.1213202,
+      "offset_z": -2.1213202,
+      "candidate_point": [
+        208.49701,
+        59.890907,
+        3190.2366
+      ],
+      "support_hit_point": [
+        208.49701,
+        58.33091,
+        3190.2366
+      ],
+      "support_normal": [
+        -0.00086613436,
+        0.9997981,
+        -0.02007579
+      ],
+      "support_ray_toi": 1.7599993,
+      "derived_floor_y_from_printed_values": 58.330907700000004,
+      "derived_torso_floor_gap": 1.559999299999994,
+      "passes_logged_1_6_gap_condition": true,
+      "support_entity_not_recorded": true
+    },
+    {
+      "offset_x": -2.1213202,
+      "offset_z": -2.1213202,
+      "candidate_point": [
+        204.30888,
+        59.890907,
+        3190.9146
+      ],
+      "support_hit_point": [
+        204.30888,
+        58.225895,
+        3190.9146
+      ],
+      "support_normal": [
+        -0.00086625235,
+        0.99979806,
+        -0.020075772
+      ],
+      "support_ray_toi": 1.865012,
+      "derived_floor_y_from_printed_values": 58.225895,
+      "derived_torso_floor_gap": 1.6650119999999973,
+      "passes_logged_1_6_gap_condition": false,
+      "support_entity_not_recorded": true
+    }
+  ],
+  "foreign_blocker_lines": [
+    "STANDUP blocker entity=10922v0 world_pose=Pose3 { rotation: Quat(0.0, 0.082921684, 0.0, 0.996556), translation: Vec3(209.23875, 58.434307, 3192.0823), padding: 0 } shape_type=Compound world_aabb=Aabb { mins: Vec3(208.77815, 58.364307, 3191.6216), maxs: Vec3(209.69936, 60.80431, 3192.543) } parent_body_type=Some(KinematicPositionBased)",
+    "STANDUP blocker entity=10922v0 world_pose=Pose3 { rotation: Quat(0.0, 0.082921684, 0.0, 0.996556), translation: Vec3(209.23875, 58.434307, 3192.0823), padding: 0 } shape_type=Compound world_aabb=Aabb { mins: Vec3(208.77815, 58.364307, 3191.6216), maxs: Vec3(209.69936, 60.80431, 3192.543) } parent_body_type=Some(KinematicPositionBased)"
+  ],
+  "standing_hit_lines": [
+    "STANDUP standing_hit entity=10922v0",
+    "STANDUP standing_hit entity=10922v0"
+  ],
+  "observations": [
+    "The captured original torso support ray reports TOI1.8694539, giving approximately1.66945m torso-to-support height; the existing1.6m condition rejects that original candidate before setting original_support.",
+    "Two explicitly logged standing-volume hits are against the same foreign KinematicPositionBased compound collider10922v0. Its world pose/type/AABB are preserved; identity and primitive parameters were not exported.",
+    "The log does not record support-ray entity IDs or certify exact owned-part/wreck penetration depths. Absence of a detailed route log is not a clearance proof."
+  ],
+  "known_blocked_contract_comparison": {
+    "reference_test": "recovery::standup::tests::captured_interlocked_valley_rig_is_blocked_without_teleport_or_rescue",
+    "contract": "Known captured full16-body/wreck geometry is rejected without teleport/rescue, with actual three-second terminal RecoveryBlocked; deep opposing own-body/wreck contact was separately reconstructed there.",
+    "metro_equivalence_proven": false,
+    "reason": "Metro supplies a real terminal failure and captured poses, but different early support-gate/standing-volume observations and no reconstructed deep-contact certificate. Do not classify it as the same interlock or alter recovery from this evidence alone."
+  },
+  "limits": "Read-only curation. Derived heights use printed rounded float values, not new physics queries. No source/control/physics change, no collider-causality inference from the earlier facade image. The facade stop near6065m and later terminal pose at6559m are distinct observations."
+}

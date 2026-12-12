@@ -1,0 +1,12 @@
+{
+  "pid": 131080,
+  "pgid": 131076,
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ]
+}

@@ -1,0 +1,42 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: manual `!RangeInclusive::contains` implementation
+  --> src/game/oriented_escape.rs:77:12
+   |
+77 |           || travel_bound < 0.
+   |  ____________^
+78 | |         || travel_bound > MAX_DISTANCE
+   | |______________________________________^ help: use: `!(0. ..=MAX_DISTANCE).contains(&travel_bound)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#manual_range_contains
+   = note: `-D clippy::manual-range-contains` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::manual_range_contains)]`
+
+error: this `if` statement can be collapsed
+   --> src/verification/animal_contacts/legal_yield.rs:261:5
+    |
+261 | /     if !matches!(s.stage, Stage::Done | Stage::Failed) && s.last_tick != Some(tick) {
+262 | |         if let Err(error) = step(world, trial, &mut s) {
+263 | |             keys(world, &mut s, false, false);
+264 | |             s.stage = Stage::Failed;
+...   |
+271 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+261 ~     if !matches!(s.stage, Stage::Done | Stage::Failed) && s.last_tick != Some(tick)
+262 ~         && let Err(error) = step(world, trial, &mut s) {
+263 |             keys(world, &mut s, false, false);
+...
+269 |             trial.errors.push(error);
+270 ~         }
+    |
+
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

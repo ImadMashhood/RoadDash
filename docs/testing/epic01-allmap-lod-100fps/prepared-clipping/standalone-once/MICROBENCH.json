@@ -1,0 +1,177 @@
+{
+  "rows": [
+    {
+      "contained_percent": 100,
+      "repeat": 0,
+      "calls": 200000,
+      "old_ns": 28286540,
+      "candidate_ns": 22194437,
+      "hit_count_per100": 100,
+      "clipped_count_per100": 0,
+      "checksum": 18158513697557919872,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 100,
+      "repeat": 1,
+      "calls": 200000,
+      "old_ns": 27438473,
+      "candidate_ns": 22909715,
+      "hit_count_per100": 100,
+      "clipped_count_per100": 0,
+      "checksum": 18158513697557919872,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 100,
+      "repeat": 2,
+      "calls": 200000,
+      "old_ns": 27600327,
+      "candidate_ns": 22407996,
+      "hit_count_per100": 100,
+      "clipped_count_per100": 0,
+      "checksum": 18158513697557919872,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 75,
+      "repeat": 0,
+      "calls": 200000,
+      "old_ns": 27523733,
+      "candidate_ns": 22222990,
+      "hit_count_per100": 75,
+      "clipped_count_per100": 25,
+      "checksum": 5420332351519727248,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 75,
+      "repeat": 1,
+      "calls": 200000,
+      "old_ns": 26011044,
+      "candidate_ns": 22117864,
+      "hit_count_per100": 75,
+      "clipped_count_per100": 25,
+      "checksum": 5420332351519727248,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 75,
+      "repeat": 2,
+      "calls": 200000,
+      "old_ns": 26445847,
+      "candidate_ns": 21271821,
+      "hit_count_per100": 75,
+      "clipped_count_per100": 25,
+      "checksum": 5420332351519727248,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 25,
+      "repeat": 0,
+      "calls": 200000,
+      "old_ns": 26164361,
+      "candidate_ns": 20087296,
+      "hit_count_per100": 25,
+      "clipped_count_per100": 75,
+      "checksum": 8510802495812997392,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 25,
+      "repeat": 1,
+      "calls": 200000,
+      "old_ns": 25573726,
+      "candidate_ns": 19939991,
+      "hit_count_per100": 25,
+      "clipped_count_per100": 75,
+      "checksum": 8510802495812997392,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 25,
+      "repeat": 2,
+      "calls": 200000,
+      "old_ns": 27387809,
+      "candidate_ns": 20068570,
+      "hit_count_per100": 25,
+      "clipped_count_per100": 75,
+      "checksum": 8510802495812997392,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 0,
+      "repeat": 0,
+      "calls": 200000,
+      "old_ns": 26778189,
+      "candidate_ns": 20094500,
+      "hit_count_per100": 0,
+      "clipped_count_per100": 100,
+      "checksum": 5892709912434908544,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 0,
+      "repeat": 1,
+      "calls": 200000,
+      "old_ns": 25327566,
+      "candidate_ns": 20851124,
+      "hit_count_per100": 0,
+      "clipped_count_per100": 100,
+      "checksum": 5892709912434908544,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    },
+    {
+      "contained_percent": 0,
+      "repeat": 2,
+      "calls": 200000,
+      "old_ns": 27008079,
+      "candidate_ns": 19845253,
+      "hit_count_per100": 0,
+      "clipped_count_per100": 100,
+      "checksum": 5892709912434908544,
+      "quiet_cpu": false,
+      "fullframe_claim": false
+    }
+  ],
+  "summary": [
+    {
+      "contained_percent": 100,
+      "old_median_ns": 27600327,
+      "candidate_median_ns": 22407996,
+      "change_percent": -18.812570590196266
+    },
+    {
+      "contained_percent": 75,
+      "old_median_ns": 26445847,
+      "candidate_median_ns": 22117864,
+      "change_percent": -16.36545428096896
+    },
+    {
+      "contained_percent": 25,
+      "old_median_ns": 26164361,
+      "candidate_median_ns": 20068570,
+      "change_percent": -23.298069461738436
+    },
+    {
+      "contained_percent": 0,
+      "old_median_ns": 26778189,
+      "candidate_median_ns": 20094500,
+      "change_percent": -24.9594511413748
+    }
+  ],
+  "scope": "bounded private kernel only; not frame gain",
+  "quiet_cpu_field_in_raw": false,
+  "parent_exclusive_short_cpu_window": true
+}

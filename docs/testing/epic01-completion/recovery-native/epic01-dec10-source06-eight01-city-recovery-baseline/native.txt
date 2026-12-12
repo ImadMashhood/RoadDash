@@ -1,0 +1,15 @@
+2026-12-10T20:29:20.945839Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 3080", vendor: 4318, device: 8726, device_type: DiscreteGpu, device_pci_bus_id: "0000:0a:00.0", driver: "NVIDIA", driver_info: "620.70.06", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+2026-12-10T20:29:21.175096Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source06-eight01-city-recovery-baseline/logs/performance-141703.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+ACTUAL GLB CITY: 8904 modules, 100 facade designs; 146 total catalog assets
+AI roster verified: fourteen rivals, five fighters
+Audio output initialized: 7 playback sinks
+Native spatial bike engines audible during racing
+Native race music playing on repeat at gain 0.32
+Native local bike engine remained audible at the wreck
+Native remount 1: pickup error 0.0000 m
+Native second crash initialized: motion=Some([0.0, 0.0, 30.0]) backend=Some([0.0, 0.0, 30.0])
+Native remount 2: pickup error 0.0000 m
+Render smoke test passed: City Run 5300 m -> two crashes -> both recoveries -> finish

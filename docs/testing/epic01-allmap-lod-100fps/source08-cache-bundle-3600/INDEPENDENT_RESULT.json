@@ -1,0 +1,77 @@
+{
+  "status": "PASS_BOUNDED_EXISTING_CACHE_BUNDLE_3600",
+  "source": "canonical Source08 14a92f2a / original bf2fc80f",
+  "scope": "one genuine default cached bundle vs exhaustive bundle; ordered override absent; no scalar source",
+  "requested_ticks": 3600,
+  "simulated_seconds": 60,
+  "first_tick": 1981,
+  "last_tick": 5580,
+  "indexed_hash_and_record_mismatches": 0,
+  "first_mismatch": null,
+  "same_coverage_and_exclusions": true,
+  "configs": [
+    {
+      "blocked_cache": true,
+      "forecast_cache": false,
+      "ordered_search": true,
+      "ordered_search_override": null,
+      "replan_period_ticks": 6,
+      "shared_scan": true,
+      "static_cache": true
+    },
+    {
+      "blocked_cache": true,
+      "forecast_cache": false,
+      "ordered_search": false,
+      "ordered_search_override": null,
+      "replan_period_ticks": 6,
+      "shared_scan": true,
+      "static_cache": false
+    }
+  ],
+  "work_counts_functional_only": [
+    {
+      "drive_ms": 7007.6380380000155,
+      "forecast_cache_hits": 0,
+      "forecast_samples": 2325741,
+      "immediate_replans": 1863,
+      "plan_reuses": 40028,
+      "plan_searches": 13972,
+      "preliminary_searches": 13972,
+      "shared_clear_segments": 998430,
+      "shared_scan_ms": 811.2776460000003,
+      "shared_scans": 3600,
+      "static_blocked_cache_hits": 0,
+      "static_cache_hits": 22984,
+      "static_casts": 1314372,
+      "static_ms": 5173.365113999995,
+      "static_requests": 106707
+    },
+    {
+      "drive_ms": 13310.966160999971,
+      "forecast_cache_hits": 0,
+      "forecast_samples": 6918143,
+      "immediate_replans": 1863,
+      "plan_reuses": 40028,
+      "plan_searches": 13972,
+      "preliminary_searches": 13972,
+      "shared_clear_segments": 3269772,
+      "shared_scan_ms": 749.6422699999996,
+      "shared_scans": 3600,
+      "static_blocked_cache_hits": 0,
+      "static_cache_hits": 0,
+      "static_casts": 3648371,
+      "static_ms": 11244.724582999987,
+      "static_requests": 229974
+    }
+  ],
+  "all_fences_pass": true,
+  "limits": [
+    "Current60simulation-second Hills/seed25/single/high qualification only",
+    "Historical divergence evidence remains unchanged; this does not identify its cause",
+    "Listed-state FNV1a64 hashes/record counts, not full solver/contact replay",
+    "Concurrent compilers: no isolated CPU/FPS gain or100FPS/full-route/all-map claim",
+    "Different work counts are intentional; no equality gate imposed",
+    "No runtime/default/scalar/physics/cadence changes, builds, binary/media copies or retries"
+  ]
+}

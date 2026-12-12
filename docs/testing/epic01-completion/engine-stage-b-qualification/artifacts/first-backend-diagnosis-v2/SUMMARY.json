@@ -1,0 +1,1250 @@
+{
+  "scope": "actual first completed backend phases; no repair or certificate attribution",
+  "profiles": {
+    "old3732": [
+      {
+        "mode": "baseline",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 11,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 1,
+            "entity_index_debug": "5",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "9",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "12",
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "15",
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "18",
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "21",
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "24",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "27",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "30",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "33",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 11,
+            "entity_index_debug": "2",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 0,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 1,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 0,
+          "LegacySineHalf": 0,
+          "no_explicit_chart_in_original031_type": 10
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2486462950234571
+      },
+      {
+        "mode": "biomechanical",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 16,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 0,
+            "entity_index_debug": "2",
+            "role": 0
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "36",
+            "role": 11
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "37",
+            "role": 12
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "38",
+            "role": 13
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "39",
+            "role": 14
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "40",
+            "role": 15
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "5",
+            "role": 1
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "9",
+            "role": 2
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "12",
+            "role": 3
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "15",
+            "role": 4
+          },
+          {
+            "handle": 11,
+            "entity_index_debug": "18",
+            "role": 5
+          },
+          {
+            "handle": 12,
+            "entity_index_debug": "21",
+            "role": 6
+          },
+          {
+            "handle": 13,
+            "entity_index_debug": "24",
+            "role": 7
+          },
+          {
+            "handle": 14,
+            "entity_index_debug": "27",
+            "role": 8
+          },
+          {
+            "handle": 15,
+            "entity_index_debug": "30",
+            "role": 9
+          },
+          {
+            "handle": 16,
+            "entity_index_debug": "33",
+            "role": 10
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 0,
+            "role": 11
+          },
+          {
+            "handle": 1,
+            "role": 12
+          },
+          {
+            "handle": 2,
+            "role": 13
+          },
+          {
+            "handle": 3,
+            "role": 14
+          },
+          {
+            "handle": 4,
+            "role": 15
+          },
+          {
+            "handle": 6,
+            "role": 1
+          },
+          {
+            "handle": 7,
+            "role": 2
+          },
+          {
+            "handle": 8,
+            "role": 3
+          },
+          {
+            "handle": 9,
+            "role": 4
+          },
+          {
+            "handle": 10,
+            "role": 5
+          },
+          {
+            "handle": 11,
+            "role": 6
+          },
+          {
+            "handle": 12,
+            "role": 7
+          },
+          {
+            "handle": 13,
+            "role": 8
+          },
+          {
+            "handle": 14,
+            "role": 9
+          },
+          {
+            "handle": 15,
+            "role": 10
+          },
+          {
+            "handle": 16,
+            "role": 0
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 0,
+          "LegacySineHalf": 0,
+          "no_explicit_chart_in_original031_type": 15
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2493109096166777
+      }
+    ],
+    "new9a": [
+      {
+        "mode": "baseline",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 11,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 0,
+            "entity_index_debug": "EntityIndex(32)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 1,
+            "entity_index_debug": "EntityIndex(36)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "EntityIndex(39)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "EntityIndex(42)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "EntityIndex(45)",
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "EntityIndex(48)",
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "EntityIndex(51)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "EntityIndex(54)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "EntityIndex(57)",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "EntityIndex(60)",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "EntityIndex(29)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 1,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 11,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 0,
+          "LegacySineHalf": 0,
+          "no_explicit_chart_in_original031_type": 10
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2486462950234598
+      },
+      {
+        "mode": "biomechanical",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 16,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 1,
+            "entity_index_debug": "EntityIndex(32)",
+            "role": 1
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "EntityIndex(36)",
+            "role": 2
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "EntityIndex(39)",
+            "role": 3
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "EntityIndex(42)",
+            "role": 4
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "EntityIndex(45)",
+            "role": 5
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "EntityIndex(48)",
+            "role": 6
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "EntityIndex(51)",
+            "role": 7
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "EntityIndex(54)",
+            "role": 8
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "EntityIndex(57)",
+            "role": 9
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "EntityIndex(60)",
+            "role": 10
+          },
+          {
+            "handle": 11,
+            "entity_index_debug": "EntityIndex(63)",
+            "role": 11
+          },
+          {
+            "handle": 12,
+            "entity_index_debug": "EntityIndex(64)",
+            "role": 12
+          },
+          {
+            "handle": 13,
+            "entity_index_debug": "EntityIndex(65)",
+            "role": 13
+          },
+          {
+            "handle": 14,
+            "entity_index_debug": "EntityIndex(66)",
+            "role": 14
+          },
+          {
+            "handle": 15,
+            "entity_index_debug": "EntityIndex(67)",
+            "role": 15
+          },
+          {
+            "handle": 16,
+            "entity_index_debug": "EntityIndex(29)",
+            "role": 0
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 1,
+            "role": 0
+          },
+          {
+            "handle": 2,
+            "role": 1
+          },
+          {
+            "handle": 3,
+            "role": 2
+          },
+          {
+            "handle": 4,
+            "role": 3
+          },
+          {
+            "handle": 5,
+            "role": 4
+          },
+          {
+            "handle": 6,
+            "role": 5
+          },
+          {
+            "handle": 7,
+            "role": 6
+          },
+          {
+            "handle": 8,
+            "role": 7
+          },
+          {
+            "handle": 9,
+            "role": 8
+          },
+          {
+            "handle": 10,
+            "role": 9
+          },
+          {
+            "handle": 11,
+            "role": 10
+          },
+          {
+            "handle": 12,
+            "role": 11
+          },
+          {
+            "handle": 13,
+            "role": 12
+          },
+          {
+            "handle": 14,
+            "role": 13
+          },
+          {
+            "handle": 15,
+            "role": 14
+          },
+          {
+            "handle": 16,
+            "role": 15
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 0,
+          "LegacySineHalf": 0,
+          "no_explicit_chart_in_original031_type": 15
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2493104319839203
+      }
+    ],
+    "new9a-stage-b-chart": [
+      {
+        "mode": "baseline",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 11,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 0,
+            "entity_index_debug": "EntityIndex(32)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 1,
+            "entity_index_debug": "EntityIndex(36)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "EntityIndex(39)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "EntityIndex(42)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "EntityIndex(45)",
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "EntityIndex(48)",
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "EntityIndex(51)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "EntityIndex(54)",
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "EntityIndex(57)",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "EntityIndex(60)",
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "EntityIndex(29)",
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 1,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.599999904632568,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 2,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                3.5999999046325684,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 3,
+            "role": {
+              "creation_rest_xyz": [
+                -0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 4,
+            "role": {
+              "creation_rest_xyz": [
+                -0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 5,
+            "role": {
+              "creation_rest_xyz": [
+                0.44999998807907104,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 6,
+            "role": {
+              "creation_rest_xyz": [
+                0.49000000953674316,
+                3.6399998664855957,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 7,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 8,
+            "role": {
+              "creation_rest_xyz": [
+                -0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 9,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                3.2300000190734863,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 10,
+            "role": {
+              "creation_rest_xyz": [
+                0.17000000178813934,
+                2.75,
+                0.0
+              ]
+            }
+          },
+          {
+            "handle": 11,
+            "role": {
+              "creation_rest_xyz": [
+                0.0,
+                4.050000190734863,
+                0.0
+              ]
+            }
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 10,
+          "LegacySineHalf": 0,
+          "no_explicit_chart_in_original031_type": 0
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2486462950234598
+      },
+      {
+        "mode": "biomechanical",
+        "instrumented_peak_f32_exact_original": true,
+        "first_sync_fixed_elapsed_s": 0.016666667,
+        "first_sync_body_count": 16,
+        "creation_body_collider_ecs_bit_mismatches": [],
+        "has_any_childof": false,
+        "first_body_handle_order": [
+          {
+            "handle": 1,
+            "entity_index_debug": "EntityIndex(32)",
+            "role": 1
+          },
+          {
+            "handle": 2,
+            "entity_index_debug": "EntityIndex(36)",
+            "role": 2
+          },
+          {
+            "handle": 3,
+            "entity_index_debug": "EntityIndex(39)",
+            "role": 3
+          },
+          {
+            "handle": 4,
+            "entity_index_debug": "EntityIndex(42)",
+            "role": 4
+          },
+          {
+            "handle": 5,
+            "entity_index_debug": "EntityIndex(45)",
+            "role": 5
+          },
+          {
+            "handle": 6,
+            "entity_index_debug": "EntityIndex(48)",
+            "role": 6
+          },
+          {
+            "handle": 7,
+            "entity_index_debug": "EntityIndex(51)",
+            "role": 7
+          },
+          {
+            "handle": 8,
+            "entity_index_debug": "EntityIndex(54)",
+            "role": 8
+          },
+          {
+            "handle": 9,
+            "entity_index_debug": "EntityIndex(57)",
+            "role": 9
+          },
+          {
+            "handle": 10,
+            "entity_index_debug": "EntityIndex(60)",
+            "role": 10
+          },
+          {
+            "handle": 11,
+            "entity_index_debug": "EntityIndex(63)",
+            "role": 11
+          },
+          {
+            "handle": 12,
+            "entity_index_debug": "EntityIndex(64)",
+            "role": 12
+          },
+          {
+            "handle": 13,
+            "entity_index_debug": "EntityIndex(65)",
+            "role": 13
+          },
+          {
+            "handle": 14,
+            "entity_index_debug": "EntityIndex(66)",
+            "role": 14
+          },
+          {
+            "handle": 15,
+            "entity_index_debug": "EntityIndex(67)",
+            "role": 15
+          },
+          {
+            "handle": 16,
+            "entity_index_debug": "EntityIndex(29)",
+            "role": 0
+          }
+        ],
+        "first_collider_handle_order": [
+          {
+            "handle": 1,
+            "role": 0
+          },
+          {
+            "handle": 2,
+            "role": 1
+          },
+          {
+            "handle": 3,
+            "role": 2
+          },
+          {
+            "handle": 4,
+            "role": 3
+          },
+          {
+            "handle": 5,
+            "role": 4
+          },
+          {
+            "handle": 6,
+            "role": 5
+          },
+          {
+            "handle": 7,
+            "role": 6
+          },
+          {
+            "handle": 8,
+            "role": 7
+          },
+          {
+            "handle": 9,
+            "role": 8
+          },
+          {
+            "handle": 10,
+            "role": 9
+          },
+          {
+            "handle": 11,
+            "role": 10
+          },
+          {
+            "handle": 12,
+            "role": 11
+          },
+          {
+            "handle": 13,
+            "role": 12
+          },
+          {
+            "handle": 14,
+            "role": 13
+          },
+          {
+            "handle": 15,
+            "role": 14
+          },
+          {
+            "handle": 16,
+            "role": 15
+          }
+        ],
+        "actual_backend_joint_chart_counts": {
+          "Modern": 0,
+          "LegacySineHalf": 15,
+          "no_explicit_chart_in_original031_type": 0
+        },
+        "poststep_is_before_writeback_not_an_initial_pose_error": true,
+        "poststep_max_backend_vs_ecs_distance_m": 1.2493104319839203
+      }
+    ]
+  }
+}

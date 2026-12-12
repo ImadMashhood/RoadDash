@@ -1,0 +1,659 @@
+{
+  "1": {
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "native_exit_code": 0,
+    "recorded_frames": 19968,
+    "timing_proof": {
+      "finish_frame": 19740,
+      "finish_place": 9,
+      "finish_retained": true,
+      "finish_seconds": 325.93121337890625,
+      "maximum_rescues": 0,
+      "official_finish": {
+        "elapsed_seconds": 325.93121337890625,
+        "on_foot": false,
+        "place": 9,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 111,
+          "tick": 19901
+        }
+      },
+      "route": 1,
+      "runout_complete": true,
+      "solid_after_finish": true,
+      "start_frame": 747
+    },
+    "finished_ids": [
+      10,
+      14,
+      7,
+      9,
+      11,
+      2,
+      12,
+      0,
+      8
+    ],
+    "all15_finished": false,
+    "exit_reason": "normal_survey_boundary",
+    "required_proof_incomplete": false,
+    "source_binary_fences": "see original execution receipt",
+    "owned_cleanup": {
+      "owned_process_group": 3388437,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "first_live_event_count": 2,
+    "slot_zero_sampled_facts": {
+      "sample_count": 110,
+      "state_counts": {
+        "Riding": 102,
+        "Falling": 5,
+        "Mounting": 2,
+        "GettingUp": 1
+      },
+      "state_transitions": [
+        {
+          "state": "Riding",
+          "frame": 180,
+          "elapsed": 0.0,
+          "progress": 212.0
+        },
+        {
+          "state": "Falling",
+          "frame": 6480,
+          "elapsed": 104.99127960205078,
+          "progress": 4089.830322265625
+        },
+        {
+          "state": "Mounting",
+          "frame": 7200,
+          "elapsed": 116.99384307861328,
+          "progress": 4112.56787109375
+        },
+        {
+          "state": "Riding",
+          "frame": 7380,
+          "elapsed": 119.9944839477539,
+          "progress": 4113.02587890625
+        },
+        {
+          "state": "Falling",
+          "frame": 11340,
+          "elapsed": 185.98204040527344,
+          "progress": 5912.37646484375
+        },
+        {
+          "state": "Mounting",
+          "frame": 11520,
+          "elapsed": 188.98130798339844,
+          "progress": 5926.03076171875
+        },
+        {
+          "state": "Riding",
+          "frame": 11700,
+          "elapsed": 191.98057556152344,
+          "progress": 5943.30712890625
+        },
+        {
+          "state": "GettingUp",
+          "frame": 18540,
+          "elapsed": 305.9527587890625,
+          "progress": 9838.5966796875
+        },
+        {
+          "state": "Riding",
+          "frame": 18720,
+          "elapsed": 308.9520263671875,
+          "progress": 9854.2392578125
+        }
+      ],
+      "observed_Riding_departures": 3,
+      "observed_Riding_returns": 3,
+      "wasted_samples": 0,
+      "final_sample": {
+        "attack_serial": 0,
+        "brake": 1.0,
+        "brake_held": true,
+        "combat_desired_speed": 45.69444274902344,
+        "confirmed_incidents": 0,
+        "decision": "Race",
+        "effective_brake": 1.0,
+        "effective_throttle": 0.0,
+        "elapsed": 326.9476318359375,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": 325.93121337890625,
+        "frame": 19800,
+        "hit_chain": 0,
+        "id": 0,
+        "lane": -2.902759552001953,
+        "passing": true,
+        "plan": {
+          "avoiding": true,
+          "lane": -2.857708692550659,
+          "speed": 51.70000076293945
+        },
+        "progress": 10537.1376953125,
+        "recovery": "Riding",
+        "route": 1,
+        "speed": 29.987154006958008,
+        "target": null,
+        "throttle": 0.0,
+        "throttle_held": false,
+        "wasted": null
+      },
+      "progress_range_m": [
+        212.0,
+        10537.1376953125
+      ],
+      "lane_range_m": [
+        -8.161360740661621,
+        1.4832251071929932
+      ],
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "unfinished_Riding_zero_plan_sample_runs": [
+        {
+          "first_frame": 6300,
+          "last_frame": 6300,
+          "sample_count": 1,
+          "sampled_elapsed_span_s": 0.0,
+          "first": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 101.99063873291016,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 6300,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -3.949841260910034,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -3.9504456520080566,
+              "speed": 0.0
+            },
+            "progress": 4087.765380859375,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 21.52705192565918,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          },
+          "last": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 101.99063873291016,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 6300,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -3.949841260910034,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -3.9504456520080566,
+              "speed": 0.0
+            },
+            "progress": 4087.765380859375,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 21.52705192565918,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          }
+        },
+        {
+          "first_frame": 7380,
+          "last_frame": 7560,
+          "sample_count": 2,
+          "sampled_elapsed_span_s": 3.000640869140625,
+          "first": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 119.9944839477539,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 7380,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -8.161360740661621,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -5.815769672393799,
+              "speed": 0.0
+            },
+            "progress": 4113.02587890625,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 0.006366007030010223,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          },
+          "last": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 122.99512481689453,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 7560,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -8.161360740661621,
+            "passing": false,
+            "plan": {
+              "avoiding": true,
+              "lane": -5.815769672393799,
+              "speed": 0.0
+            },
+            "progress": 4113.02587890625,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 0.006366720423102379,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          }
+        },
+        {
+          "first_frame": 12600,
+          "last_frame": 12600,
+          "sample_count": 1,
+          "sampled_elapsed_span_s": 0.0,
+          "first": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 206.97691345214844,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 12600,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -2.1385841369628906,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -2.137723207473755,
+              "speed": 0.0
+            },
+            "progress": 6490.5302734375,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 24.098644256591797,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          },
+          "last": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 206.97691345214844,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 12600,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -2.1385841369628906,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -2.137723207473755,
+              "speed": 0.0
+            },
+            "progress": 6490.5302734375,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 24.098644256591797,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          }
+        },
+        {
+          "first_frame": 14940,
+          "last_frame": 14940,
+          "sample_count": 1,
+          "sampled_elapsed_span_s": 0.0,
+          "first": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 245.96739196777344,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 14940,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -2.716129779815674,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -2.729769468307495,
+              "speed": 0.0
+            },
+            "progress": 7597.75732421875,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 30.689558029174805,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          },
+          "last": {
+            "attack_serial": 0,
+            "brake": 1.0,
+            "brake_held": true,
+            "combat_desired_speed": 45.69444274902344,
+            "confirmed_incidents": 0,
+            "decision": "Race",
+            "effective_brake": 1.0,
+            "effective_throttle": 0.0,
+            "elapsed": 245.96739196777344,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "frame": 14940,
+            "hit_chain": 0,
+            "id": 0,
+            "lane": -2.716129779815674,
+            "passing": true,
+            "plan": {
+              "avoiding": true,
+              "lane": -2.729769468307495,
+              "speed": 0.0
+            },
+            "progress": 7597.75732421875,
+            "recovery": "Riding",
+            "route": 1,
+            "speed": 30.689558029174805,
+            "target": null,
+            "throttle": 0.0,
+            "throttle_held": false,
+            "wasted": null
+          }
+        }
+      ],
+      "closest_sampled_Riding_same_route_peer": {
+        "distance_m": 1.582793802781448,
+        "frame": 9900,
+        "ids": [
+          0,
+          1
+        ],
+        "signed_progress_gap_m": -1.1279296875,
+        "signed_lane_gap_m": -1.110410213470459
+      }
+    },
+    "actual_original_images": [
+      {
+        "file": "route1/images/racer-ai-10800.png",
+        "sha256": "7ef62f4a454bbcd7170893ae5d87b1d92b5cc82f4cd643130232465c764deebd",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route1/images/racer-ai-14400.png",
+        "sha256": "fbda577ea2131156aed77f7525c62d458eb138e13eb4e5e2139b193e0c1dbdec",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route1/images/racer-ai-18000.png",
+        "sha256": "ee47bf0136cbd2dc881ca93f476dc0c659e580992d1384fed3a366523870d843",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route1/images/racer-ai-3600.png",
+        "sha256": "b2d92786be92f3a95f44a22f3e67c34b25e188f09b2739122886bf76e742aad9",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route1/images/racer-ai-7200.png",
+        "sha256": "3789ec1611551f06dd9d3bacaa660d76e18a7020ffbdc7a893472d761395f275",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      }
+    ],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing",
+    "passive_observer_records": 5,
+    "passive_observer_scope": "Postphysics observation only. No trace_ai activation, policy/control/state mutation or decision casts. Recomputed endpoint/search queries are not the original predrive decision. Debug memory capped4096 bytes; descriptions max8 ancestors/max4 blockers; route preview first8 points. Functional diagnosis, no performance or collider-causality claim from appearance."
+  },
+  "0": {
+    "source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+    "native_exit_code": 0,
+    "recorded_frames": 15897,
+    "timing_proof": {
+      "finish_frame": 15698,
+      "finish_place": 2,
+      "finish_retained": true,
+      "finish_seconds": 258.58099365234375,
+      "maximum_rescues": 0,
+      "official_finish": {
+        "elapsed_seconds": 258.58099365234375,
+        "on_foot": false,
+        "place": 2,
+        "racer": 0,
+        "stamp": {
+          "epoch": 0,
+          "sequence": 74,
+          "tick": 15853
+        }
+      },
+      "route": 0,
+      "runout_complete": true,
+      "solid_after_finish": true,
+      "start_frame": 747
+    },
+    "finished_ids": [
+      0,
+      2,
+      4
+    ],
+    "all15_finished": false,
+    "exit_reason": "normal_survey_boundary",
+    "required_proof_incomplete": false,
+    "source_binary_fences": "see original execution receipt",
+    "owned_cleanup": {
+      "owned_process_group": 3393807,
+      "term_sent": false,
+      "kill_sent": false,
+      "group_still_present": false
+    },
+    "first_live_event_count": 0,
+    "slot_zero_sampled_facts": {
+      "sample_count": 88,
+      "state_counts": {
+        "Riding": 88
+      },
+      "state_transitions": [
+        {
+          "state": "Riding",
+          "frame": 180,
+          "elapsed": 0.0,
+          "progress": 212.0
+        }
+      ],
+      "observed_Riding_departures": 0,
+      "observed_Riding_returns": 0,
+      "wasted_samples": 0,
+      "final_sample": {
+        "attack_serial": 0,
+        "brake": 1.0,
+        "brake_held": true,
+        "combat_desired_speed": 45.69444274902344,
+        "confirmed_incidents": 0,
+        "decision": "Race",
+        "effective_brake": 1.0,
+        "effective_throttle": 0.0,
+        "elapsed": 260.9637451171875,
+        "escape_active": false,
+        "escape_reverse": false,
+        "finished": 258.58099365234375,
+        "frame": 15840,
+        "hit_chain": 0,
+        "id": 0,
+        "lane": -1.232693076133728,
+        "passing": true,
+        "plan": {
+          "avoiding": true,
+          "lane": 0.8325583934783936,
+          "speed": 40.122657775878906
+        },
+        "progress": 10554.0888671875,
+        "recovery": "Riding",
+        "route": 0,
+        "speed": 9.952747344970703,
+        "target": null,
+        "throttle": 0.0,
+        "throttle_held": false,
+        "wasted": null
+      },
+      "progress_range_m": [
+        212.0,
+        10554.0888671875
+      ],
+      "lane_range_m": [
+        -6.210622787475586,
+        4.3785295486450195
+      ],
+      "max_attack_serial": 0,
+      "max_confirmed_incidents": 0,
+      "unfinished_Riding_zero_plan_sample_runs": [],
+      "closest_sampled_Riding_same_route_peer": {
+        "distance_m": 6.924482803254241,
+        "frame": 4140,
+        "ids": [
+          0,
+          6
+        ],
+        "signed_progress_gap_m": -4.08740234375,
+        "signed_lane_gap_m": 5.589418947696686
+      }
+    },
+    "actual_original_images": [
+      {
+        "file": "route0/images/racer-ai-10800.png",
+        "sha256": "cf72778de18aada640e2356673edc12befb52fe0f1e4b0649acca3757502ef3e",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route0/images/racer-ai-14400.png",
+        "sha256": "68fb5f1b8f36c66911b8e7bf35ab53ee69e60e41390ab686d8a34ded8eda674e",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route0/images/racer-ai-3600.png",
+        "sha256": "01b8238bc81cceffd34d1a12d33735d4da43a36d4f215de8271fcf8f37b98a5b",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      },
+      {
+        "file": "route0/images/racer-ai-7200.png",
+        "sha256": "7201d0a2b17d49d8cab2cfef237ad7224db4074f780b96a0d5121f9136ca9ae2",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "actually_viewed_by_agent": true
+      }
+    ],
+    "raw_folder": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro0-timing-attempt01",
+    "passive_observer_records": 0,
+    "passive_observer_scope": "Postphysics observation only. No trace_ai activation, policy/control/state mutation or decision casts. Recomputed endpoint/search queries are not the original predrive decision. Debug memory capped4096 bytes; descriptions max8 ancestors/max4 blockers; route preview first8 points. Functional diagnosis, no performance or collider-causality claim from appearance."
+  }
+}

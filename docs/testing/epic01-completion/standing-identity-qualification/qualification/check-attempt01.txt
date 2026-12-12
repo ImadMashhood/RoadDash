@@ -1,0 +1,22 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-identity-skin-private/qualification/source)
+error[E0596]: cannot borrow `mesh` as mutable, as it is not declared as mutable
+   --> src/world_gen/hills/mounted.rs:483:13
+    |
+483 |         let mesh = meshes
+    |             ^^^^ not mutable
+...
+487 |         mesh.insert_attribute(
+    |         ---- cannot borrow as mutable
+...
+491 |         mesh.insert_attribute(Mesh::ATTRIBUTE_JOINT_WEIGHT, vec![[1., 0., 0., 0.]; count]);
+    |         ---- cannot borrow as mutable
+    |
+help: consider changing this to be mutable
+    |
+483 |         let mut mesh = meshes
+    |             +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `road-dash` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 1 previous error

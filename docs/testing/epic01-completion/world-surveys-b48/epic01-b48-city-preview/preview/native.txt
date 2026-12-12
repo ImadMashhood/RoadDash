@@ -1,0 +1,7 @@
+2026-12-04T01:19:01.667813Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+
+thread 'Compute Task Pool (5)' (2918543) panicked at src/bin/city_preview.rs:96:45:
+Run python3 tools/build_city_preview.py first: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+double free or corruption (!prev)

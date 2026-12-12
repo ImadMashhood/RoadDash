@@ -1,0 +1,11 @@
+{
+  "scope": "Historical read-only classification at35/81, not a second backlog or automatic closure",
+  "canonical_readme_sha256": "444f780e505ca0256b2489555debbd340b8b6f7e7331138f49c001c64ca926e7",
+  "published_commit": "fea84b951a9b0b6a916fe13c6d1b3586e1cd45ab",
+  "files_sha256": {
+    "AUDIT.md": "908d4996eb109b1acbdd6c1f63f0d3b469e0b82e51d4464913a3a27d1a20bca1",
+    "rows.json": "311cabb8a56fc9bdd47bc479090a3893d4823dc0b0cd4086c56df4909c506614"
+  },
+  "runtime_or_test_execution": false,
+  "controller_hardware_waiver": "Preserved as waived/unverified; other human/performance requirements not waived"
+}

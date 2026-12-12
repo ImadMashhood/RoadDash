@@ -1,0 +1,26 @@
+{
+  "scope": "ONE reason-only originalAssisted360 diagnostic, NOTacceptedrerun",
+  "window_calls_inclusive": [
+    28,
+    39
+  ],
+  "no_added_queries_no_algorithm_options_math_change": true,
+  "candidate04_source_sha256": "9e1e1d73cab554a064484279c5e5b91d2826c217a30599051bc9e8f7aed88b6f",
+  "observer_source_sha256": "99c195728109b7565d8b2ff209f19821b7788ff7136aeb13f8cda9cf250bb935",
+  "query_counts_original_observer": {
+    "ctx.intersect_shape(": [
+      2,
+      2
+    ],
+    "ctx.cast_shape(": [
+      5,
+      5
+    ],
+    "ctx.cast_shape_nonlinear(": [
+      1,
+      1
+    ]
+  },
+  "unchanged_test": true,
+  "unchanged_core": true
+}

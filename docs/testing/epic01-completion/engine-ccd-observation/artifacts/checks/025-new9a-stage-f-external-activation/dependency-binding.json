@@ -1,0 +1,52 @@
+{
+  "binary_marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/road-dash-c43bad610cbc6b50/bin-road-dash.json",
+  "binary_sha256": "98884c5cd855c28ebdaae3155835de3da243da6a79a38486d2eadd0844f37e7b",
+  "self_library_expected_fingerprint": 1608785886188394249,
+  "self_library_marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/road-dash-09aa01e2608f2039/lib-road_dash",
+  "dependencies": {
+    "bevy": {
+      "expected_fingerprint": 5236357227482034878,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/bevy-19a6c938eed92f98/lib-bevy",
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "sha256": "86430e1b345cb6833c1a887727f8d8bd6470a650e9827f4a35452324d9d88489"
+    },
+    "bevy_rapier3d": {
+      "expected_fingerprint": 18036982068195830927,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/bevy_rapier3d-4d8bc4218a377772/lib-bevy_rapier3d",
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+      "sha256": "07a42005e0c92be6f6c6f16e3e938c19e08187df4bae69f4cc8dc9d58a28acc2"
+    },
+    "serde_json": {
+      "expected_fingerprint": 2846099489195594354,
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/serde_json-90a0f14728186346/lib-serde_json",
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  },
+  "actual_rapier": {
+    "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/librapier3d-87acafc1bbef78ef.rlib",
+    "sha256": "d400d370dd4e34fa2a8c03018113d27674b16dd60c1ffe6a83fb6241f7f5cac4",
+    "expected_fingerprint": 3025436805212530955,
+    "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/.fingerprint/rapier3d-87acafc1bbef78ef/lib-rapier3d",
+    "features": "[\"alloc\", \"default\", \"dim3\", \"f32\", \"parallel\", \"std\"]",
+    "unsync_callbacks_enabled": false
+  },
+  "rlibs": {
+    "road_dash": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libroad_dash-09aa01e2608f2039.rlib",
+      "sha256": "7ab1ff8c18d2bfdcdcd0f35f1dc3f5346950d271d75f7b56b761de3c57e9f778"
+    },
+    "bevy": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "sha256": "86430e1b345cb6833c1a887727f8d8bd6470a650e9827f4a35452324d9d88489"
+    },
+    "bevy_rapier3d": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+      "sha256": "07a42005e0c92be6f6c6f16e3e938c19e08187df4bae69f4cc8dc9d58a28acc2"
+    },
+    "serde_json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate02-private/frozen-source/src/vehicle_tests.rs	2026-12-04 09:39:14.052050431 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/src/vehicle_tests.rs	2026-12-04 10:29:31.329010769 -0600
+@@ -2542,3 +2542,149 @@
+         "actual full shape/support/health must survive the ONE original production tick; negative overlap is not ordinary floor contact"
+     );
+ }
++
++// PRIVATE no-input long control. Original scene, single qualified setup, no held Y/input overrides.
++#[test]
++fn surf03_stationary_same10740_has_no_cumulative_pose_ratchet() {
++    use bevy::ecs::system::RunSystemOnce;
++    let out = std::path::PathBuf::from(std::env::var_os("ROADDASH_SURF03_STAGE_A_OUT").unwrap());
++    std::fs::create_dir_all(&out).unwrap();
++    let file = out.join("stationary-1800.json");
++    assert!(!file.exists());
++    let mut report = serde_json::json!({"scope":"stationary/no-ratchet control, no human/native/performance claim","planned_fixed_ticks":1803,"normal_settling_ticks":3,"measurement_ticks_after_settling":1800,"acceptance":"after3ordinaryframes, no cumulative actual ECS/backend positional drift beyond immediately adjacent f32representations of fixed anchor, with all original geometry/health guards","rows":[],"status":"preparing"});
++    let persist = |r: &serde_json::Value| {
++        std::fs::write(&file, serde_json::to_vec_pretty(r).unwrap()).unwrap()
++    };
++    persist(&report);
++    let mut app = crate::game::tests::simulation();
++    let owner = {
++        let w = app.world_mut();
++        w.query_filtered::<Entity, With<Rider>>().single(w).unwrap()
++    };
++    let conditions = app.world().get::<Rider>(owner).unwrap().conditions();
++    app.insert_resource(Track::hills().unwrap())
++        .insert_resource(VehiclePhysicsAdapter::Assisted)
++        .init_resource::<Assets<Mesh>>()
++        .init_resource::<Assets<StandardMaterial>>();
++    let old: Vec<_> = {
++        let w = app.world_mut();
++        w.query_filtered::<Entity, With<Ground>>().iter(w).collect()
++    };
++    assert_eq!(old.len(), 1);
++    for e in old {
++        app.world_mut().despawn(e);
++    }
++    app.world_mut()
++        .run_system_once(crate::world::setup_world)
++        .unwrap();
++    app.world_mut().resource_mut::<Race>().phase = Phase::Countdown;
++    for _ in 0..3 {
++        app.update();
++        assert_eq!(
++            app.world().get::<Rider>(owner).unwrap().conditions(),
++            conditions
++        );
++        assert_eq!(
++            app.world().get::<Recovery>(owner).unwrap().stage,
++            RecoveryStage::Riding
++        );
++    }
++    let (p, q) = app.world().resource::<Track>().sample_route(0, 10740., 10.);
++    assert_eq!(p, Vec3::new(-378.88965, 103.5113, 9413.563));
++    let shape = app.world().get::<Collider>(owner).unwrap().clone();
++    let (pose, admission) = app
++        .world_mut()
++        .run_system_once(
++            move |context: ReadRapierContext, ground: Query<(), With<Ground>>| {
++                let ctx = context.single().unwrap();
++                let ground = |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
++                surf03_assisted_full_shape_initial_footing(
++                    &ctx,
++                    owner,
++                    Transform::from_translation(p).with_rotation(q),
++                    &shape,
++                    &ground,
++                )
++            },
++        )
++        .unwrap();
++    report["admission"] = admission;
++    persist(&report);
++    let pose = pose.expect("actual full-body initialfooting, no alternate setup");
++    {
++        let w = app.world_mut();
++        *w.get_mut::<Transform>(owner).unwrap() = pose;
++        let mut r = w.get_mut::<Rider>(owner).unwrap();
++        r.route = 0;
++        r.progress = 10740.;
++        r.lane = 10.;
++        r.speed = 0.;
++        r.motion_velocity = Vec3::ZERO;
++        r.side_velocity = 0.;
++        r.hop_velocity = 0.;
++        drop(r);
++        if let Some(mut v) = w.get_mut::<Velocity>(owner) {
++            *v = Velocity::zero();
++        }
++        w.resource_mut::<Race>().phase = Phase::Racing;
++    }
++    let tick0 = app
++        .world()
++        .resource::<crate::runtime::SimulationClock>()
++        .ticks;
++    let mut rows = Vec::new();
++    let mut anchor: Option<[f64; 3]> = None;
++    for i in 0..1803 {
++        app.update();
++        let mut row = surf03_stage_a_observe(&mut app, owner);
++        let tick_ok = app
++            .world()
++            .resource::<crate::runtime::SimulationClock>()
++            .ticks
++            == tick0 + i + 1;
++        let intent = app.world().get::<Rider>(owner).unwrap().drive_intent;
++        let input_ok = !intent.throttle && !intent.brake && intent.steer == 0.;
++        let read_pos = |v: &serde_json::Value| -> Option<[f64; 3]> {
++            Some([v[0].as_f64()?, v[1].as_f64()?, v[2].as_f64()?])
++        };
++        let ecs = read_pos(&row["geometry"]["ecs"]["position"]);
++        let backend = read_pos(&row["geometry"]["backend"]["position"]);
++        if i == 2 {
++            anchor = ecs;
++            report["anchor_after_three_ordinary_ticks"] = serde_json::json!(ecs);
++        }
++        let stable = anchor.is_none_or(|a| {
++            let within = |p: [f64; 3]| {
++                p.into_iter().zip(a).all(|(v, a)| {
++                    v >= f64::from((a as f32).next_down()) && v <= f64::from((a as f32).next_up())
++                })
++            };
++            ecs.is_some_and(within) && backend.is_some_and(within)
++        });
++        let actor_racing = app.world().get::<Rider>(owner).unwrap().racing()
++            && app.world().get::<Rider>(owner).unwrap().finished.is_none()
++            && app.world().resource::<Race>().phase == Phase::Racing;
++        row["actual_racing_control_active"] = serde_json::json!(actor_racing);
++        row["index"] = serde_json::json!(i);
++        row["actual_tick_count_ok"] = serde_json::json!(tick_ok);
++        row["no_input_ok"] = serde_json::json!(input_ok);
++        row["anchor_ulp_band_ok"] = serde_json::json!(stable);
++        let valid = row["valid"] == true && tick_ok && input_ok && stable && actor_racing;
++        rows.push(row);
++        if !valid {
++            report["rows"] = serde_json::json!(rows);
++            report["completed_ticks"] = serde_json::json!(i + 1);
++            report["status"] =
++                serde_json::json!("FAIL_stationary_geometry_input_or_cumulative_pose_drift");
++            persist(&report);
++            panic!(
++                "stationary same10740 failed atindex{i}; preserve exact report{}",
++                file.display()
++            );
++        }
++    }
++    report["rows"] = serde_json::json!(rows);
++    report["completed_ticks"] = serde_json::json!(1803);
++    report["status"] = serde_json::json!("PASS_stationary1800_after3");
++    persist(&report);
++}

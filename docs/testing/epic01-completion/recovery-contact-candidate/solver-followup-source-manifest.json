@@ -1,0 +1,12 @@
+{
+  "status": "MAIN_SOURCE_READY_UNCOMPILED_UNRUN_by_child",
+  "policy": "per-foot strict geometry OR current matched-point solver support; no physical writes",
+  "patch": "/tmp/epic01-adr254-current-solver-support.patch",
+  "patch_sha256": "bb7f40adf2dc67ab86283f47343957b071ab6cb850a635b868856daadbd881a4",
+  "standup_file_sha256": "b2a68c65f719913f8a4ea5534ec17f1dc0f657dba574934f80db768cf1bc9278",
+  "test_file_sha256": "4a7fbabadec51ac719713db1d483fffcd24db1041d98206e5ca525960a925f8e",
+  "pre_OR_diagnostic_test_prefix_unchanged": true,
+  "new_test_functions": 6,
+  "original17_file_sha256": "6c0ebfd7d9d56b5ca965af20503c100bd309625d27359381b5e83679da3655ac",
+  "archived5_prefix_unchanged": true
+}

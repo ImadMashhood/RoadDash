@@ -1,0 +1,31 @@
+
+running 10 tests
+test combat::contact::tests::a_bike_can_move_into_an_extended_kick_after_the_authored_contact_key ... ok
+test combat::tests::completed_strike_releases_once_and_cannot_cancel_a_later_moving_target ... ok
+test combat::contact::tests::intent_waits_for_actual_alignment_instead_of_borrowing_future_lateral_reach ... ok
+test combat::tests::kick_faces_nearest_out_of_reach_opponent_without_a_remote_hit ... ok
+test combat::tests::nearby_role_free_rider_can_strike_without_prior_grudge ... ok
+test combat::tests::kick_selects_nearest_side_pushes_without_damage_and_animates_that_leg ... ok
+test combat::tests::confirmed_reactions_replace_not_stack_and_misses_pause_recovery_reset_are_safe ... ok
+test combat::tests::windup_pauses_then_cancels_on_recovery_and_kick_side_stays_chosen ... ok
+render_hz=30, clip=punch_left, source_contact=0.26s, first_observed_contact_age=0.216667s, hits=1
+test combat::tests::decisive_punch_stays_mounted_through_both_swerve_phases_and_counts_once ... ok
+render_hz=30, clip=punch_right, source_contact=0.26s, first_observed_contact_age=0.216667s, hits=1
+render_hz=30, clip=kick_left, source_contact=0.24s, first_observed_contact_age=0.216667s, hits=1
+render_hz=30, clip=kick_right, source_contact=0.24s, first_observed_contact_age=0.216667s, hits=1
+render_hz=60, clip=punch_left, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=60, clip=punch_right, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=60, clip=kick_left, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+render_hz=60, clip=kick_right, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+render_hz=120, clip=punch_left, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=120, clip=punch_right, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=120, clip=kick_left, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+render_hz=120, clip=kick_right, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+render_hz=144, clip=punch_left, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=144, clip=punch_right, source_contact=0.26s, first_observed_contact_age=0.200000s, hits=1
+render_hz=144, clip=kick_left, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+render_hz=144, clip=kick_right, source_contact=0.24s, first_observed_contact_age=0.200000s, hits=1
+test combat::tests::buffered_strikes_wait_for_contact_and_resolve_once_at_all_render_rates ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 598 filtered out; finished in 2.30s
+

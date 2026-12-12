@@ -1,0 +1,274 @@
+--- /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/frozen-source/src/game/driving.rs	2026-12-04 09:33:57.259573216 -0600
++++ /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-reason-private/source/src/game/driving.rs	2026-12-04 09:48:14.928461727 -0600
+@@ -1872,32 +1872,57 @@
+     }
+ }
+ 
+-// PRIVATE candidate: novel actual-Ground adjustment only, not ordinary contact policy.
++// Diagnostic-only copy of candidate01 helpers. Same queries/options/decisions.
+ #[derive(Clone, Copy)]
+ enum LocalGroundStep {
+     Existing,
+     Supported(Transform),
+     Blocked,
+ }
++macro_rules! support_reason {
++    ($id:expr,$event:expr,$value:tt)=>{if let Some(id)=$id {eprintln!("SURF03_REASON {}",serde_json::json!({"call":id,"event":$event,"data":serde_json::json!($value)}));}};
++}
++fn support_reason_begin() -> Option<usize> {
++    #[cfg(test)]
++    {
++        use std::sync::{
++            OnceLock,
++            atomic::{AtomicUsize, Ordering},
++        };
++        static ENABLED: OnceLock<bool> = OnceLock::new();
++        static COUNT: AtomicUsize = AtomicUsize::new(0);
++        if *ENABLED
++            .get_or_init(|| std::env::var("ROADDASH_SURF03_REASON_ONLY").is_ok_and(|s| s == "1"))
++        {
++            let n = COUNT.fetch_add(1, Ordering::Relaxed);
++            return (n < 12).then_some(n);
++        }
++    }
++    None
++}
++fn support_reason_entity(
++    ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
++    e: Entity,
++    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
++) -> serde_json::Value {
++    let c = &ctx.colliders.colliders[*ctx.colliders.entity2collider().get(&e).unwrap()];
++    let a = c.compute_aabb();
++    serde_json::json!({"entity":e.to_bits(),"entity_debug":format!("{e:?}"),"Ground":ground(e,c),"shape":format!("{:?}",c.shape().shape_type()),"position":c.translation().to_array(),"rotation":c.rotation().to_array(),"aabb_min":a.mins.to_array(),"aabb_max":a.maxs.to_array(),"body_type":c.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h)).map(|b|format!("{:?}",b.body_type())),"source":"source index not available in helper; join exact entity with existing same-run report if recorded"})
++}
+ fn support_pose_overlap(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+     owner: Entity,
+     pose: Transform,
+     shape: &Collider,
++    diag: Option<usize>,
++    stage: &str,
++    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+ ) -> bool {
+     let mut blocked = false;
+-    ctx.intersect_shape(
+-        pose.translation,
+-        pose.rotation,
+-        shape.raw.as_ref(),
+-        QueryFilter::default()
+-            .exclude_rigid_body(owner)
+-            .exclude_sensors(),
+-        |_, _| {
+-            blocked = true;
+-            false
+-        },
+-    );
++    ctx.intersect_shape(pose.translation,pose.rotation,shape.raw.as_ref(),QueryFilter::default().exclude_rigid_body(owner).exclude_sensors(),|e,_|{
++        blocked=true;support_reason!(diag,"overlap_hit",{"stage":stage,"hit":support_reason_entity(ctx,e,ground)});false
++    });
++    support_reason!(diag,"overlap_return",{"stage":stage,"blocked":blocked});
+     blocked
+ }
+ fn support_motion_hit(
+@@ -1907,13 +1932,19 @@
+     to: Transform,
+     shape: &Collider,
+     filter: QueryFilter<'_>,
++    diag: Option<usize>,
++    stage: &str,
++    ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+ ) -> Option<Entity> {
++    let hit;
+     if from.rotation == to.rotation {
+         let delta = to.translation - from.translation;
+         if delta == Vec3::ZERO {
++            support_reason!(diag,"motion_zero",{"stage":stage,"owner":owner.to_bits()});
+             return None;
+         }
+-        ctx.cast_shape(
++        support_reason!(diag,"motion_query",{"stage":stage,"kind":"linear","from":from.translation.to_array(),"to":to.translation.to_array(),"from_q":from.rotation.to_array(),"to_q":to.rotation.to_array(),"linear":delta.to_array()});
++        hit = ctx.cast_shape(
+             from.translation,
+             from.rotation,
+             delta,
+@@ -1925,8 +1956,7 @@
+                 ..default()
+             },
+             filter,
+-        )
+-        .map(|v| v.0)
++        );
+     } else {
+         let mut relative = to.rotation * from.rotation.inverse();
+         if relative.w < 0. {
+@@ -1939,9 +1969,11 @@
+             linear_velocity: to.translation - from.translation,
+             angular_velocity: relative.to_scaled_axis(),
+         };
+-        ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter)
+-            .map(|v| v.0)
++        support_reason!(diag,"motion_query",{"stage":stage,"kind":"nonlinear","from":from.translation.to_array(),"to":to.translation.to_array(),"from_q":from.rotation.to_array(),"to_q":to.rotation.to_array(),"linear":motion.linear_velocity.to_array(),"angular":motion.angular_velocity.to_array()});
++        hit = ctx.cast_shape_nonlinear(&motion, shape.raw.as_ref(), 0., 1., true, filter);
+     }
++    support_reason!(diag,"motion_return",{"stage":stage,"hit":hit.map(|(e,h)|serde_json::json!({"collider":support_reason_entity(ctx,e,ground),"toi":h.time_of_impact,"status":format!("{:?}",h.status),"subshape1":h.subshape1,"subshape2":h.subshape2,"details":h.details.map(|d|serde_json::json!({"normal1":d.normal1.to_array(),"normal2":d.normal2.to_array(),"witness1":d.witness1.to_array(),"witness2":d.witness2.to_array()}))}))});
++    hit.map(|v| v.0)
+ }
+ fn assisted_local_ground_step(
+     ctx: &bevy_rapier3d::plugin::RapierContext<'_>,
+@@ -1952,25 +1984,37 @@
+     ground: &impl Fn(Entity, &bevy_rapier3d::rapier::geometry::Collider) -> bool,
+     legacy_soft: &impl Fn(Entity) -> bool,
+ ) -> LocalGroundStep {
++    let diag = support_reason_begin();
++    support_reason!(diag,"entry",{"owner":owner.to_bits(),"from":from.translation.to_array(),"from_q":from.rotation.to_array(),"legacy":legacy.translation.to_array(),"legacy_q":legacy.rotation.to_array()});
+     let all = QueryFilter::default()
+         .exclude_rigid_body(owner)
+         .exclude_sensors();
+-    // Current body must already be legitimately clear. No deep-interlock rescue.
+-    if support_pose_overlap(ctx, owner, from, shape) {
++    if support_pose_overlap(ctx, owner, from, shape, diag, "current", ground) {
++        support_reason!(diag,"decision",{"return":"Existing","reason":"current_overlap"});
+         return LocalGroundStep::Existing;
+     }
+-    // Preserve the existing intentional-contact path before a new guard can hold
+-    // it. This is the unchanged soft-target classification, NOT a floor provider
+-    // or an entity exclusion from the actual support-adjustment safety queries.
+     let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
+-    if support_motion_hit(ctx, owner, from, legacy, shape, all.predicate(&not_ground))
+-        .is_some_and(legacy_soft)
+-    {
++    let ordinary_hit = support_motion_hit(
++        ctx,
++        owner,
++        from,
++        legacy,
++        shape,
++        all.predicate(&not_ground),
++        diag,
++        "ordinary_nonGround",
++        ground,
++    );
++    let deferred = ordinary_hit.is_some_and(legacy_soft);
++    support_reason!(diag,"ordinary_soft_classification",{"hit":ordinary_hit.map(Entity::to_bits),"deferred":deferred});
++    if deferred {
++        support_reason!(diag,"decision",{"return":"Existing","reason":"ordinary_soft_deferred"});
+         return LocalGroundStep::Existing;
+     }
+-    let support = |pose: Transform| -> Option<f64> {
++    let support = |pose: Transform, stage: &str| -> Option<f64> {
+         let start = pose.translation + Vec3::Y * 0.7;
+-        let (_, hit) = ctx.cast_shape(
++        support_reason!(diag,"support_query",{"stage":stage,"start":start.to_array(),"q":pose.rotation.to_array()});
++        let Some((entity, hit)) = ctx.cast_shape(
+             start,
+             pose.rotation,
+             Vec3::NEG_Y,
+@@ -1982,52 +2026,94 @@
+                 ..default()
+             },
+             all.predicate(ground),
+-        )?;
+-        let details = hit.details?;
++        ) else {
++            support_reason!(diag,"support_none",{"stage":stage});
++            return None;
++        };
++        support_reason!(diag,"support_hit",{"stage":stage,"hit":support_reason_entity(ctx,entity,ground),"toi":hit.time_of_impact,"status":format!("{:?}",hit.status),"details":hit.details.map(|d|serde_json::json!({"normal1":d.normal1.to_array(),"normal2":d.normal2.to_array(),"witness1":d.witness1.to_array(),"witness2":d.witness2.to_array(),"alignment":(pose.rotation*Vec3::Y).dot(d.normal1)}))});
++        let Some(details) = hit.details else {
++            support_reason!(diag,"support_no_details",{"stage":stage});
++            return None;
++        };
+         if hit.status != bevy_rapier3d::parry::query::ShapeCastStatus::Converged
+             || !hit.time_of_impact.is_finite()
+             || hit.time_of_impact < 0.
+             || hit.time_of_impact > 1.2
+             || (pose.rotation * Vec3::Y).dot(details.normal1) < 0.2
+         {
++            support_reason!(diag,"support_invalid",{"stage":stage});
+             return None;
+         }
+-        Some(f64::from(start.y) - f64::from(hit.time_of_impact))
++        let y = f64::from(start.y) - f64::from(hit.time_of_impact);
++        support_reason!(diag,"support_value",{"stage":stage,"y":y});
++        Some(y)
+     };
+-    let Some(current_support) = support(from) else {
++    let Some(current_support) = support(from, "current") else {
++        support_reason!(diag,"decision",{"return":"Existing","reason":"current_support_rejected"});
+         return LocalGroundStep::Existing;
+     };
+-    let Some(clearance) =
+-        rr_core::contact::assisted_existing_clearance(from.translation.y, current_support)
+-    else {
++    let gap = rr_core::contact::assisted_existing_clearance(from.translation.y, current_support);
++    support_reason!(diag,"current_gap",{"current_support":current_support,"root":from.translation.y,"gap":gap});
++    let Some(clearance) = gap else {
++        support_reason!(diag,"decision",{"return":"Existing","reason":"clearance_rejected"});
+         return LocalGroundStep::Existing;
+     };
+     let probe = Transform {
+         translation: legacy.translation.with_y(from.translation.y),
+         ..legacy
+     };
+-    let Some(next_support) = support(probe) else {
++    let Some(next_support) = support(probe, "next") else {
++        support_reason!(diag,"decision",{"return":"Blocked","reason":"next_support_rejected"});
+         return LocalGroundStep::Blocked;
+     };
+-    let Some(height) = rr_core::contact::assisted_local_supported_height(
++    let height = rr_core::contact::assisted_local_supported_height(
+         from.translation.y,
+         clearance,
+         next_support,
+-    ) else {
++    );
++    support_reason!(diag,"height_result",{"current_root":from.translation.y,"gap":clearance,"next_support":next_support,"desired":next_support+clearance,"height":height});
++    let Some(height) = height else {
++        support_reason!(diag,"decision",{"return":"Blocked","reason":"height_bound_rejected"});
+         return LocalGroundStep::Blocked;
+     };
+-    // An unchanged existing floor result stays on the original contact path.
+     if height == legacy.translation.y {
++        support_reason!(diag,"decision",{"return":"Existing","reason":"unchanged_existing_height"});
+         return LocalGroundStep::Existing;
+     }
+     let candidate = Transform {
+         translation: legacy.translation.with_y(height),
+         ..legacy
+     };
+-    if support_pose_overlap(ctx, owner, candidate, shape)
+-        || support_motion_hit(ctx, owner, from, candidate, shape, all).is_some()
++    support_reason!(diag,"candidate",{"position":candidate.translation.to_array(),"q":candidate.rotation.to_array()});
++    // Same short-circuit order: motion is NOT queried when overlap is true.
++    if support_pose_overlap(
++        ctx,
++        owner,
++        candidate,
++        shape,
++        diag,
++        "novel_candidate",
++        ground,
++    ) {
++        support_reason!(diag,"decision",{"return":"Blocked","reason":"novel_pose_overlap"});
++        return LocalGroundStep::Blocked;
++    }
++    if support_motion_hit(
++        ctx,
++        owner,
++        from,
++        candidate,
++        shape,
++        all,
++        diag,
++        "novel_adjustment",
++        ground,
++    )
++    .is_some()
+     {
++        support_reason!(diag,"decision",{"return":"Blocked","reason":"novel_motion_hit"});
+         return LocalGroundStep::Blocked;
+     }
++    support_reason!(diag,"decision",{"return":"Supported","reason":"supported"});
+     LocalGroundStep::Supported(candidate)
+ }

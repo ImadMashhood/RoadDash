@@ -1,0 +1,10 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.29s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 3 tests
+test verification::animal_contacts::cow_motion::tests::actual_component_nonunit_quaternion_is_incomplete_not_json_null_or_panic ... ok
+test verification::animal_contacts::cow_motion::tests::metrics_read_actual_values_and_keep_fractional_render_rows ... ok
+test verification::animal_contacts::cow_motion::tests::semantic_driver_roles_reject_wrong_binding_even_with_eight_limb_slots ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 779 filtered out; finished in 0.00s
+

@@ -1,0 +1,11 @@
+{
+  "status": "REVISION03_FROZEN_BEFORE_CARGO",
+  "proposal_sha256": "a1c1c7a5983700cfe0ffdc9fdda3fd6d15d677d0272774880c7f24ad7cd010bf",
+  "proposal_immutable": true,
+  "one_tick_source_sha256": "a7f9a0258b16d658a3bc4a77a84e8f675642773967957f05b33198c9e70b5809",
+  "overlay_vehicle_tests_sha256": "1599977bd36eb9576f64911e4463a9acf7fb91160fb962538aa1a39cda550c7e",
+  "exact_filter": "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+  "maximum_behavior_fixed_ticks": 1,
+  "api_repairs": [],
+  "root_vendor_crates_stable": 915
+}

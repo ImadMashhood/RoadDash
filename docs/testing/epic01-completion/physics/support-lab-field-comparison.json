@@ -1,0 +1,920 @@
+{
+  "current": "physics/support-lab-default.json",
+  "current_sha256": "44bdd79df63a57cd5fc82a7054ef96f9021395c8baee3605edcbb5836f521a0f",
+  "ignored_fields": [
+    "headless_wall_ms"
+  ],
+  "identity_fields": [
+    "scenario",
+    "mode"
+  ],
+  "comparisons": [
+    {
+      "reference": "final-paired-ragdoll.json",
+      "reference_sha256": "53061d5e02a8336f5bf777263646d29d3cbd07a6fa23d65c9fd5dfa7755dbfe5",
+      "modes": [
+        {
+          "mode": "baseline",
+          "reference_scenarios": 9,
+          "current_scenarios": 9,
+          "fields": [
+            "bodies",
+            "extra_solver_iterations",
+            "final_anchor_error_m",
+            "final_max_angular_radps",
+            "final_max_speed_mps",
+            "finite",
+            "fixed_executor",
+            "initial_mass_kg",
+            "initial_mechanical_energy_j",
+            "initial_momentum_error",
+            "max_anchor_error_m",
+            "max_elbow_flex_rad",
+            "max_knee_flex_rad",
+            "max_limit_excess_rad",
+            "max_speed_mps",
+            "peak_angular_part",
+            "peak_angular_radps",
+            "peak_mechanical_energy_j",
+            "peak_speed_part",
+            "physics_substeps",
+            "resting_ragdolls",
+            "simulated_seconds",
+            "sleeping_bodies"
+          ],
+          "field_count": 23,
+          "exact_measurement_and_configuration_fields_match": true,
+          "differences": []
+        },
+        {
+          "mode": "biomechanical",
+          "reference_scenarios": 9,
+          "current_scenarios": 9,
+          "fields": [
+            "bodies",
+            "extra_solver_iterations",
+            "final_anchor_error_m",
+            "final_max_angular_radps",
+            "final_max_speed_mps",
+            "finite",
+            "fixed_executor",
+            "initial_mass_kg",
+            "initial_mechanical_energy_j",
+            "initial_momentum_error",
+            "max_anchor_error_m",
+            "max_elbow_flex_rad",
+            "max_knee_flex_rad",
+            "max_limit_excess_rad",
+            "max_speed_mps",
+            "peak_angular_part",
+            "peak_angular_radps",
+            "peak_mechanical_energy_j",
+            "peak_speed_part",
+            "physics_substeps",
+            "resting_ragdolls",
+            "simulated_seconds",
+            "sleeping_bodies"
+          ],
+          "field_count": 23,
+          "exact_measurement_and_configuration_fields_match": false,
+          "differences": [
+            {
+              "scenario": "fifteen_crashes",
+              "field": "final_anchor_error_m",
+              "reference": 0.00011043466,
+              "current": 9.5283816e-05,
+              "missing_reference": false,
+              "missing_current": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "initialization-order/canonical-stock-18.json",
+      "reference_sha256": "5c417a439e4b7bea32672eabc8229ac9cf3ae73ba92a9228ef4f3f62f58115a7",
+      "modes": [
+        {
+          "mode": "baseline",
+          "reference_scenarios": 9,
+          "current_scenarios": 9,
+          "fields": [
+            "bodies",
+            "extra_solver_iterations",
+            "final_anchor_error_m",
+            "final_max_angular_radps",
+            "final_max_speed_mps",
+            "finite",
+            "fixed_executor",
+            "initial_mass_kg",
+            "initial_mechanical_energy_j",
+            "initial_momentum_error",
+            "max_anchor_error_m",
+            "max_elbow_flex_rad",
+            "max_knee_flex_rad",
+            "max_limit_excess_rad",
+            "max_speed_mps",
+            "peak_angular_part",
+            "peak_angular_radps",
+            "peak_mechanical_energy_j",
+            "peak_speed_part",
+            "physics_substeps",
+            "resting_ragdolls",
+            "simulated_seconds",
+            "sleeping_bodies"
+          ],
+          "field_count": 23,
+          "exact_measurement_and_configuration_fields_match": true,
+          "differences": []
+        },
+        {
+          "mode": "biomechanical",
+          "reference_scenarios": 9,
+          "current_scenarios": 9,
+          "fields": [
+            "bodies",
+            "extra_solver_iterations",
+            "final_anchor_error_m",
+            "final_max_angular_radps",
+            "final_max_speed_mps",
+            "finite",
+            "fixed_executor",
+            "initial_mass_kg",
+            "initial_mechanical_energy_j",
+            "initial_momentum_error",
+            "max_anchor_error_m",
+            "max_elbow_flex_rad",
+            "max_knee_flex_rad",
+            "max_limit_excess_rad",
+            "max_speed_mps",
+            "peak_angular_part",
+            "peak_angular_radps",
+            "peak_mechanical_energy_j",
+            "peak_speed_part",
+            "physics_substeps",
+            "resting_ragdolls",
+            "simulated_seconds",
+            "sleeping_bodies"
+          ],
+          "field_count": 23,
+          "exact_measurement_and_configuration_fields_match": false,
+          "differences": [
+            {
+              "scenario": "drop",
+              "field": "final_anchor_error_m",
+              "reference": 3.91059e-06,
+              "current": 1.2941245e-05,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "initial_mechanical_energy_j",
+              "reference": 2497.7439135989725,
+              "current": 2497.743913598973,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "max_anchor_error_m",
+              "reference": 0.010439448,
+              "current": 0.0040688803,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "max_elbow_flex_rad",
+              "reference": 0.9867595,
+              "current": 0.7534811,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "max_knee_flex_rad",
+              "reference": 2.4935212,
+              "current": 2.441245,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "max_limit_excess_rad",
+              "reference": 0.053521156,
+              "current": 0.03854984,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "max_speed_mps",
+              "reference": 6.8503604,
+              "current": 7.189502,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "peak_angular_part",
+              "reference": 15,
+              "current": 14,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "peak_angular_radps",
+              "reference": 37.490044,
+              "current": 34.332703,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "peak_mechanical_energy_j",
+              "reference": 2497.743913741184,
+              "current": 2497.743913598973,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "drop",
+              "field": "peak_speed_part",
+              "reference": 10,
+              "current": 13,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "final_anchor_error_m",
+              "reference": 1.5772413e-05,
+              "current": 4.304579e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "initial_mechanical_energy_j",
+              "reference": 199372.7452547035,
+              "current": 199372.74525470354,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "max_anchor_error_m",
+              "reference": 0.10438775,
+              "current": 0.16175804,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "max_elbow_flex_rad",
+              "reference": 2.6111808,
+              "current": 2.5319197,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "max_knee_flex_rad",
+              "reference": 2.4543438,
+              "current": 2.4362738,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "max_limit_excess_rad",
+              "reference": 0.124758184,
+              "current": 0.031487882,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "max_speed_mps",
+              "reference": 76.17219,
+              "current": 75.94922,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "peak_angular_part",
+              "reference": 13,
+              "current": 14,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "peak_angular_radps",
+              "reference": 294.18884,
+              "current": 178.40416,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "peak_mechanical_energy_j",
+              "reference": 199372.7452547035,
+              "current": 199372.74525470354,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_high",
+              "field": "peak_speed_part",
+              "reference": 12,
+              "current": 1,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "final_anchor_error_m",
+              "reference": 3.3750719e-06,
+              "current": 3.8337707e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "max_anchor_error_m",
+              "reference": 0.0046687676,
+              "current": 0.008692166,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "max_elbow_flex_rad",
+              "reference": 1.0801197,
+              "current": 0.5038492,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "max_knee_flex_rad",
+              "reference": 2.4446163,
+              "current": 2.438738,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "max_limit_excess_rad",
+              "reference": 0.018235296,
+              "current": 0.0039518476,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "max_speed_mps",
+              "reference": 11.378848,
+              "current": 11.315426,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "ejection_low",
+              "field": "peak_angular_radps",
+              "reference": 63.798294,
+              "current": 64.36949,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "final_anchor_error_m",
+              "reference": 0.00012711184,
+              "current": 9.5283816e-05,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "initial_mass_kg",
+              "reference": 1049.9999,
+              "current": 1049.9995,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "initial_mechanical_energy_j",
+              "reference": 37466.158703984576,
+              "current": 37466.15870398463,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "max_anchor_error_m",
+              "reference": 0.020153536,
+              "current": 0.01306882,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "max_elbow_flex_rad",
+              "reference": 1.5931143,
+              "current": 1.1166451,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "max_knee_flex_rad",
+              "reference": 2.5930052,
+              "current": 2.453308,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "max_limit_excess_rad",
+              "reference": 0.26237196,
+              "current": 0.03854984,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "max_speed_mps",
+              "reference": 7.5663805,
+              "current": 7.789223,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "peak_angular_part",
+              "reference": 12,
+              "current": 15,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "peak_angular_radps",
+              "reference": 68.38626,
+              "current": 90.46669,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "peak_mechanical_energy_j",
+              "reference": 37466.158703984576,
+              "current": 37466.15870398463,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "fifteen_crashes",
+              "field": "peak_speed_part",
+              "reference": 12,
+              "current": 13,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "final_anchor_error_m",
+              "reference": 3.6037711e-06,
+              "current": 3.723867e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "initial_mechanical_energy_j",
+              "reference": 2497.743913598973,
+              "current": 2497.7439135989725,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "max_anchor_error_m",
+              "reference": 0.007702973,
+              "current": 0.0040397057,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "max_elbow_flex_rad",
+              "reference": 0.665271,
+              "current": 0.8284894,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "max_knee_flex_rad",
+              "reference": 2.5457318,
+              "current": 2.440125,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "max_limit_excess_rad",
+              "reference": 0.105731726,
+              "current": 0.0063141584,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "max_speed_mps",
+              "reference": 7.531748,
+              "current": 6.707611,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "peak_angular_part",
+              "reference": 13,
+              "current": 15,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "peak_angular_radps",
+              "reference": 40.01064,
+              "current": 36.389915,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "peak_mechanical_energy_j",
+              "reference": 2497.9024091081255,
+              "current": 2497.9722877692225,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "hinge_stress",
+              "field": "peak_speed_part",
+              "reference": 1,
+              "current": 5,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "final_anchor_error_m",
+              "reference": 3.8787985e-06,
+              "current": 3.7376676e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "initial_mechanical_energy_j",
+              "reference": 2497.743913598973,
+              "current": 2497.7439135989725,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "max_anchor_error_m",
+              "reference": 0.0016963615,
+              "current": 0.0067242347,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "max_elbow_flex_rad",
+              "reference": 0.42456928,
+              "current": 0.40077752,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "max_knee_flex_rad",
+              "reference": 2.5336053,
+              "current": 2.4407492,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "max_limit_excess_rad",
+              "reference": 0.09360528,
+              "current": 0.010702282,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "max_speed_mps",
+              "reference": 6.748093,
+              "current": 6.7566457,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "peak_angular_part",
+              "reference": 15,
+              "current": 12,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "peak_angular_radps",
+              "reference": 30.593584,
+              "current": 48.855865,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "peak_mechanical_energy_j",
+              "reference": 2497.9024091081255,
+              "current": 2497.9722877692225,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "limb_force",
+              "field": "peak_speed_part",
+              "reference": 13,
+              "current": 3,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "final_anchor_error_m",
+              "reference": 3.3995555e-06,
+              "current": 1.7847611e-05,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "initial_mechanical_energy_j",
+              "reference": 13877.498941824777,
+              "current": 13877.498941824775,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "initial_momentum_error",
+              "reference": 0.0,
+              "current": 1.4901161e-08,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "max_anchor_error_m",
+              "reference": 0.0017095422,
+              "current": 0.00102872,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "max_elbow_flex_rad",
+              "reference": 0.99440783,
+              "current": 0.98365027,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "max_knee_flex_rad",
+              "reference": 1.4564453,
+              "current": 1.3749031,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "max_limit_excess_rad",
+              "reference": 0.6278215,
+              "current": 0.025703728,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "max_speed_mps",
+              "reference": 20.073994,
+              "current": 20.125477,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "peak_angular_part",
+              "reference": 13,
+              "current": 12,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "peak_angular_radps",
+              "reference": 135.46375,
+              "current": 97.89141,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "peak_mechanical_energy_j",
+              "reference": 13877.498941824777,
+              "current": 13877.498941824775,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "road_tumble",
+              "field": "peak_speed_part",
+              "reference": 3,
+              "current": 5,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "final_anchor_error_m",
+              "reference": 8.620911e-06,
+              "current": 3.6428464e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "initial_mechanical_energy_j",
+              "reference": 13837.743990846595,
+              "current": 13837.743990846593,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "max_anchor_error_m",
+              "reference": 0.006337134,
+              "current": 0.009747991,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "max_elbow_flex_rad",
+              "reference": 2.5305762,
+              "current": 2.1970193,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "max_knee_flex_rad",
+              "reference": 0.8605153,
+              "current": 1.7582808,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "max_limit_excess_rad",
+              "reference": 0.33568227,
+              "current": 0.052673936,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "max_speed_mps",
+              "reference": 23.963013,
+              "current": 22.637201,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "peak_angular_radps",
+              "reference": 105.35188,
+              "current": 101.501656,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "static_wall",
+              "field": "peak_mechanical_energy_j",
+              "reference": 13837.743990846595,
+              "current": 13837.743990846593,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "final_anchor_error_m",
+              "reference": 3.3421813e-06,
+              "current": 3.35908e-06,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "initial_mechanical_energy_j",
+              "reference": 2497.743913598973,
+              "current": 2497.7439135989725,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "max_anchor_error_m",
+              "reference": 0.003566177,
+              "current": 0.011800964,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "max_elbow_flex_rad",
+              "reference": 2.4983814,
+              "current": 0.7604686,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "max_knee_flex_rad",
+              "reference": 0.6109556,
+              "current": 2.2931373,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "max_limit_excess_rad",
+              "reference": 0.019668221,
+              "current": 0.025670946,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "max_speed_mps",
+              "reference": 8.193601,
+              "current": 7.058732,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "peak_angular_part",
+              "reference": 13,
+              "current": 15,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "peak_angular_radps",
+              "reference": 56.81103,
+              "current": 25.496796,
+              "missing_reference": false,
+              "missing_current": false
+            },
+            {
+              "scenario": "torso_push",
+              "field": "peak_mechanical_energy_j",
+              "reference": 2501.0656638471564,
+              "current": 2502.152187811744,
+              "missing_reference": false,
+              "missing_current": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Exact JSON measurement/configuration field equality only. Includes all fields present in either schema except measured wall timing; not full physical-state, event, cross-platform or universal determinism proof. CLI already emits18 paired rows; the second baseline-flag invocation is redundant."
+}

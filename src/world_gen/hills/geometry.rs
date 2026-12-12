@@ -2,6 +2,7 @@ use super::*;
 use crate::world::Ground;
 use bevy_rapier3d::prelude::*;
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn surface(
     commands: &mut Commands,
     meshes: &mut Assets<Mesh>,
@@ -10,9 +11,14 @@ pub(super) fn surface(
     indices: Vec<[u32; 3]>,
     road: bool,
     render: Option<Mesh>,
+    support: &mut super::mounted_support::Builder,
+    source: String,
 ) {
     let origin = vertices[vertices.len() / 2];
     let local: Vec<_> = vertices.iter().map(|p| *p - origin).collect();
+    let source = support
+        .capture(source, origin, &local, &indices)
+        .expect("valid mounted Ground support buffers");
     let entity = commands
         .spawn((
             Mesh3d(
@@ -27,6 +33,9 @@ pub(super) fn surface(
             Friction::coefficient(0.85),
         ))
         .id();
+    support
+        .bind_entity(source, entity)
+        .expect("unique Ground support source entity");
     if road {
         commands
             .entity(entity)
@@ -318,7 +327,10 @@ pub(super) fn spawn(
     track: &Track,
     census: &mut Census,
     images: Option<&mut Assets<Image>>,
-) {
+) -> std::sync::Arc<super::mounted_support::MountedSupport> {
+    let mut support =
+        super::mounted_support::Builder::new(track, &super::mounted::support_foot_mesh())
+            .expect("valid mounted foot support mesh");
     let mut rail_ground = super::guardrails::GroundSamples::default();
     let asphalt = materials.add(StandardMaterial {
         base_color: Color::srgb(0.16, 0.16, 0.155),
@@ -377,7 +389,17 @@ pub(super) fn spawn(
                 let local: Vec<_> = shell.into_iter().map(|p| p - origin).collect();
                 crate::environment::mesh(&local, &shell_triangles)
             });
-            surface(commands, meshes, asphalt.clone(), v, ix, true, render);
+            surface(
+                commands,
+                meshes,
+                asphalt.clone(),
+                v,
+                ix,
+                true,
+                render,
+                &mut support,
+                format!("road/{route}/{a}..{b}"),
+            );
             census.road_chunks += 1;
             if bridge_deck {
                 // The canyon has no hidden thirty-metre shoulder shelf.
@@ -479,6 +501,8 @@ pub(super) fn spawn(
                 ix,
                 false,
                 Some(render),
+                &mut support,
+                format!("shoulder/{route}/{a}..{b}"),
             );
             a = b;
         }
@@ -553,12 +577,15 @@ pub(super) fn spawn(
                 ix,
                 false,
                 Some(render),
+                &mut support,
+                format!("terrain/{x}/{z}"),
             );
             census.terrain_chunks += 1;
         }
     }
     drop(terrain_span);
     super::guardrails::spawn(commands, art, track, census, &rail_ground);
+    support.finish().expect("complete mounted support scene")
 }
 
 #[cfg(test)]

@@ -414,6 +414,55 @@ pub fn spawn(
     });
 }
 
+/// Reuse production road/terrain/bridge colliders for fleet authoring checks.
+/// Test-only: no alternate support surface or physics values.
+#[cfg(test)]
+pub(crate) fn fleet_collision_test_scene() -> App {
+    use bevy::ecs::system::RunSystemOnce;
+    let mut app = tests::scene();
+    // geometry::spawn deliberately omits -300..=1000: production imports the
+    // exact Metropolis street/sidewalk triangles in a separate startup call.
+    // Call that same producer, including its Ground/RoadChunk tags, rather
+    // than adding a surrogate ribbon to make the opening probes succeed.
+    app.world_mut()
+        .run_system_once(
+            |mut commands: Commands,
+             mut meshes: ResMut<Assets<Mesh>>,
+             mut materials: ResMut<Assets<StandardMaterial>>,
+             track: Res<Track>| {
+                let art = Art {
+                    props: None,
+                    models: None,
+                    cube: Handle::default(),
+                    sphere: Handle::default(),
+                    wheel: Handle::default(),
+                    dark: Handle::default(),
+                    metal: Handle::default(),
+                    white: Handle::default(),
+                    colors: vec![],
+                    helmets: vec![],
+                    bike_colors: vec![],
+                };
+                super::city_slice::spawn(
+                    &mut commands,
+                    &mut meshes,
+                    &mut materials,
+                    None,
+                    None,
+                    None,
+                    None,
+                    &art,
+                    &track,
+                );
+            },
+        )
+        .unwrap();
+    for _ in 0..3 {
+        app.update();
+    }
+    app
+}
+
 #[cfg(test)]
 pub(super) mod tests {
     use super::*;

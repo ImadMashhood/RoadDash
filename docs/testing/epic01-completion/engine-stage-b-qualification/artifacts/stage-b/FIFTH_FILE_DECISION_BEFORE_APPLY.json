@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-04T11:18:37.296321+00:00",
+  "authorization": "Parent approved necessary fifth-file API callsite forwarding before application",
+  "reason": "013E0061 missing chart arg; four-file inventory omitted lowercase-only reference",
+  "failed_source_manifest_sha256": "9dd9d76de447c9a07d2c5d08fc3cca6aa0671099d00509be36e4430ee0b24281",
+  "failed_source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/failed-source-archives/stage-b-013-9dd9d76d",
+  "fifth_file": "src/dynamics/solver/joint_constraint/generic_joint_constraint.rs",
+  "only_change": "Pass joint.angular_coordinate_chart after unchanged limits; never forceModern",
+  "before_sha256": "f43a32bf32270ae9e5a36d25e6c0a57022ed5561db039dd871231c2c7827f825",
+  "after_sha256": "96338e35523f69ea3073b98dd6ff9570ce6432ffd8e112305fb15fb318fdeab7",
+  "supplement_patch_sha256": "24140e69a3d9148fc1a2d3442116ebf0bf0ff58b312461046b18cb9cb690391a",
+  "main_reference_sha256": "8bcc4ebbf38d564de14c0be5732d08a817d3e1ab374df915be9e185eac1af192",
+  "numeric_tuning_or_other_behavior": false,
+  "next_attempt": "014-new9a-stage-b-release-callsite"
+}

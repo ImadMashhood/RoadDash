@@ -1,0 +1,42 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": false,
+  "passed": false,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_cleanup_outcome",
+    "independent_recovery_outcome",
+    "original_part_entities_retired",
+    "restored_root_and_child_colliders_valid",
+    "rider_recovered",
+    "runtime errors or foreign interference",
+    "natural_restoration missing real fixed tick",
+    "four distinct expected capture stages"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/output/testing/epic01-animal-clearance-cow-default-query/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "2df926f363c17d7ed2f0dd170c9a91b8af306ffe9632471e266392312ed228e1"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/output/testing/epic01-animal-clearance-cow-default-query/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "be5f98b6c9db169e8366e58c3d6b756f4cd76b0833a86034531837401bc22a0d"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": true,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": false
+}

@@ -1,0 +1,34 @@
+{
+  "purpose": "Read-only exact captured initial collider contacts; no Cargo/GPU or physics changes. Failure remains unresolved.",
+  "snapshot": "src/recovery/standup/valley_snapshot.json",
+  "snapshot_sha256": "dc189341842bc149cf6333ddeed722ae9e3f9c1ca6e7f1bb3a5ed35698a43fd3",
+  "source": "captured-initial-contact-probe.rs",
+  "source_sha256": "b02b4adb9fa2ca876e91469b55e4af6767baab7e3571410c2c48b980fab20fff",
+  "dependencies": [
+    {
+      "path": "target/debug/deps/libparry3d-a719babd7946b560.rlib",
+      "sha256": "f44cf09488230fec7792142fc07acf519c22c001b15b508f62d72c56da589df9"
+    },
+    {
+      "path": "target/debug/deps/libserde_json-1973eaaf41945c98.rlib",
+      "sha256": "3b296018fefac3b653e39ea203e961e5ec699ab62abe923b242a001fcc15b18b"
+    }
+  ],
+  "command": [
+    "rustc",
+    "--edition=2024",
+    "--crate-name",
+    "own_contact_probe",
+    "/tmp/epic01-own-contact-probe.rs",
+    "-L",
+    "dependency=target/debug/deps",
+    "--extern",
+    "parry3d=target/debug/deps/libparry3d-a719babd7946b560.rlib",
+    "--extern",
+    "serde_json=target/debug/deps/libserde_json-1973eaaf41945c98.rlib",
+    "-o",
+    "/tmp/epic01-own-contact-probe"
+  ],
+  "execution": "/tmp/epic01-own-contact-probe from repository root",
+  "result": "Initial deep own-wreck penetrations on opposite faces. Demonstrated strict separation-height intervals empty for three uphill offsets; no proposed safety predicate was waived. Rigid rotation/articulated navigation was not evaluated."
+}

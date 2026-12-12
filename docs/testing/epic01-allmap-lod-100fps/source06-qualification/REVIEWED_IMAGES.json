@@ -1,0 +1,33 @@
+{
+  "images": [
+    {
+      "map": "hills",
+      "file": "reviewed/hills-03-crash.png",
+      "sha256": "5ca34da0a89dd671f76343d5a76baa4c0729522e16c6bc6baeeb2d4deb572975",
+      "reviewed": true,
+      "scope": "Early crash capture only; rider/bike and ground visible. No temporal, complete-separation or performance claim."
+    },
+    {
+      "map": "metro",
+      "file": "reviewed/metro-03-crash.png",
+      "sha256": "9529817dff7faa9db16b080d957583d27533cdfcd13b6cf335f82af84ce6384f",
+      "reviewed": true,
+      "scope": "Early crash capture only; rider/bike and ground visible. No temporal, complete-separation or performance claim."
+    },
+    {
+      "map": "valley",
+      "file": "reviewed/valley-03-crash.png",
+      "sha256": "c7daadb59a611d62a518c5af7493589aa2d5c6a823be035d329471fb8fbcdf00",
+      "reviewed": true,
+      "scope": "Early crash capture only; rider/bike and ground visible. No temporal, complete-separation or performance claim."
+    },
+    {
+      "map": "city",
+      "file": "reviewed/city-03-crash.png",
+      "sha256": "121e75cb64fd6007ba2647d6e8b0b1ee72d7f7fbe20642c1c4fbc120c783fa7b",
+      "reviewed": true,
+      "scope": "Early crash capture only; rider/bike and ground visible. No temporal, complete-separation or performance claim."
+    }
+  ],
+  "city_observation": "Sparse unmarked starting apron visible; preserve legacy map context."
+}

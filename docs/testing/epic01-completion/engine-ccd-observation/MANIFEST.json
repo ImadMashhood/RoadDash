@@ -1,0 +1,798 @@
+{
+  "records": [
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/ccd_controls_probe.rs",
+      "raw_sha256": "5aed2b67a4e6bbb69cad0a7b3f5d4409032ee513b6381441b6f00e05ef199662",
+      "raw_bytes": 1364,
+      "stored_path": "artifacts/ccd_controls_probe.rs",
+      "stored_sha256": "5aed2b67a4e6bbb69cad0a7b3f5d4409032ee513b6381441b6f00e05ef199662",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/ccd_event_json.rs",
+      "raw_sha256": "a8f3fa38f3aae86a44e26cc314e8b39b57ecf01a5345f72fd643316781e9778a",
+      "raw_bytes": 6084,
+      "stored_path": "artifacts/ccd_event_json.rs",
+      "stored_sha256": "a8f3fa38f3aae86a44e26cc314e8b39b57ecf01a5345f72fd643316781e9778a",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/ccd_high_probe.rs",
+      "raw_sha256": "88f6c5c1d4ea20b297a414489ec6047069bd8c3ef8e1b8a9dafd91256d53723b",
+      "raw_bytes": 16606,
+      "stored_path": "artifacts/ccd_high_probe.rs",
+      "stored_sha256": "88f6c5c1d4ea20b297a414489ec6047069bd8c3ef8e1b8a9dafd91256d53723b",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/ccd_replay_probe.rs",
+      "raw_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb",
+      "raw_bytes": 10252,
+      "stored_path": "artifacts/ccd_replay_probe.rs",
+      "stored_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/ccd_suite_probe.rs",
+      "raw_sha256": "dec7d7c2dca5063026455673b1d22bd886c9c2110e943db5ce50988068c19707",
+      "raw_bytes": 1528,
+      "stored_path": "artifacts/ccd_suite_probe.rs",
+      "stored_sha256": "dec7d7c2dca5063026455673b1d22bd886c9c2110e943db5ce50988068c19707",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/cargo-check.txt",
+      "raw_sha256": "811ae39edf36600acac4c6fbdcb31c49b8b40afc7b59116a3b40f7f829099de9",
+      "raw_bytes": 554,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/cargo-check.txt",
+      "stored_sha256": "811ae39edf36600acac4c6fbdcb31c49b8b40afc7b59116a3b40f7f829099de9",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/command-handoff.json",
+      "raw_sha256": "12c8d60de13da378d2510f4ba2debb2ab4010e2eca40455d7375eb95056c1b4f",
+      "raw_bytes": 149,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/command-handoff.json",
+      "stored_sha256": "12c8d60de13da378d2510f4ba2debb2ab4010e2eca40455d7375eb95056c1b4f",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/execution.json",
+      "raw_sha256": "cb1ba8cdf733322cee428b2aea4420738dca7dc6cbbadcb057383c30c70d2d33",
+      "raw_bytes": 1796,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/execution.json",
+      "stored_sha256": "cb1ba8cdf733322cee428b2aea4420738dca7dc6cbbadcb057383c30c70d2d33",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/owned-before-exec.json",
+      "raw_sha256": "d702de6d521d34e2f200a47722b1edf5d8e65d3c9c81679dd754923e677b73f6",
+      "raw_bytes": 558,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/owned-before-exec.json",
+      "stored_sha256": "d702de6d521d34e2f200a47722b1edf5d8e65d3c9c81679dd754923e677b73f6",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/runner.py",
+      "raw_sha256": "a4b15c699d68eb4c95c309cef98084ccc25ea46e8caa337aba9526b833f2da95",
+      "raw_bytes": 5930,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/runner.py",
+      "stored_sha256": "a4b15c699d68eb4c95c309cef98084ccc25ea46e8caa337aba9526b833f2da95",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/signal-receipt.json",
+      "raw_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "raw_bytes": 3,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/signal-receipt.json",
+      "stored_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/source-after.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/023-new9a-stage-f-diagnostic-release/source-before.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/00-test.txt",
+      "raw_sha256": "b0d1bba836f012b70bd49628fe661c5d2551d9137fe5122c6c322f8af71b67af",
+      "raw_bytes": 615,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/00-test.txt",
+      "stored_sha256": "b0d1bba836f012b70bd49628fe661c5d2551d9137fe5122c6c322f8af71b67af",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/01-test.txt",
+      "raw_sha256": "60d1b98f42ec6648aaac804b90ca934e98d551eecfe9c4315e0a03fe24da52e8",
+      "raw_bytes": 2468,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/01-test.txt",
+      "stored_sha256": "60d1b98f42ec6648aaac804b90ca934e98d551eecfe9c4315e0a03fe24da52e8",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/02-test.txt",
+      "raw_sha256": "a586a21a451cce2c4b19be1811825974df108e70877db97a1fa99ba991df6ecf",
+      "raw_bytes": 476,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/02-test.txt",
+      "stored_sha256": "a586a21a451cce2c4b19be1811825974df108e70877db97a1fa99ba991df6ecf",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/03-test.txt",
+      "raw_sha256": "f1746dbf4b0db5c852f60a5c58c0ee1a09b5a1244c8efa071de6ab8ec00284e2",
+      "raw_bytes": 471,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/03-test.txt",
+      "stored_sha256": "f1746dbf4b0db5c852f60a5c58c0ee1a09b5a1244c8efa071de6ab8ec00284e2",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/04-lab.txt",
+      "raw_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "raw_bytes": 1679,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/04-lab.txt",
+      "stored_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/execution.json",
+      "raw_sha256": "48825231db61a2a4aeb8f83d368a7a400e5a23e43fc0cda97e3b867ea9de0aee",
+      "raw_bytes": 5534,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/execution.json",
+      "stored_sha256": "48825231db61a2a4aeb8f83d368a7a400e5a23e43fc0cda97e3b867ea9de0aee",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/ragdoll-lab.json",
+      "raw_sha256": "b05483f3ce7a65785ae6d688b9b721cbad40949d274def4f8c93d528b6538ecf",
+      "raw_bytes": 16016,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/ragdoll-lab.json",
+      "stored_sha256": "b05483f3ce7a65785ae6d688b9b721cbad40949d274def4f8c93d528b6538ecf",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/runner.py",
+      "raw_sha256": "ab356aaae2795f9536b911e8f735e1e0ef11e423edf045edeae3dbb65e71fe70",
+      "raw_bytes": 7443,
+      "stored_path": "artifacts/checks/024-new9a-stage-f-original-tests-disabled/runner.py",
+      "stored_sha256": "ab356aaae2795f9536b911e8f735e1e0ef11e423edf045edeae3dbb65e71fe70",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/source-after.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/024-new9a-stage-f-original-tests-disabled/source-before.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_controls_probe-rustc.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_controls_probe-rustc.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_controls_probe.rs",
+      "raw_sha256": "5aed2b67a4e6bbb69cad0a7b3f5d4409032ee513b6381441b6f00e05ef199662",
+      "raw_bytes": 1364,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_controls_probe.rs",
+      "stored_sha256": "5aed2b67a4e6bbb69cad0a7b3f5d4409032ee513b6381441b6f00e05ef199662",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_event_json.rs",
+      "raw_sha256": "a8f3fa38f3aae86a44e26cc314e8b39b57ecf01a5345f72fd643316781e9778a",
+      "raw_bytes": 6084,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_event_json.rs",
+      "stored_sha256": "a8f3fa38f3aae86a44e26cc314e8b39b57ecf01a5345f72fd643316781e9778a",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_high_probe-rustc.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_high_probe-rustc.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_high_probe.rs",
+      "raw_sha256": "88f6c5c1d4ea20b297a414489ec6047069bd8c3ef8e1b8a9dafd91256d53723b",
+      "raw_bytes": 16606,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_high_probe.rs",
+      "stored_sha256": "88f6c5c1d4ea20b297a414489ec6047069bd8c3ef8e1b8a9dafd91256d53723b",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_suite_probe-rustc.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_suite_probe-rustc.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/ccd_suite_probe.rs",
+      "raw_sha256": "dec7d7c2dca5063026455673b1d22bd886c9c2110e943db5ce50988068c19707",
+      "raw_bytes": 1528,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/ccd_suite_probe.rs",
+      "stored_sha256": "dec7d7c2dca5063026455673b1d22bd886c9c2110e943db5ce50988068c19707",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/dependency-binding.json",
+      "raw_sha256": "8b479412948284eb81cb88e2b38319ec53c972957f2d68491dca71279f75aa1b",
+      "raw_bytes": 4111,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/dependency-binding.json",
+      "stored_sha256": "8b479412948284eb81cb88e2b38319ec53c972957f2d68491dca71279f75aa1b",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/execution.json",
+      "raw_sha256": "342ece0306544c49c11c5cab02f0f885abc294d8d50e15e86b119faf49ee42bd",
+      "raw_bytes": 13327,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/execution.json",
+      "stored_sha256": "342ece0306544c49c11c5cab02f0f885abc294d8d50e15e86b119faf49ee42bd",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.json",
+      "raw_sha256": "86fe612ec22e0258d5beca4b3ab931585c6ff1c0b9ccc5cc7124720e23e0054d",
+      "raw_bytes": 1234712,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.json.gz",
+      "stored_sha256": "c085dd965959fb199f99b7e82e3b109c2c184d48223facf1d5248a554b0a3835",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.json.trajectory.json",
+      "raw_sha256": "2a2018e0b760d36f4c82cf48733c30c48daec3abe83ada7bf9abbcf433ef6ab8",
+      "raw_bytes": 3751545,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.json.trajectory.json.gz",
+      "stored_sha256": "8b76a34f66c199b1ad4757936676c85c49cda360e4b37b124f094a7cb7fbcf1b",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.json",
+      "raw_sha256": "c1b71e73ab724b8083da83d91bb569459b7891434b70b2b3681607dc5bf70b36",
+      "raw_bytes": 1234711,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.json.gz",
+      "stored_sha256": "e2a011e4cf067caa8f00b48f59809dc6aae80c3c14c921a540e22ee87e885603",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.json.ccd.json",
+      "raw_sha256": "e5521fb168de9ec6a43b9d5bc075f6435b3e652d12283fd5edfc0e29d49765e9",
+      "raw_bytes": 6289329,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.json.ccd.json.gz",
+      "stored_sha256": "33cd7302251532bd28c92eb1dc8eb84da30527280df622cc51d94fa2fbc5450a",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.json.trajectory.json",
+      "raw_sha256": "2a2018e0b760d36f4c82cf48733c30c48daec3abe83ada7bf9abbcf433ef6ab8",
+      "raw_bytes": 3751545,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-disabled.json.trajectory.json.gz",
+      "stored_sha256": "8b76a34f66c199b1ad4757936676c85c49cda360e4b37b124f094a7cb7fbcf1b",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-enabled.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-anatomy-trajectory-sha256.json",
+      "raw_sha256": "b12df8b995e4ce0fe05ba1e60b6ed9ab5d82b06346009296613f0073abc4b158",
+      "raw_bytes": 129642,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-anatomy-trajectory-sha256.json.gz",
+      "stored_sha256": "49db244a2fba3b7aae5584ee3f0dadedb861a7d211ef27ba84d75d5a6f1e8fe0",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.json",
+      "raw_sha256": "e26968d61aceef976de99ea2d59182d197f2e6545c715ef282a70d5dd44cce54",
+      "raw_bytes": 848084,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.json.gz",
+      "stored_sha256": "9348da8a5e5642d091a42b7766102a8f55be0f6032e535c7e980c1aa59fc0949",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.json.trajectory.json",
+      "raw_sha256": "3e181173cde53fabe90ee42732aa43228dc5a30ed3f11071e0848402d5cfd340",
+      "raw_bytes": 2846761,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.json.trajectory.json.gz",
+      "stored_sha256": "6ba3dc812e0c055303131c733d4d588afe499e415a55171272f767835b01be81",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.json",
+      "raw_sha256": "db69a19fb8d6232b3ff6c8a69b1db75b77ab25eff6b64f15d623e2ecebc76aa4",
+      "raw_bytes": 848083,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.json.gz",
+      "stored_sha256": "6a664e06218527b69f98e86fced0f87d6afe5b74e97cceed334a29b3baab32ba",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.json.ccd.json",
+      "raw_sha256": "87d6ad79e3e37a96ad31003188dd4717a9a69843d0ed6fd28608486c4a69e3bb",
+      "raw_bytes": 3202063,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.json.ccd.json.gz",
+      "stored_sha256": "b815651080747902e7e6d1abd770fccc9f0d3461f1c1ccb52c6fd7b92d790b13",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.json.trajectory.json",
+      "raw_sha256": "3e181173cde53fabe90ee42732aa43228dc5a30ed3f11071e0848402d5cfd340",
+      "raw_bytes": 2846761,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-disabled.json.trajectory.json.gz",
+      "stored_sha256": "6ba3dc812e0c055303131c733d4d588afe499e415a55171272f767835b01be81",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-enabled.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/high-baseline-trajectory-sha256.json",
+      "raw_sha256": "0ca068b6c71f4854940a286300b8f67d979a4140e6ba34c2fead6d0d8aedc505",
+      "raw_bytes": 129642,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/high-baseline-trajectory-sha256.json.gz",
+      "stored_sha256": "46d64cfc22ca666adbe9c59bf6fe89486bf2b6676f760fcef9ce3a3e5df89924",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/recorder-controls.json",
+      "raw_sha256": "1e96b89be425e31090e84e6a5f321504d4f4e39aaa67e890c18c4dcc1a5bb284",
+      "raw_bytes": 290,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/recorder-controls.json",
+      "stored_sha256": "1e96b89be425e31090e84e6a5f321504d4f4e39aaa67e890c18c4dcc1a5bb284",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/recorder-controls.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/recorder-controls.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/runner.py",
+      "raw_sha256": "4777bf578055f4201f9a4efce2d486481deab7feb638bd9a9b25b5e752c45382",
+      "raw_bytes": 10430,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/runner.py",
+      "stored_sha256": "4777bf578055f4201f9a4efce2d486481deab7feb638bd9a9b25b5e752c45382",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/source-after.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/source-before.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-disabled-metadata.json",
+      "raw_sha256": "5919f19b7b7aba80b7f850f8d4f43b11a74d826ae3e893efdf3c6c3822d85a37",
+      "raw_bytes": 72,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-disabled-metadata.json",
+      "stored_sha256": "5919f19b7b7aba80b7f850f8d4f43b11a74d826ae3e893efdf3c6c3822d85a37",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-disabled.json",
+      "raw_sha256": "f3eef6374796ffa7412f86a86a7fa08d9f1c9019cf50e3af747dd05bba9fd005",
+      "raw_bytes": 15991,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-disabled.json",
+      "stored_sha256": "f3eef6374796ffa7412f86a86a7fa08d9f1c9019cf50e3af747dd05bba9fd005",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-disabled.txt",
+      "raw_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "raw_bytes": 1679,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-disabled.txt",
+      "stored_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-enabled-metadata.json",
+      "raw_sha256": "a543f3a529900caa1aaea0000adb4cb07cd48f56afc49e1940d4379aeb1e1841",
+      "raw_bytes": 485,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-enabled-metadata.json",
+      "stored_sha256": "a543f3a529900caa1aaea0000adb4cb07cd48f56afc49e1940d4379aeb1e1841",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-enabled.json",
+      "raw_sha256": "1571a2367fae09d77dcc00c024f10c23a5dfb7a57340508f4bdaec482f49fc07",
+      "raw_bytes": 16024,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-enabled.json",
+      "stored_sha256": "1571a2367fae09d77dcc00c024f10c23a5dfb7a57340508f4bdaec482f49fc07",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-enabled.txt",
+      "raw_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "raw_bytes": 1679,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-enabled.txt",
+      "stored_sha256": "c4416c436ca91edf6afa857cd6568fcbd18d7ca89d59378c4c0e44d57b9cf78e",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/025-new9a-stage-f-external-activation/suite-passivity.json",
+      "raw_sha256": "baf451dd979593c99f1a7634eb60c3e89006eaf3e5ec0dc629bbc1175623a54e",
+      "raw_bytes": 148,
+      "stored_path": "artifacts/checks/025-new9a-stage-f-external-activation/suite-passivity.json",
+      "stored_sha256": "baf451dd979593c99f1a7634eb60c3e89006eaf3e5ec0dc629bbc1175623a54e",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/ccd_replay_probe.rs",
+      "raw_sha256": "9d71cf3d55266d757ca690633346fbcbe781fa89442321a8d3d570a1258d5709",
+      "raw_bytes": 10076,
+      "stored_path": "artifacts/checks/026-new9a-stage-f-four-accepted-replay/ccd_replay_probe.rs",
+      "stored_sha256": "9d71cf3d55266d757ca690633346fbcbe781fa89442321a8d3d570a1258d5709",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/execution.json",
+      "raw_sha256": "1d9816338028c6c7c8257b1561d923ec57364c93684a55266483d7520961a541",
+      "raw_bytes": 3444,
+      "stored_path": "artifacts/checks/026-new9a-stage-f-four-accepted-replay/execution.json",
+      "stored_sha256": "1d9816338028c6c7c8257b1561d923ec57364c93684a55266483d7520961a541",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/probe.long-type-13146923675013188315.txt",
+      "raw_sha256": "06478274d77fff3b7df6f88fa6e0aa791d64b0c41ce070f7d7d75ef256db9775",
+      "raw_bytes": 113,
+      "stored_path": "artifacts/checks/026-new9a-stage-f-four-accepted-replay/probe.long-type-13146923675013188315.txt",
+      "stored_sha256": "06478274d77fff3b7df6f88fa6e0aa791d64b0c41ce070f7d7d75ef256db9775",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/runner.py",
+      "raw_sha256": "32ad12ed95603c9c674a19e9b2202ea08b5ecb315d6801c84629ccc4993e2510",
+      "raw_bytes": 2967,
+      "stored_path": "artifacts/checks/026-new9a-stage-f-four-accepted-replay/runner.py",
+      "stored_sha256": "32ad12ed95603c9c674a19e9b2202ea08b5ecb315d6801c84629ccc4993e2510",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/rustc.txt",
+      "raw_sha256": "cf18d53711eaecdd548564acd0fa77c5ed95542cb9cf427eb04995d0024dea01",
+      "raw_bytes": 2299,
+      "stored_path": "artifacts/checks/026-new9a-stage-f-four-accepted-replay/rustc.txt",
+      "stored_sha256": "cf18d53711eaecdd548564acd0fa77c5ed95542cb9cf427eb04995d0024dea01",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/source-after.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/026-new9a-stage-f-four-accepted-replay/source-before.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/ccd_replay_probe.rs",
+      "raw_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb",
+      "raw_bytes": 10252,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/ccd_replay_probe.rs",
+      "stored_sha256": "0cc25323c0995942b490b2324b7625096aeaef4bcb5e5f997d7f7c2673b24bfb",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/execution.json",
+      "raw_sha256": "94a170bffdcf7a4bded31b06a3f6eb49a4b296f942338d4b61f91464f7774576",
+      "raw_bytes": 4519,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/execution.json",
+      "stored_sha256": "94a170bffdcf7a4bded31b06a3f6eb49a4b296f942338d4b61f91464f7774576",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/four-accepted-replay.json",
+      "raw_sha256": "437aed4c89e7b99e66eafd3d2938ea5a94528ef622f631a0bb78b4a5532cf81c",
+      "raw_bytes": 105269,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/four-accepted-replay.json.gz",
+      "stored_sha256": "b3866924d85749db8f0381b03b9e4cd9d4b1127a2f3f84c3383eee088aac2fdb",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/replay.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/replay.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/runner.py",
+      "raw_sha256": "35e3da7ae46fe5ff84631d6bce44f0daae6f0417dcd9097bee3f235c700776da",
+      "raw_bytes": 2982,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/runner.py",
+      "stored_sha256": "35e3da7ae46fe5ff84631d6bce44f0daae6f0417dcd9097bee3f235c700776da",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/rustc.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "stored_path": "artifacts/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/rustc.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/source-after.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/027-new9a-stage-f-four-accepted-replay-shape-distance/source-before.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-f-ccd-witness/attestation.json",
+      "raw_sha256": "3410aeefb0c87920e72cd3da143cf51842dafd7b10f4571fca7c46657d078593",
+      "raw_bytes": 734,
+      "stored_path": "artifacts/frozen/new9a-stage-f-ccd-witness/attestation.json",
+      "stored_sha256": "3410aeefb0c87920e72cd3da143cf51842dafd7b10f4571fca7c46657d078593",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/prepare_stage_f.py",
+      "raw_sha256": "f1c587938a2a6669b34c08d17797c272250d1d9d5183f48f02d1afc4e1bfbce3",
+      "raw_bytes": 2732,
+      "stored_path": "artifacts/prepare_stage_f.py",
+      "stored_sha256": "f1c587938a2a6669b34c08d17797c272250d1d9d5183f48f02d1afc4e1bfbce3",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/run_ccd_external.py",
+      "raw_sha256": "4777bf578055f4201f9a4efce2d486481deab7feb638bd9a9b25b5e752c45382",
+      "raw_bytes": 10430,
+      "stored_path": "artifacts/run_ccd_external.py",
+      "stored_sha256": "4777bf578055f4201f9a4efce2d486481deab7feb638bd9a9b25b5e752c45382",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/run_ccd_replay.py",
+      "raw_sha256": "32ad12ed95603c9c674a19e9b2202ea08b5ecb315d6801c84629ccc4993e2510",
+      "raw_bytes": 2967,
+      "stored_path": "artifacts/run_ccd_replay.py",
+      "stored_sha256": "32ad12ed95603c9c674a19e9b2202ea08b5ecb315d6801c84629ccc4993e2510",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/run_ccd_replay_027.py",
+      "raw_sha256": "35e3da7ae46fe5ff84631d6bce44f0daae6f0417dcd9097bee3f235c700776da",
+      "raw_bytes": 2982,
+      "stored_path": "artifacts/run_ccd_replay_027.py",
+      "stored_sha256": "35e3da7ae46fe5ff84631d6bce44f0daae6f0417dcd9097bee3f235c700776da",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/run_f_physical_qualification.py",
+      "raw_sha256": "ab356aaae2795f9536b911e8f735e1e0ef11e423edf045edeae3dbb65e71fe70",
+      "raw_bytes": 7443,
+      "stored_path": "artifacts/run_f_physical_qualification.py",
+      "stored_sha256": "ab356aaae2795f9536b911e8f735e1e0ef11e423edf045edeae3dbb65e71fe70",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/run_owned_f_release.py",
+      "raw_sha256": "a4b15c699d68eb4c95c309cef98084ccc25ea46e8caa337aba9526b833f2da95",
+      "raw_bytes": 5930,
+      "stored_path": "artifacts/run_owned_f_release.py",
+      "stored_sha256": "a4b15c699d68eb4c95c309cef98084ccc25ea46e8caa337aba9526b833f2da95",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/ACTIVATION.md",
+      "raw_sha256": "6456e060381e57f7615dfe86e80f0d4d5f42af85fe59b24749032d811d1944b9",
+      "raw_bytes": 3546,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/ACTIVATION.md",
+      "stored_sha256": "6456e060381e57f7615dfe86e80f0d4d5f42af85fe59b24749032d811d1944b9",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/ACTUAL_CONTRACT.md",
+      "raw_sha256": "cfc51dec38ecb8c3d7d5d29f61911e0cd8e0008aa42cced91eb61797ecbccc58",
+      "raw_bytes": 3680,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/ACTUAL_CONTRACT.md",
+      "stored_sha256": "cfc51dec38ecb8c3d7d5d29f61911e0cd8e0008aa42cced91eb61797ecbccc58",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/CONTRACT_SOURCE_PINS.json",
+      "raw_sha256": "d609d3954e0e65d41a77244a72674634d20411aabd8fbe544b5433f77c33c38b",
+      "raw_bytes": 1181,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/CONTRACT_SOURCE_PINS.json",
+      "stored_sha256": "d609d3954e0e65d41a77244a72674634d20411aabd8fbe544b5433f77c33c38b",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/PINS.json",
+      "raw_sha256": "261d237842e664e849f99f6aecb8906063752fce41c278bd39648b20fbdd6321",
+      "raw_bytes": 1030,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/PINS.json",
+      "stored_sha256": "261d237842e664e849f99f6aecb8906063752fce41c278bd39648b20fbdd6321",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/REVIEW.md",
+      "raw_sha256": "384828db496d0e84a191f8420a689c17e68948b08815fe05f3bfc8da4c0bea58",
+      "raw_bytes": 5877,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/REVIEW.md",
+      "stored_sha256": "384828db496d0e84a191f8420a689c17e68948b08815fe05f3bfc8da4c0bea58",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/STATIC_PARSE.json",
+      "raw_sha256": "3bc41ff3892c039594ec73d236b1d8c0212207917bdbccc4ce5ea30d673bd958",
+      "raw_bytes": 806,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/STATIC_PARSE.json",
+      "stored_sha256": "3bc41ff3892c039594ec73d236b1d8c0212207917bdbccc4ce5ea30d673bd958",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/actual-ccd-witness.patch",
+      "raw_sha256": "78706d9963381e37ceb0b1e8ecb5cbe53ac7d62e53f8ae1bc41963a1333e053b",
+      "raw_bytes": 14838,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/actual-ccd-witness.patch",
+      "stored_sha256": "78706d9963381e37ceb0b1e8ecb5cbe53ac7d62e53f8ae1bc41963a1333e053b",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/ccd_raw_probe.rs",
+      "raw_sha256": "6a37061351e6ef12c9febe3e6d44487f549e4898e444bbe71e95e1fa2e08237c",
+      "raw_bytes": 7177,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/ccd_raw_probe.rs",
+      "stored_sha256": "6a37061351e6ef12c9febe3e6d44487f549e4898e444bbe71e95e1fa2e08237c",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/ccd-witness/prepare_proposal.py",
+      "raw_sha256": "ed45dc9ff15ad575465786ae1c627c7fcf5b71174c95064918d3572ae0607015",
+      "raw_bytes": 7285,
+      "stored_path": "artifacts/sdk-proposals/ccd-witness/prepare_proposal.py",
+      "stored_sha256": "ed45dc9ff15ad575465786ae1c627c7fcf5b71174c95064918d3572ae0607015",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/DECISION_BEFORE_CANDIDATE.json",
+      "raw_sha256": "667aa40839e4a98bd711f488c166c12afd49951163116ec2ed0b6a20aadecf5d",
+      "raw_bytes": 1451,
+      "stored_path": "artifacts/stage-f-ccd-witness/DECISION_BEFORE_CANDIDATE.json",
+      "stored_sha256": "667aa40839e4a98bd711f488c166c12afd49951163116ec2ed0b6a20aadecf5d",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/SUMMARY.json",
+      "raw_sha256": "bc371cd4411d9775f668de593b252f27af4e5d6c747b14f8f3b54cb5202d1035",
+      "raw_bytes": 8540,
+      "stored_path": "artifacts/stage-f-ccd-witness/SUMMARY.json",
+      "stored_sha256": "bc371cd4411d9775f668de593b252f27af4e5d6c747b14f8f3b54cb5202d1035",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/apply-patch.txt",
+      "raw_sha256": "31eab4a86ead83d59c923fee3e2dbf7ef96e2787e07c44f0eac611d01827c09f",
+      "raw_bytes": 188,
+      "stored_path": "artifacts/stage-f-ccd-witness/apply-patch.txt",
+      "stored_sha256": "31eab4a86ead83d59c923fee3e2dbf7ef96e2787e07c44f0eac611d01827c09f",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/base-before.json",
+      "raw_sha256": "839b5654ed11d016f210cc4ebfe3e841dad212494afb18882a2096c32cac6698",
+      "raw_bytes": 779865,
+      "stored_path": "artifacts/stage-f-ccd-witness/base-before.json.gz",
+      "stored_sha256": "69091b8a6857e395b0e76525aac9daf6535a7420b14a08518cb372054c68ef02",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/candidate-source.json",
+      "raw_sha256": "6d199b2ef03aafad06773d23db1cd16539490652a11b2d0a4c39aa1095045eeb",
+      "raw_bytes": 779993,
+      "stored_path": "artifacts/checks/023-new9a-stage-f-diagnostic-release/source-after.json.gz",
+      "stored_sha256": "6f376a4815176aa1c4b2a63e656cea16921326b0621c76e817c2dc3cfeee06b9",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/original-disabled-comparison.json",
+      "raw_sha256": "0c55e821ce85d13e23a522404ea3a679713b154ed76c14b8b18d2791d6299f60",
+      "raw_bytes": 132,
+      "stored_path": "artifacts/stage-f-ccd-witness/original-disabled-comparison.json",
+      "stored_sha256": "0c55e821ce85d13e23a522404ea3a679713b154ed76c14b8b18d2791d6299f60",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/preparation.json",
+      "raw_sha256": "9b1173e9a10f1ade23748f08e33dc58e742efa90441b67b341405fcae3a4e7b4",
+      "raw_bytes": 401,
+      "stored_path": "artifacts/stage-f-ccd-witness/preparation.json",
+      "stored_sha256": "9b1173e9a10f1ade23748f08e33dc58e742efa90441b67b341405fcae3a4e7b4",
+      "encoding": "identity"
+    },
+    {
+      "original_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/stage-f-ccd-witness/replay-api-correction.json",
+      "raw_sha256": "a363f761494d3a177b202ac64437130fd19c463aab2b6567e2e5808709a907f1",
+      "raw_bytes": 610,
+      "stored_path": "artifacts/stage-f-ccd-witness/replay-api-correction.json",
+      "stored_sha256": "a363f761494d3a177b202ac64437130fd19c463aab2b6567e2e5808709a907f1",
+      "encoding": "identity"
+    }
+  ],
+  "all_lossless_roundtrips_verified": true,
+  "binaries_assets_fullsource_not_copied": true
+}

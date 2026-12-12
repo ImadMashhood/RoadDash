@@ -1,0 +1,62 @@
+{
+  "case": "animal-cow-near60",
+  "baseline": false,
+  "passed": true,
+  "legal_yield_study": false,
+  "cow_motion_study": {
+    "requested": true,
+    "report_present": true,
+    "schema_valid": true,
+    "two_ready_periods_observed": false,
+    "rows_count": 246,
+    "errors": [
+      "original global readiness lost; not bypassed"
+    ],
+    "original_verdict_preserved": true,
+    "human_or_performance_approval": false
+  },
+  "coverage": "one original actor case from the16-case matrix; not aggregate completion",
+  "extra_input_outcome": null,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-gait-default/captures/00-pre-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "e3685e25d5131a686c57b62f8bfc7b6829ce7f71bec8599072cd06b7d13d029e"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-gait-default/captures/01-closest-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "f54ba75f9ec70b5a7b1fa92fef3f1d3651204fbf2179b3bcab840a465f1916da"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-gait-default/captures/02-clear-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "e76fb889f940ae8a1b007c46260d0117146eb157f48dd6f64365514336303b93"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/output/testing/epic01-animal-sdk-cow-gait-default/captures/03-braked-and-stopped-after-pass.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "081749963429f15cc2f7435e044c333686a8e2f57455b74745ec160459c86afa"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": true,
+  "mode": "near",
+  "speed_kmh": 60,
+  "cleanup_outcome": false,
+  "recovery_outcome": false
+}

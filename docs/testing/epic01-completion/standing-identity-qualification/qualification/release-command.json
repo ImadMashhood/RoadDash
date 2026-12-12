@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release",
+    "-j",
+    "4"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-identity-skin-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "start": 1796391853.9425347,
+  "command_sha256": "d3f2e295b584196807d75a686156184a2e11e57776870259bd7011bfe205bff6",
+  "exit_code": 0,
+  "end": 1796391992.6281915
+}

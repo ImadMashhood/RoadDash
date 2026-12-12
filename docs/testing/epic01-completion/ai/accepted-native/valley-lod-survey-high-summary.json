@@ -1,0 +1,34 @@
+{
+  "child_user_seconds": 37.557084,
+  "child_system_seconds": 6.7118180000000045,
+  "key": "valley-lod-survey-high",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+    "--lod-survey"
+  ],
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "returncode": 0,
+  "quality": "high",
+  "seed": 25,
+  "performance_claim": false,
+  "wall_seconds": 16.898157519986853,
+  "raw_folder": "output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high",
+  "inherited_roaddash_overrides": "all removed",
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_TRACK": "valley",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-valley-lod-survey-high/performance"
+  },
+  "native_sha256": "a73022dfbfdbf4fd5db7e50ee9f9b0c7f9cde04522d612ca16ad4e4a987ae25a",
+  "runtime_error_lines": [],
+  "reports": {
+    "lod-valley-report.json": {
+      "path": "docs/testing/epic01-completion/ai/accepted-native/valley-lod-survey-high-lod-valley-report.json",
+      "sha256": "75c5fbfb8efa253f30e6b5ce60a8f5fb48932710aab0ce9ca13daa77ab0e2512"
+    }
+  }
+}

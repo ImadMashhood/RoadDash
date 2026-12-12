@@ -1,0 +1,25 @@
+    Checking rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Checking bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)
+    Checking rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> src/game.rs:414:35
+    |
+414 |         assign_roster(&mut rider, &track, &content, 0);
+    |                                   ^^^^^^ help: change this to: `track`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#needless_borrow
+    = note: `-D clippy::needless-borrow` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> src/game.rs:414:43
+    |
+414 |         assign_roster(&mut rider, &track, &content, 0);
+    |                                           ^^^^^^^^ help: change this to: `content`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#needless_borrow
+
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

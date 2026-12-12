@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-04T08:14:32.686417+00:00",
+  "session_id": 1302,
+  "source_cwd": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe",
+  "full_compile_source_manifest_sha256": "9611bdab2346b4238665be1050cb8d73bb6eddd5b12052d8eca3001feb04058c",
+  "canonical_source_manifest_sha256": "214da877fb4050b4f8082250a42cbec8e0012882e936909c07909cf4805d78dd",
+  "base_source_manifest_sha256": "e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710",
+  "binary_sha256": "cd0f7797eda51e6682b780051f416e09436dc120f46ddbf462e41b5e5235bfc8",
+  "runner": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/e07-runner-frozen/run_six.py",
+  "cases": [
+    "turn-120",
+    "impact-120",
+    "jump-120",
+    "turn-144",
+    "impact-144",
+    "jump-144"
+  ],
+  "original_timeout_per_case_seconds": 900,
+  "physics_or_performance_or_human_claim": false,
+  "status": "running"
+}

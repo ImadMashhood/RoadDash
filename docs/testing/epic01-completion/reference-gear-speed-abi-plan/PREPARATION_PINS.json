@@ -1,0 +1,30 @@
+{
+  "status": "dry only; no execution runner enabled",
+  "private_caseset_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/DECLARED_PRIVATE_CASESET.json",
+  "private_caseset_sha256": "084a38fe99f5c6168f4af4069352a7c86085c1d74722d1d229bd885e901266b4",
+  "preparation_source_sha256": "bcf6aa22b58400562401ec2bab3f5852bd2405ed81615876f501409cc77bfae3",
+  "ABI_contract_sha256": "dba690cd98c3a27719eca3dc4f2407d391a2681e8ba22ed3db38809bd1bb469b",
+  "retail_executions": 0,
+  "no_Root_Cargo_or_main_changes": true,
+  "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-gear-speed-abi-private/temp",
+  "known_dry_failures": [
+    {
+      "attempt": 1,
+      "cause": "Wrong-hash rejection correctly raised imported framework GuardError, but local negative-test catcher handled only its own exception type. Explicit imported type added."
+    },
+    {
+      "attempt": 4,
+      "cause": "Slot7 coefficient address aliases ordinary memory field+0x240. Negative table-read control correctly failed generic field guard after allowing pre-clamp selector reads. Table access now identified by actual instruction context BEFORE ordinary-field permissions; no selected-slot bound widened."
+    }
+  ],
+  "intermediate_sources": "attempt02/03 preserved as non-executing preparation iterations",
+  "final_dry_guard_rejections": 14,
+  "positive_access_controls": 7,
+  "exact_case_counts": {
+    "gear": 636,
+    "coefficient": 210,
+    "speed_contact0": 180,
+    "speed_overflow": 8
+  },
+  "whole_case_count": 1034
+}

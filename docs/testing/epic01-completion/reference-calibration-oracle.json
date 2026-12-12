@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": 60,
+  "numeric_comparisons": 840,
+  "exe_sha256": "73d7f9744b5b1a9482b3909950cdf3fe34119fe13d023b031e9c6739a60f18a2",
+  "bikespec_sha256": "8a1fca1e55929ad4bbb59efc4938e5acfc0757440f68995302313cf7531e25e7",
+  "engine": "Unicorn 2.1.4",
+  "code_range": [
+    "0x405ea0",
+    "0x406069"
+  ],
+  "spec_records": 15,
+  "words_per_record": 89,
+  "input_rider_values": [
+    50,
+    75,
+    145,
+    200
+  ],
+  "binary_or_table_payload_exported": false,
+  "scope": "bounded native spec-derived calibration only; not full handling/trajectory/condition regeneration parity"
+}

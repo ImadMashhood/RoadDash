@@ -5,6 +5,74 @@ use bevy_rapier3d::parry::{
 };
 use bevy_rapier3d::rapier::math::{Pose3, Rot3};
 
+/// Authoritative fixed pose and measured world motion; no render interpolation.
+#[derive(Clone, Copy)]
+pub(crate) struct ForecastBody {
+    pub pose: Transform,
+    pub velocity: Vec3,
+    pub lean: f32,
+}
+
+/// Gate an intent with the exact existing authored limb/body shapes. This is a
+/// prediction only: the real contact clock, line of sight and resolver still
+/// decide the outcome. No body, limb radius or contact window is enlarged.
+pub(crate) fn predicted_contact(
+    library: &crate::animation::Library,
+    clock: rr_core::motion::StrikeClock,
+    attacker: ForecastBody,
+    target: ForecastBody,
+    body: &[Transform; 20],
+    dt: f32,
+) -> bool {
+    // The measured kick regression unwinds its inward motion during windup.
+    // Require present lateral alignment for kicks as well as future contact.
+    // Punches retain their exact measured-motion sweep without that extra gate.
+    let right = (attacker.pose.rotation * Vec3::Z)
+        .cross(Vec3::Y)
+        .normalize_or_zero();
+    let held = ForecastBody {
+        velocity: target.velocity - right * (target.velocity - attacker.velocity).dot(right),
+        ..target
+    };
+    (clock.action != rr_core::AttackSide::Kick
+        || trajectory_contact(library, clock, attacker, held, body, dt))
+        && trajectory_contact(library, clock, attacker, target, body, dt)
+}
+
+fn trajectory_contact(
+    library: &crate::animation::Library,
+    mut clock: rr_core::motion::StrikeClock,
+    attacker: ForecastBody,
+    target: ForecastBody,
+    body: &[Transform; 20],
+    dt: f32,
+) -> bool {
+    if !dt.is_finite() || dt <= 0. {
+        return false;
+    }
+    let (start, end) = clock.contact_window();
+    let at = |body: ForecastBody, age: f32| Transform {
+        translation: body.pose.translation + body.velocity * age.max(0.),
+        ..body.pose
+    };
+    let attacker_lean = attacker.lean;
+    let steps = (end / dt).ceil() as usize + 2;
+    (0..steps).any(|_| {
+        // The scheduler advances the new clock in the creation tick, before
+        // physics. Match its fixed ages and final overlapping interval exactly.
+        clock.step(dt);
+        if clock.age < start || clock.age - dt > end {
+            return false;
+        }
+        let future = (clock.age - dt).max(0.);
+        let attacker = at(attacker, future);
+        let target = at(target, future);
+        Sweep::new(library, clock, attacker_lean, attacker, attacker, dt)
+            .hit(target, target, body)
+            .is_some()
+    })
+}
+
 pub(super) struct Sweep {
     samples: [(f32, Transform, [Vec3; 3]); 5],
     radius: f32,
@@ -141,6 +209,51 @@ impl Sweep {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn intent_waits_for_actual_alignment_instead_of_borrowing_future_lateral_reach() {
+        let library = crate::animation::Library::default();
+        let clock = crate::combat::StrikeTimings::default().unarmed_clock(true, 1.);
+        let attacker = ForecastBody {
+            pose: Transform::from_xyz(-2.1898816, 0., 236.80315)
+                .with_rotation(Quat::from_rotation_y(-0.00389265)),
+            velocity: Vec3::new(-0.49508616, 0., 40.689816),
+            lean: 0.033474643,
+        };
+        let target = ForecastBody {
+            pose: Transform::from_xyz(-3.8, 0., 237.4114),
+            velocity: Vec3::new(0., 0., 41.10985),
+            lean: 0.,
+        };
+        assert!(trajectory_contact(
+            &library,
+            clock,
+            attacker,
+            target,
+            &library.seated_frames(target.lean),
+            1. / 60.
+        ));
+        assert!(!predicted_contact(
+            &library,
+            clock,
+            attacker,
+            target,
+            &library.seated_frames(target.lean),
+            1. / 60.
+        ));
+        let aligned = ForecastBody {
+            pose: Transform::from_xyz(-2.6, 0., 237.1),
+            ..attacker
+        };
+        assert!(predicted_contact(
+            &library,
+            clock,
+            aligned,
+            target,
+            &library.seated_frames(target.lean),
+            1. / 60.
+        ));
+    }
 
     #[test]
     fn a_bike_can_move_into_an_extended_kick_after_the_authored_contact_key() {

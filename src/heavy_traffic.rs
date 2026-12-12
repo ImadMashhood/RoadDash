@@ -79,6 +79,33 @@ fn wheel(commands: &mut Commands, art: &Art, p: Vec3, radius: f32, width: f32) -
     tire
 }
 pub fn spawn(commands: &mut Commands, art: &Art, owner: Entity, kind: Kind, index: usize) {
+    spawn_physical(commands, owner, kind, index);
+    commands
+        .entity(owner)
+        .remove::<crate::actors::PendingTraffic>();
+    attach(commands, art, owner, kind, index);
+}
+pub(crate) fn spawn_physical(commands: &mut Commands, owner: Entity, kind: Kind, index: usize) {
+    let local = if kind == Kind::Semi {
+        Transform::from_xyz(0., 0., -7.5)
+    } else {
+        Transform::IDENTITY
+    };
+    commands.entity(owner).insert((
+        HeavyTraffic {
+            kind,
+            trailer: None,
+            last_trailer: local,
+            station: selection(index).unwrap().1,
+        },
+        collider(kind, Transform::from_xyz(0., 0., -7.5)),
+        crate::actors::PendingTraffic {
+            index,
+            heavy: Some(kind),
+        },
+    ));
+}
+pub(crate) fn attach(commands: &mut Commands, art: &Art, owner: Entity, kind: Kind, index: usize) {
     let paint = art.colors[(index + 3) % art.colors.len()].clone();
     let mut pieces = vec![];
     let mut add = |p, size, mat| pieces.push(block(commands, art, p, size, mat));
@@ -216,11 +243,16 @@ pub fn spawn(commands: &mut Commands, art: &Art, owner: Entity, kind: Kind, inde
             }
             commands.entity(trailer).add_children(&cargo);
             pieces.push(trailer);
-            commands.entity(owner).insert(HeavyTraffic {
-                kind,
-                trailer: Some(trailer),
-                last_trailer: Transform::from_xyz(0., 0., -7.5),
-                station: selection(index).unwrap().1,
+            commands.queue(move |world: &mut World| {
+                let pose = world.get_mut::<HeavyTraffic>(owner).map(|mut heavy| {
+                    heavy.trailer = Some(trailer);
+                    heavy.last_trailer
+                });
+                if let Some(pose) = pose
+                    && let Some(mut transform) = world.get_mut::<Transform>(trailer)
+                {
+                    *transform = pose;
+                }
             });
         }
         Kind::Tractor => {
@@ -277,17 +309,8 @@ pub fn spawn(commands: &mut Commands, art: &Art, owner: Entity, kind: Kind, inde
             for x in [-0.95, 0.95] {
                 pieces.push(wheel(commands, art, Vec3::new(x, 0.51, 1.65), 0.51, 0.32));
             }
-            commands.entity(owner).insert(HeavyTraffic {
-                kind,
-                trailer: None,
-                last_trailer: Transform::IDENTITY,
-                station: selection(index).unwrap().1,
-            });
         }
     }
-    commands
-        .entity(owner)
-        .insert(collider(kind, Transform::from_xyz(0., 0., -7.5)));
     crate::runtime::attach_visuals(commands, owner, &pieces);
 }
 fn basis(forward: Vec3) -> Quat {

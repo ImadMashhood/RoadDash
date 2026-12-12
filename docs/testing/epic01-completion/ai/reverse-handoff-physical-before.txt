@@ -1,0 +1,20 @@
+
+running 1 test
+REAR_ESCAPE initial_real_reverse=true
+GRADE_STOP contacts=0 overlaps=0 stopped_plan_ticks=960
+REAR_ESCAPE failed owner=7 station=4355.984 escape=true reverse=false plan=Some(Plan { lane: 1.5095514, speed: 12.0, avoiding: true }) contacts=1 overlaps=2 stale_reverse_ticks=298
+
+thread 'game::racer_ai_tests::reverse_escape_hands_back_to_a_reopened_lane_before_a_real_rear_semitrailer' (2267714) panicked at src/racer_ai_tests.rs:2399:13:
+assertion `left == right` failed
+  left: 0.0
+ right: 100.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::reverse_escape_hands_back_to_a_reopened_lane_before_a_real_rear_semitrailer ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::reverse_escape_hands_back_to_a_reopened_lane_before_a_real_rear_semitrailer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 635 filtered out; finished in 1.50s
+

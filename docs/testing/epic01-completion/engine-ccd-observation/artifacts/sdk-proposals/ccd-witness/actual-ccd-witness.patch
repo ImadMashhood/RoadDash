@@ -1,0 +1,455 @@
+--- /dev/null
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd_raw_probe.rs
+@@ -0,0 +1,275 @@
++//! PRIVATE, UNCOMPILED diagnostic proposal. Never used by gameplay admission.
++//! All storage is reserved before stepping. No query, formatting, or file I/O here.
++#![allow(missing_docs)] // Private trace schema only, not a runtime product API.
++use crate::dynamics::RigidBodyHandle;
++use crate::geometry::ColliderHandle;
++use crate::math::{Pose, Real, Vector};
++use crate::parry::query::sweep_toi::{Sweep, SweepToiOutput, ToiProxy};
++use crate::parry::query::{NonlinearRigidMotion, ShapeCastHit};
++use crate::parry::shape::SharedShape;
++use std::cell::Cell;
++use std::sync::{
++    atomic::{AtomicBool, AtomicU64, Ordering},
++    Mutex,
++};
++use std::vec::Vec;
++
++pub const MAX_ROWS: usize = 65536;
++static ENABLED: AtomicBool = AtomicBool::new(false);
++static FAULT: AtomicBool = AtomicBool::new(false);
++static SEQUENCE: AtomicU64 = AtomicU64::new(0);
++static STATE: Mutex<State> = Mutex::new(State {
++    rows: Vec::new(),
++    frame: 0,
++    cap: 0,
++    dropped: 0,
++    counts: [0; 8],
++});
++std::thread_local! { static BODY: Cell<Option<u64>> = const { Cell::new(None) }; static PAIR: Cell<Option<u64>> = const { Cell::new(None) }; }
++struct State {
++    rows: Vec<Row>,
++    frame: u64,
++    cap: usize,
++    dropped: u64,
++    counts: [u64; 8],
++}
++#[derive(Debug)]
++pub struct Row {
++    pub frame: u64,
++    pub event: Event,
++}
++#[derive(Debug)]
++pub enum Event {
++    Frame,
++    BodyBegin {
++        id: u64,
++        body: RigidBodyHandle,
++        start: Pose,
++        end: Pose,
++        dt: Real,
++        slop: Real,
++        record_pseudo: bool,
++    },
++    BodyEnd {
++        id: u64,
++        fraction: Real,
++        pseudo_hits: usize,
++    },
++    NeverSwept {
++        body: u64,
++        collider: ColliderHandle,
++    },
++    PairBegin {
++        id: u64,
++        body: Option<u64>,
++        fast: ColliderHandle,
++        target: ColliderHandle,
++        fast_body: RigidBodyHandle,
++        target_body: Option<RigidBodyHandle>,
++        fast_user_data: u128,
++        target_user_data: u128,
++        fast_shape: SharedShape,
++        target_shape: SharedShape,
++        fast_start: Pose,
++        fast_end: Pose,
++        target_current_pose: Pose,
++        max_fraction: Real,
++        dt: Real,
++        slop: Real,
++        pseudo: bool,
++    },
++    PairTargetPose {
++        pair: Option<u64>,
++        pose: Pose,
++    },
++    PairEnd {
++        id: u64,
++        accepted_fraction: Option<Real>,
++    },
++    Proxy {
++        pair: Option<u64>,
++        fast: Proxy,
++        target: Proxy,
++        fast_sweep: Sweep,
++        target_sweep: Sweep,
++        max_fraction: Real,
++        slop: Real,
++        output: SweepToiOutput,
++    },
++    Composite {
++        pair: Option<u64>,
++        fast: Proxy,
++        sweep: Sweep,
++        target_pose: Pose,
++        local_centroid: Vector,
++        min_extent: Real,
++        one_sided: bool,
++        pseudo: bool,
++        max_fraction: Real,
++        slop: Real,
++        output: Option<SweepToiOutput>,
++    },
++    Nonlinear {
++        pair: Option<u64>,
++        fast_motion: NonlinearRigidMotion,
++        target_motion: NonlinearRigidMotion,
++        start_time: Real,
++        end_time: Real,
++        stop_at_penetration: bool,
++        result: Result<Option<ShapeCastHit>, ()>,
++    },
++    NonlinearZeroDt {
++        pair: Option<u64>,
++    },
++}
++#[derive(Clone, Copy, Debug)]
++pub struct Proxy {
++    pub points: [Vector; 8],
++    pub count: usize,
++    pub radius: Real,
++    pub complete: bool,
++}
++impl Proxy {
++    pub(crate) fn capture(proxy: &ToiProxy) -> Self {
++        let mut points = [Vector::ZERO; 8];
++        let count = proxy.points().len();
++        for (to, from) in points.iter_mut().zip(proxy.points()) {
++            *to = *from;
++        }
++        if count > 8 {
++            FAULT.store(true, Ordering::Relaxed);
++        }
++        Self {
++            points,
++            count,
++            radius: proxy.radius,
++            complete: count <= 8,
++        }
++    }
++}
++#[derive(Debug)]
++pub struct Report {
++    pub rows: Vec<Row>,
++    pub dropped: u64,
++    pub counts: [u64; 8],
++    pub poisoned_or_incomplete: bool,
++}
++pub fn enabled() -> bool {
++    ENABLED.load(Ordering::Relaxed)
++}
++pub fn start(capacity: usize) -> Result<(), &'static str> {
++    if capacity == 0 || capacity > MAX_ROWS {
++        return Err("invalid bounded CCD diagnostic capacity");
++    }
++    if enabled() {
++        return Err("CCD diagnostic already active");
++    }
++    let mut state = STATE.lock().map_err(|_| "CCD diagnostic poisoned")?;
++    *state = State {
++        rows: Vec::with_capacity(capacity),
++        frame: 0,
++        cap: capacity,
++        dropped: 0,
++        counts: [0; 8],
++    };
++    FAULT.store(false, Ordering::Relaxed);
++    SEQUENCE.store(0, Ordering::Relaxed);
++    ENABLED.store(true, Ordering::Relaxed);
++    Ok(())
++}
++pub fn frame(frame: u64) {
++    if !enabled() {
++        return;
++    }
++    match STATE.lock() {
++        Ok(mut state) => state.frame = frame,
++        Err(_) => {
++            FAULT.store(true, Ordering::Relaxed);
++            return;
++        }
++    }
++    record(Event::Frame, 0);
++}
++pub fn finish() -> Result<Report, &'static str> {
++    ENABLED.store(false, Ordering::Relaxed);
++    let mut state = STATE.lock().map_err(|_| "CCD diagnostic poisoned")?;
++    Ok(Report {
++        rows: std::mem::take(&mut state.rows),
++        dropped: state.dropped,
++        counts: state.counts,
++        poisoned_or_incomplete: FAULT.load(Ordering::Relaxed) || state.dropped != 0,
++    })
++}
++pub(crate) fn record(event: Event, counter: usize) {
++    if !enabled() {
++        return;
++    }
++    let Ok(mut state) = STATE.lock() else {
++        FAULT.store(true, Ordering::Relaxed);
++        return;
++    };
++    state.counts[counter] += 1;
++    if state.rows.len() == state.cap {
++        state.dropped += 1;
++        return;
++    }
++    let frame = state.frame;
++    state.rows.push(Row { frame, event });
++}
++pub(crate) fn pair_id() -> Option<u64> {
++    PAIR.with(Cell::get)
++}
++pub(crate) fn body_id() -> Option<u64> {
++    BODY.with(Cell::get)
++}
++pub(crate) fn id() -> u64 {
++    SEQUENCE.fetch_add(1, Ordering::Relaxed)
++}
++pub(crate) struct Guard {
++    previous: Option<u64>,
++    pair: bool,
++}
++impl Guard {
++    pub(crate) fn body(id: u64) -> Self {
++        Self {
++            previous: BODY.with(|v| v.replace(Some(id))),
++            pair: false,
++        }
++    }
++    pub(crate) fn pair(id: u64) -> Self {
++        Self {
++            previous: PAIR.with(|v| v.replace(Some(id))),
++            pair: true,
++        }
++    }
++}
++impl Drop for Guard {
++    fn drop(&mut self) {
++        if self.pair {
++            PAIR.with(|v| v.set(self.previous));
++        } else {
++            BODY.with(|v| v.set(self.previous));
++        }
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn bounded_capture_retains_overflow_and_disabled_path() {
++        assert!(start(0).is_err());
++        assert!(start(MAX_ROWS + 1).is_err());
++        start(2).unwrap();
++        frame(4);
++        frame(5);
++        frame(6);
++        let report = finish().unwrap();
++        assert_eq!(report.rows.len(), 2);
++        assert_eq!(report.dropped, 1);
++        assert_eq!(report.counts[0], 3);
++        assert!(report.poisoned_or_incomplete);
++        frame(7);
++        let disabled = finish().unwrap();
++        assert!(disabled.rows.is_empty());
++    }
++}
+--- a/vendor/rapier3d-0.36.1/src/dynamics/mod.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/mod.rs
+@@ -53,3 +53,7 @@
+ mod rigid_body_set;
+ #[cfg(feature = "alloc")]
+ mod soft_body;
++
++// Private historical qualification diagnostic, absent unless explicitly started.
++#[cfg(all(feature = "std", feature = "dim3"))]
++pub mod ccd_raw_probe;
+--- a/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs
+@@ -3,6 +3,8 @@
+ //! and the per-body continuous solve.
+ 
+ use crate::alloc_prelude::*;
++#[cfg(all(feature = "std", feature = "dim3"))]
++use crate::dynamics::ccd_raw_probe as trace;
+ use crate::dynamics::{RigidBody, RigidBodyHandle, RigidBodySet, SoftBodySet};
+ use crate::geometry::{Collider, ColliderHandle, ColliderSet};
+ use crate::math::{Pose, Real, Vector};
+@@ -328,6 +330,8 @@
+     is_pseudo: bool,
+ ) -> Option<Real> {
+     let target_pose = target_collider_pose(co2, rb2);
++    #[cfg(all(feature = "std", feature = "dim3"))]
++    if trace::enabled() { trace::record(trace::Event::PairTargetPose { pair: trace::pair_id(), pose: target_pose }, 3); }
+ 
+     let sub_shapes: &[FastSubShape] = match &fast.kind {
+         FastShapeKind::Convex(sub) => core::slice::from_ref(sub),
+@@ -400,14 +404,20 @@
+     let output = match target {
+         TargetKind::Proxy(target_proxy) => {
+             let target_sweep = Sweep::constant(target_pose, Vector::ZERO);
+-            sweep_time_of_impact(
++            let output = sweep_time_of_impact(
+                 target_proxy,
+                 &target_sweep,
+                 &sub.proxy,
+                 &sub.sweep,
+                 max_fraction,
+                 linear_slop,
+-            )
++            );
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            if trace::enabled() { trace::record(trace::Event::Proxy {
++                pair: trace::pair_id(), fast: trace::Proxy::capture(&sub.proxy), target: trace::Proxy::capture(target_proxy),
++                fast_sweep: sub.sweep, target_sweep, max_fraction, slop: linear_slop, output,
++            }, 4); }
++            output
+         }
+         TargetKind::Composite => {
+             // Heightfields are treated as one-sided in 3D; oriented polylines and
+@@ -424,7 +434,7 @@
+                 local_centroid: sub.local_centroid,
+                 min_extent: sub.min_extent,
+             };
+-            sweep_time_of_impact_composite(
++            let output = sweep_time_of_impact_composite(
+                 shape2,
+                 target_pose,
+                 fast_desc,
+@@ -432,7 +442,14 @@
+                 is_pseudo,
+                 max_fraction,
+                 linear_slop,
+-            )?
++            );
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            if trace::enabled() { trace::record(trace::Event::Composite {
++                pair: trace::pair_id(), fast: trace::Proxy::capture(&sub.proxy), sweep: sub.sweep,
++                target_pose: *target_pose, local_centroid: sub.local_centroid, min_extent: sub.min_extent,
++                one_sided, pseudo: is_pseudo, max_fraction, slop: linear_slop, output,
++            }, 5); }
++            output?
+         }
+     };
+ 
+@@ -490,6 +507,8 @@
+     is_pseudo: bool,
+ ) -> Option<Real> {
+     if dt == 0.0 {
++        #[cfg(all(feature = "std", feature = "dim3"))]
++        if trace::enabled() { trace::record(trace::Event::NonlinearZeroDt { pair: trace::pair_id() }, 6); }
+         return None;
+     }
+ 
+@@ -504,7 +523,7 @@
+     .prepend(parent1.pos_wrt_parent);
+     let motion2 = NonlinearRigidMotion::constant_position(*target_pose);
+ 
+-    let hit = dispatcher
++    let raw_hit = dispatcher
+         .cast_shapes_nonlinear(
+             &motion1,
+             fast.collider.shape.as_ref(),
+@@ -513,8 +532,14 @@
+             0.0,
+             dt,
+             is_pseudo, // Sensors stop at the first penetration.
+-        )
+-        .ok()??;
++        );
++    #[cfg(all(feature = "std", feature = "dim3"))]
++    if trace::enabled() { trace::record(trace::Event::Nonlinear {
++        pair: trace::pair_id(), fast_motion: motion1, target_motion: motion2,
++        start_time: 0.0, end_time: dt, stop_at_penetration: is_pseudo,
++        result: raw_hit.as_ref().map(|value| *value).map_err(|_| ()),
++    }, 6); }
++    let hit = raw_hit.ok()??;
+ 
+     let fraction = hit.time_of_impact / dt;
+     if is_pseudo {
+@@ -552,6 +577,13 @@
+     pseudo_mode: PseudoHitMode,
+ ) -> BodyContinuousResult {
+     let rb1 = &bodies[handle];
++    #[cfg(all(feature = "std", feature = "dim3"))]
++    let _trace_body = if trace::enabled() {
++        let id = trace::id();
++        trace::record(trace::Event::BodyBegin { id, body: handle, start: rb1.pos.position,
++            end: end_body_pose, dt, slop: linear_slop, record_pseudo: pseudo_mode == PseudoHitMode::Record }, 1);
++        Some(trace::Guard::body(id))
++    } else { None };
+     let mut fraction: Real = 1.0;
+     let mut pseudo_hits = Vec::new();
+ 
+@@ -571,6 +603,8 @@
+             .inverse_transform_point(rb1.mprops.local_mprops.local_com);
+         let Some(fast) = FastColliderInfo::new(co1, rb1, &start, &end, local_com) else {
+             // Never-swept shape (mesh, heightfield, polyline, voxels): no CCD.
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            if let Some(body) = trace::body_id() { trace::record(trace::Event::NeverSwept { body, collider: *ch1 }, 7); }
+             continue;
+         };
+ 
+@@ -606,7 +640,18 @@
+             ) {
+                 return;
+             }
+-            if let Some(hit_fraction) = cast_collider_pair(
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            let trace_id = trace::enabled().then(trace::id);
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            let _trace_pair = trace_id.map(|id| {
++                trace::record(trace::Event::PairBegin { id, body: trace::body_id(), fast: *ch1, target: ch2,
++                    fast_body: handle, target_body: bh2, fast_user_data: co1.user_data, target_user_data: co2.user_data,
++                    fast_shape: co1.shared_shape().clone(), target_shape: co2.shared_shape().clone(),
++                    fast_start: start, fast_end: end, target_current_pose: co2.pos.0,
++                    max_fraction: fraction, dt, slop: linear_slop, pseudo: is_pseudo }, 2);
++                trace::Guard::pair(id)
++            });
++            let cast_result = cast_collider_pair(
+                 dispatcher,
+                 &fast,
+                 co2,
+@@ -615,7 +660,10 @@
+                 dt,
+                 linear_slop,
+                 is_pseudo,
+-            ) {
++            );
++            #[cfg(all(feature = "std", feature = "dim3"))]
++            if let Some(id) = trace_id { trace::record(trace::Event::PairEnd { id, accepted_fraction: cast_result }, 3); }
++            if let Some(hit_fraction) = cast_result {
+                 if is_pseudo {
+                     pseudo_hits.push(PseudoHit {
+                         ch1: *ch1,
+@@ -644,6 +692,8 @@
+         }
+     }
+ 
++    #[cfg(all(feature = "std", feature = "dim3"))]
++    if let Some(id) = trace::body_id() { trace::record(trace::Event::BodyEnd { id, fraction, pseudo_hits: pseudo_hits.len() }, 1); }
+     BodyContinuousResult {
+         handle,
+         fraction,

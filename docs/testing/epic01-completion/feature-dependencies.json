@@ -1,0 +1,38 @@
+[
+  {
+    "configuration": "offline",
+    "direct_dependencies": [
+      "road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)",
+      "\u251c\u2500\u2500 bevy v0.20.1",
+      "\u251c\u2500\u2500 bevy_post_process v0.20.1",
+      "\u251c\u2500\u2500 bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)",
+      "\u251c\u2500\u2500 rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)",
+      "\u251c\u2500\u2500 rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)",
+      "\u251c\u2500\u2500 serde v1.0.229",
+      "\u2514\u2500\u2500 serde_json v1.0.154"
+    ],
+    "mainline_present": false,
+    "igd_next_present": false
+  },
+  {
+    "configuration": "default",
+    "direct_dependencies": [
+      "road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)",
+      "\u251c\u2500\u2500 bevy v0.20.1",
+      "\u251c\u2500\u2500 bevy_post_process v0.20.1",
+      "\u251c\u2500\u2500 bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)",
+      "\u251c\u2500\u2500 cpal v0.17.3 (/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3)",
+      "\u251c\u2500\u2500 flate2 v1.1.10",
+      "\u251c\u2500\u2500 futures-lite v2.6.1",
+      "\u251c\u2500\u2500 getrandom v0.3.4",
+      "\u251c\u2500\u2500 igd-next v0.17.1",
+      "\u251c\u2500\u2500 mainline v8.0.1",
+      "\u251c\u2500\u2500 rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)",
+      "\u251c\u2500\u2500 rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)",
+      "\u251c\u2500\u2500 serde v1.0.229",
+      "\u2514\u2500\u2500 serde_json v1.0.154"
+    ],
+    "mainline_present": true,
+    "igd_next_present": true
+  }
+]

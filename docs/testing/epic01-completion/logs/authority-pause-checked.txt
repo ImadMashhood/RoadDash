@@ -1,0 +1,14 @@
+
+running 9 tests
+test authority::tests::actual_guest_transport_never_runs_authoritative_fixed_observation ... ok
+test authority::tests::safety_removed_strike_clock_terminates_its_intent_once ... ok
+test authority::tests::initialization_and_guest_snapshots_cannot_adjudicate_outcomes ... ok
+test authority::tests::police_result_does_not_also_emit_a_race_finish ... ok
+test authority::tests::terminal_phase_still_interrupts_a_pending_clock_once ... ok
+test authority::tests::observed_fixed_lifecycle_publishes_once_without_render_or_physics_dependencies ... ok
+test authority::tests::actual_retry_resets_epoch_and_pending_attack_on_a_zero_tick_frame ... ok
+test authority::tests::scheduled_input_and_confirmed_melee_publish_real_attack_outcomes ... ok
+test authority::tests::paused_windup_resumes_into_one_real_contact_with_the_same_attack_id ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 605 filtered out; finished in 0.17s
+

@@ -1,0 +1,28 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0614]: type `bevy::bevy_math::Vec3` cannot be dereferenced
+   --> src/verification/animal_contacts.rs:326:46
+    |
+326 |         let p = origin.rotation.inverse() * (*c.translation() - origin.translation);
+    |                                              ^^^^^^^^^^^^^^^^ can't be dereferenced
+
+error[E0277]: cannot multiply `bevy::bevy_math::Quat` by `glam::deref::Vec4<f32>`
+   --> src/verification/animal_contacts.rs:327:43
+    |
+327 |         let q = origin.rotation.inverse() * *c.rotation();
+    |                                           ^ no implementation for `bevy::bevy_math::Quat * glam::deref::Vec4<f32>`
+    |
+    = help: the trait `Mul<glam::deref::Vec4<f32>>` is not implemented for `bevy::bevy_math::Quat`
+    = help: the following other types implement trait `Mul<Rhs>`:
+              `&bevy::bevy_math::Quat` implements `Mul<&Vec3A>`
+              `&bevy::bevy_math::Quat` implements `Mul<&bevy::bevy_math::Vec3>`
+              `&bevy::bevy_math::Quat` implements `Mul<&f32>`
+              `&bevy::bevy_math::Quat` implements `Mul<Vec3A>`
+              `&bevy::bevy_math::Quat` implements `Mul<bevy::bevy_math::Quat>`
+              `&bevy::bevy_math::Quat` implements `Mul<bevy::bevy_math::Vec3>`
+              `&bevy::bevy_math::Quat` implements `Mul<f32>`
+              `&bevy::bevy_math::Quat` implements `Mul`
+            and 12 others
+
+Some errors have detailed explanations: E0277, E0614.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `road-dash` (lib) due to 2 previous errors

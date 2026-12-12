@@ -1,0 +1,2 @@
+cd /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b
+python3 docs/testing/epic01-completion/scripts/run_animal_matrix.py --receipt docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json --tag current-c801-original16-attempt01 --execute

@@ -1,0 +1,19 @@
+   Compiling rapier3d v0.36.1 (/tmp/rr-rotation-aabb-unit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.51s
+     Running unittests src/lib.rs (output/testing/epic01-common-min-target/debug/deps/rapier3d-4b02aa561c0a47d7)
+
+running 1 test
+
+thread 'dynamics::ccd::sweeps::rotational_query_bounds_regression::rotating_box_midstep_floor_hit_survives_broadphase_culling' (2061450) panicked at src/dynamics/ccd/sweeps.rs:839:9:
+rotating collision must reach actual TOI, got 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test dynamics::ccd::sweeps::rotational_query_bounds_regression::rotating_box_midstep_floor_hit_survives_broadphase_culling ... FAILED
+
+failures:
+
+failures:
+    dynamics::ccd::sweeps::rotational_query_bounds_regression::rotating_box_midstep_floor_hit_survives_broadphase_culling
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,8 @@
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=1 hard_flags_unchanged=true current_eligibility=true
+FILTER_GUARD {"case":"pair_hook_rejects_solid_and_sensor","ccd_compatibility":"LegacyHeapModernTier","coverage":{"accounted":true,"heap_entered":1,"minimum_progress_fallback":0,"modern_fallback":0,"nonfinite_fallback":0,"reference_return_including_no_impact":1},"end_z":1.0,"energy_ratio":1.0,"pass":true,"sensor_events":0}
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=1 hard_flags_unchanged=true current_eligibility=true
+FILTER_GUARD {"case":"collision_groups_reject_solid_and_sensor","ccd_compatibility":"LegacyHeapModernTier","coverage":{"accounted":true,"heap_entered":1,"minimum_progress_fallback":0,"modern_fallback":0,"nonfinite_fallback":0,"reference_return_including_no_impact":1},"end_z":1.0,"energy_ratio":1.0,"pass":true,"sensor_events":0}
+
+thread 'main' (2439441) panicked at /tmp/epic01-legacy-modern-tier/vendor/rapier3d-0.36.1/src/dynamics/island_manager/manager.rs:141:17:
+assertion failed: rb.is_fixed() || !rb.is_enabled() || rb.ids.active_island_id != u32::MAX
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

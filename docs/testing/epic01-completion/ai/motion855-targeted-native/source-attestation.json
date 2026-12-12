@@ -1,0 +1,22 @@
+{
+  "source_commit": "855c2d02d9c746d63dd3844bf1c027f233ffd01f",
+  "before_source_manifest_sha256": "a180fa470aab05b908fcd6b2b65d62aca69aa2799d31bf6c8e0836e1fc8b2cff",
+  "after_source_manifest_sha256": "a180fa470aab05b908fcd6b2b65d62aca69aa2799d31bf6c8e0836e1fc8b2cff",
+  "source_unchanged": true,
+  "binary_sha256": "1714c88a0508aa2fb4b9cecb7d935029a59ab63a6d531da308cc5e269dd6e720",
+  "diagnostic_runner_exit": 1,
+  "command": [
+    "python3",
+    "/tmp/run_epic01_targeted_native.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/queue-motion-road-dash",
+    "--sha256",
+    "1714c88a0508aa2fb4b9cecb7d935029a59ab63a6d531da308cc5e269dd6e720",
+    "--tag",
+    "motion855",
+    "--case",
+    "escape-retry"
+  ],
+  "finished_utc": "2026-12-03T07:14:55.389711+00:00",
+  "scope": "Strict queue diagnostic only; no other native cases executed"
+}

@@ -1,0 +1,357 @@
+{
+  "source_manifest_sha256": "2b7d029cbe6ff6a65696a998e6024fd6fff41e2bb1cde5ee0add6253376b2fbd",
+  "binary_sha256": "6ecdfcbf37ec004537508324dbd89df0d7f9d88ca33426eb5cfa4b9e74b1bf6c",
+  "original_native_case_completed": true,
+  "raw_report_sha256": "94a0a526c2a4ff30364db541bd6859bb1ed54cef0502156bf78b299fc3d4232e",
+  "contact_tick": 174,
+  "knockdown_tick": 175,
+  "decoded_images": [
+    {
+      "file": "native-attempt02/images/00-pre-contact.png",
+      "sha256": "a329cbb553e96cdbbdbc218819cf67aa8d244d22feb19ffc60a1b756b9e2767e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 160,
+      "ack_tick": 162
+    },
+    {
+      "file": "native-attempt02/images/01-separated-physical-bodies.png",
+      "sha256": "4eac31c794b7e41cc863f1543a52ee11288da523e3ebbb28ba47c5d18deeb8ef",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 175,
+      "ack_tick": 177
+    },
+    {
+      "file": "native-attempt02/images/02-rider-recovered.png",
+      "sha256": "418d3bfb207dd2125100b4f64059545e22625747fc90c7edf1631d8904d3c11e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 465,
+      "ack_tick": 467
+    },
+    {
+      "file": "native-attempt02/images/03-natural-animal-restoration.png",
+      "sha256": "d0c2afed4a4b23d327a34b88688ef1f3f52cec33fce8b7ed5ea977a8a9912c08",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 1256,
+      "ack_tick": 1258
+    }
+  ],
+  "early_cache_and_geometry_rows": [
+    {
+      "source_main_tick": 175,
+      "source_main_frame": 176,
+      "extract_sequence": 176,
+      "main_frame_at_extract": 176,
+      "primary_camera_main_entity": 4294951940,
+      "primary_camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "all_nine_primary_pipeline_records": [
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ]
+      ],
+      "nine": 9,
+      "all_mesh_material_and_skin_allocation_present": true,
+      "all_joint_globals_present": true,
+      "all_inverse_binds_finite": true,
+      "union_cpu_world_min": [
+        -559.2975463867188,
+        69.99365234375,
+        4932.70849609375
+      ],
+      "union_cpu_world_max": [
+        -556.343505859375,
+        72.6497802734375,
+        4933.78662109375
+      ],
+      "union_center_camera_local": [
+        -0.10911547467185301,
+        -0.633587008835093,
+        -11.39213846742473
+      ]
+    },
+    {
+      "source_main_tick": 176,
+      "source_main_frame": 177,
+      "extract_sequence": 177,
+      "main_frame_at_extract": 177,
+      "primary_camera_main_entity": 4294951940,
+      "primary_camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "all_nine_primary_pipeline_records": [
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Creating",
+          false
+        ]
+      ],
+      "nine": 9,
+      "all_mesh_material_and_skin_allocation_present": true,
+      "all_joint_globals_present": true,
+      "all_inverse_binds_finite": true,
+      "union_cpu_world_min": [
+        -559.2975463867188,
+        69.99365234375,
+        4932.70849609375
+      ],
+      "union_cpu_world_max": [
+        -556.343505859375,
+        72.6497802734375,
+        4933.78662109375
+      ],
+      "union_center_camera_local": [
+        -0.030706758061569417,
+        -0.6480213746162917,
+        -11.488744373936015
+      ]
+    },
+    {
+      "source_main_tick": 177,
+      "source_main_frame": 178,
+      "extract_sequence": 178,
+      "main_frame_at_extract": 178,
+      "primary_camera_main_entity": 4294951940,
+      "primary_camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "all_nine_primary_pipeline_records": [
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ]
+      ],
+      "nine": 9,
+      "all_mesh_material_and_skin_allocation_present": true,
+      "all_joint_globals_present": true,
+      "all_inverse_binds_finite": true,
+      "union_cpu_world_min": [
+        -559.3230590820312,
+        69.98059844970703,
+        4932.724609375
+      ],
+      "union_cpu_world_max": [
+        -556.34326171875,
+        72.77177429199219,
+        4933.9033203125
+      ],
+      "union_center_camera_local": [
+        -0.0034681121142057236,
+        -0.6159278483532944,
+        -11.529079376856657
+      ]
+    },
+    {
+      "source_main_tick": 178,
+      "source_main_frame": 179,
+      "extract_sequence": 179,
+      "main_frame_at_extract": 179,
+      "primary_camera_main_entity": 4294951940,
+      "primary_camera_target": "Some(Window(NormalizedWindowRef(72v0)))",
+      "all_nine_primary_pipeline_records": [
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ],
+        [
+          "CachedRenderPipelineId(82)",
+          "Ok",
+          true
+        ]
+      ],
+      "nine": 9,
+      "all_mesh_material_and_skin_allocation_present": true,
+      "all_joint_globals_present": true,
+      "all_inverse_binds_finite": true,
+      "union_cpu_world_min": [
+        -559.3467407226562,
+        69.97029113769531,
+        4932.79150390625
+      ],
+      "union_cpu_world_max": [
+        -556.3443603515625,
+        72.86438751220703,
+        4934.02392578125
+      ],
+      "union_center_camera_local": [
+        0.004156871309533017,
+        -0.5994716057862206,
+        -11.54716552728894
+      ]
+    }
+  ],
+  "drops": {
+    "main_dropped": 0,
+    "render_dropped": 0,
+    "main_prelude_older_rows_dropped": 7,
+    "render_prelude_older_rows_dropped": 7
+  },
+  "interpretation": "Primary camera pipeline82 has no GPU object after Render at first two fall ticks175/176; SDK SetItemPipeline skips absent pipeline. Independently sufficient draw blocker in THIS observed blank-image run; old D0 GPU state not retrospectively observed. ACK177 is later delivery, not image rendered at177. CPU skin data present, no origin-zero evidence. Public cache/allocation does not expose GPU skin-buffer contents/draw-success/GPU completion.",
+  "human_approval": false,
+  "requirement_closures": []
+}

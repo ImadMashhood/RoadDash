@@ -1,0 +1,84 @@
+{
+  "preparation_contract_passed": false,
+  "preparation_validation_failures": [
+    "missing_preparation_query_warmup"
+  ],
+  "preparation_revision": 3,
+  "preparation_query_warmup": null,
+  "preparation_actor_isolation": null,
+  "case": "health-river",
+  "rig": "default",
+  "key": "health-river-default",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/pavement-road-dash",
+    "--smoke-test"
+  ],
+  "source_commit": "7ef29fc3951c3993183d27d54c0273140091bf6d",
+  "source_manifest_sha256_before": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "source_manifest_sha256_after": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "binary_sha256_before": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b",
+  "binary_sha256_after": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b",
+  "raw_folder": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default",
+  "native_exit_code": -9,
+  "timed_out": false,
+  "interrupted": true,
+  "wrapper_interrupt_signal": 15,
+  "launch_or_wait_error": null,
+  "process_group_cleanup": [
+    "exception_cleanup_SIGKILL_entire_owned_process_group"
+  ],
+  "wall_seconds": 15.451691931986716,
+  "native_log_sha256": "8e6871fb3868f27c831f5a847a665b664fc17a7db78f2c77ea8dccbcf2ad3ad4",
+  "runtime_errors": [],
+  "actual_high_quality_verified": true,
+  "raw_report_sha256": null,
+  "module_passed": null,
+  "semantic_failures": [
+    "native_exit_-9",
+    "runner_interrupted",
+    "missing_invalid_or_uncheckable_report:FileNotFoundError(2, 'No such file or directory')",
+    "missing_or_undecodable_race-health-initial.png",
+    "missing_or_undecodable_race-health-wasted.png",
+    "missing_or_undecodable_race-health-results.png",
+    "missing_or_undecodable_race-health-retry.png"
+  ],
+  "passed": false,
+  "images": [
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/race-health-initial.png",
+      "decoded": false,
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/race-health-wasted.png",
+      "decoded": false,
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/race-health-results.png",
+      "decoded": false,
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/race-health-retry.png",
+      "decoded": false,
+      "error": "FileNotFoundError(2, 'No such file or directory')"
+    }
+  ],
+  "inherited_roaddash_overrides": "all removed before explicit settings",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "health-river",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthriverdefault-health-river-default/performance"
+  },
+  "captured_utc": "2026-12-03T12:20:03.038129+00:00",
+  "performance_claim": false
+}

@@ -735,15 +735,32 @@ pub(super) fn spawn(
                     };
                     let size = Vec3::new(width, height, width);
                     if let Some(props) = &art.props {
-                        let visual = props.fitted(
+                        let prop = props.named(family);
+                        let visual = props.fitted_with_range(
                             commands,
-                            props.named(family),
+                            prop,
                             Vec3::ZERO,
                             Quat::IDENTITY,
                             size,
                             "hills-tree",
+                            woodland::authored_tree_range(),
                         );
                         commands.entity(root).add_child(visual);
+                        woodland::authored_tree_far_lod(
+                            commands,
+                            meshes,
+                            &white,
+                            spacing,
+                            root,
+                            prop,
+                            family,
+                            crate::props::PropArt::fitted_transform(
+                                prop,
+                                Vec3::ZERO,
+                                Quat::IDENTITY,
+                                size,
+                            ),
+                        );
                     } else {
                         woodland::single_tree_lods(
                             commands, meshes, &white, spacing, root, family, size,

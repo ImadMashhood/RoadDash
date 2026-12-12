@@ -1,0 +1,131 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-12-10T21:34:44.187812+00:00",
+  "source_manifest_sha256": "637e88e2221834446da4ecfe0cd81c01fd25aa806f52446de68718d11f90dfc6",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/fmt.txt",
+      "started_utc": "2026-12-10T21:34:44.295664+00:00",
+      "incremental": "1",
+      "pid": 169948,
+      "exit_code": 0,
+      "wall_seconds": 3.2721294369985117,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/clippy.txt",
+      "started_utc": "2026-12-10T21:34:47.801825+00:00",
+      "incremental": "1",
+      "pid": 169986,
+      "exit_code": 0,
+      "wall_seconds": 24.91600720399947,
+      "log_sha256": "20466344ee236d7776b33a7088a06facd990fe1246df83b75efc75c7ff7cdd0c"
+    },
+    {
+      "name": "workspace",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/workspace.txt",
+      "started_utc": "2026-12-10T21:35:12.926567+00:00",
+      "incremental": "1",
+      "pid": 170229,
+      "exit_code": 0,
+      "wall_seconds": 482.3552806270018,
+      "log_sha256": "9bce752e32b3531239468aa360e2b8ee9b4091d741196565a4f3132fbf59b1f7"
+    },
+    {
+      "name": "debug-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/debug-build.txt",
+      "started_utc": "2026-12-10T21:43:15.529485+00:00",
+      "incremental": "1",
+      "pid": 176010,
+      "exit_code": 0,
+      "wall_seconds": 32.7042167590007,
+      "log_sha256": "51adc9c802d9f3d8be15d3efa1cce98288daba8bbd97df982991c8a6aea328d3"
+    },
+    {
+      "name": "offline-check",
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "offline",
+        "--all-targets"
+      ],
+      "status": "PASS",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/offline-check.txt",
+      "started_utc": "2026-12-10T21:43:48.478481+00:00",
+      "incremental": "1",
+      "pid": 176649,
+      "exit_code": 0,
+      "wall_seconds": 23.4477825699978,
+      "log_sha256": "03a0ea87688ca058f4d23ca37fab883002eaed6ceac05e71fca999a3cd8164a6"
+    },
+    {
+      "name": "offline-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "offline",
+        "--lib"
+      ],
+      "status": "RUNNING",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-attempt01/offline-tests.txt",
+      "started_utc": "2026-12-10T21:44:12.150261+00:00",
+      "incremental": "1",
+      "pid": 176869
+    }
+  ],
+  "environment": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/temp",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "1",
+    "RUSTFLAGS": null,
+    "RAYON_NUM_THREADS": null,
+    "PYTHONPATH": "/home/imad/Documents/ChatGPT/RoadRash/tools"
+  },
+  "performance_claim": false,
+  "coordinator_pid": 169947,
+  "script_sha256": "4e27ae8ac86d03c8b11915e87377739e1e7ad9c7104b93ecd37fdac372cb4b6f",
+  "error": "KeyboardInterrupt(15)",
+  "received_signals": [
+    15
+  ],
+  "finished_utc": "2026-12-10T21:45:56.766273+00:00"
+}

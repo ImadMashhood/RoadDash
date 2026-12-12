@@ -1,0 +1,1985 @@
+{
+  "created_utc": "2026-12-04T11:25:14.088040+00:00",
+  "canonical_source_sha256": "217e19ba43229a0b3ba3f68e23663419ae7abca120dbe4e33058dea76b6bc405",
+  "source_bytes_unchanged": true,
+  "root_shared_target_exclusive": true,
+  "previous_target_release_binary_is_private_diagnostic": true,
+  "previous_private_binary_sha256": "a412f72adb05fb16147cb9ecda38ee84ea71fc943b16ff36748239f9fde86a80",
+  "scope": "Refresh ROOT application/domain source mtimes for actual own checkout recompile after private handoff. Vendor forks remain byte-identical at same actual ROOT paths, so their mtimes are preserved. No Cargo/native run by this operation.",
+  "files": [
+    {
+      "path": "src/content.rs",
+      "sha256": "58c402ae646268b1342b92f439f2b5fb5d3f7aa1155f8b7734cf056f6b3550e6",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/human.rs",
+      "sha256": "a75f32cc88d7fd5ef2fdf78ac3052e2fae7148cac940a313a0e55877bee0179b",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/original_crash.rs",
+      "sha256": "713a35511d1b7f527dcd64cb8f7a412d710ae7b92da7f0db4ecd504ae0f3bea5",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/camera_tests.rs",
+      "sha256": "084d3731ea23d43130f99683ad632f219cb0364109be4ed390422fd8541dd8d1",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/contact_telemetry.rs",
+      "sha256": "865f1efed2e06b6adcc4e6c3de7760a41cfab803275e1af64ff51eec8ca98d61",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/controls.rs",
+      "sha256": "f37b8cdfb27c188eb87a997b77b35ccf90d0c95a7ba6fa9a518239ece33e22e2",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/traffic_stall_survey.rs",
+      "sha256": "752a21e11d9a7597f5f3b4d9c1a248272fa1a62406c4994ac74948e611f96e7f",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/traffic_stall_tests.rs",
+      "sha256": "dc76cbce91a3dc4bc11c1afac486094564956065943cd10728b6e9c5908cf353",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/atmosphere_survey.rs",
+      "sha256": "648c3bb1b5f63e7e750af9b0ab9077da2d131d099f1f7a4ff59344d9bf1992c7",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "981c78d30187a723a61ec49d0cccaf70ec04fe09e6053b01bf933f512c05014b",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/wildlife_survey.rs",
+      "sha256": "69fd89053cd03211d75af874276d19f402c35d4ad40389e6d29ae92f9096a744",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/civilian_survey.rs",
+      "sha256": "825fe321e5ebb20b7f57276c876df376253ba103344b525637d2afcfef5f5c57",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/feedback.rs",
+      "sha256": "fa8267625b3ade4408d49402d437b0023232a30841431c6c39521610b502282b",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/heavy_traffic.rs",
+      "sha256": "fab778f7b8ffc0f6d4ff6094ed1540d489ba91c8142a8ed3fe5457f99cb2d24d",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/hills_bridge_exit_tests.rs",
+      "sha256": "32bd3a9a17f03964155f481cb9e11f472d01878f352aa9bcd9df04594e5f8a6c",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/hills_polish_survey.rs",
+      "sha256": "7d0a8c5d3502c7c3130ec70b45c78e79a0777a97f83a78aae111ade93798bda6",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/hills_survey.rs",
+      "sha256": "a34a8fefb3100e871dd293a573fdef018f725480b2e108192bc5b302efb7f417",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/material_detail.rs",
+      "sha256": "fb8198d7603ee4a6ff77e7a5613acc245db37e4f855bc1d98a589cbd91915423",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery_hills_tests.rs",
+      "sha256": "30582106f87b274dd37cb0117c61182ccaf1e203ca7e8ff746d1087bb83f8cc9",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/surface_survey.rs",
+      "sha256": "ec21e74304b6549d7f366823a5f3cf96b6fd2b67323aac3d7856b2e3313f9fb0",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/weapon_models.rs",
+      "sha256": "b460beffa51bfec51d990285fd8ad38e863a5d94a6f7aeac6ed660c072f7be7f",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/diagnostics.rs",
+      "sha256": "7937a863eaf5409545ddffed196828b3a4898466d15fd4a400fcc7ae2f5f2268",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/map_fx.rs",
+      "sha256": "776b3b561699b008646277615236f17a23d88105e982b158907fa5ddce00e98e",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/police.rs",
+      "sha256": "341730ac45f93ab295e26ea59f9809ea3a39ed7940e62a584ab5960d5e18fc9e",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/road_detail.rs",
+      "sha256": "f74c3c9fff6f3e8b3b29825d5cc89e0a442c0765888279aacc00506a38803bc8",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/tangent_detail.rs",
+      "sha256": "6aedede81482ed7bc20b69d6d1e9de8ae849731cab5e9358f671c4958b2d7f78",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/weapons.rs",
+      "sha256": "4ab32b921b9bad6b708423617886c08d87b0befd07d5ab3e4e99876d9a6c00e6",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world.rs",
+      "sha256": "59b8e3bf97a3fe7304c28c4df841e2eb32441126669beffad3cab94d8c7d22fc",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sky.rs",
+      "sha256": "b9584875fa3512223bb7ff5e3b5e06d0e01d85ff23cfb820035aba53ca43c0f3",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/crash_behavior.rs",
+      "sha256": "03b25d7d075b750565da63a5544f96c39d7c467252d2c5cc7410c605a624c70c",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/offscreen_crash.rs",
+      "sha256": "fcb9c3587f0acd0354ad706d2097ddecfd43e42c85db4f61b7fb7a66c17235e1",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/settings.rs",
+      "sha256": "4fa6565a06e69d7632b853f9a66f2e53e63209d0828c42062a9146dfa9afb51f",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/combat.rs",
+      "sha256": "299a5b9a092f52c267719e6b712a4b88f2e62931965f65a5cd6a7dd594edc4bf",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/polish.rs",
+      "sha256": "4a23253cd9d1ecf805247e02c9c04509dc92f05914ae9fe3e3b873d717374b06",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/ui.rs",
+      "sha256": "9751ec57323d8cd212e2a004b9786b1aeff3ba93216e288f14fd3d177a6a2d95",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/hills_revision_survey.rs",
+      "sha256": "e3162bece630e4fad77859cea177e0db96b34bf158ee64cf7b78f5918742f6b9",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation.rs",
+      "sha256": "452564a74e0fd2d032f0efd15f82e277ec38393c681f4cd1d39d2136b9dfdf29",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/collision_tests.rs",
+      "sha256": "7932c0c3aed242073265764ee208f9b6ff55ea223c7f3cd835539089c1ec5d76",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/course_lines.rs",
+      "sha256": "ac664c17c38331467467a8cdd27762cd4eaa3ec69d898df1d798c84171498fe7",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend.rs",
+      "sha256": "ae61c94fbaf81a2056a8520a6a17e143002b2dd60b761b3476fdec99c38b6227",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models.rs",
+      "sha256": "4a3188233230ec8326028f37fd1cbe39abf77e54a5c3f3f65c7fe765f91447b9",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/racer_ai_tests.rs",
+      "sha256": "6cad63a2b2610b65f32bdffd6f0fceceb41863ee0d85548dbf6097835e6f9713",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound.rs",
+      "sha256": "1b5f83389edea856723f883c8a70a8d434f84bb0a27cab31bf4460d300a5cff6",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/track.rs",
+      "sha256": "99f76decc5bbdc8fbca98f102b5a9c8e81223aca349ad86a383908b6c8c6f20b",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/vehicle.rs",
+      "sha256": "6b6baeb7180f7437095c7e7abe94e5ec14f800be4fd4d4709813af7b952b64e4",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/vehicle_tests.rs",
+      "sha256": "778aa6a800320f4180ad9507ffcf0a9c9b3f722a53c17fc4ee08f3d4feef43da",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/authority.rs",
+      "sha256": "8c622cc365efd77d7fa716ebd6e5cdafd34fe759d7995fde393d9112420f4555",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/quality.rs",
+      "sha256": "42f846cc05f9a16443cf8d78eed165061aa3c29039b850853453dfcabb51eff0",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/vehicle_profiles.rs",
+      "sha256": "3ea7b422b60f4b0945a66916c90041085fef89344fe4848b47605d9dbb390b1a",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/actors.rs",
+      "sha256": "8b6e11ba1c0820fdd5f168911d8ca7700d8d33310803855e5ff605924220abd9",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/native_acceptance.rs",
+      "sha256": "39938604b3b66e3b906b340b47fc502c10703cea2b299498744226ac784f14e2",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/civilian_tests.rs",
+      "sha256": "32b4239773cf1a7c6dc5d45048fade2ae354168f8ba49b3ef2fc54662178e4a1",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/shutdown.rs",
+      "sha256": "753e14e5436802187fec10010247fed74aec080fc8e21e847e21a30f99bb4d4b",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/ai_work.rs",
+      "sha256": "50125920a6bceddfb1f1cc79c32ebef3b839ca38eb4a1e76e85108c1a11fb6cc",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/racer_ai_survey.rs",
+      "sha256": "ccc9f14f9ac4e7d275ce56603a2d7af6b548bdfc3058d8dfd59882b52fd095ae",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/runtime.rs",
+      "sha256": "fc7f57bb5c576fae6c3da58f8841a2077ca379dd1328d7a3374f758a91d1d646",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verge_acceptance.rs",
+      "sha256": "1b365c33f0ddf393cca828e6034fa51e8f5884e911fab763a514e9a185cacaf6",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery.rs",
+      "sha256": "d9ed6860b5c5a856c01ccbf11344f726540648196ceaf27bcdef8b11f1d024b6",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/props.rs",
+      "sha256": "909d93a1a3c94ddc7d36870ab884b8c9d8a63597a2a73647de8846fe9b849eb2",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game.rs",
+      "sha256": "c4a2f148716e6aec5ee2675ba6442330cded97ac4ab965f2c320dfb46d7e248a",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/environment.rs",
+      "sha256": "ca2ec303c4afe8df4898ddb222985b01ee3e1a5eda33ce96bfcc664eee9bb7dd",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "f07fbf6e7f0d629883a21c8696ee2919a3dc48e477feac53a20cf46e50547619",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification.rs",
+      "sha256": "a89994ee86c986c6ba1f4008fccec0c211007c8b35e9499de1c4a8953be71ded",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/npc.rs",
+      "sha256": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c",
+      "before_mtime_ns": 1796382299460462145,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models/articulation.rs",
+      "sha256": "039a84735047b64585d4e69a2ef49baa62ea74d3e387cb1325625035ec87c978",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models/hands.rs",
+      "sha256": "2c6135165ee4833dd6bc4975d887d7fb38d5ce60b879be0ef60d6c33de9c55f4",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models/gear.rs",
+      "sha256": "8fe529093419028a8442de670966bf37eb5d30a948c27b51f3311687e197963b",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models/patrol.rs",
+      "sha256": "2c2cf9e72a860d6897c4c65034a63631d093abcf8371db0eecc485b30a6fe787",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/models/tests.rs",
+      "sha256": "aade176c69c6c05b37fa7686e45273ffa485500a4eecf7e94e3c32fe04309aff",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/layout.rs",
+      "sha256": "12fd599f19b7b058c9862749b9bcf51ab1208ad13f09e9d8e711ac4972b9cb76",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/navigation.rs",
+      "sha256": "90c44f88a7d8405ef7dc4c3a497c9c78a855f7107fc1d9ec3a280351108b4c01",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/neighborhood.rs",
+      "sha256": "0b9d717c860ff91cf9fd5f7e6e21393ae51f9a86928301b26a49eacf73b66ca9",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/report.rs",
+      "sha256": "0bfd2e686a633b2549644671fff99543d669ebf2503028cf6cd14fe7e18f6098",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/spatial.rs",
+      "sha256": "3067d08cb56df430a09500dd0489c06c1f4d1511b8f9079e47048ae0c11aa1f9",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/streetscape.rs",
+      "sha256": "6c21ced9f6cc2e2e7488e762bc435142bb5578bdd6b839f31be35aee76012c3f",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/surfaces.rs",
+      "sha256": "26bc002acbb5e325e85b7dc9ab320f34eb9d25035d3b93da08b3394ca347df16",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/survey.rs",
+      "sha256": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/elevation.rs",
+      "sha256": "6fe83753998bbd547668a422000650fcee006d3cec212bdb9176a0b1bec57d19",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/dressing.rs",
+      "sha256": "247ea694926f68a0b306465a9492eb735e756eac75e0d0f550a768c98b7f2af9",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/lod_survey.rs",
+      "sha256": "053c7fac15b826128fc06ec684a07386f6ade3213effa4b6607c53eb77f2b74d",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/ground.rs",
+      "sha256": "086cdfcb0d696ec98ead7c17c744e41d70f044b512228e5f5d3f2301017df26f",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/mod.rs",
+      "sha256": "7b5219b35125422f9ef6220b04465e8d7f5e121173fc9344bc80e977411b87c2",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/buildings.rs",
+      "sha256": "c015d40006402e17de0d644795f5b82eadb6ed6e7d0aaa1e629aa5c068b26e74",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/frontage.rs",
+      "sha256": "0781273f00eac93c269d201a9142d4a9406bcde4aa3a79a7e8a9e3355fb8bfdb",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/tests.rs",
+      "sha256": "d75314b1fcd9b64ae27f3434f76f5ddbbe68cebced5e37f322fd8d4eed8dad92",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/visibility_probe.rs",
+      "sha256": "38ceede7c6566912285b6f74d7899fabaa11984d9b250ab2306242282cf9b1b5",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/city_preview.rs",
+      "sha256": "25f4331c2211ec47fb503e85137e1386b81548cfa5b99262706dda9040caa190",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/prop_preview.rs",
+      "sha256": "5348f680784b708386f27d5438436a36234d2b57e307782f15e4919ead0b03d3",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/weapon_preview.rs",
+      "sha256": "e6f6e19aab96e37a34d480b00107ee05116342cd85ff9b06e6e60076af47bbfb",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/helmet_preview.rs",
+      "sha256": "a0f234b47d656209c775e186f43cf409b002fb0662de531a70884a3ffea7123e",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/debug.rs",
+      "sha256": "67e6cac5777b99bddb57713f0a8a31e97946616602e15cb94781591d47f3618d",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/muscles.rs",
+      "sha256": "b86609bd7cd4c11cdb04c53f71234dd05d9dbd837474c475a1580a1d975588e9",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/reactions.rs",
+      "sha256": "799dd7d75eb7329cd1ecc4bb88c8f58010e6c87d3114cb34c491196efbccd4ff",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/velocity.rs",
+      "sha256": "5934e4066556bfaf7d1997cdaa95ba0dfdd8cdc936fa8158462111425968b35e",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/view.rs",
+      "sha256": "1bd2cad71b416eafb1d302aed05a8ee5202514c0982c67c0483565943d2002c4",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/support.rs",
+      "sha256": "a461a7dddb0504070c9ae23c6635241328360c53332cb9191f5fa12d7baa0da7",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/lab.rs",
+      "sha256": "d4ae0836bf349b01fc831bbb797005ea8cb40dbf23330866b17ba241490a19f0",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/mod.rs",
+      "sha256": "d11275e14bbe3ee4c76bb7af0c051ce116c3bbc11f1dfed2bbfc8093b043d0c2",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/tests.rs",
+      "sha256": "f8aa4b79a21502ec866975ba5a0e5ae1739e541f2d4b6168f8f4d5004a279039",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/locomotion_ground_tests.rs",
+      "sha256": "581631faddba9e64b325d0db8af5f9b6cdbe24e58e3d35f008a2cdf8d4b79347",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/locomotion.rs",
+      "sha256": "71d231b50a4acebdc681e1c9045eb1f3ceb537cf76d406fb4ed5d0d12a55b115",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/grounding.rs",
+      "sha256": "2b525d279e5c667ddfed0c9c75fbdff8dd37f2bd8d1a7ec24fddc5d616dbf6d8",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/preview.rs",
+      "sha256": "373ba3c2bb39b2214efe685ddc6348bdca7aead6e226462ddc89444dd007e6e8",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/reaction.rs",
+      "sha256": "97d561739b228e44c59db9372452359d04dde0d5bcb5f360993d0f66b30a9eed",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/animation/celebration.rs",
+      "sha256": "1b04728bca337ee52368d800c62b0c01f9ef75a0429c2e707999e4b75af40723",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/tests.rs",
+      "sha256": "c86bf7f7b3053712e4f776c8cd3b27ceb4a83e887d2a19c8ded6bd4939549475",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/thresholds.rs",
+      "sha256": "bdb78dd82d344676b808113d92c7507427f760799f4c25278b2d337eb2d346b1",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/terminal_snapshot.rs",
+      "sha256": "28f2021550fe245d0aa8779d33205587bc34002ee305a7a29e6b46382ba74679",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/first_failure_capture.rs",
+      "sha256": "85d284814b36d46e24af86acb88bc831a81c8da1ee44c5970afee243de42956e",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/standup.rs",
+      "sha256": "419affc36a159afa7cb12ef87cb12473f260bc3a4b7e9d3fc3560081b23b933f",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/track/hills.rs",
+      "sha256": "3a226edf085b4bde4b55e9955b148177a9a841a1340a59aa6e57db329f08cc29",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/track/metropolis.rs",
+      "sha256": "46537f7b07b207f763ca2825e8edae27b01380dd9c21ce45fc79112d20a94d40",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/destruction/survey.rs",
+      "sha256": "6eacd1b9eee8cb896f2d991303e7f1d6acbfb4455933a4ecb20fe717021d879c",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/destruction/tests.rs",
+      "sha256": "9ded39a645670b52774dc3cf96c908e4a925d923a8b59ecab59e15182c7139f0",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/destruction/visuals.rs",
+      "sha256": "9e63dbd6acb3bcd3568e430b73382b63f5368c21e36c0d3292c7497b360e353c",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/destruction/mod.rs",
+      "sha256": "f3e9f1dd113ff2ee63c3213fa8d29571a8d41f87d759dfbd8f3f652f6f7e5594",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/diagnostics/loading.rs",
+      "sha256": "7ccc878cb4aad53ffa7a9723ed9b2948f0bd6a9c30f4fcd96c74ad02f3fb2daf",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/diagnostics/perf.rs",
+      "sha256": "51fabc5ba23e69758b867dbe5f73b79b3f03f9ca1231b63c228088d46a8f736a",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/gallery.rs",
+      "sha256": "41e906d1e81e814bd6334fe955d8055a36784ec6f7d5b8e3fb68e5d2e875abdd",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/online_smoke.rs",
+      "sha256": "32c50ade9acd8ae73a3dc5096bf465f511c8909e52113662443a939810def309",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/course_smoke.rs",
+      "sha256": "ed7564ac345c556831422bad255c9aa5dd6d501f78a75ed6d0f3533f89acf203",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/layout.rs",
+      "sha256": "7b3bb7a4cc159e3198ff09cd555321d1cfbe1a86d940bae95b2e9c07fbb50b52",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/online_menu.rs",
+      "sha256": "b64d41b533e07ddc5fd01d57f5fb657867c782f90c7ec8bcdfc53a9599956aa2",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/smoke.rs",
+      "sha256": "af4cb2f5292816bc454d90c27e8a6331b1edb982ffca2a72eed31bfac585dce5",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/course.rs",
+      "sha256": "d71e2142f20516c9a5804e82caf318d440c0c91db6130e4b9887a946d90a9831",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/backdrop.rs",
+      "sha256": "002f19ef60d6aea9762df25331937bbb3c6a62824cc1c31957549f952e806122",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/cinematic.rs",
+      "sha256": "bec56e044d97f124520e1a835605a445681085759ffa929d0b98d145616a035f",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/original_art.rs",
+      "sha256": "3063645c9973408eac54dc5a84dfe7cf5d8ef5a90db31988ebc62e6ad98378f2",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/frontend/results.rs",
+      "sha256": "1e642484a59456b1b2e666a529862b3a80735a863077a9be1c06ecde3e67786b",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/police/survey.rs",
+      "sha256": "0cb37bce5c14807febed2aaac78475253f24b979192bd4dc03edbd7b9e7a9ea1",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/settings/view.rs",
+      "sha256": "794a37d26369c13d3b25f02a9dad646a44794afbd25453cea560cb061f68521f",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/nat.rs",
+      "sha256": "dd05ed9e6100ab82b4681612fc8ac226eab9fc57f1e61e0bf44c79b3b1e710d6",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/verification.rs",
+      "sha256": "b724375700b617e2c1e29ad2d5980cddd31847dc861f3c9b2373bfe839cd2b5e",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/discovery.rs",
+      "sha256": "9065df8791d01cb1863fc2fe91da6d4a877116c6bbcc681ed2af19be67e39748",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/mod.rs",
+      "sha256": "501bdf72b90b3b6542db18539c3d627ee88081e0d98eac981a782ea4ddb1d12f",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/voice.rs",
+      "sha256": "c3f20ec517768c410bfd919e29b7212024e5bdd52bd16927ec1bd67d06f1e34e",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/wire.rs",
+      "sha256": "7d3096849ce471a7e6f65c330ccf0cddcb930bf2616274937cd8d98556cec557",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/audio.rs",
+      "sha256": "392b06d46f92c6d3eb423d2960a8e4023d99830984845894fd571b9195465d81",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/voice_preferences.rs",
+      "sha256": "5070e62092b36d47e828eea753b436df9c169329803732036e40a62f1b217c50",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/presentation.rs",
+      "sha256": "ee74eea367c20bfa8a2556d5bbdd6e4d5df9b230734b5ae02c6b9bde79555b4b",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/offline.rs",
+      "sha256": "2cf8965a2206f47dceffd0a753f40ee59a850dbd91c57c32ad33f7a01699ea6c",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/matchmaking.rs",
+      "sha256": "f8a0a146cbfa7ea9ba6c0df4f9b4d93b794fb8283570628b5503bec21595b092",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/replication.rs",
+      "sha256": "7f42ff2ad24dc427934df52c3af823fc1d957261c5f0a85340186389b4bcba32",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/transport.rs",
+      "sha256": "034325fdba053d429b8abe67a0b265672e1d832510b6e57568800f3df48e6171",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/online/world_state.rs",
+      "sha256": "2b4348b8df30292adfe58733893852ff435cf64650856664e29926ff872457a1",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sky/lighting.rs",
+      "sha256": "73c93cc573b2a94a413152e6427a49a587dfbefcbebcb4d806840765ade15711",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sky/solar.rs",
+      "sha256": "7021b21d2202318a1be8a363ea857ee11c7e660e54f0d64d04a08e858c1c661c",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/movement.rs",
+      "sha256": "dd1e3b4e3b2debcda8698c67e727cad1251ff4c1ef1325eb9884783b68472372",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/landing.rs",
+      "sha256": "8244ef22763dd5ecd13fda9065a9c27047afa4e3963493983020e3e5818c41ed",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/race_health.rs",
+      "sha256": "e198b1f18d86e27edf691bbe2691f88124aa545d68c95b823cf87da1546f12ca",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/actor_contacts.rs",
+      "sha256": "0e5d647501ba3fc834eaa8214861628162b543caff58a0e10bae193a2fa30190",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/query_warmup.rs",
+      "sha256": "1a8e9cf1d9950c5a014e0e0d8e0c6c4bcafe92ce925633481ebec5962639ecab",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/hills_encounters.rs",
+      "sha256": "f426da7877d42c0c0ce9b8abf74feff60a13303ea01cd86227e758a8652113e8",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts.rs",
+      "sha256": "827451fa409d003e7997e67352de0c010e05e51114f6b461237a5379989c5299",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/traffic_arrival.rs",
+      "sha256": "644c310769a401bb56d4dd6dda20881d0d3383323d981f5063343ef16de7127c",
+      "before_mtime_ns": 1796379404014521766,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/map_fx/survey.rs",
+      "sha256": "23b411caff2dba0ced7c85c8ce6e2bc0323b87cbc5f1ad827928e5dc9aab492e",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/map_fx/braking.rs",
+      "sha256": "99ceb458f19e071ac0c4c9e62009139fc4e2e629925731117856ef9a934b856d",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/combat/contact.rs",
+      "sha256": "de3940804b967d12d8cc59d1031737232c8a1c75473737347bed9e34205bd1e7",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/engine.rs",
+      "sha256": "9c5d092436c1ce0ff377359c326aeb1f6014765413d3a0bf5d48f10ab833a3ee",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/engine_signal.rs",
+      "sha256": "138c1b0fc727bcf60e4a2785c5326df0aaf0d5d92d5e41594df888dbe6903780",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/traffic_audio.rs",
+      "sha256": "0021a422d165cc382020916f32520178a6d86cd9550683785019ed03e203a16a",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/bike_audio.rs",
+      "sha256": "ab52ebbaa0296897bb20b763fe5170b7e87fd68528a658e26f826de0c3d2088c",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/race_music.rs",
+      "sha256": "72ca05cc953211b4960d76e9c1f983c7adf4febf446506b792534f9a424e6cb2",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/polish/survey.rs",
+      "sha256": "366fe2b3a7a95509d84e515b1cd2b596413665bfea547a57f226e472eb885266",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/polish/road.rs",
+      "sha256": "ea9ba3b51f8f2e62b7b346e680a5856fbfcfaa5aa0b20dad007f542fbcbf6194",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/polish/hanabi.rs",
+      "sha256": "dbe4288726728b560dc368541149c56e84f4a55ed8b0174875352344eb3e10c4",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/racing.rs",
+      "sha256": "a22722b807b8578a6ebaebdba3b0e029ce93ea790725cf4b826d7be527384300",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/traffic_driving.rs",
+      "sha256": "461a26d801b968f06d36b45c165d9ea601e6e1f0f62c92283bccfc6bd7f0230d",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/racer_perception.rs",
+      "sha256": "848e991824f173f6e52cbcc92ee78d1416319aef80822f8ef6a49bd5b51b39ca",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/oriented_escape.rs",
+      "sha256": "b60e4e403354b8aaca1ace8ffa8b1e865719cf5b32123d37b92b62156d2ab970",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/driving.rs",
+      "sha256": "a172efa37bef16278e08566ecef85c3439eea4d9e956c10a003b9458a6efa03e",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/crossing_walkers.rs",
+      "sha256": "83416c64a420e7a76f045365758a16fd3e2cef834a0814ba488c8410d3d1bb2d",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/game/crossing_walkers_tests.rs",
+      "sha256": "bc383eedd17d4718661076811bbd9e6ccaefec85fbe7019a52fe5f7e34cb3e16",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/runtime/gameplay.rs",
+      "sha256": "0011b9b88625637c93b752a095721b91c1dd30a682b2fc7ab699b0755350cc61",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/runtime/physics_tests.rs",
+      "sha256": "026c4e2b0ee4eabcbd88e39d72776c1dc4f6df677edcb1891da8f9335e9795d8",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/racer_ai_survey/stop_observer.rs",
+      "sha256": "3ad0c9575400c81a4b0f1b599647307bd2a3e377ff20c8c9e53ea4e1a8d210fb",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/racer_ai_survey/authority_digest.rs",
+      "sha256": "f839241313ef4f915b17ecb061d7fb05939fe9727441aadc607cb0dc18c7d78d",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/npc/respawn_diagnostic.rs",
+      "sha256": "4e75a78aee67c6d5806573968fcd0b86d52b52b890a43cf5e10de4f55b605ce4",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/environment/crossing_motion.rs",
+      "sha256": "2464b0d7c4be4fe4399382463a4cf045f52b3a03dcd132f43a29f42b548fde87",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/environment/crossing_motion/tests.rs",
+      "sha256": "cfb78ec754ffbfd0403cd48d615699047d425632ac0e35c44206c05624a70dfe",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/engine_signal/twin.rs",
+      "sha256": "d4fac8be82530470010e654567528fb481ca05a9be46871215d5f49dcd4cddc0",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/sound/engine_signal/traffic.rs",
+      "sha256": "dd8184103feddec5c7abf024c72c47d5b474cc5a976f70217803d6b29d600721",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/query_tests.rs",
+      "sha256": "4e704a159f8cb4a69ec59baf87c85e508144cc5143bf0fab5ca7967502fde90d",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/phase_bindings.rs",
+      "sha256": "413910ff65c8d85c27fb3b51d02bdc982f44ae130c2f71e384c3c1e824d92764",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/yield_probe.rs",
+      "sha256": "bfe0382f09a4e9535d57c0539f5b5510cc92d9cd429055213734d69599ddf3b5",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/legal_yield.rs",
+      "sha256": "f3ddf1e68a4a3feb6e5e02b5681549760621989f4e3158b41bb86f77f999881a",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/cow_gait.rs",
+      "sha256": "06c0b9f391765636784e3aa23491ede155621c606c290f9511404296c094a49b",
+      "before_mtime_ns": 1796375618891453286,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/cow_motion.rs",
+      "sha256": "894fecf13f2dc91eaa8e1068776bc8f38218520104d4ad54737e9e003c70e0f1",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/hills_encounters/hoof_evidence.rs",
+      "sha256": "2d6bdd6838e96dd6d8a779cc3d8939e6152751925d03d8db5a1a2feea502b614",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/phase_bindings/tests.rs",
+      "sha256": "343d0b23be466912afcc6fed3181c877a0d2e3ee01ac87dd066958d6746b4c65",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/verification/animal_contacts/legal_yield/tests.rs",
+      "sha256": "8d5355493e70ed5f7c39c9c3fc51373f21dddddb76092cce5e9e530f589f939a",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/standup/tests.rs",
+      "sha256": "0074d218ddb41d6b8340e4d2c2fb2a44c969e07d0f6e3bd9829d3162a5179221",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/thresholds/tests.rs",
+      "sha256": "97897e081c2c729e534364b7dab442bfbc7f8c1ca89941652e7956e5fbb61e9d",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/standup/tests/support_order_tests.rs",
+      "sha256": "b5ee552b617ad5730efa5a249456ae981914b702995dd507c3ec7d53e6759f4b",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/standup/tests/temporary_npc_tests.rs",
+      "sha256": "0cdaf061c9855b9303a23d7108ef536c0bfd7660dfc1af6adffa766a5ad54bdf",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/recovery/standup/tests/support_order_tests/grounding_tests.rs",
+      "sha256": "d281f6312ce4332d3815e04be48979deb6a9222ce24cf5a6f27356b8c9a117b3",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/biomechanics/lab/peak_snapshot.rs",
+      "sha256": "6e57bb6fd63a88d59187ee87464ea3585eb8d4edd2b57ba415cb74b4147d92c4",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/city_preview/facades.rs",
+      "sha256": "c7dd6aa32bb28730b20e160cd3b237f94442e775699411731bef0a0a33eca1cd",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/bin/city_preview/models.rs",
+      "sha256": "f60a6a0727411b3379edf25c7b2aca89cb09f73e4c483b2de575f161533c560f",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/survey.rs",
+      "sha256": "0db776fd45c74878cb0faab06097bd96bbcea6973d6f15bc2540b9c3d956c53e",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/props.rs",
+      "sha256": "1e5bc89fbcee04a8a5b41bb040583255072038ef2743a6a8519b4ce3ad347258",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/geometry.rs",
+      "sha256": "d8ffefd366cf9782c24ef9318b0d4fec31df52f0a399b57ebe58af4d902d3bf2",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/mod.rs",
+      "sha256": "f0f9c785b007e0781c32f9f2c02984c72602088fbfa009d98e44efd99cf16e73",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/tests.rs",
+      "sha256": "26cefcaebe76a29cb508543cc2b6722f6eb44cb042cb8822c3116b5401b13b4b",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/visuals.rs",
+      "sha256": "c519d608692f6a9da20bd59fab53c53f65587bfddfc4d26af79381f58018707c",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/architecture/mod.rs",
+      "sha256": "915e9bd00a4eb918a1ebe8abf6341f8aa99dfb8e72b24d92e8d491f15f112fae",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/architecture/tests.rs",
+      "sha256": "de52ae6a591b8385fda8ea09a1eb025d496d3a62980189aaf58ddbc110570f47",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/architecture/identity.rs",
+      "sha256": "7ce60b1cc50344e8bb0222eb0a61449ea7d12ab7e3965fc5dc3287e50eea9c94",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/architecture/render.rs",
+      "sha256": "1788d12f9d794e9a96a647643b114b58f233c6989cb97c196e44e0fd33d97d24",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/farms.rs",
+      "sha256": "28dd4c050d98f5c74e6ac554ee4a513505e0e7c7747e96d35ed3d94a6f4757bb",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/navigation.rs",
+      "sha256": "1505068173f57d4cad85710d2a25efc6be7446fc1f4a458f3c6dab08149afe6c",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/civic.rs",
+      "sha256": "0b126166d4f49c021e4b23c3f3390b18ed96b9556508d8553fe563066d5f20ff",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/hall_detail.rs",
+      "sha256": "358e38b1d752b455898fc19062ea682e401731b4da5b2c5e73383a91c0b07836",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/hall_surface.rs",
+      "sha256": "c8cdbbe98f15fa2b0ae1ba19b30d10409190d9f98053da3a9a35e41873943d82",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/streetscape.rs",
+      "sha256": "9bbe5816b7f9d77ba7ccf44af5b93766861ba0e6f4e459ddb030ce7e8c092092",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/facades.rs",
+      "sha256": "0d3924d24afa1d58071722c3d1ec5d6417d203cec858d8762372b5d706e6f7f8",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry.rs",
+      "sha256": "f5c2e838f88d0efedab3fe2a516ca3c40e9acd8f65d3ca19ab2e39c7eeb54968",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/material.rs",
+      "sha256": "9251eaf16b426ba4252e9f5cdc06ed0e30f1bff4e2a752283fdccc0dc703f6ca",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/survey.rs",
+      "sha256": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/pedestrians.rs",
+      "sha256": "9d4d4ce286860627705d8978cdecfaefd5fc5c68378691591b980da6b3f7fa34",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/mod.rs",
+      "sha256": "887dcaad36dbc7dc3aa777382cb0a6dbb0b5559a872e0f8e0c6b7db4856c0ea3",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/dressing.rs",
+      "sha256": "1ca8604a2e4e8d4d478dc45bfb70d7137c27f62d8b4284d89bb5b058b9155e44",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/clouds.rs",
+      "sha256": "4c87910a39c1dd77cc8e3fabb2cce833bf00bbea398528ff232e45c6e0b9b86e",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/static_collision.rs",
+      "sha256": "91f4fab6007f918197bc1440d4a9b09e6b8342be623b0b0d821878366224eb16",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/atmosphere.rs",
+      "sha256": "2331704cc99c99f40a689acc5967fd98f1d14c33f58c68976b10f6c2fb3d9104",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/guardrails.rs",
+      "sha256": "1b9a99d485e07cae41d697f63e46ee771d8c9e44bed41a3e2a48f17c897ed0b8",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/encounters.rs",
+      "sha256": "b52825fd80336877fbd3ed98ca24495fcb49e898d1fc87e940ebb3671b49d632",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/terrain_cache.rs",
+      "sha256": "349930fef214c06a66c8ffad2cac6293c2cab56048ab0eb2a85addced44bd5b2",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/countryside.rs",
+      "sha256": "9cca129d27b08488a23a826cb3888632612f998683e401e6ca7425daecc45c27",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/river.rs",
+      "sha256": "f53ef01dd8da951b03bbdb821fe1fd1b54ae5c3eb8143880032fad309718e29c",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/wildlife.rs",
+      "sha256": "c9c83d6b7a38d5543c2cab043970662adc8593aeeb81b846cebbab09f77ec430",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/woodland.rs",
+      "sha256": "32b4c9995de040089986d80c72ddc08de04519b54c688f8ca5f3458b77d247c0",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/bridge.rs",
+      "sha256": "40c56dce16e6c129d70bfed12a4ea97df4d12ba797ce38078deaade3a618573a",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/geometry.rs",
+      "sha256": "0fcccc5f9b84d8d2b7ec095304850058eb0c2937e8e6c9b4a80ac361f456f9f4",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/mod.rs",
+      "sha256": "de7f933c566b927688b7c3fd224ebe8c6a3b860952079729896e37efd7386f2c",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/city_slice.rs",
+      "sha256": "0fe725b0cdc4979668a0546e02ea2bbe744a461ba6ec4bd1a50264651959f2da",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/mounted_support.rs",
+      "sha256": "0829a947337c9d3d3ee579dfe68b2cd273f9240782b75197056ad81d14fb1c90",
+      "before_mtime_ns": 1796382039827195519,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/mounted.rs",
+      "sha256": "a5bffab671db9aaad980d34ed4d0bbc5e0fc3bc95f4cb8bde055f23e412dbb85",
+      "before_mtime_ns": 1796382299460652691,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/props.rs",
+      "sha256": "21ad21ae1b22aef1fad864d03771490cc24921e5e2f066ad9272dc5f84199c7f",
+      "before_mtime_ns": 1796382299460744162,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/guardrails/survey.rs",
+      "sha256": "be57849540ca056cbd715e1436be48d111767c47ad60344294d8a2024c846f69",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/woodland/tree_lods.rs",
+      "sha256": "2a02e6175731198750cca5342817b159da937241c7bfab7ce4019958c8f27429",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/mounted/fall_presentation.rs",
+      "sha256": "b9bc091c4239043c7053c29a7c269c17bae4b7ab1ad58819dd31efeba6c7a17a",
+      "before_mtime_ns": 1796382299460652691,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/hills/mounted/fall_presentation/tests.rs",
+      "sha256": "2ec8d28077e5ee610d15f281a708f838ea568f26c9692d006447365e69808e4d",
+      "before_mtime_ns": 1796382299460462145,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry/crops.rs",
+      "sha256": "1ba4c875e0ebe56e73e98d05e5dd1968064e5c3faa76ba840752fd91f11a4ce6",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry/grass_material.rs",
+      "sha256": "8a511185b50b19acee339fbc9e346c6d23d3b6cb8362f9d83bf858f3a814649a",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry/landscape.rs",
+      "sha256": "1e9c710a566fb37c1010633a60c87aa69725c1f3f33ac3080853d1b63b0295d7",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry/crops/survey.rs",
+      "sha256": "a9059e9339b78287280900e75dd6a5f6c0266438ca7ed2b960d0980a2cdcf809",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/metropolis/geometry/crops/gpu.rs",
+      "sha256": "54feb8069a2c2af96f7b4ce45658ae24604e464c85544754c1fe6e90f58001ea",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/visuals/distance.rs",
+      "sha256": "8e0085f71f6cc9bb4e5f8303134bcf1da961942cd7d2d2e988f28d37c6bca67e",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "src/world_gen/city/visuals/stream.rs",
+      "sha256": "f6424c7cc160ac76f20cedd776855b9ac906e84613384938444ea36e5ec2fca0",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/Cargo.toml",
+      "sha256": "f960f2734e6cfdbd3902edc2aeef17be46aa54331965ee469760ad48dedb9266",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/Cargo.toml",
+      "sha256": "b7a0f5cd024890898d152bdce9ef427a4980a6cfb0351523cb2563412f11034d",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/comfort.rs",
+      "sha256": "0ecd202cc4b7b0c23fe6330adac1ed400fde14aadc29320efbb7d96237086161",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/original_crash.rs",
+      "sha256": "dfcd8151aac0d30dec3f9af8ca184b0f7e0c0229a07ad6a79a61ab4ba3b20e84",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/biomechanics.rs",
+      "sha256": "4cec0c8eb7ab61538e35ef48179339cf1c95aade622248c2145cebcddf254260",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/performance.rs",
+      "sha256": "337ab081b85b1193db99c854bbc81b0503596396d7de896e86fae238f8766fb9",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/crash_behavior.rs",
+      "sha256": "1be7f3c9a4d6e16bfb881a00b4517cd2103fa5c53a792ee37524ab8a2b5dc571",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/velocity_muscles.rs",
+      "sha256": "c72f808a6aab2f171d693df056e28cdf8a61f21ec19936999100a9d96b5abba1",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/destruction.rs",
+      "sha256": "311cb95156bc00f7bbc8379f33cf3630661ea1a3b6930c9e705b8774b23f98e5",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/police.rs",
+      "sha256": "9562c4d000403c33a1d67a1e60a0f5d34d684dd1327bc25d383fd4dff4befd55",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/weapons.rs",
+      "sha256": "e2871a3750e8b9752863f82751fbabeb942f3073520d75fa653f0558bd1af4e3",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/elevation.rs",
+      "sha256": "ca024349f980587eb91679bddc1a19c08199441107c6bc2ea57084787b10156f",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/crops.rs",
+      "sha256": "c8db854c17b3b67e094491d316a4340032ce452f3f212979b8cbb56f7ef63447",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/route.rs",
+      "sha256": "a056bd5095b4d5b30a596f41664e36d4622b0ff17a2dd7a68513100169050408",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/streets.rs",
+      "sha256": "cead3b99d2a28f204556a2c0fc1dfc6e671f323d1fff7d0b1d563d1a41a656ce",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/traffic.rs",
+      "sha256": "33ef6c03de741e35d7cb4548cf8baaaa72124c6a642a16a7b71a27494031558c",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/civilian.rs",
+      "sha256": "542a0eaa5e222f9c35991de065ce9988a602f4a41b0b65774be0c2b116f005bd",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/reverse.rs",
+      "sha256": "54a49896f94a97c46f5a3fbc629be57f462f9ab305c38725d0f83ea2aa0f7a6a",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/guardrails.rs",
+      "sha256": "099998533ce931724ac9a7deba2c6544075487c1c4e7d9d2888ab3b15ae2090f",
+      "before_mtime_ns": 1796374196144793241,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/landscape.rs",
+      "sha256": "d78b81495b3924a2d4a57240380f3cdc11cff4e467701a4d8989b4c688aba281",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/pedestrian_crossing.rs",
+      "sha256": "f0f45eb8ff63994095fc959dcb39dca86b853a79e54708d16381281101ce7603",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/surface.rs",
+      "sha256": "4cc19287ece4d4d6f934b0d99d9ae35a5c9351efbcad36162ce40c9ef42067fd",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/motion.rs",
+      "sha256": "7a7d89cfc883d170f80c0372d7b0513dc7d74e33ac1c29e46eefe6e8f05276ef",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/steering.rs",
+      "sha256": "91bdbe59b2cb95518e87599cc11db989a7a7f50ab2c6d50ff531cb32d2719423",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/cast.rs",
+      "sha256": "db402f62258a3ab71752de1ef21e0572c9680187f71ac7c195b5f8f6f20872df",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/contact.rs",
+      "sha256": "6dd0c359d3e86eca4962f6e2cc985c825a7090ad424bf15b3ec1dd41601a819c",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/frontend.rs",
+      "sha256": "62081c2d30a0190839a17b8bfb8470d7a4ad6fb532f747a2df8c99a6b406de9f",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/race.rs",
+      "sha256": "0d188a56c468f86e3b0981f82db11e8de06a6a4aacacab0f6893b4e352908771",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/traffic_avoidance.rs",
+      "sha256": "2b6d83d44b51ae65ef4cd1c153dbfa46efe04cbf8284cc48a7368160cb85a5b4",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/pursuit.rs",
+      "sha256": "816d3a41f3b2c2c1050d4d4c2dbbef2c799f80dafe0f31aded44dc5fe3964050",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/rival_ai.rs",
+      "sha256": "076761f3a95af19cb26892258dbc11e9588f0f61147e38fb79fc6daeb9a2cc5c",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/events.rs",
+      "sha256": "df4c8d543b0ee3ce4174dee75b2e24ec3dc21ace89963302cec2bcfe2b6e79d4",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/crash_thresholds.rs",
+      "sha256": "5c612e32e0f86cbb23d62f63f43975811a958a9e22ed314a09364bb7a926a598",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/reference_calibration.rs",
+      "sha256": "3504825ff95318b37e451db3c724b3e238f57c35b6762e7c438b5f7b885d7256",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/foot_support.rs",
+      "sha256": "83090ac644724667263120924f7379f11777721fee6daa76e6bcc3fa2daf4988",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/lib.rs",
+      "sha256": "1eb0730b63817c33e6b0ceeb8e0058c1924890c8ea8499f65a1c3b365bafd024",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/online.rs",
+      "sha256": "0c55f5a0c014c48c4a40d276d1e53ee249d730dffb52925c928f8b5e5c2b8fb0",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/recovery.rs",
+      "sha256": "2604271f558d04ba0464acbe1885ab0d078c43e75ca5b9b3a9a0c957eead8701",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/escape.rs",
+      "sha256": "39875cee1d5a2bc51ae0d069d604e73ed989973a4053fbc28bd9137c08f55b8a",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/crash.rs",
+      "sha256": "15282b87418a316920b01982989dafb2a17ae2ef47d6ff17cf8a25ce1bd540ca",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/wildlife.rs",
+      "sha256": "e746527afe5a9432265dc0f1d02bf4db7b5d0cade6856bc4fbb83e7e6621526b",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/examples/racer_ai_cost.rs",
+      "sha256": "5b3104718f8aedd68dee1d860e7c2c69500a0f88594be65708af70a385ac03e0",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_core/src/escape/oriented.rs",
+      "sha256": "adcd20d593d9ce60eb1a5259c264990ff54904eebee703de19914cded058412d",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/construction.rs",
+      "sha256": "50e9cf745f36c8d9aecaac6b0744aa60ed3a11ac8cfbfa12d7a6fa7babbf454b",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/rivals.rs",
+      "sha256": "1b4d0aaefbca3fdffeec4c89a3e404b3b3177b3664140392e153f9953e6c6f57",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/world.rs",
+      "sha256": "31b4ac7c15501c301749d81400a81d395654c503c50e2ef45d185ff8df31114a",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/riding_model.rs",
+      "sha256": "96cde145340a9704c51a6463f88492184b0c226585eb739b2b6a7befb83513b2",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/city.rs",
+      "sha256": "37a4fb7f152b61f2c232994a504561471932d784fc92646d490ca9efa1942938",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/props.rs",
+      "sha256": "67f20bab0f0ec55df534e4025ad0ae3fcf79d8d13e66f38b0f495883f25128d6",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/biomechanics.rs",
+      "sha256": "b02a8fc5b08d1c7e3c39f1284b2f91c874668c2d94a68b2ab2849e4ccd8d4e78",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/crash_motion.rs",
+      "sha256": "26b5e0d1dcdcfa11e9646353ed90866b4ccc773f9d68ae4870945552711240bb",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/recovery.rs",
+      "sha256": "838acf734e4072f563ee43e4c90116f129e9ad02cd37dab6c85c0db0647a7128",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/architecture.rs",
+      "sha256": "fb0f12638365efb4facbf69ae582f5dbf7ee8f77c06955ee4767adf215e5d1f9",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/dressing.rs",
+      "sha256": "5ba9f93cf560a9ea9dca29cbbcfca513209c97ce855d721150f0bfcf16b4b106",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/material_detail.rs",
+      "sha256": "3da1dc9dc925e2fc41c95fd01a039e6a732621ee507bf0140f0e0adffe1c9a45",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/velocity_muscles.rs",
+      "sha256": "1afac80679a4caf853578941625c94b50f214c38bf19c6a7f5df2b6888cb5c44",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/destruction.rs",
+      "sha256": "70d24f4f71232d96ea1bf22be0bb439c3c5740687d97e5ab3bd7a65c209d0943",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/animation.rs",
+      "sha256": "5af54c049349b0f536b39b146a9d53f154f68b0881185deb29283f9a11b9d700",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/hand_contacts.rs",
+      "sha256": "e9739c8e2072d284afed65ac2d107152fb9c907a28e39e5943a025670451e170",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/handling.rs",
+      "sha256": "0c3315e56e272dc80ebb71372aaf108dafb568eea862668ecc2a34665f7c357e",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/motion.rs",
+      "sha256": "e4b2e23f2e3a484e3c4ee790203b9c648fa9fddcc7f6bf63201c9941d3a852e2",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/police.rs",
+      "sha256": "b17d498fe1c6d11b3a21c758b861ccbcd18e246a64d89d0f0d5e3f3646cb24f3",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/weapon_models.rs",
+      "sha256": "5539ecfe95dc816d60725db0f39241a600d66c59d12b5c5f66f0f266a3447645",
+      "before_mtime_ns": 1796374196143793246,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/weapons.rs",
+      "sha256": "71fc980c04237b81fe03b259bb56a5bc8ff031bfd13ace695deb159ac26ae4ee",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/facade_atlas.rs",
+      "sha256": "cc26a2831059eeeae6722132242524361b89c572d8a891dde535b6e802b54875",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/metropolis_palette.rs",
+      "sha256": "920c5e4cc58787cbfc9d1833cc279db036988afc76b30c00faf04d7c3c2fab24",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/world_art.rs",
+      "sha256": "150392893cf2bb033dd493d88b729946c31d57bf700bbfdf28636803a6ab0609",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/track.rs",
+      "sha256": "88d447ccb4986f58f76f82f9ee0fa09d11c46ccae5498f58ccbe981e653b2c10",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/wildlife.rs",
+      "sha256": "3f2124e0106986d9ffd42b3fa8a74474828747a3a711514a54d4dbbbba841d37",
+      "before_mtime_ns": 1796374196138793270,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/metropolis.rs",
+      "sha256": "75b212bee7708762eb9ed696a9564c0dd904f37949dbcb408009fb563df79f20",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/identity.rs",
+      "sha256": "3542d33fa3bed6f80c151800b00c5f28351240743fd8d438e918c60e7e534b98",
+      "before_mtime_ns": 1796374196141793255,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/vehicle_profiles.rs",
+      "sha256": "ebd1aa427e472dd8c8148d666e16291b2361c7f889fcedcb82ba47ed451dec23",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/crash_thresholds.rs",
+      "sha256": "74c6033048aba15f2bca03cf8889384619e8fbe1ed83854f831e2b944d4f08ea",
+      "before_mtime_ns": 1796374196139793265,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/reference_calibration.rs",
+      "sha256": "0b6b80f8929f9649182f15d7f9cf2d65e7a697be7b5e73bf355f0970798e56aa",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/lib.rs",
+      "sha256": "937e38ce1b9bc53886a51852a94bacd540b857b678cd25aea791d9784949966a",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/src/furnishing_audit.rs",
+      "sha256": "e2507903735e37ddf815efdfe3ad855d106521ef4eae4b105796f696070ebc68",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "crates/rr_content/examples/reference_calibration.rs",
+      "sha256": "dd427c8c4faa3602a166d4ee4402b3458ad08c3fca5bc79aa4ae667c15bb8749",
+      "before_mtime_ns": 1796374196142793250,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+      "before_mtime_ns": 1796374196140793260,
+      "after_mtime_ns": 1796383513967709416
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+      "before_mtime_ns": 1796374196137793275,
+      "after_mtime_ns": 1796383513967709416
+    }
+  ]
+}

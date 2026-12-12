@@ -1,0 +1,550 @@
+{
+  "scope": "Anatomy uses actual Segment; baseline source-index shorthand is actual owned Entity.index creation rank plus rawXYZ, not direct privateCandidate read",
+  "profiles": {
+    "old3732": {
+      "baseline": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "collider": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 11, generation: 0 })"
+        ]
+      },
+      "biomechanical": {
+        "body": [
+          0,
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "collider": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 1, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 5, generation: 0 })"
+        ]
+      }
+    },
+    "new9a": {
+      "baseline": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "collider": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 11, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      },
+      "biomechanical": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          0
+        ],
+        "collider": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "joint": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      }
+    },
+    "new9a-stage-a-simplex": {
+      "baseline": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "collider": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 11, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      },
+      "biomechanical": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          0
+        ],
+        "collider": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "joint": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      }
+    },
+    "new9a-stage-b-chart": {
+      "baseline": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "collider": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 11, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      },
+      "biomechanical": {
+        "body": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          0
+        ],
+        "collider": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "joint": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      }
+    },
+    "new9a-stage-c-body-order": {
+      "baseline": {
+        "body": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "collider": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 10, generation: 0 })"
+        ]
+      },
+      "biomechanical": {
+        "body": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "collider": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "joint": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "fixed_body_handles": [
+          "RigidBodyHandle(Index { index: 0, generation: 0 })"
+        ],
+        "actual_fixed_collider_handles": [
+          "ColliderHandle(Index { index: 0, generation: 0 })"
+        ]
+      }
+    }
+  }
+}

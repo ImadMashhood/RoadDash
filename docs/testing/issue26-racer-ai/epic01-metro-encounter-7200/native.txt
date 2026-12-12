@@ -1,0 +1,7 @@
+2026-12-02T20:47:49.912709Z  WARN gilrs::gamepad: No mapping found for UUID 03000000-03a1-0000-0500-000011010000
+	Default mapping will be used.
+Performance log: /home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/epic01-metro-encounter-7200/performance/performance-1785661.jsonl (1-second samples; CPU/wall timing, not GPU timestamps)
+Presentation quality: {"preset":"high","msaa_samples":4,"shadow_map_size":2048,"shadow_distance_cap_m":null,"cloud_steps":12}
+2026-12-02T20:48:52.083114Z ERROR rodio::stream: audio stream error: Buffer underrun/overrun occurred.
+Racer AI native race receipt: frames=7200 completed=false
+2026-12-02T20:51:32.609033Z  WARN bevy_render::view::window::screenshot: Unknown window for screenshot, skipping: 71v0

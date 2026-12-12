@@ -1,0 +1,229 @@
+{
+  "status": "VETOED_ORIGINAL_STATIONARY_BAND",
+  "compile": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 194.55268692970276
+  },
+  "staged": {
+    "results": [
+      {
+        "label": "one-tick",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/candidate07-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 14.95024061203003,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/one-tick-once.txt",
+        "log_sha256": "63bc71024ad27a59c1418699ac2ea701a12f3def33327c3ab786ed2c35b622b2",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/staged-once/assisted-full-shape-one-tick.json",
+        "receipt_sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "assisted360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/candidate07-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_assisted_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 25.42383122444153,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/assisted360-once.txt",
+        "log_sha256": "7100aba3dc1781daf4eea463e5bf8424f8e946884e842b29654aeba8412d5329",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/staged-once/assisted.json",
+        "receipt_sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "dynamic360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/candidate07-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 25.634863138198853,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/dynamic360-once.txt",
+        "log_sha256": "8d5e4f941f142df92b186643159c8a29ee19e20362b0d08bb341d88b77202583",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/staged-once/dynamic.json",
+        "receipt_sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+        "binary_sha256_before_after": true
+      }
+    ],
+    "unrun": [],
+    "fail_fast": true
+  },
+  "original_controls": [
+    {
+      "label": "core-test-compile",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "rr_core",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 0,
+      "seconds": 18.32671046257019,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/core-test-compile-once.txt",
+      "sha256": "491ba7230cd7f3663d0b067f83c70bbd19d06a76de435f2728660562c818ac59"
+    },
+    {
+      "label": "core-pure3",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/candidate07-core-test-binary",
+        "contact::surf03_checked_reference_tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0038743019104003906,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/core-pure3-once.txt",
+      "sha256": "5ec3fd423a91e243fd59ebfbded344b20169e7f064ce231f2f19c694489fae0c"
+    },
+    {
+      "label": "stationary1800",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/candidate07-test-binary",
+        "--exact",
+        "vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "seconds": 15.806096315383911,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate07-private/stationary1800-once.txt",
+      "sha256": "638635472c430c4137addd5270a4eee94a53788ef8b9e708bb44bf665f8ca8d5"
+    }
+  ],
+  "source_pins": {
+    "src/game/driving.rs": "830bc62cbeb061a8860d14cbcde22c41897d74e1c037e0e0875a224a804f45a5",
+    "src/game.rs": "05e519ff450a865286a395e9a7d2dda44871eb8ca11967fa6a919675127ba6b4",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "dbb69a1646ab27b71d9de304fb878d69c1951df040dfbfa2e0229b7c130928b7",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "fences": {
+    "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "root_source_count": 1209,
+    "root_mismatches": [],
+    "candidate_pin_mismatches": [],
+    "root_vendor_crates_readonly_source_count": 915,
+    "cargo_lock_unchanged": true
+  },
+  "moving": {
+    "assisted": {
+      "all360valid": true,
+      "completed_ticks": 360,
+      "ecs_signed_displacement": -11.343384742736816,
+      "backend_signed_displacement": -11.343384742736816
+    },
+    "dynamic": {
+      "all360valid": true,
+      "completed_ticks": 360,
+      "ecs_signed_displacement": -11.912473678588867,
+      "backend_signed_displacement": -11.912473678588867
+    }
+  },
+  "stationary": {
+    "status": "FAIL_stationary_geometry_input_or_cumulative_pose_drift",
+    "completed_ticks": 4,
+    "planned_fixed_ticks": 1803,
+    "anchor": [
+      -378.8896484375,
+      104.23863220214844,
+      9413.5634765625
+    ],
+    "Y": [
+      104.23866271972656,
+      104.23865509033203,
+      104.23863220214844,
+      104.2386474609375
+    ],
+    "final_anchor_band_ok": false,
+    "allgeometryhealthy": true,
+    "no_longrun_or_unbounded_drift_inference": true
+  },
+  "anchor_observations": {
+    "one-tick": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 2,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 1,
+      "reasons": []
+    },
+    "assisted360": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 720,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 360,
+      "reasons": []
+    },
+    "dynamic360": {
+      "anchor_records": 0,
+      "ground_queries_recorded": 0,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 0,
+      "reasons": []
+    },
+    "stationary1800": {
+      "anchor_records": 3,
+      "ground_queries_recorded": 8,
+      "anchored_next_queries": 0,
+      "fresh_current_queries": 4,
+      "reasons": [
+        "new_or_key_invalidation",
+        "window_invalidated_fresh_original_query",
+        "window_invalidated_fresh_original_query"
+      ]
+    }
+  },
+  "C5exportedcomparisons": {
+    "staged-once/assisted-full-shape-one-tick.json": {
+      "C5sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+      "C7sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+      "byteequal": true
+    },
+    "staged-once/assisted.json": {
+      "C5sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+      "C7sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+      "byteequal": true
+    },
+    "staged-once/dynamic.json": {
+      "C5sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+      "C7sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+      "byteequal": true
+    },
+    "original-controls-once/stationary-1800.json": {
+      "C5sha256": "212b59622e2628357a9303ecd25270f42be7e358a6f000c0fa086d4cff35fa32",
+      "C7sha256": "212b59622e2628357a9303ecd25270f42be7e358a6f000c0fa086d4cff35fa32",
+      "byteequal": true
+    }
+  },
+  "unrun": "newpure2 (compiledbutunrun), clipinvariance/lifecycle/movingGround/softpositive/broadcontrols/uphill/native",
+  "warning": "private_interfaces fieldtypevisibility; noStrictClippypassclaim/sourcecleanupnotapplied",
+  "setup_harness_issue": "/tmpuserquota full beforeCargo; physicalownedTMPDIR used, noflags/versions/byteschange",
+  "no_main_native_or_checklist_promotion": true,
+  "target_returned": true,
+  "completed_unix": 1796410776.4520051
+}

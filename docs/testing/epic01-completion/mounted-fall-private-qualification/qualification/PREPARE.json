@@ -1,0 +1,86 @@
+{
+  "base_git": "8512ca2244d57617b7a69a697a3ace4701962401",
+  "base_frozen": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139",
+  "source_manifest": "1c55c139 frozen source; parentattested canonical8512",
+  "private_source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-fall-presentation-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "fixture_pins": {
+    "src/verification/animal_contacts/query_fixture.json": {
+      "git_blob": "15d86af9ebb5e160ba3ab1d639d3bf15ff0b301c",
+      "sha256": "915f5cb40486d25f54cfbd28e7557a95dbbbc63beecc744b8f2f942b4fb4413a",
+      "bytes": 16872
+    },
+    "src/recovery/standup/valley_snapshot.json": {
+      "git_blob": "c2603178405c9eb9b6cf3709d4c086665c0f53cd",
+      "sha256": "dc189341842bc149cf6333ddeed722ae9e3f9c1ca6e7f1bb3a5ed35698a43fd3",
+      "bytes": 5263
+    },
+    "src/recovery/standup/tests/metro_upright_snapshot.json": {
+      "git_blob": "2a2681c1b782c5df39e91bc59725feebee4249a4",
+      "sha256": "7a41af03eb50b35fd7fb8a35e29f75f79b6f2717ef7f15ffa52ac455c051c6f0",
+      "bytes": 6236
+    },
+    "crates/rr_content/src/hills_furnishing_actual_fixture.json": {
+      "git_blob": "60c2edcb8927366f69a1dddaea1344204422547b",
+      "sha256": "4c997d0c4ff0ba4956b39fe46ca0eed08e1cf2a046a1650b881c337605c23e17",
+      "bytes": 66432
+    },
+    "docs/testing/polish-12/pass07/roughness-fixture.json": {
+      "git_blob": "8ca574f72c7fbab51b1e5ebb87bc322cdcc26d29",
+      "sha256": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "bytes": 324
+    },
+    "docs/testing/part02-authoring/fold-fixtures.json": {
+      "git_blob": "1d75b53b54af66c011c744022c35a1863ba60640",
+      "sha256": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "bytes": 5960
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": {
+      "git_blob": "c35b438631e104657ccd20e5f4cd8000dba1fd57",
+      "sha256": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "bytes": 1121
+    },
+    "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": {
+      "git_blob": "90aa0b57e239523672149666026159f7173fcfea",
+      "sha256": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "bytes": 6146
+    }
+  },
+  "changed": {
+    "src/npc.rs": {
+      "before_sha256": "70a95d6eb39cb6b618311ee79bdf8ed1dfabed1f0abb30767541e22a9f63cdba",
+      "after_sha256": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c",
+      "mtime_ns": 1796381668798970596
+    },
+    "src/world_gen/hills/mounted.rs": {
+      "before_sha256": "2fe3461060abfa8a967bd96a4c4cd08b216dc52cdde856583ecf078109755c4f",
+      "after_sha256": "820eb59892707aad29af71429889d74a2be1f89ea85b407bc6c921ed8e171287",
+      "mtime_ns": 1796381668799816638
+    },
+    "src/world_gen/hills/props.rs": {
+      "before_sha256": "35e7de57068df71d19436b8fd736e3d24f3e7fd6de798aa2ba6d82c9243c1c0f",
+      "after_sha256": "21ad21ae1b22aef1fad864d03771490cc24921e5e2f066ad9272dc5f84199c7f",
+      "mtime_ns": 1796381668800685323
+    },
+    "src/world_gen/hills/mounted/fall_presentation.rs": {
+      "before_sha256": null,
+      "after_sha256": "b9bc091c4239043c7053c29a7c269c17bae4b7ab1ad58819dd31efeba6c7a17a",
+      "mtime_ns": 1796381668801439543
+    },
+    "src/world_gen/hills/mounted/fall_presentation/tests.rs": {
+      "before_sha256": null,
+      "after_sha256": "2ec8d28077e5ee610d15f281a708f838ea568f26c9692d006447365e69808e4d",
+      "mtime_ns": 1796381668801850371
+    }
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+  "env": {
+    "RUST_LOG": "warn"
+  },
+  "profile_cargo_toml_sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+  "lock_sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+  "vendor_policy": "symlink unchanged ROOT/vendor read-only by protocol; no writes",
+  "jobs": 4,
+  "type": "functionalprivatequalification; no performance/nativeclaim"
+}

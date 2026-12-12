@@ -1,0 +1,56 @@
+{
+  "stage": "B ModernCCD+generic3face repair, no certificate source",
+  "base": "exactcfb8a573 gitarchive",
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-simplex-only#road-dash@0.1.0",
+    "manifest_path": "/tmp/epic01-simplex-only/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/tmp/epic01-simplex-only/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-9492d995778ead06"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-9492d995778ead06",
+    "fresh": false
+  },
+  "binary_sha256": "9e1ac067133752141d8e92fd16347462fbea3d52262c5ed01fe34d0d2eeffe47",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/B-modern-simplex-tests",
+    "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "seconds": 1.3164921690477058,
+  "actual_matching1": true
+}

@@ -1,0 +1,19 @@
+{
+  "before": [
+    0.34999993443489075,
+    0.8499999642372131,
+    1.1920928955078125e-7,
+    1.1920928955078125e-7,
+    -5.960464477539063e-8
+  ],
+  "fixture_ground_translation": 0.125,
+  "query_calls_per_observation": 2,
+  "query_scope": "same actual shape/Ground filter, same origin and direction, original1.2vsclippedmax; old origin retained for fresh moved-Ground query",
+  "raised": [
+    0.34999993443489075,
+    0.8499999642372131,
+    0.125,
+    0.125,
+    -5.960464477539063e-8
+  ]
+}

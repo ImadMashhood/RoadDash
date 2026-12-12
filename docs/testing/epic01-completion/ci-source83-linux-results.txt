@@ -1,0 +1,36 @@
+2026-12-03T02:21:26.9337819Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+2026-12-03T02:24:17.6192999Z BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.009747991, final_anchor_error_m: 3.6428464e-6, max_limit_excess_rad: 0.052673936, max_speed_mps: 22.637201, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 101.501656, max_elbow_flex_rad: 2.1970193, max_knee_flex_rad: 1.7582808, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 1565.369412 }
+2026-12-03T02:24:17.6207292Z BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.16175804, final_anchor_error_m: 4.304579e-6, max_limit_excess_rad: 0.031487882, max_speed_mps: 75.94922, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 178.40416, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.4362738, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 1540.706518 }
+2026-12-03T02:24:17.6212997Z assertion failed: r.max_anchor_error_m < 0.05
+2026-12-03T02:24:17.6256829Z test result: FAILED. 620 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 177.27s
+2026-12-03T02:24:17.7737901Z ##[error]Process completed with exit code 101.
+2026-12-03T02:25:17.3438178Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+2026-12-03T02:25:17.5397308Z test result: ok. 205 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.09s
+2026-12-03T02:25:17.7924121Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:25:17.9556133Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:26:52.7450901Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 624 filtered out; finished in 76.97s
+2026-12-03T02:26:52.8707867Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+2026-12-03T02:26:52.9613924Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:26:52.9731732Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:26:53.0655070Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:26:53.1782185Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:26:53.2529707Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T02:47:30.8455493Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED
+2026-12-03T02:50:10.0728755Z BIOMECH_IMPACT Measurement { scenario: "static_wall", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.009747991, final_anchor_error_m: 3.6428464e-6, max_limit_excess_rad: 0.052673936, max_speed_mps: 22.637201, peak_speed_part: 13, peak_angular_part: 13, peak_angular_radps: 101.501656, max_elbow_flex_rad: 2.1970193, max_knee_flex_rad: 1.7582808, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 13837.743990846593, initial_mechanical_energy_j: 13837.743990846593, headless_wall_ms: 841.14415 }
+2026-12-03T02:50:10.0739213Z BIOMECH_IMPACT Measurement { scenario: "ejection_high", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.16175804, final_anchor_error_m: 4.304579e-6, max_limit_excess_rad: 0.031487882, max_speed_mps: 75.94922, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 178.40416, max_elbow_flex_rad: 2.5319197, max_knee_flex_rad: 2.4362738, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 70.0, initial_momentum_error: 0.0, peak_mechanical_energy_j: 199372.74525470354, initial_mechanical_energy_j: 199372.74525470354, headless_wall_ms: 1333.275637 }
+2026-12-03T02:50:10.0743703Z assertion failed: r.max_anchor_error_m < 0.05
+2026-12-03T02:50:10.0745775Z test result: FAILED. 591 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 163.14s
+2026-12-03T02:50:10.2573355Z ##[error]Process completed with exit code 101.
+2026-12-03T02:50:10.7026657Z Ran 8 tests in 0.039s
+2026-12-03T02:50:14.0692333Z Ran 4 tests in 0.004s
+2026-12-03T02:50:14.1201761Z ##[group]Run python tools/test_audit.py
+2026-12-03T02:50:14.1211698Z [36;1mpython tools/test_audit.py[0m
+2026-12-03T02:50:14.3729049Z Ran 3 tests in 0.003s
+2026-12-03T02:50:14.4226867Z ##[group]Run python tools/audit.py --output audit-report.json
+2026-12-03T02:50:14.4234724Z [36;1mpython tools/audit.py --output audit-report.json[0m
+2026-12-03T02:50:16.5058255Z   "limitations": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+2026-12-03T02:50:16.5872684Z   name: declaration-audit-Linux
+2026-12-03T02:50:16.5880907Z   path: audit-report.json
+2026-12-03T02:50:17.6108439Z Artifact declaration-audit-Linux.zip successfully finalized. Artifact ID 15679971678
+2026-12-03T02:50:17.6120112Z Artifact declaration-audit-Linux has been successfully uploaded! Final size is 2357 bytes. Artifact ID is 15679971678
+

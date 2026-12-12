@@ -1,0 +1,35 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0525]: expected a closure that implements the `FnMut` trait, but this closure only implements `FnOnce`
+   --> src/recovery/standup/tests/support_order_tests/grounding_tests.rs:856:39
+    |
+856 |       f.app.world_mut().run_system_once(move |read:ReadRapierContext| -> (Vec<(Entity,Vec<Entity>)>,serde_json::Value) {
+    |                         --------------- -^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                         |               |
+    |  _______________________|_______________this closure implements `FnOnce`, not `FnMut`
+    | |                       |
+    | |                       required by a bound introduced by this call
+857 | |         let context=read.single().unwrap();
+858 | |         let mut rows=vec![];let mut result=vec![];
+859 | |         for foot in ids {
+    | |                     --- closure is `FnOnce` because it moves the variable `ids` out of its environment
+...   |
+913 | |         (result,serde_json::json!({"current_wreck":wreck.to_bits(),"feet":rows}))
+914 | |     }).unwrap()
+    | |_____- the requirement to implement `FnMut` derives from here
+    |
+    = note: required for `&mut {closure@grounding_tests.rs:856:39}` to implement `for<'a> FnOnce(bevy_rapier3d::plugin::ReadRapierContext<'_, '_>)`
+    = note: required for `{closure@src/recovery/standup/tests/support_order_tests/grounding_tests.rs:856:39: 856:117}` to implement `SystemParamFunction<fn(ReadRapierContext<'_, '_>) -> (Vec<...>, ...)>`
+    = note: required for `{closure@src/recovery/standup/tests/support_order_tests/grounding_tests.rs:856:39: 856:117}` to implement `IntoSystem<(), (Vec<(Entity, Vec<Entity>)>, Value), (..., ...)>`
+note: required by a bound in `run_system_once`
+   --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_ecs-0.20.1/src/system/system.rs:335:12
+    |
+333 |     fn run_system_once<T, Out, Marker>(self, system: T) -> Result<Out, RunSystemError>
+    |        --------------- required by a bound in this associated function
+334 |     where
+335 |         T: IntoSystem<(), Out, Marker>,
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `RunSystemOnce::run_system_once`
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c.long-type-11030032930061037699.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0525`.
+error: could not compile `road-dash` (lib test) due to 1 previous error

@@ -1,0 +1,312 @@
+{
+  "started_utc": "2026-12-10T22:46:34.534984+00:00",
+  "frozen_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json",
+    "bytes": 714,
+    "sha256": "a3d26cc05449813451ec682837b30e990952333a653f25713a83b6ed68060ed6"
+  },
+  "runner": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-ai-production-attribution-private/run_shared_scan_pair.py",
+    "bytes": 15899,
+    "sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+  },
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+  "predeclared_order": [
+    "shared-on",
+    "shared-off"
+  ],
+  "common_overrides": {
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_FIXED_EXECUTOR": "single",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_AI_ORDERED_SEARCH": "1",
+    "ROADDASH_AI_STATIC_CACHE": "1",
+    "ROADDASH_AI_POSITION_CACHE": "0",
+    "ROADDASH_AI_BLOCKED_CACHE": "1",
+    "ROADDASH_AI_REPLAN_HZ": "10",
+    "ROADDASH_AI_SURVEY_START_TICK": "1800"
+  },
+  "per_case_outer_seconds": 300,
+  "runs": [
+    {
+      "shared_scan": true,
+      "label": "dec10-source08-shared01-shared-on",
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-on",
+      "before": {
+        "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+        "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+        "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--case",
+        "race",
+        "--track",
+        "hills",
+        "--route",
+        "0",
+        "--authority-ticks",
+        "1200",
+        "--frames",
+        "36000",
+        "--label",
+        "dec10-source08-shared01-shared-on"
+      ],
+      "overrides": {
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_FIXED_EXECUTOR": "single",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_AI_ORDERED_SEARCH": "1",
+        "ROADDASH_AI_STATIC_CACHE": "1",
+        "ROADDASH_AI_POSITION_CACHE": "0",
+        "ROADDASH_AI_BLOCKED_CACHE": "1",
+        "ROADDASH_AI_REPLAN_HZ": "10",
+        "ROADDASH_AI_SURVEY_START_TICK": "1800",
+        "ROADDASH_AI_SHARED_SCAN": "1"
+      },
+      "owned_session_pgid": 220082,
+      "validator_exit": 0,
+      "elapsed_wall_seconds_functional_only": 145.16774746699957,
+      "after": {
+        "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+        "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+        "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+      },
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-on/receipt.json",
+          "bytes": 933,
+          "sha256": "6877305f236de0ef3e43d467e99e5b687b65689bcbcca67b8256c5b8cc5b3bcd"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-on/native.txt",
+          "bytes": 540,
+          "sha256": "36321ad82171e52d123d42269b1638c8d3ab299fbb10236f85ced2aea2009cf4"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-on/screenshots/racer-ai.json",
+          "bytes": 296846,
+          "sha256": "930ca624bf8a8156d9448156fb34f1515dcc05290d7cb71e3d41e626cf52458b"
+        }
+      ],
+      "provenance": {
+        "authority_start": {
+          "actual_setup_tick": 1800,
+          "failure": null,
+          "last_checked_tick": 1800,
+          "requested": "1800",
+          "requested_tick": 1800
+        },
+        "first_racing_tick": 1981,
+        "first_racing_tick_mod6": 1,
+        "ai_launch_configuration": {
+          "blocked_cache": true,
+          "forecast_cache": false,
+          "ordered_search": true,
+          "ordered_search_override": true,
+          "replan_period_ticks": 6,
+          "shared_scan": true,
+          "static_cache": true
+        }
+      },
+      "covered_fields": [
+        "race: elapsed,countdown,phase,place,takedowns,arrested",
+        "racer(id): route,progress,lane,speed,health,nitro,crashed,immunity,attack,attack_side,kicking,lean,finished,finished_on_foot,hop_height,hop_velocity,impact_cooldown,side_velocity,fight_stamina,attack_serial,drive_intent,motion_velocity,motion_angular_velocity,gates",
+        "racer recovery: stage,elapsed,rescues,rescue_penalty_total,walk_distance,walk_velocity,walk_goal,walk_path",
+        "racer root and recovery parts(array index),wreck,runner: authoritative local Transform,Velocity,presence of Collider/ColliderDisabled",
+        "traffic(TrafficId): route,progress,lane,speed,authoritative root Transform,Velocity,Collider/ColliderDisabled",
+        "bike: position,velocity,impact_velocity,yaw,lean,raw_steer,slip,slip_angle,yaw_rate,grounded,suspension,rpm,gear,damage,was_riding,intent"
+      ],
+      "exclusions": "Not full state: excludes solver/manifolds/warm-start, RNG, hidden AI/perception/pass/escape memories, NPC/police/animal bodies, heavy-traffic trailers, inventory/strike internals, recovery watch/landing/deferred internals, event payloads, rendering/GPU. Absolute clock/authority epoch and sequence are metadata only. Same frozen binary only; no cross-platform determinism claim.",
+      "observed_work_aggregate": {
+        "drive_ms": 4812.0329289999945,
+        "forecast_cache_hits": 0,
+        "forecast_samples": 748854,
+        "immediate_replans": 677,
+        "plan_reuses": 13257,
+        "plan_searches": 4743,
+        "preliminary_searches": 4743,
+        "shared_clear_segments": 89236,
+        "shared_scan_ms": 174.26181500000027,
+        "shared_scans": 1200,
+        "static_blocked_cache_hits": 0,
+        "static_cache_hits": 6846,
+        "static_casts": 656445,
+        "static_ms": 3758.196817,
+        "static_requests": 34978
+      },
+      "work_observed_ticks": 1200,
+      "static_cast_count_sum": 656445
+    },
+    {
+      "shared_scan": false,
+      "label": "dec10-source08-shared01-shared-off",
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-off",
+      "before": {
+        "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+        "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+        "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target/release/road-dash",
+        "--case",
+        "race",
+        "--track",
+        "hills",
+        "--route",
+        "0",
+        "--authority-ticks",
+        "1200",
+        "--frames",
+        "36000",
+        "--label",
+        "dec10-source08-shared01-shared-off"
+      ],
+      "overrides": {
+        "ROADDASH_QUALITY": "high",
+        "ROADDASH_FIXED_EXECUTOR": "single",
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_AI_ORDERED_SEARCH": "1",
+        "ROADDASH_AI_STATIC_CACHE": "1",
+        "ROADDASH_AI_POSITION_CACHE": "0",
+        "ROADDASH_AI_BLOCKED_CACHE": "1",
+        "ROADDASH_AI_REPLAN_HZ": "10",
+        "ROADDASH_AI_SURVEY_START_TICK": "1800",
+        "ROADDASH_AI_SHARED_SCAN": "0"
+      },
+      "owned_session_pgid": 227588,
+      "validator_exit": 0,
+      "elapsed_wall_seconds_functional_only": 79.05238957700203,
+      "after": {
+        "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+        "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+        "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+      },
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-off/receipt.json",
+          "bytes": 932,
+          "sha256": "c99b212eea68edcbf1202754ffa45ed531e80f83e28810cfe3d28b0fef673aed"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-off/native.txt",
+          "bytes": 541,
+          "sha256": "dd04c3877e72f093f6074325414061fe23110baef95fc1adc7b89476a633e8a9"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/issue26-racer-ai/dec10-source08-shared01-shared-off/screenshots/racer-ai.json",
+          "bytes": 296831,
+          "sha256": "61e4131638b6f6454ce6c11e72ae9cf6ab27f0bea86d3f3ffb8895e443957be7"
+        }
+      ],
+      "provenance": {
+        "authority_start": {
+          "actual_setup_tick": 1800,
+          "failure": null,
+          "last_checked_tick": 1800,
+          "requested": "1800",
+          "requested_tick": 1800
+        },
+        "first_racing_tick": 1981,
+        "first_racing_tick_mod6": 1,
+        "ai_launch_configuration": {
+          "blocked_cache": true,
+          "forecast_cache": false,
+          "ordered_search": true,
+          "ordered_search_override": true,
+          "replan_period_ticks": 6,
+          "shared_scan": false,
+          "static_cache": true
+        }
+      },
+      "covered_fields": [
+        "race: elapsed,countdown,phase,place,takedowns,arrested",
+        "racer(id): route,progress,lane,speed,health,nitro,crashed,immunity,attack,attack_side,kicking,lean,finished,finished_on_foot,hop_height,hop_velocity,impact_cooldown,side_velocity,fight_stamina,attack_serial,drive_intent,motion_velocity,motion_angular_velocity,gates",
+        "racer recovery: stage,elapsed,rescues,rescue_penalty_total,walk_distance,walk_velocity,walk_goal,walk_path",
+        "racer root and recovery parts(array index),wreck,runner: authoritative local Transform,Velocity,presence of Collider/ColliderDisabled",
+        "traffic(TrafficId): route,progress,lane,speed,authoritative root Transform,Velocity,Collider/ColliderDisabled",
+        "bike: position,velocity,impact_velocity,yaw,lean,raw_steer,slip,slip_angle,yaw_rate,grounded,suspension,rpm,gear,damage,was_riding,intent"
+      ],
+      "exclusions": "Not full state: excludes solver/manifolds/warm-start, RNG, hidden AI/perception/pass/escape memories, NPC/police/animal bodies, heavy-traffic trailers, inventory/strike internals, recovery watch/landing/deferred internals, event payloads, rendering/GPU. Absolute clock/authority epoch and sequence are metadata only. Same frozen binary only; no cross-platform determinism claim.",
+      "observed_work_aggregate": {
+        "drive_ms": 3042.5415179999986,
+        "forecast_cache_hits": 0,
+        "forecast_samples": 748854,
+        "immediate_replans": 677,
+        "plan_reuses": 13257,
+        "plan_searches": 4743,
+        "preliminary_searches": 4743,
+        "shared_clear_segments": 0,
+        "shared_scan_ms": 0.0,
+        "shared_scans": 0,
+        "static_blocked_cache_hits": 0,
+        "static_cache_hits": 6846,
+        "static_casts": 745681,
+        "static_ms": 2293.587255000002,
+        "static_requests": 34978
+      },
+      "work_observed_ticks": 1200,
+      "static_cast_count_sum": 745681
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "first_mismatch": null,
+  "scope": "Same frozen Linux binary; all indexed listed-field hashes/record counts only.",
+  "limits": "Not full state, FPS, isolated performance, human approval or cross-platform determinism. Prior unmatched-phase receipts remain unchanged.",
+  "initial_fence": {
+    "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+    "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+    "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+  },
+  "indexed_mismatches": 0,
+  "compared_ticks": 1200,
+  "final_fence": {
+    "source_manifest_sha256": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+    "binary_sha256": "bf2fc80f020a79b87e22712abb9d0b447b3ed10480089a21fb31e4f62f3576b8",
+    "driver_sha256": "fe38fcd09d2e60ff622162820909333b58e266dee8ac9425c82c27ab997d2ae6"
+  },
+  "finished_utc": "2026-12-10T22:50:20.978341+00:00",
+  "shared_scan_work": {
+    "on": {
+      "drive_ms": 4812.0329289999945,
+      "forecast_cache_hits": 0,
+      "forecast_samples": 748854,
+      "immediate_replans": 677,
+      "plan_reuses": 13257,
+      "plan_searches": 4743,
+      "preliminary_searches": 4743,
+      "shared_clear_segments": 89236,
+      "shared_scan_ms": 174.26181500000027,
+      "shared_scans": 1200,
+      "static_blocked_cache_hits": 0,
+      "static_cache_hits": 6846,
+      "static_casts": 656445,
+      "static_ms": 3758.196817,
+      "static_requests": 34978
+    },
+    "off": {
+      "drive_ms": 3042.5415179999986,
+      "forecast_cache_hits": 0,
+      "forecast_samples": 748854,
+      "immediate_replans": 677,
+      "plan_reuses": 13257,
+      "plan_searches": 4743,
+      "preliminary_searches": 4743,
+      "shared_clear_segments": 0,
+      "shared_scan_ms": 0.0,
+      "shared_scans": 0,
+      "static_blocked_cache_hits": 0,
+      "static_cache_hits": 6846,
+      "static_casts": 745681,
+      "static_ms": 2293.587255000002,
+      "static_requests": 34978
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "case": {
+    "key": "inspect-metro",
+    "track": "metro",
+    "flags": [
+      "--inspect-world"
+    ],
+    "timeout": 60
+  },
+  "before": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-0e41463a/road-dash",
+    "--inspect-world",
+    "--output",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/inspect.json"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "metro",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/performance"
+  },
+  "started_utc": "2026-12-04T05:34:17.425066+00:00",
+  "owned_group": 3065224,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "buildings": 19108,
+      "logical_length": 12000.0,
+      "routes": 2,
+      "source_layout_sha256": "36ad931648350ba814849f266f67e6a1d6c4025dcb75e6ee1afe246ed23683f2",
+      "surfaces": 36619
+    },
+    "validated_pngs": []
+  },
+  "passed": true,
+  "wall_seconds": 0.11428805696778,
+  "after": {
+    "source_manifest_sha256": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+    "binary_sha256": "30c537f68109fdb7b870c7921e82a607bdff80d62d935d4369e439498f893234"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inspect.json": {
+      "bytes": 183,
+      "sha256": "188b1902d9d19b393a40f82ab4d55a41c724cd290fbd022ecaf627c8b3c32990"
+    }
+  }
+}

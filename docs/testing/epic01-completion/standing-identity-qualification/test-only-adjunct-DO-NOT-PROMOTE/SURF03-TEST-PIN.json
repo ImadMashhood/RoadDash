@@ -1,0 +1,11 @@
+{
+  "status": "parent-approved PRIVATE testonly extra beforequalificationfence",
+  "snippet_sha256": "e8044bba1fe39900e928bf7f5510a6aa5032313b740c5ad403433d89481e91c0",
+  "source": "/tmp/epic01-surf03-steep-reverse/steep_reverse_test.rs",
+  "base_sha256": "778aa6a800320f4180ad9507ffcf0a9c9b3f722a53c17fc4ee08f3d4feef43da",
+  "target": "src/vehicle_tests.rs",
+  "test": "parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters",
+  "runtime_changes": false,
+  "amended_snippet_sha256": "524d870013b8cb96454d3ad6a438de7143c3dc170bbfd0f0687b3a00e9ef7425",
+  "approved_repair": "drop(Mut)\u2192lexical borrow scope only; assertions unchanged"
+}

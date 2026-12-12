@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "label": "one-tick",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/candidate04-test-binary",
+        "--exact",
+        "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 13.788567781448364,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/one-tick-once.txt",
+      "log_sha256": "d2b46de525f47af185db02b3971e20eb62111412b860c93b542dd3c3759c327d",
+      "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/staged-once/assisted-full-shape-one-tick.json",
+      "receipt_sha256": "a03f47a76200b627e18b27995966ff7014601a78af9c1edd77033f891afd6a61",
+      "binary_sha256_before_after": true
+    },
+    {
+      "label": "assisted360",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/candidate04-test-binary",
+        "--exact",
+        "vehicle::tests::surf03_stage_a_assisted_same_10740",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 101,
+      "seconds": 23.95459294319153,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/assisted360-once.txt",
+      "log_sha256": "060e7d6e0f0c5874da71c793b58826a704e688e8f1869ba140280085caaab738",
+      "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-private/staged-once/assisted.json",
+      "receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+      "binary_sha256_before_after": true
+    }
+  ],
+  "unrun": [
+    "dynamic360"
+  ],
+  "fail_fast": true
+}

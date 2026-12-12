@@ -1,0 +1,50 @@
+{
+  "state": "EXECUTION_REQUESTED",
+  "scope": "ONE old Hills functional diagnostic ONLY; no G/Metro/performance launch",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v3-api1/road-dash",
+    "--hills-revision-survey"
+  ],
+  "runner_api": "unchanged run_pair.run_case(receipt,run,hills,preflight,600,preferences)",
+  "original_requested_setup_tick": 1800,
+  "timeout_seconds": 600,
+  "original_expected_captures": 17,
+  "preferences_sha256": "b26f7ac12e2ac402e425672d3054537601c0b84a800e4962e89114cdad7e6467",
+  "overrides": {
+    "RUST_LOG": "warn",
+    "NO_COLOR": "1",
+    "BEVY_ASSET_ROOT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v3-api1",
+    "ROADDASH_ENGINE_PAIR": "1",
+    "ROADDASH_ENGINE_PAIR_START_TICK": "1800",
+    "ROADDASH_ENGINE_PAIR_OUT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-fresh-native-preflight/old-hills-diagnostic-attempt01/probe",
+    "ROADDASH_GPU_PROFILE": "1",
+    "ROADDASH_LOAD_PROFILE": "1",
+    "ROADDASH_RAW_FRAMES": "1",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_FIXED_EXECUTOR": "single",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_HILLS_FIXED_BODIES": "0",
+    "ROADDASH_HILLS_CLOUDS": "1",
+    "ROADDASH_HILLS_DELIVERY": "0",
+    "ROADDASH_HILLS_PERF": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-fresh-native-preflight/old-hills-diagnostic-attempt01/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-fresh-native-preflight/old-hills-diagnostic-attempt01/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/v3-fresh-native-preflight/old-hills-diagnostic-attempt01/performance",
+    "ROADDASH_ENGINE_PAIR_DIAGNOSTICS": "1"
+  },
+  "before": {
+    "source_manifest_sha256": "ec003d1509938185624c7eb3b0d4d54de467569a36e098892076dfa70d9030d7",
+    "binary_sha256": "7681be861fc0e6597676adbb896b5366a48b315cf4c15a5610f8fa2bf6c69d0b",
+    "tracked_full_tree_files": 4670
+  },
+  "seal_sha256": "e8d36310cd7f2f89792f175e78c71bd60d79636d5b4bb2c44a16b48a688df290",
+  "single_coordinator_sha256": "f6d1f608a6ac4dc2cc72f57705251ba19772724b627018cb6d7de21fcb9c0125",
+  "normal_preferences_loading_required": true,
+  "actual_no_vsync_must_be_observed_in_original_receipt": true,
+  "quiet_performance_claim": false,
+  "new_native_or_build_started": false
+}

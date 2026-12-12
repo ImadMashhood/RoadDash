@@ -1,0 +1,137 @@
+{
+  "reviewer": "recovery agent via actual full-resolution view_image, all8 PNGs",
+  "images": [
+    {
+      "case": "identity-baseline",
+      "image": {
+        "file": "identity-baseline/images/00-pre-contact.png",
+        "sha256": "9326fa1c9240c6851c2b0b3a154e953668122fc98d4e335275b45c23132ef7d0",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "pre-contact",
+        "request_tick": 144,
+        "ack_tick": 146
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Coherent original standing horse with seated cowboy; player approaches. No pixel-byte equivalence to a different run is inferred."
+    },
+    {
+      "case": "identity-baseline",
+      "image": {
+        "file": "identity-baseline/images/01-separated-physical-bodies.png",
+        "sha256": "247640ef89c33727d7374da3f10d4fa1db1b3cfacc5ba702df144fa28bac9756",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "separated-physical-bodies",
+        "request_tick": 159,
+        "ack_tick": 161
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Horse visible in this first capture, unlike old blank image. Early pose is still upright/overlapping with humans/bike; stage label alone is not proof of completed falling/separation."
+    },
+    {
+      "case": "identity-baseline",
+      "image": {
+        "file": "identity-baseline/images/02-rider-recovered.png",
+        "sha256": "fc4ca204e3a6dabe5c929eb063847106bc46106cfb37280b9c60af659ca876f1",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "rider-recovered",
+        "request_tick": 449,
+        "ack_tick": 451
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Horse head/neck/torso/saddle/limbs readable, with a distinct fallen cowboy on ground and remounted player. Extreme posed silhouette is stylized; this is not universal deformation/art approval."
+    },
+    {
+      "case": "identity-baseline",
+      "image": {
+        "file": "identity-baseline/images/03-natural-animal-restoration.png",
+        "sha256": "5dcccf3ab14b0209012993031c9089e0890386b4d1c28887f1b55912e0634589",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "natural-animal-restoration",
+        "request_tick": 1240,
+        "ack_tick": 1242
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Original coherent standing horse/cowboy appears restored; player is riding nearby. Physics/lifecycle provenance is separately in raw report."
+    },
+    {
+      "case": "identity-default",
+      "image": {
+        "file": "identity-default/images/00-pre-contact.png",
+        "sha256": "b64072b13cc27f377dde235c8c6b4d298cc21f3b69be71aa8c8e2cc2c3014278",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "pre-contact",
+        "request_tick": 160,
+        "ack_tick": 162
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Coherent original standing horse with seated cowboy; player approaches. No pixel-byte equivalence to a different run is inferred."
+    },
+    {
+      "case": "identity-default",
+      "image": {
+        "file": "identity-default/images/01-separated-physical-bodies.png",
+        "sha256": "01de9ef44b02233f5ad7d6a92502dcd1c9387df70a2c1fe3362be0a63800755d",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "separated-physical-bodies",
+        "request_tick": 175,
+        "ack_tick": 177
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Horse visible in this first capture, unlike old blank image. Early pose is still upright/overlapping with humans/bike; stage label alone is not proof of completed falling/separation."
+    },
+    {
+      "case": "identity-default",
+      "image": {
+        "file": "identity-default/images/02-rider-recovered.png",
+        "sha256": "9641fb2c819ff0209c004d5e72f85320c8c6445a813d2e409719e374fffff01f",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "rider-recovered",
+        "request_tick": 405,
+        "ack_tick": 407
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Horse head/neck/torso/saddle/limbs readable, with a distinct fallen cowboy on ground and remounted player. Extreme posed silhouette is stylized; this is not universal deformation/art approval."
+    },
+    {
+      "case": "identity-default",
+      "image": {
+        "file": "identity-default/images/03-natural-animal-restoration.png",
+        "sha256": "2ad383191ab4fef500835e1191f13d1c4ff8135003b2e28c7ca372630db67c69",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "label": "natural-animal-restoration",
+        "request_tick": 1256,
+        "ack_tick": 1258
+      },
+      "actual_full_resolution_review": true,
+      "observation": "Original coherent standing horse/cowboy appears restored; player is riding nearby. Physics/lifecycle provenance is separately in raw report."
+    }
+  ],
+  "human_art_approval": false,
+  "full16_claim": false,
+  "requirement_closures": [],
+  "scope": "Technical static-frame review, not continuous motion/pose certificate or GPU completion instrumentation."
+}

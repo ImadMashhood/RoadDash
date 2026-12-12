@@ -171,6 +171,24 @@ impl PavementHeights {
             .max_by(f32::total_cmp)
     }
 }
+/// Immutable support from this generated scene's actual road/sidewalk triangle
+/// batches. Clones share the same index; sampling has no allocation. Regeneration
+/// replaces the resource and releases the old Arc after its last owner drops.
+#[derive(Resource, Clone)]
+pub struct PavementSupport {
+    heights: std::sync::Arc<PavementHeights>,
+    hills: bool,
+}
+impl PavementSupport {
+    pub(crate) fn height(&self, point: Vec2) -> Option<f32> {
+        if self.hills {
+            self.heights.height(point)
+        } else {
+            None
+        }
+    }
+}
+
 /// Collision batches are keyed by gameplay semantics, independently of render
 /// materials. Keep every triangle and its winding; do not weld or simplify.
 #[derive(Default)]
@@ -289,6 +307,23 @@ pub fn spawn(
     m: &Metropolis,
     track: &Track,
 ) -> Census {
+    spawn_with_support(
+        commands, meshes, materials, images, facades, grass, m, track,
+    )
+    .0
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn spawn_with_support(
+    commands: &mut Commands,
+    meshes: &mut Assets<Mesh>,
+    materials: &mut Assets<StandardMaterial>,
+    images: &mut Assets<Image>,
+    facades: &mut Assets<super::material::FacadeMaterial>,
+    grass: &mut Assets<grass_material::GrassMaterial>,
+    m: &Metropolis,
+    track: &Track,
+) -> (Census, PavementSupport) {
     let _load_span = crate::diagnostics::loading::Span::new("metro_geometry");
     let mut stage = crate::diagnostics::loading::Span::new("metro_materials");
     let (mut mats, facade) = textures(images, materials, facades);
@@ -651,6 +686,9 @@ pub fn spawn(
         source_layout_sha256: m.source_layout_sha256.clone(),
         ..default()
     };
+    // Read the final batches consumed below by both rendering and collision;
+    // do not reconstruct analytic height at a point between authored vertices.
+    let mut walking_heights = PavementHeights::default();
     let mut collision_batches: BTreeMap<(i32, i32, usize), CollisionBatch> = BTreeMap::new();
     for ((x, z, mat), mut batch) in batches {
         batch.surface_uvs(mat);
@@ -659,6 +697,15 @@ pub fn spawn(
             continue;
         }
         let origin = Vec3::new(x as f32 * 256., 0., z as f32 * 256.);
+        if track.is_hills() && (mat == 25 || mat == 26) {
+            for triangle in &batch.ix {
+                walking_heights.add(triangle.map(|i| {
+                    // Same local-origin subtraction and world transform as the
+                    // generated render mesh and resident collision triangles.
+                    (Vec3::from_array(batch.p[i as usize]) - origin) + origin
+                }));
+            }
+        }
         census.render_triangles += batch.ix.len();
         census.chunks += 1;
         let mut entity = commands.spawn((
@@ -687,6 +734,11 @@ pub fn spawn(
             census.collision_triangles += batch.ix.len();
         }
     }
+    let walking_support = PavementSupport {
+        heights: std::sync::Arc::new(walking_heights),
+        hills: track.is_hills(),
+    };
+    commands.insert_resource(walking_support.clone());
     census.static_collision_batches = collision_batches.len();
     drop(stage);
     stage = crate::diagnostics::loading::Span::new("metro_collision");
@@ -733,7 +785,7 @@ pub fn spawn(
         landscape::spawn(commands, meshes, grass, track, &mut census, &mats[27]);
     }
     drop(stage);
-    census
+    (census, walking_support)
 }
 
 #[cfg(test)]
@@ -1254,6 +1306,49 @@ mod tests {
             );
         }
     }
+    fn rotation_difference_radians(a: Quat, b: Quat) -> f32 {
+        assert!(
+            a.is_finite() && b.is_finite(),
+            "parity rotations must be finite"
+        );
+        for q in [a, b] {
+            assert!(
+                (q.length_squared() - 1.).abs() < 1e-4,
+                "parity rotations must remain unit length"
+            );
+        }
+        // acos(dot(a,b)) amplifies tiny unit-length drift into a false angle
+        // even when a == b. The relative quaternion's atan2 is scale-invariant
+        // while retaining the real angular difference near zero.
+        let relative = a.inverse() * b;
+        2. * Vec3::new(relative.x, relative.y, relative.z)
+            .length()
+            .atan2(relative.w.abs())
+    }
+    #[test]
+    fn static_parity_angle_rejects_real_rotation_but_not_unit_roundoff() {
+        let q = Quat::from_rotation_y(0.4);
+        let drift = Quat::from_xyzw(
+            q.x * 1.0000001,
+            q.y * 1.0000001,
+            q.z * 1.0000001,
+            q.w * 1.0000001,
+        );
+        assert!(rotation_difference_radians(drift, drift) < 1e-6);
+        assert!(rotation_difference_radians(drift, -drift) < 1e-6);
+        let rotated = drift * Quat::from_rotation_z(0.01);
+        let difference = rotation_difference_radians(drift, rotated);
+        assert!((difference - 0.01).abs() < 1e-6);
+        assert!(
+            difference > 0.001,
+            "the existing parity threshold must still reject real drift"
+        );
+    }
+    #[test]
+    #[should_panic(expected = "unit length")]
+    fn static_parity_angle_does_not_hide_invalid_norms() {
+        rotation_difference_radians(Quat::IDENTITY, Quat::from_xyzw(0., 0., 0., 0.5));
+    }
     fn static_contact_trace(explicit_bodies: bool) -> (Vec<(Transform, Velocity)>, usize) {
         let mut app = App::new();
         app.add_plugins((
@@ -1383,6 +1478,17 @@ mod tests {
         let (control, with_fixed) = static_contact_trace(true);
         let (optimized, without_fixed) = static_contact_trace(false);
         assert_eq!((with_fixed, without_fixed), (3, 1));
+        let identical_rotations = control
+            .iter()
+            .zip(&optimized)
+            .filter(|((a, _), (b, _))| {
+                a.rotation.to_array().map(f32::to_bits) == b.rotation.to_array().map(f32::to_bits)
+            })
+            .count();
+        println!(
+            "STATIC_PARITY bit-identical rotations={identical_rotations}/{}",
+            control.len()
+        );
         let mut max_translation_m = 0.0_f32;
         let mut max_rotation_rad = 0.0_f32;
         let mut max_linear_mps = 0.0_f32;
@@ -1390,7 +1496,7 @@ mod tests {
         for ((a, av), (b, bv)) in control.iter().zip(optimized) {
             max_translation_m = max_translation_m.max(a.translation.distance(b.translation));
             max_rotation_rad =
-                max_rotation_rad.max(2.0 * a.rotation.dot(b.rotation).abs().clamp(0.0, 1.0).acos());
+                max_rotation_rad.max(rotation_difference_radians(a.rotation, b.rotation));
             max_linear_mps = max_linear_mps.max(av.linear.distance(bv.linear));
             max_angular_radps = max_angular_radps.max(av.angular.distance(bv.angular));
         }

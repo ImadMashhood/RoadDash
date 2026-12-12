@@ -1,0 +1,15 @@
+# Actual native hoof observation candidate — ADR263
+
+Source integrated; **Cargo tests and native measurement unrun for this extension**. Root owns coordinated checks. No checklist closure or reinterpretation of older successful/failed runs.
+
+The existing FixedPostUpdate observer now measures the actual current root→upper→lower local Transform graph, after production fixed gameplay/physics writeback. It composes the same parent-first affine as rendering without using stale render GlobalTransform or a fresh leg_bind forecast. Original local scale is checked directly, avoiding affine decomposition roundoff.
+
+Four actual procedural lower Mesh3d CPU triangle sets must match the production stored foot triangles bitwise. Mesh/node/role identities are retained once; original transforms, asset availability and identity are checked on samples. Independent asset-event cursors run in fixed and Last/render schedules, covering zero-fixed-tick frames. Mutation/removal invalidates an open stage; a later mutation does not rewrite a previously closed historical stage. Skinning or an unsupported material/scale/graph is rejected rather than approximated.
+
+The existing immutable Ground index/kernel evaluates each current triangle. Raw output records maximum signed floorY−renderY, supporting source entity/id/original triangle and buffer hash, worst current mesh triangle, actual local graph and query counts. A positive deficit or missing/unsupported evidence remains an error. Source witness selection preserves f64::max bits even for signed-zero ties.
+
+The current views select6 mounted actors (indices5..10): three1500-sample crossings and three480-sample scenic views,5940 expected rows. MAX_ROWS8340 is a safe population-sized storage ceiling, not an observation count or coverage of all11 population members. Main JSON contains compact summaries/raw references; actual full mesh identities/triangles are archived separately. Original readiness, eight-frame settling, camera propagation, screenshot/window acknowledgement, foreign/nonfoot/contact gates and watchdogs remain unchanged. No actor/body/mesh/control writes, phase reset, hit injection or clearance exemption is added.
+
+`animated_hoof_acceptance` can be true only when original selected-scope completion and every expected sampled mesh record succeed. Its explicit scope is discrete native procedural geometry only: not continuous sinusoidal gait, the78.54s oval recurrence, solver contact, pixel classification, art/human feel or performance. Existing mounted/herd contact approval stays false. Current1f80 mount5 success has its original five PNGs/1500-cycle/readiness facts, but contains none of this new measurement.
+
+Added negative controls (unrun): live-graph mutation/original-scale rejection; bitwise mesh vertex/topology identity; mesh modification on a zero-fixed render frame; original-scope acceptance guard; selected signed-zero witness bits. No cow four-beat or CPU skinning proof is attempted. Observer overhead/counts are not FPS measurements.

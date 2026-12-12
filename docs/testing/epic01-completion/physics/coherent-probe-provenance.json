@@ -1,0 +1,32 @@
+{
+  "status": "rejected experimental candidate; never integrated",
+  "base_package": {
+    "name": "rapier3d",
+    "version": "0.36.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+    "dependencies": [
+      "approx",
+      "arrayvec",
+      "bitflags 2.13.2",
+      "glamx",
+      "log",
+      "nalgebra",
+      "num-traits",
+      "parry3d",
+      "profiling",
+      "rayon",
+      "serde",
+      "simba",
+      "static_assertions",
+      "thiserror 2.0.21",
+      "wide"
+    ]
+  },
+  "scope": "Local Apache-2.0 Rapier0.36.1 source copy; only CCDsolver changed. Shared dynamic persistent island fraction, original desired poses, unchanged velocities/settings/CCDflags; excludes fixed and kinematic bodies. std::env switch is probe-only.",
+  "same_binary_control": "RR_CCD_COHERENT absent",
+  "candidate": "RR_CCD_COHERENT=1",
+  "fixture": "unchanged lab::measure across Drop/HingeStress/EjectionHigh/Wall, both rigs,900ticks",
+  "gate_result": "reject: default angular bounds and baseline angular limit behavior worsen; no new sleep regression claimed (both stock/candidate baseline high-ejection have 0 asleep at900ticks)",
+  "production_rapier_patch": false
+}

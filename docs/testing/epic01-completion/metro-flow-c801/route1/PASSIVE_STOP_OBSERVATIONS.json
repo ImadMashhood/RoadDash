@@ -1,0 +1,1003 @@
+{
+  "detail_minimum_gap_fixed_ticks": 300,
+  "details": [
+    {
+      "actual_active_contacts_max4": [],
+      "actual_body_overlaps_max4": [],
+      "candidates": [
+        {
+          "direct_sweep_blocker": null,
+          "endpoint_blockers_max4": [],
+          "goal": [
+            373.7659912109375,
+            4492.5205078125
+          ],
+          "index": 0,
+          "observer_route_sweep_calls": 1,
+          "route_available": true,
+          "route_first8": [
+            [
+              373.7659912109375,
+              4492.5205078125
+            ]
+          ],
+          "route_points": 1
+        },
+        {
+          "direct_sweep_blocker": {
+            "entity": [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ],
+            "toi": 21.480915069580078
+          },
+          "endpoint_blockers_max4": [
+            [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ]
+          ],
+          "goal": [
+            379.5208435058594,
+            4493.70556640625
+          ],
+          "index": 1,
+          "observer_route_sweep_calls": 1054,
+          "route_available": false,
+          "route_first8": null,
+          "route_points": null
+        },
+        {
+          "direct_sweep_blocker": {
+            "entity": [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ],
+            "toi": 23.990148544311523
+          },
+          "endpoint_blockers_max4": [
+            [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ]
+          ],
+          "goal": [
+            363.7518005371094,
+            4490.4580078125
+          ],
+          "index": 2,
+          "observer_route_sweep_calls": 1076,
+          "route_available": false,
+          "route_first8": null,
+          "route_points": null
+        }
+      ],
+      "id": 7,
+      "semantics": "postphysics passive re-evaluation, default production escape filter including sensors; body overlap probe excludes sensors. Never fed to planner; not a predrive decision receipt.",
+      "tick": 11978
+    },
+    {
+      "actual_active_contacts_max4": [],
+      "actual_body_overlaps_max4": [],
+      "candidates": [
+        {
+          "direct_sweep_blocker": {
+            "entity": [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ],
+            "toi": 10.545204162597656
+          },
+          "endpoint_blockers_max4": [
+            [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ]
+          ],
+          "goal": [
+            374.5682373046875,
+            4517.35546875
+          ],
+          "index": 0,
+          "observer_route_sweep_calls": 1123,
+          "route_available": false,
+          "route_first8": null,
+          "route_points": null
+        },
+        {
+          "direct_sweep_blocker": {
+            "entity": [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ],
+            "toi": 10.757548332214355
+          },
+          "endpoint_blockers_max4": [
+            [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ]
+          ],
+          "goal": [
+            374.01788330078125,
+            4517.23486328125
+          ],
+          "index": 1,
+          "observer_route_sweep_calls": 1123,
+          "route_available": false,
+          "route_first8": null,
+          "route_points": null
+        },
+        {
+          "direct_sweep_blocker": {
+            "entity": [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ],
+            "toi": 19.040525436401367
+          },
+          "endpoint_blockers_max4": [
+            [
+              {
+                "backend": null,
+                "backend_world_aabb": "Aabb { mins: Vec3(253.55365, 49.625244, 4344.506), maxs: Vec3(520.8294, 134.93741, 4618.6787) }",
+                "ecs_rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "ecs_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "entity": "5457v0",
+                "global_translation": [
+                  256.0,
+                  0.0,
+                  4352.0
+                ],
+                "is_sensor": false,
+                "name": "Metro solid 1 17 / role 0",
+                "owned_by": null,
+                "shape_local_bounds": [
+                  [
+                    -2.4463348388671875,
+                    49.625244140625,
+                    -7.494140625
+                  ],
+                  [
+                    264.82940673828125,
+                    134.93740844726562,
+                    266.6787109375
+                  ]
+                ],
+                "shape_type": "TriMesh",
+                "traffic": null,
+                "traffic_id": null,
+                "world_ground": false
+              }
+            ]
+          ],
+          "goal": [
+            358.29339599609375,
+            4513.77783203125
+          ],
+          "index": 2,
+          "observer_route_sweep_calls": 1131,
+          "route_available": false,
+          "route_first8": null,
+          "route_points": null
+        }
+      ],
+      "id": 7,
+      "semantics": "postphysics passive re-evaluation, default production escape filter including sensors; body overlap probe excludes sensors. Never fed to planner; not a predrive decision receipt.",
+      "tick": 12643
+    }
+  ],
+  "details_by_racer": {
+    "7": 2
+  },
+  "first_sample": "first qualifying postphysics fixed tick",
+  "geometry": "same ball1.1, terrain+0.85, ahead22/corridor-bound candidates clamped65; default escape filter includes sensors, excludes owner and owned rig/ground using production predicates; bound to wrapper source-file hash manifest",
+  "limits": "Postphysics observation only. No trace_ai activation, policy/control/state mutation or decision casts. Recomputed endpoint/search queries are not the original predrive decision. Debug memory capped4096 bytes; descriptions max8 ancestors/max4 blockers; route preview first8 points. Functional diagnosis, no performance or collider-causality claim from appearance.",
+  "maximum_details_per_racer": 3,
+  "maximum_samples_per_racer": 120,
+  "observer_query_counts": {
+    "body_overlaps": 2,
+    "direct_sweeps": 6,
+    "endpoint_overlaps": 6,
+    "route_sweeps": 5508
+  },
+  "production_sources": [
+    "src/game/driving.rs escape endpoint adapter",
+    "src/game.rs rival_escape_goal/ai_free_bounds",
+    "crates/rr_core/src/escape.rs route"
+  ],
+  "records": [
+    {
+      "ai_drive_reverse": false,
+      "backend": {
+        "angular_velocity": [
+          4.53795692010317e-05,
+          2.473220586662883e-11,
+          -0.00017487361037638038
+        ],
+        "body_forward_signed_speed": 43.618751525878906,
+        "body_type": "Dynamic",
+        "linear_velocity": [
+          -7.714993000030518,
+          -0.7085295915603638,
+          42.92627716064453
+        ],
+        "position": [
+          378.1253356933594,
+          52.684513092041016,
+          4470.93603515625
+        ],
+        "road_signed_speed": 43.61457824707031,
+        "rotation_xyzw": [
+          0.007503255270421505,
+          -0.09220611304044724,
+          -8.485360740451142e-05,
+          0.9957116842269897
+        ]
+      },
+      "bike": {
+        "applied_tire_force": [
+          -3143.26220703125,
+          83.21774291992188
+        ],
+        "grip_force": 4622.7109375,
+        "grounded": [
+          true,
+          true
+        ],
+        "slip": 0.0,
+        "slip_angle": -0.015535895712673664,
+        "surface_mu": 1.5,
+        "yaw_rate": -0.025868508964776993
+      },
+      "control": "VehicleIntent { throttle: false, brake: true, steer: -0.057207182, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "ecs_rotation_xyzw": [
+        0.007503255270421505,
+        -0.09220609813928604,
+        -8.485367288812995e-05,
+        0.9957116842269897
+      ],
+      "ecs_translation": [
+        378.1253356933594,
+        52.684513092041016,
+        4470.93603515625
+      ],
+      "escape_active": false,
+      "escape_goal": null,
+      "escape_heading": null,
+      "escape_memory_debug": "Memory { best_progress: Some(7869.4023), stalled: 0.0, retry: 0.0, blocked: 0.0, path: [], heading: None, oriented: State { owner: None, goal: None, departing: false }, reverse: false, backward: false }",
+      "escape_memory_debug_truncated": false,
+      "escape_reverse": false,
+      "filtered_lane": -2.808712959289551,
+      "first_qualifying_sample": true,
+      "health": 100.0,
+      "id": 7,
+      "lane": -2.0996177196502686,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.0879178047180176,
+        "speed": 0.0
+      },
+      "progress": 7870.13232421875,
+      "race_seconds": 193.9300994873047,
+      "recovery": "Riding",
+      "reported_motion": [
+        -7.714993000030518,
+        -0.7085295915603638,
+        42.92627716064453
+      ],
+      "route": 1,
+      "semantics": "passive FixedPostUpdate after authoritative fixed physics/readback; not predrive state or renderer pose",
+      "side_velocity": 0.0,
+      "speed": 43.61406326293945,
+      "static_guard_until": 168.4034881591797,
+      "steering_force": -0.05720718204975128,
+      "tick": 11978
+    },
+    {
+      "ai_drive_reverse": false,
+      "backend": {
+        "angular_velocity": [
+          0.000269612850388512,
+          2.7318877715565293e-10,
+          -0.00019772135419771075
+        ],
+        "body_forward_signed_speed": 37.54700469970703,
+        "body_type": "Dynamic",
+        "linear_velocity": [
+          -7.4526472091674805,
+          -0.5944885015487671,
+          36.795166015625
+        ],
+        "position": [
+          374.3055114746094,
+          52.3588752746582,
+          4490.84814453125
+        ],
+        "road_signed_speed": 37.546836853027344,
+        "rotation_xyzw": [
+          0.0073385173454880714,
+          -0.09983544796705246,
+          -9.85087244771421e-05,
+          0.9949769377708435
+        ]
+      },
+      "bike": {
+        "applied_tire_force": [
+          -3143.26220703125,
+          121.58372497558594
+        ],
+        "grip_force": 4615.5419921875,
+        "grounded": [
+          true,
+          true
+        ],
+        "slip": 0.0,
+        "slip_angle": -0.003415995044633746,
+        "surface_mu": 1.5,
+        "yaw_rate": -0.02384445071220398
+      },
+      "control": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "ecs_rotation_xyzw": [
+        0.007338517811149359,
+        -0.09983542561531067,
+        -9.850884089246392e-05,
+        0.9949768781661987
+      ],
+      "ecs_translation": [
+        374.3055114746094,
+        52.3588752746582,
+        4490.84814453125
+      ],
+      "escape_active": false,
+      "escape_goal": null,
+      "escape_heading": null,
+      "escape_memory_debug": "Memory { best_progress: Some(7886.5703), stalled: 0.083333336, retry: 0.0, blocked: 0.0, path: [], heading: None, oriented: State { owner: None, goal: None, departing: false }, reverse: false, backward: false }",
+      "escape_memory_debug_truncated": false,
+      "escape_reverse": false,
+      "filtered_lane": -2.276555061340332,
+      "first_qualifying_sample": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -2.2790658473968506,
+      "plan": {
+        "avoiding": true,
+        "lane": -2.276555061340332,
+        "speed": 0.0
+      },
+      "progress": 7890.3857421875,
+      "race_seconds": 194.4299774169922,
+      "recovery": "Riding",
+      "reported_motion": [
+        -7.4526472091674805,
+        -0.5944885015487671,
+        36.795166015625
+      ],
+      "route": 1,
+      "semantics": "passive FixedPostUpdate after authoritative fixed physics/readback; not predrive state or renderer pose",
+      "side_velocity": 0.0,
+      "speed": 37.542327880859375,
+      "static_guard_until": 168.4034881591797,
+      "steering_force": 0.0,
+      "tick": 12008
+    },
+    {
+      "ai_drive_reverse": false,
+      "backend": {
+        "angular_velocity": [
+          0.014278041198849678,
+          2.975674817662366e-07,
+          -0.0035914843901991844
+        ],
+        "body_forward_signed_speed": 1.918128691613674e-05,
+        "body_type": "Dynamic",
+        "linear_velocity": [
+          0.0,
+          -0.16346599161624908,
+          0.0
+        ],
+        "position": [
+          403.69598388671875,
+          52.35010528564453,
+          4500.96875
+        ],
+        "road_signed_speed": 0.0025642206892371178,
+        "rotation_xyzw": [
+          6.136518641142175e-05,
+          -0.10476747155189514,
+          -2.249652061436791e-05,
+          0.994496762752533
+        ]
+      },
+      "bike": {
+        "applied_tire_force": [
+          0.0,
+          0.0
+        ],
+        "grip_force": 0.0,
+        "grounded": [
+          true,
+          true
+        ],
+        "slip": 0.0,
+        "slip_angle": 0.0,
+        "surface_mu": 1.0199999809265137,
+        "yaw_rate": 0.002380210207775235
+      },
+      "control": "VehicleIntent { throttle: false, brake: true, steer: 0.030000001, nitro: false, throttle_amount: 1.0, brake_amount: 1.0 }",
+      "ecs_rotation_xyzw": [
+        6.136518641142175e-05,
+        -0.10476746410131454,
+        -2.249652061436791e-05,
+        0.994496762752533
+      ],
+      "ecs_translation": [
+        403.69598388671875,
+        52.35010528564453,
+        4500.96875
+      ],
+      "escape_active": false,
+      "escape_goal": null,
+      "escape_heading": null,
+      "escape_memory_debug": "Memory { best_progress: None, stalled: 0.0, retry: 0.0, blocked: 0.0, path: [], heading: None, oriented: State { owner: None, goal: None, departing: false }, reverse: false, backward: false }",
+      "escape_memory_debug_truncated": false,
+      "escape_reverse": false,
+      "filtered_lane": -2.3572773933410645,
+      "first_qualifying_sample": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -33.10691452026367,
+      "plan": {
+        "avoiding": true,
+        "lane": -8.048794746398926,
+        "speed": 0.0
+      },
+      "progress": 7894.18896484375,
+      "race_seconds": 205.01072692871094,
+      "recovery": "Riding",
+      "reported_motion": [
+        0.0,
+        -0.16346599161624908,
+        0.0
+      ],
+      "route": 1,
+      "semantics": "passive FixedPostUpdate after authoritative fixed physics/readback; not predrive state or renderer pose",
+      "side_velocity": 0.0,
+      "speed": 0.0,
+      "static_guard_until": 207.01072692871094,
+      "steering_force": 0.030000001192092896,
+      "tick": 12643
+    },
+    {
+      "ai_drive_reverse": false,
+      "backend": {
+        "angular_velocity": [
+          0.002471989719197154,
+          2.1287849705231565e-08,
+          -0.00032947311410680413
+        ],
+        "body_forward_signed_speed": 0.0026007904671132565,
+        "body_type": "Dynamic",
+        "linear_velocity": [
+          0.004712382331490517,
+          0.033474184572696686,
+          0.004144769161939621
+        ],
+        "position": [
+          403.69671630859375,
+          52.21907424926758,
+          4500.9609375
+        ],
+        "road_signed_speed": 0.002560250461101532,
+        "rotation_xyzw": [
+          0.007146045099943876,
+          -0.10436033457517624,
+          -0.00010020625632023439,
+          0.9945138692855835
+        ]
+      },
+      "bike": {
+        "applied_tire_force": [
+          -48.28496170043945,
+          6.747381210327148
+        ],
+        "grip_force": 3086.000732421875,
+        "grounded": [
+          true,
+          true
+        ],
+        "slip": 0.0,
+        "slip_angle": -0.010854032821953297,
+        "surface_mu": 1.0199999809265137,
+        "yaw_rate": 0.0005255250143818557
+      },
+      "control": "VehicleIntent { throttle: false, brake: true, steer: 0.85, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "ecs_rotation_xyzw": [
+        0.007146045565605164,
+        -0.10436028242111206,
+        -0.00010020664194598794,
+        0.9945139288902283
+      ],
+      "ecs_translation": [
+        403.69671630859375,
+        52.21907424926758,
+        4500.9609375
+      ],
+      "escape_active": false,
+      "escape_goal": null,
+      "escape_heading": null,
+      "escape_memory_debug": "Memory { best_progress: Some(7894.189), stalled: 0.5000002, retry: 0.0, blocked: 0.0, path: [], heading: None, oriented: State { owner: None, goal: None, departing: false }, reverse: false, backward: false }",
+      "escape_memory_debug_truncated": false,
+      "escape_reverse": false,
+      "filtered_lane": -4.17545747756958,
+      "first_qualifying_sample": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -33.10641098022461,
+      "plan": {
+        "avoiding": true,
+        "lane": -8.049104690551758,
+        "speed": 0.0
+      },
+      "progress": 7894.220703125,
+      "race_seconds": 205.51060485839844,
+      "recovery": "Riding",
+      "reported_motion": [
+        0.004712382331490517,
+        0.033474184572696686,
+        0.004144769161939621
+      ],
+      "route": 1,
+      "semantics": "passive FixedPostUpdate after authoritative fixed physics/readback; not predrive state or renderer pose",
+      "side_velocity": 0.0,
+      "speed": 0.006275799125432968,
+      "static_guard_until": 207.4939422607422,
+      "steering_force": 0.8500000238418579,
+      "tick": 12673
+    },
+    {
+      "ai_drive_reverse": false,
+      "backend": {
+        "angular_velocity": [
+          -5.460616421260056e-07,
+          -9.217852311527511e-14,
+          -4.009403255622601e-06
+        ],
+        "body_forward_signed_speed": 0.002548831282183528,
+        "body_type": "Dynamic",
+        "linear_velocity": [
+          0.005462032277137041,
+          -0.0006464889156632125,
+          0.0037554041482508183
+        ],
+        "position": [
+          403.6966857910156,
+          52.22149658203125,
+          4500.9609375
+        ],
+        "road_signed_speed": 0.002560183173045516,
+        "rotation_xyzw": [
+          0.007246219087392092,
+          -0.1043507307767868,
+          -0.00014123399159871042,
+          0.9945141673088074
+        ]
+      },
+      "bike": {
+        "applied_tire_force": [
+          -48.28395080566406,
+          7.388582706451416
+        ],
+        "grip_force": 3145.298828125,
+        "grounded": [
+          true,
+          true
+        ],
+        "slip": 0.0,
+        "slip_angle": -0.012213872745633125,
+        "surface_mu": 1.0199999809265137,
+        "yaw_rate": -3.235662734368816e-05
+      },
+      "control": "VehicleIntent { throttle: false, brake: true, steer: 0.85, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+      "ecs_rotation_xyzw": [
+        0.007246219553053379,
+        -0.1043507382273674,
+        -0.00014123396249487996,
+        0.9945141077041626
+      ],
+      "ecs_translation": [
+        403.6966857910156,
+        52.22149658203125,
+        4500.9609375
+      ],
+      "escape_active": false,
+      "escape_goal": null,
+      "escape_heading": null,
+      "escape_memory_debug": "Memory { best_progress: Some(7894.189), stalled: 0.9999997, retry: 0.0, blocked: 0.0, path: [], heading: None, oriented: State { owner: None, goal: None, departing: false }, reverse: false, backward: false }",
+      "escape_memory_debug_truncated": false,
+      "escape_reverse": false,
+      "filtered_lane": -5.993637561798096,
+      "first_qualifying_sample": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -33.106380462646484,
+      "plan": {
+        "avoiding": true,
+        "lane": -8.049104690551758,
+        "speed": 0.0
+      },
+      "progress": 7894.22119140625,
+      "race_seconds": 206.01048278808594,
+      "recovery": "Riding",
+      "reported_motion": [
+        0.005462032277137041,
+        -0.0006464889156632125,
+        0.0037554041482508183
+      ],
+      "route": 1,
+      "semantics": "passive FixedPostUpdate after authoritative fixed physics/readback; not predrive state or renderer pose",
+      "side_velocity": 0.0,
+      "speed": 0.006628488190472126,
+      "static_guard_until": 207.9938201904297,
+      "steering_force": 0.8500000238418579,
+      "tick": 12703
+    }
+  ],
+  "samples_by_racer": {
+    "7": 5
+  },
+  "selection": "Metro rider7 station7870..7930, rider4 station9350..9410, rider0 route1 station6030..6100; Riding and recorded plan.speed exactly0",
+  "subsequent_sample_stride_fixed_ticks": 30,
+  "version": 1
+}

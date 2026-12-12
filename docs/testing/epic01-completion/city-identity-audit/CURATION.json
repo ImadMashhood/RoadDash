@@ -1,0 +1,43 @@
+{
+  "status": "source-only partial audit; no requirement closure",
+  "files": {
+    "README.md": {
+      "sha256": "708b4f5c79b9e75436766de22ad08d31f05e7cc6daae398f099e0392bdb47ff8",
+      "bytes": 2246
+    },
+    "REPORT.md": {
+      "sha256": "c71f39a4d9f5ea50222e2969ff67f9bb788f1cf27c691f89e3dc053799d623d8",
+      "bytes": 7294
+    },
+    "audit.py": {
+      "sha256": "e8b99eb50d095aa5a066a9ad193ab6e99c614f7d6efcbc76738eb54e91c9bed5",
+      "bytes": 7692
+    },
+    "calculated-identity-table.csv": {
+      "sha256": "430a38d13f26b79a7a5cd93c64c92cdcb63785f35a5e33abdaa5cf1c5a98102b",
+      "bytes": 3358
+    },
+    "candidate-pipeline-equivalence.json": {
+      "sha256": "836608937aee2e1e1c29c2e56b6569af4a42e1f3f158e91720af32a54d11e153",
+      "bytes": 6558
+    },
+    "comparison.json": {
+      "sha256": "83f32e28d2d918eeb1064d01d3a1a5de04a0845bc83e23ce8bc767fa19c04b20",
+      "bytes": 17799
+    },
+    "exact-manifest-facts.json": {
+      "sha256": "8e7b5d2c22fa54a7abed7f32a26a3e858bd432791baaf3d51c2032d5862873a0",
+      "bytes": 4105
+    },
+    "exact-manifest-id-lists.json": {
+      "sha256": "c91e2e8e381fd228514ce2bf98cc7c29a77603a8a7ec4bb125543bd07ae1c681",
+      "bytes": 34617
+    },
+    "pins.json": {
+      "sha256": "cf51f7a13ae239b2c3366417c421709b875374dd33a815a537a74ddb01a3029e",
+      "bytes": 4465
+    }
+  },
+  "excluded": "Full world manifests/source snapshots, per-version large calculation geometry, binaries and native media remain outside this curated directory.",
+  "checks": "Python source audit executed; script syntax check passed; no Cargo/native jobs."
+}

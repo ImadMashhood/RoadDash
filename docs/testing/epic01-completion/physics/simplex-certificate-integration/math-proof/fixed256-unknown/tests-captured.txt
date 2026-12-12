@@ -1,0 +1,11 @@
+
+running 5 tests
+test tests::unsupported_is_fail_closed ... ok
+test tests::rotating_bar_endpoint_clear_is_not_enough ... ok
+test tests::physical_floor_crossing_keeps_hit ... ok
+CAPTURED_ANKLE_CERTIFICATE None
+test captured_probe::captured_ankle_reports_certificate_or_unknown ... ok
+test tests::obvious_clear_translation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

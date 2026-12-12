@@ -1,0 +1,11 @@
+{
+  "rustc_version": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "target_cpu": "x86-64",
+  "build_profile": "release",
+  "checks_passed": true,
+  "source_manifest_sha256": "ec003d1509938185624c7eb3b0d4d54de467569a36e098892076dfa70d9030d7",
+  "binary_sha256": "7681be861fc0e6597676adbb896b5366a48b315cf4c15a5610f8fa2bf6c69d0b",
+  "checks_scope": "Fresh eight diagnostic CPU controls and release per profile only; original4/18 are historical and NOT rerun by v3 qualification; no native/performance acceptance",
+  "actual_cpu_attestation": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732-native-v3-api1/attestation.json",
+  "attestation_sha256": "a94f5fa9818fa81c0a292c90d4e31c7618baa43794979dbdf72a008d9fad5efc"
+}

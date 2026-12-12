@@ -1,0 +1,29 @@
+{
+  "status": "VETOED; no promotion",
+  "private_base": {
+    "main_head": "cfb8a573ad1527ca9fcdb301b882582cca861722",
+    "copied_utc": "2026-12-03T13:41:27Z",
+    "status": "private source-only Modern band certificate proposal, no compile/run",
+    "shared_runtime_edits": false
+  },
+  "files": {
+    "src/biomechanics/mod.rs": "2abd94d079e4d6209b50b06714259ecb9ffce103f50fc7580e0e820cc837f3fb",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": "ca1c267c4e57cb4e53bb0c8a54df9f48a9d197674009d18035dd8c199713cbb2",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": "59a42eeb50a3976a1f54da60261d8e0ea420a93c46f6217e4810d830ac747375",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": "127ce71cdfcd7cce09a15686d260a45ab00c91f1c4842317570fd95cfbc49ff3",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": "53746f73a0133208d7982abfbe3f0d13d473b55b99d0c1a54a7e9401ce480aff",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": "9f5da63b063141d0ede99b553fa22bab67e972c621d139f4acbdd3660ca37ad5",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": "aec4c3e3ca221d11d99ab9d538268dfd45e19733f05ab645142e655853ac0c4d",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": "ceb9148260befad0fbd7abfeb24c19e5d380989357e13c3966499174b0a2e106",
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846",
+    "src/biomechanics/tests.rs": "f6216cab4f2efe453cd30445d6bc50d8e3b3ea5c483c56dd4866627e14617de8",
+    "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": "5029cd133b0814c218c02e0e36bc1219b0b6d317ea1b65c7fc34c19a94136a46",
+    "src/biomechanics/lab.rs": "491a6cbbd1705afc4aecab1623e79014f7c3a9798f89ab3264c0443d00a925a9"
+  },
+  "patch_sha256": "a9d599a2047c4578106ad9c6b9b93c0e6acbb72bd0a9a4b787724077d8be193b",
+  "guard_original_binary_sha256": "7d3bd76f8f17742322b3589be680cf48044f330a69d3314200815fb419ad8d94",
+  "guard_observer_binary_sha256": "fca275fabc80aa4110aa1115b604d365ab3ac4d4f31622a6020ce12b7464a7e3",
+  "backend_helper8": "NOT RUN; workspace features selection failed before compile; isolated helper8 prior pass does not replace backend context",
+  "main_runtime_changed": false
+}

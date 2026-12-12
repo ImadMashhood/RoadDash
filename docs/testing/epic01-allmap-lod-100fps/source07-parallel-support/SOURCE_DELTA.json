@@ -1,0 +1,11 @@
+{
+  "source06": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "source07": "637e88e2221834446da4ecfe0cd81c01fd25aa806f52446de68718d11f90dfc6",
+  "changed_or_added": [
+    "docs/third_party/ASSETS.csv",
+    "src/world_gen/hills/mounted.rs",
+    "src/world_gen/hills/mounted_parallel_tests.rs"
+  ],
+  "removed": [],
+  "scope": "Canonical source inputs only; documentation/evidence changes tracked separately by git."
+}

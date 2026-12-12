@@ -1,0 +1,12 @@
+{
+  "current": "docs/testing/epic01-completion/physics/shutdown-observer-passivity/ungated.json",
+  "reference": "docs/testing/epic01-completion/physics/integrated-observer-passivity/ungated.json",
+  "current_sha256": "911093fa604559e6653bac579cb3a9f51c6bf957e4a1b5bd3a0dfd0ab54d4a7e",
+  "reference_sha256": "0e9289043459cb97eb802f47ecbf2b17c324affaafcc012db5937564537378ea",
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "all_18_non_timing_rows_exact": true,
+  "all_9_baseline_rows_exact": true,
+  "limits": "Measured fields only, not full simulation-state equality or performance."
+}

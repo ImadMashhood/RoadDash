@@ -1,0 +1,40 @@
+{
+  "TMPDIR_TMP_TEMP": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-portable-diagnostics-temp",
+  "tests": [
+    {
+      "test": "old_terrain_walker_overlaps_road_then_shared_production_floor_clears_volume",
+      "exit_code": 0,
+      "exactly_one_passed": true
+    },
+    {
+      "test": "actual_hills_hit_and_near_walking_paths_clear_full_factory_body_after_shared_floor",
+      "exit_code": 0,
+      "exactly_one_passed": true
+    },
+    {
+      "test": "near_bike_ground_sweep_records_exact_contact_and_linear_control",
+      "exit_code": 0,
+      "exactly_one_passed": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "epic01-hills-human-floor-correction.json",
+      "bytes": 2341,
+      "sha256": "fd391fe997c34d8541aa2229eab04d9c6aeeafc554c40a45dd12c7667b436142"
+    },
+    {
+      "name": "epic01-hills-human-floor-four-paths.json",
+      "bytes": 31550,
+      "sha256": "b3916c23d24f9802d7b551e5d2d4e51cd04c7db4d9cb7cbbbdb2b319d66ee73f"
+    },
+    {
+      "name": "epic01-near-bike-ground-sweep-diagnosis.json",
+      "bytes": 26202,
+      "sha256": "93b7a7b676b24c835dae84b7fa0a2fe2f2be600901b06d3e7346fe30a5f09c6a"
+    }
+  ],
+  "all_three_exact_tests_pass": true,
+  "windows_hardware_claim": false,
+  "windows_ci_pending": true
+}

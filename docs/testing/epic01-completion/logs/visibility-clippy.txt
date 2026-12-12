@@ -1,0 +1,42 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> src/native_acceptance.rs:357:13
+    |
+357 |       riders: Query<
+    |  _____________^
+358 | |         (&Transform, Option<&crate::runtime::PoseHistory>),
+359 | |         (With<Rider>, Without<ChaseCamera>),
+360 | |     >,
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#type_complexity
+    = note: `-D clippy::type-complexity` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: this `if` statement can be collapsed
+   --> src/native_acceptance.rs:420:9
+    |
+420 | /         if let (Some(entity), Ok(camera)) = (fixture.riders.first(), camera.single()) {
+421 | |             if let Ok((rider, physical, visibility, history)) = riders.get(*entity) {
+422 | |                 let pose =
+423 | |                     crate::runtime::interpolated(physical, history, fixed.overstep_fraction());
+...   |
+464 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+420 ~         if let (Some(entity), Ok(camera)) = (fixture.riders.first(), camera.single())
+421 ~             && let Ok((rider, physical, visibility, history)) = riders.get(*entity) {
+422 |                 let pose =
+...
+462 |                 }
+463 ~             }
+    |
+
+error: could not compile `road-dash` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 2 previous errors

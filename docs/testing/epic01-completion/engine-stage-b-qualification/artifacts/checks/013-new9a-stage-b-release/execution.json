@@ -1,0 +1,36 @@
+{
+  "operation": "release",
+  "label": "new9a-stage-b-chart",
+  "started_utc": "2026-12-04T11:15:46.115563+00:00",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+  "command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart",
+  "isolated_target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-b-chart",
+  "build_jobs": 1,
+  "recorded_flags": {
+    "RUSTFLAGS": "-C target-cpu=x86-64",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "runner_sha256": "20e03503a8f70f6cf8815a3bf230b698f3a89825a8a17468a387b157ae1c5b93",
+  "archive_receipt_sha256": "adf225e59e745bc427559f78a95ec158a3998466c127d76baa36a97db8376a81",
+  "source_manifest_sha256_before": "9dd9d76de447c9a07d2c5d08fc3cca6aa0671099d00509be36e4430ee0b24281",
+  "status": "failed_evidence_retained",
+  "native_or_lab_launched": false,
+  "cargo_pid": 3276648,
+  "exit_code": 101,
+  "wall_seconds": 4.204620121978223,
+  "source_manifest_sha256_after": "9dd9d76de447c9a07d2c5d08fc3cca6aa0671099d00509be36e4430ee0b24281",
+  "source_unchanged": true,
+  "finished_utc": "2026-12-04T11:15:56.523121+00:00"
+}

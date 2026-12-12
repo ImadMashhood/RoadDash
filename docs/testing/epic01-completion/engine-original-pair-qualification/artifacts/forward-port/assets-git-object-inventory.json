@@ -1,0 +1,596 @@
+{
+  "old": {
+    "assets/metropolis/PROVENANCE.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "af91e2fbd8863132ea3fe57f10047715aa2d7d24"
+    },
+    "assets/metropolis/facades-packed.rgba": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a5cfa36edd2ecf7c49ab93d070b00fdb51f14232"
+    },
+    "assets/metropolis/facades.rgba": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b42eb22f6b55d8400858d10007498776aaf9885c"
+    },
+    "assets/models/motion.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "77b936ef2556fd043164cafdd691ca98bd6f8f4f"
+    },
+    "assets/models/rider-bindings.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1a477abc7d940935e738c423af247d1e42f8292b"
+    },
+    "assets/models/riding.rdmesh": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c875e1624e44dcf0f240e299af1600d8fe96f779"
+    },
+    "assets/shaders/crops.wgsl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "75b758adc45ae8e9f54536d9528242bef2ba7823"
+    },
+    "assets/shaders/grass_wind.wgsl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f3eca94ba0c84e726741d534f23030e3b7774eb4"
+    },
+    "assets/shaders/hills_clouds.wgsl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4fa31c5cebda66859a1317be9e102a780a5d264b"
+    },
+    "assets/shaders/metropolis_facade.wgsl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7691e5a8636f8ea1753d8ed89ed67639067b6bcb"
+    },
+    "assets/shaders/solar_disc.wgsl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fcef486cbd40a74d8310ca7142402be8b83621e4"
+    },
+    "assets/textures/officer-base.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a7c3c4526879ec7d7676827bc95a7b417868800a"
+    },
+    "assets/textures/officer-provenance.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f774dfe670377b89a8ce1a5a856bdb341f9c5b40"
+    },
+    "assets/textures/rider-base.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e8fee41f334153f2b1a56bb3c618cf83824782d8"
+    },
+    "assets/textures/rider-normal.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e07aaadb9cb6b3ba557ffdc79cc1df2a2c26b2a1"
+    },
+    "assets/textures/rider-roughness.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7d69a3d941753e0a2053a497173ab016bfa25159"
+    },
+    "assets/ui/bar.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "486aca503262fb1d81447af1074bcb4b3fa4e7d8"
+    },
+    "assets/ui/course-hills.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4c042d808d086d1d6fd4797b4b3f5c5a15dfdb22"
+    },
+    "assets/ui/course-metropolis.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "22c53c8115732a22731a2c6ff4bccfcacd258c35"
+    },
+    "assets/ui/course.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2366d7edc1311343f489bde371e48379aaa71843"
+    },
+    "assets/ui/fonts/Jost-400-Book.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "314696908a0b841688f64d531a20a36cea6a70f9"
+    },
+    "assets/ui/fonts/Jost-700-Bold.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "078437be4616a5892edc8aed57f6cc268cf82a46"
+    },
+    "assets/ui/fonts/Jost-OFL.txt": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "847d8c37e5dc27c640c3784e5b064419ae632eec"
+    },
+    "assets/ui/fonts/OpenSans-ExtraBold.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0491ed272dc4ecd9b4327f8777c59190a98c8c19"
+    },
+    "assets/ui/fonts/OpenSans-Regular.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "abd6746246bee6e48299d760959fb1187251f2ff"
+    },
+    "assets/ui/garage.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e18d65338250ffc67f3107317e29b7922c7a4014"
+    },
+    "assets/ui/main.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fb4249f115dbddc455580657e205c3eacbdc7062"
+    },
+    "assets/ui/portraits/abeyomi.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8cbcb50653f3153922fef4e66fedcd24ef495774"
+    },
+    "assets/ui/portraits/anastasia.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d05154f74b0ddf94bc5e0d8e66330c4994422d0a"
+    },
+    "assets/ui/portraits/chinese-racer.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4a581a9e3aad8ca832c80d93a091eae6d47535f0"
+    },
+    "assets/ui/portraits/cleetus.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "24a232c1788eca010a4f9f9ba229cc65979cf560"
+    },
+    "assets/ui/portraits/dolph.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1ca132b01edaad87db873a159f0a1f9896253918"
+    },
+    "assets/ui/portraits/elif.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "11a8abefe9c9dfc1ad35d940ef8301d65bc75764"
+    },
+    "assets/ui/portraits/ellen.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "27875879977bccbd9d78672967cd4ab0a1d25adf"
+    },
+    "assets/ui/portraits/esteban.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9699fcd812c00d4b3ef6d4f74a49aa6f10a23bd4"
+    },
+    "assets/ui/portraits/george.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "85c99e8876d186593e4643cf8526dab2562d7b68"
+    },
+    "assets/ui/portraits/hog.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2185e5ab21f85f14688ce13b6ab249330322defc"
+    },
+    "assets/ui/portraits/luigi.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ce01f39ac867eb1115344d1e21eba073cc961d96"
+    },
+    "assets/ui/portraits/naveen.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "6091bead6dadf86cbc10c87b08e6fad1dde471a4"
+    },
+    "assets/ui/portraits/osama.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3eed0243ebbc227ea8dcbabed8d43db522d58a10"
+    },
+    "assets/ui/portraits/shaqueesha.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9c4f670e406196d70174f0c37e3d295033d8eed3"
+    },
+    "assets/ui/portraits/tyrone.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1cb51b1b0700b8cfd55ddd029443fc01ad88d5e5"
+    },
+    "assets/ui/portraits/yamakha.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "38f1d515e795f0aa13152984035e3df6af0f3043"
+    },
+    "assets/ui/rider.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "65b6585f5e84f75f9066d9e2762d38ecc0e06248"
+    },
+    "assets/ui/splash.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "823599fff8e2169adadf8b4a87f8891b969d80b0"
+    },
+    "assets/ui/street.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e5c63a541f4e58c135d4696fa97e5244dcc473dc"
+    },
+    "assets/weapons/baseball_bat_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c3dd08950c8dc7882f3ed5219cce7c742c7a5785"
+    },
+    "assets/weapons/baseball_bat_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c2913ed41e4bb394b82d42daa8ea8618b906ceca"
+    },
+    "assets/weapons/baseball_bat_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2d40bb516942d691ac445638b422ec91e46644ee"
+    },
+    "assets/weapons/catalog.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7a7d067947bde5d1f93fc2c738d2611fba9db85b"
+    },
+    "assets/weapons/chain_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "133efc21efb62e8c276c9577be2028eabd6d0ee6"
+    },
+    "assets/weapons/chain_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d7f819386c34c6499c51ce520543168fa099ee86"
+    },
+    "assets/weapons/chain_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d4e8c9f397b40555de87261e357162fd7021bbd5"
+    },
+    "assets/weapons/rolling_pin_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b852bd922c831973071579b308f367f4fb6980e3"
+    },
+    "assets/weapons/rolling_pin_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3bb9cad8e45b7ce26b568754e7656ae99626f59b"
+    },
+    "assets/weapons/rolling_pin_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b4501d622165b8df23f910e02d76bceac8593e52"
+    },
+    "assets/weapons/whip_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "16b712926d5c08e5c6181dca4c277767cab13c85"
+    },
+    "assets/weapons/whip_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "86c6777b27199ce91ad24e1b80b49d8a88d148c5"
+    },
+    "assets/weapons/whip_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "396c915a1b3a6d8523d3dbb2aa8b93b33563009b"
+    }
+  },
+  "new": {
+    "assets/metropolis/PROVENANCE.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "af91e2fbd8863132ea3fe57f10047715aa2d7d24"
+    },
+    "assets/metropolis/facades-packed.rgba": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a5cfa36edd2ecf7c49ab93d070b00fdb51f14232"
+    },
+    "assets/metropolis/facades.rgba": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b42eb22f6b55d8400858d10007498776aaf9885c"
+    },
+    "assets/models/motion.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "77b936ef2556fd043164cafdd691ca98bd6f8f4f"
+    },
+    "assets/models/rider-bindings.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1a477abc7d940935e738c423af247d1e42f8292b"
+    },
+    "assets/models/riding.rdmesh": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c875e1624e44dcf0f240e299af1600d8fe96f779"
+    },
+    "assets/shaders/crops.wesl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "240324da6d7a46323cf74dafd794d59114c49309"
+    },
+    "assets/shaders/grass_wind.wesl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8abc18131db0c372daee4a6a5338a9edbfc4e969"
+    },
+    "assets/shaders/hills_clouds.wesl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "15135e72f1a15bf32a7efaed9a9ff6bc28bbb1b5"
+    },
+    "assets/shaders/metropolis_facade.wesl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a3c04c7a94eda945e91f73b07938b29e2338b25d"
+    },
+    "assets/shaders/solar_disc.wesl": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5e12b2b65a942110066d435ab6b4c04224f60212"
+    },
+    "assets/textures/officer-base.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a7c3c4526879ec7d7676827bc95a7b417868800a"
+    },
+    "assets/textures/officer-provenance.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f774dfe670377b89a8ce1a5a856bdb341f9c5b40"
+    },
+    "assets/textures/rider-base.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e8fee41f334153f2b1a56bb3c618cf83824782d8"
+    },
+    "assets/textures/rider-normal.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e07aaadb9cb6b3ba557ffdc79cc1df2a2c26b2a1"
+    },
+    "assets/textures/rider-roughness.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7d69a3d941753e0a2053a497173ab016bfa25159"
+    },
+    "assets/ui/bar.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "486aca503262fb1d81447af1074bcb4b3fa4e7d8"
+    },
+    "assets/ui/course-hills.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4c042d808d086d1d6fd4797b4b3f5c5a15dfdb22"
+    },
+    "assets/ui/course-metropolis.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "22c53c8115732a22731a2c6ff4bccfcacd258c35"
+    },
+    "assets/ui/course.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2366d7edc1311343f489bde371e48379aaa71843"
+    },
+    "assets/ui/fonts/Jost-400-Book.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "314696908a0b841688f64d531a20a36cea6a70f9"
+    },
+    "assets/ui/fonts/Jost-700-Bold.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "078437be4616a5892edc8aed57f6cc268cf82a46"
+    },
+    "assets/ui/fonts/Jost-OFL.txt": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "847d8c37e5dc27c640c3784e5b064419ae632eec"
+    },
+    "assets/ui/fonts/OpenSans-ExtraBold.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0491ed272dc4ecd9b4327f8777c59190a98c8c19"
+    },
+    "assets/ui/fonts/OpenSans-Regular.ttf": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "abd6746246bee6e48299d760959fb1187251f2ff"
+    },
+    "assets/ui/garage.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e18d65338250ffc67f3107317e29b7922c7a4014"
+    },
+    "assets/ui/main.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fb4249f115dbddc455580657e205c3eacbdc7062"
+    },
+    "assets/ui/portraits/abeyomi.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8cbcb50653f3153922fef4e66fedcd24ef495774"
+    },
+    "assets/ui/portraits/anastasia.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d05154f74b0ddf94bc5e0d8e66330c4994422d0a"
+    },
+    "assets/ui/portraits/chinese-racer.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4a581a9e3aad8ca832c80d93a091eae6d47535f0"
+    },
+    "assets/ui/portraits/cleetus.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "24a232c1788eca010a4f9f9ba229cc65979cf560"
+    },
+    "assets/ui/portraits/dolph.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1ca132b01edaad87db873a159f0a1f9896253918"
+    },
+    "assets/ui/portraits/elif.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "11a8abefe9c9dfc1ad35d940ef8301d65bc75764"
+    },
+    "assets/ui/portraits/ellen.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "27875879977bccbd9d78672967cd4ab0a1d25adf"
+    },
+    "assets/ui/portraits/esteban.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9699fcd812c00d4b3ef6d4f74a49aa6f10a23bd4"
+    },
+    "assets/ui/portraits/george.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "85c99e8876d186593e4643cf8526dab2562d7b68"
+    },
+    "assets/ui/portraits/hog.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2185e5ab21f85f14688ce13b6ab249330322defc"
+    },
+    "assets/ui/portraits/luigi.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ce01f39ac867eb1115344d1e21eba073cc961d96"
+    },
+    "assets/ui/portraits/naveen.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "6091bead6dadf86cbc10c87b08e6fad1dde471a4"
+    },
+    "assets/ui/portraits/osama.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3eed0243ebbc227ea8dcbabed8d43db522d58a10"
+    },
+    "assets/ui/portraits/shaqueesha.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9c4f670e406196d70174f0c37e3d295033d8eed3"
+    },
+    "assets/ui/portraits/tyrone.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1cb51b1b0700b8cfd55ddd029443fc01ad88d5e5"
+    },
+    "assets/ui/portraits/yamakha.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "38f1d515e795f0aa13152984035e3df6af0f3043"
+    },
+    "assets/ui/rider.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "65b6585f5e84f75f9066d9e2762d38ecc0e06248"
+    },
+    "assets/ui/splash.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "823599fff8e2169adadf8b4a87f8891b969d80b0"
+    },
+    "assets/ui/street.png": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e5c63a541f4e58c135d4696fa97e5244dcc473dc"
+    },
+    "assets/weapons/baseball_bat_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c3dd08950c8dc7882f3ed5219cce7c742c7a5785"
+    },
+    "assets/weapons/baseball_bat_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c2913ed41e4bb394b82d42daa8ea8618b906ceca"
+    },
+    "assets/weapons/baseball_bat_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2d40bb516942d691ac445638b422ec91e46644ee"
+    },
+    "assets/weapons/catalog.json": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7a7d067947bde5d1f93fc2c738d2611fba9db85b"
+    },
+    "assets/weapons/chain_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "133efc21efb62e8c276c9577be2028eabd6d0ee6"
+    },
+    "assets/weapons/chain_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d7f819386c34c6499c51ce520543168fa099ee86"
+    },
+    "assets/weapons/chain_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d4e8c9f397b40555de87261e357162fd7021bbd5"
+    },
+    "assets/weapons/rolling_pin_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b852bd922c831973071579b308f367f4fb6980e3"
+    },
+    "assets/weapons/rolling_pin_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3bb9cad8e45b7ce26b568754e7656ae99626f59b"
+    },
+    "assets/weapons/rolling_pin_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "b4501d622165b8df23f910e02d76bceac8593e52"
+    },
+    "assets/weapons/whip_lod0.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "16b712926d5c08e5c6181dca4c277767cab13c85"
+    },
+    "assets/weapons/whip_lod1.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "86c6777b27199ce91ad24e1b80b49d8a88d148c5"
+    },
+    "assets/weapons/whip_lod2.glb": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "396c915a1b3a6d8523d3dbb2aa8b93b33563009b"
+    }
+  }
+}

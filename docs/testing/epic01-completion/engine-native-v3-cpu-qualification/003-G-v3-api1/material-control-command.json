@@ -1,0 +1,9 @@
+[
+  "cargo",
+  "+1.97.1",
+  "test",
+  "--locked",
+  "--release",
+  "--lib",
+  "material_detail::tests::pair_pending_identity_snapshot_is_bounded_and_read_only"
+]

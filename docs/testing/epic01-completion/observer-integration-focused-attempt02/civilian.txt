@@ -1,0 +1,20 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.30s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 13 tests
+test game::civilian_tests::hills_opening_cars_have_clear_spawns_and_slow_leader_encounters ... ok
+test game::civilian_tests::asymmetric_metropolis_pavement_is_centered_on_sampler_not_lane_divider ... ok
+test game::civilian_tests::civilian_lane_transition_stays_on_hills_bridge_deck ... ok
+test game::civilian_tests::upright_oncoming_biker_does_not_veto_civilian_pass_or_remove_collision ... ok
+test game::civilian_tests::hills_oncoming_motor_car_vetoes_a_physical_semi_pass_until_clear ... ok
+test game::civilian_tests::civilian_refuses_static_departure_obstruction_then_resumes_after_clearance ... ok
+test game::civilian_tests::civilian_does_not_begin_pass_into_open_route_endpoint ... ok
+test game::civilian_tests::civilian_eventually_passes_a_persistently_disabled_same_class_car ... ok
+test game::civilian_tests::actual_hills_fleet_footprints_have_paved_ground_support_including_import_seam ... ok
+test game::civilian_tests::real_hills_traffic_reset_preserves_all44_entities_models_routes_cruises_and_shapes ... ok
+test game::civilian_tests::actual_opening_cohort_retains_the_six_original_identity_route_model_and_cruise_contracts ... ok
+test game::civilian_tests::actual_hills_fleet_initial_envelopes_clear_every_neighbor_and_rider_grid ... ok
+test game::civilian_tests::civilian_passes_slow_vehicle_in_both_course_directions_with_ground_support ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 784 filtered out; finished in 29.08s
+

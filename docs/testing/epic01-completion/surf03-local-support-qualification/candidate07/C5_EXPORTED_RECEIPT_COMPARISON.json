@@ -1,0 +1,25 @@
+{
+  "limits": "exportedfields ONLY, nohidden/substep/timing/fullruntimeidentity",
+  "files": {
+    "staged-once/assisted-full-shape-one-tick.json": {
+      "C5sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+      "C7sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+      "byteequal": true
+    },
+    "staged-once/assisted.json": {
+      "C5sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+      "C7sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+      "byteequal": true
+    },
+    "staged-once/dynamic.json": {
+      "C5sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+      "C7sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+      "byteequal": true
+    },
+    "original-controls-once/stationary-1800.json": {
+      "C5sha256": "212b59622e2628357a9303ecd25270f42be7e358a6f000c0fa086d4cff35fa32",
+      "C7sha256": "212b59622e2628357a9303ecd25270f42be7e358a6f000c0fa086d4cff35fa32",
+      "byteequal": true
+    }
+  }
+}

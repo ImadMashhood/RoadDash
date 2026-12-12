@@ -1,0 +1,205 @@
+{
+  "label": "new9a-stage-d-collider-order",
+  "status": "original_failures_retained",
+  "scope": "original physical fixtures and headless lab, no native/GPU/performance",
+  "runner_sha256": "b15a8f4d65eafcd6b5886ddee103fcf123ed3c6cf4ee74fba334b336e85787be",
+  "binary_sha256": "a4afd018ce99816dfaaaf1730d32611b5f666e1c99d0a2106340f954ebcef4ab",
+  "source_manifest_sha256_before": "75a33aa780cae444cc9a1714451f111446e7b460255cb9302283ce5548937890",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "build_flags": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "started_utc": "2026-12-04T13:02:11.240601+00:00",
+  "cases": [
+    {
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding",
+        "--jobs",
+        "1",
+        "--",
+        "--exact"
+      ],
+      "pid": 3329481,
+      "exit_code": 0,
+      "timeout_seconds": 1200,
+      "timed_out": false,
+      "wall_seconds": 236.84910006599966,
+      "log_sha256": "23967f566f22a2ee76a3c3b1bb623b72f2ac9dd321ac9f1040e3afdafa676ccc",
+      "filter": "biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding",
+      "exactly_one_test_ran": true
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--jobs",
+        "1",
+        "--",
+        "--exact"
+      ],
+      "pid": 3331335,
+      "exit_code": 101,
+      "timeout_seconds": 1200,
+      "timed_out": false,
+      "wall_seconds": 2.068130837054923,
+      "log_sha256": "b8c98784ed2129c8169ba5a23f37b0eba8d5be2817e600eb446bc0951a29f7af",
+      "filter": "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+      "exactly_one_test_ran": true
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory",
+        "--jobs",
+        "1",
+        "--",
+        "--exact"
+      ],
+      "pid": 3331403,
+      "exit_code": 0,
+      "timeout_seconds": 1200,
+      "timed_out": false,
+      "wall_seconds": 1.81770634802524,
+      "log_sha256": "d6134cac6cedb3b62e93687293513965cd9f94265df13338258a8c4088d56b1e",
+      "filter": "models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory",
+      "exactly_one_test_ran": true
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin",
+        "--jobs",
+        "1",
+        "--",
+        "--exact"
+      ],
+      "pid": 3331455,
+      "exit_code": 0,
+      "timeout_seconds": 1200,
+      "timed_out": false,
+      "wall_seconds": 1.6178549660835415,
+      "log_sha256": "692141e7e93b6402e94854138833e2603916bbe296896e96ff415fdeadcff9e6",
+      "filter": "models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin",
+      "exactly_one_test_ran": true
+    }
+  ],
+  "lab": {
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-d-collider-order/road-dash",
+      "--ragdoll-lab",
+      "--output",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/020-new9a-stage-d-physical-release/ragdoll-lab.json"
+    ],
+    "pid": 3331547,
+    "exit_code": 0,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "wall_seconds": 13.295560198952444,
+    "log_sha256": "b43c93382f5e4dfbb83264b779c6614a3772958c3728f3883ddd7953068380ad",
+    "report_sha256": "f8e110deba7b0489a1ea6240a062815e8c130e0a7811313571f12faf4ec1d1a9",
+    "rows": 18,
+    "finite_rows": 18,
+    "scenario_mode_keys": [
+      [
+        "drop",
+        "baseline"
+      ],
+      [
+        "drop",
+        "biomechanical"
+      ],
+      [
+        "limb_force",
+        "baseline"
+      ],
+      [
+        "limb_force",
+        "biomechanical"
+      ],
+      [
+        "torso_push",
+        "baseline"
+      ],
+      [
+        "torso_push",
+        "biomechanical"
+      ],
+      [
+        "hinge_stress",
+        "baseline"
+      ],
+      [
+        "hinge_stress",
+        "biomechanical"
+      ],
+      [
+        "ejection_low",
+        "baseline"
+      ],
+      [
+        "ejection_low",
+        "biomechanical"
+      ],
+      [
+        "ejection_high",
+        "baseline"
+      ],
+      [
+        "ejection_high",
+        "biomechanical"
+      ],
+      [
+        "road_tumble",
+        "baseline"
+      ],
+      [
+        "road_tumble",
+        "biomechanical"
+      ],
+      [
+        "static_wall",
+        "baseline"
+      ],
+      [
+        "static_wall",
+        "biomechanical"
+      ],
+      [
+        "fifteen_crashes",
+        "baseline"
+      ],
+      [
+        "fifteen_crashes",
+        "biomechanical"
+      ]
+    ]
+  },
+  "source_manifest_sha256_after": "75a33aa780cae444cc9a1714451f111446e7b460255cb9302283ce5548937890",
+  "source_unchanged": true,
+  "binary_unchanged": true,
+  "finished_utc": "2026-12-04T13:06:39.023788+00:00",
+  "performance_or_complete_no_regression_claim": false
+}

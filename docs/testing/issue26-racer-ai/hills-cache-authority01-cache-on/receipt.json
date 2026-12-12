@@ -1,0 +1,33 @@
+{
+  "authority_ticks": 1200,
+  "authority_complete": true,
+  "survey_finished": true,
+  "recorded_frames": 1381,
+  "case": "race",
+  "track": "hills",
+  "synthetic_segment": false,
+  "segment_passed": null,
+  "binary_sha256": "d5498bd35049e6842f9a0539434d0d457e024075985486bd196edf38a70a1d32",
+  "exit_code": 0,
+  "render_errors": false,
+  "completed": false,
+  "requested_frames": 36000,
+  "route": 0,
+  "timing_required": false,
+  "timing_complete": false,
+  "timing_proof": {
+    "finish_frame": null,
+    "finish_place": null,
+    "finish_retained": false,
+    "finish_seconds": null,
+    "maximum_rescues": 0,
+    "official_finish": null,
+    "route": null,
+    "runout_complete": false,
+    "solid_after_finish": false,
+    "start_frame": 602
+  },
+  "recorded_finished_ids": [],
+  "elapsed_seconds": 94.40752816200256,
+  "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+}

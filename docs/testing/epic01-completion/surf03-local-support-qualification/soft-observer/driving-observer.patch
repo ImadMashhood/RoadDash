@@ -1,0 +1,91 @@
+--- C8/driving
++++ C8-observer/driving
+@@ -1807,6 +1807,16 @@
+             ) {
+                 LocalGroundStep::Existing => {
+                     local_ground_handled = false;
++                    #[cfg(test)]
++                    if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v| v == "1") {
++                        eprintln!(
++                            "SURF08_EXISTING {}",
++                            serde_json::json!({
++                                "owner":entity.to_bits(),"slot":r.id,"tick":clock.ticks,
++                                "dynamic":dynamic,"hop_height":r.hop_height,"hop_velocity":r.hop_velocity,
++                            })
++                        );
++                    }
+                 }
+                 LocalGroundStep::Supported(pose) => {
+                     destination = pose.translation;
+@@ -1917,9 +1927,21 @@
+         }
+         if !dynamic || !active {
+             if !local_ground_handled && let Ok(ctx) = context.single() {
++                #[cfg(test)]
++                if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v| v == "1") {
++                    eprintln!(
++                        "SURF08_ORIGINAL_FINAL_RAY {}",
++                        serde_json::json!({
++                            "owner":entity.to_bits(),"slot":r.id,"tick":clock.ticks,"dynamic":dynamic,
++                            "active":active,"destination_before":destination.to_array(),
++                            "hop_height":r.hop_height,"hop_velocity":r.hop_velocity,
++                            "range":1.2,"start":(destination+Vec3::Y*0.7).to_array(),
++                        })
++                    );
++                }
+                 let predicate =
+                     |e, _: &bevy_rapier3d::rapier::geometry::Collider| ground.contains(e);
+-                if let Some((_, hit)) = ctx.cast_ray_and_get_normal(
++                if let Some((ground_entity, hit)) = ctx.cast_ray_and_get_normal(
+                     destination + Vec3::Y * 0.7,
+                     -Vec3::Y,
+                     1.2,
+@@ -1928,6 +1950,16 @@
+                         .exclude_rigid_body(entity)
+                         .predicate(&predicate),
+                 ) {
++                    #[cfg(test)]
++                    if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v| v == "1") {
++                        eprintln!(
++                            "SURF08_ORIGINAL_FINAL_RAY_HIT {}",
++                            serde_json::json!({
++                                "owner":entity.to_bits(),"tick":clock.ticks,"Ground":ground_entity.to_bits(),
++                                "toi":hit.time_of_impact,"normal":hit.normal.to_array(),
++                            })
++                        );
++                    }
+                     let height = destination.y + 0.7 - hit.time_of_impact;
+                     if height - destination.y <= 0.35 {
+                         destination.y = height + r.hop_height;
+@@ -2357,16 +2389,27 @@
+         .exclude_sensors();
+     let not_ground = |e, c: &bevy_rapier3d::rapier::geometry::Collider| !ground(e, c);
+     // Existing intentional soft contact owns its original response/hop path.
+-    if support_motion_hit(
++    let original_soft_hit = support_motion_hit(
+         ctx,
+         owner,
+         plan.from,
+         projected,
+         shape,
+         all.predicate(&not_ground),
+-    )
+-    .is_some_and(legacy_soft)
+-    {
++    );
++    if original_soft_hit.is_some_and(legacy_soft) {
++        #[cfg(test)]
++        if std::env::var("ROADDASH_SURF08_CONTACT_OBSERVER").is_ok_and(|v| v == "1") {
++            eprintln!(
++                "SURF08_SOFT_DEFER {}",
++                serde_json::json!({
++                    "owner":owner.to_bits(),"target":original_soft_hit.map(Entity::to_bits),
++                    "from":plan.from.translation.to_array(),"from_q":plan.from.rotation.to_array(),
++                    "requested":requested.translation.to_array(),"requested_q":requested.rotation.to_array(),
++                    "sdk_target":projected.translation.to_array(),"sdk_q":projected.rotation.to_array(),
++                })
++            );
++        }
+         return LocalGroundStep::Existing;
+     }
+     let Some(_qualified_next) = plan.next else {

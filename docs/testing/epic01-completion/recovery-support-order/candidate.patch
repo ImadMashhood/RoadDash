@@ -1,0 +1,17 @@
+--- a/src/recovery/standup.rs
++++ b/src/recovery/standup.rs
+@@ -559,11 +559,11 @@
+             continue;
+         }
+         let floor = point.y + 0.2 - hit.time_of_impact;
++        if x == 0. && z == 0. {
++            original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
++        }
+         if point.y - floor > 1.6 {
+             continue;
+-        }
+-        if x == 0. && z == 0. {
+-            original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
+         }
+         // Preserve the old two additions exactly for original-position parity.
+         let center = Vec3::new(point.x, floor + 0.03, point.z) + Vec3::Y * 0.95;

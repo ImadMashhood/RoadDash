@@ -1,0 +1,19 @@
+{
+  "scope": "ONE originalsoft/downedpositivefourcombinations, readonlyobserver; no algorithm/shape/options/input/assertion edits",
+  "source_sha256": {
+    "driving": "ebe4780bad50958123421f3f8589dc305e5fe904fbc8c48d104123b5ca33bd02",
+    "vehicle_tests": "abc50c5ca39e4f17117d7aaabb33705bab678dd0a4cc9237a2db4fefbe2a95c2"
+  },
+  "original_runtime_query_counts": {
+    "ctx.cast_ray_and_get_normal(": 1,
+    "support_motion_hit(": 3
+  },
+  "observed_runtime_query_counts": {
+    "ctx.cast_ray_and_get_normal(": 1,
+    "support_motion_hit(": 3
+  },
+  "extra_action_queries": 0,
+  "original_tests_assertions_and_setup_unchanged": true,
+  "dynamic_limit": "Dynamic has no AssistedExisting/finalray branch; positive must pass withzeroAssisteddefer; no forcedack",
+  "no_main_or_native": true
+}

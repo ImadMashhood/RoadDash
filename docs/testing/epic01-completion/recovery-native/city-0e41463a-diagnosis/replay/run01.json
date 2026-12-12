@@ -1,0 +1,33 @@
+{
+  "fixtures": [
+    {
+      "external_captured_count": 2,
+      "fixed_tick": null,
+      "fixture": "last-rejected-buffer-UNTIMESTAMPED",
+      "owned_count": 17,
+      "result": {
+        "actual_rejected_query_count": 3,
+        "collector_reliable": true,
+        "current_observed": null,
+        "current_option_wrapper": null,
+        "old_before_grace_place": null,
+        "same_admission": true
+      }
+    },
+    {
+      "external_captured_count": 2,
+      "fixed_tick": 1163,
+      "fixture": "fresh-terminal-tick1163",
+      "owned_count": 17,
+      "result": {
+        "actual_rejected_query_count": 3,
+        "collector_reliable": true,
+        "current_observed": null,
+        "current_option_wrapper": null,
+        "old_before_grace_place": null,
+        "same_admission": true
+      }
+    }
+  ],
+  "scope": "actual backend geometry; captured17+2slabs only; CollisionOnly, not natural physics/full world; untimestamped buffer distinct from terminal1163; terminal rotation inherited source identity not directly logged"
+}

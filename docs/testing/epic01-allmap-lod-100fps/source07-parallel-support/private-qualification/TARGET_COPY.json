@@ -1,0 +1,8 @@
+{
+  "command": "cp -a --reflink=always",
+  "separate_controlELF_inodes": [
+    7522962,
+    7531654
+  ],
+  "source_Etarget_write": false
+}

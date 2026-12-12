@@ -1,0 +1,45 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.610097680997569,
+    "log": "docs/testing/epic01-completion/logs/final-static-fmt.txt",
+    "utc": "2026-12-03T05:54:04.492236+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 12.211567921971437,
+    "log": "docs/testing/epic01-completion/logs/final-static-clippy.txt",
+    "utc": "2026-12-03T05:54:16.704533+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 210.58231817395426,
+    "log": "docs/testing/epic01-completion/logs/final-static-workspace.txt",
+    "utc": "2026-12-03T05:57:47.287485+00:00"
+  }
+]

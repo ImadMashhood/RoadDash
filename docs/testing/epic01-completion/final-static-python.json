@@ -1,0 +1,14 @@
+{
+  "source_commit": "a2e4a71c27f27f2a9b9ecb5363b7e65a012184cf",
+  "command": "python3 -m unittest test_audit test_roadmap test_world_inputs test_racer_ai_checks",
+  "working_directory": "tools",
+  "passed": 22,
+  "failed": 0,
+  "exit_code": 0,
+  "native_sequence_wrapper": {
+    "path": "tools/run_epic01_native_sequence.py",
+    "syntax_and_help_passed": true,
+    "runtime_executed": false
+  },
+  "limits": "Python guards and wrapper syntax/help only; full Rust/native results recorded separately."
+}

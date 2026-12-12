@@ -1,0 +1,17 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/city_preview",
+  "binary_sha256": "149f663ceabfb103be98f2772ef9e3c2e30cf4a1919f28848a8ab01d2d00bcfc",
+  "source_manifest_sha256": "b48d127ead027c38a9624f4eb4615d749bedb64ae48849d8156b3c2ef0d2fef7",
+  "same_required_release_build": true,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/clearance-query-integrated-checks-continuation/checks.json",
+  "release_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release"
+  ],
+  "release_finished_utc": "2026-12-04T00:48:13.319841+00:00",
+  "binary_mtime_utc": "2026-12-04T00:48:12.971171+00:00",
+  "uncommitted_source": true,
+  "scope": "cargo build --release builds package library and all default binaries, including auto-discovered src/bin/city_preview.rs; successful exact-source release before later main edits. Native preview pending."
+}

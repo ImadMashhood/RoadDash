@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "old3732",
+    "command": [
+      "cargo",
+      "+1.97.1",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit": 1
+  },
+  {
+    "profile": "new9a-stage-g-main-policy",
+    "command": [
+      "cargo",
+      "+1.97.1",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit": 1
+  }
+]

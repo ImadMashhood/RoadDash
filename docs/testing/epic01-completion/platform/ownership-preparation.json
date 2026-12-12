@@ -1,0 +1,9 @@
+{
+  "status": "CORRECTED_OWNERSHIP_HARNESS_UNRUN",
+  "runner_sha256": "26ef557fbe20088afd32ce93e4b0a274276070164d075fd7780f09370808b6e9",
+  "pure_controls_passed": 12,
+  "syntax_check_passed": true,
+  "native_audio_input_actions_for_diagnosis": false,
+  "v3_exact_script_preserved": true,
+  "new_receipts": "audio_ownership_checks bounded32 with first16candidates/counts/lineage evenbeforefailure; stable stream/client/serial/PID evidence required duringcapture"
+}

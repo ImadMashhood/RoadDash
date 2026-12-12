@@ -1,0 +1,113 @@
+{
+  "both_passed": true,
+  "source": "8f12e67c05d670e6ecabc62bb6486225e4a809c0203f8e7728624a5568cd884b",
+  "binary_sha256": "cffa011198cb56c0aa7b52f0f633b79ecc8893178f31da433460b666634ce34f",
+  "results": [
+    {
+      "rig": "default",
+      "summary": {
+        "case": "animal-mount-hit60",
+        "baseline": false,
+        "passed": true,
+        "failures": [],
+        "decoded_images": [
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/00-pre-contact.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "743cf726161567badd19f2f901708875794d181cb6143ce5726f26c770aea716"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/01-separated-physical-bodies.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "a2c8c5dbcb7fe566d2a3ac7237b1946f726d3c769bdc77a2419722d03ae763e7"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/02-rider-recovered.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "719c9a6065ceb659b0e381b6b49fcec1b7a5d8ca8ef85aa3496313f24c9902c3"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-default/captures/03-natural-animal-restoration.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "b1be58bb743a076f25b6d2b70a2143b8199a6298f0034b6995b8f1e6aef3b0f6"
+          }
+        ],
+        "full_matrix_claim": false,
+        "contact_outcome": true,
+        "near_pass_outcome": false,
+        "mode": "hit",
+        "speed_kmh": 60,
+        "cleanup_outcome": true,
+        "recovery_outcome": true
+      },
+      "full_report_sha256": "1e0be2457ca97c5e48b6375ceaf00a7bbf9b2615d3925c519b48b4eeba0dec54"
+    },
+    {
+      "rig": "baseline",
+      "summary": {
+        "case": "animal-mount-hit60",
+        "baseline": true,
+        "passed": true,
+        "failures": [],
+        "decoded_images": [
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/00-pre-contact.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "982f330ebe071b27bb8b6a4585b9ddc908626d2e78827cd0a3a3c1471b5a0c37"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/01-separated-physical-bodies.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "1fc18645c06c3739941ee636d4cb7597e1790ba5463c134f98dbee5f0a727e93"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/02-rider-recovered.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "fdc3a423124ba34e375e4c4cf820165ac3230f817758155413f4b0727ce88992"
+          },
+          {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-animal-cow-lease-mount-hit60-baseline/captures/03-natural-animal-restoration.png",
+            "size": [
+              1440,
+              900
+            ],
+            "sha256": "659aa1373f05bb02e2136007f073a9b13f339f53897dc01ace5099ad5b429fe4"
+          }
+        ],
+        "full_matrix_claim": false,
+        "contact_outcome": true,
+        "near_pass_outcome": false,
+        "mode": "hit",
+        "speed_kmh": 60,
+        "cleanup_outcome": true,
+        "recovery_outcome": true
+      },
+      "full_report_sha256": "a24b6828be5e6105567a292214c981db3bc206a97d6dd02e100515b361666e87"
+    }
+  ],
+  "pngs_decoded": 8,
+  "pngs_visually_reviewed": 0,
+  "concurrent_private_two_job_ai_compilation": true,
+  "performance_or_human_claim": false
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "owned historical Cargo/descendant CPU qualification resource sample, NOTgame performance",
+  "elapsed_s": 1.000820639077574,
+  "cpu_cores_same_generation_lower_bound": 0.009991800338187166,
+  "rss_kb_process_sum": 137000,
+  "processes": [
+    {
+      "pid": 3207123,
+      "start_ticks": 58940944,
+      "comm": "cargo",
+      "ticks": 157,
+      "rss_kb": 137000
+    }
+  ]
+}

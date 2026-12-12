@@ -1,0 +1,9 @@
+{
+  "status": "prepared",
+  "source_manifest_sha256": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+  "changed": [
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/joint.rs"
+  ],
+  "same_lock_toml_assets_all_other_files": true,
+  "base_unchanged": true
+}

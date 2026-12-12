@@ -1,0 +1,99 @@
+{
+  "scope": "bounded functional evidence publication; raw artifacts unchanged; no ticket closure or FPS claim",
+  "raw_and_original_evidence": {
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-off/native.txt": {
+      "sha256": "d0a262012e3db0f653f3741967fef069fbd114f882b1477ef56be06c9b4dfa1e",
+      "bytes": 551
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-off/performance/performance-295317.jsonl": {
+      "sha256": "51076ae145da0e520a45a2482bf73dc7e7199f2a092e6dd5d42d822ae77996c2",
+      "bytes": 1136587
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-off/receipt.json": {
+      "sha256": "992568334c066c671d055f8441d82a5e27b8b889869ea836f15de0c8df5ef9fb",
+      "bytes": 933
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-off/screenshots/racer-ai.json": {
+      "sha256": "5463ba17596319530d244167e66f26275ac967771e8bca40b9569b3f71434274",
+      "bytes": 890622
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-on/native.txt": {
+      "sha256": "28b351b951da9c204bef53931b45ad1585b6e2499231a438bce2d12b82bdbb4a",
+      "bytes": 550
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-on/performance/performance-289221.jsonl": {
+      "sha256": "e717d9fae67e4ed2ffb720559fb39aa29fe2c9e303489b3204c1dfc9680b2048",
+      "bytes": 1090905
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-on/receipt.json": {
+      "sha256": "c0aa77a0e559b0389a756cb035f713091831a9389ab2431711d89b292dfd0d2e",
+      "bytes": 933
+    },
+    "docs/testing/issue26-racer-ai/perf-start-source08-bundle3600-01-bundle-on/screenshots/racer-ai.json": {
+      "sha256": "a5c964b99d68c77ae67da66d2b187f51fcc1d0decb20e03a3c2480dfa922dc08",
+      "bytes": 890622
+    },
+    "output/testing/epic01-ai-production-attribution-private/PERF_START_SOURCE08_3600_PROTOCOL.md": {
+      "sha256": "92e554820c30c9119e4681b7228f8ff81822391cdaa2a46ef7366bb567f9132c",
+      "bytes": 2919
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/INDEPENDENT_RESULT.json": {
+      "sha256": "93fdadd879e9240327c475d4b781824c8eb4307784c20965e4226f60d74d0560",
+      "bytes": 2561
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/REPORT.md": {
+      "sha256": "ce8f081f59a4980a3d8c467370d593d4d39f569ea50caa54996c0f69e34d19c6",
+      "bytes": 1708
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/pair.json": {
+      "sha256": "a0ec4feda9bc41b4342fa413218431dd2028e06e9645fe500a2b760aa6f89b54",
+      "bytes": 14585
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/perf-start-source08-bundle3600-01-bundle-off-validator.txt": {
+      "sha256": "7f141c552f3f3d49eae5c9afb1fd66c646cb5915f980623a0ce083dd5ad35d46",
+      "bytes": 847
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/perf-start-source08-bundle3600-01-bundle-on-validator.txt": {
+      "sha256": "6bacad0cc0c1cb2e5714e14b5bc4f4adcc97c249f12a0a35b78915d02985cc12",
+      "bytes": 847
+    },
+    "output/testing/epic01-ai-production-attribution-private/perf-start-source08-3600/perf-start-source08-bundle3600-01/source-files.json": {
+      "sha256": "1246003440f261e38c3895a00979ba51973cee4974800777f10e96914d074f0a",
+      "bytes": 152086
+    },
+    "output/testing/epic01-ai-production-attribution-private/run_bundle_source08_3600.py": {
+      "sha256": "f3864a3ac95d8da221e503dd8caadee2e79ed0f413747976a03f4cbd349fabe3",
+      "bytes": 17130
+    },
+    "output/testing/epic01-allmap-lod-100fps/source08-release-attestation.json": {
+      "sha256": "a3d26cc05449813451ec682837b30e990952333a653f25713a83b6ed68060ed6",
+      "bytes": 714
+    }
+  },
+  "published_files": {
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/INDEPENDENT_RESULT.json": {
+      "sha256": "93fdadd879e9240327c475d4b781824c8eb4307784c20965e4226f60d74d0560",
+      "bytes": 2561
+    },
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/pair.json": {
+      "sha256": "a0ec4feda9bc41b4342fa413218431dd2028e06e9645fe500a2b760aa6f89b54",
+      "bytes": 14585
+    },
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/run_bundle_source08_3600.py": {
+      "sha256": "f3864a3ac95d8da221e503dd8caadee2e79ed0f413747976a03f4cbd349fabe3",
+      "bytes": 17130
+    },
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/PERF_START_SOURCE08_3600_PROTOCOL.md": {
+      "sha256": "92e554820c30c9119e4681b7228f8ff81822391cdaa2a46ef7366bb567f9132c",
+      "bytes": 2919
+    },
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/REPORT.md": {
+      "sha256": "8efc6ea0927962a5c882c9e0e402316a3e2961414c003de2049b9e25532048d4",
+      "bytes": 2314
+    },
+    "docs/testing/epic01-allmap-lod-100fps/source08-cache-bundle-3600/ROOT_REVIEW.json": {
+      "sha256": "f3f8b5ceb836d04e6342a50b2eab3580b69abf8639dd5ece556d1f5db4e7eaad",
+      "bytes": 476
+    }
+  }
+}

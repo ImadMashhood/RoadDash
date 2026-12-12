@@ -1,0 +1,18 @@
+{
+  "same_run_only": true,
+  "cross_run_identity_inference": false,
+  "mappings": {
+    "4294966940": {
+      "entity": 4294966940,
+      "debug": "355v0",
+      "source": {
+        "entity": 4294966940,
+        "geometry_hash": 572235430899399280,
+        "id": "shoulder/0/10700..10780",
+        "input_triangles": 256,
+        "retained_triangles": 0
+      },
+      "metadata_source": "same diagnostic report rows[*].geometry.backend.original_rays[*].hit.source"
+    }
+  }
+}

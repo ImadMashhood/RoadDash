@@ -1,0 +1,10 @@
+--- a/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint.rs
++++ b/vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint.rs
+@@ -177,6 +177,7 @@
+                     mb2,
+                     i - DIM,
+                     [joint.limits[i].min, joint.limits[i].max],
++                    joint.angular_coordinate_chart,
+                     joint.softness,
+                     WritebackId::Limit(i),
+                 );

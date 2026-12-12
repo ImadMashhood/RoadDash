@@ -1,0 +1,51 @@
+--- proposal-88e959.py
++++ run_metro0_c801.py
+@@ -113,6 +113,9 @@
+     except Exception as error:
+         record['launcher_error']=repr(error)
+     finally:
++        # Shield bounded owned cleanup/reap; restore caller handlers afterward.
++        for sig in previous:
++            signal.signal(sig, signal.SIG_IGN)
+         if child is not None:
+             record['cleanup']=original['cleanup_owned_group'](child)
+             record['launcher_exit_code']=child.returncode
+@@ -126,20 +129,24 @@
+     if record.get('cleanup',{}).get('group_still_present'):failures.append('owned_group_not_quiescent')
+     for name in ['receipt.json','screenshots/racer-ai.json']:
+         if not (raw/name).is_file():failures.append('missing_'+name)
+-    if (raw/'receipt.json').is_file():
+-        receipt=json.loads((raw/'receipt.json').read_text())
+-        record['original_runner_receipt']=receipt
+-        if receipt.get('binary_sha256')!=BINARY:failures.append('runner_binary_sha_mismatch')
+-        if receipt.get('timing_complete') is not True:failures.append('original_timing_not_passed')
+-    if (raw/'screenshots/racer-ai.json').is_file():
+-        report=json.loads((raw/'screenshots/racer-ai.json').read_text())
+-        rows=[r for r in report.get('samples',[]) if r.get('id')==0]
+-        record.update(exit_reason=report.get('exit_reason'),timing_proof=report.get('timing_proof'),
+-                      final_slot_zero_sample=rows[-1] if rows else None)
+-        if not rows:failures.append('missing_slot_zero_sample')
+-        if report.get('required_proof_incomplete'):failures.append('required_proof_incomplete')
+-        if str(report.get('exit_reason','')).startswith('slot_zero_wasted:') or any(r.get('wasted') for r in rows):
+-            failures.append('authoritative_slot_zero_wasted')
++    try:
++        if (raw/'receipt.json').is_file():
++            receipt=json.loads((raw/'receipt.json').read_text())
++            record['original_runner_receipt']=receipt
++            if receipt.get('binary_sha256')!=BINARY:failures.append('runner_binary_sha_mismatch')
++            if receipt.get('timing_complete') is not True:failures.append('original_timing_not_passed')
++        if (raw/'screenshots/racer-ai.json').is_file():
++            report=json.loads((raw/'screenshots/racer-ai.json').read_text())
++            rows=[r for r in report.get('samples',[]) if r.get('id')==0]
++            record.update(exit_reason=report.get('exit_reason'),timing_proof=report.get('timing_proof'),
++                          final_slot_zero_sample=rows[-1] if rows else None)
++            if not rows:failures.append('missing_slot_zero_sample')
++            if report.get('required_proof_incomplete'):failures.append('required_proof_incomplete')
++            if str(report.get('exit_reason','')).startswith('slot_zero_wasted:') or any(r.get('wasted') for r in rows):
++                failures.append('authoritative_slot_zero_wasted')
++    except (OSError, ValueError, TypeError, AttributeError) as error:
++        record['original_result_parse_error']=repr(error)
++        failures.append('invalid_original_result_json_or_schema')
+     native=raw/'native.txt'
+     errors=[l for l in native.read_text(errors='replace').splitlines()
+             if re.search(r'\bERROR\b|panicked at|Shader compilation error',l)] if native.exists() else ['native_log_missing']

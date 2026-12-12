@@ -2,7 +2,13 @@
 use crate::{AttackSide, VehicleIntent};
 use serde::{Deserialize, Serialize};
 pub const RACERS: usize = 15;
-pub const PROTOCOL: u32 = 4;
+// Protocol5 adds explicit retired-but-not-standing NPC state. Protocol4 peers
+// must be rejected rather than treating an empty physical batch as standing.
+pub const PROTOCOL: u32 = 5;
+pub fn compatible_protocol(remote: u32) -> bool {
+    remote == PROTOCOL
+}
+
 /// Voice chat fades out over 55 meters of world-space separation.
 pub fn proximity_voice_gain(distance: f32) -> u8 {
     const RANGE_METERS: f32 = 55.;
@@ -85,6 +91,14 @@ pub fn decode_endpoint(code: &str) -> Option<([u8; 4], u16)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn retired_actor_protocol_rejects_legacy_without_save_migration() {
+        assert_eq!(PROTOCOL, 5);
+        assert!(compatible_protocol(5));
+        assert!(!compatible_protocol(4));
+        assert!(!compatible_protocol(6));
+        assert_eq!(crate::SAVE_SCHEMA_VERSION, 1);
+    }
     #[test]
     fn code_round_trip() {
         for ip in [[127, 0, 0, 1], [192, 168, 20, 55], [255, 255, 255, 255]] {

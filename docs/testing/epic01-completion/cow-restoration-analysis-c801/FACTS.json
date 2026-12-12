@@ -1,0 +1,434 @@
+[
+  {
+    "case": "cow-hit60-default",
+    "raw_report": "docs/testing/epic01-completion/animal-current16-c801/cases/cow-hit60-default/animal-native-pilot.json.gz",
+    "raw_report_decompressed_sha256": "a180f1b0b64f5144430c06eded70d08d1a78bd755703bf0ef949ffb8a1c9d614",
+    "native_exit": 1,
+    "respawn_diagnostics": null,
+    "natural_restoration": null,
+    "independent_cleanup_outcome": false,
+    "foreign_retained_rows": 0,
+    "first_retired_sample": {
+      "bike": {
+        "position": [
+          -486.212158203125,
+          94.02311706542969,
+          7734.03564453125
+        ],
+        "rotation": [
+          -0.032594699412584305,
+          0.10894419997930527,
+          0.0035758386366069317,
+          0.993506908416748
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.002524202223867178,
+        -0.0012460025027394295,
+        -0.011340520344674587
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.599998474121094,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.349891662597656,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7877502441406,
+          94.94151306152344,
+          7740.52490234375
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1230,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "final_sample": {
+      "bike": {
+        "position": [
+          -486.212158203125,
+          94.02311706542969,
+          7734.03564453125
+        ],
+        "rotation": [
+          -0.032594699412584305,
+          0.10894419997930527,
+          0.0035758386366069317,
+          0.993506908416748
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.002524204086512327,
+        -0.001245998777449131,
+        -0.011340527795255184
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.91666030883789,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 39.84956359863281,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7877502441406,
+          94.94151306152344,
+          7740.52490234375
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 2520,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "post_retired_samples_with_wreck": 0,
+    "retired_sample_count": 87,
+    "setup_target_pose_NOT_exact_Npc_spawn": {
+      "position": [
+        -486.77886962890625,
+        94.10599517822266,
+        7735.111328125
+      ],
+      "rotation": [
+        0.0,
+        0.11126664280891418,
+        0.0,
+        0.9937905073165894
+      ]
+    },
+    "runtime_errors": []
+  },
+  {
+    "case": "cow-hit60-baseline",
+    "raw_report": "docs/testing/epic01-completion/animal-current16-c801/cases/cow-hit60-baseline/animal-native-pilot.json.gz",
+    "raw_report_decompressed_sha256": "0702936907c41a88ef2bf93aaecec7c78e59e482a426f6b18dec68103f5f3ade",
+    "native_exit": 1,
+    "respawn_diagnostics": null,
+    "natural_restoration": null,
+    "independent_cleanup_outcome": false,
+    "foreign_retained_rows": 0,
+    "first_retired_sample": {
+      "bike": {
+        "position": [
+          -486.1100769042969,
+          94.14464569091797,
+          7735.7734375
+        ],
+        "rotation": [
+          -0.032370612025260925,
+          0.1097593754529953,
+          0.003567737527191639,
+          0.9934245944023132
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.0024701885413378477,
+        -0.0013359293807297945,
+        -0.011263261549174786
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.73332977294922,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.499889373779297,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7188415527344,
+          95.11719512939453,
+          7741.60986328125
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1260,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "final_sample": {
+      "bike": {
+        "position": [
+          -486.1100769042969,
+          94.14464569091797,
+          7735.7734375
+        ],
+        "rotation": [
+          -0.032372646033763885,
+          0.1097593829035759,
+          0.0035674527753144503,
+          0.9934245347976685
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.002469983184710145,
+        -0.001290943124331534,
+        -0.011262333951890469
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.53333282470703,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 39.99956130981445,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -484.7188415527344,
+          95.11719512939453,
+          7741.60986328125
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 2550,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "post_retired_samples_with_wreck": 0,
+    "retired_sample_count": 87,
+    "setup_target_pose_NOT_exact_Npc_spawn": {
+      "position": [
+        -486.77886962890625,
+        94.10599517822266,
+        7735.111328125
+      ],
+      "rotation": [
+        0.0,
+        0.11126664280891418,
+        0.0,
+        0.9937905073165894
+      ]
+    },
+    "runtime_errors": []
+  },
+  {
+    "case": "cow-hit120-default",
+    "raw_report": "docs/testing/epic01-completion/animal-current16-c801/cases/cow-hit120-default/animal-native-pilot.json.gz",
+    "raw_report_decompressed_sha256": "24af245b945e1b0ca83d4396ac493ce7f2f388a1a5ad14871c4af0f867d377ad",
+    "native_exit": 1,
+    "respawn_diagnostics": null,
+    "natural_restoration": null,
+    "independent_cleanup_outcome": false,
+    "foreign_retained_rows": 0,
+    "first_retired_sample": {
+      "bike": {
+        "position": [
+          -486.58013916015625,
+          94.14610290527344,
+          7735.89990234375
+        ],
+        "rotation": [
+          -0.032362762838602066,
+          0.10981274396181107,
+          0.0035688031930476427,
+          0.9934189319610596
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.0024472041986882687,
+        -0.0011778288753703237,
+        -0.011267542839050293
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.53333282470703,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 18.1832275390625,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -479.0429992675781,
+          95.21513366699219,
+          7742.65869140625
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 1230,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "final_sample": {
+      "bike": {
+        "position": [
+          -486.58013916015625,
+          94.14610290527344,
+          7735.89990234375
+        ],
+        "rotation": [
+          -0.03236280754208565,
+          0.10981274396181107,
+          0.0035687624476850033,
+          0.9934189319610596
+        ]
+      },
+      "disabled_body": true,
+      "disabled_root": true,
+      "grounded": true,
+      "incoming_velocity": [
+        -0.0024472041986882687,
+        -0.001178475678898394,
+        -0.011267565190792084
+      ],
+      "npc_active": false,
+      "npc_lifecycle_elapsed": 17.583332061767578,
+      "npc_parts": 0,
+      "npc_retired_awaiting_clear": true,
+      "physical_animal_count": 0,
+      "physical_cowboy_count": 0,
+      "race_elapsed": 39.93289566040039,
+      "rider_parts": 0,
+      "rider_rescues": 0,
+      "rider_stage": "Riding",
+      "target": {
+        "position": [
+          -479.0429992675781,
+          95.21513366699219,
+          7742.65869140625
+        ],
+        "rotation": [
+          0.0,
+          0.11126664280891418,
+          0.0,
+          0.9937905073165894
+        ]
+      },
+      "target_derivative": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "temporary_npc_wait": {
+        "deadline": null,
+        "owner": null,
+        "recovery_elapsed": 0.0
+      },
+      "tick": 2535,
+      "wreck": null,
+      "wreck_velocity": null
+    },
+    "post_retired_samples_with_wreck": 0,
+    "retired_sample_count": 88,
+    "setup_target_pose_NOT_exact_Npc_spawn": {
+      "position": [
+        -486.77886962890625,
+        94.10599517822266,
+        7735.111328125
+      ],
+      "rotation": [
+        0.0,
+        0.11126664280891418,
+        0.0,
+        0.9937905073165894
+      ]
+    },
+    "runtime_errors": []
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "failures": [
+    "native_exit_or_runtime_error",
+    "original_full_plan_incomplete",
+    "capture_acknowledgements_incomplete"
+  ],
+  "selected_stage": null,
+  "full_plan_completed": false,
+  "decoded_images": 40,
+  "human_or_performance_claim": false
+}

@@ -1,0 +1,47 @@
+{
+  "status": "STAGE1 PASS ONLY; full typed-mode heap/resweep port NOT implemented or tested",
+  "base_head": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "production_backend_base": "83fbc4cbb32319d606d47959e923c7172a151963",
+  "scope": "Stage1 actual installed nonlinear pair cast and exact historical minimum-progress clamp, untouched rotating-box fixture, conservative all-candidate admission. Full typed-mode heap/resweep port is NOT implemented before this mandatory gate.",
+  "baseline": "No production edit; isolated11Modern unchanged.",
+  "current_parry": "0.31.1; oldRapier0.31 declared Parry0.25.1; no arithmetic identity claim",
+  "old_source": [
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "5e7ea280f2f86d330f9e88c8b01f5fbeb7243824e84f662c07f0d1402d455361"
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/toi_entry.rs",
+      "sha256": "973a1531a5474484c602cc57f6ea690a9f8cc84f2faf8d4e8ccb8f2774f98415"
+    }
+  ],
+  "modified": [
+    {
+      "path": "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "sha256": "f693b97e0a138ebac6aed4f4e143efaaf54000e40437d0e3d7d8c67dcf80f3af"
+    }
+  ],
+  "source_archive_sha256": "68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f",
+  "old_license_sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+  "old_license": "Apache-2.0, full11347-byte installed package LICENSE; no crateVCS metadata present",
+  "old_derived_semantics": {
+    "activation": "ccd_thickness/10 rather than Modern*.5; old force pretest also differs and is NOT yet ported",
+    "extent": "bounding-sphere center norm+radius in body origin coordinates rather than Modern COM max_extent",
+    "minimum_progress": "min(dt, .15*ccd_thickness/max_point_velocity)",
+    "narrowphase": "installed public nonlinear cast; not bit-identical oldParry0.25.1"
+  },
+  "result": {
+    "passed": 1,
+    "failed": 0,
+    "filtered_out": 82,
+    "compile_seconds": 8.39
+  },
+  "artifact_sha256": "fb744a18d2a71c5a04ca4dbbcd9ac1e8c8d30010e9e30afafed492f24c94c099",
+  "not_run": [
+    "full legacyheap/resweep algorithm",
+    "original20",
+    "paired18",
+    "adversarial38",
+    "native"
+  ]
+}

@@ -1,0 +1,18 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.36s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 11 tests
+test npc::tests::respawn_diagnostic_is_absent_by_default_through_a_real_gate_attempt ... ok
+test npc::tests::child_collider_impacts_knock_down_the_owner_and_disable_its_whole_body ... ok
+test npc::tests::actor_ragdolls_are_bounded_and_reset_cleans_every_part ... ok
+test npc::tests::retired_standing_waits_for_missing_or_ambiguous_real_context_then_retries ... ok
+test npc::tests::standing_respawn_waits_until_the_original_spot_is_clear ... ok
+test npc::tests::respawn_diagnostic_observes_the_original_blocker_without_overriding_it ... ok
+test npc::tests::knocked_down_crossing_patrol_does_not_advance_its_path_phase ... ok
+test npc::tests::direct_melee_spawns_human_and_quadruped_topologies_without_bikes ... ok
+test npc::tests::new_actor_skins_preserve_physical_specs_and_ejection_momentum ... ok
+test npc::tests::paused_clock_preserves_deadline_and_countdown_clears_retired_wait ... ok
+test npc::tests::original_cow_and_pedestrian_retire_physics_while_spawn_remains_blocked ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 786 filtered out; finished in 3.72s
+

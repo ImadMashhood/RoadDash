@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-04T10:55:13.625515+00:00",
+  "proposal_only_no_candidate_applied": true,
+  "stage_a": "Exact current main same-version three simplex reduction swaps, retaining previous witness association; NO Triangle/Cuboid dispatch change yet",
+  "pristine_crate_version": "parry3d0.31.1",
+  "pristine_license": "Apache-2.0 (Cargo manifest; preserve original crate license files when vendored)",
+  "patch_sha256": "c706b115b6a30279258a8913246044fa048ecbc40ed37e9aa071e276622b5f89",
+  "pristine_source_sha256": "e98dff10973194683a5f54dd2ab7c373b9a7e8f565d15607e9e8226da00b4950",
+  "proposed_source_sha256": "bcbc9d55482b7c84f5be1a3569a53ffa7896cd8b7497eb154951251d31493904",
+  "profile_source_before": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+  "original_new_binary_sha256": "18aa49f18ffa1594d6985c1bd18f26576b779e9b7758ee4749bad3ba5c369753",
+  "related_source_pins": {
+    "output/testing/epic01-engine03-cpu-qualification/ORIGINAL_PEAK_SUMMARY.json": "d8bfefd36f7cd8700716b0d0a0b310544a15697547f67a838c50e96c92e4a366",
+    "output/testing/epic01-engine03-cpu-qualification/ORIGINAL_INITIAL_PROPERTIES.json": "4bd61c99762940adf0d1a5de799bf451561d2eeffd3539f5e294048c7906fcc5",
+    "output/testing/epic01-engine03-cpu-qualification/PHYSICAL_RESULTS.json": "223736ec80e31bf87d1f96545db1fe92ff53ee05131a23938259f5bb283c2238",
+    "output/testing/epic01-engine03-cpu-qualification/original_peak_probe.rs": "11a0817382ee3ced792830f36e0fb3253d2ebfc18bd8038d03cb3cb8764cf678"
+  }
+}

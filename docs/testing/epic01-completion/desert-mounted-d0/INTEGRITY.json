@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "files": {
+    "ARCHIVE.json": {
+      "bytes": 61424,
+      "sha256": "bdcfdc11679d90e1b71de8d708276babc5f4f323ce62b78bbd52f3fb4e2b02ca"
+    },
+    "ASSESSMENT.md": {
+      "bytes": 8026,
+      "sha256": "c54dd4f1a22943ae2aa98f197db51d2b2ae50f9296cd32117ef3481a53fdbf82"
+    },
+    "MOUNT01-SOURCE-BRIDGE.json": {
+      "bytes": 7543,
+      "sha256": "816cc8a01aaf48789cc77257b746525065b3f91f193bf653cc0bf5ededd217ec"
+    },
+    "MOUNT9-NATIVE-PAIR.json": {
+      "bytes": 7989,
+      "sha256": "b9127037adb18f8ff7cccf42f15c72d93c38b15ce9c433b2cf8fc0fbfbd22b48"
+    },
+    "RESULT.json": {
+      "bytes": 31074,
+      "sha256": "11c0252779838a9611f97bcc50e2d8424ee0fd42a9d3fab16a55889376b4a19e"
+    },
+    "VISUAL_REVIEW.json": {
+      "bytes": 5215,
+      "sha256": "e5f9290f8279d4fc109b5ab9133f5e8b5271cf5b2768e00e5516d2a8d5f20e48"
+    },
+    "continuation/PREPARATION.json": {
+      "bytes": 1647,
+      "sha256": "5fae05347c00b87f8a0fce68eb04905c632a470ad4fb0f18db8ad7143a87ca9c"
+    },
+    "continuation/PROTOCOL.md": {
+      "bytes": 1192,
+      "sha256": "78ede2aea3817f79b088a0d96cbb6a979e134b82190b7df250fea3cc8ada0ef3"
+    },
+    "continuation/fences.py": {
+      "bytes": 1772,
+      "sha256": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "continuation/mock-controls.txt": {
+      "bytes": 104,
+      "sha256": "dcd2147edfda2291b456dfb6d9f3021f0fed07760d5a1c8869fc5446f30e28fe"
+    },
+    "continuation/owned_process.py": {
+      "bytes": 3951,
+      "sha256": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e"
+    },
+    "continuation/preparation-plan.json": {
+      "bytes": 1256,
+      "sha256": "d24a051c6c8d24b31cfc0cfdf67e30dcd05488b18a4a6e5958360dc7e3b7ee11"
+    },
+    "continuation/run_mounted_seven.py": {
+      "bytes": 15186,
+      "sha256": "22921c47b919dd76785308bc4dbe9b712426e473c75ec3aac8bc50c69aaefec4"
+    },
+    "continuation/test_continuation.py": {
+      "bytes": 1132,
+      "sha256": "6e712b7886d37051499f2192d6c5a0c93ff72693b2965d2a80c8b785b37c8bfe"
+    },
+    "continuation/validate_mounted_six.py": {
+      "bytes": 9658,
+      "sha256": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be"
+    },
+    "protocol/PLANNED_CASES.json": {
+      "bytes": 1665,
+      "sha256": "fe2d0b51026fe251ca946d983a67f1543c9f010383631d704b153f21e2d52a97"
+    },
+    "protocol/PREPARATION.json": {
+      "bytes": 2144,
+      "sha256": "ad05a84933153037a35bbadc5c4ee876c434ba0e1a3c6ffacf8675b460e8dc12"
+    },
+    "protocol/PROTOCOL.md": {
+      "bytes": 7945,
+      "sha256": "6bdfce88653f43498aa6e9040af27b77b74f03e49c12f587df97541f8b9fae75"
+    },
+    "protocol/fences.py": {
+      "bytes": 1772,
+      "sha256": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "protocol/mock-tests-auxiliary-final.log": {
+      "bytes": 4513,
+      "sha256": "4570dbb1eedf44f1b088dd66e21b18accd24b709dfa5e4501c78b9d222e4abc5"
+    },
+    "protocol/owned_process.py": {
+      "bytes": 3951,
+      "sha256": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e"
+    },
+    "protocol/run_mounted_six.py": {
+      "bytes": 14107,
+      "sha256": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a"
+    },
+    "protocol/test_protocol.py": {
+      "bytes": 14372,
+      "sha256": "f2b67e36cc42b8640a3d99d7dc25bfdd9d6b730f31d971a8aae7e549d2a57a74"
+    },
+    "protocol/validate_mounted_six.py": {
+      "bytes": 9658,
+      "sha256": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be"
+    },
+    "raw/asset-files.json.gz": {
+      "bytes": 446584,
+      "sha256": "0aaab4e0593dfa3bfffbbe8dd35e1be7ba51e356347f7032562331d21a0db35d"
+    },
+    "raw/matrix.json.gz": {
+      "bytes": 7493,
+      "sha256": "4495e49490aef0d261c85cbf99de717825a2da5664bfccf2c0ab13800878e27a"
+    },
+    "raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-00.png": {
+      "bytes": 1062601,
+      "sha256": "cb5f243b6b560219905b7a57f9d343130427ac0e6cf51fc857780fd6d1c37e73"
+    },
+    "raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-01.png": {
+      "bytes": 1061007,
+      "sha256": "90df8e1db1e5ff24f57ae972b986f0c31ad5f734bbc04cee42823a6cba8d972e"
+    },
+    "raw/mount-10-route0-11600/captures/census-observations.json.gz": {
+      "bytes": 43468,
+      "sha256": "acf2ac9c2c7a19a4e883b69285f2b75d4261e9c87f637d76e41c7d9e5dadff5a"
+    },
+    "raw/mount-10-route0-11600/captures/fixed-crossing-observations.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "raw/mount-10-route0-11600/captures/geometry-00-00.json.gz": {
+      "bytes": 317690,
+      "sha256": "9cd2b00d77fc0857b8d15e0fd100db4a8ac0f7badbea9f570f6fed3c4c7c7f6b"
+    },
+    "raw/mount-10-route0-11600/captures/geometry-00-01.json.gz": {
+      "bytes": 267269,
+      "sha256": "fb0e3c5186538f503e35c89442d397279c03c3b543d19dae86bc031256b5c2f4"
+    },
+    "raw/mount-10-route0-11600/captures/native-hoof-mesh-identities.json": {
+      "bytes": 32058,
+      "sha256": "bd5a815cebe71e25bdf151e27db957f273c19b678afb0651ccc4278d34c53087"
+    },
+    "raw/mount-10-route0-11600/captures/native-hoof-observations.json.gz": {
+      "bytes": 96390,
+      "sha256": "22e267b32f66c548e4fb53a380ad28fd9045e482917950c50f5fe46f5ce25721"
+    },
+    "raw/mount-10-route0-11600/captures/observer-report.json": {
+      "bytes": 27883,
+      "sha256": "a5b2ea66ec0ba40883ba845bc646a681cf6451ac1b6d55fd908522b606b74ba0"
+    },
+    "raw/mount-10-route0-11600/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "a152dc21e1b251c517cebafc49e09404aa61e9b02fddafa6538ade1f7e28a3c4"
+    },
+    "raw/mount-10-route0-11600/execution.json": {
+      "bytes": 12997,
+      "sha256": "4d82d61f2b965fa0df695dabb41d9ac2d825f3048e471710f2bfacf3b31910a9"
+    },
+    "raw/mount-10-route0-11600/native.txt": {
+      "bytes": 548,
+      "sha256": "beeb70360c84b26b6112340592a26bcb007477b1e122013e8be12df3414fd532"
+    },
+    "raw/mount-10-route0-11600/validation.json": {
+      "bytes": 2272,
+      "sha256": "853f00f725b1f40adf9f0212ca78a1ccf3c149c50416c65e76b1a7482ad7f953"
+    },
+    "raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-00.png": {
+      "bytes": 1156894,
+      "sha256": "5cb607d8c420197d4572876fc3005fdb42eb585b40c25e19cf38efa89b984765"
+    },
+    "raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-01.png": {
+      "bytes": 1004747,
+      "sha256": "a435fa084e117ee8e876dc34a5af8074b7b57742d79a73f1f99008d927f29867"
+    },
+    "raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-02.png": {
+      "bytes": 1040782,
+      "sha256": "1f27f38839e762febc155ecf046cc09c5c939357fb8714d32631a5215ff911ef"
+    },
+    "raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-03.png": {
+      "bytes": 1063838,
+      "sha256": "6b5216330dc2eeee73d6ce4bc9501a0ad8146862b54da4561afba4b7fcd06703"
+    },
+    "raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-04.png": {
+      "bytes": 1158620,
+      "sha256": "8b37669a8c3c8076e6be8c4a3a2a66642c9f6d79bc4abbbbd7d2f57bebd22691"
+    },
+    "raw/mount-5-route0-6060/captures/census-observations.json.gz": {
+      "bytes": 126562,
+      "sha256": "190c08739fc121aa1a43a3ba21bda15475a4e93564b78880334c2e08927e7459"
+    },
+    "raw/mount-5-route0-6060/captures/fixed-crossing-observations.json.gz": {
+      "bytes": 42089,
+      "sha256": "e73b18e33f11c14e967205d2da52badc0f17bbdf92fa903bea083a25d8a99a71"
+    },
+    "raw/mount-5-route0-6060/captures/geometry-00-00.json.gz": {
+      "bytes": 311296,
+      "sha256": "71f1f05a3fc259621002a7bbfba37aa00b925fb7007ccf0fb86cf6769b82942c"
+    },
+    "raw/mount-5-route0-6060/captures/geometry-00-01.json.gz": {
+      "bytes": 270527,
+      "sha256": "2a3baf8ba741c5a5fd6013539e6c5d2a96626155bc11cc6952242dbfa2747e6f"
+    },
+    "raw/mount-5-route0-6060/captures/geometry-00-02.json.gz": {
+      "bytes": 269557,
+      "sha256": "8af7dd1581bd1f36fea118b181ae33f2628c7aa30b039330b4c7aa553fb4ba7d"
+    },
+    "raw/mount-5-route0-6060/captures/geometry-00-03.json.gz": {
+      "bytes": 271665,
+      "sha256": "426770e3a44ec7fac952ad4f78527b54a40de13204f97c253d249994d553a739"
+    },
+    "raw/mount-5-route0-6060/captures/geometry-00-04.json.gz": {
+      "bytes": 271913,
+      "sha256": "c9c67e4ca82cb5b2e57dfe7f7785d5b7ba0c91ec89f8d755ec1c98becde5350f"
+    },
+    "raw/mount-5-route0-6060/captures/native-hoof-mesh-identities.json": {
+      "bytes": 32057,
+      "sha256": "8f26ea56713fa60b9e32570ccf5b37969dedd875ebde3ffed99b15da0817ae76"
+    },
+    "raw/mount-5-route0-6060/captures/native-hoof-observations.json.gz": {
+      "bytes": 254342,
+      "sha256": "bce2d980db8ed9ac38eefac1daf9d7bae0a563f34358adece59ce7f4316f0abc"
+    },
+    "raw/mount-5-route0-6060/captures/observer-report.json": {
+      "bytes": 45080,
+      "sha256": "a2ea16b4cea14eb2e91d30ab763ee2dcc5646b33aef9682775a0b6f745862f17"
+    },
+    "raw/mount-5-route0-6060/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "6597221be06a29bd214b836ee6f51ecb1d19dec0f08995b6ee0d17122855548a"
+    },
+    "raw/mount-5-route0-6060/execution.json": {
+      "bytes": 14999,
+      "sha256": "a07788bda727c0fb9943f66145c903ecad2c28ba8ba4d038bec3c482f4b8d61f"
+    },
+    "raw/mount-5-route0-6060/native.txt": {
+      "bytes": 546,
+      "sha256": "ca06b1c4f08aad9b71e67001a93a3693ba2dd2924207ac94745ea5a632b44027"
+    },
+    "raw/mount-5-route0-6060/validation.json": {
+      "bytes": 3640,
+      "sha256": "bbd236574e5fc074ef243b0dbab6fc3acfe05dc120a2692d614f6aece9032f65"
+    },
+    "raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-00.png": {
+      "bytes": 990679,
+      "sha256": "4fa628eceac89fde249c1b8402bfee1b9dd283f7195605b4b578b3a072353b3b"
+    },
+    "raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-01.png": {
+      "bytes": 1096075,
+      "sha256": "23ed4c97e30c74c75298c5eaad2aea8d6e3717f9cc702057de349aaea29193b5"
+    },
+    "raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-02.png": {
+      "bytes": 1096245,
+      "sha256": "dee6e93d3d584c2bc4c42c04d5ae4d3434c18c9f68d151f588c0e5923da6bb21"
+    },
+    "raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-03.png": {
+      "bytes": 1093334,
+      "sha256": "311f5df0188c2876e4f7a7427a4aaceb54fc66750a427e16580fffa65d1c6673"
+    },
+    "raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-04.png": {
+      "bytes": 1090683,
+      "sha256": "eab141ac03988c4a5bef3d01d210df4a412c2a8037d82e3e37c0536ef60ba8e0"
+    },
+    "raw/mount-6-route1-6820/captures/census-observations.json.gz": {
+      "bytes": 126655,
+      "sha256": "afc62253d1863eb14e63b891833703f73f070a9b8597ea40de7e199a356b73ad"
+    },
+    "raw/mount-6-route1-6820/captures/fixed-crossing-observations.json.gz": {
+      "bytes": 37172,
+      "sha256": "316a0bdff0369eaa7d1352273996bc128dc095902fb3ad4f2be9db37a640550b"
+    },
+    "raw/mount-6-route1-6820/captures/geometry-00-00.json.gz": {
+      "bytes": 310557,
+      "sha256": "2b8bf656ba47fe1eacaa373378745de2a604970077aa25523d2c42a78b75a1d2"
+    },
+    "raw/mount-6-route1-6820/captures/geometry-00-01.json.gz": {
+      "bytes": 272957,
+      "sha256": "8b05f61f6f3a2ec682a5b1ab27461013a728eb804635fe581c077c51412e9c2d"
+    },
+    "raw/mount-6-route1-6820/captures/geometry-00-02.json.gz": {
+      "bytes": 272881,
+      "sha256": "6e6eee11c41d0d458c216a507a2b438df6b0b23812923d68988aaf156095c7b2"
+    },
+    "raw/mount-6-route1-6820/captures/geometry-00-03.json.gz": {
+      "bytes": 272597,
+      "sha256": "3f93056e35f47e91a0684e2b387941a23d8e6f01130e593961f2da15578d8a28"
+    },
+    "raw/mount-6-route1-6820/captures/geometry-00-04.json.gz": {
+      "bytes": 272605,
+      "sha256": "ac7a943d3ab19108cd7b978bf42ba2789a0bd1fe82e1a9a77d7933a72f75a516"
+    },
+    "raw/mount-6-route1-6820/captures/native-hoof-mesh-identities.json": {
+      "bytes": 32057,
+      "sha256": "da1d687021001b402a6b533ff35e8e987b19f1bbd6b611e973f48ca3c57a0018"
+    },
+    "raw/mount-6-route1-6820/captures/native-hoof-observations.json.gz": {
+      "bytes": 89211,
+      "sha256": "98e8a361b211c4ed8db34da7a370ded1a336d85c82b1c61fcbaee21bbf8416e6"
+    },
+    "raw/mount-6-route1-6820/captures/observer-report.json": {
+      "bytes": 45268,
+      "sha256": "02f0177a84027532f232a069cf6919f6dcdafdf3117496f7f039f05a43c6b018"
+    },
+    "raw/mount-6-route1-6820/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "21b6d3e4ef97a68ec63673484d168045e84185bed2704a996dce182a900bdab0"
+    },
+    "raw/mount-6-route1-6820/execution.json": {
+      "bytes": 14430,
+      "sha256": "bbce0472d79cee2f78c4789157fa004f312ad0a8ae1fd9cc62cf32c21c38dff6"
+    },
+    "raw/mount-6-route1-6820/native.txt": {
+      "bytes": 546,
+      "sha256": "afa918ad64d9de64d9314cc812d7c7e4bb47a57cca626b0861aed0e7e32bccbc"
+    },
+    "raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-00.png": {
+      "bytes": 1060289,
+      "sha256": "fde4454fb25cee829455e04b5a76e540eb5e141ae7ab8e68c7a96015f3245a0a"
+    },
+    "raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-01.png": {
+      "bytes": 1026069,
+      "sha256": "3d040b28de9e4f3d91e9e06ddb91f97bb1c1b5badb14b1456a46bce88f3e7e06"
+    },
+    "raw/mount-8-route0-9550/captures/census-observations.json.gz": {
+      "bytes": 43498,
+      "sha256": "6a164e257bfd6924b481f4649a3748d2fdadbce7038b460e33169324b7ceb9ec"
+    },
+    "raw/mount-8-route0-9550/captures/fixed-crossing-observations.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "raw/mount-8-route0-9550/captures/geometry-00-00.json.gz": {
+      "bytes": 298599,
+      "sha256": "f47e10753b5dd8bad36d96d62a45454379a00467ee01f94b39800bd8ef8a5da0"
+    },
+    "raw/mount-8-route0-9550/captures/geometry-00-01.json.gz": {
+      "bytes": 269925,
+      "sha256": "daca9d3428056f4e7e12f3149aec2313c956d830a6136dbf43b325f98c431ca7"
+    },
+    "raw/mount-8-route0-9550/captures/native-hoof-mesh-identities.json": {
+      "bytes": 32057,
+      "sha256": "2c98f937974f0de4c4e19c549b587de1117a01123e58e9a548274a6426da89bb"
+    },
+    "raw/mount-8-route0-9550/captures/native-hoof-observations.json.gz": {
+      "bytes": 97037,
+      "sha256": "2bcb37a25df2116df53f850b2670a57718bf972e488792dafd633e11391dac16"
+    },
+    "raw/mount-8-route0-9550/captures/observer-report.json": {
+      "bytes": 27940,
+      "sha256": "e4cd4b642c2df7f44846437f0becdbdd056902d5a518fae683035ce976799b89"
+    },
+    "raw/mount-8-route0-9550/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "a152dc21e1b251c517cebafc49e09404aa61e9b02fddafa6538ade1f7e28a3c4"
+    },
+    "raw/mount-8-route0-9550/execution.json": {
+      "bytes": 12947,
+      "sha256": "57098bbce38696f8d42961819fccc969a373d7c37e7c1624cf25efa6ddf7d358"
+    },
+    "raw/mount-8-route0-9550/native.txt": {
+      "bytes": 546,
+      "sha256": "42e5f20a1fec0b5f802b8754e954f1544b5db61cadd773755f9a7674f0f3cdb3"
+    },
+    "raw/mount-8-route0-9550/validation.json": {
+      "bytes": 2253,
+      "sha256": "a300df2f8ee875708132cd0783c5d028e730a3ba6102b787c59c78a860c0bf86"
+    },
+    "raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png": {
+      "bytes": 1036536,
+      "sha256": "1b7f76b27ca93c5a39a30a7fb3df1d1357947270712af9a8ebd7d30bff64f827"
+    },
+    "raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png": {
+      "bytes": 971124,
+      "sha256": "7261c11078cc280587428cdc96dfde08d15ec9079456f23d3aedb3613cc43f23"
+    },
+    "raw/mount-9-route0-10600/captures/census-observations.json.gz": {
+      "bytes": 43441,
+      "sha256": "aff0ad8928849744e3fd02efcb4c79d78abd1cf060233c4444f61daaa44d4305"
+    },
+    "raw/mount-9-route0-10600/captures/fixed-crossing-observations.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "raw/mount-9-route0-10600/captures/geometry-00-00.json.gz": {
+      "bytes": 312220,
+      "sha256": "b3678f9eaabcce9fd65755b581c98bbedb549badf0df49c3b003e32f45077dc9"
+    },
+    "raw/mount-9-route0-10600/captures/geometry-00-01.json.gz": {
+      "bytes": 263510,
+      "sha256": "d1b5ddf21527750e861f994c7aaf05daaa1476829fc8e41966f795a4a0401b20"
+    },
+    "raw/mount-9-route0-10600/captures/native-hoof-mesh-identities.json": {
+      "bytes": 32057,
+      "sha256": "40843e15d0a612a25de4cdc3993302f098ebc58d91b3883b327a0695b8c60b72"
+    },
+    "raw/mount-9-route0-10600/captures/native-hoof-observations.json.gz": {
+      "bytes": 96746,
+      "sha256": "7b27189a4356b4a320f821aa5334af9b54d544d3fea99854a7127f4978f320b6"
+    },
+    "raw/mount-9-route0-10600/captures/observer-report.json": {
+      "bytes": 27939,
+      "sha256": "d72401ecbfafc2dce71affb4b415f169f64ea67c2bfd6b2ac2e2522ad8ae761e"
+    },
+    "raw/mount-9-route0-10600/docs/testing/props-in-game/native-hills-01.json": {
+      "bytes": 3327,
+      "sha256": "a152dc21e1b251c517cebafc49e09404aa61e9b02fddafa6538ade1f7e28a3c4"
+    },
+    "raw/mount-9-route0-10600/execution.json": {
+      "bytes": 12971,
+      "sha256": "3aba722d3d4e31814addd37a23df7f4d28006c9325cb7b5166435b4c4d314391"
+    },
+    "raw/mount-9-route0-10600/native.txt": {
+      "bytes": 547,
+      "sha256": "b0c25d503203d17815ebd3c73004fb45a09f40aa0ddc8bf154934b730516eec5"
+    },
+    "raw/mount-9-route0-10600/validation.json": {
+      "bytes": 2263,
+      "sha256": "0dbba48fabafd6df6d73f42a7e57573eddce63d9a002aca100526d609eeaf9b4"
+    },
+    "raw/predeclared-cases.json": {
+      "bytes": 1188,
+      "sha256": "32acaf00ddcb81e0877c4d150ed79fee79e8ac9575b14ae0b15e22687682fcab"
+    },
+    "raw/source-files.json.gz": {
+      "bytes": 58700,
+      "sha256": "9c6e44bebcab60ab5f806dd77493ad4b23020de36d8476d78aa4ffc7e60fa9b7"
+    },
+    "src_npc.rs.diff": {
+      "bytes": 4095,
+      "sha256": "994a75ce2c5437993465178260b1ddb7af9bdaf34e0d3d9096089e1da56d5ff6"
+    },
+    "src_world_gen_hills_mounted.rs.diff": {
+      "bytes": 4543,
+      "sha256": "bef4a8bfe778d98495dfe37bf4e1a043eab732a798390600066afb034d125f98"
+    },
+    "src_world_gen_hills_mounted_support.rs.diff": {
+      "bytes": 1737,
+      "sha256": "cd50e95bb6490ad37d601f195267919ea757e22e4caaf4f90d5768a21066ff8a"
+    }
+  },
+  "no_native_or_cargo_run_for_curation": true,
+  "mock_tests_only": 6,
+  "actually_reviewed_scenic_pngs": 6,
+  "all_pngs_decoded_hashed": 16,
+  "scope": "New documentation/private continuation preparation only; no live checklist or source changes."
+}

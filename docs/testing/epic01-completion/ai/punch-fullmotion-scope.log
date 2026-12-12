@@ -1,0 +1,39 @@
+
+running 1 test
+AI-ENGAGE id=1 weapon=Some(Chain) initial_serial=0 attempts=1 confirmed=true gap=0.40504456 lane=1.8138852 speeds=38.635643/38.74077 decisions=NearbyStrike/Race
+AI-CLOSE-CONTACT age=0.016666668 side=1 roots=Vec3(-2.3442972, -1.4901161e-6, 250.46342)/Vec3(-3.8, -1.3709068e-6, 251.22699) headings=Vec3(-0.0025069453, 0.0, 0.9999969)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.022358224/0 velocities=Vec3(-0.41245332, 3.0470275e-5, 41.312866)/Vec3(0.0, 1.0762241e-5, 41.827824) gap=0.7721405 lane=1.4487875
+AI-CLOSE-CONTACT age=0.033333335 side=1 roots=Vec3(-2.3512125, -7.1525574e-7, 251.1518)/Vec3(-3.8, -1.3709068e-6, 251.92393) headings=Vec3(-0.0024512536, 0.0, 0.99999696)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.02191493/0 velocities=Vec3(-0.40711352, 2.433525e-5, 41.341934)/Vec3(0.0, 1.0790069e-5, 41.86075) gap=0.780777 lane=1.441961
+AI-CLOSE-CONTACT age=0.050000004 side=1 roots=Vec3(-2.358039, 0.0, 251.84065)/Vec3(-3.8, -1.3709068e-6, 252.62143) headings=Vec3(-0.0023971577, 0.0, 0.99999714)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.021480707/0 velocities=Vec3(-0.40174296, 1.7990607e-5, 41.37081)/Vec3(0.0, 1.08178865e-5, 41.893387) gap=0.78948975 lane=1.4352236
+AI-CLOSE-CONTACT age=0.06666667 side=1 roots=Vec3(-2.3647764, 2.9802322e-7, 252.52998)/Vec3(-3.8, -1.3709068e-6, 253.31947) headings=Vec3(-0.0023446155, 0.0, 0.9999972)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.021055352/0 velocities=Vec3(-0.39634883, 1.25079505e-5, 41.399494)/Vec3(0.0, 1.0829994e-5, 41.92574) gap=0.7982483 lane=1.428576
+AI-CLOSE-CONTACT age=0.083333336 side=1 roots=Vec3(-2.371424, 2.9802322e-7, 253.21982)/Vec3(-3.8, -1.3709068e-6, 254.01807) headings=Vec3(-0.0022935818, 0.0, 0.9999974)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.020638678/0 velocities=Vec3(-0.3909386, 8.455819e-6, 41.427986)/Vec3(0.0, 1.0842096e-5, 41.957806) gap=0.8070679 lane=1.4220185
+AI-CLOSE-CONTACT age=0.1 side=1 roots=Vec3(-2.3779814, 4.172325e-7, 253.91011)/Vec3(-3.8, -1.3709068e-6, 254.71718) headings=Vec3(-0.0022440073, 0.0, 0.99999744)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.020230494/0 velocities=Vec3(-0.38551876, 5.4765546e-6, 41.456284)/Vec3(0.0, 1.0854195e-5, 41.98959) gap=0.81588745 lane=1.4155512
+AI-CLOSE-CONTACT age=0.11666667 side=1 roots=Vec3(-2.3844488, 4.172325e-7, 254.60089)/Vec3(-3.8, -1.3709068e-6, 255.41678) headings=Vec3(-0.002195841, 0.0, 0.9999976)/Vec3(0.0, 0.0, 1.0) angular=Vec3(0.0, 0.0, 0.0)/Vec3(0.0, 0.0, 0.0) lean=0.019830618/0 velocities=Vec3(-0.38009533, 3.265546e-6, 41.48439)/Vec3(0.0, 1.086629e-5, 42.021133) gap=0.8247833 lane=1.4091742
+AI-CLOSE-CONTACT age=0.13333334 side=1 roots=Vec3(-2.3908257, 4.7683716e-7, 255.29213)/Vec3(-3.8, -1.3709068e-6, 256.1169) headings=Vec3(-0.0021490308, 0.0, 0.9999977)/Vec3(0.0, 0.0, 1.0) angular=Vec3(2.2608806e-6, 1.1749443e-16, -9.775745e-9)/Vec3(0.0, 0.0, 0.0) lean=0.019438868/0 velocities=Vec3(-0.37467408, 1.3859891e-6, 41.512302)/Vec3(0.0, 1.0862669e-5, 42.05239) gap=0.83380127 lane=1.4028876
+AI-CLOSE-CONTACT age=0.15 side=1 roots=Vec3(-2.3971124, 4.7683716e-7, 255.98383)/Vec3(-3.8, -1.3709068e-6, 256.81763) headings=Vec3(-0.0021035257, -2.0477374e-8, 0.9999978)/Vec3(0.0, 0.0, 1.0) angular=Vec3(1.2041664e-6, 1.7013408e-16, -4.262502e-9)/Vec3(0.0, 0.0, 0.0) lean=0.01905507/0 velocities=Vec3(-0.36926, -3.4814005e-9, 41.540024)/Vec3(-9.989071, 1.0859048e-5, 42.06252) gap=0.8424988 lane=1.563271
+AI-ENGAGE id=1 weapon=None initial_serial=0 attempts=1 confirmed=true gap=0.8424988 lane=1.563271 speeds=41.541664/43.23236 decisions=NearbyStrike/Race
+AI-PUNCH-ALIGN tick=0 gap=0.39994812 lane=1.8 speeds=37.965412/37.96134 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 38.479992, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=-0.009128795/0
+AI-PUNCH-ALIGN tick=20 gap=0.42630005 lane=1.8198398 speeds=39.14255/39.352676 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 39.468357, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.01747872/0
+AI-PUNCH-ALIGN tick=40 gap=0.5163269 lane=1.7318349 speeds=40.135365/40.450077 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 41.019535, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.045803506/0
+AI-PUNCH-ALIGN tick=60 gap=0.6439972 lane=1.5691617 speeds=40.82374/41.26275 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 41.89525, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.030864457/0
+AI-PUNCH-ALIGN tick=80 gap=0.8070679 lane=1.4220185 speeds=41.429832/41.957806 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 42.710938, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.020638678/0
+AI-PUNCH-ALIGN tick=100 gap=0.9937134 lane=1.3095019 speeds=41.959023/42.54327 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 43.69721, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.013868499/0
+AI-PUNCH-ALIGN tick=120 gap=1.1941528 lane=1.2287347 speeds=42.416714/43.029545 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 44.358753, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.009348371/0
+AI-PUNCH-ALIGN tick=140 gap=1.400116 lane=1.1723506 speeds=42.808926/43.428238 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 44.954178, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.0063146297/0
+AI-PUNCH-ALIGN tick=160 gap=1.6054077 lane=1.1416388 speeds=43.14198/43.751797 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 45.651474, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.000049972892/0
+AI-PUNCH-ALIGN tick=180 gap=1.805603 lane=1.1307981 speeds=43.423027/44.011936 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 46.10776, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.00000024126658/0
+AI-PUNCH-ALIGN tick=200 gap=1.9973145 lane=1.1269915 speeds=43.658585/44.219402 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 46.51228, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.0000000011648227/0
+AI-PUNCH-ALIGN tick=220 gap=2.1791382 lane=1.1256549 speeds=43.854717/44.38384 selected=Some(2) plans=Some(Plan { lane: 2.75, speed: 46.980946, avoiding: false })/Some(Plan { lane: 3.8, speed: 57.716995, avoiding: true }) throttle=1 brake=0 lean=0.0000000000056237038/0
+AI-ENGAGE id=1 weapon=None initial_serial=1 attempts=0 confirmed=false gap=2.3417053 lane=1.1251998 speeds=44.00999/44.507805 decisions=NearbyStrike/Race
+
+thread 'game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events' (1894224) panicked at src/racer_ai_tests.rs:809:9:
+assertion failed: attempts > 0 && confirmed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::physical_rivals_start_and_land_authored_strikes_without_injected_attack_events
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 607 filtered out; finished in 0.46s
+

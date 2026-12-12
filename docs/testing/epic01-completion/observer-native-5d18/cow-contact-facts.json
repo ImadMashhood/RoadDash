@@ -1,0 +1,423 @@
+{
+  "status": "read-only extraction; original whole-case failures retained",
+  "cases": {
+    "observers-cow-hit60": {
+      "report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/docs/testing/epic01-completion/animal-contact-pilot/observers-cow-hit60/animal-native-pilot.json",
+      "report_sha256": "46bc776b02deda46fcf032379de3a1d7b0b404ba5919f9fb2f9502c01c6c2346",
+      "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+      "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+      "native_exit_code": 1,
+      "real_pair_tick": 146,
+      "animal_knockdown_tick": 147,
+      "natural_restoration_tick": null,
+      "player_recovered": true,
+      "cleanup_outcome": false,
+      "native_case_completed": false,
+      "foreign_count": 0,
+      "respawn_probe_count": 32,
+      "respawn_first_tick": 1227,
+      "respawn_last_tick": 2188,
+      "blockers": [
+        4294951946
+      ],
+      "all_32_actual_root_intersections": true,
+      "all_32_signed_distances": [
+        -0.5946760177612305
+      ],
+      "player_identity_basis": "Trial.owner query chooses actual Rider.id==0; first CollisionEvent146 has player root4294951946 and selectedCow4294953688; exact same player root is actual occupancy blocker. No allocation inference."
+    },
+    "observers-cow-yield60": {
+      "report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/docs/testing/epic01-completion/animal-contact-pilot/observers-cow-yield60/animal-native-pilot.json",
+      "report_sha256": "bf63d412dcae83efb01c15cda9dcfc70c94a8e94653ebeaa2e1264a15c5c3780",
+      "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+      "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+      "native_exit_code": 1,
+      "real_pair_tick": 178,
+      "animal_knockdown_tick": 179,
+      "natural_restoration_tick": 1260,
+      "player_recovered": true,
+      "cleanup_outcome": true,
+      "native_case_completed": false,
+      "foreign_count": 1,
+      "respawn_probe_count": 1,
+      "respawn_first_tick": 1259,
+      "respawn_last_tick": 1259,
+      "foreign_contacts": [
+        {
+          "collider1": 4294951914,
+          "collider1_current_observation": {
+            "backend_body": {
+              "angular_velocity": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "ccd_enabled": false,
+              "enabled": true,
+              "linear_velocity": [
+                0.0,
+                -0.007324218284338713,
+                -0.2343749850988388
+              ],
+              "position": [
+                -481.6865234375,
+                94.61833190917969,
+                7742.10693359375
+              ],
+              "position_finite": true,
+              "rotation": [
+                -0.0038031793665140867,
+                0.9931264519691467,
+                -0.0337175577878952,
+                -0.11201996356248856
+              ],
+              "rotation_finite": true,
+              "sleeping": false,
+              "soft_ccd_prediction": 0.0,
+              "type": "KinematicPositionBased",
+              "velocity_finite": true
+            },
+            "backend_collider_enabled": true,
+            "backend_status": "current backend collider present",
+            "collider": {
+              "body_disabled": false,
+              "collider_disabled": false,
+              "cow_marker": false,
+              "crossing_cow_marker": false,
+              "entity": 4294951914,
+              "entity_debug": "15381v0",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": null,
+              "npc": null,
+              "owned_body": null,
+              "rider": null,
+              "traffic": {
+                "lane": -3.0999999046325684,
+                "progress": 8872.8681640625,
+                "route": 1,
+                "signed_command_speed": -13.0
+              },
+              "traffic_id": 17
+            },
+            "collider_geometry": {
+              "aabb_max": [
+                -480.3277587890625,
+                96.59632873535156,
+                7744.2119140625
+              ],
+              "aabb_min": [
+                -483.073974609375,
+                94.53596496582031,
+                7739.8759765625
+              ],
+              "backend_handle": "ColliderHandle(Index { index: 6678, generation: 0 })",
+              "backend_pose": {
+                "rotation": [
+                  -0.0038031793665140867,
+                  0.9931264519691467,
+                  -0.0337175577878952,
+                  -0.11201996356248856
+                ],
+                "translation": [
+                  -481.6865234375,
+                  94.61833190917969,
+                  7742.10693359375
+                ]
+              },
+              "body_type": "KinematicPositionBased",
+              "bodyless": false,
+              "ecs_local_pose": {
+                "position": [
+                  -481.6865234375,
+                  94.61833190917969,
+                  7742.10693359375
+                ],
+                "rotation": [
+                  -0.0038031793665140867,
+                  0.9931264519691467,
+                  -0.0337175577878952,
+                  -0.11201996356248856
+                ]
+              },
+              "entity": 4294951914,
+              "entity_debug": "15381v0",
+              "name": null,
+              "rigid_body_entity": 4294951914,
+              "sensor": false,
+              "shape_type": "Compound",
+              "tags": {
+                "ground": false,
+                "obstacle": false,
+                "rideable_step": false,
+                "road_chunk": false,
+                "terrain": false
+              }
+            },
+            "phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+            "resolved_owner_or_root": {
+              "body_disabled": false,
+              "collider_disabled": false,
+              "cow_marker": false,
+              "crossing_cow_marker": false,
+              "entity": 4294951914,
+              "entity_debug": "15381v0",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": null,
+              "npc": null,
+              "owned_body": null,
+              "rider": null,
+              "traffic": {
+                "lane": -3.0999999046325684,
+                "progress": 8872.8681640625,
+                "route": 1,
+                "signed_command_speed": -13.0
+              },
+              "traffic_id": 17
+            },
+            "rigid_body_root": {
+              "body_disabled": false,
+              "collider_disabled": false,
+              "cow_marker": false,
+              "crossing_cow_marker": false,
+              "entity": 4294951914,
+              "entity_debug": "15381v0",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": null,
+              "npc": null,
+              "owned_body": null,
+              "rider": null,
+              "traffic": {
+                "lane": -3.0999999046325684,
+                "progress": 8872.8681640625,
+                "route": 1,
+                "signed_command_speed": -13.0
+              },
+              "traffic_id": 17
+            },
+            "schema": 1,
+            "velocity_limit": "position-based kinematic end-substep velocity can be zero despite authored motion; no stationary or pre-impact inference"
+          },
+          "collider2": 8589885675,
+          "collider2_current_observation": {
+            "backend_body": {
+              "angular_velocity": [
+                -0.002932954113930464,
+                0.002141583478078246,
+                -0.007996005937457085
+              ],
+              "ccd_enabled": true,
+              "enabled": true,
+              "linear_velocity": [
+                0.003963524475693703,
+                0.00020875177870038897,
+                -0.0014003937831148505
+              ],
+              "position": [
+                -483.3193054199219,
+                94.93688201904297,
+                7739.93798828125
+              ],
+              "position_finite": true,
+              "rotation": [
+                0.9585792422294617,
+                0.02054915390908718,
+                -0.05668191239237785,
+                0.2783714234828949
+              ],
+              "rotation_finite": true,
+              "sleeping": false,
+              "soft_ccd_prediction": 0.0,
+              "type": "Dynamic",
+              "velocity_finite": true
+            },
+            "backend_collider_enabled": true,
+            "backend_status": "current backend collider present",
+            "collider": {
+              "body_disabled": false,
+              "collider_disabled": false,
+              "cow_marker": false,
+              "crossing_cow_marker": false,
+              "entity": 8589885675,
+              "entity_debug": "48916v1",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": null,
+              "npc": null,
+              "owned_body": {
+                "kind": "Ragdoll",
+                "owner": 4294953688,
+                "owner_debug": "13607v0",
+                "owner_generation_live": true
+              },
+              "rider": null,
+              "traffic": null,
+              "traffic_id": null
+            },
+            "collider_geometry": {
+              "aabb_max": [
+                -482.94024658203125,
+                95.40909576416016,
+                7740.435546875
+              ],
+              "aabb_min": [
+                -483.6983642578125,
+                94.46466827392578,
+                7739.4404296875
+              ],
+              "backend_handle": "ColliderHandle(Index { index: 6717, generation: 1 })",
+              "backend_pose": {
+                "rotation": [
+                  0.9585792422294617,
+                  0.02054915390908718,
+                  -0.05668191239237785,
+                  0.2783714234828949
+                ],
+                "translation": [
+                  -483.3193054199219,
+                  94.93688201904297,
+                  7739.93798828125
+                ]
+              },
+              "body_type": "Dynamic",
+              "bodyless": false,
+              "ecs_local_pose": {
+                "position": [
+                  -483.3193054199219,
+                  94.93688201904297,
+                  7739.93798828125
+                ],
+                "rotation": [
+                  0.9585792422294617,
+                  0.02054915390908718,
+                  -0.05668191239237785,
+                  0.2783714234828949
+                ]
+              },
+              "entity": 8589885675,
+              "entity_debug": "48916v1",
+              "name": null,
+              "rigid_body_entity": 8589885675,
+              "sensor": false,
+              "shape_type": "Cuboid",
+              "tags": {
+                "ground": false,
+                "obstacle": false,
+                "rideable_step": false,
+                "road_chunk": false,
+                "terrain": false
+              }
+            },
+            "phase": "FixedPostUpdate animal observe; latest completed backend; event may have originated in an earlier substep of this fixed tick",
+            "resolved_owner_or_root": {
+              "body_disabled": true,
+              "collider_disabled": true,
+              "cow_marker": true,
+              "crossing_cow_marker": true,
+              "entity": 4294953688,
+              "entity_debug": "13607v0",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": "Hills crossing cattle herd 0 member 12",
+              "npc": {
+                "active": false,
+                "current_parts_contains_exact_body_root": true,
+                "current_parts_contains_exact_collider": true,
+                "elapsed": 6.016690254211426,
+                "kind": "Cow",
+                "parts_count": 10,
+                "retired_awaiting_clear": false
+              },
+              "owned_body": null,
+              "rider": null,
+              "traffic": null,
+              "traffic_id": null
+            },
+            "rigid_body_root": {
+              "body_disabled": false,
+              "collider_disabled": false,
+              "cow_marker": false,
+              "crossing_cow_marker": false,
+              "entity": 8589885675,
+              "entity_debug": "48916v1",
+              "exact_generation_live": true,
+              "identity_status": "actual current typed components",
+              "name": null,
+              "npc": null,
+              "owned_body": {
+                "kind": "Ragdoll",
+                "owner": 4294953688,
+                "owner_debug": "13607v0",
+                "owner_generation_live": true
+              },
+              "rider": null,
+              "traffic": null,
+              "traffic_id": null
+            },
+            "schema": 1,
+            "velocity_limit": "position-based kinematic end-substep velocity can be zero despite authored motion; no stationary or pre-impact inference"
+          },
+          "foreign_metadata_schema": 1,
+          "other_name": null,
+          "root1": 4294951914,
+          "root2": 4294953688,
+          "source": "CollisionEvent",
+          "tick": 540
+        }
+      ],
+      "extra_protocol": "extra-real-input-cow-yield-diagnostic/v1",
+      "extra_completed": true,
+      "extra_transitions": [
+        {
+          "actual_next_frame_fixed_budget": 1,
+          "actual_remount_observed_tick": 756,
+          "axis": [
+            -0.21671494841575623,
+            -0.0,
+            -0.9762349724769592
+          ],
+          "continuing_diagnostic_does_not_clear_prior_overall_failures": true,
+          "edge": "S pressed",
+          "initial_backend_position": [
+            -486.2055969238281,
+            94.14331817626953,
+            7733.88818359375
+          ],
+          "prior_foreign_failures_retained": 1,
+          "profile_reverse_m": 2.5,
+          "tick": 756
+        },
+        {
+          "actual_reverse_displacement_m": 2.5169663429260254,
+          "authority_writes": false,
+          "backend_signed_speed": -2.5108001232147217,
+          "ecs_signed_speed": -2.5108001232147217,
+          "edge": "S released/W pressed",
+          "tick": 847
+        },
+        {
+          "actual_reverse_displacement_m": 3.067594051361084,
+          "backend_signed_speed": -0.14174877107143402,
+          "ecs_signed_speed": -0.14174877107143402,
+          "edge": "W released/both OFF",
+          "tick": 872
+        },
+        {
+          "actual_reverse_displacement_m": 3.067699909210205,
+          "actual_stop_with_inputs_OFF": true,
+          "actual_total_speed": 0.12401892989873886,
+          "goal": "measure natural NPC occupancy/restoration; no admission write",
+          "tick": 873
+        }
+      ],
+      "original_E_only": false
+    }
+  },
+  "interpretation": [
+    "Original E-only: actual player-body blocking of standing shape, not unretired physical parts or absent player recovery. No gate relaxation justified.",
+    "Extra input: actual Traffic17 contacts selected downedCow before S/W diagnostic. Legal yield study completes and selected Cow restores, but foreign-event whole-case failure remains.",
+    "Traffic signed command is not actual pre-impact velocity; latest-completed-fixed backend metadata is not a substep event-time snapshot."
+  ]
+}

@@ -1,0 +1,139 @@
+   Compiling rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/rapier3d-0.36.1)
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/crates/rr_core)
+warning: unused variable: `co1`
+   --> vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs:242:25
+    |
+242 |                     let co1 = &colliders[*ch1];
+    |                         ^^^ help: if this is intentional, prefix it with an underscore: `_co1`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/crates/rr_content)
+warning: field `0` is never read
+  --> vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs:18:25
+   |
+18 |     ImpactsAfterEndTime(Real),
+   |     ------------------- ^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+18 -     ImpactsAfterEndTime(Real),
+18 +     ImpactsAfterEndTime(()),
+   |
+
+warning: missing documentation for a variant
+    --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs:1078:5
+     |
+1078 |     Modern,
+     |     ^^^^^^
+     |
+note: the lint level is defined here
+    --> vendor/rapier3d-0.36.1/src/lib.rs:15:9
+     |
+  15 | #![warn(missing_docs)]
+     |         ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs:1079:5
+     |
+1079 |     LegacyScene,
+     |     ^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs:1100:5
+     |
+1100 |     pub compatibility: CcdCompatibility,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs:608:5
+    |
+608 |     pub fn ccd_compatibility(&self) -> CcdCompatibility {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs:612:5
+    |
+612 |     pub fn is_ccd_enabled(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs:1673:5
+     |
+1673 |     pub ccd_compatibility: CcdCompatibility,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs:2092:5
+     |
+2092 |     pub fn ccd_enabled(mut self, enabled: bool) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source/vendor/bevy_rapier3d-0.37.0)
+warning: missing documentation for a variant
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:544:5
+    |
+544 |     Modern,
+    |     ^^^^^^
+    |
+note: the lint level is defined here
+   --> vendor/bevy_rapier3d-0.37.0/src/lib.rs:12:9
+    |
+ 12 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:567:1
+    |
+567 | pub struct Ccd {
+    | ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:568:5
+    |
+568 |     pub compatibility: CcdCompatibility,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rapier3d` (lib) generated 9 warnings (run `cargo fix --lib -p rapier3d` to apply 1 suggestion)
+warning: `bevy_rapier3d` (lib) generated 3 warnings
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-legacy-heap-source)
+error: couldn't read `src/world_gen/city/../../../art/buildings/mesh_assets/catalog_designs.json`: No such file or directory (os error 2)
+   --> src/world_gen/city/visuals.rs:125:49
+    |
+125 |       let designs: Designs = serde_json::from_str(include_str!(
+    |  _________________________________________________^
+126 | |         "../../../art/buildings/mesh_assets/catalog_designs.json"
+127 | |     ))
+    | |_____^
+    |
+help: there is a file with the same name in a different directory
+    |
+126 |         "../../../../../../art/buildings/mesh_assets/catalog_designs.json"
+    |                   +++++++++
+
+error: couldn't read `src/world_gen/architecture/../../../art/buildings/mesh_assets/far_facades/MANIFEST.json`: No such file or directory (os error 2)
+  --> src/world_gen/architecture/identity.rs:11:24
+   |
+11 | pub const JSON: &str = include_str!("../../../art/buildings/mesh_assets/far_facades/MANIFEST.json");
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: there is a file with the same name in a different directory
+   |
+11 | pub const JSON: &str = include_str!("../../../../../../art/buildings/mesh_assets/far_facades/MANIFEST.json");
+   |                                               +++++++++
+
+error: couldn't read `src/world_gen/architecture/../../../art/buildings/mesh_assets/storey_kit/MANIFEST.json`: No such file or directory (os error 2)
+  --> src/world_gen/architecture/mod.rs:10:5
+   |
+10 |     include_str!("../../../art/buildings/mesh_assets/storey_kit/MANIFEST.json");
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: there is a file with the same name in a different directory
+   |
+10 |     include_str!("../../../../../../art/buildings/mesh_assets/storey_kit/MANIFEST.json");
+   |                            +++++++++
+
+error: could not compile `road-dash` (lib test) due to 3 previous errors

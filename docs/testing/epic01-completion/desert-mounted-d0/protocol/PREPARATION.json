@@ -1,0 +1,53 @@
+{
+  "native_executed": false,
+  "main_edited": false,
+  "cargo_or_rust_builds": false,
+  "mock_tests": {
+    "passed": 17,
+    "failed": 0,
+    "runtime_seconds_functional_only": 2.251,
+    "real_processes_signals_display_audio_input": false
+  },
+  "files": {
+    "run_mounted_six.py": {
+      "sha256": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a",
+      "bytes": 14107
+    },
+    "validate_mounted_six.py": {
+      "sha256": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be",
+      "bytes": 9658
+    },
+    "owned_process.py": {
+      "sha256": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "bytes": 3951
+    },
+    "fences.py": {
+      "sha256": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131",
+      "bytes": 1772
+    },
+    "test_protocol.py": {
+      "sha256": "f2b67e36cc42b8640a3d99d7dc25bfdd9d6b730f31d971a8aae7e549d2a57a74",
+      "bytes": 14372
+    },
+    "PROTOCOL.md": {
+      "sha256": "3b7ccb0c8b6a5e4a9c40660220889fa26a0adf4054912eb9df121636ee0e6a74",
+      "bytes": 7833
+    },
+    "PLANNED_CASES.json": {
+      "sha256": "fe2d0b51026fe251ca946d983a67f1543c9f010383631d704b153f21e2d52a97",
+      "bytes": 1665
+    },
+    "mock-tests-auxiliary-final.log": {
+      "sha256": "4570dbb1eedf44f1b088dd66e21b18accd24b709dfa5e4501c78b9d222e4abc5",
+      "bytes": 4513
+    },
+    "preparation-invocation.json": {
+      "sha256": "3db4f0143bf1cb558b216c5b18c34b0f5ca1d5a0f7384ce8dfe12c44d7a81fbf",
+      "bytes": 2229
+    }
+  },
+  "future_source": "receipt-driven unknown final hash; old failing5d source/binary rejected",
+  "auxiliary_fences": "6 exact build_auxiliary_files required; inline final frozen receipt or same-source required_checks_passed build receipt; before/after auxiliary+receipt hashes",
+  "invocation": "python3 run_mounted_six.py --root FINAL_FROZEN_ROOT --receipt FINAL_LOCAL_BINARY_RECEIPT --tag UNIQUE [--auxiliary-receipt FINAL_PASSED_CHECKS_RECEIPT] [--execute ONLY AFTER GRANT]",
+  "scope": "6 original scoped cases,5940 expected actual hoof samples,21 original PNGs; no full25/wholeoval/closure/human/performance claim"
+}

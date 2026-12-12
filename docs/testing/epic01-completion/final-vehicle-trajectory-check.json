@@ -1,0 +1,11 @@
+{
+  "name": "vehicle-profile-trajectories-accepted",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-16177445c288376c",
+    "vehicle_profiles::trajectory_tests::",
+    "--ignored",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "seconds": 44.17574662598781
+}

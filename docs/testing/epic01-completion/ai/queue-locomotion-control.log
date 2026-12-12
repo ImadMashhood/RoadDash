@@ -1,0 +1,17 @@
+
+running 1 test
+crawling queue car=false obstruction=133.25818 nearest=2.2727041 obstruction_clearance=2.2727041 max_lane=7.2660475 sustained_ticks=[440, 246, 0, 0] results=[(1, 1067.5518, 44.15622, 2.2731462), (2, 1209.7227, 44.98516, -1.2415599), (3, 1200.429, 44.6753, 1.7275951), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=184 ids=3/4 pos=Vec3(305.33942, -2.6226044e-6, 78.399376)/Vec3(303.1295, -2.0861626e-6, 77.86891) v=Vec3(-3.1485546, 2.045127e-5, 12.992166)/Vec3(-0.49436712, 1.6736074e-5, 1.9442313) lanes=-0.27329022/1.9991654 targets=None/None plans=Some(Plan { lane: -0.4000001, speed: 54.64735, avoiding: true })/Some(Plan { lane: 1.6440341, speed: 56.922413, avoiding: true }) steering=-0.018554011/-0.11506145
+
+thread 'game::tests::crawling_rider_queue_passes_without_a_car_trigger' (1891534) panicked at src/game.rs:2328:13:
+no sustained physical pass: [440, 246, 0, 0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... FAILED
+
+failures:
+
+failures:
+    game::tests::crawling_rider_queue_passes_without_a_car_trigger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 607 filtered out; finished in 3.83s
+

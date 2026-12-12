@@ -1,0 +1,305 @@
+{
+  "scope": "Only original observational_numerics fields used. Signed world XYZ vectors, not unsigned magnitude or normalized required ratio. Relative fixed ticks use each first postphysics carry snapshot as anchor; separate actual episodes have different clocks/contacts. Configured mass units times m/s are runtime linear momentum units; no new mass/energy/conservation/clean-isolation or moving-car inference. Existing failed verdicts preserved.",
+  "comparisons": [
+    {
+      "species": "mount",
+      "rig": "default",
+      "cases": {
+        "60": {
+          "case": "animal-mount-hit60",
+          "whole_case_passed": true,
+          "requested_speed_kmh": 60.000003814697266,
+          "maximum_recorded_approach_collider_speed_mps": 16.626596450805664,
+          "first_recorded_carry_fixed_tick": 159,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            -0.46221405267715454,
+            1.7448312044143677,
+            6.4029436111450195
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            -200.13868713378906,
+            755.5119018554688,
+            2772.474609375
+          ],
+          "all_original_observations_preserved_separately": true
+        },
+        "120": {
+          "case": "animal-mount-hit120",
+          "whole_case_passed": true,
+          "requested_speed_kmh": 120.00000762939453,
+          "maximum_recorded_approach_collider_speed_mps": 33.27378845214844,
+          "first_recorded_carry_fixed_tick": 133,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            -1.076083779335022,
+            2.7307236194610596,
+            14.577433586120605
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            -465.94427490234375,
+            1182.4033203125,
+            6312.02880859375
+          ],
+          "all_original_observations_preserved_separately": true
+        }
+      },
+      "common_relative_fixed_tick_samples": [
+        {
+          "relative_to_first_carry_fixed_tick": 0,
+          "seconds_at_original_fixed60Hz": 0.0,
+          "speed60_original_world_velocity_mps": [
+            -0.46221405267715454,
+            1.7448312044143677,
+            6.4029436111450195
+          ],
+          "speed120_original_world_velocity_mps": [
+            -1.076083779335022,
+            2.7307236194610596,
+            14.577433586120605
+          ],
+          "signed_velocity_component_delta120_minus60_mps": [
+            -0.6138697266578674,
+            0.9858924150466919,
+            8.174489974975586
+          ],
+          "speed60_original_world_momentum_configured_mass_units_mps": [
+            -200.13868713378906,
+            755.5119018554688,
+            2772.474609375
+          ],
+          "speed120_original_world_momentum_configured_mass_units_mps": [
+            -465.94427490234375,
+            1182.4033203125,
+            6312.02880859375
+          ]
+        }
+      ]
+    },
+    {
+      "species": "mount",
+      "rig": "baseline",
+      "cases": {
+        "60": {
+          "case": "animal-mount-hit60",
+          "whole_case_passed": true,
+          "requested_speed_kmh": 60.000003814697266,
+          "maximum_recorded_approach_collider_speed_mps": 16.626596450805664,
+          "first_recorded_carry_fixed_tick": 158,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            -0.1475628912448883,
+            2.7238192558288574,
+            6.442466735839844
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            -61.90262985229492,
+            1142.6422119140625,
+            2702.61474609375
+          ],
+          "all_original_observations_preserved_separately": true
+        },
+        "120": {
+          "case": "animal-mount-hit120",
+          "whole_case_passed": true,
+          "requested_speed_kmh": 120.00000762939453,
+          "maximum_recorded_approach_collider_speed_mps": 33.273799896240234,
+          "first_recorded_carry_fixed_tick": 140,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            -0.9190839529037476,
+            3.0867230892181396,
+            13.049463272094727
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            -385.55572509765625,
+            1294.88037109375,
+            5474.25
+          ],
+          "all_original_observations_preserved_separately": true
+        }
+      },
+      "common_relative_fixed_tick_samples": [
+        {
+          "relative_to_first_carry_fixed_tick": 0,
+          "seconds_at_original_fixed60Hz": 0.0,
+          "speed60_original_world_velocity_mps": [
+            -0.1475628912448883,
+            2.7238192558288574,
+            6.442466735839844
+          ],
+          "speed120_original_world_velocity_mps": [
+            -0.9190839529037476,
+            3.0867230892181396,
+            13.049463272094727
+          ],
+          "signed_velocity_component_delta120_minus60_mps": [
+            -0.7715210616588593,
+            0.3629038333892822,
+            6.606996536254883
+          ],
+          "speed60_original_world_momentum_configured_mass_units_mps": [
+            -61.90262985229492,
+            1142.6422119140625,
+            2702.61474609375
+          ],
+          "speed120_original_world_momentum_configured_mass_units_mps": [
+            -385.55572509765625,
+            1294.88037109375,
+            5474.25
+          ]
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "rig": "default",
+      "cases": {
+        "60": {
+          "case": "animal-cow-hit60",
+          "whole_case_passed": false,
+          "requested_speed_kmh": 60.000003814697266,
+          "maximum_recorded_approach_collider_speed_mps": 16.600603103637695,
+          "first_recorded_carry_fixed_tick": 143,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            2.172020673751831,
+            1.8415331840515137,
+            8.925325393676758
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            788.4434814453125,
+            668.4765625,
+            3239.89306640625
+          ],
+          "all_original_observations_preserved_separately": true
+        },
+        "120": {
+          "case": "animal-cow-hit120",
+          "whole_case_passed": false,
+          "requested_speed_kmh": 120.00000762939453,
+          "maximum_recorded_approach_collider_speed_mps": 33.24448013305664,
+          "first_recorded_carry_fixed_tick": 147,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            4.2350568771362305,
+            2.7873475551605225,
+            18.774179458618164
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            1537.3255615234375,
+            1011.80712890625,
+            6815.02734375
+          ],
+          "all_original_observations_preserved_separately": true
+        }
+      },
+      "common_relative_fixed_tick_samples": [
+        {
+          "relative_to_first_carry_fixed_tick": 0,
+          "seconds_at_original_fixed60Hz": 0.0,
+          "speed60_original_world_velocity_mps": [
+            2.172020673751831,
+            1.8415331840515137,
+            8.925325393676758
+          ],
+          "speed120_original_world_velocity_mps": [
+            4.2350568771362305,
+            2.7873475551605225,
+            18.774179458618164
+          ],
+          "signed_velocity_component_delta120_minus60_mps": [
+            2.0630362033843994,
+            0.9458143711090088,
+            9.848854064941406
+          ],
+          "speed60_original_world_momentum_configured_mass_units_mps": [
+            788.4434814453125,
+            668.4765625,
+            3239.89306640625
+          ],
+          "speed120_original_world_momentum_configured_mass_units_mps": [
+            1537.3255615234375,
+            1011.80712890625,
+            6815.02734375
+          ]
+        }
+      ]
+    },
+    {
+      "species": "cow",
+      "rig": "baseline",
+      "cases": {
+        "60": {
+          "case": "animal-cow-hit60",
+          "whole_case_passed": false,
+          "requested_speed_kmh": 60.000003814697266,
+          "maximum_recorded_approach_collider_speed_mps": 16.60059928894043,
+          "first_recorded_carry_fixed_tick": 165,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            2.176431894302368,
+            1.8702682256698608,
+            8.91341781616211
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            790.0447998046875,
+            678.9073486328125,
+            3235.57080078125
+          ],
+          "all_original_observations_preserved_separately": true
+        },
+        "120": {
+          "case": "animal-cow-hit120",
+          "whole_case_passed": false,
+          "requested_speed_kmh": 120.00000762939453,
+          "maximum_recorded_approach_collider_speed_mps": 33.24448776245117,
+          "first_recorded_carry_fixed_tick": 146,
+          "carry_sample_count": 9,
+          "first_original_world_velocity_mps": [
+            4.332900047302246,
+            2.4841859340667725,
+            18.994342803955078
+          ],
+          "first_original_world_momentum_configured_mass_units_mps": [
+            1572.8426513671875,
+            901.759521484375,
+            6894.9462890625
+          ],
+          "all_original_observations_preserved_separately": true
+        }
+      },
+      "common_relative_fixed_tick_samples": [
+        {
+          "relative_to_first_carry_fixed_tick": 0,
+          "seconds_at_original_fixed60Hz": 0.0,
+          "speed60_original_world_velocity_mps": [
+            2.176431894302368,
+            1.8702682256698608,
+            8.91341781616211
+          ],
+          "speed120_original_world_velocity_mps": [
+            4.332900047302246,
+            2.4841859340667725,
+            18.994342803955078
+          ],
+          "signed_velocity_component_delta120_minus60_mps": [
+            2.156468152999878,
+            0.6139177083969116,
+            10.080924987792969
+          ],
+          "speed60_original_world_momentum_configured_mass_units_mps": [
+            790.0447998046875,
+            678.9073486328125,
+            3235.57080078125
+          ],
+          "speed120_original_world_momentum_configured_mass_units_mps": [
+            1572.8426513671875,
+            901.759521484375,
+            6894.9462890625
+          ]
+        }
+      ]
+    }
+  ]
+}

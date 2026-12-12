@@ -1,0 +1,60 @@
+{
+  "actual_escape_goals": [],
+  "body_present_ticks": 0,
+  "capture_requirements_met": false,
+  "captures": [],
+  "errors": [
+    "original solid dynamic chassis required"
+  ],
+  "escape_actually_seen": false,
+  "finite": true,
+  "fixture": "verge-escape",
+  "foreign_details_max32": [],
+  "foreign_overlap_ticks": 0,
+  "gaps": 0,
+  "healthy_riding": true,
+  "historical_exact_replay": false,
+  "limits": "Current complete native Hills world and roster retained. One healthy mounted Diamond initial-state reconstruction from recorded station/lane and old zero plan, plus explicit old-goal obstruction. Historical contact/recovery state was unrecorded. Ordinary AI may find paved progress without invoking escape; escape_seen is an observation, never synthesized. No full-course balance, human acceptance or performance claim.",
+  "nonsupport_contact_ticks": 0,
+  "observed_fixed_ticks": 0,
+  "old_goal_unreachable": false,
+  "ongoing_authoritative_writes": false,
+  "original_actors_retained": true,
+  "passed": false,
+  "paved_goal_reachable": false,
+  "paved_sustained_ticks": 0,
+  "physical_distance": 0.0,
+  "reentry_tick": null,
+  "required_bound_ticks": 2400,
+  "required_sustained_ticks": 120,
+  "requirement": "HILLS-VERGE-ESCAPE-01",
+  "samples": [],
+  "setup": {
+    "original_component_flags": {
+      "ccd_enabled": true,
+      "collider_disabled": false,
+      "rigid_body": "KinematicPositionBased",
+      "rigid_body_disabled": false,
+      "sensor": false
+    },
+    "preparation_query_warmup": {
+      "active_physics_contexts": 1,
+      "completed_countdown": 2.9833333492279053,
+      "completed_fixed_elapsed": 1.816666703,
+      "completed_race_elapsed": 0.0,
+      "completed_sim_tick": 109,
+      "countdown_start_requests": 1,
+      "error": null,
+      "initial_countdown": 3.0,
+      "initial_race_elapsed": 0.0,
+      "ready": true,
+      "render_polls": 2,
+      "requested_fixed_elapsed": 1.8000000360000001,
+      "requested_sim_tick": 108
+    },
+    "setup_written": false
+  },
+  "support_contact_observations": 0,
+  "synthetic_initial_state": true,
+  "two_wheel_grounded_ticks": 0
+}

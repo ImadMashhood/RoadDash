@@ -1,0 +1,115 @@
+{
+  "status": "PREPARATION ONLY; no emulator runner or execution",
+  "runtime": "future pinned Unicorn2.1.4 only, never host PE",
+  "actor": "0x1001000",
+  "initial_ESP": "0x1010000",
+  "sentinel_return": "0x460000",
+  "all_calls_prohibited": true,
+  "ECX": "exact actor",
+  "preserved_registers": [
+    "EBX",
+    "ESI",
+    "EDI",
+    "EBP"
+  ],
+  "canaries": "full actor except permitted writes; image immutable; stack outside exact cells unchanged; exact final ESP=initial+4; sentinel RET only",
+  "kinds": {
+    "gear": {
+      "entry": "0x4391d0",
+      "end_exclusive": "0x43924f",
+      "RETs": [
+        "0x43922e",
+        "0x43924e"
+      ],
+      "instruction_cap": 128,
+      "stack_bytes_below_ESP": 8,
+      "read_dword_offsets": [
+        "0x23c",
+        "0xec",
+        "0x1d4+16*ACTUAL_CURRENT_CLAMPED_SELECTOR",
+        "0x1d8+16*ACTUAL_CURRENT_CLAMPED_SELECTOR"
+      ],
+      "write_dword_offsets": [
+        "0x23c"
+      ],
+      "actual_selector_contract": "read exact current actor selector at each table-access hook; require0..6; only its TWO selected cells; not all table slots; clamp may store before read",
+      "static_allowed_instruction_count": 36,
+      "instruction_address_set_sha256": "05a4ae57f52a37f896a111a6cd0cb57cf0a43d5ef52a28b832d6bfde162d5e1d",
+      "table_read_instruction_sites": [
+        "0x439202",
+        "0x43922f"
+      ]
+    },
+    "coefficient": {
+      "entry": "0x40adb0",
+      "end_exclusive": "0x40ae9f",
+      "RETs": [
+        "0x40ae66",
+        "0x40ae7b",
+        "0x40ae8f",
+        "0x40ae9e"
+      ],
+      "instruction_cap": 256,
+      "EDX": "equal positive initial memory / drive_target, no ramp",
+      "stack_bytes_below_ESP": 12,
+      "read_byte_offsets": [
+        "0xc0",
+        "0x244"
+      ],
+      "read_dword_offsets": [
+        "0x18",
+        "0x23c",
+        "0x240",
+        "0x260",
+        "0x264",
+        "0x268",
+        "0x1d0+16*ACTUAL_SELECTOR"
+      ],
+      "read_global_dwords": [
+        "0x4642d8",
+        "0x4753c4"
+      ],
+      "write_dword_offsets": [
+        "0x114",
+        "0x240"
+      ],
+      "preconditions": "flags/inhibit/counter/special=0,selector0..6,memory=drive_target>0; fallback call forbidden",
+      "static_allowed_instruction_count": 78,
+      "instruction_address_set_sha256": "50d8e49fccd49cf9c786deb58de7bd6259ac877f7e10c5226975eac22014b56c",
+      "table_read_instruction_sites": [
+        "0x40ae35"
+      ]
+    },
+    "speed": {
+      "entry": "0x4390c0",
+      "end_exclusive": "0x4391c8",
+      "RETs": [
+        "0x439178",
+        "0x439188",
+        "0x4391b7",
+        "0x4391c7"
+      ],
+      "instruction_cap": 256,
+      "stack_bytes_below_ESP": 12,
+      "read_dword_offsets": [
+        "0x18",
+        "0xec",
+        "0x114",
+        "0x118",
+        "0x150",
+        "0x160"
+      ],
+      "write_dword_offsets": [
+        "0xec",
+        "0x15c"
+      ],
+      "write_global_dwords": [
+        "0x4c3cec"
+      ],
+      "preconditions": "contact=0 required before every call; native_step0..2; no terrain/helper/table permissions",
+      "static_allowed_instruction_count": 92,
+      "instruction_address_set_sha256": "fb188e84ae423c0d84ede59bd91006d910728c94ad83d43f9ae8082644f995e3"
+    }
+  },
+  "selected_table_guard": "The memory hook MUST identify these actual instruction sites; table read is checked before generic actor-cell permissions, so an out-of-range slot cannot alias a permitted ordinary field. Initial gear reads and clamp writes may precede clamped table access."
+}

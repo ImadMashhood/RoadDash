@@ -1,0 +1,7 @@
+{
+  "original_proposal": "77c3bd660a3d78d935023ae186764550d48811d51d96f25daa84d5a886e45f43",
+  "failed_attempt": "../v3-cpu/001-old-v3",
+  "errors": "two E0502 receiver/diagnostic omitted counter borrows",
+  "repair": "Read both diagnostic counters into locals before probe.write; no other delta.",
+  "root_authorized": true
+}

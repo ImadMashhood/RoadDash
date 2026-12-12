@@ -1,0 +1,18 @@
+   Compiling parry3d v0.31.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1)
+   Compiling rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1)
+warning: missing documentation for a function
+   --> vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs:827:1
+    |
+827 | pub fn private_buffer_certificate_coverage() -> [u64; 6] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> vendor/rapier3d-0.36.1/src/lib.rs:15:9
+    |
+ 15 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+   Compiling bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)
+warning: `rapier3d` (lib) generated 1 warning
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `release` profile [optimized] target(s) in 1m 48s

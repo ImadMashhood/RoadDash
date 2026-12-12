@@ -1,0 +1,848 @@
+{
+  "status": "COMPLETE_EIGHT_CASES_7_PASS_1_FAIL_FUNCTIONAL_ONLY",
+  "pass_count": 7,
+  "failure_count": 1,
+  "attested_source_files": 1221,
+  "source_sha": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+  "binary_sha": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+  "all_natural_group_retirement_no_signals": true,
+  "all_source_binary_after_fences_exact": true,
+  "GPU_returned": true,
+  "cases": [
+    {
+      "case": "hills-default",
+      "label": "epic01-dec10-source04-eight01-hills-recovery-default",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 80132,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 1424,
+      "rig_ids_from_actual_trace": [
+        "rider-velocity-muscles-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 352,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 407,
+          "state": "Running"
+        },
+        {
+          "tick": 703,
+          "state": "Mounting"
+        },
+        {
+          "tick": 749,
+          "state": "Riding"
+        },
+        {
+          "tick": 890,
+          "state": "Falling"
+        },
+        {
+          "tick": 1035,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 1090,
+          "state": "Running"
+        },
+        {
+          "tick": 1377,
+          "state": "Mounting"
+        },
+        {
+          "tick": 1423,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "hills-baseline",
+      "label": "epic01-dec10-source04-eight01-hills-recovery-baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 80824,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 1,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": true,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 1357,
+      "rig_ids_from_actual_trace": [
+        "rider-eleven-body-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 321,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 376,
+          "state": "Running"
+        },
+        {
+          "tick": 575,
+          "state": "Mounting"
+        },
+        {
+          "tick": 621,
+          "state": "Riding"
+        },
+        {
+          "tick": 762,
+          "state": "Falling"
+        },
+        {
+          "tick": 921,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 976,
+          "state": "Running"
+        },
+        {
+          "tick": 1310,
+          "state": "Mounting"
+        },
+        {
+          "tick": 1356,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "metro-default",
+      "label": "epic01-dec10-source04-eight01-metro-recovery-default",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 81454,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 1106,
+      "rig_ids_from_actual_trace": [
+        "rider-velocity-muscles-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 331,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 386,
+          "state": "Running"
+        },
+        {
+          "tick": 567,
+          "state": "Mounting"
+        },
+        {
+          "tick": 613,
+          "state": "Riding"
+        },
+        {
+          "tick": 754,
+          "state": "Falling"
+        },
+        {
+          "tick": 913,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 968,
+          "state": "Running"
+        },
+        {
+          "tick": 1059,
+          "state": "Mounting"
+        },
+        {
+          "tick": 1105,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "metro-baseline",
+      "label": "epic01-dec10-source04-eight01-metro-recovery-baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 81883,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 994,
+      "rig_ids_from_actual_trace": [
+        "rider-eleven-body-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 310,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 365,
+          "state": "Running"
+        },
+        {
+          "tick": 508,
+          "state": "Mounting"
+        },
+        {
+          "tick": 554,
+          "state": "Riding"
+        },
+        {
+          "tick": 695,
+          "state": "Falling"
+        },
+        {
+          "tick": 838,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 893,
+          "state": "Running"
+        },
+        {
+          "tick": 947,
+          "state": "Mounting"
+        },
+        {
+          "tick": 993,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "valley-default",
+      "label": "epic01-dec10-source04-eight01-valley-recovery-default",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 82266,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 1231,
+      "rig_ids_from_actual_trace": [
+        "rider-velocity-muscles-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 329,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 384,
+          "state": "Running"
+        },
+        {
+          "tick": 516,
+          "state": "Mounting"
+        },
+        {
+          "tick": 562,
+          "state": "Riding"
+        },
+        {
+          "tick": 703,
+          "state": "Falling"
+        },
+        {
+          "tick": 871,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 926,
+          "state": "Running"
+        },
+        {
+          "tick": 1184,
+          "state": "Mounting"
+        },
+        {
+          "tick": 1230,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "valley-baseline",
+      "label": "epic01-dec10-source04-eight01-valley-recovery-baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 82692,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 1169,
+      "rig_ids_from_actual_trace": [
+        "rider-eleven-body-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 318,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 373,
+          "state": "Running"
+        },
+        {
+          "tick": 413,
+          "state": "Mounting"
+        },
+        {
+          "tick": 459,
+          "state": "Riding"
+        },
+        {
+          "tick": 600,
+          "state": "Falling"
+        },
+        {
+          "tick": 771,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 826,
+          "state": "Running"
+        },
+        {
+          "tick": 1122,
+          "state": "Mounting"
+        },
+        {
+          "tick": 1168,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    },
+    {
+      "case": "city-default",
+      "label": "epic01-dec10-source04-eight01-city-recovery-default",
+      "status": "failed_evidence_retained",
+      "exit_code": 101,
+      "runtime_error_lines": [
+        "thread 'Compute Task Pool (3)' (83126) panicked at src/verification.rs:1170:5:"
+      ],
+      "failure_reasons": [
+        "native_or_original_runner_nonzero_exit",
+        "runtime_error_or_panic",
+        "original_smoke_pass_marker_missing",
+        "missing_or_invalid_original_smoke_metrics"
+      ],
+      "owned_cleanup": {
+        "owned_process_group": 83116,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": null,
+      "fixed_recovery_stages": null,
+      "exceptional_recovery": null,
+      "trace_exists": false,
+      "trace_rows": 0,
+      "rig_ids_from_actual_trace": [],
+      "physics_adapter_ids": [],
+      "actual_remount_markers": [],
+      "physical_state_changes": [],
+      "failed_contact_snapshot_groups": [
+        {
+          "header": {
+            "decision_phase": "recover/Falling center=None, before standup_watch.failed; latest completed backend snapshot",
+            "event": "recovery_first_failed_standing_contacts",
+            "fixed_elapsed_s": 9.50000019,
+            "fixed_tick": 569,
+            "fixed_tick_source": "optional runtime::SimulationClock; null means unavailable, not estimated",
+            "last_rejected_placement_trace": {
+              "fixed_elapsed_s": null,
+              "time_status": "existing last-rejected STANDUP buffer has no stored timestamp; it may predate this fresh terminal observation and is not retimed"
+            },
+            "limits": {
+              "bodies": 32,
+              "compound_children_per_node": 8,
+              "compound_depth": 2,
+              "manifolds_per_pair": 4,
+              "pairs": 128,
+              "solver_and_geometric_points_per_manifold": 4
+            },
+            "owner": {
+              "bits": 4294933087,
+              "entity": "34208v0"
+            },
+            "race_elapsed_s": 5.2666802406311035,
+            "recovery_elapsed_s": 1.9333322048187256,
+            "schema": 2
+          },
+          "owned_kind_counts": {
+            "ragdoll": 16,
+            "wreck": 1
+          },
+          "end": {
+            "absence_proof_requires_untruncated_complete_snapshot": true,
+            "bodies_emitted": 17,
+            "bodies_total": 17,
+            "bodies_truncated": 0,
+            "event": "end",
+            "geometric_points_emitted": 43,
+            "geometric_points_total": 47,
+            "geometric_points_truncated": 4,
+            "manifolds_emitted": 18,
+            "manifolds_total": 18,
+            "manifolds_truncated": 0,
+            "owner": {
+              "bits": 4294933087,
+              "entity": "34208v0"
+            },
+            "pairs_emitted": 45,
+            "pairs_total": 45,
+            "pairs_truncated": 0,
+            "requested_invalid": 0,
+            "requested_total": 17,
+            "solver_points_emitted": 37,
+            "solver_points_total": 37,
+            "solver_points_truncated": 0
+          }
+        },
+        {
+          "header": {
+            "decision_phase": "recover/RecoveryBlocked check, before setting wasted; latest completed backend snapshot",
+            "event": "recovery_terminal_contacts",
+            "fixed_elapsed_s": 12.50000025,
+            "fixed_tick": 749,
+            "fixed_tick_source": "optional runtime::SimulationClock; null means unavailable, not estimated",
+            "last_rejected_placement_trace": {
+              "fixed_elapsed_s": null,
+              "time_status": "existing last-rejected STANDUP buffer has no stored timestamp; it may predate this fresh terminal observation and is not retimed"
+            },
+            "limits": {
+              "bodies": 32,
+              "compound_children_per_node": 8,
+              "compound_depth": 2,
+              "manifolds_per_pair": 4,
+              "pairs": 128,
+              "solver_and_geometric_points_per_manifold": 4
+            },
+            "owner": {
+              "bits": 4294933087,
+              "entity": "34208v0"
+            },
+            "race_elapsed_s": 8.266712188720703,
+            "recovery_elapsed_s": 4.933342456817627,
+            "schema": 2
+          },
+          "owned_kind_counts": {
+            "ragdoll": 16,
+            "wreck": 1
+          },
+          "end": {
+            "absence_proof_requires_untruncated_complete_snapshot": true,
+            "bodies_emitted": 17,
+            "bodies_total": 17,
+            "bodies_truncated": 0,
+            "event": "end",
+            "geometric_points_emitted": 46,
+            "geometric_points_total": 49,
+            "geometric_points_truncated": 3,
+            "manifolds_emitted": 15,
+            "manifolds_total": 15,
+            "manifolds_truncated": 0,
+            "owner": {
+              "bits": 4294933087,
+              "entity": "34208v0"
+            },
+            "pairs_emitted": 48,
+            "pairs_total": 48,
+            "pairs_truncated": 0,
+            "requested_invalid": 0,
+            "requested_total": 17,
+            "solver_points_emitted": 33,
+            "solver_points_total": 33,
+            "solver_points_truncated": 0
+          }
+        }
+      ],
+      "performance_claim": false
+    },
+    {
+      "case": "city-baseline",
+      "label": "epic01-dec10-source04-eight01-independent-city-recovery-baseline",
+      "status": "passed",
+      "exit_code": 0,
+      "runtime_error_lines": [],
+      "failure_reasons": [],
+      "owned_cleanup": {
+        "owned_process_group": 84848,
+        "term_sent": false,
+        "kill_sent": false,
+        "group_still_present": false
+      },
+      "source_sha_after": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+      "binary_sha_after": "187960b2d3d9486d5f70229006c21f614482f1ff22d3e51f35f5c277553b45ee",
+      "smoke_route": 0,
+      "fixed_recovery_stages": [
+        true,
+        true,
+        true
+      ],
+      "exceptional_recovery": {
+        "counts_first_and_hill": [
+          0,
+          0
+        ],
+        "extended_hills_fixture": false,
+        "penalties_seconds": [
+          0.0,
+          0.0
+        ],
+        "stationary_seconds": [
+          0.0,
+          0.0
+        ],
+        "unassisted_both": true
+      },
+      "trace_exists": true,
+      "trace_rows": 864,
+      "rig_ids_from_actual_trace": [
+        "rider-eleven-body-01"
+      ],
+      "physics_adapter_ids": [
+        "bike-dynamic-01"
+      ],
+      "actual_remount_markers": [
+        1,
+        2
+      ],
+      "physical_state_changes": [
+        {
+          "tick": 1,
+          "state": "Riding"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 341,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 396,
+          "state": "Running"
+        },
+        {
+          "tick": 411,
+          "state": "Mounting"
+        },
+        {
+          "tick": 457,
+          "state": "Riding"
+        },
+        {
+          "tick": 598,
+          "state": "Falling"
+        },
+        {
+          "tick": 748,
+          "state": "GettingUp"
+        },
+        {
+          "tick": 803,
+          "state": "Running"
+        },
+        {
+          "tick": 817,
+          "state": "Mounting"
+        },
+        {
+          "tick": 863,
+          "state": "Riding"
+        }
+      ],
+      "failed_contact_snapshot_groups": [],
+      "performance_claim": false
+    }
+  ]
+}

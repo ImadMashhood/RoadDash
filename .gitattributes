@@ -1,19 +1,31 @@
-* text=auto eol=lf
-*.pdf binary
-*.jpg binary
-*.png binary
-*.ttf binary
-*.ktx2 binary
+# Byte-hashed authored inputs, runtime sources/assets, licenses and evidence
+# must be checked out verbatim even when core.autocrlf=true on Windows.
+/src/** -text
+/crates/** -text
+/tools/** -text
+/assets/** -text
+/art/** -text
+/content/** -text
+/vendor/** -text
+/docs/world/source/** -text
+/docs/planning/** -text
+/docs/third_party/licenses/** -text
+/docs/testing/** -text
+/LICENSE -text
 
-# Preserve the supplied design CSV byte-for-byte for its source manifest.
-docs/world/source/RoadDash_Base_World_Sections_v1.csv -text
+# Preserve verbatim test/compiler captures, including captured formatting errors.
+docs/testing/epic01-completion/**/*.log -whitespace
+docs/testing/epic01-completion/**/*.txt -whitespace
+docs/testing/epic01-completion/**/*.patch -whitespace
 
-*.gz binary
+# Preserve exact hashed protocol helpers/diffs and CRLF research CSV evidence.
+# These apply to archived copies only; live tools/runtime sources remain checked.
+docs/testing/epic01-completion/desert-mounted-d0/*/fences.py whitespace=-blank-at-eof
+docs/testing/epic01-completion/desert-mounted-d0/*/owned_process.py whitespace=-blank-at-eof
+docs/testing/epic01-completion/desert-mounted-d0/*.diff -whitespace
+docs/testing/epic01-completion/reference-comparison/caller-behavior-index.csv whitespace=cr-at-eol
 
-# Preserve generated asset bytes and authoring CSV hashes across platforms.
-*.glb binary
-*.blend binary
-art/**/*.csv binary
-
-# Packed original facade mip pixels must remain byte-exact on every platform.
-*.rgba binary
+# These two unmodified upstream files contain trailing spaces in documentation.
+# Retain their exact archive bytes; RoadDash's patched source remains checked.
+vendor/bevy_rapier3d-0.37.0/src/dynamics/rope_joint.rs whitespace=-blank-at-eol
+vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs whitespace=-blank-at-eol

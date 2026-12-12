@@ -1,0 +1,19 @@
+{
+  "status": "prepared_approved_stage_c",
+  "candidate_source_manifest_sha256": "94c92c21215fc1325306bd4370a6ebddf513743c740b711dbfa675797e87247d",
+  "changed_existing": [
+    "Cargo.lock",
+    "Cargo.toml"
+  ],
+  "added_file_count": 129,
+  "vendored_changed_vs_pristine": [
+    "src/plugin/systems/rigid_body.rs"
+  ],
+  "all_existing_builder_numeric_rig_control_content_ai_assets_unchanged": true,
+  "no_dirty_tree_collider_joint_sort_ccd_bundle": true,
+  "only_pending_body_order_changed": true,
+  "baseline_bitidentity_not_promised": true,
+  "old_archetype_order_match_not_claimed": true,
+  "stage_b_source_binary_unchanged": true,
+  "patch_sha256": "d735fb22fc897643af6531dccf1946e91f6b7e94da126d72072e6e2946d017e0"
+}

@@ -1,0 +1,7 @@
+
+running 1 test
+test original250ms_diagnostic ... isolated_dht diagnostic: announce_elapsed=312.0656ms; guest_budget_at_start=7.68793417s; batches=1; peer_count=1; first_batch_elapsed=Some(362.430106ms); stop_reason=matching_endpoint; total=362.431378ms; cancelled=false
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.62s
+

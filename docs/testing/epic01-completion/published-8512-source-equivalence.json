@@ -1,0 +1,9 @@
+{
+  "published_commit": "8512ca2244d57617b7a69a697a3ace4701962401",
+  "source_manifest_sha256": "1c55c1395b195d4621b7f68d53c3357201ac1464a67b0427b836027e1b10596d",
+  "source_file_count": 1206,
+  "all_canonical_source_files_equal_published_commit": true,
+  "binary_sha256": "1312078bdc8f151e78525694fcb255002f227a92405ad6dd96f509f1d9ef5e73",
+  "receipt": "completion-corrections-fixed-opening-frozen-binary.json",
+  "limits": "Canonical source equivalence to tested/frozen bytes; current CI and hardware/human/performance acceptance remain separate."
+}

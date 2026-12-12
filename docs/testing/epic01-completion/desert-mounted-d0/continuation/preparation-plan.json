@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "index": 7,
+      "route": 0,
+      "station": 7740,
+      "label": "mount-7-route0-7740",
+      "ticks": 1500,
+      "shots": [
+        0,
+        375,
+        750,
+        1125,
+        1500
+      ],
+      "crossing": true,
+      "status": "UNRUN"
+    }
+  ],
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/road-dash",
+    "--hills",
+    "--smoke-test"
+  ],
+  "original_native_timeout_seconds": 240,
+  "cleanup_maximum_additional_seconds": 30,
+  "retry_policy": "none",
+  "full_plan": false,
+  "whole_oval_recurrence": false,
+  "pixels_review": "PENDING",
+  "row_closed": false,
+  "human_or_performance_claim": false,
+  "preparation_only": true,
+  "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada",
+  "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/epic01-completion/completion-corrections-mounted-presentation-local-binary.json",
+  "common": {
+    "ROADDASH_ENCOUNTER_SURVEY": "1",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0"
+  }
+}

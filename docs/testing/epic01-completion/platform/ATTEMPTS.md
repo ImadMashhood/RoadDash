@@ -1,0 +1,5 @@
+All first three platform attempts remain failed/incomplete. v1 was interrupted before keys without signal metadata; cause is unknown. v2 used the erroneous grabbing-client route, showed unchanged Splash, then normal OS window-close exit0. This does not establish a game input failure. Exact v1/v2/v3 script copies match their original receipt hashes.
+
+v3 used explicit synthetic X11 events and passed sustained W input, including held/released rider observations and positive progress. Its audio preflight failed before recording, with no ownership count saved. Whether it found zero or multiple streams is unknown. Native exit -15 came from cleanup after the harness failed. No complete platform pass is claimed.
+
+Current read-only Pulse metadata demonstrates that sink inputs can omit process IDs while linked clients provide them. The corrected harness uses strict indexed client ownership, PID consistency/security cross-checks and explicit bounded candidate counts, while still requiring exactly one owned stream and never choosing by name/order. It remains unrun. See attempts-v1-v3.json for bounded facts and raw references/hashes.

@@ -1,0 +1,18 @@
+{
+  "status": "OBSERVATION ONLY; original exact test exit101 retained",
+  "binary_sha256": "8c631527305cc69f8fc4f0db1ffc27c120e7b89e8fe8aff378a6d071fa5eb37c",
+  "source_manifest_sha256": "9a9c5b52af79fe16e26f2a24e5314caf21d049967900546800de5e426ec03e71",
+  "source_receipts": {
+    "docs/testing/epic01-completion/readiness-focused-checks/cast-trace.txt": "3334bc6fca6f4e7177b5016aa4a5ac6e5a4ca21faad6eeba356deb97e220fed9",
+    "docs/testing/epic01-completion/readiness-focused-checks/execution.json": "b94299284405ee6538b10fabb9a58bd7ef8a98c91bb3b0e899c34ceac2497c45",
+    "docs/testing/epic01-completion/physics/serial-phase/anchor-trace.txt": "f0fa62d2bdde3fd7f6ee8349acd5c1960a6e211cd427db8866651f2e30a0551b"
+  },
+  "files": {
+    "README.md": "dd74585469663a8cbea6c6c6db748f3fe0990615b3a831d53531904e14b3a54c",
+    "cast-summary.json": "d80a342babf120c8223c29f08c680089e3d036edc3352814e66cbc9e51395ebd",
+    "parse_cast_trace.py": "8b557690fc25faafd314d873dc70bac96adf0140e6e9d09fd2b37c5dcc0c2df1",
+    "parse_joint_phases.py": "7b0a0b8b99b41de930e0f336a56e9f40f8a02d66c121d95b516c28697dc411e2"
+  },
+  "no_binaries": true,
+  "no_source_or_physics_changes": true
+}

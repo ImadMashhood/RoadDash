@@ -1,0 +1,174 @@
+{
+  "status": "DIAGNOSTIC_ONLY_C4_VETO_REPRODUCED",
+  "run": {
+    "scope": "ONE reason-only C4diagnostic NOTacceptedrerun",
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-reason-private/reason04-binary",
+      "--exact",
+      "vehicle::tests::surf03_stage_a_assisted_same_10740",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 101,
+    "seconds": 24.325082063674927,
+    "binary_stable": true,
+    "events": 252,
+    "calls": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "original_receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+    "diagnostic_receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+    "whole_receipt_byte_equal": true,
+    "log_sha256": "30e2d42c94ef3df02419e191c083e6828b47b1d2f21f9f118da4b7aae02d05e0"
+  },
+  "compile": {
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 149.7887499332428
+  },
+  "decisions": [
+    {
+      "call": 28,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 29,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 30,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 31,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 32,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 33,
+      "data": {
+        "reason": "supported",
+        "return": "Supported"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 34,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 35,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 36,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 37,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 38,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    },
+    {
+      "call": 39,
+      "data": {
+        "reason": "novel_motion_hit",
+        "return": "Blocked"
+      },
+      "event": "decision"
+    }
+  ],
+  "first_hold_call": 34,
+  "first_hold_clock": {
+    "active": true,
+    "active_tick": 37,
+    "ai_drive_reversing": false,
+    "ai_escape_active": false,
+    "ai_escape_reverse": false,
+    "brake": true,
+    "dynamic": false,
+    "hop_height": 0.0,
+    "hop_velocity": 0.0,
+    "racer_slot": 0,
+    "riding": true,
+    "steer": 0.0,
+    "suspended_bridge": false,
+    "throttle": false,
+    "tick": 37
+  },
+  "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "root_canonical_count": 1209,
+  "root_mismatches": [],
+  "root_vendor_crates_count": 915,
+  "candidate04_immutable_pin_mismatches": [],
+  "no_extra_queries_or_algorithm": true,
+  "passivity_scope": "whole original360receipt byteequality, not hiddenstate/substep/walltime proof",
+  "no_Ground_hit_falsepositive_or_path_clear_claim": true,
+  "no_main_native_promotion": true,
+  "target_returned": true,
+  "completed_unix": 1796407181.4212096
+}

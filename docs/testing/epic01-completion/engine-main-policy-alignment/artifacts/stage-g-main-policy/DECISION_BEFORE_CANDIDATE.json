@@ -1,0 +1,111 @@
+{
+  "authorization": "Root approved one isolated Stage E derivative aligning existing main anatomy buffer compatibility policy, exact patch fb4ff228; valid buffered hits, not a bad-query repair",
+  "base_source": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+  "base_binary": "0c877c08d7b19dc532d4c9c061792004d8758f5270f60bb74ecd824689d71169",
+  "patch": {
+    "status": "UNAPPLIED_UNCOMPILED_REVIEW_ONLY",
+    "base_E_source_sha256": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+    "base_E_binary_sha256": "0c877c08d7b19dc532d4c9c061792004d8758f5270f60bb74ecd824689d71169",
+    "patch_sha256": "fb4ff228b6396fed5612c0cbd3d78c250484ad61a575606d48643f56080dad65",
+    "files": {
+      "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": {
+        "before_sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+        "proposed_after_sha256": "4c84a80749865910ff91276c7df3b7abf3210e14921f16dd0890f51b442b1969",
+        "added": false
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": {
+        "before_sha256": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+        "proposed_after_sha256": "efa63b66cca7461b773deb7e5c8462a343f52583d978a35708ef4abf598b9fd4",
+        "added": false
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": {
+        "before_sha256": "f48b2fbccfb91161fbdeec556f673050306ba7254844ee689d12b60e29de1665",
+        "proposed_after_sha256": "02da0b17459c8f378e07997aed847305d2703672a7cff10659da3413a7e2375d",
+        "added": false
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": {
+        "before_sha256": "703e09bcf4e3fa5cdfe9d1c7a10dfee956af4b36c3af5e6b2d67dd58e755b3a1",
+        "proposed_after_sha256": "6f756977a958e0e89f37f29427c94de9fb09e2b8baeae02cac65793e9af474f4",
+        "added": false
+      },
+      "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": {
+        "before_sha256": "957aefeaa749cd4e07cae939463076b9c61aafbe853bd1c4ce83336aecf08b0a",
+        "proposed_after_sha256": "76d4ec6df8cfe9d899793af8cdfc711baa1e62640eb325fa2fbb72285a8e1445",
+        "added": false
+      },
+      "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": {
+        "before_sha256": "32453d196dae20d56a032db450c51ff694717f363d72d09b1e72dad5641a7347",
+        "proposed_after_sha256": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846",
+        "added": false
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": {
+        "before_sha256": null,
+        "proposed_after_sha256": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6",
+        "added": true
+      },
+      "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": {
+        "before_sha256": "0adf47f726de861b89a736ae931ff524e99a86a51e91e64bfb59d9ecae4069c2",
+        "proposed_after_sha256": "95c205a8b50fb811b54cb0cdf29cb7bc6b5445134c32df0ca118c9e312328f94",
+        "added": false
+      },
+      "src/biomechanics/mod.rs": {
+        "before_sha256": "ed90ee87b56c8b11e41ad2844e5a03ed9fbb696517d7585f5f61a896d0c55bf2",
+        "proposed_after_sha256": "3c081be706ad0e6ffce607296b4ee2c71e71e2c9e1a93f96ee46223c01b1521d",
+        "added": false
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": {
+        "before_sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9",
+        "proposed_after_sha256": "f52e4dc11d659575e2c0992427f2d183032411f5ee1f0498b61854961517848d",
+        "added": false
+      }
+    },
+    "files_with_rustfmt_wrapping_or_import_order_adjustments": [
+      "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs",
+      "vendor/rapier3d-0.36.1/src/dynamics/mod.rs",
+      "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+      "src/biomechanics/mod.rs",
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs"
+    ],
+    "existing_main_D0_source_pins": {
+      "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": {
+        "current_main_sha256": "4c84a80749865910ff91276c7df3b7abf3210e14921f16dd0890f51b442b1969",
+        "frozen_D0_sha256": "4c84a80749865910ff91276c7df3b7abf3210e14921f16dd0890f51b442b1969"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": {
+        "current_main_sha256": "b6a88a2bcd8581cc510035821cf86c645d4690d4d755515e748bccb9fc518f48",
+        "frozen_D0_sha256": "b6a88a2bcd8581cc510035821cf86c645d4690d4d755515e748bccb9fc518f48"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": {
+        "current_main_sha256": "a651c4156c5beafe6b556aad136f5020753931b4c897103d545b06000bfe9377",
+        "frozen_D0_sha256": "a651c4156c5beafe6b556aad136f5020753931b4c897103d545b06000bfe9377"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": {
+        "current_main_sha256": "6f756977a958e0e89f37f29427c94de9fb09e2b8baeae02cac65793e9af474f4",
+        "frozen_D0_sha256": "6f756977a958e0e89f37f29427c94de9fb09e2b8baeae02cac65793e9af474f4"
+      },
+      "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": {
+        "current_main_sha256": "76d4ec6df8cfe9d899793af8cdfc711baa1e62640eb325fa2fbb72285a8e1445",
+        "frozen_D0_sha256": "76d4ec6df8cfe9d899793af8cdfc711baa1e62640eb325fa2fbb72285a8e1445"
+      },
+      "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": {
+        "current_main_sha256": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846",
+        "frozen_D0_sha256": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": {
+        "current_main_sha256": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6",
+        "frozen_D0_sha256": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": {
+        "current_main_sha256": "afd8030f81d41dcc7246101ea3aadd8c93536eaf0abfa2d3e02f2cf252191221",
+        "frozen_D0_sha256": "afd8030f81d41dcc7246101ea3aadd8c93536eaf0abfa2d3e02f2cf252191221"
+      }
+    },
+    "whole_main_fork_copy": false,
+    "F_recorder_included": false,
+    "Parry_query_math_changes": false,
+    "nonlinear_or_composite_query_changes": false,
+    "new_margin_solver_rig_numeric_changes": false
+  },
+  "native_performance_allowed": false,
+  "baseline_identity_not_promised": true
+}

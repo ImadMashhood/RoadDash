@@ -1,0 +1,903 @@
+{
+  "status": "PASS",
+  "input_passed": true,
+  "audio_passed": true,
+  "input_transport": "synthetic X11 client-window to Winit to Bevy; not physical keyboard/device input",
+  "limits": "Targeted synthetic X11 window transport and owned-process digital output only; no physical hearing/keyboard/feel/performance claim.",
+  "source_before": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+  "source_after": "e8b99257eed140638981aa4a78034ded0f61ab99c983befda382d0a915cf3fb3",
+  "binary_before": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+  "binary_after": "c0ff62d18ebaafe6a9edff12b6096b87c89e34a525462568aa1b589efb21af51",
+  "native_exit_code": 0,
+  "runtime_ERROR_lines": [],
+  "cleanup_errors": [],
+  "runner_sha256": "26ef557fbe20088afd32ce93e4b0a274276070164d075fd7780f09370808b6e9",
+  "raw_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v4/receipt.json",
+    "bytes": 487464,
+    "sha256": "e02962dda40cb0971ea923fa8d354f17a04e0611cfa2e5f41d464e36d998e682"
+  },
+  "environment": {
+    "os": "Fedora Linux44 KDE Plasma",
+    "adapter": "NVIDIA GeForce RTX3080",
+    "driver": "NVIDIA620.70.06",
+    "backend": "Vulkan",
+    "adapter_source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v4/native.log",
+    "os_source": "/etc/os-release read2026-12-03"
+  },
+  "input": {
+    "progress_delta_m": 23.857086181640625,
+    "observations": {
+      "baseline": [
+        {
+          "fixed_steps": 62,
+          "render_frames": 40,
+          "elapsed_s": 66.0,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9847944974899292,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -175.99954223632812,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 0.002050250070169568,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        },
+        {
+          "fixed_steps": 61,
+          "render_frames": 42,
+          "elapsed_s": 67.01666666666667,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9829362630844116,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -175.99949645996094,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 0.00205025146715343,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        }
+      ],
+      "held": [
+        {
+          "fixed_steps": 62,
+          "render_frames": 36,
+          "elapsed_s": 68.05,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9809235334396362,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -174.4327392578125,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 4.4560160636901855,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          }
+        },
+        {
+          "fixed_steps": 60,
+          "render_frames": 41,
+          "elapsed_s": 69.05,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9789180755615234,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -166.79615783691406,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 10.896851539611816,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          }
+        },
+        {
+          "fixed_steps": 61,
+          "render_frames": 42,
+          "elapsed_s": 70.06666666666666,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 1.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.976881742477417,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -152.1424102783203,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 17.987834930419922,
+            "static_guard_until_s": 0.0,
+            "throttle": true,
+            "wasted": null
+          }
+        }
+      ],
+      "released": [
+        {
+          "fixed_steps": 61,
+          "render_frames": 35,
+          "elapsed_s": 71.08333333333333,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -1.9748767614364624,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -131.29830932617188,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 20.5255184173584,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        },
+        {
+          "fixed_steps": 61,
+          "render_frames": 34,
+          "elapsed_s": 72.1,
+          "player": {
+            "brake": false,
+            "combat_decision": "Race",
+            "combat_target": null,
+            "effective_brake": 0.0,
+            "effective_throttle": 0.0,
+            "escape_active": false,
+            "escape_reverse": false,
+            "finished": null,
+            "id": 0,
+            "lane_m": -2.881418466567993,
+            "plan_avoiding": null,
+            "plan_lane_m": null,
+            "plan_speed_mps": null,
+            "progress_m": -111.96553802490234,
+            "recovery_stage": "Riding",
+            "route": 0,
+            "speed_mps": 17.957948684692383,
+            "static_guard_until_s": 0.0,
+            "throttle": false,
+            "wasted": null
+          }
+        }
+      ]
+    },
+    "physical_keyboard_claim": false
+  },
+  "audio": {
+    "passed": true,
+    "stream_index": 1223,
+    "ownership_evidence": {
+      "stream_index": 1223,
+      "client_index": "1222",
+      "linked_client_found": true,
+      "linked_client_count": 1,
+      "PID_evidence": {
+        "client": 2733817,
+        "server_security": 2733817
+      },
+      "owned": true,
+      "reason": "consistent exact owned process",
+      "stream_object_serial": "1223",
+      "client_object_serial": "1222"
+    },
+    "device_description": "Scarlett Solo (3rd Gen.)",
+    "device_api": "alsa",
+    "sink_sample_specification": "s32le 2ch 48000Hz",
+    "recording_format": "s16le stereo48000Hz",
+    "PCM_sha256": "94cb55d3b51b8a220cd7a6d3cd54b897426765c5ed9988a277e0985b91c68c23",
+    "PCM_bytes": 262144,
+    "channels": [
+      {
+        "samples": 65536,
+        "nonzero": 65523,
+        "rms": 0.06645889660706877,
+        "peak": 0.351776123046875
+      },
+      {
+        "samples": 65536,
+        "nonzero": 65527,
+        "rms": 0.06583439799602343,
+        "peak": 0.319000244140625
+      }
+    ],
+    "physical_audibility_claim": false,
+    "isolation_basis": "Pulse per-stream API request plus continuously verified exact owned PID/stream/sink; no independent PipeWire link-graph verification"
+  },
+  "ownership_check_count": 14,
+  "ownership_all_exactly_one": true,
+  "ownership_pure_controls": "ownership-pure-tests.json",
+  "ownership_pure_controls_passed": 12,
+  "window_close": {
+    "action": "os_close",
+    "acknowledged_screenshot": {
+      "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-platform-query-v4/observe-15.png",
+      "sha256": "b441fb56c82722eac232f8975eca179bd2fc0fa5d6d719d16a4a0c9b1b872178",
+      "size": [
+        1440,
+        900
+      ],
+      "monotonic": 539777.045894331
+    },
+    "request": {
+      "protocol": "WM_PROTOCOLS/WM_DELETE_WINDOW",
+      "protocol_supported": true,
+      "PID": 2733817,
+      "window": 41943042,
+      "XSendEvent_return": 1,
+      "monotonic": 539797.228103073,
+      "kind": "normal OS client close request; not frontend Quit and not forced termination"
+    },
+    "kind": "OS window close; distinct from frontend quit",
+    "timing_metadata": {
+      "samples": [
+        {
+          "_platform_log_row_index": 66,
+          "schema_version": 1,
+          "frames": 40,
+          "fixed_steps": 62,
+          "elapsed_s": 66.0,
+          "race_elapsed_s": 8.633373260498047,
+          "racing": true,
+          "window_wall_ms_per_frame": 25.6627771,
+          "wall_average_ms": 22.963544845581055,
+          "wall_p95_ms": 31.259641647338867,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 67,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 61,
+          "elapsed_s": 67.01666666666667,
+          "race_elapsed_s": 9.6500244140625,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.20899747619048,
+          "wall_average_ms": 23.666385650634766,
+          "wall_p95_ms": 31.426403045654297,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 68,
+          "schema_version": 1,
+          "frames": 36,
+          "fixed_steps": 62,
+          "elapsed_s": 68.05,
+          "race_elapsed_s": 10.683341979980469,
+          "racing": true,
+          "window_wall_ms_per_frame": 28.433330305555554,
+          "wall_average_ms": 24.44548988342285,
+          "wall_p95_ms": 31.873058319091797,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 69,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 60,
+          "elapsed_s": 69.05,
+          "race_elapsed_s": 11.683326721191406,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.476395268292684,
+          "wall_average_ms": 24.822242736816406,
+          "wall_p95_ms": 31.888879776000977,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 70,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 61,
+          "elapsed_s": 70.06666666666666,
+          "race_elapsed_s": 12.69997787475586,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.387859047619052,
+          "wall_average_ms": 25.176239013671875,
+          "wall_p95_ms": 32.1051025390625,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 71,
+          "schema_version": 1,
+          "frames": 35,
+          "fixed_steps": 61,
+          "elapsed_s": 71.08333333333333,
+          "race_elapsed_s": 13.716629028320312,
+          "racing": true,
+          "window_wall_ms_per_frame": 29.217892285714285,
+          "wall_average_ms": 25.617090225219727,
+          "wall_p95_ms": 32.89333724975586,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 72,
+          "schema_version": 1,
+          "frames": 34,
+          "fixed_steps": 61,
+          "elapsed_s": 72.1,
+          "race_elapsed_s": 14.733280181884766,
+          "racing": true,
+          "window_wall_ms_per_frame": 29.79213685294118,
+          "wall_average_ms": 26.407854080200195,
+          "wall_p95_ms": 35.87791061401367,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 73,
+          "schema_version": 1,
+          "frames": 40,
+          "fixed_steps": 61,
+          "elapsed_s": 73.11666666666666,
+          "race_elapsed_s": 15.749931335449219,
+          "racing": true,
+          "window_wall_ms_per_frame": 25.35833985,
+          "wall_average_ms": 26.568714141845703,
+          "wall_p95_ms": 35.87791061401367,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 74,
+          "schema_version": 1,
+          "frames": 40,
+          "fixed_steps": 61,
+          "elapsed_s": 74.13333333333334,
+          "race_elapsed_s": 16.766582489013672,
+          "racing": true,
+          "window_wall_ms_per_frame": 25.343327275,
+          "wall_average_ms": 26.79140853881836,
+          "wall_p95_ms": 35.87791061401367,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 75,
+          "schema_version": 1,
+          "frames": 44,
+          "fixed_steps": 62,
+          "elapsed_s": 75.16666666666667,
+          "race_elapsed_s": 17.79990005493164,
+          "racing": true,
+          "window_wall_ms_per_frame": 23.244012863636364,
+          "wall_average_ms": 26.071592330932617,
+          "wall_p95_ms": 33.89365768432617,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 76,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 60,
+          "elapsed_s": 76.16666666666667,
+          "race_elapsed_s": 18.799884796142578,
+          "racing": true,
+          "window_wall_ms_per_frame": 23.845139,
+          "wall_average_ms": 25.923372268676758,
+          "wall_p95_ms": 33.89365768432617,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 77,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 60,
+          "elapsed_s": 77.16666666666667,
+          "race_elapsed_s": 19.799869537353516,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.441156926829272,
+          "wall_average_ms": 25.50237464904785,
+          "wall_p95_ms": 33.58250427246094,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 78,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 60,
+          "elapsed_s": 78.16666666666667,
+          "race_elapsed_s": 20.799854278564453,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.478207658536583,
+          "wall_average_ms": 24.389734268188477,
+          "wall_p95_ms": 32.12934112548828,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 79,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 61,
+          "elapsed_s": 79.18333333333334,
+          "race_elapsed_s": 21.816505432128906,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.70303685365854,
+          "wall_average_ms": 24.351831436157227,
+          "wall_p95_ms": 32.187416076660156,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 80,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 60,
+          "elapsed_s": 80.18333333333334,
+          "race_elapsed_s": 22.816490173339844,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.215115095238094,
+          "wall_average_ms": 23.972917556762695,
+          "wall_p95_ms": 31.138795852661133,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 81,
+          "schema_version": 1,
+          "frames": 39,
+          "fixed_steps": 62,
+          "elapsed_s": 81.21666666666667,
+          "race_elapsed_s": 23.849807739257812,
+          "racing": true,
+          "window_wall_ms_per_frame": 26.190287102564103,
+          "wall_average_ms": 24.624347686767578,
+          "wall_p95_ms": 32.209747314453125,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 82,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 61,
+          "elapsed_s": 82.23333333333333,
+          "race_elapsed_s": 24.866458892822266,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.064803571428573,
+          "wall_average_ms": 24.66044807434082,
+          "wall_p95_ms": 31.786836624145508,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 83,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 62,
+          "elapsed_s": 83.26666666666667,
+          "race_elapsed_s": 25.899776458740234,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.47559933333334,
+          "wall_average_ms": 24.671571731567383,
+          "wall_p95_ms": 31.7586669921875,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 84,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 61,
+          "elapsed_s": 84.28333333333333,
+          "race_elapsed_s": 26.916427612304688,
+          "racing": true,
+          "window_wall_ms_per_frame": 25.113876804878046,
+          "wall_average_ms": 24.76195526123047,
+          "wall_p95_ms": 31.947940826416016,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 85,
+          "schema_version": 1,
+          "frames": 42,
+          "fixed_steps": 62,
+          "elapsed_s": 85.31666666666666,
+          "race_elapsed_s": 27.949745178222656,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.288125428571426,
+          "wall_average_ms": 24.78074836730957,
+          "wall_p95_ms": 31.963218688964844,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 86,
+          "schema_version": 1,
+          "frames": 41,
+          "fixed_steps": 59,
+          "elapsed_s": 86.3,
+          "race_elapsed_s": 28.933063507080078,
+          "racing": true,
+          "window_wall_ms_per_frame": 24.42758887804878,
+          "wall_average_ms": 24.60563087463379,
+          "wall_p95_ms": 31.786836624145508,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 87,
+          "schema_version": 1,
+          "frames": 43,
+          "fixed_steps": 62,
+          "elapsed_s": 87.33333333333333,
+          "race_elapsed_s": 29.966381072998047,
+          "racing": true,
+          "window_wall_ms_per_frame": 23.60654376744186,
+          "wall_average_ms": 24.324403762817383,
+          "wall_p95_ms": 31.866174697875977,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 88,
+          "schema_version": 1,
+          "frames": 47,
+          "fixed_steps": 61,
+          "elapsed_s": 88.35,
+          "race_elapsed_s": 30.9830322265625,
+          "racing": true,
+          "window_wall_ms_per_frame": 21.565047255319147,
+          "wall_average_ms": 24.115739822387695,
+          "wall_p95_ms": 31.709503173828125,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 89,
+          "schema_version": 1,
+          "frames": 49,
+          "fixed_steps": 60,
+          "elapsed_s": 89.35,
+          "race_elapsed_s": 31.983016967773438,
+          "racing": true,
+          "window_wall_ms_per_frame": 20.41716624489796,
+          "wall_average_ms": 23.209985733032227,
+          "wall_p95_ms": 31.963218688964844,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 90,
+          "schema_version": 1,
+          "frames": 50,
+          "fixed_steps": 61,
+          "elapsed_s": 90.36666666666666,
+          "race_elapsed_s": 32.99966812133789,
+          "racing": true,
+          "window_wall_ms_per_frame": 20.37698474,
+          "wall_average_ms": 22.060197830200195,
+          "wall_p95_ms": 30.851566314697266,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 91,
+          "schema_version": 1,
+          "frames": 48,
+          "fixed_steps": 61,
+          "elapsed_s": 91.38333333333334,
+          "race_elapsed_s": 34.016319274902344,
+          "racing": true,
+          "window_wall_ms_per_frame": 21.129001854166667,
+          "wall_average_ms": 21.585914611816406,
+          "wall_p95_ms": 30.172739028930664,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 92,
+          "schema_version": 1,
+          "frames": 51,
+          "fixed_steps": 61,
+          "elapsed_s": 92.4,
+          "race_elapsed_s": 35.0329704284668,
+          "racing": true,
+          "window_wall_ms_per_frame": 19.896050117647057,
+          "wall_average_ms": 20.749433517456055,
+          "wall_p95_ms": 29.277795791625977,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 93,
+          "schema_version": 1,
+          "frames": 49,
+          "fixed_steps": 60,
+          "elapsed_s": 93.4,
+          "race_elapsed_s": 36.032955169677734,
+          "racing": true,
+          "window_wall_ms_per_frame": 20.57900824489796,
+          "wall_average_ms": 20.446035385131836,
+          "wall_p95_ms": 28.111337661743164,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 94,
+          "schema_version": 1,
+          "frames": 48,
+          "fixed_steps": 61,
+          "elapsed_s": 94.41666666666667,
+          "race_elapsed_s": 37.04960632324219,
+          "racing": true,
+          "window_wall_ms_per_frame": 20.96178708333333,
+          "wall_average_ms": 20.560970306396484,
+          "wall_p95_ms": 28.103439331054688,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        },
+        {
+          "_platform_log_row_index": 95,
+          "schema_version": 1,
+          "frames": 46,
+          "fixed_steps": 60,
+          "elapsed_s": 95.41666666666667,
+          "race_elapsed_s": 38.049591064453125,
+          "racing": true,
+          "window_wall_ms_per_frame": 21.879157717391305,
+          "wall_average_ms": 20.88835906982422,
+          "wall_p95_ms": 28.103439331054688,
+          "measurement": "wall/CPU timing; main excludes render extraction and GPU; render fields are latest CPU/wait spans, may overlap main and are not GPU timestamps; system paging counters are global, not per-game; memory values retain proc units"
+        }
+      ],
+      "window_metadata": [
+        {
+          "log_row_index": 66,
+          "render_frames_in_window": 40,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1026.511084,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 67,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1016.7778940000002,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 68,
+          "render_frames_in_window": 36,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1023.599891,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 69,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1003.5322060000001,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 70,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1024.2900800000002,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 71,
+          "render_frames_in_window": 35,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1022.62623,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 72,
+          "render_frames_in_window": 34,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1012.9326530000001,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 73,
+          "render_frames_in_window": 40,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1014.333594,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 74,
+          "render_frames_in_window": 40,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1013.7330910000001,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 75,
+          "render_frames_in_window": 44,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1022.736566,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 76,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1001.4958379999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 77,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1002.0874340000001,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 78,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1003.606514,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 79,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1012.824511,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 80,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1017.0348339999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 81,
+          "render_frames_in_window": 39,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1021.421197,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 82,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1010.72175,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 83,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1027.9751720000002,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 84,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1029.6689489999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 85,
+          "render_frames_in_window": 42,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1020.1012679999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 86,
+          "render_frames_in_window": 41,
+          "fixed_steps_in_window": 59,
+          "reconstructed_window_wall_ms": 1001.531144,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 87,
+          "render_frames_in_window": 43,
+          "fixed_steps_in_window": 62,
+          "reconstructed_window_wall_ms": 1015.081382,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 88,
+          "render_frames_in_window": 47,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1013.5572209999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 89,
+          "render_frames_in_window": 49,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1000.441146,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 90,
+          "render_frames_in_window": 50,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1018.849237,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 91,
+          "render_frames_in_window": 48,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1014.192089,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 92,
+          "render_frames_in_window": 51,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1014.6985559999999,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 93,
+          "render_frames_in_window": 49,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1008.371404,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 94,
+          "render_frames_in_window": 48,
+          "fixed_steps_in_window": 61,
+          "reconstructed_window_wall_ms": 1006.1657799999998,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        },
+        {
+          "log_row_index": 95,
+          "render_frames_in_window": 46,
+          "fixed_steps_in_window": 60,
+          "reconstructed_window_wall_ms": 1006.4412550000001,
+          "scope": "window counters reset at every logger emission; no cumulative frame/fixed-step subtraction or display-jitter claim"
+        }
+      ],
+      "claim": "ordinary logger window counters/wall average only; independent60Hz correctness still rests on explicit source/domain tests, not inferred display timing"
+    }
+  },
+  "performance_claim": false
+}

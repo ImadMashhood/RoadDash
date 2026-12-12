@@ -1,0 +1,238 @@
+--- a/src/world_gen/hills/mounted_support.rs
++++ b/src/world_gen/hills/mounted_support.rs
+@@ -1157,8 +1157,8 @@
+ struct PreparedCounters {
+     queries: std::sync::atomic::AtomicU64,
+     contained_hits: std::sync::atomic::AtomicU64,
+-    fallback_queries: std::sync::atomic::AtomicU64,
+-    containment_side_tests: std::sync::atomic::AtomicU64,
++    clipped_queries: std::sync::atomic::AtomicU64,
++    side_tests: std::sync::atomic::AtomicU64,
+ }
+ #[cfg(test)]
+ impl PreparedCounters {
+@@ -1166,18 +1166,18 @@
+         use std::sync::atomic::Ordering::Relaxed;
+         self.queries.fetch_add(work.queries, Relaxed);
+         self.contained_hits.fetch_add(work.contained_hits, Relaxed);
+-        self.fallback_queries
+-            .fetch_add(work.fallback_queries, Relaxed);
+-        self.containment_side_tests
+-            .fetch_add(work.containment_side_tests, Relaxed);
++        self.clipped_queries
++            .fetch_add(work.clipped_queries, Relaxed);
++        self.side_tests
++            .fetch_add(work.side_tests, Relaxed);
+     }
+     fn snapshot(&self) -> prepared_kernel::PreparedWork {
+         use std::sync::atomic::Ordering::Relaxed;
+         prepared_kernel::PreparedWork {
+             queries: self.queries.load(Relaxed),
+             contained_hits: self.contained_hits.load(Relaxed),
+-            fallback_queries: self.fallback_queries.load(Relaxed),
+-            containment_side_tests: self.containment_side_tests.load(Relaxed),
++            clipped_queries: self.clipped_queries.load(Relaxed),
++            side_tests: self.side_tests.load(Relaxed),
+         }
+     }
+ }
+--- a/src/world_gen/hills/mounted_support_prepared_geometry_tests.rs
++++ b/src/world_gen/hills/mounted_support_prepared_geometry_tests.rs
+@@ -88,7 +88,7 @@
+             let after = candidate.prepared_work.snapshot();
+             let kernels = new_stats.kernel_calls - before_kernel;
+             assert_eq!(after.queries - before.queries, kernels);
+-            breakdown.push(serde_json::json!({"actor":actor,"elapsed":elapsed,"kernel_calls":kernels,"contained_hits":after.contained_hits-before.contained_hits,"fallback_queries":after.fallback_queries-before.fallback_queries,"side_tests":after.containment_side_tests-before.containment_side_tests}));
++            breakdown.push(serde_json::json!({"actor":actor,"elapsed":elapsed,"kernel_calls":kernels,"contained_hits":after.contained_hits-before.contained_hits,"clipped_queries":after.clipped_queries-before.clipped_queries,"side_tests":after.side_tests-before.side_tests}));
+         }
+     }
+     assert_eq!(
+@@ -107,10 +107,10 @@
+     );
+     let work = candidate.prepared_work.snapshot();
+     assert_eq!(work.queries, new_stats.kernel_calls);
+-    assert_eq!(work.contained_hits + work.fallback_queries, work.queries);
++    assert!(work.contained_hits + work.clipped_queries <= work.queries);
+     println!(
+         "PREPARED_ACTUAL_GEOMETRY {}",
+-        serde_json::json!({"heights":heights,"witnesses":witnesses,"queries":work.queries,"contained_hits":work.contained_hits,"fallback_queries":work.fallback_queries,"side_tests":work.containment_side_tests,"actual_kernel_weighted_hit_ratio":work.contained_hits as f64/work.queries as f64,"prepared_descriptor_bytes":std::mem::size_of::<prepared_kernel::PreparedGround>(),"prepared_work_bytes":std::mem::size_of::<prepared_kernel::PreparedWork>(),"test_triangle_bytes":std::mem::size_of::<Triangle>(),"retained_triangles":candidate.triangles.len(),"added_descriptor_storage_bytes":std::mem::size_of::<prepared_kernel::PreparedGround>()*candidate.triangles.len(),"test_only_counters_bytes":std::mem::size_of::<PreparedCounters>(),"breakdown":breakdown})
++        serde_json::json!({"heights":heights,"witnesses":witnesses,"queries":work.queries,"contained_hits":work.contained_hits,"clipped_queries":work.clipped_queries,"error_queries":work.queries-work.contained_hits-work.clipped_queries,"side_tests":work.side_tests,"actual_kernel_weighted_contained_ratio":work.contained_hits as f64/work.queries as f64,"prepared_descriptor_bytes":std::mem::size_of::<prepared_kernel::PreparedGround>(),"prepared_work_bytes":std::mem::size_of::<prepared_kernel::PreparedWork>(),"test_triangle_bytes":std::mem::size_of::<Triangle>(),"retained_triangles":candidate.triangles.len(),"added_descriptor_storage_bytes":std::mem::size_of::<prepared_kernel::PreparedGround>()*candidate.triangles.len(),"test_only_counters_bytes":std::mem::size_of::<PreparedCounters>(),"breakdown":breakdown})
+     );
+     println!(
+         "MOUNT_SUPPORT_PARITY heights={heights} witnesses={witnesses} old={} candidate={} triangle_bytes={} retained={}",
+--- a/src/world_gen/hills/mounted_support_prepared_kernel.rs
++++ b/src/world_gen/hills/mounted_support_prepared_kernel.rs
+@@ -338,11 +338,11 @@
+     }
+ }
+ 
+-/// Immutable original Ground intermediates. Errors are retained, never raised
+-/// early: unsupported/unknown queries fall back to the whole original kernel.
++/// Immutable original Ground intermediates. Queries execute the complete
++/// original clipping sequence using cached inputs; delayed errors retain the
++/// original observation order. No contained scan or original-kernel fallback.
+ #[derive(Clone)]
+ pub struct PreparedGround {
+-    original: [Point; 3],
+     prepared: Result<GroundIntermediates, Error>,
+ }
+ #[derive(Clone)]
+@@ -357,8 +357,8 @@
+ pub struct PreparedWork {
+     pub queries: u64,
+     pub contained_hits: u64,
+-    pub fallback_queries: u64,
+-    pub containment_side_tests: u64,
++    pub clipped_queries: u64,
++    pub side_tests: u64,
+ }
+ impl PreparedGround {
+     pub fn new(ground: [Point; 3]) -> Self {
+@@ -390,7 +390,6 @@
+             })
+         })();
+         Self {
+-            original: ground,
+             prepared,
+         }
+     }
+@@ -403,50 +402,71 @@
+         work: &mut PreparedWork,
+     ) -> Result<Option<f64>, Error> {
+         work.queries += 1;
+-        if let Some(value) = self.contained(foot, work) {
+-            work.contained_hits += 1;
+-            Ok(Some(value))
+-        } else {
+-            work.fallback_queries += 1;
+-            // All failure/empty/error ordering belongs to the unchanged kernel.
+-            support_lift_for_triangles(foot, self.original)
+-        }
+-    }
+-    fn contained(&self, foot: [Point; 3], work: &mut PreparedWork) -> Option<f64> {
++        // Input validation precedes prepared arithmetic errors, exactly as in
++        // the original combined foot/Ground input validation.
+         if foot.iter().flatten().any(|x| !x.is_finite()) {
+-            return None;
+-        }
+-        let data = self.prepared.as_ref().ok()?;
+-        let polygon = [
+-            shifted(foot[0], data.origin).ok()?,
+-            shifted(foot[1], data.origin).ok()?,
+-            shifted(foot[2], data.origin).ok()?,
+-        ];
++            return Err(Error::NonFiniteInput);
++        }
++        let data = self.prepared.as_ref().map_err(|error| *error)?;
++        let mut polygon = [[0.; 3]; CAPACITY];
++        for (out, input) in polygon.iter_mut().zip(foot) {
++            *out = shifted(input, data.origin)?;
++        }
++        let mut len = 3;
++        let mut contained = true;
+         for edge in 0..3 {
+             let a = data.g[edge];
+-            let direction = data.edges[edge].ok()?;
+-            for point in polygon {
+-                work.containment_side_tests += 1;
+-                let relative = shifted(point, a).ok()?;
+-                let side = finite(cross_xz(direction, relative).ok()? * data.orientation).ok()?;
+-                if side < 0. {
+-                    return None;
++            // Evaluate a delayed edge error only when this edge is reached.
++            // Original empty clipping on an earlier edge returns first.
++            let direction = data.edges[edge]?;
++            let side = |point| {
++                let relative = shifted(point, a)?;
++                finite(cross_xz(direction, relative)? * data.orientation)
++            };
++            let mut next = [[0.; 3]; CAPACITY];
++            let mut next_len = 0;
++            let mut previous = polygon[len - 1];
++            work.side_tests += 1;
++            let last_side = side(previous)?;
++            let mut previous_side = last_side;
++            for (index, current) in polygon.iter().copied().take(len).enumerate() {
++                // The last polygon point is unchanged during this pass. Its
++                // exact side/error was already evaluated before the first point.
++                let current_side = if index + 1 == len {
++                    last_side
++                } else {
++                    work.side_tests += 1;
++                    side(current)?
++                };
++                if (previous_side >= 0.) != (current_side >= 0.) {
++                    push(&mut next, &mut next_len,
++                        intersection(previous, current, previous_side, current_side)?)?;
+                 }
+-            }
+-        }
+-        // Every original clipping pass retains these exact three points in the
+-        // exact same order with no intersections. Preserve the final arithmetic
+-        // spelling, finite checks and max-fold order verbatim.
++                if current_side >= 0. {
++                    push(&mut next, &mut next_len, current)?;
++                } else {
++                    contained = false;
++                }
++                previous = current;
++                previous_side = current_side;
++            }
++            if next_len == 0 {
++                work.clipped_queries += 1;
++                return Ok(None);
++            }
++            polygon = next;
++            len = next_len;
++        }
+         let mut maximum = f64::NEG_INFINITY;
+-        for point in &polygon {
+-            let u = finite(cross_xz(*point, data.g[2]).ok()? / data.area).ok()?;
+-            let v = finite(cross_xz(data.g[1], *point).ok()? / data.area).ok()?;
+-            let height =
+-                finite(finite(u * data.g[1][1]).ok()? + finite(v * data.g[2][1]).ok()?).ok()?;
+-            let deficit = finite(height - point[1]).ok()?;
++        for point in polygon.iter().take(len) {
++            let u = finite(cross_xz(*point, data.g[2])? / data.area)?;
++            let v = finite(cross_xz(data.g[1], *point)? / data.area)?;
++            let height = finite(finite(u * data.g[1][1])? + finite(v * data.g[2][1])?)?;
++            let deficit = finite(height - point[1])?;
+             maximum = maximum.max(deficit);
+         }
+-        Some(maximum)
++        if contained { work.contained_hits += 1; } else { work.clipped_queries += 1; }
++        Ok(Some(maximum))
+     }
+ }
+ 
+--- a/src/world_gen/hills/prepared_differential.rs
++++ b/src/world_gen/hills/prepared_differential.rs
+@@ -57,7 +57,7 @@
+             parity(foot, ground, &mut work);
+         }
+     }
+-    assert!(work.contained_hits > 0 && work.fallback_queries > 0);
++    assert!(work.contained_hits > 0 && work.clipped_queries > 0);
+     println!("PREPARED_DENSE_WORK {work:?}");
+ }
+ 
+@@ -162,7 +162,7 @@
+         parity(foot, ground, &mut work);
+     }
+     assert_eq!(work.queries, 100_000);
+-    assert!(work.contained_hits > 0 && work.fallback_queries > work.contained_hits);
++    assert!(work.contained_hits > 0 && work.clipped_queries > work.contained_hits);
+     println!("PREPARED_RANDOM_WORK {work:?}");
+ }
+ 
+@@ -210,8 +210,8 @@
+             }
+             assert_eq!(sums[0], sums[1]);
+             let row = format!(
+-                "{{\"contained_percent\":{percent},\"repeat\":{repeat},\"calls\":200000,\"old_ns\":{},\"candidate_ns\":{},\"hit_count_per100\":{},\"fallback_count_per100\":{},\"checksum\":{},\"quiet_cpu\":false,\"fullframe_claim\":false}}",
+-                ns[0], ns[1], work.contained_hits, work.fallback_queries, sums[0]
++                "{{\"contained_percent\":{percent},\"repeat\":{repeat},\"calls\":200000,\"old_ns\":{},\"candidate_ns\":{},\"hit_count_per100\":{},\"clipped_count_per100\":{},\"checksum\":{},\"quiet_cpu\":false,\"fullframe_claim\":false}}",
++                ns[0], ns[1], work.contained_hits, work.clipped_queries, sums[0]
+             );
+             println!("PREPARED_MICROBENCH {row}");
+             receipts.push(row);

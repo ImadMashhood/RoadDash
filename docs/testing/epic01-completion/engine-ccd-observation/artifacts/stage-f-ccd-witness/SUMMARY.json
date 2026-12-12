@@ -1,0 +1,208 @@
+{
+  "scope": "Stage F observations only; no SDK repair or engine closure",
+  "source_sha256": "01e78182f2a22731089183b3ba7eed2a47ba45af26d06704103464841d2730fd",
+  "binary_sha256": "98884c5cd855c28ebdaae3155835de3da243da6a79a38486d2eadd0844f37e7b",
+  "four_original_tests_tracing_disabled_only": [
+    0,
+    101,
+    0,
+    0
+  ],
+  "disabled_original18_exact_E": true,
+  "external_public18_disabled_and_enabled_exact_E": true,
+  "High_both_rigs_900_updates_pose_scale_velocity_bits_exact_on_off": true,
+  "capture_window_measurement_updates": [
+    1,
+    90
+  ],
+  "captured_proxy_calls": {
+    "baseline": 8,
+    "anatomy": 33
+  },
+  "dropped_rows": 0,
+  "accepted_anatomy_results": [
+    {
+      "measurement_update": 57,
+      "pair_id": 3544,
+      "moving_kind": "Capsule",
+      "fast_collider": "ColliderHandle(Index { index: 2, generation: 0 })",
+      "target_collider": "ColliderHandle(Index { index: 0, generation: 0 })",
+      "replay_all_output_bits_exact": true,
+      "selected_target_pose_bits_exact_sweep_initial": true,
+      "source_distance_success_signed_gap_upper_m": -0.0037499964237213135,
+      "samples": [
+        {
+          "label": "initial",
+          "fraction": 0.0,
+          "contact_witness_signed_distance_m": 0.016528885811567307,
+          "dedicated_nonnegative_distance_m": 0.01663077622652054,
+          "actual_full_primitive_top_gap_m": 0.001507580280303955,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "returned_fraction",
+          "fraction": 0.25501543283462524,
+          "contact_witness_signed_distance_m": -0.005000591278076172,
+          "dedicated_nonnegative_distance_m": 0.0,
+          "actual_full_primitive_top_gap_m": -0.005000591278076172,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "cast_bound",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": -0.024006187915802002,
+          "dedicated_nonnegative_distance_m": 0.0,
+          "actual_full_primitive_top_gap_m": -0.024006247520446777,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "full_endpoint",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": -0.024006187915802002,
+          "dedicated_nonnegative_distance_m": 0.0,
+          "actual_full_primitive_top_gap_m": -0.024006247520446777,
+          "full_XZ_inside_target": true
+        }
+      ],
+      "interpretation": "Consistent with actual upstream contact/buffering; no bad cast demonstrated. Generic contact witness alone is not a closest-distance proof."
+    },
+    {
+      "measurement_update": 45,
+      "pair_id": 2769,
+      "moving_kind": "Cuboid",
+      "fast_collider": "ColliderHandle(Index { index: 15, generation: 0 })",
+      "target_collider": "ColliderHandle(Index { index: 0, generation: 0 })",
+      "replay_all_output_bits_exact": true,
+      "selected_target_pose_bits_exact_sweep_initial": true,
+      "source_distance_success_signed_gap_upper_m": 0.00624999962747097,
+      "samples": [
+        {
+          "label": "initial",
+          "fraction": 0.0,
+          "contact_witness_signed_distance_m": 0.03798508271574974,
+          "dedicated_nonnegative_distance_m": 0.007028937339782715,
+          "actual_full_primitive_top_gap_m": 0.007028937339782715,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "returned_fraction",
+          "fraction": 0.5,
+          "contact_witness_signed_distance_m": 0.006989663932472467,
+          "dedicated_nonnegative_distance_m": 0.004929184913635254,
+          "actual_full_primitive_top_gap_m": 0.004929184913635254,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "cast_bound",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.0161401629447937,
+          "dedicated_nonnegative_distance_m": 0.003037095069885254,
+          "actual_full_primitive_top_gap_m": 0.003037095069885254,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "full_endpoint",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.0161401629447937,
+          "dedicated_nonnegative_distance_m": 0.003037095069885254,
+          "actual_full_primitive_top_gap_m": 0.003037095069885254,
+          "full_XZ_inside_target": true
+        }
+      ],
+      "interpretation": "Consistent with actual upstream contact/buffering; no bad cast demonstrated. Generic contact witness alone is not a closest-distance proof."
+    },
+    {
+      "measurement_update": 45,
+      "pair_id": 2771,
+      "moving_kind": "Cuboid",
+      "fast_collider": "ColliderHandle(Index { index: 16, generation: 0 })",
+      "target_collider": "ColliderHandle(Index { index: 0, generation: 0 })",
+      "replay_all_output_bits_exact": true,
+      "selected_target_pose_bits_exact_sweep_initial": true,
+      "source_distance_success_signed_gap_upper_m": 0.00624999962747097,
+      "samples": [
+        {
+          "label": "initial",
+          "fraction": 0.0,
+          "contact_witness_signed_distance_m": 0.01263695489615202,
+          "dedicated_nonnegative_distance_m": 0.009968817234039307,
+          "actual_full_primitive_top_gap_m": 0.009968817234039307,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "returned_fraction",
+          "fraction": 0.5,
+          "contact_witness_signed_distance_m": 0.026983028277754784,
+          "dedicated_nonnegative_distance_m": 0.005892157554626465,
+          "actual_full_primitive_top_gap_m": 0.005892157554626465,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "cast_bound",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.003246123204007745,
+          "dedicated_nonnegative_distance_m": 0.0019579529762268066,
+          "actual_full_primitive_top_gap_m": 0.0019579529762268066,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "full_endpoint",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.003246123204007745,
+          "dedicated_nonnegative_distance_m": 0.0019579529762268066,
+          "actual_full_primitive_top_gap_m": 0.0019579529762268066,
+          "full_XZ_inside_target": true
+        }
+      ],
+      "interpretation": "Consistent with actual upstream contact/buffering; no bad cast demonstrated. Generic contact witness alone is not a closest-distance proof."
+    },
+    {
+      "measurement_update": 68,
+      "pair_id": 4313,
+      "moving_kind": "Cuboid",
+      "fast_collider": "ColliderHandle(Index { index: 16, generation: 0 })",
+      "target_collider": "ColliderHandle(Index { index: 0, generation: 0 })",
+      "replay_all_output_bits_exact": true,
+      "selected_target_pose_bits_exact_sweep_initial": true,
+      "source_distance_success_signed_gap_upper_m": 0.00624999962747097,
+      "samples": [
+        {
+          "label": "initial",
+          "fraction": 0.0,
+          "contact_witness_signed_distance_m": 0.039765458554029465,
+          "dedicated_nonnegative_distance_m": 0.007094323635101318,
+          "actual_full_primitive_top_gap_m": 0.007094323635101318,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "returned_fraction",
+          "fraction": 0.3973998427391052,
+          "contact_witness_signed_distance_m": 0.02906072326004505,
+          "dedicated_nonnegative_distance_m": 0.004185020923614502,
+          "actual_full_primitive_top_gap_m": 0.004185020923614502,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "cast_bound",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.0003279413504060358,
+          "dedicated_nonnegative_distance_m": 0.00020563602447509766,
+          "actual_full_primitive_top_gap_m": 0.00020563602447509766,
+          "full_XZ_inside_target": true
+        },
+        {
+          "label": "full_endpoint",
+          "fraction": 1.0,
+          "contact_witness_signed_distance_m": 0.0003279413504060358,
+          "dedicated_nonnegative_distance_m": 0.00020563602447509766,
+          "actual_full_primitive_top_gap_m": 0.00020563602447509766,
+          "full_XZ_inside_target": true
+        }
+      ],
+      "interpretation": "Consistent with actual upstream contact/buffering; no bad cast demonstrated. Generic contact witness alone is not a closest-distance proof."
+    }
+  ],
+  "bad_casts_demonstrated": 0,
+  "causal_solver_or_CCD_repair_claim": false,
+  "continuous_path_certificate_claim": false
+}

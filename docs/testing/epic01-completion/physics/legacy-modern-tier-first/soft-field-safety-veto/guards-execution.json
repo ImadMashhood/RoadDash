@@ -1,0 +1,58 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/rr-legacy-modern-tier-guards#rr-legacy-heap-guards@0.1.0",
+    "manifest_path": "/tmp/rr-legacy-modern-tier-guards/Cargo.toml",
+    "target": {
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ],
+      "name": "rr-legacy-heap-guards",
+      "src_path": "/tmp/rr-legacy-modern-tier-guards/src/main.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": false,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+    "fresh": false
+  },
+  "binary_sha256": "02dcd05e2a332cab2c716ad1d977fc9f5e780db7c8523c41ce4f6dca1173e64a",
+  "runs": [
+    {
+      "mode": "modern",
+      "exit_code": 0,
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-broader/guards-executable"
+      ]
+    },
+    {
+      "mode": "candidate",
+      "exit_code": 101,
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-soft-field-broader/guards-executable",
+        "--legacy-scene"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "ctx.intersect_shape": {
+      "original_static_calls": 1,
+      "diagnostic_static_calls": 1
+    },
+    "ctx.cast_shape": {
+      "original_static_calls": 2,
+      "diagnostic_static_calls": 2
+    },
+    "ctx.cast_shape_nonlinear": {
+      "original_static_calls": 1,
+      "diagnostic_static_calls": 1
+    }
+  },
+  "limit": "lexical support only; semantic shortcircuit also manually checked, no new spatial queries or contact calls"
+}

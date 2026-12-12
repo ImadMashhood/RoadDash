@@ -1,0 +1,5 @@
+patching file vendor/rapier3d-0.36.1/src/dynamics/joint/generic_joint.rs
+patching file vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs
+patching file vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
+patching file vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
+patching file src/biomechanics/mod.rs

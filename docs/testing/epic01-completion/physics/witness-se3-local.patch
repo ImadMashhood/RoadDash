@@ -1,0 +1,88 @@
+--- rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs
++++ local-probe/src/dynamics/ccd/ccd_solver.rs
+@@ -1,5 +1,6 @@
+ use crate::alloc_prelude::*;
+-use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, SoftBodySet};
++use parry::utils::hashmap::HashMap;
++use crate::dynamics::{IntegrationParameters, IslandManager, RigidBodySet, RigidBodyHandle, SoftBodySet};
+ use crate::geometry::{
+     BroadPhaseBvh, Collider, ColliderHandle, ColliderSet, CollisionEvent, NarrowPhase,
+ };
+@@ -188,6 +189,9 @@
+             .active_bodies()
+             .filter(|h| bodies[*h].ccd.ccd_active)
+             .partition(|h| !is_bullet(&bodies[*h]));
++        let desired_poses: HashMap<_, _> = non_bullets.iter().chain(&bullets)
++            .map(|&handle| (handle, bodies[handle].pos.next_position)).collect();
++
+ 
+         let mut all_results = Vec::new();
+ 
+@@ -269,6 +273,11 @@
+             all_results.extend(bullet_results);
+         }
+ 
++        // Experimental runtime switch remains local to this probe crate.
++        if std::env::var_os("RR_CCD_COHERENT").is_some() {
++            Self::apply_coherent_clamps(bodies, islands, &mut all_results, &desired_poses);
++        }
++
+         // Emit intersection events for sensor crossings that happened strictly before each
+         // body's final solid impact and that the narrow phase would never observe (no
+         // overlap at either the start or the clamped end pose).
+@@ -347,4 +356,55 @@
+             }
+         }
+     }
++    fn apply_coherent_clamps(
++        bodies: &mut RigidBodySet,
++        islands: &IslandManager,
++        results: &mut [BodyContinuousResult],
++        desired_poses: &HashMap<RigidBodyHandle, crate::math::Pose>,
++    ) {
++        let mut counts = HashMap::<(u32, Option<RigidBodyHandle>), usize>::default();
++        for handle in islands.active_bodies() {
++            if !bodies[handle].is_dynamic() { continue; }
++            let id = bodies[handle].ids.island_id;
++            let group = (id, (id == crate::dynamics::INVALID_ISLAND).then_some(handle));
++            *counts.entry(group).or_default() += 1;
++        }
++        let mut witnesses = HashMap::<(u32, Option<RigidBodyHandle>), (Real,RigidBodyHandle)>::default();
++        for result in results.iter() {
++            if result.fraction < 1.0 {
++                let id = bodies[result.handle].ids.island_id;
++                let group = (id, (id == crate::dynamics::INVALID_ISLAND).then_some(result.handle));
++                if counts.get(&group).copied().unwrap_or(0) < 2 { continue; }
++                witnesses.entry(group).and_modify(|witness| {
++                    if result.fraction < witness.0 || (result.fraction == witness.0 && result.handle.into_raw_parts() < witness.1.into_raw_parts()) {
++                        *witness = (result.fraction, result.handle);
++                    }
++                }).or_insert((result.fraction,result.handle));
++            }
++        }
++        let deltas: HashMap<_,_> = witnesses.iter().map(|(group, &(_,handle))| {
++            let solved = desired_poses[&handle];
++            let hit = bodies[handle].pos.next_position;
++            (*group, hit * solved.inverse())
++        }).collect();
++        for result in results.iter_mut() {
++            let id = bodies[result.handle].ids.island_id;
++            let group = (id, (id == crate::dynamics::INVALID_ISLAND).then_some(result.handle));
++            if let Some(&(fraction,_)) = witnesses.get(&group) { result.fraction = result.fraction.min(fraction); }
++        }
++        // A single left SE(3) correction preserves every solved relative pose.
++        // Persistent dynamic connectivity excludes the fixed world; prescribed
++        // kinematic trajectories and single-body components remain untouched.
++        for handle in islands.active_bodies() {
++            if !bodies[handle].is_dynamic() { continue; }
++            let id = bodies[handle].ids.island_id;
++            let group = (id, (id == crate::dynamics::INVALID_ISLAND).then_some(handle));
++            if let Some(delta) = deltas.get(&group) {
++                let rb = bodies.index_mut_internal(handle);
++                let desired = desired_poses.get(&handle).copied().unwrap_or(rb.pos.next_position);
++                rb.pos.next_position = *delta * desired;
++            }
++        }
++    }
++
+ }

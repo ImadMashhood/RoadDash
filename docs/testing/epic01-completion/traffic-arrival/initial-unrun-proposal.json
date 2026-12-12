@@ -1,0 +1,45 @@
+{
+  "status": "UNAPPLIED, UNCOMPILED, UNRUN",
+  "base_head": "0d08957b66ab04c46fb6a7ba55a77bd09b9782a2",
+  "patch_sha256": "b08151e42dd3da21c08bac5f6a6bae34acb53224cd23856f3870899fbdcc6e70",
+  "changed_files": [
+    {
+      "path": "src/game.rs",
+      "base_sha256": "8418da0516f151a9ecdd25ac1017734074cc28bf191938885a3c19c4be92db39",
+      "proposed_sha256": "69d9b1141c6e95d28d156f7373ab3c5e55e02aa0f007236c798a2e7b4342ab6b"
+    },
+    {
+      "path": "src/civilian_tests.rs",
+      "base_sha256": "4451b649f8b0ea4d1f525bb8d8448cf662053227a6f516a2e93decde514ca6dc",
+      "proposed_sha256": "8dc60a23bb10464c4d48b687ae10445394fca92756a2a443d937a502b6a772d6"
+    },
+    {
+      "path": "src/world_gen/hills/bridge.rs",
+      "base_sha256": "39b180633514cb6b00b1512eaf5d433bbdcbbd24e34f35562e13f8051bf63a02",
+      "proposed_sha256": "92b0879242f83bfafbba4fec9cd38f88204cfd388620f728bea1b750a9ca80ce"
+    }
+  ],
+  "stations": {
+    "38": 880,
+    "39": 80,
+    "40": 920,
+    "41": 960,
+    "42": 150,
+    "43": 1000
+  },
+  "preserved": "all44traffic identities/routes/cruises/model seeds/counts; all15ridergrid; source physics/colliders/controllers unchanged",
+  "checks": [
+    "actual production setup_race,44traffic+15grid exactshape pairwise distance",
+    "9actual footprint pavement/bridge collider rays percar,all44,1000seam,existing engineallowedlinearerror only",
+    "realclock-rewind traffic reset after deliberately corruptingstate; all44entity/route/cruise/model/pointer-equivalent shape/pose/count restoration",
+    "frozen six current modelIDs/routes/signedcruises"
+  ],
+  "limits": [
+    "No Cargo, native or geometry query was executed. Only Rust formatting/patch applicability checked.",
+    "Support test deliberately fails if any unchanged heavy or other fleet actor violates existing engine clearance; never relax to force candidate green.",
+    "Existing scene helper generates actual residentroad/terrain/bridge colliders, noteveryprop/buildingenvelope; fullscene native safety/arrival/visibility remains open.",
+    "AABB footprint samples are representative9points, not a continuous proof over entire curved-support polygon. Actual car-car and car-grid geometry is exactdistance, notstation-delta.",
+    "PendingTraffic/content descriptors prove source modelselection, not loaded native visual readiness.",
+    "Reset fixture intentionally corrupts prior transientstate; doesnot prove native traffic trajectory or performance."
+  ]
+}

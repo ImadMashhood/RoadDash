@@ -1,0 +1,10 @@
+
+running 1 test
+test biomechanics::tests::private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap ... PRIVATE_SELECTOR_WITNESS anatomy=false bodies=11 marked=0 actual_heap_executions=0
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=1 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_LEGACY_HEAP_MODERN_TIER actual_heap_execution=2 dt=0.004166667 marked=16 hard_flags_unchanged=true current_eligibility=true
+PRIVATE_SELECTOR_WITNESS anatomy=true bodies=16 marked=16 actual_heap_executions=8
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 651 filtered out; finished in 0.02s
+

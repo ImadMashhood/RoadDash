@@ -1,0 +1,148 @@
+{
+  "actually_viewed_unique": 10,
+  "decoded_total": 43,
+  "remaining_decoded_only": 33,
+  "human_hardware_perfect_visual_or_performance_approval": false,
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-00.png",
+      "bytes": 910713,
+      "sha256": "6eadaf68a6a8240773a1e0373dc1cb872d02bb3e07e6ef9352ad0dfa786f6969",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "metro",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/metro/metro-00.png",
+      "technical_observation": "Wide farm approach/road, grass and cloud banks. No actor identity/motion or coverage guarantee from still."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-03.png",
+      "bytes": 1679920,
+      "sha256": "6bcac7ff53a445b022bdfb5a8dbd0e89d4edfec40df2a453217f583172435910",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "metro",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/metro/metro-03.png",
+      "technical_observation": "Populated dense street/facades/sidewalks with pedestrian and small vehicle visible. Still not every facade/collider/route."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-07.png",
+      "bytes": 1541015,
+      "sha256": "65e258336f24d1da432ca5b3eb86f959010d77984652886938471a286bbf3624",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "metro",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/metro/metro-07.png",
+      "technical_observation": "Cross street with two ordinary cars visible from camera; original typed/census checks, not pixels, establish actual identities and traffic behavior."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-13.png",
+      "bytes": 1641017,
+      "sha256": "7cc07d357a6957f06973f1e5ee9187f45d8f21c0213788428969f9e3a39892bc",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "metro",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/metro/metro-13.png",
+      "technical_observation": "Dense city street with repeated facades and road curvature. No human art/perfect LOD/parallax approval."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/roadside-city_transit.png",
+      "bytes": 2670332,
+      "sha256": "6b5b38958a2755c6c2fae38a825cbbb629b365543e2ed9532b0d38a989b62a94",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/roadside-city_transit.png",
+      "technical_observation": "City roadside bench/bin/tree and facade group visible, tilted camera. Not universal obstruction/accessibility/human approval."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S01.png",
+      "bytes": 1490399,
+      "sha256": "0befc97f22abf9da1b5369cdb7f7e13fa2a1a6b25a8abcce9ad217938da62d87",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/world-S01.png",
+      "technical_observation": "Valley farm section, barn/road/trees/ordinary vehicle in wide overhead view."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S08.png",
+      "bytes": 2106705,
+      "sha256": "b1edc320e1b492712264d3e09dc695c1e654370511f12f8ab73e5bfb75a5c3c7",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/world-S08.png",
+      "technical_observation": "Valley city overview with many buildings, street grid and roads. Source quota reports provide counts, not allocation from pixels."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S15.png",
+      "bytes": 1428598,
+      "sha256": "11f27fd485d7cbea7c97e8525d4f278d23befc90c4ce86aa24fc3cb8a15fe0f9",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/world-S15.png",
+      "technical_observation": "Valley hill/roadside section, sparse original buildings/trees/road."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-city-benchmark.png",
+      "bytes": 1927472,
+      "sha256": "c86d797e8d5a5180447f84426cf8f1c4878b81a78dbe5347c666753a3e1fcc9c",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/world-city-benchmark.png",
+      "technical_observation": "Image dominated by close facade-wall texture. Source requests at surveyframe2120 before2200..2280streetcamera override and2290metricsread. Asynchronouscapture ACK not exported; do not infer exact GPUframe or invalid metric/waive p95 from this image alone."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-city-road-height.png",
+      "bytes": 2457846,
+      "sha256": "dc5a6b70db6ea72a8623a3d422daf6c602f4256c4e90d9bfb087c26f51710cda",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "actually_reviewed": true,
+      "curated": "reviewed-images/valley/world-city-road-height.png",
+      "technical_observation": "Separate road-height view: city facades/trees/road and two ordinary vehicles visible; originalsource requests at2260."
+    }
+  ]
+}

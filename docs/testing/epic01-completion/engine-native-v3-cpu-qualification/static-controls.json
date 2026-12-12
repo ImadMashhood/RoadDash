@@ -1,0 +1,12 @@
+{
+  "unmodified_runtime_functions": {
+    "old3732_admit": true,
+    "old3732_readiness": true,
+    "old3732_fixed_probe": true,
+    "new9a-stage-g-main-policy_admit": true,
+    "new9a-stage-g-main-policy_readiness": true,
+    "new9a-stage-g-main-policy_fixed_probe": true
+  },
+  "all_passed": true,
+  "repair": "diagnostic counter locals only"
+}

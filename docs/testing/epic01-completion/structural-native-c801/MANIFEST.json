@@ -1,0 +1,285 @@
+{
+  "copied_source_pinned_artifacts": [
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-structural-pair-attempt01/execution.json",
+      "source_sha256": "2cfb64354f13514fbabe20c97dddcba3c704ce03691b37e5d9d7df502dc347e2",
+      "source_bytes": 117056,
+      "curated": "original-execution.json.gz",
+      "curated_sha256": "09610822928889bfe09019cf5b8551a9a12837d1d6f8286e21e2a94df54076b3",
+      "curated_bytes": 14709,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/run_structural_pair.py",
+      "source_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "source_bytes": 8891,
+      "curated": "coordinator/run_structural_pair.py",
+      "curated_sha256": "e721c38b5803db3a03ba8fbf66b862b655ce875e1782142ca04c34a69cf07624",
+      "curated_bytes": 8891,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/STRUCTURAL_PREPARATION.json",
+      "source_sha256": "00990daf8f1c90228e3f28842938e9a369b564f3817c71f3a78f42df1903eda2",
+      "source_bytes": 3805,
+      "curated": "coordinator/STRUCTURAL_PREPARATION.json",
+      "curated_sha256": "00990daf8f1c90228e3f28842938e9a369b564f3817c71f3a78f42df1903eda2",
+      "curated_bytes": 3805,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-c801-survey-preparation/STRUCTURAL_LAUNCH.txt",
+      "source_sha256": "18e3f4e9faeadf945f47ba229c78aceca4e97509d135bf2492e4f182e892c2e4",
+      "source_bytes": 4091,
+      "curated": "coordinator/STRUCTURAL_LAUNCH.txt",
+      "curated_sha256": "18e3f4e9faeadf945f47ba229c78aceca4e97509d135bf2492e4f182e892c2e4",
+      "curated_bytes": 4091,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/native.txt",
+      "source_sha256": "bda825732786dc45e368ab960f36853b02b8f56062758c8da7534e060dffc1fa",
+      "source_bytes": 884,
+      "curated": "metro/native.txt.gz",
+      "curated_sha256": "88f6dbfa9b031c35ebec3b48bd28af31b84acf3fbbe63e56e00ad8b52691fee1",
+      "curated_bytes": 590,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/farm-placements.json",
+      "source_sha256": "8f87365ad55970a06a9151680be4f77a9c59ff3552c2296d53465a7b83a8ff19",
+      "source_bytes": 8547,
+      "curated": "metro/original-json/farm-placements.json.gz",
+      "curated_sha256": "c84d109ff0f2009d406da35229da5901738b9688e2061777b8d5d85f1d26ecfc",
+      "curated_bytes": 1375,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-authored-facades.json",
+      "source_sha256": "037fd3d81dea360c2ce23956438034f47771e3c0cfdfd10f6585e77d688dc813",
+      "source_bytes": 25463,
+      "curated": "metro/original-json/metro-authored-facades.json.gz",
+      "curated_sha256": "c9791030bcedcb6a53fbbac69539c7cb223f75bb8599251878b5d1144c70c427",
+      "curated_bytes": 1590,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-pedestrians.json",
+      "source_sha256": "85e37cf400769eb4e895214351e6b992f34f8d390c5c780e8fc838d898b3ff40",
+      "source_bytes": 196,
+      "curated": "metro/original-json/metro-pedestrians.json.gz",
+      "curated_sha256": "672a7e81ece69bac32a399c6e5abbddab328cee29a78de3aaa9ba1148c07637f",
+      "curated_bytes": 128,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-performance.json",
+      "source_sha256": "be299d19b4d6a42aeab8afea16e05bb940a43ffe8f3cad19b6493997328762b5",
+      "source_bytes": 1373,
+      "curated": "metro/original-json/metro-performance.json.gz",
+      "curated_sha256": "a4c9a159b2e9c32b8941bba442a7abdaf12885f33099b80b807d236d7873fb7b",
+      "curated_bytes": 666,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-street-life.json",
+      "source_sha256": "36618b413a57374d45afa5883d71cbdd4c206db680cb12ac282b09b0bc15c3e7",
+      "source_bytes": 812,
+      "curated": "metro/original-json/metro-street-life.json.gz",
+      "curated_sha256": "bf7b46087b795588d8d4cff3e4b4b279a46d5aaa170312f7c0349885bc21aafa",
+      "curated_bytes": 372,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-survey.json",
+      "source_sha256": "a6eb2828016f63d0af7ff8ea9dd320674e4e5bb5c9eeebff6882e7d4a542aa71",
+      "source_bytes": 640,
+      "curated": "metro/original-json/metro-survey.json.gz",
+      "curated_sha256": "377c504d535e595402be8854b09b4cc3de98e22348b42ff3131a51747d488158",
+      "curated_bytes": 328,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/pedestrian-crossings.json",
+      "source_sha256": "deee61dbb999f010d60ad27b6b21af538dca2748d7eba5aacfda0b5650d2536b",
+      "source_bytes": 5849,
+      "curated": "metro/original-json/pedestrian-crossings.json.gz",
+      "curated_sha256": "3cf24a9b9e86c4ba2c48d3628e9c7378a18a8d28e09dd4d2f1609e19afe7f118",
+      "curated_bytes": 1127,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/urban-extra-cars.json",
+      "source_sha256": "07e4c8f56f18105c8edd6ac72f98f140dc21f2e6da923af69e409e222fefa6a5",
+      "source_bytes": 5924,
+      "curated": "metro/original-json/urban-extra-cars.json.gz",
+      "curated_sha256": "d38b3c7b3d16cfef8dc1703f7bf3368c0b2f6bef08f18c20d390d156699d5b51",
+      "curated_bytes": 531,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-00.png",
+      "source_sha256": "6eadaf68a6a8240773a1e0373dc1cb872d02bb3e07e6ef9352ad0dfa786f6969",
+      "source_bytes": 910713,
+      "curated": "reviewed-images/metro/metro-00.png",
+      "curated_sha256": "6eadaf68a6a8240773a1e0373dc1cb872d02bb3e07e6ef9352ad0dfa786f6969",
+      "curated_bytes": 910713,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-03.png",
+      "source_sha256": "6bcac7ff53a445b022bdfb5a8dbd0e89d4edfec40df2a453217f583172435910",
+      "source_bytes": 1679920,
+      "curated": "reviewed-images/metro/metro-03.png",
+      "curated_sha256": "6bcac7ff53a445b022bdfb5a8dbd0e89d4edfec40df2a453217f583172435910",
+      "curated_bytes": 1679920,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-07.png",
+      "source_sha256": "65e258336f24d1da432ca5b3eb86f959010d77984652886938471a286bbf3624",
+      "source_bytes": 1541015,
+      "curated": "reviewed-images/metro/metro-07.png",
+      "curated_sha256": "65e258336f24d1da432ca5b3eb86f959010d77984652886938471a286bbf3624",
+      "curated_bytes": 1541015,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-metro-attempt01/screenshots/metro-13.png",
+      "source_sha256": "7cc07d357a6957f06973f1e5ee9187f45d8f21c0213788428969f9e3a39892bc",
+      "source_bytes": 1641017,
+      "curated": "reviewed-images/metro/metro-13.png",
+      "curated_sha256": "7cc07d357a6957f06973f1e5ee9187f45d8f21c0213788428969f9e3a39892bc",
+      "curated_bytes": 1641017,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/native.txt",
+      "source_sha256": "6c5903764d30ffaf307d28ca0084ae1ceec9df47a0b8d1d2970ba4c668c795bb",
+      "source_bytes": 1104,
+      "curated": "valley/native.txt.gz",
+      "curated_sha256": "0b5ac9494780d4a27b61e27d50c962283b60bb8e6074a578a3396f6a6678c9f5",
+      "curated_bytes": 704,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-survey.json",
+      "source_sha256": "5e4bf18a8b96d3abf966fadeef6af05e1731d69b34dc61c7fd05418e032e649f",
+      "source_bytes": 3522,
+      "curated": "valley/original-json/world-survey.json.gz",
+      "curated_sha256": "f0082df6c8eeaccc5ee95a417bcad63429fb470a4893018e7a83b831de1d80a9",
+      "curated_bytes": 1402,
+      "lossless_gzip": true
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/roadside-city_transit.png",
+      "source_sha256": "6b5b38958a2755c6c2fae38a825cbbb629b365543e2ed9532b0d38a989b62a94",
+      "source_bytes": 2670332,
+      "curated": "reviewed-images/valley/roadside-city_transit.png",
+      "curated_sha256": "6b5b38958a2755c6c2fae38a825cbbb629b365543e2ed9532b0d38a989b62a94",
+      "curated_bytes": 2670332,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S01.png",
+      "source_sha256": "0befc97f22abf9da1b5369cdb7f7e13fa2a1a6b25a8abcce9ad217938da62d87",
+      "source_bytes": 1490399,
+      "curated": "reviewed-images/valley/world-S01.png",
+      "curated_sha256": "0befc97f22abf9da1b5369cdb7f7e13fa2a1a6b25a8abcce9ad217938da62d87",
+      "curated_bytes": 1490399,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S08.png",
+      "source_sha256": "b1edc320e1b492712264d3e09dc695c1e654370511f12f8ab73e5bfb75a5c3c7",
+      "source_bytes": 2106705,
+      "curated": "reviewed-images/valley/world-S08.png",
+      "curated_sha256": "b1edc320e1b492712264d3e09dc695c1e654370511f12f8ab73e5bfb75a5c3c7",
+      "curated_bytes": 2106705,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-S15.png",
+      "source_sha256": "11f27fd485d7cbea7c97e8525d4f278d23befc90c4ce86aa24fc3cb8a15fe0f9",
+      "source_bytes": 1428598,
+      "curated": "reviewed-images/valley/world-S15.png",
+      "curated_sha256": "11f27fd485d7cbea7c97e8525d4f278d23befc90c4ce86aa24fc3cb8a15fe0f9",
+      "curated_bytes": 1428598,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-city-benchmark.png",
+      "source_sha256": "c86d797e8d5a5180447f84426cf8f1c4878b81a78dbe5347c666753a3e1fcc9c",
+      "source_bytes": 1927472,
+      "curated": "reviewed-images/valley/world-city-benchmark.png",
+      "curated_sha256": "c86d797e8d5a5180447f84426cf8f1c4878b81a78dbe5347c666753a3e1fcc9c",
+      "curated_bytes": 1927472,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-structural-valley-attempt01/screenshots/world-city-road-height.png",
+      "source_sha256": "dc5a6b70db6ea72a8623a3d422daf6c602f4256c4e90d9bfb087c26f51710cda",
+      "source_bytes": 2457846,
+      "curated": "reviewed-images/valley/world-city-road-height.png",
+      "curated_sha256": "dc5a6b70db6ea72a8623a3d422daf6c602f4256c4e90d9bfb087c26f51710cda",
+      "curated_bytes": 2457846,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json",
+      "source_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+      "source_bytes": 6828,
+      "curated": "frozen-binary-receipt.json",
+      "curated_sha256": "b326b46b51dc0d57db172438b48cef0bc5ab0fdf8e38abfd6a5eca0ec68e6acc",
+      "curated_bytes": 6828,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/src/world_gen/metropolis/survey.rs",
+      "source_sha256": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+      "source_bytes": 13963,
+      "curated": "original-source/src/world_gen/metropolis/survey.rs",
+      "curated_sha256": "4dcea6a9814545fb9cfe52ad1f890eaec8914bed82a4eba22d49207ba2fc3118",
+      "curated_bytes": 13963,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/src/world_gen/survey.rs",
+      "source_sha256": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685",
+      "source_bytes": 12861,
+      "curated": "original-source/src/world_gen/survey.rs",
+      "curated_sha256": "b90452e8157f86efcd2141ae6213cc432a62e50940a74cff0bd8da2fce691685",
+      "curated_bytes": 12861,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/src/lib.rs",
+      "source_sha256": "f07fbf6e7f0d629883a21c8696ee2919a3dc48e477feac53a20cf46e50547619",
+      "source_bytes": 17877,
+      "curated": "original-source/src/lib.rs",
+      "curated_sha256": "f07fbf6e7f0d629883a21c8696ee2919a3dc48e477feac53a20cf46e50547619",
+      "curated_bytes": 17877,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/world-surveys-b48/epic01-b48-valley-structural/world-valley/execution.json",
+      "source_sha256": "e9efd4e8eea8d0ff7c78c7c89be072f98cf5ebef9319966c7b49b1530a537437",
+      "source_bytes": 6624,
+      "curated": "history/b48-original-failed-execution.json",
+      "curated_sha256": "e9efd4e8eea8d0ff7c78c7c89be072f98cf5ebef9319966c7b49b1530a537437",
+      "curated_bytes": 6624,
+      "lossless_gzip": false
+    },
+    {
+      "source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-valley-structural/world-valley/screenshots/world-survey.json",
+      "source_sha256": "04de4bfc268b9bb37685cefa201f30237b142e55f3c726df65e1d269e074d1e8",
+      "source_bytes": 3522,
+      "curated": "history/b48-original-world-survey.json.gz",
+      "curated_sha256": "ce966f274ad269393b06a4822520c4a2ff39ce89dcb4ff4006174506d4e0114d",
+      "curated_bytes": 1402,
+      "lossless_gzip": true
+    }
+  ],
+  "copied_count": 31,
+  "scope": "Metro native0 but costflagfalse; Valley wholeFAIL/native1.43decoded/10actuallyviewed. RawJSON/logs lossless; no gain/hardware/human/checkboxclaim."
+}

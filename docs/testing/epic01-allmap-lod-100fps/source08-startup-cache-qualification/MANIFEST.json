@@ -1,0 +1,235 @@
+{
+  "scope": "exact raw evidence copies plus bounded reports/method; no ticket closure",
+  "files": {
+    "timing/PLAN.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/PLAN.json",
+      "sha256": "37ba9220de526c8660c69a4581b31a9e6773e802424342c64ee454471c82d9de",
+      "bytes": 779186
+    },
+    "timing/JOURNAL.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/JOURNAL.json",
+      "sha256": "c2b6991d79e29e09f2afd96193ab666dfb024da0c977cc72473fc1ceeefcbcea",
+      "bytes": 684035
+    },
+    "timing/0-a/native.txt": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/native.txt",
+      "sha256": "8a65be45e9e962f753e7f49dc5919585a36123dcb69eac83fcc0e82624581656",
+      "bytes": 7073
+    },
+    "timing/0-a/window.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/window.json",
+      "sha256": "ee29a3c9444ec6c4e1c19f331f721e5eae5c64f51bb3b9559f2c6db05836cc68",
+      "bytes": 5532
+    },
+    "timing/0-a/production.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/production.json",
+      "sha256": "5e85757ff97ff92233015155856ede2210f621766a705d6cf505e1ffedbc6196",
+      "bytes": 1191284
+    },
+    "timing/0-a/ANALYSIS.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/ANALYSIS.json",
+      "sha256": "499ccf72eb3f560c98d0ceaf58e9ebe1ba71fe9ebd17280e0c086921bc7dee69",
+      "bytes": 3321
+    },
+    "timing/0-a/screenshots/racer-ai.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/screenshots/racer-ai.json",
+      "sha256": "4e66cf3223f76a0af0c9f1a4bab4b2c5183389c8dc67f888890260c2c73febc2",
+      "bytes": 122455
+    },
+    "timing/0-a/logs/performance-317808.jsonl": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-a/logs/performance-317808.jsonl",
+      "sha256": "2a3a69d407f6250bd6162fdecf846e818abc678579a7a0f7a54065f27517b449",
+      "bytes": 695594
+    },
+    "timing/1-a/native.txt": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/native.txt",
+      "sha256": "b3508c811776bdb503e2e9ad14d83fcdd1ccd808e99e1e224e380f4fa581eb98",
+      "bytes": 7055
+    },
+    "timing/1-a/window.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/window.json",
+      "sha256": "608895f875d784036a9bb68b9455b4be2a53934e42f8a18b8dfafdea44911f25",
+      "bytes": 5532
+    },
+    "timing/1-a/production.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/production.json",
+      "sha256": "18566ba04c9b3376b5a15fbdf71e0e109d7e303c103d859a7b963da403be8cf3",
+      "bytes": 1190892
+    },
+    "timing/1-a/ANALYSIS.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/ANALYSIS.json",
+      "sha256": "72935fe7cb07b051adb925ef4fe43bb8d709b4086e182afd2425b8f0c7b43860",
+      "bytes": 3220
+    },
+    "timing/1-a/screenshots/racer-ai.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/screenshots/racer-ai.json",
+      "sha256": "9c8924ee0ffc9d6cbd85313e6d3640e63c29160e4db27959cbb0e0f7f610d433",
+      "bytes": 122569
+    },
+    "timing/1-a/logs/performance-318658.jsonl": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-a/logs/performance-318658.jsonl",
+      "sha256": "4e47cdb6c760e77b2f5788f766950ad94bb686bef69396cca85dbf321598da84",
+      "bytes": 582073
+    },
+    "timing/1-b/native.txt": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/native.txt",
+      "sha256": "2573ec71f109e769589980d6cf6029b9e2f1bbfdae300125ec160bd827ac846d",
+      "bytes": 7064
+    },
+    "timing/1-b/window.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/window.json",
+      "sha256": "72fff71e6ca8e9f97a1c628fda7f05108227f111e645a3d1c1fdc2639fa0efff",
+      "bytes": 5532
+    },
+    "timing/1-b/production.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/production.json",
+      "sha256": "475df8d2a19b1ec83b438ac4ccee4696ffba369a773460751b5140194b9540b5",
+      "bytes": 1189629
+    },
+    "timing/1-b/ANALYSIS.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/ANALYSIS.json",
+      "sha256": "c392dee2c527fef3999dcdb2923bc6afcc0ffabc59ff66f4a3a85583c7756770",
+      "bytes": 3237
+    },
+    "timing/1-b/screenshots/racer-ai.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/screenshots/racer-ai.json",
+      "sha256": "792168251d605ca4d320b88f6526f038a373af8fecef8b2202d8bf1d1d0875a1",
+      "bytes": 122526
+    },
+    "timing/1-b/logs/performance-319397.jsonl": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/1-b/logs/performance-319397.jsonl",
+      "sha256": "1c0fd6d723d4ab43a22e6f13a364d3e13c57d60900c445047556e12f2c018db0",
+      "bytes": 572840
+    },
+    "timing/0-b/native.txt": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/native.txt",
+      "sha256": "7fd5b36f0bb0d4fe73c06ea6524e796c4234dc38fb91334e21df1661e3079a00",
+      "bytes": 7039
+    },
+    "timing/0-b/window.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/window.json",
+      "sha256": "82ebc69fc6d4107f8ca06631c298b718f086fb992c22928d296c70906779c7ce",
+      "bytes": 5532
+    },
+    "timing/0-b/production.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/production.json",
+      "sha256": "ae7830fe4b2797117f527c6802a389e982268db6f123e53a3a3c3d61bd6bfc1f",
+      "bytes": 1192683
+    },
+    "timing/0-b/ANALYSIS.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/ANALYSIS.json",
+      "sha256": "ec12e796d12ad58bf8d2f9d75d8b79efa01687b7f6f7f9cd07df844f1290c39f",
+      "bytes": 3304
+    },
+    "timing/0-b/screenshots/racer-ai.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/screenshots/racer-ai.json",
+      "sha256": "68ffcc9bbd5195cc664177f31285092773387b8a058c66b5463f35eeba161e25",
+      "bytes": 122463
+    },
+    "timing/0-b/logs/performance-320155.jsonl": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/0-b/logs/performance-320155.jsonl",
+      "sha256": "265760c4dc6db52ce1367bae78b287043a1f987b1e93f39eeadfc259289d699c",
+      "bytes": 658599
+    },
+    "normal-menu/PLAN.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/PLAN.json",
+      "sha256": "aa55644f7c72a5736011316384f193d2362436b8a86c1a8044c7732bec7a1103",
+      "bytes": 789084
+    },
+    "normal-menu/RESULT.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/RESULT.json",
+      "sha256": "f1f3ffbd5989f4ca91d871987f82e530367cce6da7604f1733368dace1a5db9e",
+      "bytes": 225
+    },
+    "normal-menu/menu.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/menu.json",
+      "sha256": "3e5bec12c1c7fc33efa7661db0cea386bb7e874c5fd28a0ddbbc2cd38d6e837a",
+      "bytes": 776731
+    },
+    "normal-menu/INDEPENDENT_MENU_ANALYSIS.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/INDEPENDENT_MENU_ANALYSIS.json",
+      "sha256": "e5d79329165fc8ffedd2d629e666b17039a927578128d27e558cbac93831176a",
+      "bytes": 668
+    },
+    "normal-menu/native.txt": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/native.txt",
+      "sha256": "73ec26677bf94a769daaff306838631687f47fdd31823377dbb73374a5aca3ef",
+      "bytes": 511
+    },
+    "normal-menu/logs/performance-317318.jsonl": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08/source08-normal-menu01/logs/performance-317318.jsonl",
+      "sha256": "24f6b63eaf8f494af7056d26f07dc5668a55f31d0e675cd08529bbc186c151e7",
+      "bytes": 24702
+    },
+    "method/normal_menu_source08.rs": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal_menu_source08.rs",
+      "sha256": "ecf309706226f9799db11497e05952c77aea7caf7b15a32160a6a95392cd041e",
+      "bytes": 6963
+    },
+    "method/run_normal_menu_source08.py": {
+      "original": "output/testing/epic01-ai-production-attribution-private/run_normal_menu_source08.py",
+      "sha256": "b6388ac0719af90bc87dc796d11920141a31cc1f35feb6922369a91b73b90ec5",
+      "bytes": 5172
+    },
+    "method/analyse_normal_menu_source08.py": {
+      "original": "output/testing/epic01-ai-production-attribution-private/analyse_normal_menu_source08.py",
+      "sha256": "399da5dbb28048588c90da345ce9ad23c60d83ebdc3330dcb4533a23482ec18f",
+      "bytes": 2811
+    },
+    "method/run_bundle_timing_source08.py": {
+      "original": "output/testing/epic01-ai-production-attribution-private/run_bundle_timing_source08.py",
+      "sha256": "6a908437bfc33731b4b771beeb23954dd2f514efcd7a061b93ea702772d0ec75",
+      "bytes": 18557
+    },
+    "method/independent_bundle_quiet01.py": {
+      "original": "output/testing/epic01-ai-production-attribution-private/independent_bundle_quiet01.py",
+      "sha256": "f4713c64eecd6cd01983f6914374349094cfe07d81f25c765e287ead476c1d56",
+      "bytes": 5132
+    },
+    "method/PERF_START_SOURCE08_MENU_TIMING_PROTOCOL.md": {
+      "original": "output/testing/epic01-ai-production-attribution-private/PERF_START_SOURCE08_MENU_TIMING_PROTOCOL.md",
+      "sha256": "aae7e8a70655765445000f673ea70988ff8a64e069a0fb1659531e0f8bc7f80e",
+      "bytes": 5767
+    },
+    "method/NORMAL_MENU_SOURCE08_REVIEW.md": {
+      "original": "output/testing/epic01-ai-production-attribution-private/NORMAL_MENU_SOURCE08_REVIEW.md",
+      "sha256": "b5efec3cf7c083e2ab1d58fa2abf2afe69f6b2356952c58e0779e73c733a4bdf",
+      "bytes": 2626
+    },
+    "method/BUNDLE_TIMING_HELPER_AST_PROOF.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/BUNDLE_TIMING_HELPER_AST_PROOF.json",
+      "sha256": "e419bbe849ea22c21cea0b6ade35a38bf8c25b2573edddeaca5dc73be5e53f5e",
+      "bytes": 184
+    },
+    "method/normal-menu-source08-analysis-controls.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08-analysis-controls.json",
+      "sha256": "a78445650814538ee8d902434ae302673905c0b2fb63784540c87532e678932d",
+      "bytes": 167
+    },
+    "method/MENU_COMPILE.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/normal-menu-source08-build01/COMPILE.json",
+      "sha256": "02a7912d67d2f8b3feb51280116e145b96d9a8c488419adacb959bbe700255bb",
+      "bytes": 21305
+    },
+    "INDEPENDENT_BUNDLE_QUIET01.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/INDEPENDENT_BUNDLE_QUIET01.json",
+      "sha256": "5a1c4ea5eebf895aa408bb06903126766b28ed16fb017ce5bec8175d8ea6c915",
+      "bytes": 14728
+    },
+    "REPORT.md": {
+      "sha256": "c42785c056687171fd5c6394ea9e7e1a35fe91a4eaa2b189be917a42137b20a0",
+      "bytes": 4787,
+      "original": "new publication narrative"
+    },
+    "timing/ROOT_RAW_REVIEW.json": {
+      "original": "output/testing/epic01-ai-production-attribution-private/bundle-timing-source08/source08-bundle-quiet01/ROOT_RAW_REVIEW.json",
+      "sha256": "573ce01b72354ec70ebb818e44bc9180d66111894c56520edf862b020458a1ce",
+      "bytes": 1483
+    },
+    "normal-menu/INPUT_FENCE_REVIEW.json": {
+      "original": "new additive review of actual PLAN/RESULT",
+      "sha256": "fc101c0edf5459ce6612b1df350fb48190b18fabbe22a0b7c0a2ea4556bafa47",
+      "bytes": 461
+    }
+  }
+}

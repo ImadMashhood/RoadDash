@@ -1,0 +1,84 @@
+{
+  "requirement": "HILLS-VERGE-ESCAPE-01",
+  "fixture": "verge-escape",
+  "baseline": false,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/support-relative-candidate-road-dash",
+  "binary_sha256": "2914e5dca5068b9ffcdb33c185198b8ea50e0167368c2710ae5ee82517c3f4da",
+  "source_manifest_sha256": "857ec6d730b44e8322df505bd86a89ad2b991c5887d24fa8da85934fdff8c8ba",
+  "source_file_count": 1191,
+  "per_case_outer_seconds": 400,
+  "native_maximum_fixed_ticks": 2400,
+  "retry_policy": "none",
+  "source_matches_receipt": true,
+  "binary_matches_receipt": true,
+  "preparation_only": false,
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/support-relative-candidate-road-dash",
+    "--smoke-test"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default",
+  "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default",
+  "runner": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/scripts/run_verge_acceptance.py",
+    "bytes": 13850,
+    "sha256": "f3d7f9a532b50338ee85c2a2703bf924c4daa0cfb9166b3e3cb56298db3af73a"
+  },
+  "frozen_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/support-relative-candidate-binary.json",
+    "bytes": 892,
+    "sha256": "563fe9a0eb19145c01ab95be2a9f6981315da51c445653826f764da5162ac90d"
+  },
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "verge-escape",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default/performance"
+  },
+  "started_utc": "2026-12-04T00:21:44.823142+00:00",
+  "passed": false,
+  "failures": [
+    "nonzero_or_missing_native_exit",
+    "completion_marker_missing",
+    "false_or_missing_passed",
+    "false_or_missing_old_goal_unreachable",
+    "false_or_missing_paved_goal_reachable",
+    "false_or_missing_capture_requirements_met",
+    "native_errors",
+    "incomplete_fixed_body_observations",
+    "insufficient_physical_paved_progress",
+    "initial_target_or_rig_provenance_mismatch",
+    "preflight_clearance_support_or_routes_rejected",
+    "post_sync_actual_route_controls_rejected",
+    "original_roster_mismatch",
+    "missing_final_paved_progress_sample",
+    "capture_missing_or_duplicate_verge-approach",
+    "capture_missing_or_duplicate_paved-reentry",
+    "capture_missing_or_duplicate_bounded-final-progress"
+  ],
+  "native_run": true,
+  "limits": "Synthetic initial-state reconstruction. No historical exact replay, full-course human balance or performance claim. Raw failures remain failed.",
+  "owned_session_pgid": 2885535,
+  "native_exit": 1,
+  "wall_seconds_functional_only": 17.5068840009626,
+  "after_source_manifest_sha256": "857ec6d730b44e8322df505bd86a89ad2b991c5887d24fa8da85934fdff8c8ba",
+  "after_binary_sha256": "2914e5dca5068b9ffcdb33c185198b8ea50e0167368c2710ae5ee82517c3f4da",
+  "runtime_errors": [],
+  "captures": [],
+  "original_report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default/screenshots/verge-escape.json",
+    "bytes": 2115,
+    "sha256": "c50466d3c7a1a17bc7d673c77e9aa85d1178a7d6f18a7512d4db62189f2018c6"
+  },
+  "original_native_log": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/verge-support-default/native.txt",
+    "bytes": 880,
+    "sha256": "efa3bf04451cc34361a4397f2ee85fdfb26089c86590efa050da68277bfda1f0"
+  },
+  "finished_utc": "2026-12-04T00:22:02.604925+00:00"
+}

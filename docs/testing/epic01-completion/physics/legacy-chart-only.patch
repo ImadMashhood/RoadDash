@@ -1,0 +1,95 @@
+--- a/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
++++ b/src/dynamics/solver/joint_constraint/joint_constraint_helper.rs
+@@ -39,6 +39,7 @@
+     /// tested against. Larger than π when the joint is effectively free, which no wrapped
+     /// angle can trigger.
+     pub half_range: N,
++    pub old_sine_limits: [N; 2],
+ }
+ 
+ impl AngularLimitParams<Real> {
+@@ -53,6 +54,7 @@
+         if half_range >= Real::PI() || half_range.is_nan() {
+             return Self {
+                 center: [1.0, 0.0],
++                old_sine_limits: [(min * 0.5).sin(), (max * 0.5).sin()],
+                 half_range: 10.0, // Value greater than π means it’s unconstrained.
+             };
+         }
+@@ -68,6 +70,7 @@
+             // Negative for an empty range (`min > max`), which makes both rows active and
+             // pulls the joint to the center — the only sensible reading of such a range.
+             half_range,
++            old_sine_limits: [(min * 0.5).sin(), (max * 0.5).sin()],
+         }
+     }
+ }
+@@ -513,8 +516,9 @@
+         cfm_coeff: N,
+     ) -> JointConstraint<N, LANES> {
+         let zero = N::zero();
+-        let ang = self.recentered_angle(_limited_axis, &limit);
+-        let ang_limits = [-limit.half_range, limit.half_range];
++        let old = std::env::var_os("RR_OLD_LIMITS").is_some();
++        let ang = if old { self.ang_err.imag()[_limited_axis] } else { self.recentered_angle(_limited_axis, &limit) };
++        let ang_limits = if old { limit.old_sine_limits } else { [-limit.half_range, limit.half_range] };
+         let min_enabled = ang.simd_le(ang_limits[0]);
+         let max_enabled = ang_limits[1].simd_le(ang);
+ 
+@@ -527,12 +531,12 @@
+         #[cfg(feature = "dim2")]
+         let ang_jac = N::AngVector::one();
+         #[cfg(feature = "dim3")]
+-        let ang_jac = self.basis.column(_limited_axis).into();
++        let ang_jac = if old { self.ang_basis.column(_limited_axis).into() } else { self.basis.column(_limited_axis).into() };
+         let rhs_wo_bias = N::zero();
+         // Like the contact solver, cap the bias so a deep limit violation recovers over a
+         // few steps instead of catapulting the bodies (the erp gain is ~1/dt and the wrapped
+         // angular error can approach π).
+-        let max_bias = N::splat(_params.max_corrective_velocity());
++        let max_bias = N::splat(if old { Real::INFINITY } else { _params.max_corrective_velocity() });
+         let rhs_bias = (((ang - ang_limits[1]).simd_max(zero)
+             - (ang_limits[0] - ang).simd_max(zero))
+             * erp_inv_dt)
+--- a/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
++++ b/src/dynamics/solver/joint_constraint/joint_constraint_builder.rs
+@@ -307,6 +307,7 @@
+                         array![|ii| per_lane[ii].center[1]].into(),
+                     ],
+                     half_range: array![|ii| per_lane[ii].half_range].into(),
++                    old_sine_limits: [array![|ii| per_lane[ii].old_sine_limits[0]].into(), array![|ii| per_lane[ii].old_sine_limits[1]].into()],
+                 }
+             }),
+             softness: SpringCoefficients {
+--- a/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs
++++ b/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs
+@@ -691,7 +691,7 @@
+         #[cfg(feature = "dim2")]
+         let ang_jac: AngVector = 1.0;
+         #[cfg(feature = "dim3")]
+-        let ang_jac = self.basis.col(_limited_axis);
++        let ang_jac = if std::env::var_os("RR_OLD_LIMITS").is_some() { self.ang_basis.col(_limited_axis) } else { self.basis.col(_limited_axis) };
+ 
+         let mut constraint = self.lock_jacobians_generic(
+             jacobians,
+@@ -707,8 +707,9 @@
+             ang_jac,
+         );
+ 
+-        let ang_limits = [-limit.half_range, limit.half_range];
+-        let ang = self.recentered_angle(_limited_axis, &limit);
++        let old = std::env::var_os("RR_OLD_LIMITS").is_some();
++        let ang_limits = if old { limit.old_sine_limits } else { [-limit.half_range, limit.half_range] };
++        let ang = if old { self.ang_err.xyz()[_limited_axis] } else { self.recentered_angle(_limited_axis, &limit) };
+         let min_enabled = ang <= ang_limits[0];
+         let max_enabled = ang_limits[1] <= ang;
+         let impulse_bounds = [
+@@ -718,7 +719,7 @@
+ 
+         let erp_inv_dt = softness.erp_inv_dt(params.dt);
+         // See `limit_angular`: the bias is capped so deep violations don't catapult.
+-        let max_bias = params.max_corrective_velocity();
++        let max_bias = if old { Real::INFINITY } else { params.max_corrective_velocity() };
+         let rhs_bias = (((ang - ang_limits[1]).max(0.0) - (ang_limits[0] - ang).max(0.0))
+             * erp_inv_dt)
+             .clamp(-max_bias, max_bias);

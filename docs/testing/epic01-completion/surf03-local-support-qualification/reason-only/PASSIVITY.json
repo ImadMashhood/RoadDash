@@ -1,0 +1,11 @@
+{
+  "comparison": "original uninstrumented candidate01 versus ONE reason-observer-enabled diagnostic; observer-default-off binary itself NOT run",
+  "old": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/candidate01/behavior-once/assisted.json",
+  "old_sha256": "806e7ffe0c75d6717e45c3a5319b73ff3bc9df8aea15389fc9fadf62d302cbf6",
+  "diagnostic": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-reason-private/diagnostic-once/assisted.json",
+  "diagnostic_sha256": "806e7ffe0c75d6717e45c3a5319b73ff3bc9df8aea15389fc9fadf62d302cbf6",
+  "entire_exported_json_byte_identical": true,
+  "all360_exported_observation_rows_value_identical": true,
+  "scope": "Only existing exported fields at fixed observations/admission/final outcomes. NOT hiddenstate/substep/fullphysics/clockwalltiming or native/performance equality. No algorithm mutation inferred solely from timing.",
+  "status": "BOTH_RAW_CASES_FAILED_ZERO_BACKOUT"
+}

@@ -1,0 +1,30 @@
+{
+  "reviewer": "recovery agent via actual full-resolution view_image; root separately confirmed first blank",
+  "reviewed_images": [
+    {
+      "file": "native-attempt02/images/01-separated-physical-bodies.png",
+      "sha256": "4eac31c794b7e41cc863f1543a52ee11288da523e3ebbb28ba47c5d18deeb8ef",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 175,
+      "ack_tick": 177
+    },
+    {
+      "file": "native-attempt02/images/02-rider-recovered.png",
+      "sha256": "418d3bfb207dd2125100b4f64059545e22625747fc90c7edf1631d8904d3c11e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request_tick": 465,
+      "ack_tick": 467
+    }
+  ],
+  "observations": [
+    "01: two humans and bike visible, no horse visible around them.",
+    "02: horse torso/head/legs clearly visible next to remounted player, separate fallen cowboy visible."
+  ],
+  "limits": "Technical observations only; no human art approval, complete skin/pose certificate or performance claim."
+}

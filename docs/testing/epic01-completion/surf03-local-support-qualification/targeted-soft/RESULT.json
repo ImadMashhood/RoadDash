@@ -1,0 +1,71 @@
+{
+  "exit_code": 0,
+  "seconds": 0.217116117477417,
+  "test_summary": [
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 817 filtered out; finished in 0.17s"
+  ],
+  "report_status": "PASS_actual_natural_forearm_positive_ack_still_outer_checked",
+  "preflight": true,
+  "outcome": {
+    "collision_starts": 0,
+    "hopped": true,
+    "pair_filter_limit": "ReleaseHooksrejectssolver/CCD; acceptedmarginreactionmayemitnocollisionevent",
+    "part_displacement": 1.0286881923675537,
+    "passed": true,
+    "past_target": 7.959395885467529,
+    "peak_delta": 1.2471036911010742,
+    "runover_cues": 1,
+    "swept_contacts": 0
+  },
+  "target_soft_defer_count": 1,
+  "existing_original_ray_ack_pairs": [
+    {
+      "existing": {
+        "marker": "SURF08_EXISTING",
+        "data": {
+          "dynamic": false,
+          "hop_height": 0.0,
+          "hop_velocity": 0.0,
+          "owner": 4294967229,
+          "slot": 0,
+          "tick": 121
+        }
+      },
+      "original_rays": [
+        {
+          "marker": "SURF08_ORIGINAL_FINAL_RAY",
+          "data": {
+            "active": true,
+            "destination_before": [
+              316.6532287597656,
+              0.0,
+              15.023807525634766
+            ],
+            "dynamic": false,
+            "hop_height": 0.0,
+            "hop_velocity": 0.0,
+            "owner": 4294967229,
+            "range": 1.2,
+            "slot": 0,
+            "start": [
+              316.6532287597656,
+              0.699999988079071,
+              15.023807525634766
+            ],
+            "tick": 121
+          }
+        }
+      ]
+    }
+  ],
+  "event_counts": {
+    "SURF08_EXISTING": 1,
+    "SURF08_SOFT_DEFER": 1,
+    "SURF08_EXISTING_MOTION_HIT": 1,
+    "SURF08_ORIGINAL_FINAL_RAY": 24,
+    "SURF08_ORIGINAL_FINAL_RAY_HIT": 7
+  },
+  "binary_after_sha256": "c0e8cb9aafa094b145b3be40a97bdae91015f0fe1222a232985db5a5efdedabb",
+  "no_retry": true,
+  "accepted": true
+}

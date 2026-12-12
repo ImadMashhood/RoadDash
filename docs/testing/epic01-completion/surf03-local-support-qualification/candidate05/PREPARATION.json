@@ -1,0 +1,10 @@
+{
+  "status": "PRIVATE_C5_FROZEN_BEFORE_COMPILE",
+  "baseC4sha256": "9e1e1d73cab554a064484279c5e5b91d2826c217a30599051bc9e8f7aed88b6f",
+  "currentC5sha256": "d7c84aff64647142ce45a94ad84dd22b1efd920916fa332bf46573b79ef6ab4b",
+  "test_and_core_bytes_unchanged": true,
+  "motion_helper_unchanged": true,
+  "no_main_native_promotion": true,
+  "motion_helper_comparison_method_repair": "initial metadata boundary matched earlier C5 caller comment; exact helper boundary comparison now verified; no Rust change",
+  "gates_bookkeeping": "final qualified ground safety placed after original lowprop ownership and before race crossing bookkeeping; existing gates receive final accepted destination"
+}

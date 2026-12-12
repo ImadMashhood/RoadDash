@@ -1,0 +1,42 @@
+
+running 1 test
+test biomechanics::tests::private_band_paired18_receipt ... PRIVATE_BAND_LAB_COVERAGE scenario=drop mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB drop baseline finite=true anchor_max=0.0025 final_speed=0.005 asleep=0
+PRIVATE_BAND_LAB_COVERAGE scenario=drop mode=biomechanical counters=[6, 6, 5, 1, 0, 1]
+RAGDOLL_LAB drop biomechanical finite=true anchor_max=0.0035 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=limb_force mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB limb_force baseline finite=true anchor_max=0.0032 final_speed=0.000 asleep=11
+PRIVATE_BAND_LAB_COVERAGE scenario=limb_force mode=biomechanical counters=[6, 6, 4, 2, 0, 1]
+RAGDOLL_LAB limb_force biomechanical finite=true anchor_max=0.0067 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=torso_push mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB torso_push baseline finite=true anchor_max=0.0068 final_speed=0.000 asleep=11
+PRIVATE_BAND_LAB_COVERAGE scenario=torso_push mode=biomechanical counters=[6, 6, 4, 2, 0, 1]
+RAGDOLL_LAB torso_push biomechanical finite=true anchor_max=0.0084 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=hinge_stress mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB hinge_stress baseline finite=true anchor_max=0.0054 final_speed=0.000 asleep=11
+PRIVATE_BAND_LAB_COVERAGE scenario=hinge_stress mode=biomechanical counters=[5, 5, 4, 1, 0, 0]
+RAGDOLL_LAB hinge_stress biomechanical finite=true anchor_max=0.0040 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=ejection_low mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB ejection_low baseline finite=true anchor_max=0.0047 final_speed=0.000 asleep=11
+PRIVATE_BAND_LAB_COVERAGE scenario=ejection_low mode=biomechanical counters=[13, 13, 10, 3, 0, 1]
+RAGDOLL_LAB ejection_low biomechanical finite=true anchor_max=0.0047 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=ejection_high mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB ejection_high baseline finite=true anchor_max=0.0651 final_speed=0.001 asleep=0
+PRIVATE_BAND_LAB_COVERAGE scenario=ejection_high mode=biomechanical counters=[120, 120, 39, 81, 0, 5]
+RAGDOLL_LAB ejection_high biomechanical finite=true anchor_max=0.0012 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=road_tumble mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB road_tumble baseline finite=true anchor_max=0.0374 final_speed=0.039 asleep=0
+PRIVATE_BAND_LAB_COVERAGE scenario=road_tumble mode=biomechanical counters=[6, 5, 2, 3, 1, 1]
+RAGDOLL_LAB road_tumble biomechanical finite=true anchor_max=0.0010 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=static_wall mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB static_wall baseline finite=true anchor_max=0.0374 final_speed=0.039 asleep=0
+PRIVATE_BAND_LAB_COVERAGE scenario=static_wall mode=biomechanical counters=[15, 13, 6, 7, 2, 2]
+RAGDOLL_LAB static_wall biomechanical finite=true anchor_max=0.0075 final_speed=0.000 asleep=16
+PRIVATE_BAND_LAB_COVERAGE scenario=fifteen_crashes mode=baseline counters=[0, 0, 0, 0, 0, 0]
+RAGDOLL_LAB fifteen_crashes baseline finite=true anchor_max=0.0025 final_speed=0.133 asleep=110
+PRIVATE_BAND_LAB_COVERAGE scenario=fifteen_crashes mode=biomechanical counters=[115, 115, 90, 25, 0, 19]
+RAGDOLL_LAB fifteen_crashes biomechanical finite=true anchor_max=0.0133 final_speed=0.000 asleep=240
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 655 filtered out; finished in 14.64s
+

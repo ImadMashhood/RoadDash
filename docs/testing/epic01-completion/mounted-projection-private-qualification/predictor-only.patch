@@ -1,0 +1,36 @@
+--- a/src/world_gen/hills/mounted_support.rs
++++ b/src/world_gen/hills/mounted_support.rs
+@@ -416,6 +416,12 @@
+         {
+             return Err(Error::InvalidActor);
+         }
++        // The installed Rapier adapter obtains its kinematic target from
++        // GlobalTransform::compute_transform(), then writes that rotation back.
++        // Its f32 affine decomposition can change a yaw quaternion by one ULP,
++        // moving a far-coordinate foot vertex onto a different support sample.
++        // Predict that existing conversion without changing the requested yaw.
++        let backend_rotation = GlobalTransform::from(base).compute_transform().rotation;
+         let mut height = base.translation.y;
+         // Bound computation, NOT a contact tolerance. Each positive residual
+         // requires a new directed root-Y correction; failure stays explicit.
+@@ -425,7 +431,19 @@
+                 translation: base.translation.with_y(height),
+                 ..base
+             };
+-            let deficit = self.rendered_foot_deficit_recorded(actor, elapsed, evaluated, stats)?;
++            let mut deficit = self.rendered_foot_deficit_recorded(actor, elapsed, evaluated, stats)?;
++            if backend_rotation != base.rotation {
++                let backend_pose = Transform {
++                    rotation: backend_rotation,
++                    ..evaluated
++                };
++                deficit = deficit.max(self.rendered_foot_deficit_recorded(
++                    actor,
++                    elapsed,
++                    backend_pose,
++                    stats,
++                )?);
++            }
+             if deficit <= 0. {
+                 return Ok(height);
+             }

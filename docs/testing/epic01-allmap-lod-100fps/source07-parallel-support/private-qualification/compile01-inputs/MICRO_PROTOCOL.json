@@ -1,0 +1,32 @@
+{
+  "declared_before_execution": true,
+  "pure_height_batch_only": true,
+  "kernel": "CURRENTSource06StageD_notStageE",
+  "actors": 11,
+  "frames": 10,
+  "elapsed_f32": [
+    0.0,
+    "0x3ea22224",
+    0.5,
+    1.25,
+    5.0,
+    12.0,
+    23.05,
+    37.125,
+    61.0,
+    80.0
+  ],
+  "pairs": 3,
+  "alternation": [
+    "serial_then_parallel",
+    "parallel_then_serial",
+    "serial_then_parallel"
+  ],
+  "workers": 4,
+  "warmup": "onebatchperframepermodesameerrorchecks",
+  "inputs_precomputed_outside_timer": true,
+  "timer_includes": "height+scope dispatch+sorting+checksum",
+  "timer_excludes": "Trackmetadata/ECS/physics/render/frame",
+  "quiet_cpu": false,
+  "mandatory_checksums_equal": true
+}

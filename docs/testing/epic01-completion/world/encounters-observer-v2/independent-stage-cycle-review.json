@@ -1,0 +1,502 @@
+{
+  "verifier": "hills-encounter-observer/v2",
+  "overall_observer_plan_completed": false,
+  "stage_count": 25,
+  "capture_count": 40,
+  "errors": [
+    "Hills-city-metro-walker-160 geometry/window became unready during capture",
+    "mount-5-route0-6060 full active visible cycle not observed"
+  ],
+  "stages": [
+    {
+      "label": "city-prefix-250",
+      "stage_executed": true,
+      "begin_tick": 225,
+      "end_tick": 348,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "city-prefix-650",
+      "stage_executed": true,
+      "begin_tick": 365,
+      "end_tick": 488,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "city-prefix-1300",
+      "stage_executed": true,
+      "begin_tick": 496,
+      "end_tick": 618,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-016",
+      "stage_executed": true,
+      "begin_tick": 651,
+      "end_tick": 773,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-017",
+      "stage_executed": true,
+      "begin_tick": 800,
+      "end_tick": 922,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-051",
+      "stage_executed": true,
+      "begin_tick": 946,
+      "end_tick": 1068,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-071",
+      "stage_executed": true,
+      "begin_tick": 1084,
+      "end_tick": 1206,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-105",
+      "stage_executed": true,
+      "begin_tick": 1223,
+      "end_tick": 1345,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-125",
+      "stage_executed": true,
+      "begin_tick": 1365,
+      "end_tick": 1487,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-160",
+      "stage_executed": true,
+      "begin_tick": 1513,
+      "end_tick": 1635,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 0
+    },
+    {
+      "label": "Hills-city-metro-walker-179",
+      "stage_executed": true,
+      "begin_tick": 1652,
+      "end_tick": 1774,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-214",
+      "stage_executed": true,
+      "begin_tick": 1800,
+      "end_tick": 1923,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-250",
+      "stage_executed": true,
+      "begin_tick": 1931,
+      "end_tick": 2054,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-286",
+      "stage_executed": true,
+      "begin_tick": 2069,
+      "end_tick": 2192,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-304",
+      "stage_executed": true,
+      "begin_tick": 2207,
+      "end_tick": 2330,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-340",
+      "stage_executed": true,
+      "begin_tick": 2338,
+      "end_tick": 2465,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "Hills-city-metro-walker-375",
+      "stage_executed": true,
+      "begin_tick": 2481,
+      "end_tick": 2604,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "mount-5-route0-6060",
+      "stage_executed": true,
+      "begin_tick": 2624,
+      "end_tick": 4276,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 13.999953269958496,
+        "min_across_m": -8.685127258300781,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": false,
+        "route": 0,
+        "station": 6060.0,
+        "uninterrupted_active": false,
+        "visible_gap_render_frames": 1081
+      },
+      "capture_count": 5,
+      "acknowledged_ready_count": 5
+    },
+    {
+      "label": "mount-6-route1-6820",
+      "stage_executed": true,
+      "begin_tick": 4289,
+      "end_tick": 5792,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 14.00001335144043,
+        "min_across_m": -14.00001335144043,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": true,
+        "route": 1,
+        "station": 6820.0,
+        "uninterrupted_active": true,
+        "visible_gap_render_frames": 0
+      },
+      "capture_count": 5,
+      "acknowledged_ready_count": 5
+    },
+    {
+      "label": "mount-7-route0-7740",
+      "stage_executed": true,
+      "begin_tick": 5834,
+      "end_tick": 7337,
+      "cycle": {
+        "animated_hoof_acceptance": false,
+        "consecutive_fixed_rows": 1500,
+        "max_across_m": 14.00000286102295,
+        "min_across_m": -14.00000286102295,
+        "moved_both_directions": true,
+        "nominal_period_s": 25,
+        "observed_full_active_cycle": true,
+        "route": 0,
+        "station": 7740.0,
+        "uninterrupted_active": true,
+        "visible_gap_render_frames": 0
+      },
+      "capture_count": 5,
+      "acknowledged_ready_count": 5
+    },
+    {
+      "label": "mount-8-route0-9550",
+      "stage_executed": true,
+      "begin_tick": 7345,
+      "end_tick": 7827,
+      "cycle": null,
+      "capture_count": 2,
+      "acknowledged_ready_count": 2
+    },
+    {
+      "label": "mount-9-route0-10600",
+      "stage_executed": true,
+      "begin_tick": 7835,
+      "end_tick": 8317,
+      "cycle": null,
+      "capture_count": 2,
+      "acknowledged_ready_count": 2
+    },
+    {
+      "label": "mount-10-route0-11600",
+      "stage_executed": true,
+      "begin_tick": 8325,
+      "end_tick": 8807,
+      "cycle": null,
+      "capture_count": 2,
+      "acknowledged_ready_count": 2
+    },
+    {
+      "label": "river-deck-overview",
+      "stage_executed": true,
+      "begin_tick": 8815,
+      "end_tick": 8877,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    },
+    {
+      "label": "river-under-bridge",
+      "stage_executed": true,
+      "begin_tick": 8885,
+      "end_tick": 8947,
+      "cycle": null,
+      "capture_count": 1,
+      "acknowledged_ready_count": 1
+    }
+  ],
+  "walker160": {
+    "all_census_samples_active": true,
+    "census_samples": 148,
+    "cause": "unknown transient request-to-ack readiness/window loss; no recorded knockdown",
+    "captures": [
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/09-Hills-city-metro-walker-160-00.png",
+        "request_tick": 1633,
+        "stage_age_ticks": 120,
+        "ack": {
+          "capture_entity": 12884850995,
+          "elapsed": 25.333118438720703,
+          "height": 900,
+          "tick": 1635,
+          "width": 1440
+        },
+        "ready_through_ack": false,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2824
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 20,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 20,
+          "mesh_instances": 20
+        }
+      }
+    ]
+  },
+  "mount5": {
+    "fixed_transition_to_inactive": {
+      "across_m": -4.353262901306152,
+      "active": false,
+      "elapsed": 51.18272399902344,
+      "mounted_index": 5,
+      "position": [
+        -561.08837890625,
+        69.99500274658203,
+        4932.79150390625
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.7450712323188782,
+        0.0,
+        -0.6669849157333374
+      ],
+      "stage": 17,
+      "tick": 3186
+    },
+    "active_fixed_rows": 561,
+    "inactive_fixed_rows": 939,
+    "source_initiator": "not recorded",
+    "captures": [
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-00.png",
+        "request_tick": 2625,
+        "stage_age_ticks": 1,
+        "ack": {
+          "capture_entity": 34359687674,
+          "elapsed": 41.88286590576172,
+          "height": 900,
+          "tick": 2628,
+          "width": 1440
+        },
+        "ready_through_ack": true,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2820
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        }
+      },
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-01.png",
+        "request_tick": 2999,
+        "stage_age_ticks": 375,
+        "ack": {
+          "capture_entity": 12884878386,
+          "elapsed": 48.09943771362305,
+          "height": 900,
+          "tick": 3001,
+          "width": 1440
+        },
+        "ready_through_ack": true,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2818
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        }
+      },
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-02.png",
+        "request_tick": 4267,
+        "stage_age_ticks": 1643,
+        "ack": {
+          "capture_entity": 55834525759,
+          "elapsed": 69.25031280517578,
+          "height": 900,
+          "tick": 4270,
+          "width": 1440
+        },
+        "ready_through_ack": true,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2824
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        }
+      },
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-03.png",
+        "request_tick": 4270,
+        "stage_age_ticks": 1646,
+        "ack": {
+          "capture_entity": 55834525756,
+          "elapsed": 69.30032348632812,
+          "height": 900,
+          "tick": 4273,
+          "width": 1440
+        },
+        "ready_through_ack": true,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2824
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        }
+      },
+      {
+        "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-04.png",
+        "request_tick": 4273,
+        "stage_age_ticks": 1649,
+        "ack": {
+          "capture_entity": 55834527980,
+          "elapsed": 69.35033416748047,
+          "height": 900,
+          "tick": 4276,
+          "width": 1440
+        },
+        "ready_through_ack": true,
+        "request_source_actor_active": true,
+        "scene": {
+          "facade_sources_ready": true,
+          "material_queue_settled": true,
+          "optional_catalog_ready": true,
+          "optional_identity_ready": true,
+          "optional_streaming_ready": true,
+          "pending_roots": 0,
+          "ready": true,
+          "tangent_queue_settled": true,
+          "world_asset_roots": 2824
+        },
+        "geometry": {
+          "eligible_visible_mesh_instances": 13,
+          "hierarchy_bound_exceeded": false,
+          "loaded_mesh_instances": 13,
+          "mesh_instances": 13
+        }
+      }
+    ]
+  },
+  "images_personally_opened": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/09-Hills-city-metro-walker-160-00.png",
+      "sha256": "f9813737a3c736674a0db603a3b6d08aafa20e76190f08cb720838d00a127d30"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-encounters-observer-v2/captures/17-mount-5-route0-6060-02.png",
+      "sha256": "6a152769e939e37de231295a7877cea887f1f8d3c474201d00febd9b8e706c35"
+    }
+  ]
+}

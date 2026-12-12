@@ -1,0 +1,8 @@
+    Finished `release` profile [optimized] target(s) in 0.59s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v4-association/release/deps/road_dash-f84043e6e25730b8)
+
+running 1 test
+test material_detail::tests::pair_pending_identity_snapshot_is_bounded_and_read_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 475 filtered out; finished in 0.00s
+

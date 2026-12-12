@@ -1,0 +1,151 @@
+{
+  "reviewer": "Codex independent technical still review",
+  "unique_images_actually_reviewed": 9,
+  "decoded_png_total": 22,
+  "unreviewed_decoded_pngs": 13,
+  "selection": {
+    "city": [
+      180,
+      360,
+      540,
+      900
+    ],
+    "valley": [
+      180,
+      360,
+      450,
+      540,
+      630
+    ]
+  },
+  "human_hardware_or_continuous_visual_approval": false,
+  "scope": "Original native LOD functional assertions PASS; still review records observations/limits, not perfectparallax/zero-silhouette/absence-of-popping or performanceproof.",
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0180.png",
+      "bytes": 1407466,
+      "sha256": "18e87c9b6c982e9e5fde4fd858f2bee2a42347727150d4b9aa90e6cc124c1864",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "city",
+      "source_render_frame_label": 180,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Close forward street composition: facades/windows/awnings/trees/road visible."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0360.png",
+      "bytes": 1525698,
+      "sha256": "b2bac7d5c97808d23e15c1881ca943bec73276040f8e1b105f4d4911c614d6cf",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "city",
+      "source_render_frame_label": 360,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Far/end-of-sweep street view: visibly dithered right facade transition retained. Still does not certify seamless temporal transition."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0540.png",
+      "bytes": 1304389,
+      "sha256": "c9a714953b64ddc87aad0371d1db18fa64f18be2aba83f76a772bb74f9a903eb",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "city",
+      "source_render_frame_label": 540,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Reverse street view: facade rows/sidewalks and road visible; no fullcourse/occlusion guarantee."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-city-attempt01/screenshots/lod-city/0900.png",
+      "bytes": 1447199,
+      "sha256": "5582c897eefe711df8e6be0fe8ab5553fa47aa92b4899331c265ff3e5e7fa670",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "city",
+      "source_render_frame_label": 900,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Repeated close forward composition; detail differs from initial180capture while transition/loading state evolves. Not pixel-identical/parallax proof."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0180.png",
+      "bytes": 1521114,
+      "sha256": "137c53c81b953ef031bfd232a1ca3003c347c724a2594668b04d2f6c344b2db3",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "source_render_frame_label": 180,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Close authored front facade fills frame, windows/columns/cornice visible."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0360.png",
+      "bytes": 782704,
+      "sha256": "2e6d2a9d38b46ec1210ec3349449721d36e8d1a9c1aa51b3c9c6b783d47d0fe1",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "source_render_frame_label": 360,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Wide distant sparse landscape; target facade small/not confidently distinguishable in still. Do not claim distant readability or all-face art approval."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0450.png",
+      "bytes": 791263,
+      "sha256": "f27d2821e96646a813a7a3766dccc902ddaac3e8fc583c219f504a8fc0c02ab5",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "source_render_frame_label": 450,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Orbit side view: plain opaque side wall and roof visible, authored detailed front on neighboring building."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0540.png",
+      "bytes": 887096,
+      "sha256": "4b4e5d2a50b73164facde4fafaa3e8e25ebdd56af1268e8a96daa749f18eedea",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "source_render_frame_label": 540,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Orbit rear view: plain opaque back wall and roof, nearby tree/street and other buildings visible."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/output/testing/epic01-current-c801-lod-valley-attempt01/screenshots/lod-valley/0630.png",
+      "bytes": 714374,
+      "sha256": "b031c77ed1cb1de0de9157c7da155aa7e27a47668b876d61447b6a840ce7c34b",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visual_approval": false,
+      "map": "valley",
+      "source_render_frame_label": 630,
+      "actually_viewed_by_agent": true,
+      "technical_observation": "Opposite side orbit view: plain opaque side wall/roof and cast shadows visible; not detailed facade on every face."
+    }
+  ]
+}

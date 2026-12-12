@@ -1,0 +1,26 @@
+{
+  "head": "1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5",
+  "adr": 263,
+  "status": "source integrated; format/static checks only; Cargo/native UNRUN for extension",
+  "files": {
+    "src/verification/hills_encounters.rs": "9bbd7a940387860472ed79c30a78764e15ec5e5d06ea991d8e386f0024b336c3",
+    "src/verification/hills_encounters/hoof_evidence.rs": "e6b5a0288a60903f8e15401220f1da46564cd578aedd4289a6162aff1757dca8",
+    "src/world_gen/hills/mounted_support.rs": "89160433226168897fbd24f3f2e38dc28c7fcb62cb2118e68297a03e61451fe1"
+  },
+  "registered_asset": "mounted-ground-support ASSETS.csv row refreshed to module hash",
+  "scope": "bounded actual current native mesh geometry; no closure, continuous/art/contact/performance claim",
+  "current_plan": {
+    "population_census": 11,
+    "selected_mounted_indices": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "expected_sample_rows": 5940,
+    "storage_ceiling": 8340,
+    "all11_native_hoof_coverage": false
+  }
+}

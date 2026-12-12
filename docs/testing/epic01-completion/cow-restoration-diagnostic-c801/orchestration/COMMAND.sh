@@ -1,0 +1,2 @@
+cd /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b
+python3 /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/scripts/run_animal_pilot.py --receipt /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/epic01-completion/completion-corrections-standing-skin-local-binary.json --species cow --mode hit --speed 60 --tag current-c801-cow-hit60-default-respawn-attempt01 --respawn-diagnostics

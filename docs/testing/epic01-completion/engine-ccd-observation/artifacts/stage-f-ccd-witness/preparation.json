@@ -1,0 +1,13 @@
+{
+  "status": "prepared",
+  "source_manifest_sha256": "01e78182f2a22731089183b3ba7eed2a47ba45af26d06704103464841d2730fd",
+  "changed": [
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+    "vendor/rapier3d-0.36.1/src/dynamics/mod.rs"
+  ],
+  "added": [
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd_raw_probe.rs"
+  ],
+  "same_lock_toml_assets_all_other_files": true,
+  "base_unchanged": true
+}

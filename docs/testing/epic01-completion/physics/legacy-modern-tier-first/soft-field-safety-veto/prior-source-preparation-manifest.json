@@ -1,0 +1,77 @@
+{
+  "status": "SOURCE ONLY SoftCcd-field plumbing revision, UNBUILT/UNRUN; failed component revision retained",
+  "base_main_head": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "old_source": [
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "5e7ea280f2f86d330f9e88c8b01f5fbeb7243824e84f662c07f0d1402d455361"
+    },
+    {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/toi_entry.rs",
+      "sha256": "973a1531a5474484c602cc57f6ea690a9f8cc84f2faf8d4e8ccb8f2774f98415"
+    }
+  ],
+  "old_archive_sha256": "68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f",
+  "old_algorithm_origin": "licensed Rapier0.31 CCDSolver/TOIEntry, adapted via previous private source; original stopped experiment remains unchanged",
+  "current_parry": "0.31.1; no arithmetic identity claim with old0.25 dependency",
+  "candidate_files": {
+    "src/biomechanics/mod.rs": "b572d1b15c1d5d30dbb1f7bdd485d63ac039cb06f9c9d5b76c26330e29a52ff1",
+    "src/biomechanics/tests.rs": "efbea367b4aac468cbbb01aa2339aa2e8c844812773f2a91c40c49efd16dc788",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": "aecdcf5630544992bf903a6b0376956395171489f4bfa123d09e9c314ebc930f",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": "6c5033b827fa186f7c135e9758fe63829bccc95244745739099570f27c8b98de",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": "d6021746da2ae3cbe5d93055e3ce9bbd145fa5af953cd9fe475aaeaca4a29333",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": "3affd3578f795f7848d18d05ffe3651b7a0432236d6c1d6a1229290334ddc995",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": "640b7f4d93cfd487cfd35d07c26660ddf097e2751afb3fe13a92546ee4530707",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": "b3826292621693451ec4a6495e8507fbd174e7658c5907cb70577788b1a5dfd2",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs": "161cc4e1c51a92236dbcffbecf54298c4dedfeade6f1b3a0bbf1125dfc067e01",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs": "a42b9dee6b628440d616f3716863635fd98227c2da17c24fd93a450e2942bee5",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": "ceb9148260befad0fbd7abfeb24c19e5d380989357e13c3966499174b0a2e106",
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": "4737b652768f9f3cf0052d20992e9f64db2f13ab4e50e1a4e6127a34f65af846"
+  },
+  "same_named_main_files_at_freeze": {
+    "src/biomechanics/mod.rs": "db3ed036f7dfccbb1d174f2a9d6a29efc31c6d6d8326c9ed5799708c02ae6112",
+    "src/biomechanics/tests.rs": "93a61d8ea51db5667bcbad706f124d66f55904fe92a5547a7dcdb3d808a5e14f",
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": "957aefeaa749cd4e07cae939463076b9c61aafbe853bd1c4ce83336aecf08b0a",
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": "00d0ccba27b39a155d6628a5c950649c2c59110bccd845e7208d441ab767da3e",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4",
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": "435345cc00d582a8c14ae547dd781ce2712b13929d3bec533f370a5a64373eef",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": "703e09bcf4e3fa5cdfe9d1c7a10dfee956af4b36c3af5e6b2d67dd58e755b3a1",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": "4940d593464cd1b5480c9c610b27a743e8cd02eab28c1186ab1653f322b41783",
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": "5c74c58ce38ab3fa262b4ec8e72ece2ce4e0538b045a49948f0b0d5b8fa239d4"
+  },
+  "licenses": {
+    "vendor/rapier3d-0.36.1/LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+    "vendor/bevy_rapier3d-0.37.0/LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c"
+  },
+  "unchanged_inputs": {
+    "Cargo.lock": "b4a00119ba384b05d8aea9cd33c68e10c8c6e758d107b20b1900dd1d711a69bc",
+    "Cargo.toml": "67e5ccf5ff45b6e097df43f024e6dc8fbd723cf9c590930f0a8037a548f81909",
+    "src/biomechanics/lab.rs": "d4ae0836bf349b01fc831bbb797005ea8cb40dbf23330866b17ba241490a19f0",
+    "content/biomechanics.json": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066",
+    "content/velocity_muscles.json": "2294b1cdb327d835dd457954eab612f5163513bb10dda1a0eda27987fc501ce0",
+    "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b"
+  },
+  "candidate_patch_sha256": "b5f1843a9be33022e89fdcd7c25b4082b2bd1dd59139422cf6dff7677e01d02d",
+  "selector": "Plain typed value on already-existing SoftCcd, no separate ECS component; baseline11 absentSoft/defaultModern",
+  "algorithm": "Current eligibility/splitter/tier+historical event heap/NLM; global scene path, not per-body isolation",
+  "unsupported": "Atomic Modern fallback BEFORE pose/event commit if historical min-progress exceeds frozen cutoff or proposed pose nonfinite",
+  "physics_numbers_or_original_assertions_changed": false,
+  "checks": [
+    "scoped rustfmt only; NO Cargo/rustc/tests"
+  ],
+  "first_measured_gate": "actual16selector+actualheapexecution then unchangedWallHigh; awaits explicit CPU",
+  "first_gate_glue_corrections": [
+    "exact main rust-toolchain.toml1.97.1 copied to private root",
+    "existing hook filter helper exposed pub(super) to private heap sibling; implementation unchanged"
+  ],
+  "same_heap_algorithm_proof": {
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_heap.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/legacy_toi_entry.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": true
+  },
+  "original_queued_guard_byte_identical": true,
+  "previous_component_revision_patch_sha256": "76f3f1399d9ea9d7888693d43732e1c4c8b3138e3a1172ef2aeb34c6a5349d15",
+  "soft_field_plumbing_patch_sha256": "06954b6ded2d53d7fb5ddcbb03871046032e68c6b102cb4b8865805051da1417"
+}

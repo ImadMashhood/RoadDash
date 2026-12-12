@@ -1,0 +1,9 @@
+{
+  "same_all_versions_packages_dependency_lists": true,
+  "only_removed_fields": [
+    "source = \"registry+https://github.com/rust-lang/crates.io-index\"",
+    "checksum = \"033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317\""
+  ],
+  "before_sha256": "6783b08a346af276505a11a85c2108786cd8a7cfa99c15e0f9e950a88ed87ac4",
+  "after_sha256": "9228b4f4f037e43d7727c5a8f4cf379c803b26d3c0f71d0f3d3acb7c3d088dc9"
+}

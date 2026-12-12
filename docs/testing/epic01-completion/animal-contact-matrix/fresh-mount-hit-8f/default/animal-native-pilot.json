@@ -1,0 +1,15 @@
+{
+  "lossless_archive_index": true,
+  "index": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json",
+  "archive": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json.gz",
+  "uncompressed_bytes": 2122130,
+  "uncompressed_sha256": "1e0be2457ca97c5e48b6375ceaf00a7bbf9b2615d3925c519b48b4eeba0dec54",
+  "gzip_sha256": "449bd7452bcf201a05f302af43439bce4598e4b8250f462aa397d8f9ae86b58d",
+  "original_verdict_fields": {
+    "native_case_completed": true,
+    "rider_recovered": true,
+    "independent_cleanup_outcome": true,
+    "restored_root_and_child_colliders_valid": true,
+    "finite": true
+  }
+}

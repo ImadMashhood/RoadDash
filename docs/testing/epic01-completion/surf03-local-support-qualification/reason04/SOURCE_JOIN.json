@@ -1,0 +1,13 @@
+{
+  "entity": 4294966940,
+  "same_diagnostic_report_sources": [
+    {
+      "entity": 4294966940,
+      "geometry_hash": 572235430899399280,
+      "id": "shoulder/0/10700..10780",
+      "input_triangles": 256,
+      "retained_triangles": 0
+    }
+  ],
+  "limit": "same-run existing report only, no crossrunEntityidentity inference"
+}

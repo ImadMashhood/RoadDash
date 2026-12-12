@@ -1,0 +1,571 @@
+{
+  "source_commit": "1f80ac00",
+  "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "source_file_count": 1188,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+  "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "cases": [
+    "gaps",
+    "valley-gaps",
+    "valley-recovery",
+    "west-current",
+    "east-current",
+    "west-baseline",
+    "east-baseline"
+  ],
+  "out": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven",
+  "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+  "outer_seconds_per_case": 650,
+  "original_child_seconds_per_case": 600,
+  "preparation_only": false,
+  "native_started": true,
+  "frozen_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/mounted-contact-local-binary.json",
+    "bytes": 841,
+    "sha256": "d737cf26b6d6482e2cddf25cf9ec85ad08344d7964301d24003c55f2c90dfb09"
+  },
+  "runner": {
+    "path": "/tmp/epic01-ai-literal-audit/run_frozen_guardrails.py",
+    "bytes": 9453,
+    "sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+  },
+  "original_driver": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+    "bytes": 3562,
+    "sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679"
+  },
+  "started_utc": "2026-12-03T22:41:26.605809+00:00",
+  "runs": [
+    {
+      "case": "gaps",
+      "failures": [],
+      "before": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+        "gaps",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--out",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+      "inherited_roaddash": "all removed; original driver supplies original case controls",
+      "original_overrides": {
+        "ROADDASH_TRACK": "hills",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps",
+      "owned_session_pgid": 2829777,
+      "original_validator_exit": 0,
+      "wall_seconds_functional_only": 28.010746334912255,
+      "after": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "original_receipt": {
+        "case": "gaps",
+        "completed": true,
+        "exit_code": 0,
+        "errors": false,
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "functional_only": true,
+        "elapsed_seconds": 27.418222427368164,
+        "physical_foot_crossings": 2,
+        "grounded_ticks": 312,
+        "screenshots": 4
+      },
+      "runtime_errors": [],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/receipt.json",
+          "bytes": 311,
+          "sha256": "2641f9d9c278a17e40e4ff8b9afa4b60cd5a51e4a7c49dd64dc5bd2e63f765d3"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/native.txt",
+          "bytes": 899,
+          "sha256": "ab4ee70f4e645d12aa549edd910b8e365e1b7605df793cb44c37024863002401"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-report.json",
+          "bytes": 195,
+          "sha256": "e5c44dcef6234b4f44a214c5fde63e05f5984be72ddf80fdbbad8432605b2c68"
+        }
+      ],
+      "captures": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-00.png",
+          "bytes": 1423378,
+          "sha256": "b0ff34ef09aed543c244a91db5897a63a1b3380ff3c74d530c844d87cb55e4bc",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-01.png",
+          "bytes": 1446337,
+          "sha256": "65fe1bee351ca9b4ce7ab5eb3a44526c7a3b8dc161421a654cfd61c23af4414d",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-02.png",
+          "bytes": 1368747,
+          "sha256": "1b81a3e04186999b6b8f3e5f2dd6072bd67a040dccf08d524cc1973e297f41d8",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-03.png",
+          "bytes": 1415327,
+          "sha256": "4c6a51f41fe3281427c8c0590ba32d38abbee90bce5a0c4b3bed6f6b19e6bc8e",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "gap_report": {
+        "completed": true,
+        "fixed_ticks": 314,
+        "gap_m": 16.0,
+        "grounded_ticks": 312,
+        "max_run_m": 96.0,
+        "physical_foot_crossings": 2,
+        "rescues": 0,
+        "run_count": 29,
+        "screenshots": 4
+      },
+      "passed": true
+    },
+    {
+      "case": "valley-gaps",
+      "failures": [],
+      "before": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+        "valley-gaps",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--out",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+      "inherited_roaddash": "all removed; original driver supplies original case controls",
+      "original_overrides": {
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps",
+      "owned_session_pgid": 2830067,
+      "original_validator_exit": 0,
+      "wall_seconds_functional_only": 13.25645068497397,
+      "after": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "original_receipt": {
+        "case": "valley-gaps",
+        "completed": true,
+        "exit_code": 0,
+        "errors": false,
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "functional_only": true,
+        "elapsed_seconds": 12.79010534286499,
+        "physical_foot_crossings": 2,
+        "grounded_ticks": 315,
+        "screenshots": 4
+      },
+      "runtime_errors": [],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/receipt.json",
+          "bytes": 317,
+          "sha256": "5952f04f740f59d74b5adef761d265f403ca115d1b939fec4bf516354b2690bc"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/native.txt",
+          "bytes": 906,
+          "sha256": "b25ff0a134a377871585334a953ef82bbd939016807a51929ac0b7c3011b0174"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-report.json",
+          "bytes": 194,
+          "sha256": "c37703031a1f31168cb377a46f0160d866b307247fee650bf98d2df42f15a438"
+        }
+      ],
+      "captures": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-00.png",
+          "bytes": 1202847,
+          "sha256": "504931c438bcc6e3077a3dba3b8a927ebc252afea4643a6d7d157259dfbdb264",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-01.png",
+          "bytes": 1221932,
+          "sha256": "a0404da7fcc6cc4715a14f70a392d8d8817c981e1571f4aeeafd14904bff4391",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-02.png",
+          "bytes": 1098092,
+          "sha256": "e38b1ea018eee6477c72bef3c17a1888b553add847a738bca4a6c6fbf5facb8b",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-03.png",
+          "bytes": 1187196,
+          "sha256": "3619b1b9f4c843799ed1f34d905414c445bd93a1fb92a3afbb03b4a09448f797",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "gap_report": {
+        "completed": true,
+        "fixed_ticks": 317,
+        "gap_m": 16.0,
+        "grounded_ticks": 315,
+        "max_run_m": 96.0,
+        "physical_foot_crossings": 2,
+        "rescues": 0,
+        "run_count": 9,
+        "screenshots": 4
+      },
+      "passed": true
+    },
+    {
+      "case": "valley-recovery",
+      "failures": [],
+      "before": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+        "valley-recovery",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--out",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+      "inherited_roaddash": "all removed; original driver supplies original case controls",
+      "original_overrides": {
+        "ROADDASH_TRACK": "valley",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery",
+      "owned_session_pgid": 2830377,
+      "original_validator_exit": 0,
+      "wall_seconds_functional_only": 23.010204922989942,
+      "after": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "original_receipt": {
+        "case": "valley-recovery",
+        "completed": true,
+        "exit_code": 0,
+        "errors": false,
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "functional_only": true,
+        "elapsed_seconds": 22.41175603866577,
+        "fixed_recovery_stages": [
+          true,
+          true,
+          true
+        ],
+        "exceptional_recovery": {
+          "counts_first_and_hill": [
+            0,
+            0
+          ],
+          "extended_hills_fixture": true,
+          "penalties_seconds": [
+            0.0,
+            0.0
+          ],
+          "stationary_seconds": [
+            0.0,
+            0.0
+          ],
+          "unassisted_both": true
+        }
+      },
+      "runtime_errors": [],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/receipt.json",
+          "bytes": 570,
+          "sha256": "ff57eca766f2d43f5ebed9ac0bb0aab290e722707975f5ee94353f09c2555294"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/native.txt",
+          "bytes": 1463,
+          "sha256": "95fa6a0b4bc4b17148f28ce28b35f8c2cfd13585ade6ddc1a60806dc67b94d13"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-recovery/screenshots/smoke-metrics.json",
+          "bytes": 4003,
+          "sha256": "b069b3ac1bb7b816b806c004e3b9e8609677b8d96a447f9273eaee7f531eb8af"
+        }
+      ],
+      "recovery_summary": {
+        "fixed_recovery_stages": [
+          true,
+          true,
+          true
+        ],
+        "exceptional_recovery": {
+          "counts_first_and_hill": [
+            0,
+            0
+          ],
+          "extended_hills_fixture": true,
+          "penalties_seconds": [
+            0.0,
+            0.0
+          ],
+          "stationary_seconds": [
+            0.0,
+            0.0
+          ],
+          "unassisted_both": true
+        },
+        "route": 0,
+        "adapter": {
+          "backend": "Vulkan",
+          "driver": "NVIDIA",
+          "name": "NVIDIA GeForce RTX 3080"
+        },
+        "track": {
+          "closed": false,
+          "collision_triangles": 1202511,
+          "gates": 9,
+          "id": "valley-run-01",
+          "length_m": 6847.3076171875,
+          "race_finish_m": 5847.3076171875,
+          "race_length_m": 5847.3076171875,
+          "race_start_m": 0.0,
+          "render_triangles": 1404221
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "west-current",
+      "failures": [],
+      "before": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+        "west-current",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--out",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+      "inherited_roaddash": "all removed; original driver supplies original case controls",
+      "original_overrides": {
+        "ROADDASH_TRACK": "hills",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_SMOKE_ROUTE": "0",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current",
+      "owned_session_pgid": 2830702,
+      "original_validator_exit": 0,
+      "wall_seconds_functional_only": 47.77216491603758,
+      "after": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "original_receipt": {
+        "case": "west-current",
+        "completed": true,
+        "exit_code": 0,
+        "errors": false,
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "functional_only": true,
+        "elapsed_seconds": 47.20690703392029,
+        "fixed_recovery_stages": [
+          true,
+          true,
+          true
+        ],
+        "exceptional_recovery": {
+          "counts_first_and_hill": [
+            0,
+            0
+          ],
+          "extended_hills_fixture": true,
+          "penalties_seconds": [
+            0.0,
+            0.0
+          ],
+          "stationary_seconds": [
+            0.0,
+            0.0
+          ],
+          "unassisted_both": true
+        }
+      },
+      "runtime_errors": [],
+      "raw_references": [
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/receipt.json",
+          "bytes": 567,
+          "sha256": "b8a75a55c3e512c931e4519f30d700bb83eb65ed940627d5f266490ec3dfeeb0"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/native.txt",
+          "bytes": 1487,
+          "sha256": "1699e22a4d5a8a3b4807af6770d05b1d3b2d2682dcc6f4e535643a6add9dff5d"
+        },
+        {
+          "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/west-current/screenshots/smoke-metrics.json",
+          "bytes": 3913,
+          "sha256": "a0c191d9e89b8135a681730c9e43d50807a3ef4951a4cd2c12a5108d15824a15"
+        }
+      ],
+      "recovery_summary": {
+        "fixed_recovery_stages": [
+          true,
+          true,
+          true
+        ],
+        "exceptional_recovery": {
+          "counts_first_and_hill": [
+            0,
+            0
+          ],
+          "extended_hills_fixture": true,
+          "penalties_seconds": [
+            0.0,
+            0.0
+          ],
+          "stationary_seconds": [
+            0.0,
+            0.0
+          ],
+          "unassisted_both": true
+        },
+        "route": 0,
+        "adapter": {
+          "backend": "Vulkan",
+          "driver": "NVIDIA",
+          "name": "NVIDIA GeForce RTX 3080"
+        },
+        "track": {
+          "closed": false,
+          "collision_triangles": 0,
+          "gates": 12,
+          "id": "hills-01",
+          "length_m": 12500.0,
+          "race_finish_m": 11500.0,
+          "race_length_m": 11500.0,
+          "race_start_m": 0.0,
+          "render_triangles": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "east-current",
+      "failures": [
+        "KeyboardInterrupt:",
+        "invalid_original_evidence:[Errno 2] No such file or directory: '/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/east-current/receipt.json'"
+      ],
+      "before": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/tools/run_guardrail_checks.py",
+        "east-current",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+        "--out",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original"
+      ],
+      "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+      "inherited_roaddash": "all removed; original driver supplies original case controls",
+      "original_overrides": {
+        "ROADDASH_TRACK": "hills",
+        "ROADDASH_VEHICLE": "dynamic",
+        "ROADDASH_SMOKE_ROUTE": "1",
+        "ROADDASH_VERIFY_HILLS_RESCUE": "1",
+        "ROADDASH_DHT": "0",
+        "ROADDASH_UPNP": "0"
+      },
+      "raw_directory": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/east-current",
+      "owned_session_pgid": 2831160,
+      "wall_seconds_functional_only": 7.847831781953573,
+      "after": {
+        "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+        "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+        "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+        "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+      },
+      "passed": false
+    }
+  ],
+  "failures": [],
+  "passed": false,
+  "limits": "Technical guardrail placement/foot traversal and original route/rig functional controls; not human full-course approval, every-gap native bike riding, isolated CPU/GPU/FPS, broad hardware or RFU-RAIL05 completion. Original predicates/outcomes preserved.",
+  "wrapper_signal": 15,
+  "final_fence": {
+    "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+    "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+    "original_driver_sha256": "6349eb60014f303f740ffe93b313469fe3804376e509dada412e20cc25450679",
+    "wrapper_sha256": "748546b4e575acc89775d2ae6923791bd194e49bc690c8cdfcaed2edb2535708"
+  },
+  "finished_utc": "2026-12-03T22:43:29.414697+00:00"
+}

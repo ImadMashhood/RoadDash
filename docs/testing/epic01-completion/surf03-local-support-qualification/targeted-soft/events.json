@@ -1,0 +1,733 @@
+[
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.8907470703125,
+        0.10000000149011612,
+        -8.049947738647461
+      ],
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.8907470703125,
+        0.800000011920929,
+        -8.049947738647461
+      ],
+      "tick": 0
+    }
+  },
+  {
+    "marker": "SURF08_EXISTING_MOTION_HIT",
+    "data": {
+      "from": [
+        316.6708068847656,
+        1.1920928955078125e-07,
+        14.643227577209473
+      ],
+      "from_q": [
+        0.0,
+        -0.02365449070930481,
+        0.0,
+        0.9997201561927795
+      ],
+      "owner": 4294967229,
+      "returned_hit": "ShapeCastHit { time_of_impact: 0.47506547, details: Some(ShapeCastHitDetails { witness1: Vec3(316.61154, 1.403368, 15.942895), witness2: Vec3(0.0042148978, 1.4033681, 1.1200001), normal1: Vec3(0.05074247, 2.910383e-10, -0.9987118), normal2: Vec3(-0.0015285307, 0.0, 0.9999988) }), status: Converged, subshape1: 0, subshape2: 0 }",
+      "target": 4294967224,
+      "to": [
+        316.6532287597656,
+        0.0,
+        15.023807525634766
+      ],
+      "to_q": [
+        0.0,
+        -0.025677114725112915,
+        0.0,
+        0.9996702671051025
+      ]
+    }
+  },
+  {
+    "marker": "SURF08_SOFT_DEFER",
+    "data": {
+      "from": [
+        316.6708068847656,
+        1.1920928955078125e-07,
+        14.643227577209473
+      ],
+      "from_q": [
+        0.0,
+        -0.02365449070930481,
+        0.0,
+        0.9997201561927795
+      ],
+      "owner": 4294967229,
+      "requested": [
+        316.6532287597656,
+        0.0,
+        15.023807525634766
+      ],
+      "requested_q": [
+        0.0,
+        -0.025677112862467766,
+        0.0,
+        0.9996702671051025
+      ],
+      "sdk_q": [
+        0.0,
+        -0.025677114725112915,
+        0.0,
+        0.9996702671051025
+      ],
+      "sdk_target": [
+        316.6532287597656,
+        0.0,
+        15.023807525634766
+      ],
+      "target": 4294967224
+    }
+  },
+  {
+    "marker": "SURF08_EXISTING",
+    "data": {
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "owner": 4294967229,
+      "slot": 0,
+      "tick": 121
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.6532287597656,
+        0.0,
+        15.023807525634766
+      ],
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.6532287597656,
+        0.699999988079071,
+        15.023807525634766
+      ],
+      "tick": 121
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 121,
+      "toi": 0.7000000476837158
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.63470458984375,
+        0.10000000894069672,
+        15.39918327331543
+      ],
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.63470458984375,
+        0.800000011920929,
+        15.39918327331543
+      ],
+      "tick": 122
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 122,
+      "toi": 0.7999999523162842
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.6158752441406,
+        0.18187397718429565,
+        15.777605056762695
+      ],
+      "dynamic": false,
+      "hop_height": 0.08187398314476013,
+      "hop_velocity": 4.912438869476318,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.6158752441406,
+        0.8818739652633667,
+        15.777605056762695
+      ],
+      "tick": 123
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 123,
+      "toi": 0.8818739652633667
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.5969543457031,
+        0.2610229551792145,
+        16.15907859802246
+      ],
+      "dynamic": false,
+      "hop_height": 0.16102296113967896,
+      "hop_velocity": 4.748939037322998,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.5969543457031,
+        0.9610229730606079,
+        16.15907859802246
+      ],
+      "tick": 124
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 124,
+      "toi": 0.9610229730606079
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.5762634277344,
+        0.3374469578266144,
+        16.55159568786621
+      ],
+      "dynamic": false,
+      "hop_height": 0.23744694888591766,
+      "hop_velocity": 4.585439205169678,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.5762634277344,
+        1.0374469757080078,
+        16.55159568786621
+      ],
+      "tick": 125
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 125,
+      "toi": 1.0374469757080078
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.5555114746094,
+        0.4111459255218506,
+        16.939096450805664
+      ],
+      "dynamic": false,
+      "hop_height": 0.31114593148231506,
+      "hop_velocity": 4.421939373016357,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.5555114746094,
+        1.1111459732055664,
+        16.939096450805664
+      ],
+      "tick": 126
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 126,
+      "toi": 1.1111459732055664
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.5345458984375,
+        0.48211991786956787,
+        17.329647064208984
+      ],
+      "dynamic": false,
+      "hop_height": 0.38211992383003235,
+      "hop_velocity": 4.258439540863037,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.5345458984375,
+        1.1821198463439941,
+        17.329647064208984
+      ],
+      "tick": 127
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY_HIT",
+    "data": {
+      "Ground": 4294967228,
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "owner": 4294967229,
+      "tick": 127,
+      "toi": 1.1821198463439941
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.5121154785156,
+        0.5503689050674438,
+        17.731447219848633
+      ],
+      "dynamic": false,
+      "hop_height": 0.4503689408302307,
+      "hop_velocity": 4.094939708709717,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.5121154785156,
+        1.2503688335418701,
+        17.731447219848633
+      ],
+      "tick": 128
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.4894104003906,
+        0.6158929467201233,
+        18.128019332885742
+      ],
+      "dynamic": false,
+      "hop_height": 0.5158929228782654,
+      "hop_velocity": 3.9314396381378174,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.4894104003906,
+        1.3158929347991943,
+        18.128019332885742
+      ],
+      "tick": 129
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.4663391113281,
+        0.6786919236183167,
+        18.52763557434082
+      ],
+      "dynamic": false,
+      "hop_height": 0.5786918997764587,
+      "hop_velocity": 3.767939567565918,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.4663391113281,
+        1.3786919116973877,
+        18.52763557434082
+      ],
+      "tick": 130
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.4420166015625,
+        0.7387658953666687,
+        18.938310623168945
+      ],
+      "dynamic": false,
+      "hop_height": 0.6387658715248108,
+      "hop_velocity": 3.6044394969940186,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.4420166015625,
+        1.4387658834457397,
+        18.938310623168945
+      ],
+      "tick": 131
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.4171447753906,
+        0.7961148619651794,
+        19.34393882751465
+      ],
+      "dynamic": false,
+      "hop_height": 0.6961148381233215,
+      "hop_velocity": 3.440939426422119,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.4171447753906,
+        1.4961148500442505,
+        19.34393882751465
+      ],
+      "tick": 132
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.3919982910156,
+        0.8507388830184937,
+        19.75261116027832
+      ],
+      "dynamic": false,
+      "hop_height": 0.7507388591766357,
+      "hop_velocity": 3.2774393558502197,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.3919982910156,
+        1.55073881149292,
+        19.75261116027832
+      ],
+      "tick": 133
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.36541748046875,
+        0.9026378989219666,
+        20.172338485717773
+      ],
+      "dynamic": false,
+      "hop_height": 0.8026378750801086,
+      "hop_velocity": 3.1139392852783203,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.36541748046875,
+        1.6026378870010376,
+        20.172338485717773
+      ],
+      "tick": 134
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.3384094238281,
+        0.9518119096755981,
+        20.587013244628906
+      ],
+      "dynamic": false,
+      "hop_height": 0.8518118858337402,
+      "hop_velocity": 2.950439214706421,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.3384094238281,
+        1.6518118381500244,
+        20.587013244628906
+      ],
+      "tick": 135
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.31103515625,
+        0.9982609152793884,
+        21.00472640991211
+      ],
+      "dynamic": false,
+      "hop_height": 0.8982608914375305,
+      "hop_velocity": 2.7869391441345215,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.31103515625,
+        1.6982609033584595,
+        21.00472640991211
+      ],
+      "tick": 136
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.2822265625,
+        1.0419849157333374,
+        21.433595657348633
+      ],
+      "dynamic": false,
+      "hop_height": 0.9419848918914795,
+      "hop_velocity": 2.623439073562622,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.2822265625,
+        1.7419848442077637,
+        21.433595657348633
+      ],
+      "tick": 137
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.2528991699219,
+        1.0829838514328003,
+        21.857303619384766
+      ],
+      "dynamic": false,
+      "hop_height": 0.9829838871955872,
+      "hop_velocity": 2.4599390029907227,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.2528991699219,
+        1.7829837799072266,
+        21.857303619384766
+      ],
+      "tick": 138
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.22320556640625,
+        1.1212579011917114,
+        22.2840518951416
+      ],
+      "dynamic": false,
+      "hop_height": 1.0212578773498535,
+      "hop_velocity": 2.2964389324188232,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.22320556640625,
+        1.8212578296661377,
+        22.2840518951416
+      ],
+      "tick": 139
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.1921081542969,
+        1.1568068265914917,
+        22.72185707092285
+      ],
+      "dynamic": false,
+      "hop_height": 1.0568068027496338,
+      "hop_velocity": 2.132938861846924,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.1921081542969,
+        1.856806755065918,
+        22.72185707092285
+      ],
+      "tick": 140
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.1604919433594,
+        1.1896308660507202,
+        23.154586791992188
+      ],
+      "dynamic": false,
+      "hop_height": 1.0896308422088623,
+      "hop_velocity": 1.9694387912750244,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.1604919433594,
+        1.8896307945251465,
+        23.154586791992188
+      ],
+      "tick": 141
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.12841796875,
+        1.2197299003601074,
+        23.590356826782227
+      ],
+      "dynamic": false,
+      "hop_height": 1.1197298765182495,
+      "hop_velocity": 1.805938720703125,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.12841796875,
+        1.9197299480438232,
+        23.590356826782227
+      ],
+      "tick": 142
+    }
+  },
+  {
+    "marker": "SURF08_ORIGINAL_FINAL_RAY",
+    "data": {
+      "active": true,
+      "destination_before": [
+        316.0947265625,
+        1.2471039295196533,
+        24.03717041015625
+      ],
+      "dynamic": false,
+      "hop_height": 1.1471039056777954,
+      "hop_velocity": 1.6424386501312256,
+      "owner": 4294967229,
+      "range": 1.2,
+      "slot": 0,
+      "start": [
+        316.0947265625,
+        1.9471039772033691,
+        24.03717041015625
+      ],
+      "tick": 143
+    }
+  }
+]

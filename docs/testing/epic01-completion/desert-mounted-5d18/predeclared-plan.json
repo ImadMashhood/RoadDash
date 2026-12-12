@@ -1,0 +1,43 @@
+{
+  "prepared_utc": "2026-12-04T10:15:29.656549+00:00",
+  "executed": true,
+  "source_fence": {
+    "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+    "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50"
+  },
+  "runner_sha256": "be9cfc0855ad60b5b1bb7b6a7fb20b82973db5b35160fae63486a647fc467494",
+  "receipt_sha256": "770ae5995981f43e840ffd9c18cb310c4356cf1512e238ccbbbefa99abaf69fa",
+  "cases": [
+    {
+      "index": 8,
+      "stage": "mount-8-route0-9550",
+      "ticks": 480,
+      "shots": [
+        0,
+        480
+      ]
+    },
+    {
+      "index": 9,
+      "stage": "mount-9-route0-10600",
+      "ticks": 480,
+      "shots": [
+        0,
+        480
+      ]
+    },
+    {
+      "index": 10,
+      "stage": "mount-10-route0-11600",
+      "ticks": 480,
+      "shots": [
+        0,
+        480
+      ]
+    }
+  ],
+  "whole_oval_recurrence": false,
+  "full_plan": false,
+  "requirement_closure": false,
+  "performance_or_human_approval": false
+}

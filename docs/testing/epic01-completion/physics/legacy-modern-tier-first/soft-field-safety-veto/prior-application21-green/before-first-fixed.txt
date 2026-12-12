@@ -1,0 +1,8 @@
+
+running 1 test
+test biomechanics::tests::private_soft_field_selector_preserves_before_first_fixed_physical_inputs ... PRIVATE_PRE_FIXED_INPUTS anatomy=true parts=16 exact=true fixed_elapsed_ns=0
+PRIVATE_PRE_FIXED_INPUTS anatomy=false parts=11 exact=true fixed_elapsed_ns=0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 651 filtered out; finished in 0.02s
+

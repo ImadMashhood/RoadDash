@@ -1,0 +1,111 @@
+{
+  "key": "strict-queue",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/endpoint-road-dash",
+    "--smoke-test"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue",
+  "process_returncode": 1,
+  "timed_out": false,
+  "wall_seconds": 62.59395876299823,
+  "binary_sha256": "d42ec2501bce808fd139faee48fa5cdc15f3d697d931f180623a52a48b0bb587",
+  "source_manifest_sha256": "4c3d4e6caffa8a65c300db90425f3ec1cee7d85298de49d504df3c4e4e40a3fe",
+  "native_log_sha256": "919744e50135a50c799bf291fa382f39972f625b75e9d251c03e6bba4bfbec32",
+  "raw_folder": "output/testing/epic01-completion/epic01-endpoint89-strict-queue",
+  "runtime_errors": [],
+  "reports": {
+    "native-acceptance.json": {
+      "path": "strict-queue-native-acceptance.json",
+      "sha256": "746a6ca5dd03f32cf991bc3e6aae639bcd633900a5c3a4f960d3a12ff988427c"
+    }
+  },
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_NATIVE_ACCEPTANCE": "escape-retry",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/performance"
+  },
+  "effective_child_overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_NATIVE_ACCEPTANCE": "escape-retry",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-endpoint89-strict-queue/performance"
+  },
+  "terminal_failure_capture": false,
+  "foreign_blocker_geometry_lines": [],
+  "native_exit_is_not_semantic_acceptance": true,
+  "performance_claim": false,
+  "last_riders": [
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -1.4352712631225586,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 46.99270248413086
+      },
+      "progress": 5010.5224609375,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": false,
+      "speed": 43.66343688964844,
+      "throttle": 1.0,
+      "tick": 2280
+    },
+    {
+      "brake": 1.0,
+      "escape": true,
+      "health": 100.0,
+      "id": 14,
+      "lane": 1.5496206283569336,
+      "plan": {
+        "avoiding": false,
+        "lane": 1.3600000143051147,
+        "speed": 44.372764587402344
+      },
+      "progress": 4376.11181640625,
+      "recovery": "Riding",
+      "released": true,
+      "reverse": true,
+      "speed": 2.430452585220337,
+      "throttle": 0.0,
+      "tick": 2280
+    }
+  ],
+  "strict_flags": {
+    "passed": false,
+    "sealed_safe": true,
+    "unavailable_escape_seen": false,
+    "released_by_cruise_request": true,
+    "progress_ok": false,
+    "trucks_moved_under_actual_traffic_drive": true,
+    "invalid_rider": true,
+    "physical_overlap_ticks": 16,
+    "active_contact_ticks": 89
+  },
+  "passed": false,
+  "semantic_failures": [
+    "process_exit_1",
+    "false_or_missing_passed",
+    "false_or_missing_unavailable_escape_seen",
+    "false_or_missing_progress_ok",
+    "invalid_rider",
+    "nonzero_or_missing_shape_overlap",
+    "nonzero_or_missing_active_contact"
+  ]
+}

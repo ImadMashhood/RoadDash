@@ -1,0 +1,15 @@
+
+running 1 test
+
+thread 'actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources' (1953711) panicked at src/actors.rs:301:13:
+real recovery did not complete: rig=true, stages=[true, false, false, false], final=Falling
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources ... FAILED
+
+failures:
+
+failures:
+    actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 2.38s
+

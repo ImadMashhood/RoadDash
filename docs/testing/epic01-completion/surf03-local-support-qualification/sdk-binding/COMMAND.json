@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2024",
+    "--test",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding.rs",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding-test",
+    "--extern",
+    "bevy=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy-26af30ae1299b88e.rlib",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy_rapier3d-d02c1ba525d8c1b9.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-af1e9967499d6cf3.rlib"
+  ],
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "RUSTFLAGS": null,
+  "CARGO_ENCODED_RUSTFLAGS": null
+}

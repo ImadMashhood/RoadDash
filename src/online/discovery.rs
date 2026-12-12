@@ -281,35 +281,62 @@ mod tests {
             mainline::Dht::builder()
                 .bootstrap(&network.bootstrap)
                 .bind_address(Ipv4Addr::LOCALHOST)
-                .request_timeout(Duration::from_millis(250))
+                // Match the production worker's existing 2 s per-request policy.
+                // Keep the shared outer 8 s deadline and exact endpoint assertion.
+                .request_timeout(mainline::DEFAULT_REQUEST_TIMEOUT)
                 .build()
                 .unwrap()
         };
         let host = make_node();
         let guest = make_node();
         let cancel = AtomicBool::new(false);
-        let deadline = Instant::now() + Duration::from_secs(8);
+        let started = Instant::now();
+        let deadline = started + Duration::from_secs(8);
         let announced = bounded(
             host.as_async().announce_peer(NAMESPACE.into(), Some(47654)),
             deadline,
             &cancel,
         );
-        assert!(matches!(announced, Some(Ok(_))), "{announced:?}");
+        let announce_elapsed = started.elapsed();
+        assert!(
+            matches!(announced, Some(Ok(_))),
+            "{announced:?}; announce_elapsed={announce_elapsed:?}; remaining_budget={:?}",
+            deadline.saturating_duration_since(Instant::now())
+        );
+        let guest_budget_at_start = deadline.saturating_duration_since(Instant::now());
         let dht = guest.as_async();
         let mut peers = dht.get_peers(NAMESPACE.into());
         let mut found = false;
-        while let Some(Some(batch)) = bounded(peers.next(), deadline, &cancel) {
-            if batch
-                .iter()
-                .any(|peer| peer.port() == 47654 && peer.ip().is_loopback())
-            {
-                found = true;
-                break;
+        let mut batches = 0usize;
+        let mut peer_count = 0usize;
+        let mut first_batch_elapsed = None;
+        let stop_reason = loop {
+            match bounded(peers.next(), deadline, &cancel) {
+                Some(Some(batch)) => {
+                    batches += 1;
+                    peer_count += batch.len();
+                    first_batch_elapsed.get_or_insert_with(|| started.elapsed());
+                    if batch
+                        .iter()
+                        .any(|peer| peer.port() == 47654 && peer.ip().is_loopback())
+                    {
+                        found = true;
+                        break "matching_endpoint";
+                    }
+                }
+                Some(None) => break "dht_stream_ended",
+                None => break "outer_absolute_deadline_or_cancel",
             }
-        }
+        };
+        // Emit diagnostics afterward, without extra DHT requests or retries.
+        eprintln!(
+            "isolated_dht diagnostic: announce_elapsed={announce_elapsed:?}; guest_budget_at_start={guest_budget_at_start:?}; batches={batches}; peer_count={peer_count}; first_batch_elapsed={first_batch_elapsed:?}; stop_reason={stop_reason}; total={:?}; cancelled={}",
+            started.elapsed(),
+            cancel.load(Ordering::Relaxed)
+        );
         assert!(
             found,
-            "game endpoint missing from isolated discovery network"
+            "game endpoint missing from isolated discovery network; announce_elapsed={announce_elapsed:?}; guest_budget_at_start={guest_budget_at_start:?}; batches={batches}; peer_count={peer_count}; stop_reason={stop_reason}"
         );
     }
 }

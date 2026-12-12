@@ -1,0 +1,32 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.65619789698394,
+    "log": "docs/testing/epic01-completion/logs/passive-queue-fmt.txt",
+    "utc": "2026-12-03T06:58:44.102488+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 101,
+    "seconds": 11.368965647998266,
+    "log": "docs/testing/epic01-completion/logs/passive-queue-clippy.txt",
+    "utc": "2026-12-03T06:58:55.471896+00:00"
+  }
+]

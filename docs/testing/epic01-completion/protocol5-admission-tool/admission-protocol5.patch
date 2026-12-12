@@ -1,0 +1,34 @@
+--- a/tools/test_online_admission.py
++++ b/tools/test_online_admission.py
+@@ -3,7 +3,8 @@
+ import argparse, hashlib, json, os, select, socket, struct, subprocess, time, zlib
+ from pathlib import Path
+ 
+-PROTOCOL = 4
++PROTOCOL = 5
++LEGACY_PROTOCOL = 4
+ 
+ class Peer:
+     def __init__(self, endpoint):
+@@ -75,7 +76,9 @@
+             peer = Peer(endpoint); peers.append(peer)
+             peer.send({'Hello': {'protocol':protocol, 'name':'Admission fixture', 'secret':secret}})
+             return peer
+-        for name, secret, protocol in [('wrong-secret','A'*26,PROTOCOL),('old-protocol',code[10:],PROTOCOL-1)]:
++        for name, secret, protocol in [('wrong-secret','A'*26,PROTOCOL),
++                ('old-protocol',code[10:],LEGACY_PROTOCOL),
++                ('future-protocol',code[10:],PROTOCOL+1)]:
+             peer = connect(secret, protocol); replies=[]; deadline=time.monotonic()+2
+             while not peer.closed and time.monotonic()<deadline:
+                 replies += peer.poll(); time.sleep(.01)
+@@ -153,7 +156,9 @@
+             observer.poll(); time.sleep(.01)
+         assert observer.closed, 'Host disconnect left transport alive'
+         events.append('host termination closes remaining guest')
+-        receipt={'passed':True,'events':events,'countdown_to_first_snapshot_seconds':first,
++        receipt={'passed':True,'protocol':PROTOCOL,
++            'legacy_protocol_rejected':LEGACY_PROTOCOL,'future_protocol_rejected':PROTOCOL+1,
++            'events':events,'countdown_to_first_snapshot_seconds':first,
+             'late_slot':late_slot,'bot_progress_before_takeover':late_before['progress'],
+             'human_progress_after_takeover':late_after['progress'],
+             'bot_pose_before_takeover':late_before['pose'], 'human_pose_after_takeover':late_after['pose'],

@@ -1,0 +1,17 @@
+{
+  "status": "PRIVATE_C6_FROZEN_BEFORE_COMPILE",
+  "source_pins": {
+    "src/game/driving.rs": "56631a8ec51ffea95253731529c2a18abd1136ce01093b1e015b5cea2a882dc0",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "dcc41ff20877bb45e189de8c5bb8babb16b9b0285e9fa4ed04a4fd8523ed8be6",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "test_bytes_unchanged": true,
+  "17sample_radius8": true,
+  "no_query_epsilon_or_shape_change": true,
+  "instrumentation": "cfgtest optin JSON perGroundreference reports actual predicate/broad/narrow counts, no decisions/queries added by observer",
+  "no_main_native_promotion": true,
+  "qualified_current_cast_representation_failure": "pendingBlocked; ordinary hop/contact ownership first",
+  "preparation_repairs": "initial exacttext replacement assertion failed before any sourcewrite; refined formatting anchor only"
+}

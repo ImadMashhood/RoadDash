@@ -1,0 +1,13 @@
+{
+  "reason": "shared relative-workspace fingerprint reused B rawartifact without D API; failed compile preserved",
+  "target": "owned private common-min-target ONLY",
+  "cleaned_packages": [
+    "rapier3d",
+    "bevy_rapier3d",
+    "road-dash"
+  ],
+  "all_touched_source_content_hashes_unchanged": true,
+  "touched_files": 613,
+  "cpal_B_shared_source_not_touched": true,
+  "frozen_B_C_binaries_preserved": true
+}

@@ -1,0 +1,257 @@
+{
+  "recorded_utc": "2026-12-03T20:04:41.573334+00:00",
+  "base_head": "2e94cea3a8fcf1445bead63274cae0ecae76fcd6",
+  "scope": "ADR259 / RFU-MOUNT-01 exact rendered-foot source integration; no checklist closure",
+  "main_source_snapshot": [
+    {
+      "path": "crates/rr_core/src/foot_support.rs",
+      "bytes": 12779,
+      "sha256": "83090ac644724667263120924f7379f11777721fee6daa76e6bcc3fa2daf4988"
+    },
+    {
+      "path": "crates/rr_core/src/lib.rs",
+      "bytes": 9773,
+      "sha256": "1eb0730b63817c33e6b0ceeb8e0058c1924890c8ea8499f65a1c3b365bafd024"
+    },
+    {
+      "path": "src/world_gen/hills/mounted.rs",
+      "bytes": 32656,
+      "sha256": "b3c19bb60c439acd71d2ca8136ab5511afa5527110fa6000c111e438388f0342"
+    },
+    {
+      "path": "src/world_gen/hills/mounted_support.rs",
+      "bytes": 32591,
+      "sha256": "409ca03dd8a87cf080ea68e984cd9cb1c930238d95bbcf625279f426c9acf8ab"
+    },
+    {
+      "path": "src/world_gen/hills/geometry.rs",
+      "bytes": 31127,
+      "sha256": "0fcccc5f9b84d8d2b7ec095304850058eb0c2937e8e6c9b4a80ac361f456f9f4"
+    },
+    {
+      "path": "src/world_gen/hills/mod.rs",
+      "bytes": 4574,
+      "sha256": "de7f933c566b927688b7c3fd224ebe8c6a3b860952079729896e37efd7386f2c"
+    },
+    {
+      "path": "src/runtime.rs",
+      "bytes": 21274,
+      "sha256": "fc7f57bb5c576fae6c3da58f8841a2077ca379dd1328d7a3374f758a91d1d646"
+    }
+  ],
+  "raw_artifacts": [
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact.rs",
+      "bytes": 22458,
+      "sha256": "fc94260389c6f7921e32047d50fb946c018f3fda824037b0021c64aacd8b5c76"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-compiler-05.txt",
+      "bytes": 5068,
+      "sha256": "4ee2941e4311d7b261f85825749a714131df9b5b44a44a085e7c3903d04654fc"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-full-patrol-comparison.json",
+      "bytes": 10410,
+      "sha256": "ddb9ff35f5ffdfb113a25dd5f3ec647b969ab11de25e83b65f3602314898771b"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-full-patrol-execution.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/full-patrol-support-index.json",
+      "bytes": 257361,
+      "sha256": "c46b4d9273e77b36c50d483bf148c139b1615032d376aaba2c20336baabf9afd"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/full-patrol-triangle-hashes.json",
+      "bytes": 100331,
+      "sha256": "633820f1e969e93679b6ce71df6f22656d4525dfa1f4a51e142266ae9d99cfaa"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/initial-factory-leaves.json",
+      "bytes": 36462,
+      "sha256": "0d9e1ac760ffe2d388ee6a654076872e0f1d3ea38f8609cd1468a3b5502c0dbe"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/cycle-factory-leaves-v3.json",
+      "bytes": 9760,
+      "sha256": "16ea55ef4d8544ec9b527f5ea350776e3826ecef51b4bf3a234a679cb82bbf47"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/candidate.rs",
+      "bytes": 12029,
+      "sha256": "8e0c1bba640610f8902bfbe0d863213d6e2bec4ed111dc22ab84c725e89d6288"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/candidate-comparison.json",
+      "bytes": 8888,
+      "sha256": "dade4ab4ff4fd346bd6662f459e29705602fe312c2c67f8026e0ee25a8c65455"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/actual-foot-ground-fixture.json",
+      "bytes": 644,
+      "sha256": "f847b3e37f60faf8416729d7d2669b9c5e48938a4abad2486260286efdb1ebe3"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/check-support-main-scope.rs",
+      "bytes": 3749,
+      "sha256": "8bcf227ecac182e8d94bc7fddd88a2184bcc2ff5e104b0f712b08d6458d4316d"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/support-main-scope-compiler.txt",
+      "bytes": 2640,
+      "sha256": "2c49d3f314b5e4fbc70499cc6a6e75edf4a031314a4b6209a36238fa754fb00d"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/support-main-scope-tests.txt",
+      "bytes": 1289,
+      "sha256": "238c25bec3d7a0ccad7a80777910dc08fcea29150d62823098d968d198513866"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/support-tests-02.txt",
+      "bytes": 1184,
+      "sha256": "1f2d0301be1d30153eff02daed1bd38fd420487815b448a934397d45e4bdae48"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/mounted-support-integration.patch",
+      "bytes": 61222,
+      "sha256": "46b4b4157c82cf0fb876bda42222a6a838669fecba0b3828af1d3ad468183d18"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/integration-pins.json",
+      "bytes": 1888,
+      "sha256": "8acb530c7ee9d67efa9cfbec89247bbacaf732dbe12036cb201f5218c8ad5f46"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/HANDOFF.json",
+      "bytes": 990,
+      "sha256": "b2c9509e4bb5b72b420f1ce537af882f516e01b56ab083ed0627bf5f5c6aafe1"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/REVIEW.md",
+      "bytes": 8409,
+      "sha256": "8c64e0e9e1d3a3662ff2f2a991c5610668352a32eda2f5e2d87239420c505513"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/CANDIDATES.md",
+      "bytes": 8104,
+      "sha256": "81e1f941e8562a1ae373243ecf2a4c8ba8a2ca7a87133e36a44fe8d625ba51b5"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/INTEGRATION_REVIEW.md",
+      "bytes": 4910,
+      "sha256": "db69888b7693508079a127528000c8825d1dd35363515cbcb1a7b0afd71c20c9"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-v1.rs",
+      "bytes": 19324,
+      "sha256": "4dbc50bad3109fd6c5b989e431735c29d608e57b91b66a3b68cafa184fe05a4f"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-v2.rs",
+      "bytes": 19442,
+      "sha256": "59e7cc8acb5843482cdd4c9b54c2a673641268125c6f1a214d78a5bd725eb7ae"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-comparison-v1.json",
+      "bytes": 8386,
+      "sha256": "329aa9e9b81b65919b062f51204f363fc4a70fa9c0204dd5367f23fd0aacdb75"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-comparison-v2.json",
+      "bytes": 8380,
+      "sha256": "8504f7d7857ef205cb14f90223d5132f893ca0390386c866e46f812bcd6c0856"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-comparison-v3.json",
+      "bytes": 8371,
+      "sha256": "34a74a8ce8e810e5ec4db41985df9e6998daae85c8a611807c9b698f9a59e3d2"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/exact-comparison-v4.json",
+      "bytes": 10393,
+      "sha256": "2b7819092c3f4448ae7e1029cf3df6966a707dd609c807125c95e9b14a418461"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/compiler-01.txt",
+      "bytes": 10506,
+      "sha256": "040d63e8eb34fe3c6e383cba4eaae09210c482b781b62ec22a050a1a6f54d20c"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/compiler-02.txt",
+      "bytes": 2178,
+      "sha256": "0d02601d365cde361306cb57718a9bf9eb6cb5612ca0637c12baccffddf69339"
+    },
+    {
+      "path": "output/testing/mount-leaf-diagnosis/provenance.json",
+      "bytes": 5831,
+      "sha256": "6e91b3c1d3cc67b89ae309526c343eda1db3a28bfbedb9abad70ae9ede1f2b3c"
+    }
+  ],
+  "curated_copies": [
+    {
+      "path": "docs/testing/epic01-completion/mounted-ground-support/comparison.json",
+      "bytes": 10410,
+      "sha256": "ddb9ff35f5ffdfb113a25dd5f3ec647b969ab11de25e83b65f3602314898771b"
+    },
+    {
+      "path": "docs/testing/epic01-completion/mounted-ground-support/private-tests.txt",
+      "bytes": 1289,
+      "sha256": "238c25bec3d7a0ccad7a80777910dc08fcea29150d62823098d968d198513866"
+    }
+  ],
+  "private_checks": {
+    "existing_rlib_support_harness": "13 passed; 0 failed;0 ignored;0.16s; tests use actual original factory foot mesh +proposed purebind shim, not full production App",
+    "core_kernel": "7 of those13 tests; source/data arithmetic, not formal floating-point certificate",
+    "full_patrol_sample_configs": 16511,
+    "sample_duration_seconds_per_actor": 25,
+    "actors": 11,
+    "retained_source_triangles": 603,
+    "old_private_bucket_cells": 1091,
+    "old_private_bucket_scope": "pre-main-fix whole retained-triangle AABBs; NOT domain-clipped cell count",
+    "sample_loop_allocations": 0,
+    "sample_loop_reallocations": 0
+  },
+  "integration_checks": {
+    "strict_clippy": "root reported PASS; initial4 style issues corrected byroot; no whole-build type error reported atthatstage",
+    "workspace_tests_build": "NOT GREEN: root reported in-flight production verifier gait fixture failure (parent-affine assertions pass; leaf_pose rejects f32 affine decomposition scale roundoff). Final raw failure receipt pending root completion; root owns correction.",
+    "native_new_grounding": "UNRUN/pending root; prior originalquery/native smokes are not acceptance ofnewgrounding"
+  },
+  "limits": [
+    "25s completes3crossing movementcycles, not all scenic oval/gait recurrences",
+    "analytical pathbounds coverallposition/gait phases; discrete16511configs are notcontinuoussinusoid/contact proof",
+    "global35mm padding allowance is invalid onspatially different support; no automatic hoof exception is in thegrounding patch",
+    "query counts/allocation counts do notestablishFPS, hardwarebudget, art or human approval",
+    "source snapshots are exact recording-time hashes; further rootstyle fixes require anewsource attestation",
+    "Changed<Track> mismatch skips the flagged tick; persistent in-process invalidation is not established. Current supported course selection starts a new process."
+  ],
+  "original_private_linked_artifact_pins": {
+    "target/debug/deps/libroad_dash-14bf34b0229259cd.rlib": {
+      "sha256": "85d06e88f32c331e8b528dae688026c7e5d17306153dffa8c576daa8e9b39681",
+      "bytes": 1396397038
+    },
+    "target/debug/deps/libbevy-f96d20ef563d079d.rlib": {
+      "sha256": "850da973404165f0b85dc3f149d79a9e5de98ed4013710a2635d5da75fd26900",
+      "bytes": 44174
+    },
+    "target/debug/deps/libbevy_rapier3d-3d30c6d871f840b7.rlib": {
+      "sha256": "f04790c296bb1d2036a99e9d8b85041ebc1121978b9cf9186154547bb75351ff",
+      "bytes": 181949518
+    },
+    "target/debug/deps/libserde_json-af1e9967499d6cf3.rlib": {
+      "sha256": "31dbd9b16ab2cd260136bf0929aa0882554d70f7d9e6d297a1e5dde0ee2e9294",
+      "bytes": 5962098
+    }
+  },
+  "original_private_linked_artifact_pin_source": "output/testing/mount-leaf-diagnosis/provenance.json; recorded during private CPU work, not reattested against targets being rebuilt byroot",
+  "track_fault_latch_followup": {
+    "path": "src/world_gen/hills/mounted.rs",
+    "sha256": "57b8733870dd672c00467bd663d04524b7df63da66b7401b0b2ef16665d5d0aa",
+    "regression": "changed_track_mismatch_stays_latched_after_change_flag_clears",
+    "verification": "source added/formatted; UNRUN, no Cargo during this edit; root owns retry",
+    "effect": "one bounded mismatch error; persistent system-local invalidation blocks later root/horse-limb updates; no new live-reload path"
+  }
+}

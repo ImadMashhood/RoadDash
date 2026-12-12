@@ -1,0 +1,57 @@
+--- tested1353/city_slice.rs
++++ authorized-main/city_slice.rs
+@@ -1091,16 +1091,52 @@
+             let v: f32 = serde_json::from_value(value.clone()).unwrap();
+             v.to_bits()
+         };
++        // Frozen Linux backend quaternions remain measurement evidence; affine
++        // decomposition is not bit-identical across targets. Check exact source
++        // headings and the actual same-platform conversion, without an epsilon.
++        let authored = Track::metropolis().unwrap();
++        let authored = &authored.metropolis.as_ref().unwrap().street_props;
++        let backend_rotation = |heading| {
++            GlobalTransform::from(Transform::from_rotation(Quat::from_rotation_y(heading)))
++                .compute_transform()
++                .rotation
++                .to_array()
++                .map(f32::to_bits)
++        };
+         let mut added = 0;
+         let mut retained_source = 0;
+         let mut repaired = 0;
+         for (actual, old) in records.iter().zip(baseline) {
+             assert_eq!(actual["id"], old[0], "all206 original identities/order");
+             assert_eq!(actual["model"]["id"], old[1], "unchanged model choice");
++            let id = actual["id"].as_str().unwrap();
++            let source_id = id.strip_prefix("hills-city-curb-").map_or(id, |index| {
++                // Additions inherit their original source anchor's heading.
++                baseline[index.parse::<usize>().unwrap()][0]
++                    .as_str()
++                    .unwrap()
++            });
++            let heading = authored.iter().find(|p| p.id == source_id).unwrap().heading;
++            let spec = content.street_props.iter().find(|p| p.id == id).unwrap();
++            assert_eq!(
++                spec.heading.to_bits(),
++                heading.to_bits(),
++                "exact original authored heading"
++            );
++            let original = &app
++                .world()
++                .get::<crate::destruction::Breakable>(entities[id])
++                .unwrap()
++                .original;
++            assert_eq!(
++                original.rotation.to_array().map(f32::to_bits),
++                Quat::from_rotation_y(heading).to_array().map(f32::to_bits),
++                "factory preserves authored rotation before affine decomposition"
++            );
+             assert_eq!(
+                 bits4(&actual["backend_pose"]["rotation"]),
+-                bits4(&old[3]),
+-                "unchanged heading/physical rotation"
++                backend_rotation(heading),
++                "exact same-platform physical rotation"
+             );
+             assert_eq!(
+                 bits3(&actual["fitted_local_pose"]["position"]),

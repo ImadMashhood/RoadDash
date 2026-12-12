@@ -1,0 +1,81 @@
+   Compiling rapier3d v0.36.1 (/tmp/rr-legacy-heap-unit)
+warning: unused variable: `co1`
+   --> src/dynamics/ccd/legacy_heap.rs:242:25
+    |
+242 |                     let co1 = &colliders[*ch1];
+    |                         ^^^ help: if this is intentional, prefix it with an underscore: `_co1`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `0` is never read
+  --> src/dynamics/ccd/legacy_heap.rs:18:25
+   |
+18 |     ImpactsAfterEndTime(Real),
+   |     ------------------- ^^^^
+   |     |
+   |     field in this variant
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+   |
+18 -     ImpactsAfterEndTime(Real),
+18 +     ImpactsAfterEndTime(()),
+   |
+
+warning: missing documentation for a variant
+    --> src/dynamics/rigid_body_components.rs:1078:5
+     |
+1078 |     Modern,
+     |     ^^^^^^
+     |
+note: the lint level is defined here
+    --> src/lib.rs:15:9
+     |
+  15 | #![warn(missing_docs)]
+     |         ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+    --> src/dynamics/rigid_body_components.rs:1079:5
+     |
+1079 |     LegacyScene,
+     |     ^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> src/dynamics/rigid_body_components.rs:1100:5
+     |
+1100 |     pub compatibility: CcdCompatibility,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> src/dynamics/rigid_body.rs:608:5
+    |
+608 |     pub fn ccd_compatibility(&self) -> CcdCompatibility {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> src/dynamics/rigid_body.rs:612:5
+    |
+612 |     pub fn is_ccd_enabled(&self) -> bool {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+    --> src/dynamics/rigid_body.rs:1673:5
+     |
+1673 |     pub ccd_compatibility: CcdCompatibility,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+    --> src/dynamics/rigid_body.rs:2092:5
+     |
+2092 |     pub fn ccd_enabled(mut self, enabled: bool) -> Self {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `rapier3d` (lib test) generated 9 warnings (run `cargo fix --lib -p rapier3d --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.94s
+     Running unittests src/lib.rs (output/testing/epic01-common-min-target/debug/deps/rapier3d-4b02aa561c0a47d7)
+
+running 1 test
+test dynamics::ccd::sweeps::legacy_heap_compatibility_probe::rotating_box_midstep_floor_hit_survives_legacy_nonlinear_pair_and_clamp ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.00s
+

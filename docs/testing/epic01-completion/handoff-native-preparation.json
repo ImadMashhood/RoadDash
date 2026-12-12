@@ -1,0 +1,43 @@
+{
+  "preparation_only": true,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/handoff-road-dash",
+  "binary_sha256": "87488621925d0931e4a53ab0212b871a6b7a64f6cb6a323c876e62d7ca9fc7d7",
+  "source_manifest_sha256": "660ee8dbb9482720c35adc1aebc2ee80618500f9e6d1e5d8db7d2d2ebc5d918c",
+  "source_file_count": 740,
+  "plan": [
+    {
+      "key": "strict-queue",
+      "track": "hills",
+      "quality": "high production default",
+      "flags": [
+        "--smoke-test"
+      ],
+      "timeout_seconds": 900,
+      "fixed_tick_boundary": 2280,
+      "native_acceptance": "escape-retry"
+    },
+    {
+      "key": "city-recovery-medium",
+      "track": "city",
+      "quality": "medium",
+      "case": "recovery",
+      "timeout_seconds": 1250,
+      "child_native_timeout_seconds": 1200,
+      "native_render_frame_bound": 6000,
+      "required_remounts": 2
+    },
+    {
+      "key": "hills-route0-ordinary",
+      "track": "hills",
+      "quality": "high production default",
+      "case": "race",
+      "route": 0,
+      "frames": 36000,
+      "timeout_seconds": 1850,
+      "child_native_timeout_seconds": 1800,
+      "timing_required": false,
+      "synthetic_segment": false
+    }
+  ],
+  "execution_requires": "--execute --expected-source-sha256 660ee8dbb9482720c35adc1aebc2ee80618500f9e6d1e5d8db7d2d2ebc5d918c"
+}

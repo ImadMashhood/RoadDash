@@ -1,0 +1,32 @@
+{
+  "scope": "ONE reason-only C4diagnostic NOTacceptedrerun",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate04-reason-private/reason04-binary",
+    "--exact",
+    "vehicle::tests::surf03_stage_a_assisted_same_10740",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "seconds": 24.325082063674927,
+  "binary_stable": true,
+  "events": 252,
+  "calls": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "original_receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+  "diagnostic_receipt_sha256": "c7c057a99691e3a458ab1d3e6e4320d787fb8f9e77cb7baf4c0b286d8121c127",
+  "whole_receipt_byte_equal": true,
+  "log_sha256": "30e2d42c94ef3df02419e191c083e6828b47b1d2f21f9f118da4b7aae02d05e0"
+}

@@ -1,0 +1,36 @@
+{
+  "original_native_failure": "human-hit60-default-human-contact-native.json",
+  "original_native_source_commit": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "original_native_preserved": true,
+  "diagnostic_scope": "src/verification/actor_contacts.rs only; no native rerun or support-admission/geometry/policy change",
+  "compile_only": {
+    "log": "preflight-diagnostic-compile-only.txt",
+    "matching_tests": 0,
+    "accepted_as_test_proof": false
+  },
+  "synchronized_control": {
+    "log": "preflight-synchronized-scene-control.txt",
+    "matching_tests": 1,
+    "passed": 1
+  },
+  "readiness_red_green": {
+    "log": "preflight-readiness-red-green.txt",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "verification::actor_contacts::tests::actual_hills_1200_authored_projection_preflight_supports_production_dynamic_bike",
+      "--",
+      "--exact",
+      "--nocapture"
+    ],
+    "matching_tests": 1,
+    "passed": 1,
+    "cold_garage_expected_rejection": "unsupported authored footprint sample 0/-0.36/-1.05",
+    "cold_diagnostics": "preflight-cold-garage-diagnostics.json",
+    "normal_countdown_collision_only_control": "same geometry/path/ray accepts after actual begin_drive_step enables backend stepping"
+  },
+  "finding": "Actual registered Ground colliders do not imply a query-ready broad phase in fresh Garage startup. All diagnostic rays miss in that phase; the identical 1.35m preflight passes once a normal active query-producing step occurs. Round-trip projection is exact in this reproduction.",
+  "limits": "Focused headless actual-Hills/CitySlice collision geometry with production Dynamic bike factory. The startup contrast is reproduced; no native repair is claimed. Longer/unfiltered probes only diagnose and never admit a failed pose. CollisionOnly freezes query controls in tests; production physics values remain unchanged."
+}

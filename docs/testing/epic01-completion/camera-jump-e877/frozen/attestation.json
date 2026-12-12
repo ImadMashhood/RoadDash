@@ -1,0 +1,80 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/road-dash",
+  "binary_sha256": "a412f72adb05fb16147cb9ecda38ee84ea71fc943b16ff36748239f9fde86a80",
+  "binary_bytes": 265581008,
+  "binary_mtime_ns": 1796383281906686562,
+  "original_base_f6_unchanged": true,
+  "diagnostic_source_manifest_sha256": "e8771decef3e77fee8a2d846607f5051f6f899045b5b5e3eaff2ef85cdaae9ff",
+  "logical_full_compile_file_count": 1214,
+  "actual_ROOT_fork_paths_attested": 832,
+  "source_recipe": "originalf6/e07compileinputs +diagnosticcase +buildmanifest absolutepath-only relocation to byte-identicalROOTforks with28approvedpackageextras",
+  "source_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/source-receipt.json",
+  "source_receipt_sha256": "0f78855d41c772408be77543883330f6aa75533fb88e00304eb96da2ad49d0d2",
+  "checks_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/checks.json",
+  "checks_receipt_sha256": "d6a1caf6bda4f6eebb96c6a2218dbea23f2390d7febad26d40e18fcfabf7ceec",
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/frozen/full1214-source.tar.gz",
+  "source_archive_sha256": "acbb41534cee592272c6b57ba33ba3c285b6a2d9dd78d25206b8a1d6bb39d654",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/imad/.cache/roaddash-camera-tmp",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null
+  },
+  "features": {
+    "default": [
+      "offline",
+      "devtools",
+      "parallel_physics",
+      "netplay"
+    ],
+    "offline": [],
+    "netplay": [
+      "dep:mainline",
+      "dep:igd-next",
+      "dep:futures-lite",
+      "dep:getrandom",
+      "dep:flate2",
+      "dep:cpal"
+    ],
+    "devtools": [],
+    "parallel_physics": [
+      "bevy_rapier3d/parallel"
+    ],
+    "debug_physics": [
+      "bevy_rapier3d/debug-render-3d"
+    ],
+    "hanabi-experiment": [
+      "dep:bevy_hanabi"
+    ]
+  },
+  "profiles": {
+    "dev": {
+      "opt-level": 1,
+      "package": {
+        "*": {
+          "opt-level": 3
+        }
+      }
+    }
+  },
+  "checks": "fmt,lockedbincheck,strictworkspacealltargetsClippy,7camera controls,13models controls,releasebin allPASS; actualsources/forks unchangedbeforeaftereach",
+  "native_status": "UNRUN; separateGPUgrantrequired",
+  "original_jump_no_crash_gate": "UNCHANGED15s/480; diagnosticcollectiondoesnotrelabeloriginalfailure",
+  "physical_hardware_human_or_perf_claim": false,
+  "extra_assets_scope": "old immutable e07/b48 art/assets linked from independentcheckout; no assets edited",
+  "runner": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump-diagnostic-candidate-attempt02/run_jump120.py",
+  "runner_sha256": "fd302c5185129c7533a8e5e6cffa0e666f9be157bb70af5cf096f990a0f32a3d",
+  "created_unix": 1796383348.7761283,
+  "artifact_recompile_witness": {
+    "release_command_started_unix": 1796382825.60705,
+    "release_functional_wall_seconds": 456.49797728599515,
+    "target_binary_mtime_ns": 1796383281906686562,
+    "new_test_executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-e268aaf9a1dc226e",
+    "test_mtime_ns": 1796382820832035773
+  }
+}

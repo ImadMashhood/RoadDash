@@ -1,0 +1,138 @@
+{
+  "factorial": "D certificate+generic3face repair",
+  "utc": "2026-12-03T15:01:05.030684+00:00",
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-modern-band-simplex-D#road-dash@0.1.0",
+    "manifest_path": "/tmp/epic01-modern-band-simplex-D/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/tmp/epic01-modern-band-simplex-D/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-7e3567770d74b0ed"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-7e3567770d74b0ed",
+    "fresh": false
+  },
+  "binary_sha256": "7a5230ec2bc60c942817e411afc93b4eb08618ef6101b036aa7c9f46f0da1a16",
+  "source_base": {
+    "main_head": "cfb8a573ad1527ca9fcdb301b882582cca861722",
+    "copied_utc": "2026-12-03T13:41:27Z",
+    "status": "private source-only Modern band certificate proposal, no compile/run",
+    "shared_runtime_edits": false
+  },
+  "runs": [
+    {
+      "name": "policy",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-certificate-simplex-tests",
+        "biomechanics::tests::private_band_policy_marks_actual16_and_certifies_buffer_hits",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1162787309731357,
+      "actual_matching1": true,
+      "pass": true
+    },
+    {
+      "name": "pre-fixed",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-certificate-simplex-tests",
+        "biomechanics::tests::private_soft_field_selector_preserves_before_first_fixed_physical_inputs",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03268344298703596,
+      "actual_matching1": true,
+      "pass": true
+    },
+    {
+      "name": "factory-parity",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-certificate-simplex-tests",
+        "biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7161866250098683,
+      "actual_matching1": true,
+      "pass": true
+    },
+    {
+      "name": "wall-high",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-certificate-simplex-tests",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 2.0170920040109195,
+      "actual_matching1": true,
+      "pass": true
+    },
+    {
+      "name": "original21",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/D-certificate-simplex-tests",
+        "biomechanics::tests::",
+        "--skip",
+        "biomechanics::tests::private_",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 18.441414731030818,
+      "matched21": true,
+      "pass": true
+    }
+  ],
+  "status": "FIRST_GATE_AND21_PASS"
+}

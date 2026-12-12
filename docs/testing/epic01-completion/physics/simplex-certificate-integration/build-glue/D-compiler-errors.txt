@@ -1,0 +1,110 @@
+error[E0425]: cannot find type `CcdCompatibility` in module `rapier::dynamics`
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:778:51
+    |
+778 | impl From<CcdCompatibility> for rapier::dynamics::CcdCompatibility {
+    |                                                   ^^^^^^^^^^^^^^^^ not found in `rapier::dynamics`
+    |
+help: consider importing this enum through its public re-export
+    |
+  1 + use crate::prelude::CcdCompatibility;
+    |
+help: if you import `CcdCompatibility`, refer to it directly
+    |
+778 - impl From<CcdCompatibility> for rapier::dynamics::CcdCompatibility {
+778 + impl From<CcdCompatibility> for CcdCompatibility {
+    |
+
+
+error[E0425]: cannot find type `CcdCompatibility` in module `rapier::dynamics`
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:787:29
+    |
+787 | impl From<rapier::dynamics::CcdCompatibility> for CcdCompatibility {
+    |                             ^^^^^^^^^^^^^^^^ not found in `rapier::dynamics`
+    |
+help: consider importing this enum through its public re-export
+    |
+  1 + use crate::prelude::CcdCompatibility;
+    |
+help: if you import `CcdCompatibility`, refer to it directly
+    |
+787 - impl From<rapier::dynamics::CcdCompatibility> for CcdCompatibility {
+787 + impl From<CcdCompatibility> for CcdCompatibility {
+    |
+
+
+error[E0425]: cannot find type `CcdCompatibility` in module `rapier::dynamics`
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:788:38
+    |
+788 |     fn from(value: rapier::dynamics::CcdCompatibility) -> Self {
+    |                                      ^^^^^^^^^^^^^^^^ not found in `rapier::dynamics`
+    |
+help: consider importing this enum through its public re-export
+    |
+  1 + use crate::prelude::CcdCompatibility;
+    |
+help: if you import `CcdCompatibility`, refer to it directly
+    |
+788 -     fn from(value: rapier::dynamics::CcdCompatibility) -> Self {
+788 +     fn from(value: CcdCompatibility) -> Self {
+    |
+
+
+error[E0433]: cannot find `CcdCompatibility` in `dynamics`
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:790:31
+    |
+790 |             rapier::dynamics::CcdCompatibility::Modern => Self::Modern,
+    |                               ^^^^^^^^^^^^^^^^ could not find `CcdCompatibility` in `dynamics`
+    |
+help: consider importing this enum through its public re-export
+    |
+  1 + use crate::prelude::CcdCompatibility;
+    |
+help: if you import `CcdCompatibility`, refer to it directly
+    |
+790 -             rapier::dynamics::CcdCompatibility::Modern => Self::Modern,
+790 +             CcdCompatibility::Modern => Self::Modern,
+    |
+
+
+error[E0433]: cannot find `CcdCompatibility` in `dynamics`
+   --> vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs:791:31
+    |
+791 |             rapier::dynamics::CcdCompatibility::CertifiedBufferSeparation => Self::CertifiedBufferSeparation,
+    |                               ^^^^^^^^^^^^^^^^ could not find `CcdCompatibility` in `dynamics`
+    |
+help: consider importing this enum through its public re-export
+    |
+  1 + use crate::prelude::CcdCompatibility;
+    |
+help: if you import `CcdCompatibility`, refer to it directly
+    |
+791 -             rapier::dynamics::CcdCompatibility::CertifiedBufferSeparation => Self::CertifiedBufferSeparation,
+791 +             CcdCompatibility::CertifiedBufferSeparation => Self::CertifiedBufferSeparation,
+    |
+
+
+error[E0599]: no method named `set_ccd_compatibility` found for mutable reference `&mut rapier::dynamics::RigidBody` in the current scope
+   --> vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs:338:12
+    |
+338 |         rb.set_ccd_compatibility(SoftCcd::default().compatibility.into());
+    |            ^^^^^^^^^^^^^^^^^^^^^ method not found in `&mut rapier::dynamics::RigidBody`
+
+
+error[E0599]: no method named `set_ccd_compatibility` found for mutable reference `&mut rapier::dynamics::RigidBody` in the current scope
+   --> vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs:451:16
+    |
+451 |             rb.set_ccd_compatibility(soft_ccd.compatibility.into());
+    |                ^^^^^^^^^^^^^^^^^^^^^ method not found in `&mut rapier::dynamics::RigidBody`
+
+
+error[E0599]: no method named `ccd_compatibility` found for struct `RigidBodyBuilder` in the current scope
+   --> vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs:722:18
+    |
+720 |               builder = builder
+    |  _______________________-
+721 | |                 .soft_ccd_prediction(soft_ccd.prediction)
+722 | |                 .ccd_compatibility(soft_ccd.compatibility.into())
+    | |                 -^^^^^^^^^^^^^^^^^ method not found in `RigidBodyBuilder`
+    | |_________________|
+    |
+

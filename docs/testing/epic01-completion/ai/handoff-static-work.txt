@@ -1,0 +1,13 @@
+
+running 8 tests
+test ai_work::tests::batched_mesh_marks_both_solids_and_leaves_the_road_gap_clear ... ok
+test ai_work::tests::clear_segments_are_reused_only_for_exact_endpoints_and_the_current_rider ... ok
+test ai_work::tests::blocked_sweeps_are_reused_only_for_an_exact_untraced_segment_in_that_snapshot ... ok
+test ai_work::tests::exact_static_results_are_reused_only_within_one_rider_snapshot ... ok
+test ai_work::tests::scheduled_plan_searches_are_staggered_at_ten_or_twenty_hertz ... ok
+test ai_work::tests::refresh_tracks_static_shape_replacement_and_height_separation ... ok
+test ai_work::tests::shared_scan_runs_once_and_only_certifies_covered_empty_space ... ok
+test ai_work::tests::hills_corridor_envelope_is_conservative_at_representative_stations ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 628 filtered out; finished in 0.10s
+

@@ -1,0 +1,17 @@
+
+running 1 test
+
+thread 'Compute Task Pool (4)' (1859223) panicked at /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_ecs-0.20.1/src/error/handler.rs:128:1:
+Encountered an error in system `<Enable the debug feature to see the name>`: Parameter `<Enable the debug feature to see the name>` failed validation: Resource does not exist
+If this is an expected state, wrap the parameter in `Option<T>` and handle `None` when it happens, or wrap the parameter in `If<T>` to skip the system when it happens.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources ... FAILED
+
+failures:
+
+failures:
+    actors::tests::authoritative_startup_crash_run_remount_needs_no_client_resources
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 603 filtered out; finished in 0.01s
+

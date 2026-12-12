@@ -1,0 +1,27 @@
+{
+  "source_files": {
+    "Cargo.toml": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+    "crates/rr_core/src/reference_calibration.rs": "c028dcf5e2e16235e8ba009738fed979e4ba3c0c91aec94eabae9f998a4cf47d",
+    "crates/rr_core/src/reference_calibration/drive.rs": "c32d8f6da65cc88c025efe91f00a4166c3d0a3ee0bc7c923c89c1310c57c2f00",
+    "crates/rr_core/src/reference_calibration/drive/tests.rs": "f5c2b75a6cf0895ba54f32a20010e30c3bf1ba75cbd6e60573aaa93e59caeee3",
+    "crates/rr_content/examples/reference_drive.rs": "4af21dea4f2d43911bc6896ca2961790bd95c398ae40ec35850fe47ce3604532",
+    "tools/compare_reference_drive.py": "aea64cb65df4be5a3fe33c7d5d3a5c1b98e6400f807596f17b12c2beb4b90e02"
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-rust-private/target",
+  "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-rust-private/temp",
+  "extra_RUSTFLAGS": null,
+  "profile": "default dev/test; full core/content, no Bevy compilation",
+  "base": {
+    "base": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b",
+    "workspace": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-reference-drive-rust-private/workspace",
+    "base_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "only_private_copy_mutable": true,
+    "vendor_assets_art": "symlinks to immutable frozen inputs; no writes allowed",
+    "fixture_copies": [],
+    "new_dependencies": false,
+    "known_reference_code_execution_allowed": false
+  }
+}

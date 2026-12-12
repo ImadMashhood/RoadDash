@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/surf03-stageA-revision03-tests",
+    "--exact",
+    "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "seconds": 15.699333906173706,
+  "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/assisted-fullshape-revision03-once.txt",
+  "log_sha256": "b041c3a0a8e08080ba45c9b20c83800d279e5fa7eec42c401ac1d8bcabf36571",
+  "binary_sha256_before_after": true,
+  "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/revision03-once/assisted-full-shape-one-tick.json",
+  "receipt_sha256": "da155e854a2229631ea55653e30a24c500a6e41d7811bae24391fe60b664ee6b"
+}

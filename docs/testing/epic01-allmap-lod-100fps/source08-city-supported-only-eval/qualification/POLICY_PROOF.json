@@ -1,0 +1,25 @@
+{
+  "source_sha": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "source_count": 1229,
+  "base_root08_sha": "14a92f2abf1b6ec33ce6ec0a5c60622f0e55bc00e45651c0c79000b92bde6e84",
+  "proof": {
+    "original_support_probes_resting_sense_flags_and_policy_call": {
+      "byte_identical": true,
+      "sha256": "1d7cc512ce72b6ad61369b59cde1162ad5d597678455ea106d8ac6e513be56ed"
+    },
+    "original_coherent_guide": {
+      "byte_identical": true,
+      "sha256": "903c71db7f9ee970dcd3a05275fa2eedbd47fd344775a5c42d0f44feea8e5fac"
+    },
+    "original_reciprocal_joint_loop": {
+      "byte_identical": true,
+      "sha256": "1e4702510b14527ba7b2e5c81a23171161d8e93647722a860aa12eb1ca66f220"
+    },
+    "original_Recovery_policy": {
+      "byte_identical": true,
+      "sha256": "39f3276652ba0ecae5e216fa8e197bb1bfe1d180fa033230e7bbf469b109348e"
+    }
+  },
+  "telemetry": "Owned bounded count/stdout only, called after exact original real joint loop on actual allowed branch; no Pilot/Brain/support/body/work mutations",
+  "status": "SOURCE_PROOF; actual focused tests pending"
+}

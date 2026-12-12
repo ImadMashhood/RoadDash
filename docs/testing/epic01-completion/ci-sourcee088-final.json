@@ -1,0 +1,442 @@
+{
+  "source_commit": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "run_url": "https://github.com/ImadMashhood/RoadDash/actions/runs/47084047492",
+  "status": "completed",
+  "overall_conclusion": "failure",
+  "feature_jobs_passed": 8,
+  "platforms": {
+    "linux": {
+      "job_id": 144175229907,
+      "default": {
+        "passed": 637,
+        "failed": 1,
+        "ignored": 4
+      },
+      "offline": {
+        "passed": 608,
+        "failed": 1,
+        "ignored": 4
+      },
+      "high_speed_max_anchor_error_m": 0.16175804,
+      "failed_test_lines": [
+        "2026-12-03T10:50:12.6989545Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED",
+        "2026-12-03T11:16:16.9551262Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED"
+      ],
+      "test_result_lines": [
+        "2026-12-03T10:53:36.8970121Z test result: FAILED. 637 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 211.45s",
+        "2026-12-03T10:54:37.4050125Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s",
+        "2026-12-03T10:54:37.5028822Z test result: ok. 211 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+        "2026-12-03T10:54:37.8500586Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:54:38.0182285Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.0754526Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 641 filtered out; finished in 69.58s",
+        "2026-12-03T10:56:06.0983703Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.1515453Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.2020332Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.2549282Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.2968851Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T10:56:06.3494210Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T11:19:34.5118636Z test result: FAILED. 608 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 204.53s"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@1.97.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Linux native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run cargo fmt --all --check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run cargo build --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Paired headless rig lab",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Offline-only regression suite",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53
+        }
+      ]
+    },
+    "windows": {
+      "job_id": 144175229173,
+      "default": {
+        "passed": 637,
+        "failed": 1,
+        "ignored": 4
+      },
+      "offline": {
+        "passed": 608,
+        "failed": 1,
+        "ignored": 4
+      },
+      "high_speed_max_anchor_error_m": 0.087137625,
+      "failed_test_lines": [
+        "2026-12-03T11:11:39.6391331Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED",
+        "2026-12-03T11:44:52.5145487Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... FAILED"
+      ],
+      "test_result_lines": [
+        "2026-12-03T11:14:22.3504631Z test result: FAILED. 637 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 167.38s",
+        "2026-12-03T11:15:47.8217765Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s",
+        "2026-12-03T11:15:47.9128796Z test result: ok. 211 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+        "2026-12-03T11:15:48.4500736Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T11:15:48.6830586Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-03T11:47:22.6688540Z test result: FAILED. 608 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 153.61s"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@1.97.1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run Swatinem/rust-cache@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Linux native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run cargo fmt --all --check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run cargo clippy --workspace --locked --all-targets -- -D warnings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run cargo build --locked",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run cargo test --workspace --locked",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Pure domain and authoring regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Paired headless rig lab",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Dynamic vehicle numeric benchmark and simulated soak",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-handling content/handling.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/valley.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-track content/tracks/handling.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Offline-only strict adapter and workspace checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Offline-only regression suite",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18
+        },
+        {
+          "name": "Run python tools/sync_progress.py --check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Run python tools/test_roadmap.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Run cargo run --locked -- --validate-world content/world/valley_world_v1.json content/world/building_archetypes_v1.json content/tracks/valley.json --output world-validation.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Run python tools/export_world_plan.py world-validation.json world-plan.svg",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Run python tools/test_world_inputs.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Run python tools/test_audit.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Run python tools/audit.py --output audit-report.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run Swatinem/rust-cache@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 51
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53
+        }
+      ]
+    }
+  },
+  "sole_failure": "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+  "core": {
+    "passed": 211,
+    "ignored": 1
+  },
+  "content": {
+    "passed": 66
+  },
+  "unchanged_bound_m": 0.05,
+  "limits": "Completed software CI on e088, not the newer7ef source or a hardware/human/performance pass."
+}

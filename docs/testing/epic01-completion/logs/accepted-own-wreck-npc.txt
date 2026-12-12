@@ -1,0 +1,11 @@
+
+running 6 tests
+test npc::tests::child_collider_impacts_knock_down_the_owner_and_disable_its_whole_body ... ok
+test npc::tests::actor_ragdolls_are_bounded_and_reset_cleans_every_part ... ok
+test npc::tests::standing_respawn_waits_until_the_original_spot_is_clear ... ok
+test npc::tests::knocked_down_crossing_patrol_does_not_advance_its_path_phase ... ok
+test npc::tests::direct_melee_spawns_human_and_quadruped_topologies_without_bikes ... ok
+test npc::tests::new_actor_skins_preserve_physical_specs_and_ejection_momentum ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 619 filtered out; finished in 1.28s
+

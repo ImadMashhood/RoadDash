@@ -1,0 +1,8 @@
+
+running 1 test
+test biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding ... BIOMECH_DROP Measurement { scenario: "drop", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 15.0, max_anchor_error_m: 0.0030933172, final_anchor_error_m: 6.1884193e-6, max_limit_excess_rad: 0.05719915, max_speed_mps: 7.5485454, peak_speed_part: 13, peak_angular_part: 14, peak_angular_radps: 33.257847, max_elbow_flex_rad: 0.6188179, max_knee_flex_rad: 2.449349, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 69.99999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2497.7439138987847, initial_mechanical_energy_j: 2497.743913598972, headless_wall_ms: 553.722204 }
+BIOMECH_HINGE Measurement { scenario: "hinge_stress", mode: "biomechanical", fixed_executor: "SingleThreaded", bodies: 16, simulated_seconds: 10.0, max_anchor_error_m: 0.007188529, final_anchor_error_m: 3.8087044e-6, max_limit_excess_rad: 0.049916565, max_speed_mps: 7.034879, peak_speed_part: 1, peak_angular_part: 14, peak_angular_radps: 34.13512, max_elbow_flex_rad: 0.3426029, max_knee_flex_rad: 2.440621, physics_substeps: 4, extra_solver_iterations: 8, final_max_speed_mps: 0.0, final_max_angular_radps: 0.0, sleeping_bodies: 16, resting_ragdolls: 1, finite: true, initial_mass_kg: 69.99999, initial_momentum_error: 0.0, peak_mechanical_energy_j: 2498.0525657195894, initial_mechanical_energy_j: 2497.743913598972, headless_wall_ms: 302.743276 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 609 filtered out; finished in 0.86s
+

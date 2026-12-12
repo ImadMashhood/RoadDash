@@ -1,0 +1,41 @@
+   Compiling bevy_render v0.20.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_render-0.20.1)
+   Compiling cpal v0.17.3 (/home/imad/Documents/ChatGPT/RoadRash/vendor/cpal-0.17.3)
+   Compiling parry3d v0.31.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1)
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+   Compiling rodio v0.22.2
+   Compiling rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1)
+   Compiling bevy_audio v0.20.1
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+   Compiling bevy_core_pipeline v0.20.1
+   Compiling bevy_sprite_render v0.20.1
+   Compiling bevy_pbr v0.20.1
+   Compiling bevy_post_process v0.20.1
+   Compiling bevy_ui_render v0.20.1
+   Compiling bevy_gizmos_render v0.20.1
+   Compiling bevy_internal v0.20.1
+   Compiling bevy v0.20.1
+   Compiling bevy_rapier3d v0.37.0 (/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0)
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3m 29s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 16 tests
+test environment::crossing_motion::tests::actual_non_solving_solid_pair_still_generates_contacts_and_blocks_crossing_motion ... ok
+test environment::crossing_motion::tests::actual_patrol_holds_its_clock_then_resumes_one_step_after_physical_obstacle_removal ... ok
+test environment::crossing_motion::tests::actual_prediction_band_stops_cow_before_sweeping_into_current_owned_corpse ... ok
+test environment::crossing_motion::tests::actual_three_and_four_substep_timing_sees_relative_contact_that_smoothed_full_tick_misses ... ok
+test environment::crossing_motion::tests::current_full_rotation_sees_an_intermediate_corner_missed_by_both_endpoints ... ok
+test environment::crossing_motion::tests::enabled_peer_must_keep_its_exact_root_and_position_based_kinematic_policy ... ok
+test environment::crossing_motion::tests::held_patrol_phase_resumes_from_the_same_authored_step_without_backlog ... ok
+test environment::crossing_motion::tests::legacy_non_cow_patrol_needs_no_clock_resource_and_missing_cow_clock_stays_held ... ok
+test environment::crossing_motion::tests::original_total_source_speed_boundary_keeps_fast_solid_bikes_crashable ... ok
+test environment::crossing_motion::tests::real_peer_kinematic_future_is_checked_even_when_its_current_velocity_is_zero ... ok
+test environment::crossing_motion::tests::sdk_negative_w_half_turns_and_offset_com_velocities_match_bit_for_bit ... ok
+test environment::crossing_motion::tests::target_input_matches_actual_sync_backend_quaternion_representation_at_half_turns ... ok
+test environment::crossing_motion::tests::unexpected_shape_or_current_backend_absence_fail_closed_and_unknown_owner_cannot_be_admitted ... ok
+test environment::crossing_motion::tests::unobstructed_real_crossing_factory_keeps_all_forty_roots_and_old_support_pose_bits ... ok
+test environment::crossing_motion::tests::unsupported_parented_crossing_root_is_not_forecast_as_if_local_pose_were_world_pose ... ok
+test environment::crossing_motion::tests::unsupported_soft_prediction_is_not_called_clear_even_for_disjoint_current_bounds ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 774 filtered out; finished in 0.42s
+

@@ -1,0 +1,19 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 34s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 1 test
+
+thread 'game::verge_acceptance::controller_study_private::report_real_vehicle_direct_and_three_progress_arc_controllers' (2939045) panicked at src/verge_acceptance/controller_study_private.rs:333:5:
+original direct-heading physical contact must reproduce
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::verge_acceptance::controller_study_private::report_real_vehicle_direct_and_three_progress_arc_controllers ... FAILED
+
+failures:
+
+failures:
+    game::verge_acceptance::controller_study_private::report_real_vehicle_direct_and_three_progress_arc_controllers
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 735 filtered out; finished in 53.30s
+
+error: test failed, to rerun pass `--lib`

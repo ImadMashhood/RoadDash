@@ -1,0 +1,140 @@
+{
+  "status": "all_fourteen_passed",
+  "source_commit": "1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5",
+  "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "frozen_root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+  "cases": [
+    {
+      "key": "human-hit60-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-hit60-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-hit120-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-hit120-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-near60-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-near60-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-near120-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "human-near120-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 3,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-bike-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-bike-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-rider-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-rider-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-river-default",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    },
+    {
+      "key": "health-river-baseline",
+      "passed": true,
+      "native_exit_code": 0,
+      "runtime_errors": [],
+      "decoded_pngs": 4,
+      "source_stable": true,
+      "binary_stable": true
+    }
+  ],
+  "total_decoded_pngs": 48,
+  "pixel_review": "PNG decoder and acknowledgement dimensions verified; root has not visually reviewed this fresh48-image set.",
+  "limits": "Module-internal assertions not exported (e.g. exact CrashStarted count/OwnedBody cleanup query) remain covered by module passed; wrapper does not fabricate them. Near cases spawn no rig, so baseline selection there is command provenance.",
+  "new_task_closures": [],
+  "performance_claim": false
+}

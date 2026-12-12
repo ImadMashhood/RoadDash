@@ -1,0 +1,20 @@
+
+running 1 test
+crawling entry threshold=1.8 tick=500 ids=2/3 pos=Vec3(229.516, -2.1457672e-6, 212.90985)/Vec3(230.90858, -2.6226044e-6, 214.04675) v=Vec3(-26.803316, 1.7125221e-5, 29.563955)/Vec3(-26.485292, 2.1352878e-5, 28.78588) lanes=1.8730117/0.07918948 targets=Some(3)/Some(2) plans=Some(Plan { lane: 1.1319759, speed: 38.72338, avoiding: false })/Some(Plan { lane: 0.10340884, speed: 39.538757, avoiding: true }) steering=-0.058589/0
+crawling entry threshold=1.4 tick=603 ids=2/3 pos=Vec3(176.5626, -2.3841858e-6, 259.317)/Vec3(177.67857, -2.1457672e-6, 260.157) v=Vec3(-34.358677, 1.9147372e-5, 23.52053)/Vec3(-34.805725, 1.8946284e-5, 23.76809) lanes=1.2710842/-0.05110804 targets=Some(3)/Some(2) plans=Some(Plan { lane: 1.2927024, speed: 41.670692, avoiding: true })/Some(Plan { lane: -7.35, speed: 42.26442, avoiding: true }) steering=0.012210589/-0.032701142
+crawling entry threshold=1.2 tick=874 ids=2/3 pos=Vec3(-7.749737, -1.9669533e-6, 314.08887)/Vec3(-7.5646343, -2.7418137e-6, 315.2743) v=Vec3(-43.58309, 1.710133e-5, -1.1766323)/Vec3(-44.06596, 2.1085756e-5, -1.1885202) lanes=0.80894905/-0.37104562 targets=Some(3)/Some(2) plans=Some(Plan { lane: 0.8081031, speed: 43.807983, avoiding: true })/Some(Plan { lane: -0.24189687, speed: 43.838432, avoiding: false }) steering=0/0.012079795
+crawling queue car=false obstruction=133.25818 nearest=1.1617687 obstruction_clearance=2.2727041 max_lane=7.2552414 sustained_ticks=[439, 246, 0, 0] results=[(1, 1067.0537, 44.158474, 2.2613864), (2, 1155.6968, 43.906044, 1.5994173), (3, 1155.6606, 44.08623, 0.42964476), (4, 133.25818, 2.0050957, 1.9996034)]
+crawling nearest detail: tick=925 ids=2/3 pos=Vec3(-44.946762, -2.2649765e-6, 310.87344)/Vec3(-45.043365, -2.3245811e-6, 312.0312) v=Vec3(-43.687424, 1.8399656e-5, -6.338463)/Vec3(-43.746994, 1.9275358e-5, -6.3420544) lanes=0.8236122/-0.33588544 targets=Some(3)/Some(2) plans=Some(Plan { lane: 1.5737146, speed: 44.199814, avoiding: true })/Some(Plan { lane: -1.0866482, speed: 44.28868, avoiding: true }) steering=0.016871579/0
+
+thread 'game::tests::crawling_rider_queue_passes_without_a_car_trigger' (1888040) panicked at src/game.rs:2325:13:
+assertion failed: nearest > 1.2 && nearest_obstruction > if car_queue { 2. } else { 1.2 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::tests::crawling_rider_queue_passes_without_a_car_trigger ... FAILED
+
+failures:
+
+failures:
+    game::tests::crawling_rider_queue_passes_without_a_car_trigger
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 607 filtered out; finished in 4.06s
+

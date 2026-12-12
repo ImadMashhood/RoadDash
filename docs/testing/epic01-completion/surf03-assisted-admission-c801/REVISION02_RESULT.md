@@ -1,0 +1,22 @@
+# Stage A revision 02 — Dynamic back-out verified; Assisted not admitted
+
+The private c801 overlay changes only the NEW Dynamic final assertion to actual backend velocity projected onto actual horizontal body forward, and adds a separate read-only Assisted geometry diagnosis. Original failed tests, source, executable, numeric receipts and logs are immutable. No main code changed.
+
+Actual once-only results:
+
+- Corrected Dynamic: **1 passed / 0 failed / 814 filtered**. All 360 fixed ticks remain healthy Riding with full actual ECS/backend collision clearance and both original 1.35 m support rays. Displacement −11.912474 m exceeds its actual 2.1 m body length; final actual signed velocity −2.497419 m/s. All 360 original observation rows exactly equal the prior failed fixture’s rows. The earlier raw failure remains a failure of the new unsigned-speed assumption, not a production reverse failure.
+- Assisted geometry-only: **1 passed / 0 failed / 814 filtered**, meaning the diagnostic reproduced actual negative contact. No input, relocation, reverse, alternate-site choice or production change occurred. Its earlier behavior test remains rejected with zero reverse ticks.
+
+Actual Assisted compound box local bounds are X ±0.38, Y [0.04, 1.96], Z ±1.12. At original analytic root Y103.511299 m it penetrates the resident shoulder by signed contact −0.676708 m. At neutral-wheel-derived Y104.177963 m it still penetrates by −0.0201062 m, confirmed by two bottom corners 18.494/16.640 mm below the actual surface while the opposite side clears 90.813/91.125 mm. Both are actual Ground TriMesh `shoulder/0/10700..10780`, geometry hash572235430899399280. No collision/margin/query bypass was used. The two-wheel neutral suspension construction is appropriate to the Dynamic adapter, but not a proof that the Assisted full box fits the transverse shoulder slope.
+
+## Legitimate next footing proposal — not implemented or executed
+
+Assisted has no Dynamic suspension and no `BikeState`. Its source rule is the normal route-constrained q and root height (`game/driving.rs` route sampling and the final support block); it overwrites an initial heading and initial Y. The existing final support correction samples Ground at the center and accepts only `height − destination.y <= 0.35`. The actual center shoulder is around104.181030 m, approximately0.669731 m above the analytic sample, so that correction does not certify the site. Raising an initial root alone would not establish continuing valid placement, and initial q×PI cannot establish reverse-uphill coverage.
+
+An adapter-specific *initial* footing must therefore derive support from the **whole actual fixed-q footprint**, not reuse suspension rest or add an arbitrary lift. A possible source-faithful construction is to place the factory root-reference plane above the maximum actual Ground support over its X/Z footprint, preserving the factory’s existing local bottom0.04 m rather than introducing a new clearance constant. Four corner rays alone are insufficient for an arbitrary TriMesh: interior triangles can be higher. The whole footprint/triangle envelope must be qualified, followed by the unchanged actual-shape overlap and both original short-ray/normal checks. This is a proposal, not an admitted pose or acceptance proof. It would not widen0.35, tilt/resize/exempt the body, hold Y, add hop or change forces.
+
+Even a valid initial construction may be reset into the resident shoulder on the first ordinary live tick by the present route-height rule. That must remain a strict captured negative; no fixture-only persistence may hide it. Before another Assisted behavior run, parent should review this construction or decide that the existing production support contract needs a separately authorized correction. Current results do not claim a first-tick production failure because that live step was never reached.
+
+The site remains route0/station10740/lane10. Its forward-facing ordinary reverse is **downhill back-out only**. True uphill reverse requires separately predeclared negative authored grade and still has not been selected or executed. Human-feel acceptance remains open.
+
+`REVISION02_RESULT.json` records all input fences, exact test commands, hashes and raw paths. ROOT shared target is returned with no own Cargo/test process active; refresh main source mtimes before reusing it. No native/GPU work or task closure.

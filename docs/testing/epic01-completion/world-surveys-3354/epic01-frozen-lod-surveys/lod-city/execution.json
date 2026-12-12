@@ -1,0 +1,124 @@
+{
+  "case": {
+    "key": "lod-city",
+    "track": "city",
+    "flags": [
+      "--lod-survey"
+    ],
+    "timeout": 300
+  },
+  "before": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/road-dash",
+    "--lod-survey"
+  ],
+  "overrides": {
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SURVEY_CAPTURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-city/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-city/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-frozen-lod-surveys/lod-city/performance"
+  },
+  "started_utc": "2026-12-04T00:38:19.145797+00:00",
+  "owned_group": 2893298,
+  "exit": 0,
+  "validation": {
+    "report": {
+      "direct_crossfades": 387,
+      "limits": "captures and source/coverage checks do not imply perfect parallax, zero silhouette change or hardware/performance approval",
+      "map": "city",
+      "max_cached_lods": 16,
+      "max_city_transition_groups": 8,
+      "max_displayed_panels": 0,
+      "max_displayed_triangles": 0,
+      "render_frames": 1080,
+      "saves": false,
+      "views": "continuous near/far sweep, reverse review and Valley all-face orbit"
+    },
+    "validated_pngs": [
+      "screenshots/lod-city/0090.png",
+      "screenshots/lod-city/0180.png",
+      "screenshots/lod-city/0270.png",
+      "screenshots/lod-city/0360.png",
+      "screenshots/lod-city/0450.png",
+      "screenshots/lod-city/0540.png",
+      "screenshots/lod-city/0630.png",
+      "screenshots/lod-city/0720.png",
+      "screenshots/lod-city/0810.png",
+      "screenshots/lod-city/0900.png",
+      "screenshots/lod-city/0990.png"
+    ]
+  },
+  "passed": true,
+  "wall_seconds": 76.38633677503094,
+  "after": {
+    "source_manifest_sha256": "16742a25a12e63625fec7634154c8eaf5beb979445822073d429131050b68f08",
+    "binary_sha256": "c7e0bd5afc59e2542a3819041816b75ae033c28de1437c5b87abae951c2329b6"
+  },
+  "raw_manifest": {
+    "native.txt": {
+      "bytes": 592,
+      "sha256": "dd4c61f7ba34ee9f6a01142f17801e2e47ef3adc0d2a7accf83676253517fb90"
+    },
+    "performance/performance-2893298.jsonl": {
+      "bytes": 547232,
+      "sha256": "2b3a7b248d1e9071c47421b6061be60fbf66be66b1a56799d00e0a148a8d506e"
+    },
+    "screenshots/lod-city/0090.png": {
+      "bytes": 1407383,
+      "sha256": "60a97625adf94e0840783ba2444931d5e96a461aa5e973f038465bb9e4dddc2e"
+    },
+    "screenshots/lod-city/0180.png": {
+      "bytes": 1516190,
+      "sha256": "382e117d64fe14cb6fe5816d506c841b63e2ca0c9883191e49d5d9b12204cb1b"
+    },
+    "screenshots/lod-city/0270.png": {
+      "bytes": 1407417,
+      "sha256": "594084dbbf1095455520d97ab5055131b4b478bb0eb932b445da20e543f37762"
+    },
+    "screenshots/lod-city/0360.png": {
+      "bytes": 1500033,
+      "sha256": "57e196517e772b64f0376f6ee4ed6cd1027ae1f3d72110572092b3d23ff10cb5"
+    },
+    "screenshots/lod-city/0450.png": {
+      "bytes": 1417856,
+      "sha256": "130e3d5c21a1bcf75afc1a855a4d406b38eb72d2ab78a1306d937d9147028a6f"
+    },
+    "screenshots/lod-city/0540.png": {
+      "bytes": 1312719,
+      "sha256": "5a05df253295683c0e7cfdd6cb24c3ce52a4a68a992bf08aa560d490b2685713"
+    },
+    "screenshots/lod-city/0630.png": {
+      "bytes": 1441213,
+      "sha256": "26e5875f702c2c4d0251cfa6207aa1c433c136e4e23b7f9fbdad99287445e234"
+    },
+    "screenshots/lod-city/0720.png": {
+      "bytes": 1404221,
+      "sha256": "d6aa2caa0b99462aed6a014631c7bd79dde4deeee0b2922c6d0cbd2abd1383f5"
+    },
+    "screenshots/lod-city/0810.png": {
+      "bytes": 1497903,
+      "sha256": "25010c3545af09b1c8baf1c68956b22f27619787b665ed69243243b7aae1967e"
+    },
+    "screenshots/lod-city/0900.png": {
+      "bytes": 1447290,
+      "sha256": "35ed6b987310d913b14abbec4446c8d5c5592aca267989946f8289edf50d1408"
+    },
+    "screenshots/lod-city/0990.png": {
+      "bytes": 1524947,
+      "sha256": "b198d3c666a63d9bec1212412542d52e52b4cffda6d05b9eb36a9adb135f1986"
+    },
+    "screenshots/lod-city/report.json": {
+      "bytes": 431,
+      "sha256": "340aa876745dd4037a22b2d8a46274a46985c77cc2d2b37daaae3f062cf064bd"
+    }
+  }
+}

@@ -34,7 +34,11 @@ impl Plugin for BuildingSceneTypesPlugin {
             .register_type::<bevy::gltf::GltfMaterialName>()
             .add_systems(
                 PostUpdate,
-                (distance::prepare, distance::cull)
+                (
+                    distance::prepare,
+                    distance::cache_world_bounds,
+                    distance::cull,
+                )
                     .chain()
                     .after(bevy::transform::TransformSystems::Propagate)
                     .before(bevy::camera::visibility::VisibilitySystems::VisibilityPropagate),

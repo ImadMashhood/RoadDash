@@ -1,0 +1,19 @@
+2026-12-03T08:40:38.8764291Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-03T08:43:45.1440350Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (9088) panicked at src\biomechanics\tests.rs:149:9:
+2026-12-03T08:43:45.1444718Z test result: FAILED. 631 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 188.31s
+2026-12-03T08:45:18.0550845Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+2026-12-03T08:45:18.1798800Z test result: ok. 211 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+2026-12-03T08:45:18.9726619Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T08:45:19.3184788Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:01:08.5440234Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-03T09:04:13.9382676Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (1848) panicked at src\biomechanics\tests.rs:149:9:
+2026-12-03T09:04:13.9387102Z test result: FAILED. 602 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 187.22s
+2026-12-03T09:04:24.6540826Z ##[group]Run python tools/test_audit.py
+2026-12-03T09:04:24.6541273Z [36;1mpython tools/test_audit.py[0m
+2026-12-03T09:04:25.6242649Z ##[group]Run python tools/audit.py --output audit-report.json
+2026-12-03T09:04:25.6243221Z [36;1mpython tools/audit.py --output audit-report.json[0m
+2026-12-03T09:04:43.5159512Z   "limitations": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+2026-12-03T09:04:43.6513477Z   name: declaration-audit-Windows
+2026-12-03T09:04:43.6513985Z   path: audit-report.json
+2026-12-03T09:04:45.6031179Z Artifact declaration-audit-Windows.zip successfully finalized. Artifact ID 15702930347
+2026-12-03T09:04:45.6034392Z Artifact declaration-audit-Windows has been successfully uploaded! Final size is 2321 bytes. Artifact ID is 15702930347

@@ -1,0 +1,5194 @@
+{
+  "schema": "independent-supplementary-cow-gait-validation/v1",
+  "supplementary_strict_complete": true,
+  "failures": [],
+  "checks": [
+    {
+      "check": "known supplementary schema",
+      "passed": true
+    },
+    {
+      "check": "not original matrix refresh",
+      "passed": true
+    },
+    {
+      "check": "original predicate preserved label",
+      "passed": true
+    },
+    {
+      "check": "no capture in flight",
+      "passed": true
+    },
+    {
+      "check": "no supplementary observer errors",
+      "passed": true
+    },
+    {
+      "check": "exactly32 scheduled phases",
+      "passed": true
+    },
+    {
+      "check": "finite one-time start and positive measured period",
+      "passed": true
+    },
+    {
+      "check": "retained actual rows available",
+      "passed": true
+    },
+    {
+      "check": "all retained row timestamps known",
+      "passed": true
+    },
+    {
+      "check": "row frame and tick known",
+      "passed": true
+    },
+    {
+      "check": "rows ordered including zero-tick render frames",
+      "passed": true
+    },
+    {
+      "check": "exactly32 capture records",
+      "passed": true
+    },
+    {
+      "check": "actual indices exactly0..31 once in schedule order",
+      "passed": true
+    },
+    {
+      "check": "phase0: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase0: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase0: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase0: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase0: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase0: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase0: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase0: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase0: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase0: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase0: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase1: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase1: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase1: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase1: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase1: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase1: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase1: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase1: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase1: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase1: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase1: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase2: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase2: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase2: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase2: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase2: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase2: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase2: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase2: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase2: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase2: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase2: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase3: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase3: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase3: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase3: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase3: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase3: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase3: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase3: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase3: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase3: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase3: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase4: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase4: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase4: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase4: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase4: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase4: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase4: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase4: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase4: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase4: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase4: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase5: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase5: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase5: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase5: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase5: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase5: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase5: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase5: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase5: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase5: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase5: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase6: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase6: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase6: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase6: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase6: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase6: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase6: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase6: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase6: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase6: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase6: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase7: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase7: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase7: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase7: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase7: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase7: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase7: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase7: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase7: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase7: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase7: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase8: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase8: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase8: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase8: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase8: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase8: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase8: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase8: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase8: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase8: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase8: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase9: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase9: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase9: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase9: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase9: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase9: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase9: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase9: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase9: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase9: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase9: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase10: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase10: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase10: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase10: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase10: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase10: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase10: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase10: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase10: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase10: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase10: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase11: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase11: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase11: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase11: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase11: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase11: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase11: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase11: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase11: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase11: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase11: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase12: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase12: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase12: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase12: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase12: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase12: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase12: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase12: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase12: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase12: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase12: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase13: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase13: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase13: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase13: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase13: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase13: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase13: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase13: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase13: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase13: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase13: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase14: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase14: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase14: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase14: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase14: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase14: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase14: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase14: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase14: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase14: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase14: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase15: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase15: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase15: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase15: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase15: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase15: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase15: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase15: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase15: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase15: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase15: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase16: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase16: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase16: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase16: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase16: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase16: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase16: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase16: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase16: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase16: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase16: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase17: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase17: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase17: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase17: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase17: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase17: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase17: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase17: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase17: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase17: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase17: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase18: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase18: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase18: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase18: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase18: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase18: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase18: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase18: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase18: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase18: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase18: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase19: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase19: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase19: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase19: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase19: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase19: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase19: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase19: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase19: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase19: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase19: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase20: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase20: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase20: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase20: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase20: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase20: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase20: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase20: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase20: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase20: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase20: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase21: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase21: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase21: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase21: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase21: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase21: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase21: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase21: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase21: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase21: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase21: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase22: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase22: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase22: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase22: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase22: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase22: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase22: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase22: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase22: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase22: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase22: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase23: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase23: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase23: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase23: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase23: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase23: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase23: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase23: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase23: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase23: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase23: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase24: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase24: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase24: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase24: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase24: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase24: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase24: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase24: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase24: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase24: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase24: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase25: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase25: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase25: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase25: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase25: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase25: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase25: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase25: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase25: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase25: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase25: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase26: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase26: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase26: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase26: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase26: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase26: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase26: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase26: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase26: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase26: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase26: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase27: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase27: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase27: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase27: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase27: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase27: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase27: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase27: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase27: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase27: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase27: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase28: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase28: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase28: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase28: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase28: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase28: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase28: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase28: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase28: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase28: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase28: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase29: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase29: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase29: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase29: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase29: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase29: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase29: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase29: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase29: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase29: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase29: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase30: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase30: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase30: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase30: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase30: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase30: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase30: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase30: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase30: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase30: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase30: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "phase31: no missed/timeout record",
+      "passed": true
+    },
+    {
+      "check": "phase31: request times known",
+      "passed": true
+    },
+    {
+      "check": "phase31: request IDs/tick known",
+      "passed": true
+    },
+    {
+      "check": "phase31: separate ACK known",
+      "passed": true
+    },
+    {
+      "check": "phase31: same one-time schedule",
+      "passed": true
+    },
+    {
+      "check": "phase31: recorded lateness consistent",
+      "passed": true
+    },
+    {
+      "check": "phase31: first retained observer frame at/after original due (quantization retained)",
+      "passed": true
+    },
+    {
+      "check": "phase31: ACK follows request",
+      "passed": true
+    },
+    {
+      "check": "phase31: request snapshot retained in actual rows",
+      "passed": true
+    },
+    {
+      "check": "phase31: actual PNG",
+      "passed": true
+    },
+    {
+      "check": "phase31: decoded ACK dimensions",
+      "passed": true
+    },
+    {
+      "check": "32 distinct decoded PNG paths",
+      "passed": true
+    },
+    {
+      "check": "phase1: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase2: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase3: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase4: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase5: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase6: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase7: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase8: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase9: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase10: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase11: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase12: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase13: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase14: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase15: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase16: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase17: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase18: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase19: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase20: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase21: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase22: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase23: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase24: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase25: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase26: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase27: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase28: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase29: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase30: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "phase31: previous ACK before next request (single flight)",
+      "passed": true
+    },
+    {
+      "check": "actual request span covers two measured periods (f32 uncertainty only)",
+      "passed": true
+    },
+    {
+      "check": "actual observation window rows known",
+      "passed": true
+    },
+    {
+      "check": "actual selected identity known",
+      "passed": true
+    },
+    {
+      "check": "same selected identity and no selected error in all window rows",
+      "passed": true
+    },
+    {
+      "check": "start follows original4 ACKs/eight stable camera frames/current global-ready",
+      "passed": true
+    },
+    {
+      "check": "eight retained consecutive selected-ready close-camera preparation observations",
+      "passed": true
+    },
+    {
+      "check": "schedule never marked started before sole start",
+      "passed": true
+    },
+    {
+      "check": "all original4 actual ACK ticks precede supplementary start",
+      "passed": true
+    },
+    {
+      "check": "global readiness observation known for all rows",
+      "passed": true
+    }
+  ],
+  "decoded_pngs": [
+    {
+      "index": 0,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-00.png",
+      "sha256": "ed2213243ef0a945378552e03876526ff299f9cca0202bbdef9065c291a33dfb",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 247,
+        "elapsed": 2.0666654109954834,
+        "real_seconds": 4.116666749,
+        "due_elapsed": 2.0666654109954834,
+        "lateness_seconds": 0.0
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 2.099998712539673,
+        "observer_frame_at_ack": 126,
+        "real_seconds": 4.150000083,
+        "tick": 249
+      }
+    },
+    {
+      "index": 1,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-01.png",
+      "sha256": "7a0662cda196f345174f4bd5337e9d1c78f5113ecd2a8086e998d84e3c8ac1b9",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 260,
+        "elapsed": 2.283331871032715,
+        "real_seconds": 4.33333342,
+        "due_elapsed": 2.2760491371154785,
+        "lateness_seconds": 0.007282733917236328
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 2.3166651725769043,
+        "observer_frame_at_ack": 139,
+        "real_seconds": 4.366666754,
+        "tick": 262
+      }
+    },
+    {
+      "index": 2,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-02.png",
+      "sha256": "fd2dc814368580226a07b54b56b55ff56b8ad2cb567ac1babe75954b2238a48c",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 273,
+        "elapsed": 2.4999983310699463,
+        "real_seconds": 4.550000091,
+        "due_elapsed": 2.4854328632354736,
+        "lateness_seconds": 0.014565467834472656
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 2.5333316326141357,
+        "observer_frame_at_ack": 152,
+        "real_seconds": 4.583333425,
+        "tick": 275
+      }
+    },
+    {
+      "index": 3,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-03.png",
+      "sha256": "25154ffea308ee54a24115e63020353ae2566c9d5d4eb1f7bae8b54d6c7a52c2",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 285,
+        "elapsed": 2.699998140335083,
+        "real_seconds": 4.750000095,
+        "due_elapsed": 2.6948165893554688,
+        "lateness_seconds": 0.005181550979614258
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 2.7333314418792725,
+        "observer_frame_at_ack": 164,
+        "real_seconds": 4.783333429,
+        "tick": 287
+      }
+    },
+    {
+      "index": 4,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-04.png",
+      "sha256": "00706cdadc46bf05c57645ba191fefe84655551d55a0c2272d9448a666afb324",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 298,
+        "elapsed": 2.9166646003723145,
+        "real_seconds": 4.966666766,
+        "due_elapsed": 2.9042000770568848,
+        "lateness_seconds": 0.012464523315429688
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 2.949997901916504,
+        "observer_frame_at_ack": 177,
+        "real_seconds": 5.0000001,
+        "tick": 300
+      }
+    },
+    {
+      "index": 5,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-05.png",
+      "sha256": "46970f6eb26d9ba3af1d7e4b3cbb8a906b27e50e77ed9817d6e2d657e074336a",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 310,
+        "elapsed": 3.116664409637451,
+        "real_seconds": 5.16666677,
+        "due_elapsed": 3.11358380317688,
+        "lateness_seconds": 0.003080606460571289
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 3.1499977111816406,
+        "observer_frame_at_ack": 189,
+        "real_seconds": 5.200000104,
+        "tick": 312
+      }
+    },
+    {
+      "index": 6,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-06.png",
+      "sha256": "1aa483469a846ab98f5bfc1e2c41fa9779ca8503ab7eac07eaa4a80ef39870ad",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 323,
+        "elapsed": 3.3333308696746826,
+        "real_seconds": 5.3833334409999996,
+        "due_elapsed": 3.322967529296875,
+        "lateness_seconds": 0.010363340377807617
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 3.366664171218872,
+        "observer_frame_at_ack": 202,
+        "real_seconds": 5.416666775,
+        "tick": 325
+      }
+    },
+    {
+      "index": 7,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-07.png",
+      "sha256": "d34ee682004c708ac40d1a25dcc0aa9c642e4c1d58d704992ca60a893d4ce03d",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 335,
+        "elapsed": 3.5333306789398193,
+        "real_seconds": 5.583333445,
+        "due_elapsed": 3.53235125541687,
+        "lateness_seconds": 0.0009794235229492188
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 3.566663980484009,
+        "observer_frame_at_ack": 214,
+        "real_seconds": 5.616666779,
+        "tick": 337
+      }
+    },
+    {
+      "index": 8,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-08.png",
+      "sha256": "7749c24985fcdb96decaf4fd630ed54f45e862a1b135d9b5ac64c34b2ebcf8ce",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 348,
+        "elapsed": 3.749997138977051,
+        "real_seconds": 5.800000116,
+        "due_elapsed": 3.7417349815368652,
+        "lateness_seconds": 0.008262157440185547
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 3.7833304405212402,
+        "observer_frame_at_ack": 227,
+        "real_seconds": 5.83333345,
+        "tick": 350
+      }
+    },
+    {
+      "index": 9,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-09.png",
+      "sha256": "892972ac809192fd4c61fc50e0962ffed6f9a6cfc3a5fc89548d5abe55e8b22e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 361,
+        "elapsed": 3.9666635990142822,
+        "real_seconds": 6.016666787,
+        "due_elapsed": 3.9511184692382812,
+        "lateness_seconds": 0.015545129776000977
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 3.9999969005584717,
+        "observer_frame_at_ack": 240,
+        "real_seconds": 6.050000121,
+        "tick": 363
+      }
+    },
+    {
+      "index": 10,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-10.png",
+      "sha256": "55f4b968336d8ec25ad8a478e595caf22684dc3451bc0ecc29e6e102dc5e1446",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 373,
+        "elapsed": 4.166665554046631,
+        "real_seconds": 6.216666791,
+        "due_elapsed": 4.1605024337768555,
+        "lateness_seconds": 0.006163120269775391
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 4.1999993324279785,
+        "observer_frame_at_ack": 252,
+        "real_seconds": 6.250000125,
+        "tick": 375
+      }
+    },
+    {
+      "index": 11,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-11.png",
+      "sha256": "3d70234c5bcdc838f4cdc6a2d924e3780e36a96cafb28043b2be57f83c695403",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 386,
+        "elapsed": 4.383335113525391,
+        "real_seconds": 6.433333462,
+        "due_elapsed": 4.36988639831543,
+        "lateness_seconds": 0.013448715209960938
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 4.416668891906738,
+        "observer_frame_at_ack": 265,
+        "real_seconds": 6.466666796,
+        "tick": 388
+      }
+    },
+    {
+      "index": 12,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-12.png",
+      "sha256": "1067ffb017b0d7c7c32909b3bceec0d3711b40d52dd4bdb4d4dd9fe49a8696f6",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 398,
+        "elapsed": 4.583337783813477,
+        "real_seconds": 6.633333466,
+        "due_elapsed": 4.5792694091796875,
+        "lateness_seconds": 0.0040683746337890625
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 4.616671562194824,
+        "observer_frame_at_ack": 277,
+        "real_seconds": 6.6666668,
+        "tick": 400
+      }
+    },
+    {
+      "index": 13,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-13.png",
+      "sha256": "5ff65d834ffb592151acf36a4efb152a80ac663ec55ffe1afa483d980297fe8f",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 411,
+        "elapsed": 4.800007343292236,
+        "real_seconds": 6.850000137,
+        "due_elapsed": 4.788653373718262,
+        "lateness_seconds": 0.01135396957397461
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 4.833341121673584,
+        "observer_frame_at_ack": 290,
+        "real_seconds": 6.883333471,
+        "tick": 413
+      }
+    },
+    {
+      "index": 14,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-14.png",
+      "sha256": "ec3b9997781445c96c29d414aa1cf00c57bd1a1ca4dc9e6ae865413918a0e2cb",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 423,
+        "elapsed": 5.000010013580322,
+        "real_seconds": 7.050000141,
+        "due_elapsed": 4.998037338256836,
+        "lateness_seconds": 0.001972675323486328
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 5.03334379196167,
+        "observer_frame_at_ack": 302,
+        "real_seconds": 7.083333475,
+        "tick": 425
+      }
+    },
+    {
+      "index": 15,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-15.png",
+      "sha256": "da308b5e06cd73ec5eb9a2aee9068918d568bf3ad7a48f59cf3d985be826ce5c",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 436,
+        "elapsed": 5.216679573059082,
+        "real_seconds": 7.266666812,
+        "due_elapsed": 5.207420825958252,
+        "lateness_seconds": 0.009258747100830078
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 5.25001335144043,
+        "observer_frame_at_ack": 315,
+        "real_seconds": 7.300000146,
+        "tick": 438
+      }
+    },
+    {
+      "index": 16,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-16.png",
+      "sha256": "b9342426092bbb4a23641c788a88dfce3f77da6e2e6d57ec61f57b5b44dd85ce",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 449,
+        "elapsed": 5.433349132537842,
+        "real_seconds": 7.483333483,
+        "due_elapsed": 5.416804313659668,
+        "lateness_seconds": 0.016544818878173828
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 5.4666829109191895,
+        "observer_frame_at_ack": 328,
+        "real_seconds": 7.516666817,
+        "tick": 451
+      }
+    },
+    {
+      "index": 17,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-17.png",
+      "sha256": "9fdaadf2e434fdb22b421e284ceb00ff5ec35dd2f230da42388d1c5defd60e0f",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 461,
+        "elapsed": 5.633351802825928,
+        "real_seconds": 7.683333487,
+        "due_elapsed": 5.626188278198242,
+        "lateness_seconds": 0.007163524627685547
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 5.666685581207275,
+        "observer_frame_at_ack": 340,
+        "real_seconds": 7.7166668210000005,
+        "tick": 463
+      }
+    },
+    {
+      "index": 18,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-18.png",
+      "sha256": "1ab761cfc6d4ddf5949af96584504ee0eeeff3bc17608d60eed63bf8172dfc47",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 474,
+        "elapsed": 5.8500213623046875,
+        "real_seconds": 7.900000158,
+        "due_elapsed": 5.835571765899658,
+        "lateness_seconds": 0.014449596405029297
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 5.883355140686035,
+        "observer_frame_at_ack": 353,
+        "real_seconds": 7.933333492,
+        "tick": 476
+      }
+    },
+    {
+      "index": 19,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-19.png",
+      "sha256": "d8fb1fc9ad537d80095978151bcca38a46953a71b84a7d5f501547ba9a139916",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 486,
+        "elapsed": 6.050024032592773,
+        "real_seconds": 8.100000162,
+        "due_elapsed": 6.044955253601074,
+        "lateness_seconds": 0.005068778991699219
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 6.083357810974121,
+        "observer_frame_at_ack": 365,
+        "real_seconds": 8.133333496,
+        "tick": 488
+      }
+    },
+    {
+      "index": 20,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-20.png",
+      "sha256": "ad7fbb31500a136533120684e9beeb2af1833c39960bd0f920e5c04398648f7b",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 499,
+        "elapsed": 6.266693592071533,
+        "real_seconds": 8.316666833,
+        "due_elapsed": 6.254339218139648,
+        "lateness_seconds": 0.012354373931884766
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 6.300027370452881,
+        "observer_frame_at_ack": 378,
+        "real_seconds": 8.350000167,
+        "tick": 501
+      }
+    },
+    {
+      "index": 21,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-21.png",
+      "sha256": "448273d48e17930705ff2cc0db0170e72dfa68ea52445ca285f75e45244ae696",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 511,
+        "elapsed": 6.466696262359619,
+        "real_seconds": 8.516666837,
+        "due_elapsed": 6.463723182678223,
+        "lateness_seconds": 0.0029730796813964844
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 6.500030040740967,
+        "observer_frame_at_ack": 390,
+        "real_seconds": 8.550000171,
+        "tick": 513
+      }
+    },
+    {
+      "index": 22,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-22.png",
+      "sha256": "dd1f1aa5e61b24f31add24c439af169d4539f149deff64a99d1d6efa93c46a8e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 524,
+        "elapsed": 6.683365821838379,
+        "real_seconds": 8.733333508,
+        "due_elapsed": 6.673107147216797,
+        "lateness_seconds": 0.010258674621582031
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 6.716699600219727,
+        "observer_frame_at_ack": 403,
+        "real_seconds": 8.766666842,
+        "tick": 526
+      }
+    },
+    {
+      "index": 23,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-23.png",
+      "sha256": "9c316076705fa6f9c486b6d4c457de0335ac611223800e8d5cd3553198281840",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 536,
+        "elapsed": 6.883368492126465,
+        "real_seconds": 8.933333512,
+        "due_elapsed": 6.882490158081055,
+        "lateness_seconds": 0.0008783340454101562
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 6.9167022705078125,
+        "observer_frame_at_ack": 415,
+        "real_seconds": 8.966666846,
+        "tick": 538
+      }
+    },
+    {
+      "index": 24,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-24.png",
+      "sha256": "47137d2b250b2648f6bc561a8c89aed706c0d5a7ce59613dd04915e2cb8c1c4e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 549,
+        "elapsed": 7.100038051605225,
+        "real_seconds": 9.150000183,
+        "due_elapsed": 7.091874122619629,
+        "lateness_seconds": 0.008163928985595703
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 7.133371829986572,
+        "observer_frame_at_ack": 428,
+        "real_seconds": 9.183333517,
+        "tick": 551
+      }
+    },
+    {
+      "index": 25,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-25.png",
+      "sha256": "32f8f0d40f34b98bec0aecbaeef72bdf927d993a799d07338c05166290e63419",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 562,
+        "elapsed": 7.316707611083984,
+        "real_seconds": 9.366666854,
+        "due_elapsed": 7.301257133483887,
+        "lateness_seconds": 0.015450477600097656
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 7.350041389465332,
+        "observer_frame_at_ack": 441,
+        "real_seconds": 9.400000188,
+        "tick": 564
+      }
+    },
+    {
+      "index": 26,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-26.png",
+      "sha256": "e9efc903ce2c822e503f30c921de2e45a4d373b82c023cd5e10fcc9b570ee7bd",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 574,
+        "elapsed": 7.51671028137207,
+        "real_seconds": 9.566666858,
+        "due_elapsed": 7.510641098022461,
+        "lateness_seconds": 0.006069183349609375
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 7.550044059753418,
+        "observer_frame_at_ack": 453,
+        "real_seconds": 9.600000192,
+        "tick": 576
+      }
+    },
+    {
+      "index": 27,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-27.png",
+      "sha256": "d760c748f68d32a310467cfaa7315b6682671134024ca7a494a3fc54c6039e4f",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 587,
+        "elapsed": 7.73337984085083,
+        "real_seconds": 9.783333529,
+        "due_elapsed": 7.720025062561035,
+        "lateness_seconds": 0.013354778289794922
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 7.766713619232178,
+        "observer_frame_at_ack": 466,
+        "real_seconds": 9.816666863,
+        "tick": 589
+      }
+    },
+    {
+      "index": 28,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-28.png",
+      "sha256": "0b0abffce7f32bd2d0f86aaf2729226ca01d799817a54fb10a447483368bed3e",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 599,
+        "elapsed": 7.933382511138916,
+        "real_seconds": 9.983333533,
+        "due_elapsed": 7.929409027099609,
+        "lateness_seconds": 0.003973484039306641
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 7.966716289520264,
+        "observer_frame_at_ack": 478,
+        "real_seconds": 10.016666867,
+        "tick": 601
+      }
+    },
+    {
+      "index": 29,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-29.png",
+      "sha256": "50a754ac6be7847c92f9b00d7355d46c0a0ba75d925857f671cfea1b2070a07b",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 612,
+        "elapsed": 8.150047302246094,
+        "real_seconds": 10.200000204,
+        "due_elapsed": 8.138792037963867,
+        "lateness_seconds": 0.011255264282226562
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 8.183380126953125,
+        "observer_frame_at_ack": 491,
+        "real_seconds": 10.233333538,
+        "tick": 614
+      }
+    },
+    {
+      "index": 30,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-30.png",
+      "sha256": "62022ea1f9b31bd4c73fc3efc882239e98eb56eec6c4bd164d3a397bd0e2af23",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 624,
+        "elapsed": 8.350044250488281,
+        "real_seconds": 10.400000208,
+        "due_elapsed": 8.348176002502441,
+        "lateness_seconds": 0.0018682479858398438
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 8.383377075195312,
+        "observer_frame_at_ack": 503,
+        "real_seconds": 10.433333542,
+        "tick": 626
+      }
+    },
+    {
+      "index": 31,
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/gait-31.png",
+      "sha256": "2c6d62c80f35659c7dd695021c17eec1c603fbbc24c2acfd85c95b153e7a54cd",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "request": {
+        "tick": 637,
+        "elapsed": 8.566707611083984,
+        "real_seconds": 10.616666879,
+        "due_elapsed": 8.557559967041016,
+        "lateness_seconds": 0.00914764404296875
+      },
+      "ack": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "elapsed": 8.600040435791016,
+        "observer_frame_at_ack": 516,
+        "real_seconds": 10.650000213,
+        "tick": 639
+      }
+    }
+  ],
+  "actual_request_span_seconds": 6.500042200088501,
+  "measured_period_seconds": 3.2454471588134766,
+  "global_false_rows": 5,
+  "global_culprit_row_counts": {},
+  "all_identity_epochs_retained": [
+    {
+      "elapsed": 0.0,
+      "identity": {
+        "current_lod_path": "runtime/PROP-39DEE01F00B0_skin_lod1.glb",
+        "driver_ids": [
+          4294953685,
+          4294953684,
+          4294953683,
+          4294953682,
+          4294953681,
+          4294953680,
+          4294953679,
+          4294953678,
+          4294953677,
+          4294953676
+        ],
+        "instance": "InstanceId(7b8c9e28-a42e-4881-a2b1-9c2ce1a02c41)",
+        "meshes": [
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880689,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4101, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880478,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4102, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880496,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4103, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880491,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4104, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880659,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4105, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880658,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4106, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880493,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4107, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880477,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 4108, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880485,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 3763, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880490,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 3764, generation: 1}"
+          },
+          {
+            "actual_production_zip_mapping": [
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 0,
+                "driver": 4294953685,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880655,
+                "scene_joint_name": "prop_visual_joint_0"
+              },
+              {
+                "actual_CowLeg_role": null,
+                "binding_slot": 1,
+                "driver": 4294953684,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880464,
+                "scene_joint_name": "prop_visual_joint_1"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  false
+                ],
+                "binding_slot": 2,
+                "driver": 4294953683,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880654,
+                "scene_joint_name": "prop_visual_joint_2"
+              },
+              {
+                "actual_CowLeg_role": [
+                  0,
+                  true
+                ],
+                "binding_slot": 3,
+                "driver": 4294953682,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880669,
+                "scene_joint_name": "prop_visual_joint_3"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  false
+                ],
+                "binding_slot": 4,
+                "driver": 4294953681,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880653,
+                "scene_joint_name": "prop_visual_joint_4"
+              },
+              {
+                "actual_CowLeg_role": [
+                  1,
+                  true
+                ],
+                "binding_slot": 5,
+                "driver": 4294953680,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880454,
+                "scene_joint_name": "prop_visual_joint_5"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  false
+                ],
+                "binding_slot": 6,
+                "driver": 4294953679,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880652,
+                "scene_joint_name": "prop_visual_joint_6"
+              },
+              {
+                "actual_CowLeg_role": [
+                  2,
+                  true
+                ],
+                "binding_slot": 7,
+                "driver": 4294953678,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880670,
+                "scene_joint_name": "prop_visual_joint_7"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  false
+                ],
+                "binding_slot": 8,
+                "driver": 4294953677,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880459,
+                "scene_joint_name": "prop_visual_joint_8"
+              },
+              {
+                "actual_CowLeg_role": [
+                  3,
+                  true
+                ],
+                "binding_slot": 9,
+                "driver": 4294953676,
+                "mapping_source": "props::drive_actor_skins zip(skin.joints,binding.drivers); actual CowLeg component supplies semantics, not GLTF source order",
+                "scene_joint": 12884880455,
+                "scene_joint_name": "prop_visual_joint_9"
+              }
+            ],
+            "entity": 12884880484,
+            "inverse_bindposes": "AssetId<bevy_mesh::skinning::SkinnedMeshInverseBindposes>{ index: 4, generation: 1}",
+            "joint_ids": [
+              12884880655,
+              12884880464,
+              12884880654,
+              12884880669,
+              12884880653,
+              12884880454,
+              12884880652,
+              12884880670,
+              12884880459,
+              12884880455
+            ],
+            "mesh": "AssetId<bevy_mesh::mesh::Mesh>{ index: 3708, generation: 1}"
+          }
+        ],
+        "owner": 4294953686,
+        "root": 4294953675,
+        "scene": "AssetId<bevy_world_serialization::world_asset::WorldAsset>{ index: 8, generation: 1}"
+      },
+      "reason": null
+    }
+  ],
+  "original_outcomes_unchanged": {
+    "verifier": "original-animal-contact-matrix/v4-held-brake",
+    "native_case_completed": true,
+    "errors": [],
+    "foreign_contacts": [],
+    "near_pass": {
+      "actual_brake_tick": 152,
+      "actual_full_collider_intervals": 27,
+      "actual_stopped_tick": 236,
+      "brake_policy_observations": [
+        {
+          "actual_authoritative_ecs_signed_forward_speed": 15.200305938720703,
+          "actual_backend_signed_forward_speed": 15.200305938720703,
+          "actual_next_fixed_tick_budget": 1,
+          "authority_writes": false,
+          "edge": "pressed",
+          "fixed_dt": 0.01666666753590107,
+          "plan": "hold real S across guarded single-fixed-step input frames; release before next eligible reverse force",
+          "tick": 151
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301889419555664,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 11.326516151428223,
+          "actual_velocity": [
+            2.4109930992126465,
+            0.7730727195739746,
+            11.066937446594238
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 172
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301887929439545,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 11.14373779296875,
+          "actual_velocity": [
+            2.3720240592956543,
+            0.7593176960945129,
+            10.888360023498535
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 173
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301884949207306,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.961031913757324,
+          "actual_velocity": [
+            2.333075523376465,
+            0.7460420727729797,
+            10.709855079650879
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 174
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301884949207306,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.778436660766602,
+          "actual_velocity": [
+            2.2941513061523438,
+            0.7330559492111206,
+            10.53145694732666
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 175
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301883459091187,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.596012115478516,
+          "actual_velocity": [
+            2.255263090133667,
+            0.7199521064758301,
+            10.353224754333496
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 176
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301881968975067,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.41370964050293,
+          "actual_velocity": [
+            2.216403007507324,
+            0.7067954540252686,
+            10.1751127243042
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 177
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301881968975067,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.231515884399414,
+          "actual_velocity": [
+            2.177563428878784,
+            0.6940569877624512,
+            9.997106552124023
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 178
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301883459091187,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 10.049382209777832,
+          "actual_velocity": [
+            2.1387405395507812,
+            0.6818662285804749,
+            9.819158554077148
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 179
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301884949207306,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 9.867374420166016,
+          "actual_velocity": [
+            2.0999460220336914,
+            0.6696233153343201,
+            9.641332626342773
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 180
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301884949207306,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 9.685518264770508,
+          "actual_velocity": [
+            2.061183452606201,
+            0.6573310494422913,
+            9.463655471801758
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 181
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301883459091187,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 9.504034042358398,
+          "actual_velocity": [
+            2.0224947929382324,
+            0.6428841948509216,
+            9.286344528198242
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 182
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301880478858948,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 9.322627067565918,
+          "actual_velocity": [
+            1.9838265180587769,
+            0.6289189457893372,
+            9.109106063842773
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 183
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301880478858948,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 9.141297340393066,
+          "actual_velocity": [
+            1.9451731443405151,
+            0.6156286001205444,
+            8.931943893432617
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 184
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301880478858948,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.960087776184082,
+          "actual_velocity": [
+            1.9065459966659546,
+            0.6023446321487427,
+            8.754899978637695
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 185
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301878988742828,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.77895736694336,
+          "actual_velocity": [
+            1.867937445640564,
+            0.5896409749984741,
+            8.57793140411377
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 186
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301878988742828,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.597853660583496,
+          "actual_velocity": [
+            1.8293360471725464,
+            0.5776814222335815,
+            8.40099048614502
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 187
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301878988742828,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.41685962677002,
+          "actual_velocity": [
+            1.7907589673995972,
+            0.5657221078872681,
+            8.224154472351074
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 188
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301878988742828,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.235910415649414,
+          "actual_velocity": [
+            1.7521928548812866,
+            0.5544894933700562,
+            8.047362327575684
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 189
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301880478858948,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 8.055192947387695,
+          "actual_velocity": [
+            1.713675856590271,
+            0.5421249866485596,
+            7.870797157287598
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 190
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301878988742828,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 7.874574184417725,
+          "actual_velocity": [
+            1.6751811504364014,
+            0.5298990607261658,
+            7.694328784942627
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 191
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.2130187749862671,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 7.694241523742676,
+          "actual_velocity": [
+            1.636741280555725,
+            0.5164758563041687,
+            7.5181403160095215
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 192
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.2130187749862671,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 7.514008522033691,
+          "actual_velocity": [
+            1.5983238220214844,
+            0.5031172037124634,
+            7.342048645019531
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 193
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.2130187451839447,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 7.333850383758545,
+          "actual_velocity": [
+            1.5599229335784912,
+            0.4902263283729553,
+            7.166031360626221
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 194
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.2130187451839447,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 7.15378475189209,
+          "actual_velocity": [
+            1.521544337272644,
+            0.4775090217590332,
+            6.990102767944336
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 195
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.973816871643066,
+          "actual_velocity": [
+            1.4831880331039429,
+            0.4648836553096771,
+            6.814270973205566
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 196
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.793910503387451,
+          "actual_velocity": [
+            1.4448446035385132,
+            0.45284315943717957,
+            6.638497829437256
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 197
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.614128112792969,
+          "actual_velocity": [
+            1.406529188156128,
+            0.44053876399993896,
+            6.4628448486328125
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 198
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.4343647956848145,
+          "actual_velocity": [
+            1.3682188987731934,
+            0.4288639426231384,
+            6.287211894989014
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 199
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.254762649536133,
+          "actual_velocity": [
+            1.3299404382705688,
+            0.4169198274612427,
+            6.11173677444458
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 200
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 6.0752692222595215,
+          "actual_velocity": [
+            1.291688084602356,
+            0.40479475259780884,
+            5.936366081237793
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 201
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.895858287811279,
+          "actual_velocity": [
+            1.2534542083740234,
+            0.39293256402015686,
+            5.7610764503479
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 202
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770482182502747
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.71660852432251,
+          "actual_velocity": [
+            1.2152520418167114,
+            0.3805847465991974,
+            5.585944175720215
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 203
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.5374555587768555,
+          "actual_velocity": [
+            1.1770721673965454,
+            0.3682705760002136,
+            5.410908222198486
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 204
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.358365058898926,
+          "actual_velocity": [
+            1.1389069557189941,
+            0.3564186692237854,
+            5.235930919647217
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 205
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.179388523101807,
+          "actual_velocity": [
+            1.1007678508758545,
+            0.3442169427871704,
+            5.061065673828125
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 206
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 5.000494956970215,
+          "actual_velocity": [
+            1.0626451969146729,
+            0.3321971297264099,
+            4.8862810134887695
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 207
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 4.821669578552246,
+          "actual_velocity": [
+            1.0245410203933716,
+            0.3204268515110016,
+            4.711562633514404
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 208
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 4.642950057983398,
+          "actual_velocity": [
+            0.9864590764045715,
+            0.30842211842536926,
+            4.536947727203369
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 209
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 4.464299201965332,
+          "actual_velocity": [
+            0.9483926892280579,
+            0.2966625988483429,
+            4.362399101257324
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 210
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 4.285746097564697,
+          "actual_velocity": [
+            0.910347580909729,
+            0.2848131060600281,
+            4.187946319580078
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 211
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 4.1072845458984375,
+          "actual_velocity": [
+            0.872323751449585,
+            0.27286601066589355,
+            4.013582706451416
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 212
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.9288792610168457,
+          "actual_velocity": [
+            0.8343126177787781,
+            0.26130521297454834,
+            3.839273452758789
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 213
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.750580072402954,
+          "actual_velocity": [
+            0.7963255643844604,
+            0.2493859827518463,
+            3.6650679111480713
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 214
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301867067813873,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.5724291801452637,
+          "actual_velocity": [
+            0.7583673596382141,
+            0.2371756136417389,
+            3.4910080432891846
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 215
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301865577697754,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.3943419456481934,
+          "actual_velocity": [
+            0.7204228043556213,
+            0.22527752816677094,
+            3.317009925842285
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 216
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301864087581635,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.216352939605713,
+          "actual_velocity": [
+            0.682500422000885,
+            0.21309258043766022,
+            3.1431078910827637
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 217
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301865577697754,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 3.0384275913238525,
+          "actual_velocity": [
+            0.6445916295051575,
+            0.2011648565530777,
+            2.9692678451538086
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 218
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301864087581635,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 2.860577344894409,
+          "actual_velocity": [
+            0.6067002415657043,
+            0.18928997218608856,
+            2.7955009937286377
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 219
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301862597465515,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 2.6828560829162598,
+          "actual_velocity": [
+            0.5688338279724121,
+            0.17714108526706696,
+            2.6218605041503906
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 220
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301865577697754,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 2.5051863193511963,
+          "actual_velocity": [
+            0.5309790968894958,
+            0.16538147628307343,
+            2.448270320892334
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 221
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301868557929993,
+            0.0,
+            0.9770482182502747
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 2.3276000022888184,
+          "actual_velocity": [
+            0.49314355850219727,
+            0.1534615457057953,
+            2.2747609615325928
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 222
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 2.1500840187072754,
+          "actual_velocity": [
+            0.45532357692718506,
+            0.14159779250621796,
+            2.101320743560791
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 223
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.9726157188415527,
+          "actual_velocity": [
+            0.4175138473510742,
+            0.13012342154979706,
+            1.927927017211914
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 224
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.7952498197555542,
+          "actual_velocity": [
+            0.37972718477249146,
+            0.11816930770874023,
+            1.7546329498291016
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 225
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.6179412603378296,
+          "actual_velocity": [
+            0.3419536054134369,
+            0.1064072996377945,
+            1.5813947916030884
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 226
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.440695881843567,
+          "actual_velocity": [
+            0.30419403314590454,
+            0.09475838392972946,
+            1.4082181453704834
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 227
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.26353120803833,
+          "actual_velocity": [
+            0.2664523124694824,
+            0.08292967826128006,
+            1.235120177268982
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 228
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 1.086411952972412,
+          "actual_velocity": [
+            0.2287207543849945,
+            0.07141397148370743,
+            1.0620665550231934
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 229
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301865577697754,
+            0.0,
+            0.9770480394363403
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 0.9093712568283081,
+          "actual_velocity": [
+            0.19100655615329742,
+            0.05971664935350418,
+            0.8890896439552307
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 230
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 0.732399582862854,
+          "actual_velocity": [
+            0.15330755710601807,
+            0.047966375946998596,
+            0.7161799073219299
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 231
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 0.555467426776886,
+          "actual_velocity": [
+            0.1156172975897789,
+            0.03657965734601021,
+            0.5433087348937988
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 232
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301871538162231,
+            0.0,
+            0.9770480990409851
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 0.3786226809024811,
+          "actual_velocity": [
+            0.07794651389122009,
+            0.024828825145959854,
+            0.3705228269100189
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 233
+        },
+        {
+          "actual_drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+          "actual_forward_axis": [
+            0.21301870048046112,
+            0.0,
+            0.9770481586456299
+          ],
+          "actual_ordinary_riding_input_unmodified_by_mount_reset": true,
+          "actual_reverse_policy_acceleration": null,
+          "actual_signed_forward_speed": 0.2018345445394516,
+          "actual_velocity": [
+            0.04028816148638725,
+            0.013158501125872135,
+            0.19779211282730103
+          ],
+          "authority_writes": false,
+          "fixed_dt": 0.01666666753590107,
+          "phase": "FixedUpdate after final Cleanup::stagger before vehicle::forces",
+          "tick": 234
+        },
+        {
+          "actual_authoritative_ecs_signed_forward_speed": 0.025093646720051765,
+          "actual_backend_signed_forward_speed": 0.025093646720051765,
+          "actual_next_fixed_tick_budget": 1,
+          "authority_writes": false,
+          "edge": "released",
+          "either_current_frame_reverse_eligible": true,
+          "reason": "current post-step velocity would enter reverse on next force evaluation; actual key release is consumed first",
+          "tick": 235
+        },
+        {
+          "actual_brake_intent": false,
+          "actual_signed_forward_speed": -0.010021734051406384,
+          "actual_total_speed": 0.014497802592813969,
+          "stop_witness": "total backend speed inside existing reverse-entry near-zero policy, with brake released; no authored velocity/pose write",
+          "tick": 236
+        }
+      ],
+      "brake_press_tick": 151,
+      "brake_release_tick": 235,
+      "closest_interval": {
+        "bike_collider": 4294951945,
+        "from_tick": 135,
+        "query": {
+          "actual_root_interval_lower_m": 0.6438266038894653,
+          "actual_root_interval_upper_m": 0.6526301503181458,
+          "continuous_shape_hit": false,
+          "shape_binding": "original backend aggregate including initial child bindings; live articulation is checked separately"
+        },
+        "scope": "actual complete backend collider shapes/poses; endpoint rigid motion per fixed interval, not analytic intrastep gait",
+        "target_collider": 4294953686,
+        "to_tick": 136
+      },
+      "closest_view_requested": true,
+      "completed": true,
+      "fully_ahead_tick": 151,
+      "geometry_scope": "all actual original backend colliders including animated children; rigid endpoint fixed-interval sweep/distance bound, not exact intrastep articulation",
+      "input_scope": "two real KeyS edges after full-volume pass; one physics-advancing input frame only, then brake-off coasting and actual near-zero stop witness; no authority writes/human claim",
+      "intersecting_intervals": 0,
+      "minimum_interval_clearance_lower_m": 0.6438266038894653,
+      "minimum_sampled_clearance_upper_m": 0.6526301503181458,
+      "rider_no_fall_no_rescue": true,
+      "target_unchanged": true,
+      "was_fully_behind": true
+    }
+  },
+  "original_v1_census_summary": {
+    "schema": "actual-standing-cow-driver-motion/v1",
+    "rows_count": 265,
+    "two_periods_observed_ready": false,
+    "errors": [
+      "original global readiness lost; not bypassed"
+    ]
+  },
+  "scope": [
+    "32 sampled PNGs, nominal about4.8fps; not continuous video",
+    "ACK observes tick/time/dimensions, NOT selected identity; readiness applies only to actual retained row frames",
+    "global false is retained independently; no continuous global-ready claim",
+    "no RFU-MOUNT-01 closure, human visual approval, hoof-support or performance claim"
+  ],
+  "requirement_closures": [],
+  "human_approval": false,
+  "input_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/animal-native-pilot.json",
+  "input_report_sha256": "53688d854b70c1526ce08913d5241e49a2c4acc7f8e85f2cdd198d40a44d3f15",
+  "validator_sha256": "33915b04bff30e81f50e813ceb9f099d42d2737b0b26eea6aebbf6d6c69dd85b"
+}

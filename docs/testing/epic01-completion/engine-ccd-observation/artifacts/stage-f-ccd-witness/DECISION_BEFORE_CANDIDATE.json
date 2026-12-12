@@ -1,0 +1,27 @@
+{
+  "authorization": "Root approved one isolated Stage E diagnostic derivative with only CCD observer patch 78706d99",
+  "base_source": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+  "base_binary": "0c877c08d7b19dc532d4c9c061792004d8758f5270f60bb74ecd824689d71169",
+  "patch": {
+    "status": "PRIVATE_PROPOSAL_UNAPPLIED_UNCOMPILED",
+    "base_E_source_sha256": "bab914def2378cc99170ff44012263b038dd42ea598f12f3f6dde24b1545354b",
+    "base_E_binary_sha256": "0c877c08d7b19dc532d4c9c061792004d8758f5270f60bb74ecd824689d71169",
+    "patch_sha256": "78706d9963381e37ceb0b1e8ecb5cbe53ac7d62e53f8ae1bc41963a1333e053b",
+    "changes": {
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd_raw_probe.rs": {
+        "before_sha256": null,
+        "proposed_sha256": "6a37061351e6ef12c9febe3e6d44487f549e4898e444bbe71e95e1fa2e08237c"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/mod.rs": {
+        "before_sha256": "f48b2fbccfb91161fbdeec556f673050306ba7254844ee689d12b60e29de1665",
+        "proposed_sha256": "32cf4a12cfc52eb6a10cef91749f7d621e4f987c824334f452674ea84e170817"
+      },
+      "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": {
+        "before_sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9",
+        "proposed_sha256": "b5360d12f1796ff65d399d9a81d0f24237af86d9e1c04ceaf19dd39550dbfafc"
+      }
+    }
+  },
+  "native_performance_allowed": false,
+  "baseline_identity_not_promised": true
+}

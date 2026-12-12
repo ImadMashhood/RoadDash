@@ -1,0 +1,575 @@
+{
+  "B-compiler": {
+    "full_original_json_sha256": "8d2c7c8fa0b5a8a30380929fa696855571d6032f8969a1dc74a8ea59f391444e",
+    "error_count": 0,
+    "relevant_artifacts": [
+      {
+        "package_id": "path+file:///tmp/epic01-parry-simplex-repair#parry3d@0.31.1",
+        "manifest_path": "/tmp/epic01-parry-simplex-repair/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "parry3d",
+          "src_path": "/tmp/epic01-parry-simplex-repair/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "dim3",
+          "downcast-rs",
+          "ena",
+          "f32",
+          "hashbrown",
+          "parallel",
+          "rayon",
+          "required-features",
+          "rstar",
+          "slab",
+          "smallvec",
+          "std"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-simplex-only/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+        "manifest_path": "/tmp/epic01-simplex-only/vendor/rapier3d-0.36.1/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "rapier3d",
+          "src_path": "/tmp/epic01-simplex-only/vendor/rapier3d-0.36.1/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "default",
+          "dim3",
+          "f32",
+          "parallel",
+          "std"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-simplex-only/vendor/bevy_rapier3d-0.37.0#bevy_rapier3d@0.37.0",
+        "manifest_path": "/tmp/epic01-simplex-only/vendor/bevy_rapier3d-0.37.0/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "bevy_rapier3d",
+          "src_path": "/tmp/epic01-simplex-only/vendor/bevy_rapier3d-0.37.0/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "dim3",
+          "parallel"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-simplex-only#road-dash@0.1.0",
+        "manifest_path": "/tmp/epic01-simplex-only/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "road_dash",
+          "src_path": "/tmp/epic01-simplex-only/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "1",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": true
+        },
+        "features": [
+          "default",
+          "devtools",
+          "netplay",
+          "offline",
+          "parallel_physics"
+        ],
+        "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-9492d995778ead06",
+        "fresh": false
+      }
+    ]
+  },
+  "D-compiler": {
+    "full_original_json_sha256": "dbbc4f00657664c8f1333b890b0a1386488a55ac44a6bd11c0d73298ce89c049",
+    "error_count": 8,
+    "relevant_artifacts": [
+      {
+        "package_id": "path+file:///tmp/epic01-parry-simplex-repair#parry3d@0.31.1",
+        "manifest_path": "/tmp/epic01-parry-simplex-repair/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "parry3d",
+          "src_path": "/tmp/epic01-parry-simplex-repair/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "dim3",
+          "downcast-rs",
+          "ena",
+          "f32",
+          "hashbrown",
+          "parallel",
+          "rayon",
+          "required-features",
+          "rstar",
+          "slab",
+          "smallvec",
+          "std"
+        ],
+        "executable": null,
+        "fresh": true
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "rapier3d",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "default",
+          "dim3",
+          "f32",
+          "parallel",
+          "std"
+        ],
+        "executable": null,
+        "fresh": true
+      }
+    ]
+  },
+  "D-retry-compiler": {
+    "full_original_json_sha256": "758b720f3a261a3546f906afa620fc0214343109be5a9319be00528ca1d1d61d",
+    "error_count": 0,
+    "relevant_artifacts": [
+      {
+        "package_id": "path+file:///tmp/epic01-parry-simplex-repair#parry3d@0.31.1",
+        "manifest_path": "/tmp/epic01-parry-simplex-repair/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "parry3d",
+          "src_path": "/tmp/epic01-parry-simplex-repair/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "dim3",
+          "downcast-rs",
+          "ena",
+          "f32",
+          "hashbrown",
+          "parallel",
+          "rayon",
+          "required-features",
+          "rstar",
+          "slab",
+          "smallvec",
+          "std"
+        ],
+        "executable": null,
+        "fresh": true
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "rapier3d",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "default",
+          "dim3",
+          "f32",
+          "parallel",
+          "std"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/bevy_rapier3d-0.37.0#bevy_rapier3d@0.37.0",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/bevy_rapier3d-0.37.0/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "bevy_rapier3d",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/bevy_rapier3d-0.37.0/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "dim3",
+          "parallel"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D#road-dash@0.1.0",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "road_dash",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "1",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": true
+        },
+        "features": [
+          "default",
+          "devtools",
+          "netplay",
+          "offline",
+          "parallel_physics"
+        ],
+        "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-7e3567770d74b0ed",
+        "fresh": false
+      }
+    ]
+  },
+  "D-guards-compiler": {
+    "full_original_json_sha256": "5cb81ee6e1d5c8554ef948e38f19f67b211193aa1675913d789b5c7f90c5995c",
+    "error_count": 0,
+    "relevant_artifacts": [
+      {
+        "package_id": "path+file:///tmp/epic01-parry-simplex-repair#parry3d@0.31.1",
+        "manifest_path": "/tmp/epic01-parry-simplex-repair/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "parry3d",
+          "src_path": "/tmp/epic01-parry-simplex-repair/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "dim3",
+          "downcast-rs",
+          "ena",
+          "f32",
+          "hashbrown",
+          "parallel",
+          "rayon",
+          "required-features",
+          "rstar",
+          "slab",
+          "smallvec",
+          "std"
+        ],
+        "executable": null,
+        "fresh": true
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "rapier3d",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "default",
+          "dim3",
+          "f32",
+          "parallel",
+          "std"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/rr-band-simplex-D-guards#rr-legacy-heap-guards@0.1.0",
+        "manifest_path": "/tmp/rr-band-simplex-D-guards/Cargo.toml",
+        "target": {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "rr-legacy-heap-guards",
+          "src_path": "/tmp/rr-band-simplex-D-guards/src/main.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "1",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [],
+        "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+        "fresh": false
+      }
+    ]
+  },
+  "D-helper-workspace-compiler": {
+    "full_original_json_sha256": "6727d1e2fe55a09e0141d9828dc4c9a21c10f909af48d37316c88c0013a2f961",
+    "error_count": 0,
+    "relevant_artifacts": [
+      {
+        "package_id": "path+file:///tmp/epic01-parry-simplex-repair#parry3d@0.31.1",
+        "manifest_path": "/tmp/epic01-parry-simplex-repair/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "parry3d",
+          "src_path": "/tmp/epic01-parry-simplex-repair/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "alloc",
+          "dim3",
+          "downcast-rs",
+          "ena",
+          "f32",
+          "hashbrown",
+          "parallel",
+          "rayon",
+          "required-features",
+          "rstar",
+          "slab",
+          "smallvec",
+          "std"
+        ],
+        "executable": null,
+        "fresh": false
+      },
+      {
+        "package_id": "path+file:///tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+        "manifest_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "rapier3d",
+          "src_path": "/tmp/epic01-modern-band-simplex-D/vendor/rapier3d-0.36.1/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "3",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": true
+        },
+        "features": [
+          "alloc",
+          "default",
+          "dim3",
+          "f32",
+          "parallel",
+          "std"
+        ],
+        "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/rapier3d-4757d71ab42f4420",
+        "fresh": false
+      }
+    ]
+  }
+}

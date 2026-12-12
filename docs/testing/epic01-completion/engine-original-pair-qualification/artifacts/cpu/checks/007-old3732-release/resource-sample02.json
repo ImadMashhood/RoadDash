@@ -1,0 +1,23 @@
+{
+  "scope": "owned build resources only, not gameplay performance",
+  "process_discovery": "children from ALLthread task directories, not just Cargo mainthread",
+  "elapsed_s": 1.00172600208316,
+  "cpu_cores_same_generation_lower_bound": 0.9783114324296471,
+  "rss_kb_process_sum": 423320,
+  "processes": [
+    {
+      "pid": 3207123,
+      "start_ticks": 58940944,
+      "comm": "cargo",
+      "ticks": 166,
+      "rss_kb": 137000
+    },
+    {
+      "pid": 3211264,
+      "start_ticks": 58962997,
+      "comm": "rustc",
+      "ticks": 258,
+      "rss_kb": 286320
+    }
+  ]
+}

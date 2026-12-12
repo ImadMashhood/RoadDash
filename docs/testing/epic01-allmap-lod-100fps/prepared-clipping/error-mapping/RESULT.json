@@ -1,0 +1,19 @@
+{
+  "start": 1796931286.2559154,
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/actual-retry01/controls-binary",
+    "world_gen::hills::mounted_support::prepared_geometry_tests::prepared_error_mapping_preserves_all_original_variants",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "limit_seconds": 180,
+  "binary_before": "244508065b60234f96539bd5223bf0fa50d2797c36cb32c6842820e6843a70a2",
+  "source_pins_sha256": "8b11ab78cfa23897041ae28aae66c7f6a9a7768d861cb1f708762192d650955d",
+  "selection_sha256": null,
+  "exit_code": 0,
+  "status": "PASS",
+  "binary_after": "244508065b60234f96539bd5223bf0fa50d2797c36cb32c6842820e6843a70a2",
+  "seconds": 6.00829815864563,
+  "actual_anchor_reason_counts": {}
+}

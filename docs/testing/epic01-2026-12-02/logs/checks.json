@@ -1,0 +1,110 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.502
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 12.355
+  },
+  {
+    "name": "workspace-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "duration_seconds": 172.66
+  },
+  {
+    "name": "domain-content-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core",
+      "-p",
+      "rr_content"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 3.047
+  },
+  {
+    "name": "simulated-soak",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "ten_minute_aggressive",
+      "--",
+      "--ignored",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 38.564
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 26.801
+  },
+  {
+    "name": "release-build",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 87.565
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py",
+      "--output",
+      "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-2026-12-02/logs/audit.json"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 0.637
+  },
+  {
+    "name": "audit-after-source-hash-refresh",
+    "command": [
+      "python3",
+      "tools/audit.py",
+      "--output",
+      "docs/testing/epic01-2026-12-02/logs/audit.json"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.751
+  }
+]

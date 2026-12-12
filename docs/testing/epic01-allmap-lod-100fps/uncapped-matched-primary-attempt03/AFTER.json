@@ -1,0 +1,133 @@
+{
+  "status": "FAILED",
+  "completed_cases": 12,
+  "blocks": [
+    {
+      "index": 1,
+      "label": "baseline",
+      "repeat": 1,
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/runner_bridge.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile02-baseline/uncapped-road-dash",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/01-baseline-repeat1",
+        "--track",
+        "all",
+        "--scenario",
+        "race",
+        "--frames",
+        "1800",
+        "--runs",
+        "1",
+        "--fixed-executor",
+        "multi",
+        "--load-jobs",
+        "2"
+      ],
+      "started_utc": "2026-12-10T18:56:14Z",
+      "exit": 0,
+      "contaminants": [],
+      "finished_utc": "2026-12-10T19:00:26Z"
+    },
+    {
+      "index": 2,
+      "label": "source04",
+      "repeat": 1,
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/runner_bridge.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile01-source04/uncapped-road-dash",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1",
+        "--track",
+        "all",
+        "--scenario",
+        "race",
+        "--frames",
+        "1800",
+        "--runs",
+        "1",
+        "--fixed-executor",
+        "multi",
+        "--load-jobs",
+        "2"
+      ],
+      "started_utc": "2026-12-10T19:00:26Z",
+      "exit": 0,
+      "contaminants": [],
+      "finished_utc": "2026-12-10T19:04:37Z"
+    },
+    {
+      "index": 3,
+      "label": "source04",
+      "repeat": 2,
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/runner_bridge.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile01-source04/uncapped-road-dash",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/03-source04-repeat2",
+        "--track",
+        "all",
+        "--scenario",
+        "race",
+        "--frames",
+        "1800",
+        "--runs",
+        "1",
+        "--fixed-executor",
+        "multi",
+        "--load-jobs",
+        "2"
+      ],
+      "started_utc": "2026-12-10T19:04:37Z",
+      "exit": 0,
+      "contaminants": [],
+      "finished_utc": "2026-12-10T19:08:43Z"
+    },
+    {
+      "index": 4,
+      "label": "baseline",
+      "repeat": 2,
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/runner_bridge.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/compile02-baseline/uncapped-road-dash",
+        "--output",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/04-baseline-repeat2",
+        "--track",
+        "all",
+        "--scenario",
+        "race",
+        "--frames",
+        "1800",
+        "--runs",
+        "1",
+        "--fixed-executor",
+        "multi",
+        "--load-jobs",
+        "2"
+      ],
+      "started_utc": "2026-12-10T19:08:43Z",
+      "exit": -2,
+      "contaminants": [
+        {
+          "pid": 2579,
+          "comm": "baloo_file",
+          "state": "R",
+          "executable": "/usr/libexec/kf6/baloo_file",
+          "arguments": "/usr/libexec/kf6/baloo_file "
+        }
+      ],
+      "finished_utc": "2026-12-10T19:11:41Z"
+    }
+  ],
+  "pin_mismatches": [],
+  "wall_seconds": 928.884860651,
+  "finished_utc": "2026-12-10T19:11:43Z"
+}

@@ -1,0 +1,9 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.30s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-16177445c288376c)
+
+running 2 tests
+test verification::animal_contacts::tests::exact_case_parser_does_not_promote_unimplemented_matrix_to_pilot ... ok
+test verification::animal_contacts::tests::independent_original_body_interval_detects_crossing_and_separated_path ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+

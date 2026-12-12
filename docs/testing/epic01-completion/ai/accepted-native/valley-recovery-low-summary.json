@@ -1,0 +1,56 @@
+{
+  "child_user_seconds": 122.075897,
+  "child_system_seconds": 26.152434999999997,
+  "key": "valley-recovery-low",
+  "command": [
+    "python3",
+    "tools/run_racer_ai_checks.py",
+    "--binary",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+    "--case",
+    "recovery",
+    "--track",
+    "valley",
+    "--label",
+    "epic01-accepted-valley-recovery-low"
+  ],
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "returncode": 1,
+  "quality": "low",
+  "seed": 25,
+  "performance_claim": false,
+  "wall_seconds": 54.77832621795824,
+  "raw_folder": "docs/testing/issue26-racer-ai/epic01-accepted-valley-recovery-low",
+  "inherited_roaddash_overrides": "all removed",
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "low"
+  },
+  "native_sha256": "6412f6468b2c0f666b95d7cbb761ca1d1750340d55e408f7cd9400a9ed17b660",
+  "runtime_error_lines": [
+    "thread 'Compute Task Pool (5)' (2042927) panicked at src/verification.rs:1137:5:"
+  ],
+  "receipt": {
+    "authority_ticks": null,
+    "authority_complete": null,
+    "survey_finished": false,
+    "recorded_frames": null,
+    "case": "recovery",
+    "track": "valley",
+    "synthetic_segment": false,
+    "segment_passed": null,
+    "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+    "exit_code": 101,
+    "render_errors": true,
+    "completed": false,
+    "requested_frames": null,
+    "route": 0,
+    "timing_required": false,
+    "timing_complete": false,
+    "timing_proof": null,
+    "recorded_finished_ids": [],
+    "elapsed_seconds": 54.720043897628784,
+    "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+  },
+  "reports": {}
+}

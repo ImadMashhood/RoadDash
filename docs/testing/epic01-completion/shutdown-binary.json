@@ -1,0 +1,9 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/shutdown-road-dash",
+  "binary_sha256": "c03d3405b6b32735e8b25bc8ddeee035c60c96007c6c32036e65abd35d3d9f5e",
+  "source_manifest_sha256": "60ce5937c2b3d57fc481aa1e7aa965d8ed0ac25e244e1bc17457d53b57e75a70",
+  "source_file_count": 1181,
+  "build_receipt": "shutdown-integrated-checks/checks.json",
+  "known_enabled_failure": null,
+  "native_acceptance": "pending"
+}

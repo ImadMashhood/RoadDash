@@ -1,0 +1,10 @@
+{
+  "rows18": true,
+  "all_non_timing_fields_match_previous_b48": true,
+  "excluded": [
+    "headless_wall_ms"
+  ],
+  "previous": "physics/clearance-default-passivity/ungated.json",
+  "current": "physics/cow-lease-default-passivity/ungated.json",
+  "performance_claim": false
+}

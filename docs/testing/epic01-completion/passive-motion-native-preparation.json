@@ -1,0 +1,43 @@
+{
+  "preparation_only": true,
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/queue-motion-road-dash",
+  "binary_sha256": "1714c88a0508aa2fb4b9cecb7d935029a59ab63a6d531da308cc5e269dd6e720",
+  "source_manifest_sha256": "a180fa470aab05b908fcd6b2b65d62aca69aa2799d31bf6c8e0836e1fc8b2cff",
+  "source_file_count": 740,
+  "plan": [
+    {
+      "key": "strict-queue",
+      "track": "hills",
+      "quality": "high production default",
+      "flags": [
+        "--smoke-test"
+      ],
+      "timeout_seconds": 900,
+      "fixed_tick_boundary": 2280,
+      "native_acceptance": "escape-retry"
+    },
+    {
+      "key": "city-recovery-medium",
+      "track": "city",
+      "quality": "medium",
+      "case": "recovery",
+      "timeout_seconds": 1250,
+      "child_native_timeout_seconds": 1200,
+      "native_render_frame_bound": 6000,
+      "required_remounts": 2
+    },
+    {
+      "key": "hills-route0-ordinary",
+      "track": "hills",
+      "quality": "high production default",
+      "case": "race",
+      "route": 0,
+      "frames": 36000,
+      "timeout_seconds": 1850,
+      "child_native_timeout_seconds": 1800,
+      "timing_required": false,
+      "synthetic_segment": false
+    }
+  ],
+  "execution_requires": "--execute --expected-source-sha256 a180fa470aab05b908fcd6b2b65d62aca69aa2799d31bf6c8e0836e1fc8b2cff"
+}

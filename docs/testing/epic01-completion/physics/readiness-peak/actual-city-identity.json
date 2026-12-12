@@ -1,0 +1,2411 @@
+{
+  "actual_current_retained": [
+    {
+      "crossing_end": [
+        -193.07427978515625,
+        459.58056640625
+      ],
+      "crossing_end_f32_bits": [
+        3275821828,
+        1139133008
+      ],
+      "extent": 6.0,
+      "heading": -0.5445472598075867,
+      "id": "metro-walker-016",
+      "position": [
+        -205.733642578125,
+        451.91357421875
+      ],
+      "position_f32_bits": [
+        3276651472,
+        1138881776
+      ],
+      "route": 0,
+      "station": 500.0,
+      "station_f32_bits": 1140457472
+    },
+    {
+      "crossing_end": [
+        -458.88671875,
+        896.53955078125
+      ],
+      "crossing_end_f32_bits": [
+        3286593920,
+        1147150984
+      ],
+      "extent": 9.0,
+      "heading": -0.4845513105392456,
+      "id": "metro-walker-017",
+      "position": [
+        -471.9830017089844,
+        889.6455078125
+      ],
+      "position_f32_bits": [
+        3287023059,
+        1147038032
+      ],
+      "route": 0,
+      "station": 1012.0,
+      "station_f32_bits": 1149042688
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.26920148730278015,
+      "id": "metro-walker-051",
+      "position": [
+        -4.10833740234375,
+        52.7294921875
+      ],
+      "position_f32_bits": [
+        3229841280,
+        1112730368
+      ],
+      "route": 0,
+      "station": 52.0,
+      "station_f32_bits": 1112539136
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.4739784896373749,
+      "id": "metro-walker-071",
+      "position": [
+        -465.97442626953125,
+        910.7978515625
+      ],
+      "position_f32_bits": [
+        3286826170,
+        1147384592
+      ],
+      "route": 0,
+      "station": 1028.0,
+      "station_f32_bits": 1149272064
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.29701244831085205,
+      "id": "metro-walker-105",
+      "position": [
+        -27.534912109375,
+        79.23681640625
+      ],
+      "position_f32_bits": [
+        3252438912,
+        1117681984
+      ],
+      "route": 0,
+      "station": 84.0,
+      "station_f32_bits": 1118306304
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.458001047372818,
+      "id": "metro-walker-125",
+      "position": [
+        -493.8553466796875,
+        932.59228515625
+      ],
+      "position_f32_bits": [
+        3287739772,
+        1147741672
+      ],
+      "route": 0,
+      "station": 1060.0,
+      "station_f32_bits": 1149534208
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5580703616142273,
+      "id": "metro-walker-160",
+      "position": [
+        -239.22735595703125,
+        506.33642578125
+      ],
+      "position_f32_bits": [
+        3278846516,
+        1140665104
+      ],
+      "route": 0,
+      "station": 564.0,
+      "station_f32_bits": 1141702656
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.44563910365104675,
+      "id": "metro-walker-179",
+      "position": [
+        -487.53179931640625,
+        953.44580078125
+      ],
+      "position_f32_bits": [
+        3287532562,
+        1148083336
+      ],
+      "route": 0,
+      "station": 1076.0,
+      "station_f32_bits": 1149665280
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.559460461139679,
+      "id": "metro-walker-214",
+      "position": [
+        -234.90826416015625,
+        527.908203125
+      ],
+      "position_f32_bits": [
+        3278563460,
+        1141111328
+      ],
+      "route": 0,
+      "station": 580.0,
+      "station_f32_bits": 1141964800
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.561831533908844,
+      "id": "metro-walker-250",
+      "position": [
+        -243.68670654296875,
+        541.31103515625
+      ],
+      "position_f32_bits": [
+        3279138764,
+        1141330920
+      ],
+      "route": 0,
+      "station": 596.0,
+      "station_f32_bits": 1142226944
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5637263655662537,
+      "id": "metro-walker-286",
+      "position": [
+        -251.97836303710938,
+        555.01611328125
+      ],
+      "position_f32_bits": [
+        3279682166,
+        1141555464
+      ],
+      "route": 0,
+      "station": 612.0,
+      "station_f32_bits": 1142489088
+    },
+    {
+      "crossing_end": [
+        -260.7945556640625,
+        568.38623046875
+      ],
+      "crossing_end_f32_bits": [
+        3280102836,
+        1141774520
+      ],
+      "extent": 9.0,
+      "heading": -0.5652045607566833,
+      "id": "metro-walker-304",
+      "position": [
+        -273.2928466796875,
+        560.45947265625
+      ],
+      "position_f32_bits": [
+        3280512380,
+        1141644648
+      ],
+      "route": 0,
+      "station": 628.0,
+      "station_f32_bits": 1142751232
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5657123327255249,
+      "id": "metro-walker-340",
+      "position": [
+        -282.11700439453125,
+        573.80615234375
+      ],
+      "position_f32_bits": [
+        3280801530,
+        1141863320
+      ],
+      "route": 0,
+      "station": 644.0,
+      "station_f32_bits": 1143013376
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5663731098175049,
+      "id": "metro-walker-375",
+      "position": [
+        -290.4432373046875,
+        587.46728515625
+      ],
+      "position_f32_bits": [
+        3281074364,
+        1142087144
+      ],
+      "route": 0,
+      "station": 660.0,
+      "station_f32_bits": 1143275520
+    }
+  ],
+  "actual_current_retained_count": 14,
+  "actual_source_candidate_count": 54,
+  "added_against_literal_even_half": [
+    "metro-walker-016",
+    "metro-walker-017",
+    "metro-walker-051",
+    "metro-walker-071",
+    "metro-walker-105",
+    "metro-walker-160",
+    "metro-walker-179",
+    "metro-walker-214",
+    "metro-walker-250",
+    "metro-walker-286",
+    "metro-walker-304",
+    "metro-walker-340",
+    "metro-walker-375"
+  ],
+  "current_equals_literal_even_half_ordered": false,
+  "current_equals_literal_even_half_set": false,
+  "current_factory_executed": true,
+  "current_ids_not_historical_retained": [
+    "metro-walker-016",
+    "metro-walker-071",
+    "metro-walker-105",
+    "metro-walker-160",
+    "metro-walker-179",
+    "metro-walker-250",
+    "metro-walker-286",
+    "metro-walker-304",
+    "metro-walker-340",
+    "metro-walker-375"
+  ],
+  "current_is_historical_subset": false,
+  "historical_factory_executed": false,
+  "historical_inference_condition": "pinned historical/current candidate-pipeline equivalence must be reviewed alongside this receipt",
+  "historical_integer_selector_inferred_count": 27,
+  "historical_integer_selector_inferred_ids": [
+    "metro-walker-015",
+    "metro-walker-017",
+    "metro-walker-034",
+    "metro-walker-051",
+    "metro-walker-053",
+    "metro-walker-070",
+    "metro-walker-087",
+    "metro-walker-089",
+    "metro-walker-106",
+    "metro-walker-123",
+    "metro-walker-125",
+    "metro-walker-142",
+    "metro-walker-159",
+    "metro-walker-161",
+    "metro-walker-178",
+    "metro-walker-195",
+    "metro-walker-197",
+    "metro-walker-214",
+    "metro-walker-231",
+    "metro-walker-249",
+    "metro-walker-267",
+    "metro-walker-285",
+    "metro-walker-303",
+    "metro-walker-321",
+    "metro-walker-339",
+    "metro-walker-357",
+    "metro-walker-374"
+  ],
+  "historical_ref": "c8d9d688f857689cca7fc4477cd79c47a4087d44",
+  "historical_reported_count": 28,
+  "historical_retained_removed": [
+    "metro-walker-015",
+    "metro-walker-034",
+    "metro-walker-053",
+    "metro-walker-070",
+    "metro-walker-087",
+    "metro-walker-089",
+    "metro-walker-106",
+    "metro-walker-123",
+    "metro-walker-142",
+    "metro-walker-159",
+    "metro-walker-161",
+    "metro-walker-178",
+    "metro-walker-195",
+    "metro-walker-197",
+    "metro-walker-231",
+    "metro-walker-249",
+    "metro-walker-267",
+    "metro-walker-285",
+    "metro-walker-303",
+    "metro-walker-321",
+    "metro-walker-339",
+    "metro-walker-357",
+    "metro-walker-374"
+  ],
+  "inspection": "actual current city_slice::content direct same-thread trace/v1",
+  "literal_historical_retained_even_half": [
+    "metro-walker-015",
+    "metro-walker-034",
+    "metro-walker-053",
+    "metro-walker-087",
+    "metro-walker-106",
+    "metro-walker-125",
+    "metro-walker-159",
+    "metro-walker-178",
+    "metro-walker-197",
+    "metro-walker-231",
+    "metro-walker-267",
+    "metro-walker-303",
+    "metro-walker-339",
+    "metro-walker-374"
+  ],
+  "literal_historical_retained_other_parity": [
+    "metro-walker-017",
+    "metro-walker-051",
+    "metro-walker-070",
+    "metro-walker-089",
+    "metro-walker-123",
+    "metro-walker-142",
+    "metro-walker-161",
+    "metro-walker-195",
+    "metro-walker-214",
+    "metro-walker-249",
+    "metro-walker-285",
+    "metro-walker-321",
+    "metro-walker-357"
+  ],
+  "missing_from_literal_even_half": [
+    "metro-walker-015",
+    "metro-walker-034",
+    "metro-walker-053",
+    "metro-walker-087",
+    "metro-walker-106",
+    "metro-walker-159",
+    "metro-walker-178",
+    "metro-walker-197",
+    "metro-walker-231",
+    "metro-walker-267",
+    "metro-walker-303",
+    "metro-walker-339",
+    "metro-walker-374"
+  ],
+  "native_or_visual_proof": false,
+  "notes": [
+    "inspection reports the comparison without asserting the unmet old-half clause passed",
+    "no density, ordering, crossing policy, content or runtime change",
+    "historical raw candidate IDs are inferred only after confirming exact source/manifest equivalence",
+    "historical supported crossing-end fields differ and are not claimed identical"
+  ],
+  "requirement_closures": [],
+  "retained_intersection": [
+    "metro-walker-017",
+    "metro-walker-051",
+    "metro-walker-125",
+    "metro-walker-214"
+  ],
+  "source_candidates_before_translation_and_density": [
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.21921519935131073,
+      "id": "metro-walker-015",
+      "position": [
+        591.0650634765625,
+        6999.72216796875
+      ],
+      "position_f32_bits": [
+        1142146090,
+        1171963335
+      ],
+      "route": 0,
+      "station": 10504.0,
+      "station_f32_bits": 1176772608
+    },
+    {
+      "crossing_end": [
+        405.25396728515625,
+        7456.8173828125
+      ],
+      "crossing_end_f32_bits": [
+        1137352834,
+        1172899466
+      ],
+      "extent": 6.0,
+      "heading": -0.5445472598075867,
+      "id": "metro-walker-016",
+      "position": [
+        392.5946044921875,
+        7449.150390625
+      ],
+      "position_f32_bits": [
+        1136938012,
+        1172883764
+      ],
+      "route": 0,
+      "station": 11000.0,
+      "station_f32_bits": 1177280512
+    },
+    {
+      "crossing_end": [
+        139.4415283203125,
+        7893.7763671875
+      ],
+      "crossing_end_f32_bits": [
+        1124823304,
+        1173794358
+      ],
+      "extent": 9.0,
+      "heading": -0.4845513105392456,
+      "id": "metro-walker-017",
+      "position": [
+        126.34524536132812,
+        7886.88232421875
+      ],
+      "position_f32_bits": [
+        1123856580,
+        1173780239
+      ],
+      "route": 0,
+      "station": 11512.0,
+      "station_f32_bits": 1177804800
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.26920148730278015,
+      "id": "metro-walker-033",
+      "position": [
+        579.9529418945312,
+        7046.02978515625
+      ],
+      "position_f32_bits": [
+        1141964029,
+        1172058173
+      ],
+      "route": 0,
+      "station": 10552.0,
+      "station_f32_bits": 1176821760
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5445472598075867,
+      "id": "metro-walker-034",
+      "position": [
+        405.25396728515625,
+        7456.8173828125
+      ],
+      "position_f32_bits": [
+        1137352834,
+        1172899466
+      ],
+      "route": 0,
+      "station": 11000.0,
+      "station_f32_bits": 1177280512
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4845513105392456,
+      "id": "metro-walker-035",
+      "position": [
+        139.4415283203125,
+        7893.7763671875
+      ],
+      "position_f32_bits": [
+        1124823304,
+        1173794358
+      ],
+      "route": 0,
+      "station": 11512.0,
+      "station_f32_bits": 1177804800
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.26920148730278015,
+      "id": "metro-walker-051",
+      "position": [
+        594.2199096679688,
+        7049.96630859375
+      ],
+      "position_f32_bits": [
+        1142197779,
+        1172066235
+      ],
+      "route": 0,
+      "station": 10552.0,
+      "station_f32_bits": 1176821760
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5491645336151123,
+      "id": "metro-walker-052",
+      "position": [
+        383.78289794921875,
+        7462.47705078125
+      ],
+      "position_f32_bits": [
+        1136649270,
+        1172911057
+      ],
+      "route": 0,
+      "station": 11016.0,
+      "station_f32_bits": 1177296896
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4739784896373749,
+      "id": "metro-walker-053",
+      "position": [
+        118.65150451660156,
+        7901.005859375
+      ],
+      "position_f32_bits": [
+        1122848146,
+        1173809164
+      ],
+      "route": 0,
+      "station": 11528.0,
+      "station_f32_bits": 1177821184
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.2785363793373108,
+      "id": "metro-walker-069",
+      "position": [
+        575.0559692382812,
+        7061.19970703125
+      ],
+      "position_f32_bits": [
+        1141883797,
+        1172089241
+      ],
+      "route": 0,
+      "station": 10568.0,
+      "station_f32_bits": 1176838144
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5491645336151123,
+      "id": "metro-walker-070",
+      "position": [
+        397.17437744140625,
+        7470.67236328125
+      ],
+      "position_f32_bits": [
+        1137088082,
+        1172927841
+      ],
+      "route": 0,
+      "station": 11016.0,
+      "station_f32_bits": 1177296896
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.4739784896373749,
+      "id": "metro-walker-071",
+      "position": [
+        132.3538055419922,
+        7908.03466796875
+      ],
+      "position_f32_bits": [
+        1124358803,
+        1173823559
+      ],
+      "route": 0,
+      "station": 11528.0,
+      "station_f32_bits": 1177821184
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.2785363793373108,
+      "id": "metro-walker-087",
+      "position": [
+        589.8624267578125,
+        7065.43408203125
+      ],
+      "position_f32_bits": [
+        1142126386,
+        1172097913
+      ],
+      "route": 0,
+      "station": 10568.0,
+      "station_f32_bits": 1176838144
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5511602759361267,
+      "id": "metro-walker-088",
+      "position": [
+        375.9355163574219,
+        7476.4169921875
+      ],
+      "position_f32_bits": [
+        1136392127,
+        1172939606
+      ],
+      "route": 0,
+      "station": 11032.0,
+      "station_f32_bits": 1177313280
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.46880507469177246,
+      "id": "metro-walker-089",
+      "position": [
+        111.63787078857422,
+        7915.43359375
+      ],
+      "position_f32_bits": [
+        1121928855,
+        1173838712
+      ],
+      "route": 0,
+      "station": 11544.0,
+      "station_f32_bits": 1177837568
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.29701244831085205,
+      "id": "metro-walker-105",
+      "position": [
+        570.7933349609375,
+        7076.4736328125
+      ],
+      "position_f32_bits": [
+        1141813958,
+        1172120522
+      ],
+      "route": 0,
+      "station": 10584.0,
+      "station_f32_bits": 1176854528
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5511602759361267,
+      "id": "metro-walker-106",
+      "position": [
+        388.54388427734375,
+        7484.16748046875
+      ],
+      "position_f32_bits": [
+        1136805278,
+        1172955479
+      ],
+      "route": 0,
+      "station": 11032.0,
+      "station_f32_bits": 1177313280
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.46880507469177246,
+      "id": "metro-walker-107",
+      "position": [
+        124.84107971191406,
+        7922.12060546875
+      ],
+      "position_f32_bits": [
+        1123659426,
+        1173852407
+      ],
+      "route": 0,
+      "station": 11544.0,
+      "station_f32_bits": 1177837568
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.29701244831085205,
+      "id": "metro-walker-123",
+      "position": [
+        585.232177734375,
+        7080.89306640625
+      ],
+      "position_f32_bits": [
+        1142050524,
+        1172129573
+      ],
+      "route": 0,
+      "station": 10584.0,
+      "station_f32_bits": 1176854528
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5547866821289062,
+      "id": "metro-walker-124",
+      "position": [
+        366.7725524902344,
+        7489.53173828125
+      ],
+      "position_f32_bits": [
+        1136091875,
+        1172966465
+      ],
+      "route": 0,
+      "station": 11048.0,
+      "station_f32_bits": 1177329664
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.458001047372818,
+      "id": "metro-walker-125",
+      "position": [
+        104.47290802001953,
+        7929.8291015625
+      ],
+      "position_f32_bits": [
+        1120989729,
+        1173868194
+      ],
+      "route": 0,
+      "station": 11560.0,
+      "station_f32_bits": 1177853952
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3147594928741455,
+      "id": "metro-walker-141",
+      "position": [
+        565.1552734375,
+        7091.3212890625
+      ],
+      "position_f32_bits": [
+        1141721584,
+        1172150930
+      ],
+      "route": 0,
+      "station": 10600.0,
+      "station_f32_bits": 1176870912
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5547866821289062,
+      "id": "metro-walker-142",
+      "position": [
+        380.11773681640625,
+        7497.8017578125
+      ],
+      "position_f32_bits": [
+        1136529170,
+        1172983402
+      ],
+      "route": 0,
+      "station": 11048.0,
+      "station_f32_bits": 1177329664
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.458001047372818,
+      "id": "metro-walker-143",
+      "position": [
+        118.28575897216797,
+        7936.638671875
+      ],
+      "position_f32_bits": [
+        1122800207,
+        1173882140
+      ],
+      "route": 0,
+      "station": 11560.0,
+      "station_f32_bits": 1177853952
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3147594928741455,
+      "id": "metro-walker-159",
+      "position": [
+        580.3692016601562,
+        7096.27490234375
+      ],
+      "position_f32_bits": [
+        1141970849,
+        1172161075
+      ],
+      "route": 0,
+      "station": 10600.0,
+      "station_f32_bits": 1176870912
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5580703616142273,
+      "id": "metro-walker-160",
+      "position": [
+        359.10089111328125,
+        7503.5732421875
+      ],
+      "position_f32_bits": [
+        1135840490,
+        1172995222
+      ],
+      "route": 0,
+      "station": 11064.0,
+      "station_f32_bits": 1177346048
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.44563910365104675,
+      "id": "metro-walker-161",
+      "position": [
+        97.44187927246094,
+        7944.30322265625
+      ],
+      "position_f32_bits": [
+        1120068158,
+        1173897837
+      ],
+      "route": 0,
+      "station": 11576.0,
+      "station_f32_bits": 1177870336
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.3327260911464691,
+      "id": "metro-walker-177",
+      "position": [
+        561.01806640625,
+        7106.65625
+      ],
+      "position_f32_bits": [
+        1141653800,
+        1172182336
+      ],
+      "route": 0,
+      "station": 10616.0,
+      "station_f32_bits": 1176887296
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5580703616142273,
+      "id": "metro-walker-178",
+      "position": [
+        371.6554260253906,
+        7511.41064453125
+      ],
+      "position_f32_bits": [
+        1136251877,
+        1173011273
+      ],
+      "route": 0,
+      "station": 11064.0,
+      "station_f32_bits": 1177346048
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.44563910365104675,
+      "id": "metro-walker-179",
+      "position": [
+        110.79644012451172,
+        7950.6826171875
+      ],
+      "position_f32_bits": [
+        1121818567,
+        1173910902
+      ],
+      "route": 0,
+      "station": 11576.0,
+      "station_f32_bits": 1177870336
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3327260911464691,
+      "id": "metro-walker-195",
+      "position": [
+        575.2899169921875,
+        7111.58837890625
+      ],
+      "position_f32_bits": [
+        1141887630,
+        1172192437
+      ],
+      "route": 0,
+      "station": 10616.0,
+      "station_f32_bits": 1176887296
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.559460461139679,
+      "id": "metro-walker-196",
+      "position": [
+        350.3678283691406,
+        7516.9716796875
+      ],
+      "position_f32_bits": [
+        1135554325,
+        1173022662
+      ],
+      "route": 0,
+      "station": 11080.0,
+      "station_f32_bits": 1177362432
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4396464228630066,
+      "id": "metro-walker-197",
+      "position": [
+        90.30481719970703,
+        7958.67724609375
+      ],
+      "position_f32_bits": [
+        1119132689,
+        1173927275
+      ],
+      "route": 0,
+      "station": 11592.0,
+      "station_f32_bits": 1177886720
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3407302796840668,
+      "id": "metro-walker-213",
+      "position": [
+        555.1947021484375,
+        7121.5029296875
+      ],
+      "position_f32_bits": [
+        1141558390,
+        1172212742
+      ],
+      "route": 0,
+      "station": 10632.0,
+      "station_f32_bits": 1176903680
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.559460461139679,
+      "id": "metro-walker-214",
+      "position": [
+        363.41998291015625,
+        7525.14501953125
+      ],
+      "position_f32_bits": [
+        1135982018,
+        1173039401
+      ],
+      "route": 0,
+      "station": 11080.0,
+      "station_f32_bits": 1177362432
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4396464228630066,
+      "id": "metro-walker-215",
+      "position": [
+        105.05471801757812,
+        7965.61474609375
+      ],
+      "position_f32_bits": [
+        1121065988,
+        1173941483
+      ],
+      "route": 0,
+      "station": 11592.0,
+      "station_f32_bits": 1177886720
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3407302796840668,
+      "id": "metro-walker-231",
+      "position": [
+        569.9920654296875,
+        7126.74951171875
+      ],
+      "position_f32_bits": [
+        1141800830,
+        1172223487
+      ],
+      "route": 0,
+      "station": 10632.0,
+      "station_f32_bits": 1176903680
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.561831533908844,
+      "id": "metro-walker-232",
+      "position": [
+        342.1165771484375,
+        7530.66357421875
+      ],
+      "position_f32_bits": [
+        1135283948,
+        1173050703
+      ],
+      "route": 0,
+      "station": 11096.0,
+      "station_f32_bits": 1177378816
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.357205867767334,
+      "id": "metro-walker-249",
+      "position": [
+        550.6066284179688,
+        7136.72265625
+      ],
+      "position_f32_bits": [
+        1141483219,
+        1172243912
+      ],
+      "route": 0,
+      "station": 10648.0,
+      "station_f32_bits": 1176920064
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.561831533908844,
+      "id": "metro-walker-250",
+      "position": [
+        354.64154052734375,
+        7538.5478515625
+      ],
+      "position_f32_bits": [
+        1135694366,
+        1173066850
+      ],
+      "route": 0,
+      "station": 11096.0,
+      "station_f32_bits": 1177378816
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.357205867767334,
+      "id": "metro-walker-267",
+      "position": [
+        564.472412109375,
+        7141.89794921875
+      ],
+      "position_f32_bits": [
+        1141710396,
+        1172254511
+      ],
+      "route": 0,
+      "station": 10648.0,
+      "station_f32_bits": 1176920064
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5637263655662537,
+      "id": "metro-walker-268",
+      "position": [
+        333.3327331542969,
+        7544.0244140625
+      ],
+      "position_f32_bits": [
+        1134996119,
+        1173078066
+      ],
+      "route": 0,
+      "station": 11112.0,
+      "station_f32_bits": 1177395200
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3726610839366913,
+      "id": "metro-walker-285",
+      "position": [
+        544.9674682617188,
+        7151.57470703125
+      ],
+      "position_f32_bits": [
+        1141390827,
+        1172274329
+      ],
+      "route": 0,
+      "station": 10664.0,
+      "station_f32_bits": 1176936448
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5637263655662537,
+      "id": "metro-walker-286",
+      "position": [
+        346.3498840332031,
+        7552.2529296875
+      ],
+      "position_f32_bits": [
+        1135422665,
+        1173094918
+      ],
+      "route": 0,
+      "station": 11112.0,
+      "station_f32_bits": 1177395200
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3726610839366913,
+      "id": "metro-walker-303",
+      "position": [
+        558.7516479492188,
+        7156.96337890625
+      ],
+      "position_f32_bits": [
+        1141616667,
+        1172285365
+      ],
+      "route": 0,
+      "station": 10664.0,
+      "station_f32_bits": 1176936448
+    },
+    {
+      "crossing_end": [
+        337.53369140625,
+        7565.623046875
+      ],
+      "crossing_end_f32_bits": [
+        1135133776,
+        1173122300
+      ],
+      "extent": 9.0,
+      "heading": -0.5652045607566833,
+      "id": "metro-walker-304",
+      "position": [
+        325.035400390625,
+        7557.6962890625
+      ],
+      "position_f32_bits": [
+        1134724232,
+        1173106066
+      ],
+      "route": 0,
+      "station": 11128.0,
+      "station_f32_bits": 1177411584
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3799370229244232,
+      "id": "metro-walker-321",
+      "position": [
+        539.1107788085938,
+        7166.40771484375
+      ],
+      "position_f32_bits": [
+        1141294871,
+        1172304707
+      ],
+      "route": 0,
+      "station": 10680.0,
+      "station_f32_bits": 1176952832
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5652045607566833,
+      "id": "metro-walker-322",
+      "position": [
+        337.53369140625,
+        7565.623046875
+      ],
+      "position_f32_bits": [
+        1135133776,
+        1173122300
+      ],
+      "route": 0,
+      "station": 11128.0,
+      "station_f32_bits": 1177411584
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3799370229244232,
+      "id": "metro-walker-339",
+      "position": [
+        552.8554077148438,
+        7171.896484375
+      ],
+      "position_f32_bits": [
+        1141520063,
+        1172315948
+      ],
+      "route": 0,
+      "station": 10680.0,
+      "station_f32_bits": 1176952832
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5657123327255249,
+      "id": "metro-walker-340",
+      "position": [
+        316.21124267578125,
+        7571.04296875
+      ],
+      "position_f32_bits": [
+        1134435082,
+        1173133400
+      ],
+      "route": 0,
+      "station": 11144.0,
+      "station_f32_bits": 1177427968
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3952237069606781,
+      "id": "metro-walker-357",
+      "position": [
+        532.2523803710938,
+        7180.7607421875
+      ],
+      "position_f32_bits": [
+        1141182503,
+        1172334102
+      ],
+      "route": 0,
+      "station": 10696.0,
+      "station_f32_bits": 1176969216
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.5657123327255249,
+      "id": "metro-walker-358",
+      "position": [
+        328.9587707519531,
+        7579.13671875
+      ],
+      "position_f32_bits": [
+        1134852793,
+        1173149976
+      ],
+      "route": 0,
+      "station": 11144.0,
+      "station_f32_bits": 1177427968
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3952237069606781,
+      "id": "metro-walker-374",
+      "position": [
+        547.0189819335938,
+        7186.9208984375
+      ],
+      "position_f32_bits": [
+        1141424439,
+        1172346718
+      ],
+      "route": 0,
+      "station": 10696.0,
+      "station_f32_bits": 1176969216
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5663731098175049,
+      "id": "metro-walker-375",
+      "position": [
+        307.885009765625,
+        7584.7041015625
+      ],
+      "position_f32_bits": [
+        1134162248,
+        1173161378
+      ],
+      "route": 0,
+      "station": 11160.0,
+      "station_f32_bits": 1177444352
+    }
+  ],
+  "supported_candidates_after_endpoint_filter_before_density": [
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.21921519935131073,
+      "id": "metro-walker-015",
+      "position": [
+        -7.26318359375,
+        2.4853515625
+      ],
+      "position_f32_bits": [
+        3236457472,
+        1075777536
+      ],
+      "route": 0,
+      "station": 4.0,
+      "station_f32_bits": 1082130432
+    },
+    {
+      "crossing_end": [
+        -193.07427978515625,
+        459.58056640625
+      ],
+      "crossing_end_f32_bits": [
+        3275821828,
+        1139133008
+      ],
+      "extent": 6.0,
+      "heading": -0.5445472598075867,
+      "id": "metro-walker-016",
+      "position": [
+        -205.733642578125,
+        451.91357421875
+      ],
+      "position_f32_bits": [
+        3276651472,
+        1138881776
+      ],
+      "route": 0,
+      "station": 500.0,
+      "station_f32_bits": 1140457472
+    },
+    {
+      "crossing_end": [
+        -458.88671875,
+        896.53955078125
+      ],
+      "crossing_end_f32_bits": [
+        3286593920,
+        1147150984
+      ],
+      "extent": 9.0,
+      "heading": -0.4845513105392456,
+      "id": "metro-walker-017",
+      "position": [
+        -471.9830017089844,
+        889.6455078125
+      ],
+      "position_f32_bits": [
+        3287023059,
+        1147038032
+      ],
+      "route": 0,
+      "station": 1012.0,
+      "station_f32_bits": 1149042688
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.26920148730278015,
+      "id": "metro-walker-033",
+      "position": [
+        -18.37530517578125,
+        48.79296875
+      ],
+      "position_f32_bits": [
+        3247636640,
+        1111698432
+      ],
+      "route": 0,
+      "station": 52.0,
+      "station_f32_bits": 1112539136
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5445472598075867,
+      "id": "metro-walker-034",
+      "position": [
+        -193.07427978515625,
+        459.58056640625
+      ],
+      "position_f32_bits": [
+        3275821828,
+        1139133008
+      ],
+      "route": 0,
+      "station": 500.0,
+      "station_f32_bits": 1140457472
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4845513105392456,
+      "id": "metro-walker-035",
+      "position": [
+        -458.88671875,
+        896.53955078125
+      ],
+      "position_f32_bits": [
+        3286593920,
+        1147150984
+      ],
+      "route": 0,
+      "station": 1012.0,
+      "station_f32_bits": 1149042688
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.26920148730278015,
+      "id": "metro-walker-051",
+      "position": [
+        -4.10833740234375,
+        52.7294921875
+      ],
+      "position_f32_bits": [
+        3229841280,
+        1112730368
+      ],
+      "route": 0,
+      "station": 52.0,
+      "station_f32_bits": 1112539136
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5491645336151123,
+      "id": "metro-walker-052",
+      "position": [
+        -214.54534912109375,
+        465.240234375
+      ],
+      "position_f32_bits": [
+        3277228956,
+        1139318464
+      ],
+      "route": 0,
+      "station": 516.0,
+      "station_f32_bits": 1140916224
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4739784896373749,
+      "id": "metro-walker-053",
+      "position": [
+        -479.6767578125,
+        903.76904296875
+      ],
+      "position_f32_bits": [
+        3287275168,
+        1147269432
+      ],
+      "route": 0,
+      "station": 1028.0,
+      "station_f32_bits": 1149272064
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.2785363793373108,
+      "id": "metro-walker-069",
+      "position": [
+        -23.27227783203125,
+        63.962890625
+      ],
+      "position_f32_bits": [
+        3250204064,
+        1115675136
+      ],
+      "route": 0,
+      "station": 68.0,
+      "station_f32_bits": 1116209152
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5491645336151123,
+      "id": "metro-walker-070",
+      "position": [
+        -201.15386962890625,
+        473.435546875
+      ],
+      "position_f32_bits": [
+        3276351332,
+        1139587008
+      ],
+      "route": 0,
+      "station": 516.0,
+      "station_f32_bits": 1140916224
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.4739784896373749,
+      "id": "metro-walker-071",
+      "position": [
+        -465.97442626953125,
+        910.7978515625
+      ],
+      "position_f32_bits": [
+        3286826170,
+        1147384592
+      ],
+      "route": 0,
+      "station": 1028.0,
+      "station_f32_bits": 1149272064
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.2785363793373108,
+      "id": "metro-walker-087",
+      "position": [
+        -8.4658203125,
+        68.197265625
+      ],
+      "position_f32_bits": [
+        3238491136,
+        1116235008
+      ],
+      "route": 0,
+      "station": 68.0,
+      "station_f32_bits": 1116209152
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5511602759361267,
+      "id": "metro-walker-088",
+      "position": [
+        -222.39273071289062,
+        479.18017578125
+      ],
+      "position_f32_bits": [
+        3277743242,
+        1139775248
+      ],
+      "route": 0,
+      "station": 532.0,
+      "station_f32_bits": 1141178368
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.46880507469177246,
+      "id": "metro-walker-089",
+      "position": [
+        -486.69036865234375,
+        918.19677734375
+      ],
+      "position_f32_bits": [
+        3287504990,
+        1147505816
+      ],
+      "route": 0,
+      "station": 1044.0,
+      "station_f32_bits": 1149403136
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.29701244831085205,
+      "id": "metro-walker-105",
+      "position": [
+        -27.534912109375,
+        79.23681640625
+      ],
+      "position_f32_bits": [
+        3252438912,
+        1117681984
+      ],
+      "route": 0,
+      "station": 84.0,
+      "station_f32_bits": 1118306304
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5511602759361267,
+      "id": "metro-walker-106",
+      "position": [
+        -209.78436279296875,
+        486.9306640625
+      ],
+      "position_f32_bits": [
+        3276916940,
+        1140029216
+      ],
+      "route": 0,
+      "station": 532.0,
+      "station_f32_bits": 1141178368
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.46880507469177246,
+      "id": "metro-walker-107",
+      "position": [
+        -473.4871826171875,
+        924.8837890625
+      ],
+      "position_f32_bits": [
+        3287072348,
+        1147615376
+      ],
+      "route": 0,
+      "station": 1044.0,
+      "station_f32_bits": 1149403136
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.29701244831085205,
+      "id": "metro-walker-123",
+      "position": [
+        -13.0960693359375,
+        83.65625
+      ],
+      "position_f32_bits": [
+        3243346304,
+        1118261248
+      ],
+      "route": 0,
+      "station": 84.0,
+      "station_f32_bits": 1118306304
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5547866821289062,
+      "id": "metro-walker-124",
+      "position": [
+        -231.55569458007812,
+        492.294921875
+      ],
+      "position_f32_bits": [
+        3278343746,
+        1140204992
+      ],
+      "route": 0,
+      "station": 548.0,
+      "station_f32_bits": 1141440512
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.458001047372818,
+      "id": "metro-walker-125",
+      "position": [
+        -493.8553466796875,
+        932.59228515625
+      ],
+      "position_f32_bits": [
+        3287739772,
+        1147741672
+      ],
+      "route": 0,
+      "station": 1060.0,
+      "station_f32_bits": 1149534208
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3147594928741455,
+      "id": "metro-walker-141",
+      "position": [
+        -33.1729736328125,
+        94.08447265625
+      ],
+      "position_f32_bits": [
+        3255087392,
+        1119628096
+      ],
+      "route": 0,
+      "station": 100.0,
+      "station_f32_bits": 1120403456
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5547866821289062,
+      "id": "metro-walker-142",
+      "position": [
+        -218.21051025390625,
+        500.56494140625
+      ],
+      "position_f32_bits": [
+        3277469156,
+        1140475984
+      ],
+      "route": 0,
+      "station": 548.0,
+      "station_f32_bits": 1141440512
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.458001047372818,
+      "id": "metro-walker-143",
+      "position": [
+        -480.04248046875,
+        939.40185546875
+      ],
+      "position_f32_bits": [
+        3287287152,
+        1147853240
+      ],
+      "route": 0,
+      "station": 1060.0,
+      "station_f32_bits": 1149534208
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3147594928741455,
+      "id": "metro-walker-159",
+      "position": [
+        -17.95904541015625,
+        99.0380859375
+      ],
+      "position_f32_bits": [
+        3247418400,
+        1120277376
+      ],
+      "route": 0,
+      "station": 100.0,
+      "station_f32_bits": 1120403456
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5580703616142273,
+      "id": "metro-walker-160",
+      "position": [
+        -239.22735595703125,
+        506.33642578125
+      ],
+      "position_f32_bits": [
+        3278846516,
+        1140665104
+      ],
+      "route": 0,
+      "station": 564.0,
+      "station_f32_bits": 1141702656
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.44563910365104675,
+      "id": "metro-walker-161",
+      "position": [
+        -500.8863525390625,
+        947.06640625
+      ],
+      "position_f32_bits": [
+        3287970164,
+        1147978816
+      ],
+      "route": 0,
+      "station": 1076.0,
+      "station_f32_bits": 1149665280
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.3327260911464691,
+      "id": "metro-walker-177",
+      "position": [
+        -37.3101806640625,
+        109.41943359375
+      ],
+      "position_f32_bits": [
+        3256171936,
+        1121638080
+      ],
+      "route": 0,
+      "station": 116.0,
+      "station_f32_bits": 1122500608
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.5580703616142273,
+      "id": "metro-walker-178",
+      "position": [
+        -226.67282104492188,
+        514.173828125
+      ],
+      "position_f32_bits": [
+        3278023742,
+        1140886304
+      ],
+      "route": 0,
+      "station": 564.0,
+      "station_f32_bits": 1141702656
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.44563910365104675,
+      "id": "metro-walker-179",
+      "position": [
+        -487.53179931640625,
+        953.44580078125
+      ],
+      "position_f32_bits": [
+        3287532562,
+        1148083336
+      ],
+      "route": 0,
+      "station": 1076.0,
+      "station_f32_bits": 1149665280
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3327260911464691,
+      "id": "metro-walker-195",
+      "position": [
+        -23.038330078125,
+        114.3515625
+      ],
+      "position_f32_bits": [
+        3250081408,
+        1122284544
+      ],
+      "route": 0,
+      "station": 116.0,
+      "station_f32_bits": 1122500608
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.559460461139679,
+      "id": "metro-walker-196",
+      "position": [
+        -247.96041870117188,
+        519.73486328125
+      ],
+      "position_f32_bits": [
+        3279418846,
+        1140977416
+      ],
+      "route": 0,
+      "station": 580.0,
+      "station_f32_bits": 1141964800
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4396464228630066,
+      "id": "metro-walker-197",
+      "position": [
+        -508.0234375,
+        961.4404296875
+      ],
+      "position_f32_bits": [
+        3288204032,
+        1148214320
+      ],
+      "route": 0,
+      "station": 1092.0,
+      "station_f32_bits": 1149796352
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3407302796840668,
+      "id": "metro-walker-213",
+      "position": [
+        -43.133544921875,
+        124.26611328125
+      ],
+      "position_f32_bits": [
+        3257698496,
+        1123584064
+      ],
+      "route": 0,
+      "station": 132.0,
+      "station_f32_bits": 1124335616
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.559460461139679,
+      "id": "metro-walker-214",
+      "position": [
+        -234.90826416015625,
+        527.908203125
+      ],
+      "position_f32_bits": [
+        3278563460,
+        1141111328
+      ],
+      "route": 0,
+      "station": 580.0,
+      "station_f32_bits": 1141964800
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.4396464228630066,
+      "id": "metro-walker-215",
+      "position": [
+        -493.2735290527344,
+        968.3779296875
+      ],
+      "position_f32_bits": [
+        3287720707,
+        1148327984
+      ],
+      "route": 0,
+      "station": 1092.0,
+      "station_f32_bits": 1149796352
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3407302796840668,
+      "id": "metro-walker-231",
+      "position": [
+        -28.336181640625,
+        129.5126953125
+      ],
+      "position_f32_bits": [
+        3252859008,
+        1124172608
+      ],
+      "route": 0,
+      "station": 132.0,
+      "station_f32_bits": 1124335616
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.561831533908844,
+      "id": "metro-walker-232",
+      "position": [
+        -256.211669921875,
+        533.4267578125
+      ],
+      "position_f32_bits": [
+        3279952664,
+        1141201744
+      ],
+      "route": 0,
+      "station": 596.0,
+      "station_f32_bits": 1142226944
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.357205867767334,
+      "id": "metro-walker-249",
+      "position": [
+        -47.72161865234375,
+        139.48583984375
+      ],
+      "position_f32_bits": [
+        3258901232,
+        1124826208
+      ],
+      "route": 0,
+      "station": 148.0,
+      "station_f32_bits": 1125384192
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.561831533908844,
+      "id": "metro-walker-250",
+      "position": [
+        -243.68670654296875,
+        541.31103515625
+      ],
+      "position_f32_bits": [
+        3279138764,
+        1141330920
+      ],
+      "route": 0,
+      "station": 596.0,
+      "station_f32_bits": 1142226944
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.357205867767334,
+      "id": "metro-walker-267",
+      "position": [
+        -33.8558349609375,
+        144.6611328125
+      ],
+      "position_f32_bits": [
+        3255266400,
+        1125165376
+      ],
+      "route": 0,
+      "station": 148.0,
+      "station_f32_bits": 1125384192
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5637263655662537,
+      "id": "metro-walker-268",
+      "position": [
+        -264.9955139160156,
+        546.78759765625
+      ],
+      "position_f32_bits": [
+        3280240493,
+        1141420648
+      ],
+      "route": 0,
+      "station": 612.0,
+      "station_f32_bits": 1142489088
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3726610839366913,
+      "id": "metro-walker-285",
+      "position": [
+        -53.36077880859375,
+        154.337890625
+      ],
+      "position_f32_bits": [
+        3260379504,
+        1125799552
+      ],
+      "route": 0,
+      "station": 164.0,
+      "station_f32_bits": 1126432768
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5637263655662537,
+      "id": "metro-walker-286",
+      "position": [
+        -251.97836303710938,
+        555.01611328125
+      ],
+      "position_f32_bits": [
+        3279682166,
+        1141555464
+      ],
+      "route": 0,
+      "station": 612.0,
+      "station_f32_bits": 1142489088
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3726610839366913,
+      "id": "metro-walker-303",
+      "position": [
+        -39.57659912109375,
+        159.7265625
+      ],
+      "position_f32_bits": [
+        3256766064,
+        1126152704
+      ],
+      "route": 0,
+      "station": 164.0,
+      "station_f32_bits": 1126432768
+    },
+    {
+      "crossing_end": [
+        -260.7945556640625,
+        568.38623046875
+      ],
+      "crossing_end_f32_bits": [
+        3280102836,
+        1141774520
+      ],
+      "extent": 9.0,
+      "heading": -0.5652045607566833,
+      "id": "metro-walker-304",
+      "position": [
+        -273.2928466796875,
+        560.45947265625
+      ],
+      "position_f32_bits": [
+        3280512380,
+        1141644648
+      ],
+      "route": 0,
+      "station": 628.0,
+      "station_f32_bits": 1142751232
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3799370229244232,
+      "id": "metro-walker-321",
+      "position": [
+        -59.21746826171875,
+        169.1708984375
+      ],
+      "position_f32_bits": [
+        3261914800,
+        1126771648
+      ],
+      "route": 0,
+      "station": 180.0,
+      "station_f32_bits": 1127481344
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5652045607566833,
+      "id": "metro-walker-322",
+      "position": [
+        -260.7945556640625,
+        568.38623046875
+      ],
+      "position_f32_bits": [
+        3280102836,
+        1141774520
+      ],
+      "route": 0,
+      "station": 628.0,
+      "station_f32_bits": 1142751232
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3799370229244232,
+      "id": "metro-walker-339",
+      "position": [
+        -45.47283935546875,
+        174.65966796875
+      ],
+      "position_f32_bits": [
+        3258311728,
+        1127131360
+      ],
+      "route": 0,
+      "station": 180.0,
+      "station_f32_bits": 1127481344
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5657123327255249,
+      "id": "metro-walker-340",
+      "position": [
+        -282.11700439453125,
+        573.80615234375
+      ],
+      "position_f32_bits": [
+        3280801530,
+        1141863320
+      ],
+      "route": 0,
+      "station": 644.0,
+      "station_f32_bits": 1143013376
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 6.0,
+      "heading": -0.3952237069606781,
+      "id": "metro-walker-357",
+      "position": [
+        -66.07586669921875,
+        183.52392578125
+      ],
+      "position_f32_bits": [
+        3263440600,
+        1127712288
+      ],
+      "route": 0,
+      "station": 196.0,
+      "station_f32_bits": 1128529920
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 4.0,
+      "heading": -0.5657123327255249,
+      "id": "metro-walker-358",
+      "position": [
+        -269.3694763183594,
+        581.89990234375
+      ],
+      "position_f32_bits": [
+        3280383819,
+        1141995928
+      ],
+      "route": 0,
+      "station": 644.0,
+      "station_f32_bits": 1143013376
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.3952237069606781,
+      "id": "metro-walker-374",
+      "position": [
+        -51.30926513671875,
+        189.68408203125
+      ],
+      "position_f32_bits": [
+        3259841712,
+        1128116000
+      ],
+      "route": 0,
+      "station": 196.0,
+      "station_f32_bits": 1128529920
+    },
+    {
+      "crossing_end": null,
+      "crossing_end_f32_bits": null,
+      "extent": 9.0,
+      "heading": -0.5663731098175049,
+      "id": "metro-walker-375",
+      "position": [
+        -290.4432373046875,
+        587.46728515625
+      ],
+      "position_f32_bits": [
+        3281074364,
+        1142087144
+      ],
+      "route": 0,
+      "station": 660.0,
+      "station_f32_bits": 1143275520
+    }
+  ]
+}

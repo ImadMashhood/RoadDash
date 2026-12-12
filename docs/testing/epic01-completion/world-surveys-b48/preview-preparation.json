@@ -1,0 +1,32 @@
+{
+  "scene": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-b48-preview-preparation/generated/scene.json",
+    "sha256": "52d6d4f61f00acccc540470a5cdc36074eb4760b43df56ef5823c32f0aa7b83f",
+    "bytes": 14226035
+  },
+  "config": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/art/buildings/city_preview/config.json",
+    "sha256": "40f471ca047610d9c0c2384349d677f2aaabaa51382b16e5a02dec9d6a062b76",
+    "bytes": 1243
+  },
+  "generator_inputs": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/tools/build_city_preview.py",
+      "sha256": "35d683a4f5f77dfe873adf5212c2b140ddb254e292fad16ead257e36c2685eca",
+      "bytes": 11529
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/tools/build_facade_prototype.py",
+      "sha256": "5c0c2f973d6e62a77922062954b42c14be4ff415753f6074406d015261716e72",
+      "bytes": 6247
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e/tools/facade_surfaces.py",
+      "sha256": "0c755c0c1a779c82686ae8e18f2ccae53b8a336eb2f00cf0bc717946d0d9b570",
+      "bytes": 2811
+    }
+  ],
+  "source_manifest_sha256": "b48d127ead027c38a9624f4eb4615d749bedb64ae48849d8156b3c2ef0d2fef7",
+  "previous_failure": "epic01-b48-city-preview; missing generated scene, native exit-6 retained",
+  "scope": "Existing original builder generated fresh native-preview input in separate output folder. Does not modify frozen source or tracked asset files."
+}

@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-02",
+  "epic": "https://github.com/ImadMashhood/RoadDash/issues/198",
+  "canonical_source": "README.md",
+  "scope": "All 81 Epic 01 requirements, with separately owned blocker issues 68 and 83 reviewed by the crash/recovery stream. Assignment does not change completion state or replace canonical issue ownership.",
+  "execution": "Five subagents in two waves; at most three subagents run alongside the coordinating agent.",
+  "workstreams": [
+    {
+      "agent": "rival_ai",
+      "title": "Rival AI and moving combat",
+      "report": "AI.md",
+      "task_ids": [
+        "HILLS-ESCAPE-RETRY-01",
+        "HILLS-VERGE-ESCAPE-01",
+        "AI-SHARED-SCAN-01",
+        "AI-HARD-01",
+        "AI-METRO-01",
+        "AI-ENGAGE-01",
+        "RFU-RACE-03",
+        "RFU-RACE-04",
+        "RFU-COMBAT-02",
+        "RFU-AI-09",
+        "RFU-AI-10",
+        "RFU-AI-11",
+        "RFU-AI-01",
+        "RFU-AI-02",
+        "RFU-AI-06",
+        "RFU-AI-08",
+        "AI-QUEUE-02",
+        "CAST-AI-01",
+        "AI-NORMAL-01",
+        "AI-11"
+      ]
+    },
+    {
+      "agent": "crash_recovery",
+      "title": "Crash, recovery and physical adapters",
+      "report": "PHYSICS.md",
+      "task_ids": [
+        "RFU-RACE-HEALTH-01",
+        "FEEL-DOWNED-01",
+        "RFU-SURF-01",
+        "RFU-SURF-02",
+        "RFU-SURF-03",
+        "FOOT-SPAWN-01",
+        "CRASHREF-004",
+        "V2-01-005",
+        "V2-01-006",
+        "V2-01-007",
+        "P06-006"
+      ]
+    },
+    {
+      "agent": "world_npcs",
+      "title": "World, crossing actors and NPC lifecycle",
+      "report": "WORLD.md",
+      "task_ids": [
+        "CROSS-IMPACT-01",
+        "RFU-NPC-02",
+        "RFU-SKY-05",
+        "RFU-HILLS-02",
+        "RFU-HILLS-03",
+        "RFU-MOUNT-01",
+        "RFU-MOUNT-02",
+        "RFU-MOUNT-03",
+        "RFU-WILD-06",
+        "RFU-RIVER-02",
+        "RFU-GROUND-01",
+        "RFU-GROUND-02",
+        "RFU-GROUND-03",
+        "RFU-HILLS-04",
+        "RFU-HILLS-05",
+        "RFU-TRAFFIC-03",
+        "RFU-HILLS-06",
+        "RFU-RAIL-01",
+        "RFU-RAIL-02"
+      ]
+    },
+    {
+      "agent": "runtime_platforms",
+      "title": "Runtime, input, architecture and platforms",
+      "report": "RUNTIME.md",
+      "task_ids": [
+        "RACE-TIMING-LINES-01",
+        "PERF-START-01",
+        "RFU-ENGINE-01",
+        "RFU-ENGINE-02",
+        "RFU-ENGINE-03",
+        "RFU-RENDER-01",
+        "ARCH-001",
+        "ARCH-002",
+        "ARCH-003",
+        "ARCH-007",
+        "P01-003",
+        "P01-004",
+        "P01-006",
+        "P01-007",
+        "P01-009"
+      ]
+    },
+    {
+      "agent": "verification_tracking",
+      "title": "Verification, performance and acceptance tracking",
+      "report": "VERIFICATION.md",
+      "task_ids": [
+        "RFU-PERF-01",
+        "RFU-PERF-04",
+        "V2-01-008",
+        "RIGHTS-006",
+        "RIGHTS-008",
+        "RIGHTS-009",
+        "P01-010",
+        "P01-011",
+        "P01-018",
+        "P03-010",
+        "P03-011",
+        "P03-020",
+        "P04-004",
+        "P04-008",
+        "P04-009",
+        "P04-014"
+      ]
+    }
+  ],
+  "separate_blockers": {
+    "crash_recovery": [
+      "REG-RAGDOLL-01",
+      "REG-STATIC-01"
+    ]
+  }
+}

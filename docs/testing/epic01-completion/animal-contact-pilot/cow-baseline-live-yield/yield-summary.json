@@ -1,0 +1,22 @@
+{
+  "native_case_passed": false,
+  "rider_recovered": true,
+  "restoration": null,
+  "foreign_rows": 3,
+  "probe": {
+    "method": "read-only-after-real-remount-cow-yield/v1",
+    "tick": 441,
+    "race_elapsed": 4.850008010864258,
+    "complete_world_census": 6715,
+    "enabled_external_solids": 6713,
+    "outside_swept_bounds": 6709,
+    "full_shape_pairs_tested": 4,
+    "blocker_count": 0,
+    "first32_unsupported": [],
+    "endpoint_actual_root_intersecting": false,
+    "endpoint_proxy_intersecting": false,
+    "raw_allsolid_and_endpoint_clear": true,
+    "yield_approved": false
+  },
+  "scope": "Actual instantaneous flat3m current-world geometry only;35rays are witnesses, no supported-motion/futurekinematic/Wstopping certificate. No input/body/admission changes."
+}

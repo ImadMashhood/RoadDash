@@ -1,0 +1,78 @@
+{
+  "scope": "original optimized physical qualification only, not native/performance/complete no-regression",
+  "profiles": {
+    "old3732": {
+      "status": "original_controls_passed",
+      "original_tests_passed": 4,
+      "original_tests_failed": 0,
+      "source_unchanged": true,
+      "binary_unchanged": true,
+      "lab_finite_rows": 18,
+      "lab_rows": 18,
+      "max_anchor_error_m": 0.046063438,
+      "max_limit_excess_rad": 0.21973735,
+      "max_speed_mps": 77.09819,
+      "high_speed_rows": [
+        {
+          "scenario": "ejection_high",
+          "mode": "baseline",
+          "bodies": 11,
+          "max_anchor_error_m": 0.046063438,
+          "max_limit_excess_rad": 0.21973735,
+          "physics_substeps": 3,
+          "extra_solver_iterations": 0,
+          "initial_mass_kg": 56.5,
+          "initial_momentum_error": 0.0
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "biomechanical",
+          "bodies": 16,
+          "max_anchor_error_m": 0.0039207176,
+          "max_limit_excess_rad": 0.009397507,
+          "physics_substeps": 4,
+          "extra_solver_iterations": 8,
+          "initial_mass_kg": 69.99999,
+          "initial_momentum_error": 0.0
+        }
+      ]
+    },
+    "new9a": {
+      "status": "original_failures_retained",
+      "original_tests_passed": 3,
+      "original_tests_failed": 1,
+      "source_unchanged": true,
+      "binary_unchanged": true,
+      "lab_finite_rows": 18,
+      "lab_rows": 18,
+      "max_anchor_error_m": 0.1662408,
+      "max_limit_excess_rad": 0.8921564,
+      "max_speed_mps": 75.89174,
+      "high_speed_rows": [
+        {
+          "scenario": "ejection_high",
+          "mode": "baseline",
+          "bodies": 11,
+          "max_anchor_error_m": 0.065090716,
+          "max_limit_excess_rad": 0.3123844,
+          "physics_substeps": 3,
+          "extra_solver_iterations": 0,
+          "initial_mass_kg": 56.5,
+          "initial_momentum_error": 0.0
+        },
+        {
+          "scenario": "ejection_high",
+          "mode": "biomechanical",
+          "bodies": 16,
+          "max_anchor_error_m": 0.1662408,
+          "max_limit_excess_rad": 0.19046322,
+          "physics_substeps": 4,
+          "extra_solver_iterations": 8,
+          "initial_mass_kg": 70.0,
+          "initial_momentum_error": 0.0
+        }
+      ]
+    }
+  },
+  "engine03_complete": false
+}

@@ -1,0 +1,11 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/hold-road-dash",
+  "binary_sha256": "c03986f06abec35c0b5662dc6f660f0d8763eb2310aefd32842930d6cc9c8fa3",
+  "source_commit": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "git_head_at_freeze": "a86e777c1c7b3ef26c280b9affb6d1b9256f4ff5",
+  "captured_utc": "2026-12-03T04:20:14.237919+00:00",
+  "runtime_tree_matches_source_commit": true,
+  "checks": "docs/testing/epic01-completion/hold-final-checks.json",
+  "physics_control_source": "9c814a3c6c95d63faddbaf14686ad78bdd793392",
+  "limits": "Original enabled #68 remains the sole workspace failure. Physics/rig code unchanged from9c paired lab control. Earlier source binaries/failures remain separate."
+}

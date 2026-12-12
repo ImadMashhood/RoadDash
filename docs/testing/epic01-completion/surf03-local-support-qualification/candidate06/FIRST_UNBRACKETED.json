@@ -1,0 +1,64 @@
+{
+  "reference_index": 212,
+  "event": {
+    "broad_candidates": 51,
+    "failed": null,
+    "heights": [
+      104.08506774902344,
+      104.08507537841797,
+      104.0850830078125,
+      104.08509063720703,
+      104.08509826660156,
+      104.0851058959961,
+      104.08511352539062,
+      104.08512115478516,
+      104.08512878417969,
+      104.08513641357422,
+      104.08514404296875,
+      104.08515167236328,
+      104.08515930175781,
+      104.08516693115234,
+      104.08517456054688,
+      104.0851821899414,
+      104.08518981933594
+    ],
+    "intersections": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "narrow_pairs": 51,
+    "overlap_predicates": 17,
+    "owner": 4294967229,
+    "q": [
+      -0.049162607640028,
+      0.22562724351882935,
+      0.011401336640119553,
+      0.9729057550430298
+    ],
+    "reference": [
+      -379.5584716796875,
+      104.08506774902344,
+      9412.189453125
+    ],
+    "seed": 104.08512878417969,
+    "selected": null,
+    "shape_minY": 0.04000002145767212,
+    "unknown_pairs": 0
+  },
+  "scope": "existing recorded reference, no extra probes; allClear is local sampled result notglobalclearance"
+}

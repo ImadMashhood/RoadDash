@@ -1,0 +1,34 @@
+
+running 5 tests
+test captured_full_road_compound_clear ... FAILED
+test captured_road_initial_overlap_is_retained ... ok
+test captured_road_true_descent_is_retained ... FAILED
+test closest_points_face_edge_vertex_margin_and_symmetry ... FAILED
+test rotating_corner_crossing_is_retained ... ok
+
+failures:
+
+---- captured_full_road_compound_clear stdout ----
+
+thread 'captured_full_road_compound_clear' (2651202) panicked at tests/query_controls.rs:5:333:
+Some(ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(1.6309514, 0.0, 36.898026), witness2: Vec3(0.36000204, 0.4700002, 1.0500145), normal1: Vec3(-0.09646239, 0.48676094, 0.8681928), normal2: Vec3(5.891919e-5, -0.48676103, -0.87353534), status: Converged, subshape1: 121, subshape2: 0 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- captured_road_true_descent_is_retained stdout ----
+
+thread 'captured_road_true_descent_is_retained' (2651204) panicked at tests/query_controls.rs:6:426:
+ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(1.6309514, 0.0, 36.898026), witness2: Vec3(0.36000204, 0.4700002, 1.0500145), normal1: Vec3(-0.09646239, 0.48676094, 0.8681928), normal2: Vec3(5.891919e-5, -0.48676103, -0.87353534), status: Converged, subshape1: 121, subshape2: 0 }
+
+---- closest_points_face_edge_vertex_margin_and_symmetry stdout ----
+
+thread 'closest_points_face_edge_vertex_margin_and_symmetry' (2651205) panicked at tests/query_controls.rs:9:815:
+WithinMargin(Vec3(0.0, 0.0, 2.0), Vec3(0.0, 0.75, 0.25)) distance0.75000006
+
+
+failures:
+    captured_full_road_compound_clear
+    captured_road_true_descent_is_retained
+    closest_points_face_edge_vertex_margin_and_symmetry
+
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

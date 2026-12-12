@@ -1,0 +1,15 @@
+warning: missing documentation for a function
+   --> vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs:827:1
+    |
+827 | pub fn private_buffer_certificate_coverage() -> [u64; 6] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> vendor/rapier3d-0.36.1/src/lib.rs:15:9
+    |
+ 15 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: `rapier3d` (lib) generated 1 warning
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 12.93s

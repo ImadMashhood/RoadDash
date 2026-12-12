@@ -1,0 +1,221 @@
+{
+  "status": "SOURCE_METADATA_VERIFIED_NOT_VISIBLE_TREE_ATTRIBUTION",
+  "source06_manifest_sha256": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "files": {
+    "content/hills_tree_lods.json": "30c69b611825f44529eb1b2a6d352ea2c6f9b25b611d2b9ef2c8c46ecad0aa7c",
+    "content/props.json": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54",
+    "src/world_gen/hills/woodland.rs": "0f6a7f5dac7ffb9115c76a4b4bd8fdbb1c628de9d05da0317d2dfc46e8167ae5",
+    "src/world_gen/hills/countryside.rs": "ae59d560fe48b7e8770f6b4792646048d6a976e6a2881e26051e42c0b78e08a9",
+    "src/props.rs": "20d5f4dd1c13c1c3ebbb85dbe211afa717432456453923610ae0be85d4a3e71f",
+    "src/hills_revision_survey.rs": "e3162bece630e4fad77859cea177e0db96b34bf158ee64cf7b78f5918742f6b9"
+  },
+  "families": [
+    {
+      "family": "TREE4A2",
+      "catalog_id": "PROP-8E29C7F539DB",
+      "authored_files": [
+        "models/PROP-8E29C7F539DB_lod0.glb",
+        "models/PROP-8E29C7F539DB_lod1.glb",
+        "models/PROP-8E29C7F539DB_lod2.glb"
+      ],
+      "source_lod2_sha256": "09d7f37e6279b2bd3f188eb6a75d449bebab4a889c1fb1d4af9100cf5b952cc6",
+      "baked_source_sha256": "09d7f37e6279b2bd3f188eb6a75d449bebab4a889c1fb1d4af9100cf5b952cc6",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        120,
+        80,
+        28
+      ]
+    },
+    {
+      "family": "TREE4B2",
+      "catalog_id": "PROP-2A1C4BD5FC24",
+      "authored_files": [
+        "models/PROP-2A1C4BD5FC24_lod0.glb",
+        "models/PROP-2A1C4BD5FC24_lod1.glb",
+        "models/PROP-2A1C4BD5FC24_lod2.glb"
+      ],
+      "source_lod2_sha256": "552ad6ae78f731cd6255f60caa4e02e76f626463141840ae0a24f1961e21978e",
+      "baked_source_sha256": "552ad6ae78f731cd6255f60caa4e02e76f626463141840ae0a24f1961e21978e",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        120,
+        80,
+        28
+      ]
+    },
+    {
+      "family": "TREE5A2",
+      "catalog_id": "PROP-4DE365B8EDE1",
+      "authored_files": [
+        "models/PROP-4DE365B8EDE1_lod0.glb",
+        "models/PROP-4DE365B8EDE1_lod1.glb",
+        "models/PROP-4DE365B8EDE1_lod2.glb"
+      ],
+      "source_lod2_sha256": "865f6f7c620e2a71aa2725cbff7d9664def4ee05083ecba0e309fbbcd083222a",
+      "baked_source_sha256": "865f6f7c620e2a71aa2725cbff7d9664def4ee05083ecba0e309fbbcd083222a",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        120,
+        80,
+        28
+      ]
+    },
+    {
+      "family": "TREEF2",
+      "catalog_id": "PROP-C40F1E7CB8AD",
+      "authored_files": [
+        "models/PROP-C40F1E7CB8AD_lod0.glb",
+        "models/PROP-C40F1E7CB8AD_lod1.glb",
+        "models/PROP-C40F1E7CB8AD_lod2.glb"
+      ],
+      "source_lod2_sha256": "ab7765a61a34ae6959431aa432498cdb70395d614091673cf6688adf779ad660",
+      "baked_source_sha256": "ab7765a61a34ae6959431aa432498cdb70395d614091673cf6688adf779ad660",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        120,
+        80,
+        28
+      ]
+    },
+    {
+      "family": "TREEU12",
+      "catalog_id": "PROP-315EB82D7787",
+      "authored_files": [
+        "models/PROP-315EB82D7787_lod0.glb",
+        "models/PROP-315EB82D7787_lod1.glb",
+        "models/PROP-315EB82D7787_lod2.glb"
+      ],
+      "source_lod2_sha256": "1bbe1639a5928306fcd7937a634109ee1d966628e7e266b32e48510a554b15b1",
+      "baked_source_sha256": "1bbe1639a5928306fcd7937a634109ee1d966628e7e266b32e48510a554b15b1",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        120,
+        80,
+        28
+      ]
+    },
+    {
+      "family": "TREEH2",
+      "catalog_id": "PROP-0CA80A3E7991",
+      "authored_files": [
+        "models/PROP-0CA80A3E7991_lod0.glb",
+        "models/PROP-0CA80A3E7991_lod1.glb",
+        "models/PROP-0CA80A3E7991_lod2.glb"
+      ],
+      "source_lod2_sha256": "922e9f1bbc19356eb18006d883ebac13e08b019410028e972e92a0c9ce7d1cb9",
+      "baked_source_sha256": "922e9f1bbc19356eb18006d883ebac13e08b019410028e972e92a0c9ce7d1cb9",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        272,
+        188,
+        56
+      ]
+    },
+    {
+      "family": "TREOAKA2",
+      "catalog_id": "PROP-1F0D6152AFB3",
+      "authored_files": [
+        "models/PROP-1F0D6152AFB3_lod0.glb",
+        "models/PROP-1F0D6152AFB3_lod1.glb",
+        "models/PROP-1F0D6152AFB3_lod2.glb"
+      ],
+      "source_lod2_sha256": "b5e7625c4331bf538b43276c5776593d0fb69bddc81b99c22f6eef3f3bb9ca49",
+      "baked_source_sha256": "b5e7625c4331bf538b43276c5776593d0fb69bddc81b99c22f6eef3f3bb9ca49",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        272,
+        188,
+        56
+      ]
+    },
+    {
+      "family": "TREOAKB2",
+      "catalog_id": "PROP-D93C2EC22851",
+      "authored_files": [
+        "models/PROP-D93C2EC22851_lod0.glb",
+        "models/PROP-D93C2EC22851_lod1.glb",
+        "models/PROP-D93C2EC22851_lod2.glb"
+      ],
+      "source_lod2_sha256": "0b06e3698bfa910016f1032678db7ad33c7cf09b835599ae5b29063bc45adebc",
+      "baked_source_sha256": "0b06e3698bfa910016f1032678db7ad33c7cf09b835599ae5b29063bc45adebc",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        272,
+        188,
+        56
+      ]
+    },
+    {
+      "family": "TREEK2",
+      "catalog_id": "PROP-1363EB3367A2",
+      "authored_files": [
+        "models/PROP-1363EB3367A2_lod0.glb",
+        "models/PROP-1363EB3367A2_lod1.glb",
+        "models/PROP-1363EB3367A2_lod2.glb"
+      ],
+      "source_lod2_sha256": "358bc0e2f0ed1a74b9deb952903aaffd240a56d14cb9b03d54948f8fb676b283",
+      "baked_source_sha256": "358bc0e2f0ed1a74b9deb952903aaffd240a56d14cb9b03d54948f8fb676b283",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        272,
+        188,
+        56
+      ]
+    },
+    {
+      "family": "TREEL2",
+      "catalog_id": "PROP-E5EDA0D60414",
+      "authored_files": [
+        "models/PROP-E5EDA0D60414_lod0.glb",
+        "models/PROP-E5EDA0D60414_lod1.glb",
+        "models/PROP-E5EDA0D60414_lod2.glb"
+      ],
+      "source_lod2_sha256": "36a473039e9f1fc329bcc82ce0de3a43ba23da51dfe0c9142085fa9dd28c593a",
+      "baked_source_sha256": "36a473039e9f1fc329bcc82ce0de3a43ba23da51dfe0c9142085fa9dd28c593a",
+      "source_match": true,
+      "all_source_node_transforms_identity": true,
+      "baked_triangle_counts": [
+        272,
+        188,
+        56
+      ]
+    }
+  ],
+  "source_ranges_m": {
+    "authored_glb_end_fade": [
+      420,
+      480
+    ],
+    "resident_individual_far_start": [
+      420,
+      480
+    ],
+    "resident_individual_far_end": [
+      1250,
+      1550
+    ],
+    "town_fallback_far_start": [
+      70,
+      85
+    ],
+    "town_fallback_far_end": [
+      1250,
+      1550
+    ]
+  },
+  "limits": [
+    "Source geometry/ranges are not observed GPUdraws or per-image activeLOD/family labels",
+    "Survey camera views do not isolate exact420\u2013480m transition",
+    "No per-tree camera distance or actual placement count inferred from pixels"
+  ]
+}

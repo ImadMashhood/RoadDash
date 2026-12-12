@@ -1,0 +1,31 @@
+{
+  "scope": "FOUR functional cases only; measurement requires separate Root handoff",
+  "mode": "preflight",
+  "schedule": [
+    [
+      "old3732",
+      "hills"
+    ],
+    [
+      "new9a",
+      "hills"
+    ],
+    [
+      "new9a",
+      "metro"
+    ],
+    [
+      "old3732",
+      "metro"
+    ]
+  ],
+  "requested_start_tick": 1800,
+  "per_case_timeout": 600,
+  "execution_requested": true,
+  "preferences_sha256": "b26f7ac12e2ac402e425672d3054537601c0b84a800e4962e89114cdad7e6467",
+  "GPU_source_frame_attribution": "unavailable",
+  "cache_condition": "fresh process; seals read/warm OS files; driver cache uncontrolled",
+  "runner_sha256": "22d924fd97737d35ef52a02ca48d32b5b32f887b09ce34cf51e44026eab181b0",
+  "build_or_native_started_by_preparation": false,
+  "concurrent_private_CPU_test_compile": "allowed by Root for functional preflight only; not quiet timing"
+}

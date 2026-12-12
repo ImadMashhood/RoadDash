@@ -1,0 +1,10 @@
+
+running 5 tests
+test frontend::online_menu::tests::guest_cannot_start_or_change_host_map ... ok
+test frontend::online_menu::tests::relaunched_online_session_replaces_splash_and_exposes_connection_errors ... ok
+test frontend::online_menu::tests::private_code_controller_covers_all_capability_characters ... ok
+test frontend::online_menu::tests::create_and_join_queue_transport_without_releasing_local_race ... ok
+test frontend::online_menu::tests::code_controller_edits_and_keyboard_edges_are_bounded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 583 filtered out; finished in 0.00s
+

@@ -1,0 +1,18 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/e07-release-frozen/road-dash",
+  "binary_sha256": "cd0f7797eda51e6682b780051f416e09436dc120f46ddbf462e41b5e5235bfc8",
+  "binary_bytes": 264920104,
+  "base_manifest_sha256": "e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710",
+  "source_manifest_sha256": "9611bdab2346b4238665be1050cb8d73bb6eddd5b12052d8eca3001feb04058c",
+  "source_file_count": 1214,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/e07-release-attempt01/receipt.json",
+  "build_receipt_sha256": "b59609ff99c0467208868f5bd2848063cadccb335eb54fe41c86dbb27e6b174c",
+  "toolchain": "Rust1.97.1",
+  "private_native_acceptance": "UNRUN; await coordinator GPU grant",
+  "parent_base_status": "e07 full10 checks pass reported by coordinator; private scope only check/Clippy/3controls/release",
+  "P04_004": "OPEN; no physical120/144Hz hardware or human readability claim",
+  "canonical_source_manifest_sha256": "214da877fb4050b4f8082250a42cbec8e0012882e936909c07909cf4805d78dd",
+  "canonical_source_file_count": 1208,
+  "canonical_source_receipt": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/e07-release-frozen/source-receipt-1208.json",
+  "supplemental_compile_input_count": 6
+}

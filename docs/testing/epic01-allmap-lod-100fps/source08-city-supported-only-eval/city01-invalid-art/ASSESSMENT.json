@@ -1,0 +1,28 @@
+{
+  "classification": "INVALID_RUNTIME_ART_PACKAGE; deliberate interruption NONPASS",
+  "physics_or_cure_inference": "NONE; loading/required art errors prevent qualification",
+  "wrapper_interruption_signal": 15,
+  "native_exit": -15,
+  "owned_cleanup": {
+    "owned_process_group": 307851,
+    "term_sent": true,
+    "kill_sent": false,
+    "group_still_present": false
+  },
+  "positive_events": 0,
+  "original_marker": false,
+  "original_failures": [
+    "wrapper_interrupted",
+    "native_or_original_runner_nonzero_exit",
+    "runtime_error_or_panic",
+    "original_smoke_pass_marker_missing",
+    "missing_or_invalid_original_smoke_metrics"
+  ],
+  "runtime_error_lines": 301,
+  "source_after": "aca80beaa7378639de6e54be8339444025d2e578d9472b436911198f5ac1f2d5",
+  "binary_after": "e0872139209bcd030e915de11e27af822ef520b7e3eb7fb6ec8cd29e0792192c",
+  "old_tree": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/source08-city01-partial-package-preserved",
+  "old_wrapper": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-recovery-private-eval/run_source08_supported_city01_preserved.py",
+  "old_wrapper_sha256": "5e50e3bd7398b2b54d658fab147d8ac364472087551aeccddf62f4978b66c620",
+  "complete_repair_is_distinct_city02": "Not run; requires Root review/newGPUlease"
+}

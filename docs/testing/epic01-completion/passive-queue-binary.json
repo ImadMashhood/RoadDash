@@ -1,0 +1,13 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/queue-receipt-road-dash",
+  "sha256": "ac5a27643cd911c2004082c83962a9ad6e107faa447a29219dcbf135159412a8",
+  "source_commit": "fe7dc7fc76c6504c5d4ccfd359591d0897fbb73f",
+  "runtime_tree_matches_source": true,
+  "source_manifest_sha256": "92c9f2b88973eea3ec454993770db125263dfa349af272a8b369c7d29fcdc71f",
+  "frozen_utc": "2026-12-03T07:06:52.202591+00:00",
+  "checks": "passive-queue-final-checks.json",
+  "policy_changes": "None from endpoint89; observer/getter only",
+  "known_enabled_failure": "#68; workspace630pass/1fail/4ignored",
+  "scope": "Strict queue diagnostic only; no City/Hills/performance claim",
+  "status": "valid frozen checkpoint; UNRUN; superseded by requested additional passive fields"
+}

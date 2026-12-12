@@ -1,0 +1,9 @@
+
+running 5 tests
+test recovery::thresholds::tests::condition_contract_and_retry_defaults_keep_all_four_values_independent ... ok
+test recovery::thresholds::tests::confirmed_police_and_normal_contacts_keep_separate_validated_limits ... ok
+test recovery::thresholds::tests::assisted_controller_projection_requires_actual_ballistic_fall_evidence ... ok
+test recovery::thresholds::tests::moving_support_and_authored_optout_do_not_create_a_false_landing ... ok
+test recovery::thresholds::tests::actual_upward_support_uses_preimpact_normal_velocity_once_for_both_rigs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 598 filtered out; finished in 0.18s

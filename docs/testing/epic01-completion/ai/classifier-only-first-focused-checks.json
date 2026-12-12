@@ -1,0 +1,35 @@
+[
+  {
+    "name": "survey-exit",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_survey::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.011394536995794624,
+    "log": "docs/testing/epic01-completion/ai/static-survey-exit.txt"
+  },
+  {
+    "name": "authority-trace",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "authority_digest::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.010762794991023839,
+    "log": "docs/testing/epic01-completion/ai/static-authority-trace.txt"
+  },
+  {
+    "name": "physical-ai",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_tests",
+      "--nocapture"
+    ],
+    "exit_code": 101,
+    "seconds": 13.31210285704583,
+    "log": "docs/testing/epic01-completion/ai/classifier-only-first-physical-ai.txt"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "scope": "actual pure rr_core/rr_content only; not Game/physical backend or lab",
+  "runs": [
+    {
+      "attempt": "005-old3732-pure-domain",
+      "source_manifest_sha256": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "rr_content": {
+        "passed": 59,
+        "failed": 0,
+        "ignored": 0
+      },
+      "rr_core": {
+        "passed": 154,
+        "failed": 0,
+        "ignored": 1
+      }
+    },
+    {
+      "attempt": "006-new9a-pure-domain",
+      "source_manifest_sha256": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+      "source_unchanged": true,
+      "exit_code": 0,
+      "rr_content": {
+        "passed": 59,
+        "failed": 0,
+        "ignored": 0
+      },
+      "rr_core": {
+        "passed": 154,
+        "failed": 0,
+        "ignored": 1
+      }
+    }
+  ],
+  "no_game_native_or_headless_lab": true
+}

@@ -1,0 +1,25 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.29s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 1 test
+test vehicle::tests::parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters ... SURF03 warmup-before Dynamic: owner=66v0 pose=Transform { translation: Vec3(0.0, 0.0, 0.0), rotation: Quat(0.0, 0.0, 0.0, 1.0), scale: Vec3(1.0, 1.0, 1.0) } conditions=Conditions { balance: 100.0, fight_stamina: 2500.0, bike_durability: 100.0, rider_condition: 100.0 } stage=Riding crashed=0 wasted=None
+SURF03 warmup-after Dynamic tick=0: phase=Countdown countdown=2.9833333 pose=Some(Transform { translation: Vec3(3.725761, 8.036574, -7.3560185), rotation: Quat(0.0022234994, -0.11168235, 0.0002498896, 0.99374145), scale: Vec3(1.0, 1.0, 1.0) }) conditions=Conditions { balance: 100.0, fight_stamina: 2500.0, bike_durability: 100.0, rider_condition: 100.0 } stage=Riding crashed=0 wasted=None
+SURF03 warmup-after Dynamic tick=1: phase=Countdown countdown=2.9666667 pose=Some(Transform { translation: Vec3(3.725761, 8.035004, -7.3560185), rotation: Quat(0.0022234994, -0.11168235, 0.0002498896, 0.99374145), scale: Vec3(1.0, 1.0, 1.0) }) conditions=Conditions { balance: 100.0, fight_stamina: 2500.0, bike_durability: 100.0, rider_condition: 100.0 } stage=Riding crashed=0 wasted=None
+SURF03 warmup-after Dynamic tick=2: phase=Countdown countdown=2.95 pose=Some(Transform { translation: Vec3(3.725761, 8.035004, -7.3560185), rotation: Quat(0.0022234994, -0.11168235, 0.0002498896, 0.99374145), scale: Vec3(1.0, 1.0, 1.0) }) conditions=Conditions { balance: 100.0, fight_stamina: 2500.0, bike_durability: 100.0, rider_condition: 100.0 } stage=Riding crashed=0 wasted=None
+SURF03 selected-before-preflight Dynamic: route=0 station=10740 lane=10 pose=Vec3(-378.88965, 103.5113, 9413.563) rotation=Quat(-0.04910443, 0.22379492, 0.011290402, 0.97333306) actual_rendered_ground_grade=0.107460976 selector=one_maximum_positive_grade_no_retry
+SURF03 actual-factory-bounds Dynamic: mins=Vec3(-0.36, 0.47000003, -1.05) maxs=Vec3(0.36, 1.03, 1.05) body_length=2.1
+SURF03 actual-chassis-preflight Dynamic: station=10740 pose=Vec3(-378.88965, 103.5113, 9413.563) rotation=Quat(-0.04910443, 0.22379492, 0.011290402, 0.97333306) whole_scene_intersections=[355v0]
+
+thread 'vehicle::tests::parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters' (3342198) panicked at src/vehicle_tests.rs:1913:21:
+chosen actual factory chassis overlaps real scene: [355v0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    vehicle::tests::parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 815 filtered out; finished in 13.69s
+
+error: test failed, to rerun pass `--lib`

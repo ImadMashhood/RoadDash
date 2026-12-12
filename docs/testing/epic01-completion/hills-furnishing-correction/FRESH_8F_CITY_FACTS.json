@@ -1,0 +1,460 @@
+{
+  "scope": "completed current8f city17 subset, full original25 plan remains FAILED; no screenshots viewed by this audit",
+  "report_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/observer-report.json",
+  "report_sha256": "6e87bfe32659bd72d98732c0c21fdbf7146cae438939fd9ce57e6f91e30bab3d",
+  "census_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/census-observations.json",
+  "census_sha256": "7766eb16e4e975ec4ecbdcb1acff429b59013d356535f8c375a27e59178d13d4",
+  "full_errors": [
+    "mount-5-route0-6060 actual native hoof evidence: selected original mount inactive/disabled",
+    "mount-5-route0-6060 full active visible cycle not observed"
+  ],
+  "full_plan_completed": false,
+  "first17_all_observed": true,
+  "first17_ack_count": 17,
+  "first17_all_ready_through_ack": true,
+  "city_window_ticks": [
+    139,
+    2530
+  ],
+  "city_window_census_rows": 40,
+  "actor_summary": [
+    {
+      "name": "Hills city metro-walker-016",
+      "entity": 4294952282,
+      "crossing": true,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": false,
+      "city_window_all_collider_enabled": false,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 8.818965157689767,
+      "max_started": 1,
+      "max_completed": 0,
+      "first_start_tick": 586,
+      "first_complete_tick": null,
+      "first_inactive_npc_tick": 1006
+    },
+    {
+      "name": "Hills city metro-walker-017",
+      "entity": 4294952268,
+      "crossing": true,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 0.0,
+      "max_started": 0,
+      "max_completed": 0,
+      "first_start_tick": null,
+      "first_complete_tick": null,
+      "first_inactive_npc_tick": null
+    },
+    {
+      "name": "Hills city metro-walker-051",
+      "entity": 4294952254,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.041409546316206
+    },
+    {
+      "name": "Hills city metro-walker-071",
+      "entity": 4294952240,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 11.476674320365644
+    },
+    {
+      "name": "Hills city metro-walker-105",
+      "entity": 4294952226,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 16.803351784154867
+    },
+    {
+      "name": "Hills city metro-walker-125",
+      "entity": 4294952212,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 11.508113523271843
+    },
+    {
+      "name": "Hills city metro-walker-160",
+      "entity": 4294952198,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 11.958267744065626
+    },
+    {
+      "name": "Hills city metro-walker-179",
+      "entity": 4294952184,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 16.800884735761674
+    },
+    {
+      "name": "Hills city metro-walker-214",
+      "entity": 4294952170,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.941366826460953
+    },
+    {
+      "name": "Hills city metro-walker-250",
+      "entity": 4294952156,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.729647227869844
+    },
+    {
+      "name": "Hills city metro-walker-286",
+      "entity": 4294952142,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.280283864486503
+    },
+    {
+      "name": "Hills city metro-walker-304",
+      "entity": 4294952128,
+      "crossing": true,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 7.383621809263014,
+      "max_started": 1,
+      "max_completed": 1,
+      "first_start_tick": 2206,
+      "first_complete_tick": 2866,
+      "first_inactive_npc_tick": null
+    },
+    {
+      "name": "Hills city metro-walker-340",
+      "entity": 4294952114,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.523572126684343
+    },
+    {
+      "name": "Hills city metro-walker-375",
+      "entity": 4294952100,
+      "crossing": false,
+      "city_window_samples": 40,
+      "city_window_all_npc_active": true,
+      "city_window_all_collider_enabled": true,
+      "city_window_all_finite": true,
+      "max_active_city_window_xz_span_m": 17.92345659140172
+    }
+  ],
+  "city_capture_acks": [
+    {
+      "label": "city-prefix-250",
+      "ready_through_ack": true,
+      "request_tick": 259,
+      "ack_tick": 261,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2815,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 12858,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 12858,
+        "mesh_instances": 12858
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/00-city-prefix-250-00.png"
+    },
+    {
+      "label": "city-prefix-650",
+      "ready_through_ack": true,
+      "request_tick": 398,
+      "ack_tick": 400,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2816,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 12920,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 12920,
+        "mesh_instances": 12920
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/01-city-prefix-650-00.png"
+    },
+    {
+      "label": "city-prefix-1300",
+      "ready_through_ack": true,
+      "request_tick": 528,
+      "ack_tick": 530,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2816,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 7318,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 7318,
+        "mesh_instances": 7318
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/02-city-prefix-1300-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-016",
+      "ready_through_ack": true,
+      "request_tick": 682,
+      "ack_tick": 684,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2818,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 19,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 19,
+        "mesh_instances": 19
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/03-Hills-city-metro-walker-016-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-017",
+      "ready_through_ack": true,
+      "request_tick": 831,
+      "ack_tick": 833,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2818,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 18,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 18,
+        "mesh_instances": 18
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/04-Hills-city-metro-walker-017-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-051",
+      "ready_through_ack": true,
+      "request_tick": 979,
+      "ack_tick": 981,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 18,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 18,
+        "mesh_instances": 18
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/05-Hills-city-metro-walker-051-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-071",
+      "ready_through_ack": true,
+      "request_tick": 1124,
+      "ack_tick": 1126,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/06-Hills-city-metro-walker-071-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-105",
+      "ready_through_ack": true,
+      "request_tick": 1261,
+      "ack_tick": 1263,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 18,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 18,
+        "mesh_instances": 18
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/07-Hills-city-metro-walker-105-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-125",
+      "ready_through_ack": true,
+      "request_tick": 1402,
+      "ack_tick": 1404,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 17,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 17,
+        "mesh_instances": 17
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/08-Hills-city-metro-walker-125-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-160",
+      "ready_through_ack": true,
+      "request_tick": 1554,
+      "ack_tick": 1556,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/09-Hills-city-metro-walker-160-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-179",
+      "ready_through_ack": true,
+      "request_tick": 1693,
+      "ack_tick": 1695,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 17,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 17,
+        "mesh_instances": 17
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/10-Hills-city-metro-walker-179-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-214",
+      "ready_through_ack": true,
+      "request_tick": 1847,
+      "ack_tick": 1849,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/11-Hills-city-metro-walker-214-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-250",
+      "ready_through_ack": true,
+      "request_tick": 1977,
+      "ack_tick": 1979,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/12-Hills-city-metro-walker-250-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-286",
+      "ready_through_ack": true,
+      "request_tick": 2115,
+      "ack_tick": 2117,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2819,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/13-Hills-city-metro-walker-286-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-304",
+      "ready_through_ack": true,
+      "request_tick": 2252,
+      "ack_tick": 2254,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 18,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 18,
+        "mesh_instances": 18
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/14-Hills-city-metro-walker-304-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-340",
+      "ready_through_ack": true,
+      "request_tick": 2390,
+      "ack_tick": 2392,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 20,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 20,
+        "mesh_instances": 20
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/15-Hills-city-metro-walker-340-00.png"
+    },
+    {
+      "label": "Hills-city-metro-walker-375",
+      "ready_through_ack": true,
+      "request_tick": 2528,
+      "ack_tick": 2530,
+      "fast_detailed_equivalence": true,
+      "scene_roots": 2820,
+      "pending_at_request": 0,
+      "request_geometry": {
+        "eligible_visible_mesh_instances": 17,
+        "hierarchy_bound_exceeded": false,
+        "loaded_mesh_instances": 17,
+        "mesh_instances": 17
+      },
+      "png_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c/output/testing/epic01-world-cow-lease-full-plan-ready/captures/16-Hills-city-metro-walker-375-00.png"
+    }
+  ],
+  "root_reported_actual_image_review": [
+    "00-city-prefix-250-00.png",
+    "01-city-prefix-650-00.png",
+    "02-city-prefix-1300-00.png",
+    "03-Hills-city-metro-walker-016-00.png",
+    "04-Hills-city-metro-walker-017-00.png",
+    "16-Hills-city-metro-walker-375-00.png"
+  ],
+  "image_review_scope": "Root explicitly reported these6actualreviews; this audit viewed0, do notclaimall40"
+}

@@ -1,0 +1,215 @@
+{
+  "scope": "Finite comparison/evaluation index. Every indexed intentional behavior change links a decision. Not an assertion every feature/implementation change in all652 tasks has been audited.",
+  "rows": [
+    {
+      "caller_or_behavior": "Steering buildup / release / countersteer",
+      "reference_or_local_observation": "OBS-024/025; ROAD_RASH_HANDLING steer/steer_input/traction at4e052aca",
+      "classification": "Observed source rule; RoadDash timing/gain authored",
+      "project_code": "crates/rr_core/src/steering.rs; src/vehicle.rs",
+      "decisions": "ADR-018; ADR-028",
+      "existing_measurement_or_control": "HANDLING_CORRECTION shared-adapter force/zero-speed/countersteer30/60/120 tests; source notes explicit provisional timing",
+      "trace_qualification": "State-transition assertions and native images, not original golden numeric trajectories",
+      "separate_unfinished_scope": "Exact SPEC/control-loop parity belongs P03-020"
+    },
+    {
+      "caller_or_behavior": "Drive/brake/gear/nitro/surface calibration",
+      "reference_or_local_observation": "OBS-026/027; ROAD_RASH_HANDLING inspected-path table; retail EXE/BIKESPEC hashes",
+      "classification": "Documented reference paths and bounded measured calibration; no full port",
+      "project_code": "crates/rr_core/src/reference_calibration.rs; crates/rr_content/src/reference_calibration.rs",
+      "decisions": "ADR-037; REFERENCE_CALIBRATION scope",
+      "existing_measurement_or_control": "60 spec/rider cases840 native instruction-block comparisons; synthetic schema/range tests",
+      "trace_qualification": "Actual bounded arithmetic receipt, not full riding replay",
+      "separate_unfinished_scope": "Entire throttle/brake/gear/nitro/traction stepping stays P03-020"
+    },
+    {
+      "caller_or_behavior": "separate axis weighting / pair order",
+      "reference_or_local_observation": "ORIGINAL_CRASH_CALCULATIONS sections1/2; race.cpp ataa9cb6d3",
+      "classification": "Reference integer rule and quantization, not Newtonian replacement",
+      "project_code": "crates/rr_core/src/original_crash.rs::separation_delta; reference_calibration::ordered_pair",
+      "decisions": "ADR-037",
+      "existing_measurement_or_control": "Static-vs-moving wrap/truncation/reciprocal-order tests; recorded calculations.json",
+      "trace_qualification": "Explicit numeric input/output examples; moving traffic reciprocal tail not integrated",
+      "separate_unfinished_scope": "Full native geometry/pair-order/traffic response stays CRASHREF-004"
+    },
+    {
+      "caller_or_behavior": "Contact geometry / low / contained / glance routing",
+      "reference_or_local_observation": "ORIGINAL_CRASH_CALCULATIONS sections1/2; native geometry boundary study",
+      "classification": "Selected source/math observation; modern3D approximation explicit",
+      "project_code": "reference_calibration::geometry_route/strictly_contains; src/original_crash.rs::contact_plan",
+      "decisions": "ADR-037",
+      "existing_measurement_or_control": "Boundary/strict-containment tests and pure class routing; optional upright3D adapter tests",
+      "trace_qualification": "Pure rule/adapter assertions, not identical native previous-frame boxes",
+      "separate_unfinished_scope": "Low-object/static complete runtime routing stays CRASHREF-004"
+    },
+    {
+      "caller_or_behavior": "Damage condition / condition KO",
+      "reference_or_local_observation": "ORIGINAL_CRASH_CALCULATIONS section2; race.cpp knock_off",
+      "classification": "Bounded native arithmetic; initial stats are comparison authoring",
+      "project_code": "original_crash::Condition; original_crash::contact",
+      "decisions": "ADR-037; ADR230",
+      "existing_measurement_or_control": "Reason-scale/stamina-floor/damage-pair receipts; independent modern condition/balance controls",
+      "trace_qualification": "23 retail arithmetic/data checks have declared caller limits",
+      "separate_unfinished_scope": "Personality/regeneration/conditions full parity stays CRASHREF-004"
+    },
+    {
+      "caller_or_behavior": "Damage KO copy-before-bike transfer",
+      "reference_or_local_observation": "ORIGINAL_CRASH_CALCULATIONS section3",
+      "classification": "Original rule permits differing rider/bike forward motion; not a modern solver bug by itself",
+      "project_code": "original_crash::contact; recovery original-contact bridge",
+      "decisions": "ADR-037; ADR-028/032 for default precontact policy",
+      "existing_measurement_or_control": "Optional contact fixture checks11 rider velocities and wreck BEFORE solver; default momentum/energy controls",
+      "trace_qualification": "Actual state-pair assertions and separate source-recorded mathematical vectors",
+      "separate_unfinished_scope": "No claim complete reference release/trajectory parity"
+    },
+    {
+      "caller_or_behavior": "Speed-gap contact signed velocity",
+      "reference_or_local_observation": "Retail EXE0x404ed9 hash73d7f974\u2026; reconstructed race.cpp scalar discrepancy",
+      "classification": "Measured signed native field differs from reconstruction scalar car speed",
+      "project_code": "src/original_crash.rs::contact_plan; original_crash::contact",
+      "decisions": "ADR-037",
+      "existing_measurement_or_control": "6000/6001/signed oncoming boundaries in retail23 and core tests;4 rear/oncoming/stopped/matched numeric scenarios",
+      "trace_qualification": "Recorded calculations with input and output channels, not full original game",
+      "separate_unfinished_scope": "Original collision-detection geometry/traffic response stays approximate"
+    },
+    {
+      "caller_or_behavior": "Entry variants damage / punch / speed gap / wall / traction",
+      "reference_or_local_observation": "crash.cpp begin_crash ataa9cb6d3; ORIGINAL_CRASH_CALCULATIONS sections3/4",
+      "classification": "Five reference entry pairs modeled; not every live caller integrated",
+      "project_code": "original_crash::Entry; reference_calibration::CrashCaller",
+      "decisions": "ADR-037",
+      "existing_measurement_or_control": "Pure all-entry caller tests; selected retail default/punch/contact checks",
+      "trace_qualification": "Caller classification plus actual numerical examples; no invented complete wall/attack runtime port",
+      "separate_unfinished_scope": "CRASHREF-004 remains open for full live callers"
+    },
+    {
+      "caller_or_behavior": "Drag / airborne / vertical / bounce / recover",
+      "reference_or_local_observation": "ORIGINAL_CRASH_CALCULATIONS sections5/6",
+      "classification": "Reference scalar/sequence rules; modern3D integration intentionally separate",
+      "project_code": "original_crash::drag_step; modern recovery/Rapier",
+      "decisions": "ADR-037; ADR-032",
+      "existing_measurement_or_control": "12 bounded retail scalar drag checks through stopping; native default/comparison crash-run-remount smoke",
+      "trace_qualification": "Recorded scalar input/output; native smoke is recovery regression, not trajectory identity",
+      "separate_unfinished_scope": "Native2D terrain/bounce/drag/landing replay parity stays CRASHREF-004"
+    },
+    {
+      "caller_or_behavior": "Sprite crash states versus physical supine recovery",
+      "reference_or_local_observation": "crash-behavior README40829dbb; actor_animation.cpp; animation/context catalog",
+      "classification": "Reference speed/height/reason sprite selection does NOT prove physical roll-to-back intelligence",
+      "project_code": "src/crash_behavior.rs; src/biomechanics/velocity.rs",
+      "decisions": "ADR057; ADR058-B; ADR060",
+      "existing_measurement_or_control": "Research-only source verification and bounded A/B prototypes; prone trial onlyabout7degrees",
+      "trace_qualification": "Clear original-observation versus new-control distinction",
+      "separate_unfinished_scope": "No full roll success or motion-authoring approval"
+    },
+    {
+      "caller_or_behavior": "Default precontact momentum / dissipative crash envelope",
+      "reference_or_local_observation": "Part01 V2-01-003; crash-behavior local defect findings",
+      "classification": "Modern correctness fix; not transplanting energetic original launches",
+      "project_code": "src/recovery.rs; src/collision_tests.rs; src/biomechanics/tests.rs",
+      "decisions": "ADR-028; ADR-032; ADR223",
+      "existing_measurement_or_control": "Pre-forward/post-backward regression; actual detached COM/angular preservation and solver energy envelope tests",
+      "trace_qualification": "Asserted before/after state and numeric lab summaries",
+      "separate_unfinished_scope": "No complete original-game trajectory claim"
+    },
+    {
+      "caller_or_behavior": "Upright rear momentum sharing / knockoff",
+      "reference_or_local_observation": "recovery-polish requested rear-bump correction; original source rule kept distinct",
+      "classification": "Explicit user-approved modern60km/h closing policy, not native6001 equivalence",
+      "project_code": "collision_tests::rear_contact_threshold_and_mass_weighted_push_do_not_add_vertical_speed",
+      "decisions": "ADR051; ADR054",
+      "existing_measurement_or_control": "Both entity orders/relative speed/mass-weighted push/no vertical addition tests and both-rig recovery",
+      "trace_qualification": "Recorded physics tests and native controls; no added-hop reinterpretation",
+      "separate_unfinished_scope": "Full contact/game feel tracked separately"
+    },
+    {
+      "caller_or_behavior": "Downed-body/wreck ride-over eligibility and lift",
+      "reference_or_local_observation": "recovery-polish; downed-contact pre-solver audit",
+      "classification": "Modern bounded arcade lift; earlier energy-funded hop superseded by ADR199; grounded roll energy cue remains separate",
+      "project_code": "src/recovery.rs; rr_core ride-over rules; collision_tests::downed_contact_lift_uses_pre_solver_relative_motion_for_both_bodies",
+      "decisions": "ADR045; ADR054; ADR106; ADR199",
+      "existing_measurement_or_control": "Actual pre-solver relative motion/own-body/scenery exclusions/bounded arcade lift and preserved-horizontal-speed controls; earlier energy-funded receipts remain historical",
+      "trace_qualification": "Existing test evidence not exhaustive native playtest",
+      "separate_unfinished_scope": "FEEL-DOWNED-01 native/play-feel scope remains open"
+    },
+    {
+      "caller_or_behavior": "Mounted stagger / countersteer / continuous release / own-wreck grace",
+      "reference_or_local_observation": "crash-behavior local explicit1.25m teleport finding versus reference immediate KO",
+      "classification": "Modern new response, not asserted original behavior",
+      "project_code": "src/crash_behavior.rs; src/recovery.rs; src/combat.rs",
+      "decisions": "ADR057; ADR058-B; ADR060",
+      "existing_measurement_or_control": "Three-hit/phase/continuous-release/baseline-exclusion tests; common comparison lifecycle",
+      "trace_qualification": "Recorded A/B state/control evidence; physical full-matrix/user approval not inferred",
+      "separate_unfinished_scope": "V2-01-006 and V2-01-008 remain independently open"
+    },
+    {
+      "caller_or_behavior": "Solid interruption during stagger",
+      "reference_or_local_observation": "Published research00ff precedes correction05e; Part01 measured contact observations",
+      "classification": "New bounded1m/s normal-closing interruption; ordinary riding threshold unchanged",
+      "project_code": "collision_tests::solid_contacts_interrupt_both_stagger_phases_without_launch_or_baseline_change",
+      "decisions": "ADR079",
+      "existing_measurement_or_control": "Both sides/phases and baseline tests;128-entry contact ring schema;12 measured car-height cases",
+      "trace_qualification": "Actual recorded physical summaries distinguish active/passive outcome; not full vault",
+      "separate_unfinished_scope": "V2-01-005/006 success/obstacle/user review remain open"
+    },
+    {
+      "caller_or_behavior": "Velocity-muscle versus native-motor bounded experiment",
+      "reference_or_local_observation": "crash-behavior sources.json licensed documentary references; method-b README",
+      "classification": "Independent new capped controller, deliberately not original physical law",
+      "project_code": "crates/rr_core/src/velocity_muscles.rs; src/biomechanics/velocity.rs",
+      "decisions": "ADR058-B; ADR060",
+      "existing_measurement_or_control": "Actual real-backend angular change with exact linear-state preservation/work/torque/time budgets; all18 finite,9 baseline measured rows exact",
+      "trace_qualification": "Before/after assertions and exported paired summaries; not every-frame trajectories",
+      "separate_unfinished_scope": "Rejected native-motor candidate not promoted; full roll/gameplay/human claims remain open"
+    },
+    {
+      "caller_or_behavior": "Fixed-support guide versus free impulse injection",
+      "reference_or_local_observation": "method-b source/evaluation; support classification findings",
+      "classification": "Deliberate external support reaction, not conserved closed-body angular momentum",
+      "project_code": "src/biomechanics/velocity.rs support guide",
+      "decisions": "ADR058-B; ADR060; ADR239",
+      "existing_measurement_or_control": "Wall-only/airborne/high-motion/no-progress/time-budget negatives; logical-rest/finite support controls",
+      "trace_qualification": "Measured bounded eligibility/state assertions, not guaranteed recovery",
+      "separate_unfinished_scope": "No position pin/teleport; not arbitrary new authoring permission"
+    },
+    {
+      "caller_or_behavior": "Car-height/contact-profile evaluation",
+      "reference_or_local_observation": "Part01 solid-car trace; original registered traffic GLB geometry",
+      "classification": "Independent opt-in profile experiment with default box retained",
+      "project_code": "src/collision_tests.rs::measured_solid_car_height_trajectories_keep_passive_control_and_finite_recovery",
+      "decisions": "ADR079; ADR229",
+      "existing_measurement_or_control": "12 physical180-tick active/passive same/oncoming/stopped low/tall summaries; explicit authored-profile controls",
+      "trace_qualification": "Recorded numeric comparison shows many false roof-clear cases; do not call all vaults passed",
+      "separate_unfinished_scope": "Full V2-01-005 mechanism/whole-body trajectory/user approval remain open"
+    },
+    {
+      "caller_or_behavior": "Independent modern crash thresholds / genuine support",
+      "reference_or_local_observation": "REFERENCE_CALIBRATION limits; P06-006 authored severity policy",
+      "classification": "Modern intentionally authored severity; not wholesale reference condition implementation",
+      "project_code": "rr_core crash threshold rules; src/recovery.rs support/entry",
+      "decisions": "ADR230; ADR238; ADR239; ADR249/254",
+      "existing_measurement_or_control": "Physical threshold/ordinary-hop negatives; fixture scalar-vs-actual-motion repair; rejected support-order airborne negative retained",
+      "trace_qualification": "Actual targeted red/green/recovery controls; no universal stand-up rescue claim",
+      "separate_unfinished_scope": "Reference condition table/landing fidelity stays CRASHREF-004/P03-020"
+    },
+    {
+      "caller_or_behavior": "Engine-coordinate compatibility / measured rejected solvers",
+      "reference_or_local_observation": "PHYSICS.md and installed pinned Rapier/Parry sources",
+      "classification": "Separate compatible-engine task; no original-rule authority for solver rewrite",
+      "project_code": "vendor/bevy_rapier3d-0.37.0; vendor/rapier3d-0.36.1; vendor/parry3d-0.31.1",
+      "decisions": "ADR233/234/235/236; ADR255/257",
+      "existing_measurement_or_control": "Original enabled WallHigh/passive/baseline guards; construction/KCC/model differential; rejected common-CCD/solver variants retained",
+      "trace_qualification": "Measured bounded compatibility/rejection records, not engine performance improvement",
+      "separate_unfinished_scope": "RFU-ENGINE-02/03 broader acceptance remains independent"
+    },
+    {
+      "caller_or_behavior": "Visual attachment/neutral-frame defect versus physical rig",
+      "reference_or_local_observation": "recovery-polish forearm/hand neutral-frame before-standing and straight-wrists views; Part01 binding audit",
+      "classification": "Presentation defect correction, not extra standing wrist twist or body/joint tuning",
+      "project_code": "src/models/tests.rs; src/animation; visual attachment hierarchy",
+      "decisions": "ADR-027; ADR051; ADR078/081",
+      "existing_measurement_or_control": "Source-bind/extreme-pose/physics differential controls and recorded own-project before/after views",
+      "trace_qualification": "Existing actual image review and endpoint/body differential assertions; not original artwork or current human feel approval",
+      "separate_unfinished_scope": "Further anatomical motion/keyframe approval remains Part02/03"
+    }
+  ]
+}

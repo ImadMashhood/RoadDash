@@ -1,0 +1,51 @@
+{
+  "started_utc": "2026-12-04T15:23:50.953924+00:00",
+  "status": "failed",
+  "profile": "old3732-native-v3",
+  "source_sha256": "ec4871078c41c79a587ef76b0a94926b2c12cb32b171b71b629d17fe02ac3be6",
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)\n",
+  "flags": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v3",
+  "runner_sha256": "ebf8c812a714c189cc8186a7a624416d61d175f84925d291fdee0716a65ac811",
+  "received_signals": [],
+  "commands": [
+    {
+      "name": "pair-controls",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "--features",
+        "engine_pair_17",
+        "pair_diagnostic_tests"
+      ],
+      "started_utc": "2026-12-04T15:23:51.003345+00:00",
+      "identity": {
+        "pid": 3393915,
+        "pgrp": 3393915,
+        "session": 3393915,
+        "start_ticks": 61031170,
+        "uid": 1000
+      },
+      "exit_code": 101,
+      "wall_seconds": 20.00142554298509,
+      "finished_utc": "2026-12-04T15:24:11.004767+00:00",
+      "log_sha256": "b620053eaf7b753a92476046bf72c8f000a5aeffe45eb54c2ed00ac226a268d8"
+    }
+  ],
+  "native_run": false,
+  "failed_step": "pair-controls",
+  "expected_test_count_matched": false,
+  "source_unchanged": true,
+  "base_unchanged": true,
+  "original_binary_unchanged": true,
+  "finished_utc": "2026-12-04T15:24:30.931899+00:00"
+}

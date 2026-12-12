@@ -1,0 +1,125 @@
+[
+  {
+    "name": "survey-exit",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_survey::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.011688506987411529,
+    "log": "docs/testing/epic01-completion/ai/static-survey-exit.txt"
+  },
+  {
+    "name": "authority-trace",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "authority_digest::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.010411417984869331,
+    "log": "docs/testing/epic01-completion/ai/static-authority-trace.txt"
+  },
+  {
+    "name": "physical-ai",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 13.659142259974033,
+    "log": "docs/testing/epic01-completion/ai/static-physical-ai.txt"
+  },
+  {
+    "name": "combat",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "combat::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 1.4989599229884334,
+    "log": "docs/testing/epic01-completion/ai/static-combat.txt"
+  },
+  {
+    "name": "queue",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "crawling_rider_queue_passes_without_a_car_trigger",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 6.240963384974748,
+    "log": "docs/testing/epic01-completion/ai/static-queue.txt"
+  },
+  {
+    "name": "predictive-queue",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "predictive_ai_field_queues_without_car_or_rear_end_impacts",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.2720036229584366,
+    "log": "docs/testing/epic01-completion/ai/static-predictive-queue.txt"
+  },
+  {
+    "name": "combat-contact",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "combat::contact::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.01280909200431779,
+    "log": "docs/testing/epic01-completion/ai/static-combat-contact.txt"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.5336069600307383,
+    "log": "docs/testing/epic01-completion/ai/static-models.txt"
+  },
+  {
+    "name": "standup",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "recovery::standup::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.5023606540053152,
+    "log": "docs/testing/epic01-completion/ai/static-standup.txt"
+  },
+  {
+    "name": "static-work",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "ai_work::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1144685170147568,
+    "log": "docs/testing/epic01-completion/ai/static-static-work.txt"
+  },
+  {
+    "name": "core",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core"
+    ],
+    "exit_code": 0,
+    "seconds": 11.651396537024993,
+    "log": "docs/testing/epic01-completion/ai/static-core.txt"
+  }
+]

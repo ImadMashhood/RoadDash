@@ -1,0 +1,155 @@
+[
+  {
+    "name": "bevy",
+    "artifact": {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#bevy@0.20.1",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy-0.20.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "bevy",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy-0.20.1/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "async_executor",
+        "bevy_asset",
+        "bevy_audio",
+        "bevy_color",
+        "bevy_core_pipeline",
+        "bevy_gilrs",
+        "bevy_gizmos",
+        "bevy_gizmos_render",
+        "bevy_gltf",
+        "bevy_input_focus",
+        "bevy_log",
+        "bevy_pbr",
+        "bevy_picking",
+        "bevy_render",
+        "bevy_scene",
+        "bevy_state",
+        "bevy_text",
+        "bevy_ui",
+        "bevy_ui_render",
+        "bevy_ui_widgets",
+        "bevy_window",
+        "bevy_winit",
+        "default_font",
+        "gamepad",
+        "multi_threaded",
+        "png",
+        "std",
+        "ui_picking",
+        "wav",
+        "x11",
+        "zstd_rust"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy-26af30ae1299b88e.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy-26af30ae1299b88e.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    "sha256": "20a0213e8c0eb96b6423ac99892ce8cc925d5654f9c63a0eeecfa5ec015fd1c9",
+    "bytes": 44174
+  },
+  {
+    "name": "bevy_rapier3d",
+    "artifact": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0#bevy_rapier3d@0.37.0",
+      "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "bevy_rapier3d",
+        "src_path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "dim3",
+        "parallel"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy_rapier3d-d02c1ba525d8c1b9.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libbevy_rapier3d-d02c1ba525d8c1b9.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    "sha256": "12c9c520777276000d9e49acd9f133af7e90682fda3a45e60e58dff67a90c279",
+    "bytes": 182000958
+  },
+  {
+    "name": "serde_json",
+    "artifact": {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "serde_json",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "default",
+        "raw_value",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-af1e9967499d6cf3.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-af1e9967499d6cf3.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    "sha256": "31dbd9b16ab2cd260136bf0929aa0882554d70f7d9e6d297a1e5dde0ee2e9294",
+    "bytes": 5962098
+  }
+]

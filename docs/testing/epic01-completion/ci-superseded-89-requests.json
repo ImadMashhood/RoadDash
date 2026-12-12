@@ -1,0 +1,10 @@
+{
+  "retained_push_run": 47051334701,
+  "retained_source": "89f9e766f25a471b4354c9b4c7489e39ca37876f",
+  "reason": "Release queued final-source CI capacity after replacing the a2 trap regression and the 609 authored-source hash mismatch; retain one final-source push matrix rather than a duplicate PR matrix.",
+  "tool": "GitHub CLI; connected GitHub tools do not expose workflow cancellation",
+  "cancel_requests": [47045980841, 47045989191, 47050949057, 47050950819, 47051341442],
+  "request_exit_codes": [0, 0, 0, 0, 0],
+  "observed_response": "GitHub accepted each cancellation request; terminal run states must be verified separately.",
+  "limits": "Cancellation is not a successful check. Completed source9c/a86 CI and local failed sourcea2/audit receipts remain preserved."
+}

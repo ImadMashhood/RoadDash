@@ -1,0 +1,136 @@
+[
+  {
+    "name": "original-trap",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "ai_routes_out_of_a_three_sided_trap_with_physical_motion",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.5966615700162947,
+    "log": "docs/testing/epic01-completion/ai/handoff-original-trap.txt"
+  },
+  {
+    "name": "survey-exit",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_survey::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.011541610991116613,
+    "log": "docs/testing/epic01-completion/ai/handoff-survey-exit.txt"
+  },
+  {
+    "name": "authority-trace",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "authority_digest::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.01043710601516068,
+    "log": "docs/testing/epic01-completion/ai/handoff-authority-trace.txt"
+  },
+  {
+    "name": "physical-ai",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "racer_ai_tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 14.101947216957342,
+    "log": "docs/testing/epic01-completion/ai/handoff-physical-ai.txt"
+  },
+  {
+    "name": "combat",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "combat::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 1.716091555019375,
+    "log": "docs/testing/epic01-completion/ai/handoff-combat.txt"
+  },
+  {
+    "name": "queue",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "crawling_rider_queue_passes_without_a_car_trigger",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 6.105568432016298,
+    "log": "docs/testing/epic01-completion/ai/handoff-queue.txt"
+  },
+  {
+    "name": "predictive-queue",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "predictive_ai_field_queues_without_car_or_rear_end_impacts",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.4311116250464693,
+    "log": "docs/testing/epic01-completion/ai/handoff-predictive-queue.txt"
+  },
+  {
+    "name": "combat-contact",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "combat::contact::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.013868692039977759,
+    "log": "docs/testing/epic01-completion/ai/handoff-combat-contact.txt"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.4060574289760552,
+    "log": "docs/testing/epic01-completion/ai/handoff-models.txt"
+  },
+  {
+    "name": "standup",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "recovery::standup::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.5002690289984457,
+    "log": "docs/testing/epic01-completion/ai/handoff-standup.txt"
+  },
+  {
+    "name": "static-work",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "ai_work::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.11112945503555238,
+    "log": "docs/testing/epic01-completion/ai/handoff-static-work.txt"
+  },
+  {
+    "name": "core",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core"
+    ],
+    "exit_code": 101,
+    "seconds": 9.130377041990869,
+    "log": "docs/testing/epic01-completion/ai/handoff-core-initial-test-expectation.txt"
+  }
+]

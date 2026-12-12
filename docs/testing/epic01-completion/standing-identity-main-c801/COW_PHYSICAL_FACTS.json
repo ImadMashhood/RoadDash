@@ -1,0 +1,34 @@
+{
+  "source_gzip": "docs/testing/epic01-completion/observer-native-5d18/observers-cow-hit60/animal-native-pilot.json.gz",
+  "source_gzip_sha256": "15e37e0eb184d34c047ac7da09e896f598f952a335c0efab054a7f54de037f50",
+  "raw_sha256": "1ac09a06df6abda4185687f35601c80458484338c506566e40fd5aff89f4df87",
+  "original_whole_case_verdict": "FAIL: natural standing restoration remains blocked by player; not rewritten",
+  "original_report_original_part_entities_retired": false,
+  "alias_evidence": "src/verification/animal_contacts.rs report maps original_part_entities_retired to s.cleanup_clear, a broader cleanup/restoration verdict",
+  "real_pair_tick": 146,
+  "knockdown_tick": 147,
+  "rider_recovered": true,
+  "foreign_contacts": [],
+  "first_retirement_sample": {
+    "tick": 1230,
+    "race_elapsed": 18.283226013183594,
+    "npc_parts": 0,
+    "npc_retired_awaiting_clear": true,
+    "physical_animal_count": 0,
+    "physical_cowboy_count": 0,
+    "rider_stage": "Riding"
+  },
+  "final_sample": {
+    "tick": 2520,
+    "race_elapsed": 39.78289794921875,
+    "npc_parts": 0,
+    "npc_retired_awaiting_clear": true,
+    "physical_animal_count": 0,
+    "physical_cowboy_count": 0,
+    "rider_stage": "Riding"
+  },
+  "retired_samples": 87,
+  "all_retired_samples_zero_physical_parts": true,
+  "no_natural_restoration": true,
+  "scope": "Actual discrete native observations; first retained retirement sample not asserted exact deletion tick. Physical retirement differs from safe standing restoration."
+}

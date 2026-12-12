@@ -1,0 +1,56 @@
+{
+  "stem": "old3732",
+  "root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v4-association",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v4-association",
+  "flags": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/old3732-native-v4-association",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTFLAGS": "-C target-cpu=x86-64"
+  },
+  "source_sha256": "913256ebd2dd6fd399f8ceee142f00a58411eb23ea656c2f5c0edb5de3c30874",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "fmt",
+        "--all",
+        "--check"
+      ],
+      "started_utc": "2026-12-04T18:35:07.072139+00:00",
+      "pid": 3475311,
+      "exit": 0,
+      "wall_seconds": 2.1638291239505634
+    },
+    {
+      "name": "association-controls",
+      "command": [
+        "cargo",
+        "+1.97.1",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "--features",
+        "engine_pair_17",
+        "engine_pair_probe"
+      ],
+      "started_utc": "2026-12-04T18:35:09.236396+00:00",
+      "pid": 3475338,
+      "exit": 101,
+      "wall_seconds": 13.466329219052568
+    }
+  ],
+  "scope": "PRIVATE v4 typed associations+existing8 controls+release; no native/physical/performance claim",
+  "all_commands_passed": false,
+  "source_unchanged": true,
+  "base_unchanged": true,
+  "changed_source_files": [
+    "src/engine_pair_association.rs",
+    "src/engine_pair_probe.rs",
+    "src/material_detail.rs"
+  ],
+  "finished_utc": "2026-12-04T18:35:35.917841+00:00"
+}

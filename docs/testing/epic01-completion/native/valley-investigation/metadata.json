@@ -1,0 +1,228 @@
+{
+  "status": "Original Valley Low failure remains unresolved/intermittent; these passing repeats are not a policy fix or gate waiver.",
+  "platform": "Linux native GPU functional smoke",
+  "performance_claim": false,
+  "seed": 25,
+  "quality": "low",
+  "original_failed_summary": "../../ai/accepted-native/valley-recovery-low-summary.json",
+  "original_failed_log": "../../ai/accepted-native/valley-recovery-low-native.log",
+  "production_binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "runs": [
+    {
+      "run": "trace-1",
+      "binary_path_at_execution": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+      "binary_sha256": "3a657a8ecfe27fb969e7342cd0e9355b0727209c4828c95cafeecf89c2132e55",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+        "--case",
+        "recovery",
+        "--track",
+        "valley",
+        "--label",
+        "epic01-valley-standup-diagnostic"
+      ],
+      "inherited_roaddash_overrides": "all removed before explicit overrides",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "low",
+        "RUST_LOG": "warn,bevy_render::renderer=info",
+        "ROADDASH_TRACE_STANDUP": "1"
+      },
+      "source_differences": "Native stand-up diagnostic output enabled outside cfg(test); exact owned backend poses/shapes, candidate supports/standing blockers, actual contact/cast rejection logs. No minimum-Y filter, no added compact crash-entry line. No physics/policy changes. First-crash logging may affect later render/fixed timing.",
+      "source_hash_limit": "Exact first diagnostic source manifest was not captured at build; do not substitute later shared source hashes.",
+      "completed": true,
+      "exit_code": 0,
+      "files": [
+        {
+          "path": "trace-1-native.txt",
+          "sha256": "d2ce235531972fcd4b7037c1e807fc84d340fba2e211ab8d7810d6c69c88e1bb"
+        },
+        {
+          "path": "trace-1-receipt.json",
+          "sha256": "9cd75dfcac9a74580474701d91198d56da006641a84912675b44cb0d4f1aebb6"
+        },
+        {
+          "path": "trace-1-smoke-metrics.json",
+          "sha256": "380b3f2dc710d379cfaf4c93fa3f6d0512556c0fd6bd67e99ab71b774674a432"
+        }
+      ]
+    },
+    {
+      "run": "trace-2",
+      "binary_path_at_execution": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+      "binary_sha256": "3a657a8ecfe27fb969e7342cd0e9355b0727209c4828c95cafeecf89c2132e55",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+        "--case",
+        "recovery",
+        "--track",
+        "valley",
+        "--label",
+        "epic01-valley-standup-diagnostic-2"
+      ],
+      "inherited_roaddash_overrides": "all removed before explicit overrides",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "low",
+        "RUST_LOG": "warn,bevy_render::renderer=info",
+        "ROADDASH_TRACE_STANDUP": "1"
+      },
+      "source_differences": "Native stand-up diagnostic output enabled outside cfg(test); exact owned backend poses/shapes, candidate supports/standing blockers, actual contact/cast rejection logs. No minimum-Y filter, no added compact crash-entry line. No physics/policy changes. First-crash logging may affect later render/fixed timing.",
+      "source_hash_limit": "Exact first diagnostic source manifest was not captured at build; do not substitute later shared source hashes.",
+      "completed": true,
+      "exit_code": 0,
+      "files": [
+        {
+          "path": "trace-2-native.txt",
+          "sha256": "264c842e7ea0fd5e324d4dedc1804c6808cb957956992256fcd7886390810135"
+        },
+        {
+          "path": "trace-2-receipt.json",
+          "sha256": "8fab4a44af97d2d64cb8776fd71e4ed3d443fb46527d7a6d23f1a18479ba42e2"
+        },
+        {
+          "path": "trace-2-smoke-metrics.json",
+          "sha256": "8a5fee31270f3032cd29f90cea34cfec27e65475415a1985e6d8e6fa64e197d8"
+        }
+      ]
+    },
+    {
+      "run": "trace-3",
+      "binary_path_at_execution": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+      "binary_sha256": "3a657a8ecfe27fb969e7342cd0e9355b0727209c4828c95cafeecf89c2132e55",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-standup-diagnostic",
+        "--case",
+        "recovery",
+        "--track",
+        "valley",
+        "--label",
+        "epic01-valley-standup-diagnostic-3"
+      ],
+      "inherited_roaddash_overrides": "all removed before explicit overrides",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "low",
+        "RUST_LOG": "warn,bevy_render::renderer=info",
+        "ROADDASH_TRACE_STANDUP": "1"
+      },
+      "source_differences": "Native stand-up diagnostic output enabled outside cfg(test); exact owned backend poses/shapes, candidate supports/standing blockers, actual contact/cast rejection logs. No minimum-Y filter, no added compact crash-entry line. No physics/policy changes. First-crash logging may affect later render/fixed timing.",
+      "source_hash_limit": "Exact first diagnostic source manifest was not captured at build; do not substitute later shared source hashes.",
+      "completed": true,
+      "exit_code": 0,
+      "files": [
+        {
+          "path": "trace-3-native.txt",
+          "sha256": "91c346170a6c44c32f03bc935ef7602c798bbc36bee4d50911d65e8bf0909ad5"
+        },
+        {
+          "path": "trace-3-receipt.json",
+          "sha256": "b289dc59e8eeb7ead309ab79dd9e85b91e28bce7f8fd44c732c63cfae182c446"
+        },
+        {
+          "path": "trace-3-smoke-metrics.json",
+          "sha256": "ec05b9b49a9de145d2a50f5db890ce6801173df1671bc57f890fb333367df273"
+        }
+      ]
+    },
+    {
+      "run": "filtered-trace",
+      "binary_path_at_execution": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-filtered-diagnostic",
+      "binary_sha256": "65daf91e503c8b719cd9e3329c679bd00e1cce9dd1931c811165596c24ad77de",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/valley-filtered-diagnostic",
+        "--case",
+        "recovery",
+        "--track",
+        "valley",
+        "--label",
+        "epic01-valley-filtered-diagnostic"
+      ],
+      "inherited_roaddash_overrides": "all removed before explicit overrides",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "low",
+        "RUST_LOG": "warn,bevy_render::renderer=info",
+        "ROADDASH_TRACE_STANDUP": "1",
+        "ROADDASH_TRACE_STANDUP_MIN_Y": "50"
+      },
+      "source_differences": "Native stand-up rejection logging plus minimum-Y filter and compact accepted crash-entry logging only; no policy/physics changes. Built from private src snapshot omitting only then-unfinished native_acceptance module declaration/dispatch. Ordinary Valley smoke unchanged. First-crash log I/O suppressed by minimum Y50.",
+      "source_hash_limit": "See private source hashes below.",
+      "completed": true,
+      "exit_code": 0,
+      "files": [
+        {
+          "path": "filtered-trace-native.txt",
+          "sha256": "f605fe77157f49dbe64c32e0e63f8a8161f78f9fa992fc2a3eba82d5405f8a3f"
+        },
+        {
+          "path": "filtered-trace-receipt.json",
+          "sha256": "c74c3b04d283bdd72bdf72afd8a31308a58e47ba8638f0d74b2a4f9cc81e4206"
+        },
+        {
+          "path": "filtered-trace-smoke-metrics.json",
+          "sha256": "4596d79537baf689671c9af421ccd781a357a104d0eb60c38b404a61c6bfe7cb"
+        }
+      ],
+      "private_source_sha256": {
+        "src/recovery.rs": "a0912cc9117744d773cf5de447b4ad497aaa0e2b52d877f454d42d0350d85d96",
+        "src/recovery/standup.rs": "44606c14c3efa6119fde69e4d175be40bfcd486206c784f09e06c271ee95ddc3",
+        "src/lib.rs": "13be1063eaca5dabbfffc8bd3e841d137c1a25bff9a047cbb2f15b61f71bdfed",
+        "src/game.rs": "351a717c1cf80c8cc4f44563ee9a9472a48e1fe72a42004f8b0dadba9acaa28f"
+      }
+    },
+    {
+      "run": "immutable-e5-repeat",
+      "binary_path_at_execution": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+      "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+      "command": [
+        "python3",
+        "tools/run_racer_ai_checks.py",
+        "--binary",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+        "--case",
+        "recovery",
+        "--track",
+        "valley",
+        "--label",
+        "epic01-valley-e5-repeat"
+      ],
+      "inherited_roaddash_overrides": "all removed before explicit overrides",
+      "overrides": {
+        "ROADDASH_RACE_SEED": "25",
+        "ROADDASH_QUALITY": "low",
+        "RUST_LOG": "warn,bevy_render::renderer=info"
+      },
+      "source_differences": "Immutable production e5 binary; no source or logging change.",
+      "source_hash_limit": "Production immutable e5 source provenance is retained in parent accepted-native evidence.",
+      "completed": true,
+      "exit_code": 0,
+      "files": [
+        {
+          "path": "immutable-e5-repeat-native.txt",
+          "sha256": "5dada1ea6cbd81200f216074c4184706d311e0781c5770430c7bda6cf21f40f0"
+        },
+        {
+          "path": "immutable-e5-repeat-receipt.json",
+          "sha256": "5d5d57b225d7f8726db92eb30fbf1ccd54e9b6d7cc282bdee3987c167de69878"
+        },
+        {
+          "path": "immutable-e5-repeat-smoke-metrics.json",
+          "sha256": "ab3eea1b3de36570e49655fbdcc4d3e6c3128ed9e129c17166dfbdecb198b3b9"
+        }
+      ]
+    }
+  ]
+}

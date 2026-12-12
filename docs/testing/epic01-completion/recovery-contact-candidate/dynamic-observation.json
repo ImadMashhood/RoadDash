@@ -1,0 +1,3684 @@
+{
+  "actual_admitted": false,
+  "iterations": 600,
+  "old_any_contact_any_foot_flag_not_external_filtered": true,
+  "snapshots": [
+    {
+      "actual_production_geometric_qualification": true,
+      "both_current_external_solver_candidates": false,
+      "both_external_geometric_support": true,
+      "current_parts": 16,
+      "feet": [
+        {
+          "aabb_exact_contact_support": true,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                0.009027067571878433,
+                0.05339365452528,
+                -0.005313589237630367,
+                0.9985185861587524
+              ],
+              "translation": [
+                206.95668029785156,
+                58.45466995239258,
+                3192.684326171875
+              ]
+            },
+            "sleeping": false,
+            "type": "Fixed"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              0.009027067571878433,
+              0.05339365452528,
+              -0.005313589237630367,
+              0.9985185861587524
+            ],
+            "translation": [
+              206.95668029785156,
+              58.45466995239258,
+              3192.684326171875
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 15, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": false,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              0.009027067571878433,
+              0.05339365452528,
+              -0.005313589237630367,
+              0.9985185861587524
+            ],
+            "translation": [
+              206.95668029785156,
+              58.45466995239258,
+              3192.684326171875
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967212,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  4.6566128730773926e-09,
+                  1.0,
+                  -5.587935447692871e-09
+                ],
+                "point_on_external": [
+                  207.07244873046875,
+                  58.391746520996094,
+                  3192.831787109375
+                ],
+                "point_on_foot": [
+                  207.07244873046875,
+                  58.390743255615234,
+                  3192.831787109375
+                ],
+                "signed_distance": -0.001001790165901184,
+                "status": "contact",
+                "strict_geometric_support": true
+              },
+              "other": 4294967213,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "status": "none_with_existing_0.03_prediction"
+              },
+              "other": 4294967224,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 2,
+          "geometry_total": 2,
+          "pairs": [],
+          "pairs_emitted": 0,
+          "pairs_total": 0,
+          "same_intersect_query_ids_emitted": [
+            4294967213
+          ],
+          "same_intersect_query_support": true,
+          "same_intersect_query_total": 1
+        },
+        {
+          "aabb_exact_contact_support": true,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.02758495882153511,
+                0.10659373551607132,
+                -0.20005211234092712,
+                0.973578929901123
+              ],
+              "translation": [
+                206.42567443847656,
+                58.46968460083008,
+                3192.76220703125
+              ]
+            },
+            "sleeping": false,
+            "type": "Fixed"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.02758495882153511,
+              0.10659373551607132,
+              -0.20005211234092712,
+              0.973578929901123
+            ],
+            "translation": [
+              206.42567443847656,
+              58.46968460083008,
+              3192.76220703125
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 20, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": false,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.02758495882153511,
+              0.10659373551607132,
+              -0.20005211234092712,
+              0.973578929901123
+            ],
+            "translation": [
+              206.42567443847656,
+              58.46968460083008,
+              3192.76220703125
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967207,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -1.1920928955078125e-07,
+                  0.9999998807907104,
+                  -7.450580596923828e-09
+                ],
+                "point_on_external": [
+                  206.4573974609375,
+                  58.374267578125,
+                  3192.59228515625
+                ],
+                "point_on_foot": [
+                  206.4573974609375,
+                  58.373268127441406,
+                  3192.59228515625
+                ],
+                "signed_distance": -0.0009992111008614302,
+                "status": "contact",
+                "strict_geometric_support": true
+              },
+              "other": 4294967208,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 1,
+          "geometry_total": 1,
+          "pairs": [
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.9296402335166931,
+                    0.3014581501483917,
+                    -0.2118774950504303
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.2200000286102295,
+                        -0.5032337307929993,
+                        -0.7798192501068115
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.07851395010948181
+                    },
+                    {
+                      "feature1": 1073741828,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        -0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.2199999988079071,
+                        -0.5940148234367371,
+                        -0.7806590795516968
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 4.048278060508892e-05
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.2779083251953,
+                        58.45233917236328,
+                        3192.631591796875
+                      ],
+                      "signed_distance": 0.00010236638627247885,
+                      "world_point1": [
+                        206.2779541015625,
+                        58.452354431152344,
+                        3192.631591796875
+                      ],
+                      "world_point2": [
+                        206.27786254882812,
+                        58.45232009887695,
+                        3192.631591796875
+                      ]
+                    },
+                    {
+                      "contact_id": 1,
+                      "point": [
+                        206.347900390625,
+                        58.45588684082031,
+                        3192.94384765625
+                      ],
+                      "signed_distance": 4.048278060508892e-05,
+                      "world_point1": [
+                        206.34791564941406,
+                        58.455894470214844,
+                        3192.94384765625
+                      ],
+                      "world_point2": [
+                        206.34786987304688,
+                        58.45587921142578,
+                        3192.94384765625
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 1,
+          "pairs_total": 1,
+          "same_intersect_query_ids_emitted": [
+            4294967208
+          ],
+          "same_intersect_query_support": true,
+          "same_intersect_query_total": 1
+        }
+      ],
+      "fixed_tick": 3,
+      "invalid_parts": [],
+      "iteration": 0,
+      "label": "before_first_dynamic_backend_sync",
+      "limits": {
+        "feet": 2,
+        "geometry_per_foot": 8,
+        "manifolds_per_pair": 2,
+        "pairs_per_foot": 8,
+        "points_per_manifold": 2
+      },
+      "max_angular_radps": 0.0,
+      "max_linear_mps": 0.0,
+      "missing_parts": [],
+      "phase": "test observation after App.update; latest backend snapshot, not a replayed older sample",
+      "whole_rig_resting": true,
+      "witness_reasons": []
+    },
+    {
+      "actual_production_geometric_qualification": false,
+      "both_current_external_solver_candidates": true,
+      "both_external_geometric_support": false,
+      "current_parts": 16,
+      "feet": [
+        {
+          "aabb_exact_contact_support": true,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.14945131540298462,
+                0.04763537645339966,
+                0.14164426922798157,
+                0.9774109721183777
+              ],
+              "translation": [
+                206.94569396972656,
+                58.39326095581055,
+                3192.670166015625
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 15, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967212,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -5.841498307290749e-08,
+                  0.9999998807907104,
+                  -8.111532423527024e-08
+                ],
+                "point_on_external": [
+                  206.8594970703125,
+                  58.26323699951172,
+                  3192.54833984375
+                ],
+                "point_on_foot": [
+                  206.8594970703125,
+                  58.263179779052734,
+                  3192.54833984375
+                ],
+                "signed_distance": -5.7751549320528284e-05,
+                "status": "contact",
+                "strict_geometric_support": true
+              },
+              "other": 4294967225,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.2911261320114136,
+                  0.9152022004127502,
+                  -0.2786588966846466
+                ],
+                "point_on_external": [
+                  207.03245544433594,
+                  58.391746520996094,
+                  3192.791748046875
+                ],
+                "point_on_foot": [
+                  207.03228759765625,
+                  58.392234802246094,
+                  3192.791748046875
+                ],
+                "signed_distance": 0.00053459033370018,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967213,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "status": "none_with_existing_0.03_prediction"
+              },
+              "other": 4294967224,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 3,
+          "geometry_total": 3,
+          "pairs": [
+            {
+              "active": false,
+              "external_fixed_filtered": false,
+              "manifolds": [],
+              "manifolds_emitted": 0,
+              "manifolds_total": 0,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.9999999403953552,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.2957947850227356,
+                        0.10000000894069672,
+                        0.20622166991233826
+                      ],
+                      "local_point2": [
+                        0.09999999403953552,
+                        -0.06000000610947609,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.15026171505451202
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741832,
+                      "local_point1": [
+                        0.10279256850481033,
+                        0.10000000149011612,
+                        0.20238977670669556
+                      ],
+                      "local_point2": [
+                        -0.10000001639127731,
+                        -0.06000000610947609,
+                        0.1600000262260437
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.09796007722616196
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.8594512939453,
+                        58.263206481933594,
+                        3192.54833984375
+                      ],
+                      "signed_distance": -5.439668893814087e-05,
+                      "world_point1": [
+                        206.85940551757812,
+                        58.26323699951172,
+                        3192.54833984375
+                      ],
+                      "world_point2": [
+                        206.8594970703125,
+                        58.263179779052734,
+                        3192.54833984375
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 1,
+                  "solver_total": 1,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967225,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              }
+            },
+            {
+              "active": false,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 0,
+                  "geometric_total": 0,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "points": [],
+                  "solver": [],
+                  "solver_emitted": 0,
+                  "solver_total": 0,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967224,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    0.2880907654762268,
+                    -0.9155101180076599,
+                    0.2807932198047638
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.15934763848781586,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.05689532309770584,
+                        0.06000000610947609,
+                        -0.0022718552500009537
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.018449798226356506
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.017347633838653564,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.09221011400222778,
+                        0.06000002473592758,
+                        0.051194868981838226
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.145170658826828
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449798226356506,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449783325195312,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967222,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.03673408925533295,
+                  0.07049395889043808,
+                  0.002674385439604521,
+                  0.996832013130188
+                ],
+                "translation": [
+                  206.9486541748047,
+                  58.640769958496094,
+                  3192.61572265625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    -0.19354762136936188,
+                    0.9598056077957153,
+                    -0.20325542986392975
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741838,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        -0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.06405556201934814,
+                        -0.06000000983476639,
+                        0.11527174711227417
+                      ],
+                      "normal_impulse": 0.030142810195684433,
+                      "signed_distance": 0.0006365805747918785
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.001806030748412013,
+                        0.02499999850988388,
+                        0.002736095804721117
+                      ],
+                      "local_point2": [
+                        0.10000002384185791,
+                        -0.060000013560056686,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.017414376139640808
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        207.02992248535156,
+                        58.39722442626953,
+                        3192.83447265625
+                      ],
+                      "signed_distance": 0.009987262077629566,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.39177703857422,
+                        3192.837890625
+                      ],
+                      "world_point2": [
+                        207.0273895263672,
+                        58.402671813964844,
+                        3192.8310546875
+                      ]
+                    },
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        207.0313262939453,
+                        58.39106750488281,
+                        3192.789794921875
+                      ],
+                      "signed_distance": 0.0006365805747918785,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.3917236328125,
+                        3192.791748046875
+                      ],
+                      "world_point2": [
+                        207.0301971435547,
+                        58.390411376953125,
+                        3192.787841796875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967213,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 5,
+          "pairs_total": 5,
+          "same_intersect_query_ids_emitted": [
+            4294967225
+          ],
+          "same_intersect_query_support": true,
+          "same_intersect_query_total": 1
+        },
+        {
+          "aabb_exact_contact_support": false,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.06868831068277359,
+                0.20719395577907562,
+                -0.13807597756385803,
+                0.9660681486129761
+              ],
+              "translation": [
+                206.4012451171875,
+                58.45172882080078,
+                3192.76220703125
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 20, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967207,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.8760114908218384,
+                  0.2952452003955841,
+                  0.3813585638999939
+                ],
+                "point_on_external": [
+                  206.4174041748047,
+                  58.374267578125,
+                  3192.632568359375
+                ],
+                "point_on_foot": [
+                  206.4292449951172,
+                  58.37027359008789,
+                  3192.62744140625
+                ],
+                "signed_distance": -0.013526134192943573,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967208,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 1,
+          "geometry_total": 1,
+          "pairs": [
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.9296406507492065,
+                    0.30145829916000366,
+                    -0.21187758445739746
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000020742416382,
+                        -0.51691073179245,
+                        -0.7790154814720154
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.07482542842626572
+                    },
+                    {
+                      "feature1": 1073741828,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        -0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000017762184143,
+                        -0.6155819892883301,
+                        -0.7652879953384399
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.007925978861749172
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 1,
+                      "point": [
+                        206.36203002929688,
+                        58.43590545654297,
+                        3192.95703125
+                      ],
+                      "signed_distance": 0.007925978861749172,
+                      "world_point1": [
+                        206.36642456054688,
+                        58.43619155883789,
+                        3192.95654296875
+                      ],
+                      "world_point2": [
+                        206.35763549804688,
+                        58.43562316894531,
+                        3192.957763671875
+                      ]
+                    },
+                    {
+                      "contact_id": 3,
+                      "point": [
+                        206.25894165039062,
+                        58.52569580078125,
+                        3192.64404296875
+                      ],
+                      "signed_distance": 0.00775604834780097,
+                      "world_point1": [
+                        206.2608642578125,
+                        58.52631378173828,
+                        3192.644287109375
+                      ],
+                      "world_point2": [
+                        206.2570343017578,
+                        58.52507400512695,
+                        3192.643798828125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 3,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    -0.28442710638046265,
+                    -0.9429578185081482,
+                    0.17300815880298615
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.16761437058448792,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        0.009875627234578133,
+                        0.059999994933605194,
+                        -0.05718197673559189
+                      ],
+                      "normal_impulse": 9.499032020568848,
+                      "signed_distance": -0.024038992822170258
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.025614365935325623,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        -0.008512956090271473,
+                        0.059999991208314896,
+                        -0.03224308788776398
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.11453918367624283
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038992822170258,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038970470428467,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967219,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.025487493723630905,
+                  0.0764918401837349,
+                  -0.10835563391447067,
+                  0.9908372163772583
+                ],
+                "translation": [
+                  206.4560546875,
+                  58.64665985107422,
+                  3192.6845703125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741836,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.07610870152711868,
+                        -0.06000000610947609,
+                        -0.12546534836292267
+                      ],
+                      "normal_impulse": 3.4957497119903564,
+                      "signed_distance": -0.009092152118682861
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741826,
+                      "local_point1": [
+                        -0.03066280484199524,
+                        0.02500000037252903,
+                        0.0003999769687652588
+                      ],
+                      "local_point2": [
+                        0.10000000894069672,
+                        -0.06000000983476639,
+                        -0.1600000262260437
+                      ],
+                      "normal_impulse": 4.185375213623047,
+                      "signed_distance": -0.019488932564854622
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40921020507812,
+                        58.36845397949219,
+                        3192.6318359375
+                      ],
+                      "signed_distance": -0.009092152118682861,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.632568359375
+                      ],
+                      "world_point2": [
+                        206.40101623535156,
+                        58.362640380859375,
+                        3192.631103515625
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40785217285156,
+                        58.36516571044922,
+                        3192.595458984375
+                      ],
+                      "signed_distance": -0.015988055616617203,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.59619140625
+                      ],
+                      "world_point2": [
+                        206.39830017089844,
+                        58.3560676574707,
+                        3192.5947265625
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967208,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 3,
+          "pairs_total": 3,
+          "same_intersect_query_ids_emitted": [
+            4294967208
+          ],
+          "same_intersect_query_support": false,
+          "same_intersect_query_total": 1
+        }
+      ],
+      "fixed_tick": 203,
+      "invalid_parts": [],
+      "iteration": 200,
+      "label": "current_200_tick_checkpoint",
+      "limits": {
+        "feet": 2,
+        "geometry_per_foot": 8,
+        "manifolds_per_pair": 2,
+        "pairs_per_foot": 8,
+        "points_per_manifold": 2
+      },
+      "max_angular_radps": 0.0,
+      "max_linear_mps": 0.0,
+      "missing_parts": [],
+      "phase": "test observation after App.update; latest backend snapshot, not a replayed older sample",
+      "whole_rig_resting": true,
+      "witness_reasons": [
+        "not_both_feet_have_strict_external_fixed_geometry_contact"
+      ]
+    },
+    {
+      "actual_production_geometric_qualification": false,
+      "both_current_external_solver_candidates": true,
+      "both_external_geometric_support": false,
+      "current_parts": 16,
+      "feet": [
+        {
+          "aabb_exact_contact_support": true,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.14945131540298462,
+                0.04763537645339966,
+                0.14164426922798157,
+                0.9774109721183777
+              ],
+              "translation": [
+                206.94569396972656,
+                58.39326095581055,
+                3192.670166015625
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 15, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967212,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -5.841498307290749e-08,
+                  0.9999998807907104,
+                  -8.111532423527024e-08
+                ],
+                "point_on_external": [
+                  206.8594970703125,
+                  58.26323699951172,
+                  3192.54833984375
+                ],
+                "point_on_foot": [
+                  206.8594970703125,
+                  58.263179779052734,
+                  3192.54833984375
+                ],
+                "signed_distance": -5.7751549320528284e-05,
+                "status": "contact",
+                "strict_geometric_support": true
+              },
+              "other": 4294967225,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.2911261320114136,
+                  0.9152022004127502,
+                  -0.2786588966846466
+                ],
+                "point_on_external": [
+                  207.03245544433594,
+                  58.391746520996094,
+                  3192.791748046875
+                ],
+                "point_on_foot": [
+                  207.03228759765625,
+                  58.392234802246094,
+                  3192.791748046875
+                ],
+                "signed_distance": 0.00053459033370018,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967213,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "status": "none_with_existing_0.03_prediction"
+              },
+              "other": 4294967224,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 3,
+          "geometry_total": 3,
+          "pairs": [
+            {
+              "active": false,
+              "external_fixed_filtered": false,
+              "manifolds": [],
+              "manifolds_emitted": 0,
+              "manifolds_total": 0,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.9999999403953552,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.2957947850227356,
+                        0.10000000894069672,
+                        0.20622166991233826
+                      ],
+                      "local_point2": [
+                        0.09999999403953552,
+                        -0.06000000610947609,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.15026171505451202
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741832,
+                      "local_point1": [
+                        0.10279256850481033,
+                        0.10000000149011612,
+                        0.20238977670669556
+                      ],
+                      "local_point2": [
+                        -0.10000001639127731,
+                        -0.06000000610947609,
+                        0.1600000262260437
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.09796007722616196
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.8594512939453,
+                        58.263206481933594,
+                        3192.54833984375
+                      ],
+                      "signed_distance": -5.439668893814087e-05,
+                      "world_point1": [
+                        206.85940551757812,
+                        58.26323699951172,
+                        3192.54833984375
+                      ],
+                      "world_point2": [
+                        206.8594970703125,
+                        58.263179779052734,
+                        3192.54833984375
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 1,
+                  "solver_total": 1,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967225,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              }
+            },
+            {
+              "active": false,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 0,
+                  "geometric_total": 0,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "points": [],
+                  "solver": [],
+                  "solver_emitted": 0,
+                  "solver_total": 0,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967224,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    0.2880907654762268,
+                    -0.9155101180076599,
+                    0.2807932198047638
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.15934763848781586,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.05689532309770584,
+                        0.06000000610947609,
+                        -0.0022718552500009537
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.018449798226356506
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.017347633838653564,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.09221011400222778,
+                        0.06000002473592758,
+                        0.051194868981838226
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.145170658826828
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449798226356506,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449783325195312,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967222,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.03673408925533295,
+                  0.07049395889043808,
+                  0.002674385439604521,
+                  0.996832013130188
+                ],
+                "translation": [
+                  206.9486541748047,
+                  58.640769958496094,
+                  3192.61572265625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    -0.19354762136936188,
+                    0.9598056077957153,
+                    -0.20325542986392975
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741838,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        -0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.06405556201934814,
+                        -0.06000000983476639,
+                        0.11527174711227417
+                      ],
+                      "normal_impulse": 0.030142810195684433,
+                      "signed_distance": 0.0006365805747918785
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.001806030748412013,
+                        0.02499999850988388,
+                        0.002736095804721117
+                      ],
+                      "local_point2": [
+                        0.10000002384185791,
+                        -0.060000013560056686,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.017414376139640808
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        207.02992248535156,
+                        58.39722442626953,
+                        3192.83447265625
+                      ],
+                      "signed_distance": 0.009987262077629566,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.39177703857422,
+                        3192.837890625
+                      ],
+                      "world_point2": [
+                        207.0273895263672,
+                        58.402671813964844,
+                        3192.8310546875
+                      ]
+                    },
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        207.0313262939453,
+                        58.39106750488281,
+                        3192.789794921875
+                      ],
+                      "signed_distance": 0.0006365805747918785,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.3917236328125,
+                        3192.791748046875
+                      ],
+                      "world_point2": [
+                        207.0301971435547,
+                        58.390411376953125,
+                        3192.787841796875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967213,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 5,
+          "pairs_total": 5,
+          "same_intersect_query_ids_emitted": [
+            4294967225
+          ],
+          "same_intersect_query_support": true,
+          "same_intersect_query_total": 1
+        },
+        {
+          "aabb_exact_contact_support": false,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.06868831068277359,
+                0.20719395577907562,
+                -0.13807597756385803,
+                0.9660681486129761
+              ],
+              "translation": [
+                206.4012451171875,
+                58.45172882080078,
+                3192.76220703125
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 20, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967207,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.8760114908218384,
+                  0.2952452003955841,
+                  0.3813585638999939
+                ],
+                "point_on_external": [
+                  206.4174041748047,
+                  58.374267578125,
+                  3192.632568359375
+                ],
+                "point_on_foot": [
+                  206.4292449951172,
+                  58.37027359008789,
+                  3192.62744140625
+                ],
+                "signed_distance": -0.013526134192943573,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967208,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 1,
+          "geometry_total": 1,
+          "pairs": [
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.9296406507492065,
+                    0.30145829916000366,
+                    -0.21187758445739746
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000020742416382,
+                        -0.51691073179245,
+                        -0.7790154814720154
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.07482542842626572
+                    },
+                    {
+                      "feature1": 1073741828,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        -0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000017762184143,
+                        -0.6155819892883301,
+                        -0.7652879953384399
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.007925978861749172
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 1,
+                      "point": [
+                        206.36203002929688,
+                        58.43590545654297,
+                        3192.95703125
+                      ],
+                      "signed_distance": 0.007925978861749172,
+                      "world_point1": [
+                        206.36642456054688,
+                        58.43619155883789,
+                        3192.95654296875
+                      ],
+                      "world_point2": [
+                        206.35763549804688,
+                        58.43562316894531,
+                        3192.957763671875
+                      ]
+                    },
+                    {
+                      "contact_id": 3,
+                      "point": [
+                        206.25894165039062,
+                        58.52569580078125,
+                        3192.64404296875
+                      ],
+                      "signed_distance": 0.00775604834780097,
+                      "world_point1": [
+                        206.2608642578125,
+                        58.52631378173828,
+                        3192.644287109375
+                      ],
+                      "world_point2": [
+                        206.2570343017578,
+                        58.52507400512695,
+                        3192.643798828125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 3,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    -0.28442710638046265,
+                    -0.9429578185081482,
+                    0.17300815880298615
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.16761437058448792,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        0.009875627234578133,
+                        0.059999994933605194,
+                        -0.05718197673559189
+                      ],
+                      "normal_impulse": 9.499032020568848,
+                      "signed_distance": -0.024038992822170258
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.025614365935325623,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        -0.008512956090271473,
+                        0.059999991208314896,
+                        -0.03224308788776398
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.11453918367624283
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038992822170258,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038970470428467,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967219,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.025487493723630905,
+                  0.0764918401837349,
+                  -0.10835563391447067,
+                  0.9908372163772583
+                ],
+                "translation": [
+                  206.4560546875,
+                  58.64665985107422,
+                  3192.6845703125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741836,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.07610870152711868,
+                        -0.06000000610947609,
+                        -0.12546534836292267
+                      ],
+                      "normal_impulse": 3.4957497119903564,
+                      "signed_distance": -0.009092152118682861
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741826,
+                      "local_point1": [
+                        -0.03066280484199524,
+                        0.02500000037252903,
+                        0.0003999769687652588
+                      ],
+                      "local_point2": [
+                        0.10000000894069672,
+                        -0.06000000983476639,
+                        -0.1600000262260437
+                      ],
+                      "normal_impulse": 4.185375213623047,
+                      "signed_distance": -0.019488932564854622
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40921020507812,
+                        58.36845397949219,
+                        3192.6318359375
+                      ],
+                      "signed_distance": -0.009092152118682861,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.632568359375
+                      ],
+                      "world_point2": [
+                        206.40101623535156,
+                        58.362640380859375,
+                        3192.631103515625
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40785217285156,
+                        58.36516571044922,
+                        3192.595458984375
+                      ],
+                      "signed_distance": -0.015988055616617203,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.59619140625
+                      ],
+                      "world_point2": [
+                        206.39830017089844,
+                        58.3560676574707,
+                        3192.5947265625
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967208,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 3,
+          "pairs_total": 3,
+          "same_intersect_query_ids_emitted": [
+            4294967208
+          ],
+          "same_intersect_query_support": false,
+          "same_intersect_query_total": 1
+        }
+      ],
+      "fixed_tick": 403,
+      "invalid_parts": [],
+      "iteration": 400,
+      "label": "current_200_tick_checkpoint",
+      "limits": {
+        "feet": 2,
+        "geometry_per_foot": 8,
+        "manifolds_per_pair": 2,
+        "pairs_per_foot": 8,
+        "points_per_manifold": 2
+      },
+      "max_angular_radps": 0.0,
+      "max_linear_mps": 0.0,
+      "missing_parts": [],
+      "phase": "test observation after App.update; latest backend snapshot, not a replayed older sample",
+      "whole_rig_resting": true,
+      "witness_reasons": [
+        "not_both_feet_have_strict_external_fixed_geometry_contact"
+      ]
+    },
+    {
+      "actual_production_geometric_qualification": false,
+      "both_current_external_solver_candidates": true,
+      "both_external_geometric_support": false,
+      "current_parts": 16,
+      "feet": [
+        {
+          "aabb_exact_contact_support": true,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.14945131540298462,
+                0.04763537645339966,
+                0.14164426922798157,
+                0.9774109721183777
+              ],
+              "translation": [
+                206.94569396972656,
+                58.39326095581055,
+                3192.670166015625
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 15, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.14945131540298462,
+              0.04763537645339966,
+              0.14164426922798157,
+              0.9774109721183777
+            ],
+            "translation": [
+              206.94569396972656,
+              58.39326095581055,
+              3192.670166015625
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967212,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -5.841498307290749e-08,
+                  0.9999998807907104,
+                  -8.111532423527024e-08
+                ],
+                "point_on_external": [
+                  206.8594970703125,
+                  58.26323699951172,
+                  3192.54833984375
+                ],
+                "point_on_foot": [
+                  206.8594970703125,
+                  58.263179779052734,
+                  3192.54833984375
+                ],
+                "signed_distance": -5.7751549320528284e-05,
+                "status": "contact",
+                "strict_geometric_support": true
+              },
+              "other": 4294967225,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.2911261320114136,
+                  0.9152022004127502,
+                  -0.2786588966846466
+                ],
+                "point_on_external": [
+                  207.03245544433594,
+                  58.391746520996094,
+                  3192.791748046875
+                ],
+                "point_on_foot": [
+                  207.03228759765625,
+                  58.392234802246094,
+                  3192.791748046875
+                ],
+                "signed_distance": 0.00053459033370018,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967213,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              },
+              "shape_type": "Cuboid"
+            },
+            {
+              "contact": {
+                "status": "none_with_existing_0.03_prediction"
+              },
+              "other": 4294967224,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 3,
+          "geometry_total": 3,
+          "pairs": [
+            {
+              "active": false,
+              "external_fixed_filtered": false,
+              "manifolds": [],
+              "manifolds_emitted": 0,
+              "manifolds_total": 0,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.9999999403953552,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.2957947850227356,
+                        0.10000000894069672,
+                        0.20622166991233826
+                      ],
+                      "local_point2": [
+                        0.09999999403953552,
+                        -0.06000000610947609,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.15026171505451202
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741832,
+                      "local_point1": [
+                        0.10279256850481033,
+                        0.10000000149011612,
+                        0.20238977670669556
+                      ],
+                      "local_point2": [
+                        -0.10000001639127731,
+                        -0.06000000610947609,
+                        0.1600000262260437
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.09796007722616196
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.8594512939453,
+                        58.263206481933594,
+                        3192.54833984375
+                      ],
+                      "signed_distance": -5.439668893814087e-05,
+                      "world_point1": [
+                        206.85940551757812,
+                        58.26323699951172,
+                        3192.54833984375
+                      ],
+                      "world_point2": [
+                        206.8594970703125,
+                        58.263179779052734,
+                        3192.54833984375
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 1,
+                  "solver_total": 1,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967225,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  206.74183654785156,
+                  58.163238525390625,
+                  3192.669189453125
+                ]
+              }
+            },
+            {
+              "active": false,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 0,
+                  "geometric_total": 0,
+                  "normal_toward_foot": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "points": [],
+                  "solver": [],
+                  "solver_emitted": 0,
+                  "solver_total": 0,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967224,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.08015014976263046,
+                  0.0,
+                  0.9967827796936035
+                ],
+                "translation": [
+                  209.0122833251953,
+                  58.32541275024414,
+                  3192.3017578125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    0.2880907654762268,
+                    -0.9155101180076599,
+                    0.2807932198047638
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.15934763848781586,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.05689532309770584,
+                        0.06000000610947609,
+                        -0.0022718552500009537
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.018449798226356506
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        0.02338307537138462,
+                        -0.017347633838653564,
+                        0.038064759224653244
+                      ],
+                      "local_point2": [
+                        0.09221011400222778,
+                        0.06000002473592758,
+                        0.051194868981838226
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.145170658826828
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449798226356506,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.97982788085938,
+                        58.470848083496094,
+                        3192.640869140625
+                      ],
+                      "signed_distance": 0.018449783325195312,
+                      "world_point1": [
+                        206.97720336914062,
+                        58.479278564453125,
+                        3192.63818359375
+                      ],
+                      "world_point2": [
+                        206.9824676513672,
+                        58.46242141723633,
+                        3192.6435546875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967222,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.03673408925533295,
+                  0.07049395889043808,
+                  0.002674385439604521,
+                  0.996832013130188
+                ],
+                "translation": [
+                  206.9486541748047,
+                  58.640769958496094,
+                  3192.61572265625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    -0.19354762136936188,
+                    0.9598056077957153,
+                    -0.20325542986392975
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741838,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        -0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.06405556201934814,
+                        -0.06000000983476639,
+                        0.11527174711227417
+                      ],
+                      "normal_impulse": 0.030142810195684433,
+                      "signed_distance": 0.0006365805747918785
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741824,
+                      "local_point1": [
+                        0.001806030748412013,
+                        0.02499999850988388,
+                        0.002736095804721117
+                      ],
+                      "local_point2": [
+                        0.10000002384185791,
+                        -0.060000013560056686,
+                        0.1600000411272049
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.017414376139640808
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        207.02992248535156,
+                        58.39722442626953,
+                        3192.83447265625
+                      ],
+                      "signed_distance": 0.009987262077629566,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.39177703857422,
+                        3192.837890625
+                      ],
+                      "world_point2": [
+                        207.0273895263672,
+                        58.402671813964844,
+                        3192.8310546875
+                      ]
+                    },
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        207.0313262939453,
+                        58.39106750488281,
+                        3192.789794921875
+                      ],
+                      "signed_distance": 0.0006365805747918785,
+                      "world_point1": [
+                        207.03245544433594,
+                        58.3917236328125,
+                        3192.791748046875
+                      ],
+                      "world_point2": [
+                        207.0301971435547,
+                        58.390411376953125,
+                        3192.787841796875
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967213,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  207.07244873046875,
+                  58.36674499511719,
+                  3192.831787109375
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 5,
+          "pairs_total": 5,
+          "same_intersect_query_ids_emitted": [
+            4294967225
+          ],
+          "same_intersect_query_support": true,
+          "same_intersect_query_total": 1
+        },
+        {
+          "aabb_exact_contact_support": false,
+          "backend_body": {
+            "angular_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "enabled": true,
+            "linear_velocity": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "pose": {
+              "finite_unit": true,
+              "rotation_xyzw": [
+                -0.06868831068277359,
+                0.20719395577907562,
+                -0.13807597756385803,
+                0.9660681486129761
+              ],
+              "translation": [
+                206.4012451171875,
+                58.45172882080078,
+                3192.76220703125
+              ]
+            },
+            "sleeping": true,
+            "type": "Dynamic"
+          },
+          "backend_collider_pose": {
+            "finite_unit": true,
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ]
+          },
+          "collider_enabled": true,
+          "collider_handle": "ColliderHandle(Index { index: 20, generation: 0 })",
+          "collider_sensor": false,
+          "current_external_solver_candidate": true,
+          "current_owned_part": true,
+          "ecs": {
+            "body_type": "Dynamic",
+            "rotation_xyzw": [
+              -0.06868831068277359,
+              0.20719395577907562,
+              -0.13807597756385803,
+              0.9660681486129761
+            ],
+            "translation": [
+              206.4012451171875,
+              58.45172882080078,
+              3192.76220703125
+            ],
+            "velocity": {
+              "angular": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "linear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "entity": 4294967207,
+          "foot_cuboid_half_extents": [
+            0.10000000149011612,
+            0.05999999865889549,
+            0.1599999964237213
+          ],
+          "geometry": [
+            {
+              "contact": {
+                "normal_external_toward_foot": [
+                  -0.8760114908218384,
+                  0.2952452003955841,
+                  0.3813585638999939
+                ],
+                "point_on_external": [
+                  206.4174041748047,
+                  58.374267578125,
+                  3192.632568359375
+                ],
+                "point_on_foot": [
+                  206.4292449951172,
+                  58.37027359008789,
+                  3192.62744140625
+                ],
+                "signed_distance": -0.013526134192943573,
+                "status": "contact",
+                "strict_geometric_support": false
+              },
+              "other": 4294967208,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              },
+              "shape_type": "Cuboid"
+            }
+          ],
+          "geometry_emitted": 1,
+          "geometry_total": 1,
+          "pairs": [
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.9296406507492065,
+                    0.30145829916000366,
+                    -0.21187758445739746
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000020742416382,
+                        -0.51691073179245,
+                        -0.7790154814720154
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.07482542842626572
+                    },
+                    {
+                      "feature1": 1073741828,
+                      "feature2": 3221225485,
+                      "local_point1": [
+                        -0.10000000149011612,
+                        -0.05999999865889549,
+                        0.1599999964237213
+                      ],
+                      "local_point2": [
+                        0.22000017762184143,
+                        -0.6155819892883301,
+                        -0.7652879953384399
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.007925978861749172
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 1,
+                      "point": [
+                        206.36203002929688,
+                        58.43590545654297,
+                        3192.95703125
+                      ],
+                      "signed_distance": 0.007925978861749172,
+                      "world_point1": [
+                        206.36642456054688,
+                        58.43619155883789,
+                        3192.95654296875
+                      ],
+                      "world_point2": [
+                        206.35763549804688,
+                        58.43562316894531,
+                        3192.957763671875
+                      ]
+                    },
+                    {
+                      "contact_id": 3,
+                      "point": [
+                        206.25894165039062,
+                        58.52569580078125,
+                        3192.64404296875
+                      ],
+                      "signed_distance": 0.00775604834780097,
+                      "world_point1": [
+                        206.2608642578125,
+                        58.52631378173828,
+                        3192.644287109375
+                      ],
+                      "world_point2": [
+                        206.2570343017578,
+                        58.52507400512695,
+                        3192.643798828125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 3,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967205,
+              "other_body_type": "Dynamic",
+              "other_owned": {
+                "kind": "wreck",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.006862511858344078,
+                  0.1089223250746727,
+                  0.15269522368907928,
+                  0.9822286367416382
+                ],
+                "translation": [
+                  206.388427734375,
+                  58.16097640991211,
+                  3193.740478515625
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": false,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 3,
+                  "normal_toward_foot": [
+                    -0.28442710638046265,
+                    -0.9429578185081482,
+                    0.17300815880298615
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741824,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.16761437058448792,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        0.009875627234578133,
+                        0.059999994933605194,
+                        -0.05718197673559189
+                      ],
+                      "normal_impulse": 9.499032020568848,
+                      "signed_distance": -0.024038992822170258
+                    },
+                    {
+                      "feature1": 1073741825,
+                      "feature2": 3221225486,
+                      "local_point1": [
+                        -0.010177194140851498,
+                        -0.025614365935325623,
+                        0.019054902717471123
+                      ],
+                      "local_point2": [
+                        -0.008512956090271473,
+                        0.059999991208314896,
+                        -0.03224308788776398
+                      ],
+                      "normal_impulse": 0.0,
+                      "signed_distance": 0.11453918367624283
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038992822170258,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40628051757812,
+                        58.49285125732422,
+                        3192.697265625
+                      ],
+                      "signed_distance": -0.024038970470428467,
+                      "world_point1": [
+                        206.41236877441406,
+                        58.48406219482422,
+                        3192.69921875
+                      ],
+                      "world_point2": [
+                        206.40020751953125,
+                        58.50164031982422,
+                        3192.6953125
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 2,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967219,
+              "other_body_type": "Fixed",
+              "other_owned": {
+                "kind": "ragdoll",
+                "owner": 4294967229
+              },
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.025487493723630905,
+                  0.0764918401837349,
+                  -0.10835563391447067,
+                  0.9908372163772583
+                ],
+                "translation": [
+                  206.4560546875,
+                  58.64665985107422,
+                  3192.6845703125
+                ]
+              }
+            },
+            {
+              "active": true,
+              "external_fixed_filtered": true,
+              "manifolds": [
+                {
+                  "geometric_emitted": 2,
+                  "geometric_total": 4,
+                  "normal_toward_foot": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "points": [
+                    {
+                      "feature1": 1073741836,
+                      "feature2": 3221225483,
+                      "local_point1": [
+                        -0.03999999910593033,
+                        0.02500000037252903,
+                        0.03999999910593033
+                      ],
+                      "local_point2": [
+                        0.07610870152711868,
+                        -0.06000000610947609,
+                        -0.12546534836292267
+                      ],
+                      "normal_impulse": 3.4957497119903564,
+                      "signed_distance": -0.009092152118682861
+                    },
+                    {
+                      "feature1": 3221225486,
+                      "feature2": 1073741826,
+                      "local_point1": [
+                        -0.03066280484199524,
+                        0.02500000037252903,
+                        0.0003999769687652588
+                      ],
+                      "local_point2": [
+                        0.10000000894069672,
+                        -0.06000000983476639,
+                        -0.1600000262260437
+                      ],
+                      "normal_impulse": 4.185375213623047,
+                      "signed_distance": -0.019488932564854622
+                    }
+                  ],
+                  "solver": [
+                    {
+                      "contact_id": 0,
+                      "point": [
+                        206.40921020507812,
+                        58.36845397949219,
+                        3192.6318359375
+                      ],
+                      "signed_distance": -0.009092152118682861,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.632568359375
+                      ],
+                      "world_point2": [
+                        206.40101623535156,
+                        58.362640380859375,
+                        3192.631103515625
+                      ]
+                    },
+                    {
+                      "contact_id": 2,
+                      "point": [
+                        206.40785217285156,
+                        58.36516571044922,
+                        3192.595458984375
+                      ],
+                      "signed_distance": -0.015988055616617203,
+                      "world_point1": [
+                        206.4174041748047,
+                        58.374263763427734,
+                        3192.59619140625
+                      ],
+                      "world_point2": [
+                        206.39830017089844,
+                        58.3560676574707,
+                        3192.5947265625
+                      ]
+                    }
+                  ],
+                  "solver_emitted": 2,
+                  "solver_total": 4,
+                  "subshape1": 0,
+                  "subshape2": 0
+                }
+              ],
+              "manifolds_emitted": 1,
+              "manifolds_total": 1,
+              "other": 4294967208,
+              "other_body_type": "Fixed",
+              "other_owned": null,
+              "other_pose": {
+                "finite_unit": true,
+                "rotation_xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "translation": [
+                  206.4573974609375,
+                  58.349266052246094,
+                  3192.592529296875
+                ]
+              }
+            }
+          ],
+          "pairs_emitted": 3,
+          "pairs_total": 3,
+          "same_intersect_query_ids_emitted": [
+            4294967208
+          ],
+          "same_intersect_query_support": false,
+          "same_intersect_query_total": 1
+        }
+      ],
+      "fixed_tick": 603,
+      "invalid_parts": [],
+      "iteration": 600,
+      "label": "current_200_tick_checkpoint",
+      "limits": {
+        "feet": 2,
+        "geometry_per_foot": 8,
+        "manifolds_per_pair": 2,
+        "pairs_per_foot": 8,
+        "points_per_manifold": 2
+      },
+      "max_angular_radps": 0.0,
+      "max_linear_mps": 0.0,
+      "missing_parts": [],
+      "phase": "test observation after App.update; latest backend snapshot, not a replayed older sample",
+      "whole_rig_resting": true,
+      "witness_reasons": [
+        "not_both_feet_have_strict_external_fixed_geometry_contact"
+      ]
+    }
+  ]
+}

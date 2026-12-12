@@ -1,0 +1,95 @@
+[
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+    "bytes": 41230,
+    "sha256": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/plugin.rs",
+    "bytes": 36099,
+    "sha256": "d957a8a3b6273bb0959198e8655e3c37e65cfa673f88f96fb75fda1560093cb9"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/context/mod.rs",
+    "bytes": 112565,
+    "sha256": "aebbb6c2bebd7b2d8752ef9c2420bcce041d661f08d5a41f0b5e3b23c2b9f94b"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs",
+    "bytes": 42381,
+    "sha256": "2fa2b67aae9ea762c88e8951b9730d90bdbfe3f5722d8c2a4d57c30854e94d52"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/geometry/collider.rs",
+    "bytes": 26808,
+    "sha256": "fc3cd5f9860bb7fe250da087d1ea69039545cabd606bfb92c2af86f126d988ba"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/utils/mod.rs",
+    "bytes": 2190,
+    "sha256": "84db78ab1b1fc6a93daf6b98c13e443048358c7dc0d958a1f03bb00cd089bf3f"
+  },
+  {
+    "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_transform-0.20.1/src/components/global_transform.rs",
+    "bytes": 15370,
+    "sha256": "e3615ecede619df97ebe4371707d9bc0a094a7b21170d4eaaded8fd776a4a9e9"
+  },
+  {
+    "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs",
+    "bytes": 62442,
+    "sha256": "9068320a02f27c7d36ede71f6bc2de2031bff3b34bad74ba5e5f3a7f843fccb4"
+  },
+  {
+    "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+    "bytes": 30677,
+    "sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447"
+  },
+  {
+    "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.36.1/src/dynamics/solver/staged_island_solver/worker.rs",
+    "bytes": 51151,
+    "sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/src/runtime.rs",
+    "bytes": 21274,
+    "sha256": "fc7f57bb5c576fae6c3da58f8841a2077ca379dd1328d7a3374f758a91d1d646"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/src/game.rs",
+    "bytes": 161297,
+    "sha256": "c4a2f148716e6aec5ee2675ba6442330cded97ac4ab965f2c320dfb46d7e248a"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/src/actors.rs",
+    "bytes": 14531,
+    "sha256": "8b6e11ba1c0820fdd5f168911d8ca7700d8d33310803855e5ff605924220abd9"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/src/recovery.rs",
+    "bytes": 111886,
+    "sha256": "d9ed6860b5c5a856c01ccbf11344f726540648196ceaf27bcdef8b11f1d024b6"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/Cargo.lock",
+    "bytes": 154588,
+    "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs",
+    "bytes": 63052,
+    "sha256": "4c84a80749865910ff91276c7df3b7abf3210e14921f16dd0890f51b442b1969",
+    "role": "actual Cargo patch path; registry contract file alone is insufficient"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+    "bytes": 32323,
+    "sha256": "906ec1a472ec6163c803c028bd3b4315b6fc180fea33adb97cde84ea134d7fe9",
+    "role": "actual Cargo patch path; registry contract file alone is insufficient"
+  },
+  {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1/src/dynamics/solver/staged_island_solver/worker.rs",
+    "bytes": 51151,
+    "sha256": "32d2193f16adcfe3c61b1e804ebe5a03e4bc195120ed348c62def212584aa575",
+    "role": "actual Cargo patch path; registry contract file alone is insufficient"
+  }
+]

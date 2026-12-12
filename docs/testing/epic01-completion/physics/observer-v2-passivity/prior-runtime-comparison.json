@@ -1,0 +1,8 @@
+{
+  "comparison": "pavement versus observer v2 ungated lab",
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "all_other_fields_exactly_equal": true,
+  "performance_claim": false
+}

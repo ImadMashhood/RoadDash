@@ -1,0 +1,67 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0308]: mismatched types
+   --> src/verification/animal_contacts/yield_probe.rs:78:79
+    |
+ 78 |     let start = Transform::from_translation(body.translation()).with_rotation(body.rotation());
+    |                                                                 ------------- ^^^^^^^^^^^^^^^ expected `Quat`, found `&Quat`
+    |                                                                 |
+    |                                                                 arguments to this method are incorrect
+    |
+note: method defined here
+   --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_transform-0.20.1/src/components/transform.rs:250:18
+    |
+250 |     pub const fn with_rotation(mut self, rotation: Quat) -> Self {
+    |                  ^^^^^^^^^^^^^
+help: consider dereferencing the borrow
+    |
+ 78 |     let start = Transform::from_translation(body.translation()).with_rotation(*body.rotation());
+    |                                                                               +
+
+error[E0308]: mismatched types
+   --> src/verification/animal_contacts/yield_probe.rs:249:41
+    |
+249 |         && matches!(endpoint_actual, Ok(false))
+    |                     ---------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                     |
+    |                     this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-95518e9902043fdf.long-type-250042462245298022.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verification/animal_contacts/yield_probe.rs:250:40
+    |
+250 |         && matches!(endpoint_proxy, Ok(false));
+    |                     --------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                     |
+    |                     this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-95518e9902043fdf.long-type-250042462245298022.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verification/animal_contacts/yield_probe.rs:249:41
+    |
+249 |         && matches!(endpoint_actual, Ok(false))
+    |                     ---------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                     |
+    |                     this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-7c2aa497818685cf.long-type-14098600701848624792.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verification/animal_contacts/yield_probe.rs:250:40
+    |
+250 |         && matches!(endpoint_proxy, Ok(false));
+    |                     --------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                     |
+    |                     this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-7c2aa497818685cf.long-type-14098600701848624792.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `road-dash` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 3 previous errors

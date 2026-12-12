@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-12-04T14:20:18.129613+00:00",
+  "authorization": "Root authorized ONE separately named coordinated continuation after retained G028 SIGTERM; no source fix/retry loop",
+  "source_sha256": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+  "same_command": [
+    "cargo",
+    "+1.97.1",
+    "build",
+    "--locked",
+    "--release",
+    "--bin",
+    "road-dash",
+    "--jobs",
+    "1"
+  ],
+  "same_flags": "RUSTFLAGS=-C target-cpu=x86-64; CARGO_INCREMENTAL=0; own G target",
+  "prior_group_absent": true,
+  "sender_unknown": true,
+  "root_statement": "Root did not signal it; its native processes exited naturally with no cleanup signals",
+  "coordination": "Actively await/poll exec session about every5s; no asserted cause",
+  "next_attempt": "029-new9a-stage-g-main-policy-release-continuation",
+  "prior_receipt_file_hashes": [
+    {
+      "name": "runner.py",
+      "sha256": "46b73cd9f7478342573028807095ddcabc29a7a545f8796c90f1371b3a56e9ba"
+    },
+    {
+      "name": "source-before.json",
+      "sha256": "5bf6297b81883bb900634a1f2c65a9f0e4e6aea38cd3304250c707e88930dac5"
+    },
+    {
+      "name": "execution.json",
+      "sha256": "92cfac0809c7080b3e696fe21f426aa04b31d889c8c535c06eda44b2d7969e2a"
+    },
+    {
+      "name": "signal-receipt.json",
+      "sha256": "ef9a14502e81121e67f75338a399b23e43577da7addacd3a6ba782a3780da7f3"
+    },
+    {
+      "name": "command-handoff.json",
+      "sha256": "12c8d60de13da378d2510f4ba2debb2ab4010e2eca40455d7375eb95056c1b4f"
+    },
+    {
+      "name": "cargo-check.txt",
+      "sha256": "c0a995226396b09e72639bf892837baeb764d6efb440f97a809a222f2443bd7c"
+    },
+    {
+      "name": "owned-before-exec.json",
+      "sha256": "22dd9d33e8afe977092ab5bf4764861c57a71273a2ea44a3cce9d4661d390684"
+    },
+    {
+      "name": "source-after.json",
+      "sha256": "5bf6297b81883bb900634a1f2c65a9f0e4e6aea38cd3304250c707e88930dac5"
+    }
+  ]
+}

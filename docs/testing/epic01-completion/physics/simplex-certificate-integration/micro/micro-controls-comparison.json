@@ -1,0 +1,62 @@
+{
+  "all3_previous_vertices_retained": true,
+  "all3_active_vertices_and_projection_exact": true,
+  "query_controls": [
+    {
+      "label": "saved_actual_slerp",
+      "old_contact": -0.32258009910583496,
+      "new_contact": 1.6838821466080844e-05,
+      "distance": 1.6715888705221005e-05,
+      "intersection": "ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "native_reconstructed_slerp",
+      "old_contact": -0.32258009910583496,
+      "new_contact": 1.6838821466080844e-05,
+      "distance": 1.6715888705221005e-05,
+      "intersection": "ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "native_reconstructed_nlerp",
+      "old_contact": 1.661340138525702e-05,
+      "new_contact": 1.661340138525702e-05,
+      "distance": 1.68573697010288e-05,
+      "intersection": "ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "true_overlap",
+      "old_contact": -0.25,
+      "new_contact": -0.25,
+      "distance": 0.0,
+      "intersection": "ShapeIntersection { intersecting: true, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "exact_touching",
+      "old_contact": -0.0,
+      "new_contact": -0.0,
+      "distance": 0.0,
+      "intersection": "ShapeIntersection { intersecting: true, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "clear_separated",
+      "old_contact": null,
+      "new_contact": null,
+      "distance": 1.5,
+      "intersection": "ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "rotated_true_overlap",
+      "old_contact": -0.8208233118057251,
+      "new_contact": -0.8208233118057251,
+      "distance": 0.0,
+      "intersection": "ShapeIntersection { intersecting: true, subshape1: 0, subshape2: 0 }"
+    },
+    {
+      "label": "rotated_clear",
+      "old_contact": null,
+      "new_contact": null,
+      "distance": 1.179176926612854,
+      "intersection": "ShapeIntersection { intersecting: false, subshape1: 0, subshape2: 0 }"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "images_actually_reviewed": 4,
+  "review_provenance": "root agent message identifying these four actual viewed images; curator did not independently view",
+  "images": [
+    {
+      "actual_native_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-city/screenshots/lod-city/0090.png",
+      "sha256": "7148fb295c1cbdb219edd81bb27fbe865128c2e2a3df787765bda3f71f5431a9",
+      "bytes": 1407401,
+      "reviewer": "root agent: explicitly reported actual view_image review",
+      "observation": "Loaded near street facades."
+    },
+    {
+      "actual_native_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-valley/screenshots/lod-valley/0990.png",
+      "sha256": "31403987431418987b417228c5b831113754115d5e54d35b0f251ff8c7418903",
+      "bytes": 816908,
+      "reviewer": "root agent: explicitly reported actual view_image review",
+      "observation": "Loaded far facade and field."
+    },
+    {
+      "actual_native_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-00.png",
+      "sha256": "9e349678b363bbdd7a51a3c587ca7fc032e9a15330201b399d6449f64f933f52",
+      "bytes": 910831,
+      "reviewer": "root agent: explicitly reported actual view_image review",
+      "observation": "Farm road, grass and clouds."
+    },
+    {
+      "actual_native_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-13.png",
+      "sha256": "6fc36a61230e743e6af7f5acce2951dc0e467e4764c6d150d072494a5f10e199",
+      "bytes": 1640940,
+      "reviewer": "root agent: explicitly reported actual view_image review",
+      "observation": "Loaded city street facades."
+    }
+  ],
+  "strict_valley_images_reviewed": 0,
+  "human_approval": false,
+  "continuous_LOD_proof": false,
+  "performance_claim": false
+}

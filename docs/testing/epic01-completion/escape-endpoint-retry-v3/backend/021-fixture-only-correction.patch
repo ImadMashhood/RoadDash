@@ -1,0 +1,48 @@
+--- 019-failed-diagnostic-source.rs
++++ 021-corrected-fixture.rs
+@@ -47,6 +47,8 @@
+             );
+         }
+     }
++    // Select the ordinary active lifecycle before backend-producing updates.
++    app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
+     // Ordinary backend-producing updates; never fake query readiness.
+     app.update();
+     app.update();
+@@ -60,6 +62,9 @@
+                   configurations: Query<&RapierConfiguration>,
+                   transforms: Query<(&Transform, &GlobalTransform)>| {
+                 let ctx = read.single().unwrap();
++                assert_eq!(race.phase,Phase::Racing);
++                assert!(configurations.iter().count()>0&&configurations.iter().all(|c|c.physics_pipeline_active),"ordinary physics must be active");
++                assert!(!ctx.bvh().is_empty(),"normal fixed steps must prepare the real query BVH");
+                 eprintln!("ENDPOINT_DIAGNOSTIC_HEADER {}",serde_json::json!({"layout":format!("{layout:?}"),"phase":format!("{:?}",race.phase),"pipeline_active":configurations.iter().map(|c|c.physics_pipeline_active).collect::<Vec<_>>(),"bvh_empty":ctx.bvh().is_empty(),"bvh_leaves":ctx.bvh().leaf_count(),"wall_count":walls.len()}));
+                 assert!(
+                     ground
+@@ -75,6 +80,17 @@
+                         .expect("wall missing from actual backend");
+                     let c = ctx.colliders.colliders.get(*h).unwrap();
+                     let (requested,global)=transforms.get(*entity).unwrap();
++                    assert_eq!(requested.translation,global.translation());
++                    assert_eq!(requested.rotation,global.compute_transform().rotation);
++                    assert_eq!(c.position().translation,requested.translation);
++                    assert_eq!(c.position().rotation,requested.rotation);
++                    let actual_body=c.parent().and_then(|h|ctx.rigidbody_set.bodies.get(h)).expect("authored wall body missing");
++                    assert!(actual_body.is_fixed()&&actual_body.is_enabled());
++                    assert_eq!(actual_body.position().translation,requested.translation);
++                    assert_eq!(actual_body.position().rotation,requested.rotation);
++                    assert!(!ground.contains(*entity));
++                    assert!(!owned.get(*entity).is_ok_and(|part|part.owner==owner));
++                    assert_ne!(c.parent(),ctx.rigidbody_set.entity2body().get(&owner).copied());
+                     let aabb=c.compute_aabb();
+                     let candidates:Vec<_>=ctx.bvh().intersect_aabb(&aabb).take(16).collect();
+                     let owner_handle=ctx.rigidbody_set.entity2body().get(&owner).copied();
+@@ -194,7 +210,7 @@
+                             }
+                             Layout::Clear => {
+                                 assert_eq!(tick, 181);
+-                                assert_eq!(command, Some((true, false)));
++                                assert_eq!(command, Some((false, false)));
+                                 assert_eq!(memory.current_goal(), Some(GOALS[0]));
+                                 assert_eq!(endpoints.get(), 1);
+                                 assert_eq!(casts.get(), 2);

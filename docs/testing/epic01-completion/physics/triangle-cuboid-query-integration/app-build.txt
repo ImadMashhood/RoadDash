@@ -1,0 +1,14 @@
+   Compiling bevy_render v0.20.1 (/tmp/epic01-animal-road-nlm/app/vendor/bevy_render-0.20.1)
+   Compiling parry3d v0.31.1 (/tmp/epic01-animal-road-nlm/parry)
+   Compiling bevy_core_pipeline v0.20.1
+   Compiling bevy_sprite_render v0.20.1
+   Compiling bevy_pbr v0.20.1
+   Compiling bevy_gizmos_render v0.20.1
+   Compiling bevy_ui_render v0.20.1
+   Compiling bevy_internal v0.20.1
+   Compiling bevy v0.20.1
+   Compiling rapier3d v0.36.1 (/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1)
+   Compiling bevy_rapier3d v0.37.0 (/tmp/epic01-animal-road-nlm/app/vendor/bevy_rapier3d-0.37.0)
+   Compiling bevy_post_process v0.20.1
+   Compiling road-dash v0.1.0 (/tmp/epic01-animal-road-nlm/app)
+error: could not compile `road-dash` (lib test) due to 4 previous errors

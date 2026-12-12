@@ -1,0 +1,25 @@
+
+running 1 test
+test vehicle::tests::surf08_soft_deferral_preserves_hard_ceiling_safety ... SURF08_ORIGINAL_FINAL_RAY {"active":true,"destination_before":[316.8907470703125,0.10000000149011612,-8.049947738647461],"dynamic":false,"hop_height":0.0,"hop_velocity":0.0,"owner":4294967229,"range":1.2,"slot":0,"start":[316.8907470703125,0.800000011920929,-8.049947738647461],"tick":0}
+SURF08_EXISTING_MOTION_HIT {"from":[316.6708068847656,1.1920928955078125e-7,14.643227577209473],"from_q":[0.0,-0.02365449070930481,0.0,0.9997201561927795],"owner":4294967229,"returned_hit":"ShapeCastHit { time_of_impact: 0.47506547, details: Some(ShapeCastHitDetails { witness1: Vec3(316.61154, 1.403368, 15.942895), witness2: Vec3(0.0042148978, 1.4033681, 1.1200001), normal1: Vec3(0.05074247, 2.910383e-10, -0.9987118), normal2: Vec3(-0.0015285307, 0.0, 0.9999988) }), status: Converged, subshape1: 0, subshape2: 0 }","target":4294967223,"to":[316.6532287597656,0.0,15.023807525634766],"to_q":[0.0,-0.025677114725112915,0.0,0.9996702671051025]}
+SURF08_SOFT_DEFER {"from":[316.6708068847656,1.1920928955078125e-7,14.643227577209473],"from_q":[0.0,-0.02365449070930481,0.0,0.9997201561927795],"owner":4294967229,"requested":[316.6532287597656,0.0,15.023807525634766],"requested_q":[0.0,-0.025677112862467766,0.0,0.9996702671051025],"sdk_q":[0.0,-0.025677114725112915,0.0,0.9996702671051025],"sdk_target":[316.6532287597656,0.0,15.023807525634766],"target":4294967223}
+SURF08_EXISTING {"dynamic":false,"hop_height":0.0,"hop_velocity":0.0,"owner":4294967229,"slot":0,"tick":121}
+SURF08_ORIGINAL_FINAL_RAY {"active":true,"destination_before":[316.6532287597656,0.0,15.023807525634766],"dynamic":false,"hop_height":0.0,"hop_velocity":0.0,"owner":4294967229,"range":1.2,"slot":0,"start":[316.6532287597656,0.699999988079071,15.023807525634766],"tick":121}
+SURF08_ORIGINAL_FINAL_RAY_HIT {"Ground":4294967228,"normal":[0.0,1.0,0.0],"owner":4294967229,"tick":121,"toi":0.7000000476837158}
+SURF08_ORIGINAL_FINAL_RAY {"active":true,"destination_before":[316.63470458984375,0.10000000894069672,15.39918327331543],"dynamic":false,"hop_height":0.0,"hop_velocity":0.0,"owner":4294967229,"range":1.2,"slot":0,"start":[316.63470458984375,0.800000011920929,15.39918327331543],"tick":122}
+SURF08_ORIGINAL_FINAL_RAY_HIT {"Ground":4294967228,"normal":[0.0,1.0,0.0],"owner":4294967229,"tick":122,"toi":0.7999999523162842}
+SURF08_ORIGINAL_FINAL_RAY {"active":true,"destination_before":[316.6158752441406,0.18187397718429565,15.777605056762695],"dynamic":false,"hop_height":0.08187398314476013,"hop_velocity":4.912438869476318,"owner":4294967229,"range":1.2,"slot":0,"start":[316.6158752441406,0.8818739652633667,15.777605056762695],"tick":123}
+SURF08_ORIGINAL_FINAL_RAY_HIT {"Ground":4294967228,"normal":[0.0,1.0,0.0],"owner":4294967229,"tick":123,"toi":0.8818739652633667}
+
+thread 'vehicle::tests::surf08_soft_deferral_preserves_hard_ceiling_safety' (3522716) panicked at src/vehicle_tests.rs:3723:13:
+targeted forearm ordinary guard failed at3; no retry
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    vehicle::tests::surf08_soft_deferral_preserves_hard_ceiling_safety
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 819 filtered out; finished in 0.21s
+

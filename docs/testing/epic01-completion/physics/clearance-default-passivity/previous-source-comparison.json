@@ -1,0 +1,10 @@
+{
+  "older": "animal-world-passivity/ungated.json",
+  "newer": "clearance-default-passivity/ungated.json",
+  "row_count": [
+    18,
+    18
+  ],
+  "all_non_timing_fields_equal": true,
+  "scope": "headless lab scenarios only; not observer passivity during actual cow recovery or full gameplay determinism"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "prepared only; no native/build/runner code changes",
+  "original_files": {
+    "PROTOCOL.md": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/PROTOCOL.md",
+      "sha256": "6aae8b85017cb0d606dd8d33a62f5e14f331ee7e722439d8de52505e22d7c369"
+    },
+    "PINS_AND_PLAN.json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/PINS_AND_PLAN.json",
+      "sha256": "cc1982539ee3d0c22c47939ebe3251533f4977e9d589e6d037bc181f55652183"
+    },
+    "preferences.no-vsync.json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/preferences.no-vsync.json",
+      "sha256": "b26f7ac12e2ac402e425672d3054537601c0b84a800e4962e89114cdad7e6467"
+    }
+  },
+  "native_runs": 0,
+  "extra_builds": 0
+}

@@ -1,0 +1,39 @@
+{
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro0-timing-attempt01/screenshots/racer-ai-7200.png",
+      "sha256": "7201d0a2b17d49d8cab2cfef237ad7224db4074f780b96a0d5121f9136ca9ae2",
+      "actually_viewed_by_root": true,
+      "limit": "Selected actual pixels, not continuous clearance, all-field progress or human art/comfort approval"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro0-timing-attempt01/screenshots/racer-ai-14400.png",
+      "sha256": "68fb5f1b8f36c66911b8e7bf35ab53ee69e60e41390ab686d8a34ded8eda674e",
+      "actually_viewed_by_root": true,
+      "limit": "Selected actual pixels, not continuous clearance, all-field progress or human art/comfort approval"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-7200.png",
+      "sha256": "3789ec1611551f06dd9d3bacaa660d76e18a7020ffbdc7a893472d761395f275",
+      "actually_viewed_by_root": true,
+      "limit": "Selected actual pixels, not continuous clearance, all-field progress or human art/comfort approval"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-10800.png",
+      "sha256": "7ef62f4a454bbcd7170893ae5d87b1d92b5cc82f4cd643130232465c764deebd",
+      "actually_viewed_by_root": true,
+      "limit": "Selected actual pixels, not continuous clearance, all-field progress or human art/comfort approval"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-18000.png",
+      "sha256": "ee47bf0136cbd2dc881ca93f476dc0c659e580992d1384fed3a366523870d843",
+      "actually_viewed_by_root": true,
+      "limit": "Selected actual pixels, not continuous clearance, all-field progress or human art/comfort approval"
+    }
+  ],
+  "root_source_sha256": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+  "source_count": 1209,
+  "binary_sha256": "d49faff1e5c7c28030165cd0ee9d4c7f9cfb5a049f68a927732ecd67595daf65",
+  "original_packet_manifest_sha256": "22bdca31ed292a3ae92222e89c8fff6174033e9ae130c84a643c2b13b2e57a23",
+  "adverse_view": "Route1 frame7200 shows sidewalk remount beside facade and fallen human; other selected views show road/traffic and loaded city. No collision-free or queue-free inference."
+}

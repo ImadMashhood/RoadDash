@@ -1,0 +1,98 @@
+{
+  "started_utc": "2026-12-04T07:55:10.789987+00:00",
+  "source_manifest_sha256": "e07d178a6a9a769748129c93ff2d11b1394487bfec2202ea168bf66e860bb710",
+  "binary_sha256": "7296af0cd630eb6fae4a8f7b78539342ade8df8b088c3927c87ac96ad349844c",
+  "cases": [
+    {
+      "case": "verge-default",
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/scripts/run_verge_acceptance.py",
+        "--receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/completion-corrections-crossing-actors-local-binary.json",
+        "--tag",
+        "sdk-walker-default",
+        "--execute"
+      ]
+    },
+    {
+      "case": "cow-near60-motion-default",
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/scripts/run_animal_pilot.py",
+        "--receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/completion-corrections-crossing-actors-local-binary.json",
+        "--species",
+        "cow",
+        "--mode",
+        "near",
+        "--speed",
+        "60",
+        "--tag",
+        "sdk-cow-gait-default",
+        "--cow-motion-study"
+      ]
+    },
+    {
+      "case": "cow-hit60-original-default",
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/scripts/run_animal_pilot.py",
+        "--receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/completion-corrections-crossing-actors-local-binary.json",
+        "--species",
+        "cow",
+        "--mode",
+        "hit",
+        "--speed",
+        "60",
+        "--tag",
+        "sdk-cow-hit60-default"
+      ]
+    },
+    {
+      "case": "cow-hit60-extra-input-default",
+      "command": [
+        "python3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/scripts/run_animal_pilot.py",
+        "--receipt",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-e07d178a/docs/testing/epic01-completion/completion-corrections-crossing-actors-local-binary.json",
+        "--species",
+        "cow",
+        "--mode",
+        "hit",
+        "--speed",
+        "60",
+        "--tag",
+        "sdk-cow-yield60-default",
+        "--legal-yield-study"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case": "verge-default",
+      "exit_code": 0,
+      "log": "verge-default.txt"
+    },
+    {
+      "case": "cow-near60-motion-default",
+      "exit_code": 0,
+      "log": "cow-near60-motion-default.txt"
+    },
+    {
+      "case": "cow-hit60-original-default",
+      "exit_code": 1,
+      "log": "cow-hit60-original-default.txt"
+    },
+    {
+      "case": "cow-hit60-extra-input-default",
+      "exit_code": 1,
+      "log": "cow-hit60-extra-input-default.txt"
+    }
+  ],
+  "performance_or_human_claim": false,
+  "scope": "Four predeclared distinct protocols. Originalverdicts retained; Cowgait and realS/W input diagnostic results separate. No same-case retries; original40s/2400native gates unchanged.",
+  "finished_utc": "2026-12-04T08:00:54.120940+00:00",
+  "all_original_runner_codes_zero": false
+}

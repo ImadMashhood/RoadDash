@@ -1,0 +1,9 @@
+# Assisted resident-ground regression on c801
+
+The private test admits the actual complete Assisted collider at Hills route0/station10740/lane10, then exactly one ordinary fixed tick moves both authoritative and backend poses into the resident shoulder by0.676707625m. Initial shape clearance and original wheel-ray/normal gates pass; normal S brake input and fixed/active clock3→4 are observed. The original regression remains **failed**. No main correction is promoted by this packet. See REVISION03_RESULT.md and its immutable raw report.
+
+Earlier raw failures remain unchanged: the initial analytic placement already overlaps; the common neutral-wheel formula leaves the taller Assisted collider about20mm below cambered Ground. The original Dynamic failure was only a new unsigned-speed assertion: its separately corrected exact test passes with11.912474m downhill back-out, and all360 original observation rows remain identical. This positive-route-grade site is not true uphill reverse coverage. No negative-site run, native arrival, performance or human-feel certification is inferred.
+
+The initial missing-embedded-assets compile failure, subsequent compile results, source/binary/compiler receipts, exact test-only source, numeric reports and approved full-shape helper are retained byte-for-byte or losslessly compressed in MANIFEST.json. Actual c801 default feature/count scope is explained in FEATURE_SCOPE.json; the775 no-default offline suite is separate. Original ELF binaries and full private trees remain at their exact receipt paths, rather than being copied into Git.
+
+A future bounded support correction requires independent qualification, preserved contact/hop/bridge/default-Dynamic behavior and review before promotion. RFU-SURF-03 remains open; no task ID or checklist state changes.

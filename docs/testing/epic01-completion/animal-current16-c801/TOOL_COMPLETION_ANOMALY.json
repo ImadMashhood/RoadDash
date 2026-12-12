@@ -1,0 +1,14 @@
+{
+  "scope": "Tool/coordinator completion anomaly, separate from individual native exits and completed matrix summary.",
+  "observed_unified_session": 23531,
+  "observed_tool_completion_exit_code": 143,
+  "observed_final_stdout": "ANIMAL_MATRIX_END False cases 16 hard_failure None",
+  "coordinator_source_expected_semantic_failure_exit": 1,
+  "coordinator_exit_cause": "UNKNOWN; no signal sent by this agent. Do not claim natural coordinator exit or replace143with expected1.",
+  "original_summary_status": "finished",
+  "original_summary_completed_receipts": 16,
+  "original_summary_hard_failure": null,
+  "all_native_and_wrapper_groups_absent_checked_by_original_runner": true,
+  "postcompletion_process_inventory": "Read-only ps at completion showed no road-dash/pilot/matrix process; does not prove aggregate143cause.",
+  "no_rerun": true
+}

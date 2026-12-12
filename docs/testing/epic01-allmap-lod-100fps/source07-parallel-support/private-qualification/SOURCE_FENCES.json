@@ -1,0 +1,21 @@
+{
+  "all1223candidatepins_exact": true,
+  "only_changes_from_currentSource06": {
+    "Cargo.toml": {
+      "baseline": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f",
+      "candidate": "e4ae29f0dd0e978c66f6904bf82752bc7204f5f9bf818c3c836ae4fb8b715e30"
+    },
+    "src/world_gen/hills/mounted.rs": {
+      "baseline": "e74c91b79b5734da4280992944829a7ad0eefe3e014205131f7ccad54128427b",
+      "candidate": "ed3a1c6ac5a09195e4425528f4eef59b041e461b43d6e1743232fa86a3bc6827"
+    },
+    "src/world_gen/hills/mounted_parallel_tests.rs": {
+      "baseline": null,
+      "candidate": "fe59973ea4a1d9dc270179c08bb9526d3ae70ecce980d9dfbbcfad724bcd9d60"
+    }
+  },
+  "E382source_inputs_unchanged": true,
+  "Etarget_control_ELF_unchanged": "5c9d229abdb080f8aeb9214d4826a569cc7786dc2d401ce0ea724bf580e81d24",
+  "Root_target_written": false,
+  "copied_kernel": "Source06StageD API, notprivateStageE"
+}

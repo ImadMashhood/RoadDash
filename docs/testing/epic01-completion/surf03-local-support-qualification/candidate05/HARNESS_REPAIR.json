@@ -1,0 +1,6 @@
+{
+  "type": "sharedtarget stale main rr_core artifact after authorized root restoration",
+  "failure": "three missing assisted_local_supported_height symbols although private source contains unchanged helper",
+  "repair": "refresh PRIVATE rr_core source mtimes only to force correct isolated core build; no bytes/policy/flags changed",
+  "no_test_executed": true
+}

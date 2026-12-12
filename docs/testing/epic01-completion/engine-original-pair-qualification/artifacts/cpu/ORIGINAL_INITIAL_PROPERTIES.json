@@ -1,0 +1,17 @@
+{
+  "scope": "initial physical properties and actual peaks, original source/rlibs unchanged; no causal repair assertion",
+  "modes": {
+    "baseline": {
+      "same_initial_body_keys": true,
+      "body_count": 11,
+      "initial_properties_equal_exact_typed_f32": true,
+      "differences": []
+    },
+    "biomechanical": {
+      "same_initial_body_keys": true,
+      "body_count": 16,
+      "initial_properties_equal_exact_typed_f32": true,
+      "differences": []
+    }
+  }
+}

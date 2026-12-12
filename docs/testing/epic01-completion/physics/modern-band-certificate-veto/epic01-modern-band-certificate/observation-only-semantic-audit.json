@@ -1,0 +1,7 @@
+{
+  "helper_algorithm_prefix_byte_equal_first_gate": true,
+  "helper_algorithm_prefix_sha256": "ed2c292186a7fdad4463846c1376dac3a90a013902daaf1601cbbbe7675e48ca",
+  "binding_criteria_closure_sha256": "4f1ac902d1ef036cd087a73147bb2be48b4225262abf7dd469b828b1689a108d",
+  "delta": "counter6 strictlypositive+boundedoptintrace, cfgtest18receipt/permeasurementcoverage, helper8cfgtests, stdmacro API prefix; no eligibility/geometry/proof/solver criteria change",
+  "binding_criteria_closure_byte_equal_first_gate": true
+}

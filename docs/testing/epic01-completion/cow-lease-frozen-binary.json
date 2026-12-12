@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-04T03:20:34.598281+00:00",
+  "base_source_commit": "7b1afd7b59cac2da5d29d16b48a988ec19a2f430",
+  "uncommitted_source": true,
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/cow-lease-integrated-source.tar.gz",
+  "source_archive_sha256": "6bc32dbc4bc775b4b35cac56374d310098bf96f72350d1caee531ad730f5722e",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/cow-lease-frozen-road-dash",
+  "binary_sha256": "cffa011198cb56c0aa7b52f0f633b79ecc8893178f31da433460b666634ce34f",
+  "source_manifest_sha256": "8f12e67c05d670e6ecabc62bb6486225e4a809c0203f8e7728624a5568cd884b",
+  "source_file_count": 1194,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/cow-lease-integrated-checks-phase2/checks.json",
+  "prior_check_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/cow-lease-integrated-checks-phase1/checks.json",
+  "validation_scope": "Combined original plus continuation receipts; all required fmt/strictClippy/workspace/debug/offline/audit/Python/release checks passed; native acceptance for this source pending",
+  "frozen_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-8f12e67c",
+  "overlay_kind": "exact1194-source archive with immutable b48 art/assets shared by symlink; source and scripts copied independently",
+  "shared_assets": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e",
+  "native_acceptance": "pending",
+  "physical_hardware_or_human_approval": false
+}

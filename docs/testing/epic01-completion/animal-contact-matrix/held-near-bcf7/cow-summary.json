@@ -1,0 +1,33 @@
+{
+  "exact_source_manifest": "bcf7b0c9c82b351b9bc12aa429c3fb6cdccc234b3eb3015bfd8c9a8527a98809",
+  "binary_sha256": "b489f2029c4ff1e9e6c9ac12099a2fb43ab91a492e583459f9a22396128bfd94",
+  "cases": [
+    {
+      "case": "held-cow-near60-default",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-cow-near60-baseline",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-cow-near120-default",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    },
+    {
+      "case": "held-cow-near120-baseline",
+      "passed": true,
+      "failures": [],
+      "decoded_images": 4
+    }
+  ],
+  "all_four_pass": true,
+  "original_16_matrix_completed": false,
+  "visual_reviewed_images": 2
+}

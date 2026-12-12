@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-04T03:29:16.074492+00:00",
+  "status": "passed",
+  "commands": [
+    {
+      "name": "roadmap",
+      "command": [
+        "python3",
+        "tools/test_roadmap.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sync",
+      "command": [
+        "python3",
+        "tools/sync_progress.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "python3",
+        "tools/audit.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "earlier_tracking_check": "The initial roadmap run failed two assertions because RFU-HILLS-02 still remained in active GitHub ownership after its canonical move. Ownership was transferred to completed_task_ownership and its original package completed_task_ids; all historical retired assignments were retained. Eight unchanged roadmap controls now pass."
+}

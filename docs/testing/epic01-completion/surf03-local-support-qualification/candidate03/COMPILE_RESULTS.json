@@ -1,0 +1,34 @@
+[
+  {
+    "label": "core-no-run",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 13.416259288787842,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/core-no-run-attempt01.jsonl",
+    "sha256": "a97d1243eeb4b3c809c938ad0feaab6fcdd0be5a24a92a423998f33743cd0717"
+  },
+  {
+    "label": "app-no-run",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "--lib",
+      "--no-run",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit_code": 0,
+    "seconds": 142.60819816589355,
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/app-no-run-attempt01.jsonl",
+    "sha256": "e7fa2b41ed2d28072fc1fd9d822e9d7bdb5984369843b2fa8c7c37abb81d32e5"
+  }
+]

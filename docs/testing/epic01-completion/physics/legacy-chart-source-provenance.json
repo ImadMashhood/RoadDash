@@ -1,0 +1,34 @@
+{
+  "package": "rapier3d",
+  "old_version": "0.31.0",
+  "old_archive_sha256": "68073fdc88f6b709002767ce8deffffb05ac06824bf9f98a23e270bcea64ba9f",
+  "license": "Apache-2.0",
+  "files_verified_byte_identical_to_crate": {
+    "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs": "d86efb224ea556eb17e2edbea194970691cdd815e1444017a8349ffa4219179c",
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs": "11b5a62316acf69fcd0b84fe19a3affe1cad69ce991f1e973e0c23bc06224440",
+    "LICENSE": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c"
+  },
+  "new_version": "0.36.1",
+  "new_registry_checksum": "033e2edc815d61ab97bd74ed5d1cbea5ebe575218774a7cfedbd3551f0033317",
+  "production_changes": false,
+  "probe_env": "RR_OLD_LIMITS=1 restores old limit chart/Jacobian/bias only; settings/masses/limits/motors unchanged",
+  "new_source_vcs": {
+    "sha1": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+    "dirty": true,
+    "path": "crates/rapier3d"
+  },
+  "original_authors": "S\u00e9bastien Crozet and the Rapier contributors (crate manifests/source notices retained)",
+  "modified_source_files": [
+    "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs",
+    "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs",
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs"
+  ],
+  "exact_semantics": "Old sine-half-angle limits and ang_basis Jacobians with old uncapped limit positional bias; all other current solver behavior remains. Both scalar and SIMD params carry original sine bounds. Probe-only environment conditional; no production integration.",
+  "temporary_target": "ignored output/testing/epic01-ccd-target, independent Btrfs copy-on-write clone, CARGO_BUILD_JOBS=3",
+  "status": "global candidate rejected: baseline regression and new multi-contact penetration failure, despite passing unmodified default tests",
+  "guard_source_sha256": "914f9c08976d3904cf5437b04a9c6952383593728d3bfa443746dd578934fe35",
+  "guard_library_artifact": "librapier3d-cd9480a6ffe182cb.rlib (same isolated patched backend; direct rustc avoids rebuilding unrelated game dependency)",
+  "guard_algorithm": "300steps at1/240s; per-body exact static contacts at final pose plus32 interpolated samples, all four fixtures defined before measurements; no gravity/forces, initial rigidly consistent angular/linear motion; energy cap1.02x and penetration cap0.02m chosen before running",
+  "optional_pgs_mapping": "Fourth mode restores exact existing8-extra request through prior PGS mapping; baseline has0extras and is bit-identical to combined non-PGS after excluding walltime",
+  "production_source_frozen": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "DIAGNOSTIC02_FROZEN_BEFORE_FIRST_CARGO",
+  "scope": "ONE separate reason-only original360case; stop at original actual overlap; no acceptedretry/correction",
+  "base_candidate02_driving_sha256": "13d42671311963531bc4abc20c15734737017aacde162c7bb35df15297536f21",
+  "observer_driving_sha256": "da6f27472610be5931d61ead47e5209dca7a202eee04df316bf77b410d4c4397",
+  "patch_sha256": "bbd8425200a12887f2a23121e3a5f36de6a3a993666120f899bdf72d6dd4c72f",
+  "private_core_and_all_other_selected_sources_identical": true,
+  "original360test_sha256": "f3848dfbbdd5f5e33196eb1572494ec39ac430b331bbd76542dbf7fb99ccdb80",
+  "max_logged_calls": 12,
+  "extra_geometry_queries": 0,
+  "movement_directional_false_support_placement_true_preserved": true,
+  "shortcircuit_order_preserved": true,
+  "default_observer_absent_on_original_candidate02": true,
+  "root915_vendor_crates_stable": true,
+  "api_repairs": []
+}

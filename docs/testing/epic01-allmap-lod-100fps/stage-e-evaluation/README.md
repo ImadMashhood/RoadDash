@@ -1,0 +1,32 @@
+# Stage E numeric guard: reject default promotion
+
+Stage E remains a private experiment. Root rejected default promotion because its median frame-time difference was smaller than control-run variation, one paired median worsened, and aggregate P99 worsened. Main runtime, defaults, requirements and checklist counts are unchanged. No further optimization or native cases follow from this packet.
+
+The candidate preserves the production Stage D public `support` and `support_recorded` methods byte-for-byte and falls back to that complete method outside the numeric guard. Only bounded, proven-finite intermediate checks are omitted inside the guard; arithmetic order, error precedence, geometry, winner selection and the existing 32-entry memo remain intact. The scene flag defaults OFF and is read once during preparation. Additional dispatch counters exist only in core tests. No physics, rig, input, recovery, collision or LOD policy was tuned.
+
+The exact Source08 base is `14a92f2a…` (1,224 canonical inputs); candidate `48eec70f…` has four changed paths and 1,225 inputs. Focused02 passed core14 tests with one explicitly ignored microbenchmark, mounted-support10, model13 and recovery62. Both actual-geometry corpora passed: the added Original/D/E comparison matched all110 heights,221,760 winner/index/deficit results and all six D/E query counters. Fmt and strict workspace/all-target Clippy passed; the optimized build and unchanged common production wrapper compiled successfully. These are bounded controls, not whole-game physics certification.
+
+The actual native Manual comparison used unchanged Root08 ELF `bf2fc80f…` followed by candidate `b8fc3819…` OFF and ON. All three completed3,600 indexed listed-state ticks1981–5580, with identical hashes, record counts, coverage/exclusions, seven launch fields and12 integer AI work counters. Every original validator exited0. Animal bodies, solver/manifold state, hidden AI and GPU output are explicitly excluded. This does not turn the separate Automatic timing run into a deterministic replay or animal-state comparison.
+
+The quiet production order was unchanged Root wrapper `954fe082…` → candidate ON `4c0a3bd2…` → candidate ON → Root. Both use the byte-identical common wrapper `bc0f11db…`; candidate links the actual Cargo-built library with13 fingerprint-matched direct dependencies. Quality remained High,1440×900/scale1/AutoNoVsync, seed25, single executor and unchanged60Hz. The ordered-search override was absent; production static/blocked/shared caches stayed enabled, full-position cache stayed OFF, and the guard switch was the sole variant option difference.
+
+| Case | Frame P50 ms | P95 ms | P99 ms | Selected renders | Active ticks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Root-a |38.615140|77.550458|81.681222|225|600|
+| Stage E-a |38.051097|67.832340|77.006082|230|600|
+| Stage E-b |37.872393|64.082328|74.681601|241|600|
+| Root-b |37.523502|64.026824|67.001689|241|601|
+| Median of Root case statistics |38.069321|70.788641|74.341456|—|—|
+| Median of Stage E case statistics |37.961745|65.957334|75.843842|—|—|
+
+The paired case-statistic P50 changed−0.28%, while Root's two P50 values differed2.83%. P95 changed−6.82% and P99 worsened2.02%. The second paired Stage E P50 is slower than its control. No meaningful end-to-end FPS benefit is established; the100FPS/10ms target remains unmet. Individual cases remain visible rather than pooling frame populations or choosing favorable runs.
+
+The unchanged measurement admits the real CPU scene/dependencies and material/tangent queues after180 warm active fixed ticks, then includes the first600 active ticks and the entire crossing render. The final Root case's601st tick was retained. Every slow, streaming and zero-tick render row remains in the raw files. All cases kept the1800-render cap and290s operational/300s cleanup-inclusive bound. All four full-route proofs are INCOMPLETE at that cap. GPU duration is unknown. Primary body tracing was OFF, so its default-zero gap/nonfinite counters were inactive, not evaluated body-state evidence. Independent raw clock/edge/window/quantile checks are retained as `ROOT_RAW_REVIEW.json`.
+
+Both actual compiled roots' complete4,553-file assets/art/local-media inventory and byte hashes matched before and after every native case (`47c19655…`). Actual executable-sibling precedence, compiled manifest literals and selected default/props/architecture/music paths were checked. Source,224 auxiliary inputs, compiled graph/libraries and wrapper/ELF fences passed. Both roots' media were read before every case; OS/driver caches were retained, with no cold-cache or equivalent GPU-cache claim. No geometry, hazards or content were removed to obtain the timings. All owned native groups exited naturally without TERM/KILL, and the exact same indexer parent/extractor identities were verified resumed.
+
+Focused01's real E0583 compile failure, its original source/patch and the original preexecution Python syntax-error launcher remain included. Focused02 corrected only sibling test-module wiring. The Python failure happened before any Cargo launch; its original stderr was not separately saved, and the later failure-history note is explicitly an account rather than a recreated raw log. Prior standalone proof and nonquiet microbench results are historical context, including their source-format correction and fallback/error overhead; they are not evidence of a current whole-game gain.
+
+Preparation protocols, scope snapshots and dry-run plans retain their historical pre-execution or pre-native wording. The completed journals and assessments record the actual later executions; no original receipt was rewritten to appear current.
+
+The [evidence archive](EVIDENCE.tar.gz) contains110 selected files, preserving their exact bytes: raw functional JSON/native/performance records, all four raw timing/clock/performance records, source patches and snapshots, methods, graph/fences, independent review and failed attempts. [MANIFEST.json](MANIFEST.json) gives every original private path, uncompressed byte count and SHA256. [ARCHIVE.json](ARCHIVE.json) records compressed and uncompressed-tar identities and successful decompression against every original. The archive contains only safe regular relative paths. No SDK source, executable/library artifacts, art/media payloads or screenshot PNGs are included. All private originals, including screenshots, remain intact.

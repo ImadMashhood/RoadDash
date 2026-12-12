@@ -1,0 +1,10 @@
+{
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "explicit_cargo_features": "none; actual compiler fingerprint authoritative/default selection",
+  "RUSTFLAGS": null,
+  "CARGO_ENCODED_RUSTFLAGS": null,
+  "configs": [],
+  "source_protocol_sha256": "198ea4cdd9685487bd2384f7cbc9674a8880bf96afd88eec072c54878553b09b",
+  "root_canonical_c801_no_main_edits": true,
+  "scope": "CPU functional qualification, no quiet/performance/configuration parity claim beyond recorded flags/artifacts"
+}

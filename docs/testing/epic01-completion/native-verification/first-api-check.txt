@@ -1,0 +1,126 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0308]: mismatched types
+   --> src/verification/actor_contacts.rs:483:17
+    |
+483 |             let (mut commands, art) = params.get_mut(world);
+    |                 ^^^^^^^^^^^^^^^^^^^   --------------------- this expression has type `Result<(Commands<'_, '_>, Res<'_, Art>), SystemParamValidationError>`
+    |                 |
+    |                 expected `Result<(Commands<'_, '_>, ...), ...>`, found `(_, _)`
+    |
+    = note: expected enum `std::result::Result<(bevy::bevy_ecs::system::Commands<'_, '_>, bevy::bevy_ecs::change_detection::Res<'_, world::Art>), SystemParamValidationError>`
+              found tuple `(_, _)`
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-c7d612d683f03573.long-type-11655906091615930627.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: try wrapping the pattern in `Ok`
+    |
+483 |             let Ok((mut commands, art)) = params.get_mut(world);
+    |                 +++                   +
+
+error[E0308]: mismatched types
+   --> src/verification/actor_contacts.rs:802:9
+    |
+802 |     let (read, ground, removed) = params.get(world);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^   ----------------- this expression has type `Result<(ReadRapierContext<'_, '_>, Query<'_, '_, (), ...>, ...), ...>`
+    |         |
+    |         expected `Result<(..., ..., ...), ...>`, found `(_, _, _)`
+    |
+    = note: expected enum `Result<(ReadRapierContext<'_, '_>, Query<'_, '_, (), ...>, ...), ...>`
+              found tuple `(_, _, _)`
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-c7d612d683f03573.long-type-16639826925331724225.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: try wrapping the pattern in `Ok`
+    |
+802 |     let Ok((read, ground, removed)) = params.get(world);
+    |         +++                       +
+
+error[E0308]: mismatched types
+   --> src/verification/race_health.rs:160:22
+    |
+160 |     super::retry_key(&mut state.get_mut(world), pressed);
+    |     ---------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&mut Commands<'_, '_>`, found `&mut Result<Commands<'_, '_>, ...>`
+    |     |
+    |     arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut bevy::bevy_ecs::system::Commands<'_, '_>`
+               found mutable reference `&mut std::result::Result<bevy::bevy_ecs::system::Commands<'_, '_>, SystemParamValidationError>`
+note: function defined here
+   --> src/verification.rs:419:15
+    |
+419 | pub(crate) fn retry_key(commands: &mut Commands, pressed: bool) {
+    |               ^^^^^^^^^ -----------------------
+
+error[E0599]: no method named `single` found for enum `std::result::Result<T, E>` in the current scope
+   --> src/verification/race_health.rs:331:25
+    |
+331 |         let ctx = param.single().map_err(|_| "physics context missing")?;
+    |                         ^^^^^^ method not found in `Result<ReadRapierContext<'_, '_>, SystemParamValidationError>`
+    |
+note: the method `single` exists on the type `bevy_rapier3d::plugin::ReadRapierContext<'_, '_>`
+   --> vendor/bevy_rapier3d-0.37.0/src/plugin/context/systemparams/rapier_context_systemparam.rs:39:5
+    |
+ 39 |     pub fn single(&self) -> Result<RapierContext<'_>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-c7d612d683f03573.long-type-18323326597656870987.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: use the `?` operator to extract the `bevy_rapier3d::plugin::ReadRapierContext<'_, '_>` value, propagating a `Result::Err` value to the caller
+    |
+331 |         let ctx = param?.single().map_err(|_| "physics context missing")?;
+    |                        +
+
+error[E0308]: mismatched types
+   --> src/verification/actor_contacts.rs:483:17
+    |
+483 |             let (mut commands, art) = params.get_mut(world);
+    |                 ^^^^^^^^^^^^^^^^^^^   --------------------- this expression has type `Result<(Commands<'_, '_>, Res<'_, Art>), SystemParamValidationError>`
+    |                 |
+    |                 expected `Result<(Commands<'_, '_>, ...), ...>`, found `(_, _)`
+    |
+    = note: expected enum `std::result::Result<(bevy::bevy_ecs::system::Commands<'_, '_>, bevy::bevy_ecs::change_detection::Res<'_, world::Art>), SystemParamValidationError>`
+              found tuple `(_, _)`
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-be90402763e83540.long-type-13122237145619008694.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: try wrapping the pattern in `Ok`
+    |
+483 |             let Ok((mut commands, art)) = params.get_mut(world);
+    |                 +++                   +
+
+error[E0308]: mismatched types
+   --> src/verification/actor_contacts.rs:802:9
+    |
+802 |     let (read, ground, removed) = params.get(world);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^   ----------------- this expression has type `Result<(ReadRapierContext<'_, '_>, Query<'_, '_, (), ...>, ...), ...>`
+    |         |
+    |         expected `Result<(..., ..., ...), ...>`, found `(_, _, _)`
+    |
+    = note: expected enum `Result<(ReadRapierContext<'_, '_>, Query<'_, '_, (), ...>, ...), ...>`
+              found tuple `(_, _, _)`
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-be90402763e83540.long-type-18246107560119713872.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: try wrapping the pattern in `Ok`
+    |
+802 |     let Ok((read, ground, removed)) = params.get(world);
+    |         +++                       +
+
+error[E0599]: no method named `single` found for enum `std::result::Result<T, E>` in the current scope
+   --> src/verification/race_health.rs:331:25
+    |
+331 |         let ctx = param.single().map_err(|_| "physics context missing")?;
+    |                         ^^^^^^ method not found in `Result<ReadRapierContext<'_, '_>, SystemParamValidationError>`
+    |
+note: the method `single` exists on the type `bevy_rapier3d::plugin::ReadRapierContext<'_, '_>`
+   --> vendor/bevy_rapier3d-0.37.0/src/plugin/context/systemparams/rapier_context_systemparam.rs:39:5
+    |
+ 39 |     pub fn single(&self) -> Result<RapierContext<'_>> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-be90402763e83540.long-type-16536392467634126014.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+help: use the `?` operator to extract the `bevy_rapier3d::plugin::ReadRapierContext<'_, '_>` value, propagating a `Result::Err` value to the caller
+    |
+331 |         let ctx = param?.single().map_err(|_| "physics context missing")?;
+    |                        +
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `road-dash` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 4 previous errors

@@ -1,0 +1,45 @@
+{
+  "status": "PRIVATE_NON_GPU_HARNESS_ONLY",
+  "command": [
+    "/tmp/epic01-bevy-render-shutdown-private/target/debug/deps/pipeline_lifetime_private_harness-2a7e34bb7d74e30f",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.022393796010874212,
+  "source_sha256_before": "50324b76a1c21a6fe2ca425a4e026c16ad7c74ec4a88ad9b57df596acfc71c19",
+  "source_sha256_after": "50324b76a1c21a6fe2ca425a4e026c16ad7c74ec4a88ad9b57df596acfc71c19",
+  "source_unchanged": true,
+  "source_module": "/tmp/epic01-bevy-render-shutdown-private/bevy_render-0.20.1/src/render_resource/pipeline_cache/creation_lifetime.rs",
+  "test_binary_sha256": "b46fc4e40284cdd718e6b97183df397fbe22cec004e3d0626feceb3232f35039",
+  "compiler_json": "/tmp/epic01-bevy-render-shutdown-private/harness-compiler.jsonl",
+  "compiler_json_sha256": "fa6af2ac8ce5b2c185b108f672b5d5b852d2175f76d5de64ca4cb5678a06e29a",
+  "compiler_exit_code": 0,
+  "compiler_build_finished_success": true,
+  "warnings": [
+    "methods `producer` and `job` are never used",
+    "struct `ProducerLease` is never constructed",
+    "associated function `new` is never used",
+    "field `value` is never read",
+    "method `into_inner` is never used",
+    "struct `TrackedCreation` is never constructed",
+    "associated functions `new` and `with_tracker` are never used",
+    "associated function `new` is never used",
+    "field `value` is never read",
+    "method `into_inner` is never used",
+    "associated function `new` is never used"
+  ],
+  "local_pool": "one-thread bevy_tasks::TaskPoolBuilder, private instance; no global pool shutdown; in-flight fake driver call released via bounded channels, no sleep",
+  "common_main_lock_packages": 57,
+  "exact_bevy_tasks": "0.20.1",
+  "exact_async_executor": "1.14.0",
+  "main_wait_wasm": "unapplied separate proposal guards bounded wait with cfg(not(target_arch=\"wasm32\"))",
+  "limits": [
+    "Seven ownership tests only; full BevyRender integration/renderer/native SIGSEGV remediation not tested.",
+    "No registry/main source edits or GPU/native reproduction.",
+    "Initial successful compiler checkpoint with async-executor1.14.1 preserved but superseded before tests; actual test artifact uses all57dependencies matching root lock.",
+    "The dependency update emitted a yanked-version warning for async-executor1.14.0; this harness deliberately retains the current root lock version without a migration.",
+    "Dead-code warnings are retained from isolated harness production entrypoints not called by this unit-only wrapper."
+  ],
+  "raw_tests_log": "/tmp/epic01-bevy-render-shutdown-private/harness-tests.txt"
+}

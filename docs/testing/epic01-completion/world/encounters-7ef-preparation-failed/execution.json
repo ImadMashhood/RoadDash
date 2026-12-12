@@ -1,0 +1,6 @@
+{
+  "status": "wrapper_failed_before_launch",
+  "error": "attempted to copy a settings file that native14 never created; native14 uses explicit quality env with nonexistent isolated settings path",
+  "native_launched": false,
+  "correction": "same explicit High env and isolated absent settings path as accepted native14; no app/geometry/validator change"
+}

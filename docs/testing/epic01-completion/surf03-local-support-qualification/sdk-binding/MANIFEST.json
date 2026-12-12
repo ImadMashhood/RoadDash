@@ -1,0 +1,95 @@
+{
+  "scope": "SDK binding only; no Ground path proof",
+  "files": [
+    {
+      "path": "ASSESSMENT.md",
+      "bytes": 4511,
+      "sha256": "0c31b09433e178db9c5b141f9eb4d253c961df384e107a43f464a64744d911ee",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/ASSESSMENT.md"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1807,
+      "sha256": "3ffc329e6f558040feeea4803ddd158aad7c32f83e61a3d847d22e08344bbf49",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/RESULT.json"
+    },
+    {
+      "path": "report.json",
+      "bytes": 6057,
+      "sha256": "891b09fbbda14c342ff4c64ae2d3e32a5e258d53abc8f3469263585adf9eefa3",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/report.json"
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "bytes": 4513,
+      "sha256": "a7bdc65c9535127ffd7edd78803334493e7c1467ac50495c3dc279becb67898f",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/DEPENDENCIES.json"
+    },
+    {
+      "path": "COMMAND.json",
+      "bytes": 1019,
+      "sha256": "218164f5ab6dee5fff92b8f35ce1ac7e6ad6877ad8800baa2dad04d9f679800d",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/COMMAND.json"
+    },
+    {
+      "path": "binding.rs",
+      "bytes": 4546,
+      "sha256": "29d4b3cdcdbf0f6b853139876a5bec96c49342c245a3212cbbf4eaa0c8eaba8f",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding.rs"
+    },
+    {
+      "path": "prepare.py",
+      "bytes": 1442,
+      "sha256": "60f9ce78edab2884c1ea70afe6156d2f1d7fccae4c09fa1260e18f4b3fafc3e8",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/prepare.py"
+    },
+    {
+      "path": "test-once.txt",
+      "bytes": 152,
+      "sha256": "e5a4eb7f229c1e27397ecef96eb40d792a9fd1597eeca9684662451e6a0f4f9d",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/test-once.txt"
+    },
+    {
+      "path": "compile-attempt01.txt",
+      "bytes": 19377,
+      "sha256": "ec9858fe61a48d102bc8f206e14ee989d075b90058c78bf1ef176d1aa420c63b",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/compile-attempt01.txt"
+    },
+    {
+      "path": "compile-attempt02.txt",
+      "bytes": 1038,
+      "sha256": "5d889e2dbb8c80213dbf9e19cac083020cbb0e0b334c935507f62decc644d28b",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/compile-attempt02.txt"
+    },
+    {
+      "path": "binding-attempt01.rs",
+      "bytes": 4358,
+      "sha256": "6571d41f95f230ada3486701838328e33666138e4ee0be32b559360ecc248c69",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding-attempt01.rs"
+    },
+    {
+      "path": "binding-attempt02.rs",
+      "bytes": 4374,
+      "sha256": "b587d0038467cdc30afd8aa1b61d777a3478ef540040988557b726c09bd2f285",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/binding-attempt02.rs"
+    },
+    {
+      "path": "compile.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/compile.txt"
+    },
+    {
+      "path": "SOURCE_CONTRACT.json",
+      "bytes": 4121,
+      "sha256": "0381cb1b28678443da72b543aa8f1ac17c84a4c5605385129f9a136d842f5c59",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/SOURCE_CONTRACT.json"
+    },
+    {
+      "path": "VENDOR_CONTRACT_COMPARISON.json",
+      "bytes": 526,
+      "sha256": "9bf7b595dca5bb5e252bebed1b82c97dec8433ad8dc220e1b705e73c8148fcf6",
+      "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-sdk-binding-private/VENDOR_CONTRACT_COMPARISON.json"
+    }
+  ]
+}

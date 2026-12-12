@@ -1,0 +1,17 @@
+{
+  "scope": "Two original old Hills images independently viewed by Root. Strict preflight remains failed; G and Metro unrun; no performance or human review claim.",
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/preflight-01/old3732-hills/screenshots/revision-city-driving.png",
+      "sha256": "496bb01684d257be766076571a3fa98722d2c9916f3e6c214148e0880eaa2c3d",
+      "actually_viewed": true,
+      "observation": "Road markings, sidewalks, repeated detailed facade geometry, lamps and trees are visible. No conspicuous missing-material colour in this selected view. This is an empty scenic camera view, not a rider readability or live-traffic acceptance."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/native-next/preflight-01/old3732-hills/screenshots/revision-bridge-open-sides.png",
+      "sha256": "62c5631f1a8f6d9448f2e4d1e01768a3aef454a273d991fb49b4710f2d2589a5",
+      "actually_viewed": true,
+      "observation": "Road deck, repeated suspension columns/cables, open lateral views and cast shadows are visible. The still does not establish collision, motion, readiness of every asset or matched new-engine parity."
+    }
+  ]
+}

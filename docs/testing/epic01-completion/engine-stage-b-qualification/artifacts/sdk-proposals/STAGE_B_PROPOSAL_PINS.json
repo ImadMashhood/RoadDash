@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-04T11:11:38.564742+00:00",
+  "status": "PROPOSAL_ONLY_NOT_APPLIED",
+  "reason": "StageA retains original highspeed assertion failure and ALL18non-timing rows exactly equal original9a. Independently source-proven old/new angular-limit convention mismatch remains.",
+  "base_profile": "new9a-stage-a-simplex",
+  "base_source_sha256": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "base_binary_sha256": "d21e18330099bd801ddeaa2abd0f3271cd17506a046c1b5a2806d29340939a22",
+  "patch_sha256": "7acb808e60299451602b11a22db238c9efb4b86921711e396968d5135eb13622",
+  "runtime_rapier_files": {
+    "src/dynamics/joint/generic_joint.rs": {
+      "pristine_sha256": "f575e7ae7de97257804519f0e46c933ede1cf3f605085ff23fd84514886295be",
+      "proposed_main_sha256": "dd03e1802cb282260342289ba779fd474792e3c10902cf835e1295139867b926"
+    },
+    "src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs": {
+      "pristine_sha256": "dee52bae526b3211ec5fe89e11e7795ce6a7ab4c56e2c9ab437b3de5da57d1c4",
+      "proposed_main_sha256": "2418bb0bdedfc1433814eeb5b07a99df90af67152ec08f8ee67fdb50c914274c"
+    },
+    "src/dynamics/solver/joint_constraint/joint_constraint_builder.rs": {
+      "pristine_sha256": "5d9a6bdf472458f4315e5d6c099d3a4e6015c08edebfebdaf958b7cca0a22219",
+      "proposed_main_sha256": "cb3f0b52d60c4aa59c19c174791a94dbdbd2086e7298a950efe9dc90c55c9977"
+    },
+    "src/dynamics/solver/joint_constraint/joint_constraint_helper.rs": {
+      "pristine_sha256": "a7ee6680a61bdabaf915b1ae557da190485c7c19ce5de3a6585f8a0033cb22b7",
+      "proposed_main_sha256": "bcd8d4af090af3e43636ab79861dd8de7c88b54cd6c72a1307474616f0acbf6f"
+    }
+  },
+  "anatomy_constructor_only": {
+    "before_sha256": "24030317a5d60965f5ab5c5944123360ee43153870911fddf97f77c3d2a53a05",
+    "proposed_sha256": "ed90ee87b56c8b11e41ad2844e5a03ed9fbb696517d7585f5f61a896d0c55bf2"
+  },
+  "modern_default_and_baseline": "RemainModern; exact ninebaseline non-timing comparison required",
+  "legacy_semantics_restored": [
+    "sine-half bounded coordinate",
+    "matching angular Jacobian",
+    "old uncapped limit bias ONLY explicit Legacy joints; this is disclosed old semantics, not a new tuned numeric parameter"
+  ],
+  "numeric_specs_limits_targets_motors_solver_substeps_shapes_controllers_content_changed": false,
+  "extra_vendor_exports_features_or_other_solver_changes": "None proposed; pristine same-version Rapier0.36.1 plus these4files only",
+  "candidate_or_results": "UNRUN; no automatic bundling of adapter/CCD-buffer/triangle dispatcher"
+}

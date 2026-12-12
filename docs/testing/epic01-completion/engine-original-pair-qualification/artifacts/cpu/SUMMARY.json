@@ -1,0 +1,56 @@
+{
+  "scope": "historical3732/9a sameRust1.97.1 isolatedjobs1 lockedalltargets typecheck ONLY",
+  "attempts": [
+    {
+      "attempt": "001-old3732-instrumented",
+      "label": "old3732",
+      "exit_code": 101,
+      "status": "failed_evidence_retained",
+      "source_unchanged": true,
+      "source_manifest_sha256": "85a2e1ab94d76a76e5b7064b56c50e642d1746583278c510f541dbff5c6a1572",
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "wall_seconds_functional_only": 510.6138438159833,
+      "warnings": 0
+    },
+    {
+      "attempt": "002-old3732-collector-api-fix",
+      "label": "old3732",
+      "exit_code": 0,
+      "status": "passed",
+      "source_unchanged": true,
+      "source_manifest_sha256": "87676dc14355a0331ca9e70053c2383760bdc5d81b46d82cf15ee6559cb832ff",
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "wall_seconds_functional_only": 23.66299517103471,
+      "warnings": 3
+    },
+    {
+      "attempt": "003-old3732-clean-interface",
+      "label": "old3732",
+      "exit_code": 0,
+      "status": "passed",
+      "source_unchanged": true,
+      "source_manifest_sha256": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "wall_seconds_functional_only": 22.60370913601946,
+      "warnings": 0
+    },
+    {
+      "attempt": "004-new9a-instrumented",
+      "label": "new9a",
+      "exit_code": 0,
+      "status": "passed",
+      "source_unchanged": true,
+      "source_manifest_sha256": "ae2f009d6ce2617cbda19f1b3c113cd1f8f1843c434de4bd7bd5881bbe2fff1c",
+      "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "wall_seconds_functional_only": 643.7610873680096,
+      "warnings": 0
+    }
+  ],
+  "final_old_clean_typecheck": true,
+  "final_new_clean_typecheck": true,
+  "original_failure_preserved": true,
+  "SDK_physical_qualification": "UNRUN; no Parry/adapter/chart/CCD repair integrated into new historical profile yet",
+  "headless_lab_or_game_native_runs": 0,
+  "performance_claim": false,
+  "task_closures": []
+}

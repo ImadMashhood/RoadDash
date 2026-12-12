@@ -1,0 +1,37 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/crates/rr_core#0.1.0",
+    "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/crates/rr_core/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "rr_core",
+      "src_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/source/crates/rr_core/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/rr_core-ed1b45d3510e06e4"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/rr_core-ed1b45d3510e06e4",
+    "fresh": false
+  },
+  "copied_binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate03-private/core-contract-test-binary",
+  "sha256": "8081b9c5e0763a8966db1e55a6ec8cf3d6834bf3c08232669a29b47f73f55501",
+  "execution_status": "UNRUN, compiled only"
+}

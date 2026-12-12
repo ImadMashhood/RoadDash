@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "release": {
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/pavement-road-dash",
+      "binary_sha256": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b"
+    },
+    "main_lib_tests": {
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/pavement-main-tests",
+      "binary_sha256": "38f09b4900f26c5d366f1724c6957286ddbfcd7ed2034b20ea54cd39dec0c8c9"
+    }
+  },
+  "source_manifest_sha256": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "source_file_count": 748,
+  "build_git_head_before": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "build_receipt": "readiness-checks-retry/checks.json",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "limits": "Frozen actual main artifacts; required workspace retains enabled#68 failure. Source/config/content selection is the recorded748-file convention, not a formal compiler attestation or a native/hardware/performance pass."
+}

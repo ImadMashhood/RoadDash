@@ -1,0 +1,53 @@
+{
+  "scope": "Root independent raw render-clock/window/quantile review; not CPU span causation, full route, GPU or100FPS",
+  "cases": [
+    {
+      "label": "0-a",
+      "all_raw_render_rows_checked": 1513,
+      "selected_frames": 134,
+      "actual_active_ticks": 602,
+      "frame_tick_clock_checks": "PASS",
+      "p50_ms": 51.3957075,
+      "p95_ms": 195.703777,
+      "all_streaming_and_slow_rows_retained": true
+    },
+    {
+      "label": "1-a",
+      "all_raw_render_rows_checked": 1512,
+      "selected_frames": 229,
+      "actual_active_ticks": 600,
+      "frame_tick_clock_checks": "PASS",
+      "p50_ms": 38.758445,
+      "p95_ms": 70.10406499999999,
+      "all_streaming_and_slow_rows_retained": true
+    },
+    {
+      "label": "1-b",
+      "all_raw_render_rows_checked": 1511,
+      "selected_frames": 224,
+      "actual_active_ticks": 600,
+      "frame_tick_clock_checks": "PASS",
+      "p50_ms": 37.887636,
+      "p95_ms": 80.668002,
+      "all_streaming_and_slow_rows_retained": true
+    },
+    {
+      "label": "0-b",
+      "all_raw_render_rows_checked": 1515,
+      "selected_frames": 146,
+      "actual_active_ticks": 602,
+      "frame_tick_clock_checks": "PASS",
+      "p50_ms": 58.891651499999995,
+      "p95_ms": 142.53929100000002,
+      "all_streaming_and_slow_rows_retained": true
+    }
+  ],
+  "median_of_case_medians_ms": {
+    "0": 55.1436795,
+    "1": 38.323040500000005
+  },
+  "median_of_case_p95_ms": {
+    "0": 169.121534,
+    "1": 75.3860335
+  }
+}

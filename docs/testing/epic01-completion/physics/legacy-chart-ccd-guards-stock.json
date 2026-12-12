@@ -1,0 +1,54 @@
+[
+  {
+    "case": "single_chassis",
+    "energy_ratio": 1.0,
+    "finite": true,
+    "initial_energy_j": 2862.5,
+    "moving_target": false,
+    "pass_energy": true,
+    "pass_sampled_geometry": true,
+    "peak_energy_j": 2862.5,
+    "peak_penetration_m": 0.011675871908664703,
+    "sampled_sweep_penetration_m": 0.011676003225147724,
+    "single_body": true
+  },
+  {
+    "case": "jointed_translation",
+    "energy_ratio": 1.0,
+    "finite": true,
+    "initial_energy_j": 8587.5,
+    "moving_target": false,
+    "pass_energy": true,
+    "pass_sampled_geometry": true,
+    "peak_energy_j": 8587.5,
+    "peak_penetration_m": 0.007967679761350155,
+    "sampled_sweep_penetration_m": 0.007967699319124222,
+    "single_body": false
+  },
+  {
+    "case": "jointed_spin_corner",
+    "energy_ratio": 1.0,
+    "finite": true,
+    "initial_energy_j": 12662.1591796875,
+    "moving_target": false,
+    "pass_energy": true,
+    "pass_sampled_geometry": true,
+    "peak_energy_j": 12662.1591796875,
+    "peak_penetration_m": 0.017810307443141937,
+    "sampled_sweep_penetration_m": 0.017810307443141937,
+    "single_body": false
+  },
+  {
+    "case": "jointed_dynamic_target",
+    "energy_ratio": 1.0,
+    "finite": true,
+    "initial_energy_j": 12662.1591796875,
+    "moving_target": true,
+    "pass_energy": true,
+    "pass_sampled_geometry": true,
+    "peak_energy_j": 12662.1591796875,
+    "peak_penetration_m": 0.018567059189081192,
+    "sampled_sweep_penetration_m": 0.018567059189081192,
+    "single_body": false
+  }
+]

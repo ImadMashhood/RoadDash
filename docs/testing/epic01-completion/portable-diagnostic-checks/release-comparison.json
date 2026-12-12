@@ -1,0 +1,9 @@
+{
+  "source_manifest_sha256": "b0d771ccd7ab6b9806f046fbfffd2d623f0db3bf5d3f71334d8fb05bfcf41407",
+  "source_file_count": 748,
+  "release_binary_sha256": "3a6cf7f86892efc1aa057fb50fa419cbeeedb78785753875460512b10058500c",
+  "prior_observer_binary_sha256": "21e312bc7180e2b7909bb3c69ec1da1b5a503700aaaf7279b8b0ff6e71b70dcf",
+  "test_only_change_release_binary_exactly_equal": false,
+  "change": "three cfg(test) diagnostic paths use OS temp directory",
+  "checks": "portable-diagnostic-checks/checks.json"
+}

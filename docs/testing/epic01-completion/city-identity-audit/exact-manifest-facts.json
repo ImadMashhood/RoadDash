@@ -1,0 +1,175 @@
+{
+  "status": "exact git/JSON facts only; no Rust execution",
+  "historical_ref": "c8d9d688f857689cca7fc4477cd79c47a4087d44",
+  "density_commit": "4c2aa44135cb0d4b1b46488e1727327aee83872b",
+  "historical_reported_count": 28,
+  "historical_count_claim_location": "docs/testing/course-presentation-polish/REPORT.md:19",
+  "all_nonpedestrian_top_level_manifest_values_equal": true,
+  "old_population": 480,
+  "new_population": 480,
+  "added_ids": [],
+  "removed_ids": [],
+  "changed_rows": [
+    {
+      "id": "metro-walker-304",
+      "prior": {
+        "id": "metro-walker-304",
+        "position": [
+          325.0353955060848,
+          7557.696153245
+        ],
+        "heading": -0.5652045359369001,
+        "extent": 9.0,
+        "route": 0,
+        "station": 11128
+      },
+      "current": {
+        "id": "metro-walker-304",
+        "position": [
+          325.0353955060848,
+          7557.696153245
+        ],
+        "heading": -0.5652045359369001,
+        "extent": 9.0,
+        "route": 0,
+        "station": 11128,
+        "crossing_end": [
+          337.53368575661693,
+          7565.62286383726
+        ]
+      },
+      "changed_fields": [
+        "crossing_end"
+      ]
+    },
+    {
+      "id": "metro-walker-305",
+      "prior": {
+        "id": "metro-walker-305",
+        "position": [
+          70.89246218602771,
+          8002.912585058547
+        ],
+        "heading": -0.39868934943622863,
+        "extent": 9.0,
+        "route": 0,
+        "station": 11640
+      },
+      "current": {
+        "id": "metro-walker-305",
+        "position": [
+          70.89246218602771,
+          8002.912585058547
+        ],
+        "heading": -0.39868934943622863,
+        "extent": 9.0,
+        "route": 0,
+        "station": 11640,
+        "crossing_end": [
+          84.53170697908094,
+          8008.658105180796
+        ]
+      },
+      "changed_fields": [
+        "crossing_end"
+      ]
+    },
+    {
+      "id": "metro-walker-349",
+      "prior": {
+        "id": "metro-walker-349",
+        "position": [
+          231.7265719343112,
+          3302.475348802218
+        ],
+        "heading": 0.22231313380117293,
+        "extent": 6.0,
+        "route": 0,
+        "station": 6680
+      },
+      "current": {
+        "id": "metro-walker-349",
+        "position": [
+          231.7265719343112,
+          3302.475348802218
+        ],
+        "heading": 0.22231313380117293,
+        "extent": 6.0,
+        "route": 0,
+        "station": 6680,
+        "crossing_end": [
+          220.04168798647464,
+          3321.5855163694628
+        ]
+      },
+      "changed_fields": [
+        "crossing_end"
+      ]
+    },
+    {
+      "id": "metro-walker-365",
+      "prior": {
+        "id": "metro-walker-365",
+        "position": [
+          186.1838306356766,
+          2826.967024515074
+        ],
+        "heading": -0.13353852109849781,
+        "extent": 6.0,
+        "route": 0,
+        "station": 6200
+      },
+      "current": {
+        "id": "metro-walker-365",
+        "position": [
+          186.1838306356766,
+          2826.967024515074
+        ],
+        "heading": -0.13353852109849781,
+        "extent": 6.0,
+        "route": 0,
+        "station": 6200,
+        "crossing_end": [
+          200.8520658477882,
+          2828.9375259137464
+        ]
+      },
+      "changed_fields": [
+        "crossing_end"
+      ]
+    },
+    {
+      "id": "metro-walker-366",
+      "prior": {
+        "id": "metro-walker-366",
+        "position": [
+          220.04168798647464,
+          3321.5855163694628
+        ],
+        "heading": 0.23079509934648498,
+        "extent": 4.0,
+        "route": 0,
+        "station": 6696,
+        "crossing_end": [
+          231.7265719343112,
+          3302.475348802218
+        ]
+      },
+      "current": {
+        "id": "metro-walker-366",
+        "position": [
+          220.04168798647464,
+          3321.5855163694628
+        ],
+        "heading": 0.23079509934648498,
+        "extent": 4.0,
+        "route": 0,
+        "station": 6696
+      },
+      "changed_fields": [
+        "crossing_end"
+      ]
+    }
+  ],
+  "traffic_paths_exact_json_equal": true
+}

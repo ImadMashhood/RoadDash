@@ -1,0 +1,55 @@
+warning: missing documentation for a function
+   --> vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs:827:1
+    |
+827 | pub fn private_buffer_certificate_coverage() -> [u64; 6] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> vendor/rapier3d-0.36.1/src/lib.rs:15:9
+    |
+ 15 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: `rapier3d` (lib) generated 1 warning
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0277]: no implementation for `bool |= ShapeIntersection`
+    --> src/verification/animal_contacts.rs:1540:27
+     |
+1540 |                   union_hit |= bevy_rapier3d::parry::query::intersection_test(
+     |  _________________---------_^^_-
+     | |                           |
+     | |                           no implementation for `bool |= ShapeIntersection`
+1541 | |                     &source_pose,
+1542 | |                     shape.raw.as_ref(),
+1543 | |                     &point_pose,
+...    |
+1546 | |                 .unwrap();
+     | |_________________________-
+     |
+     = help: the trait `BitOrAssign<ShapeIntersection>` is not implemented for `bool`
+help: `bool` implements trait `BitOrAssign<Rhs>`
+    --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/internal_macros.rs:61:8
+     |
+     = note: `BitOrAssign<&bool>`
+    --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs:821:8
+     |
+     = note: `BitOrAssign`
+    ::: /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs:832:0
+     |
+     = note: in this macro invocation
+     = note: this error originates in the macro `forward_ref_op_assign` which comes from the expansion of the macro `bitor_assign_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+    --> src/verification/animal_contacts.rs:1574:36
+     |
+1574 |             assert_eq!(actual_hit, union_hit, "flattened probe {point:?}");
+     |                                    ^^^^^^^^^ expected `ShapeIntersection`, found `bool`
+     |
+help: call `Into::into` on this expression to convert `bool` into `ShapeIntersection`
+     |
+1574 |             assert_eq!(actual_hit, union_hit.into(), "flattened probe {point:?}");
+     |                                             +++++++
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `road-dash` (lib test) due to 2 previous errors

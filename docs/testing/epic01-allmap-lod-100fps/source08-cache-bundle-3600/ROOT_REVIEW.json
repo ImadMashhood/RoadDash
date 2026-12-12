@@ -1,0 +1,11 @@
+{
+  "scope": "Root independent listed-state comparison and current source fence; not full solver/RNG replay, CPU/FPS or menu qualification",
+  "compared_ticks": 3600,
+  "first_tick": 1981,
+  "last_tick": 5580,
+  "indexed_records_equal": true,
+  "coverage_exclusions_equal": true,
+  "complete_no_gaps_duplicates_missing_nonfinite": true,
+  "current_source_files_identical": 1224,
+  "source_manifest_sha256": "1246003440f261e38c3895a00979ba51973cee4974800777f10e96914d074f0a"
+}

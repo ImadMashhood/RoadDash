@@ -1,0 +1,22 @@
+{
+  "status": "ISOLATED ONLY: captured ankle UNKNOWN; retain Modern hit; no integration",
+  "tests_prepared_original": 4,
+  "tests_run_final": 5,
+  "tests_passed_final": 5,
+  "captured_ankle_certificate": null,
+  "source_sha256": "48f7fb1aa0d574359e03bcd80314df74ce2d4ec91835f847c13c2ec265da45d9",
+  "binary_sha256": "868c992ca96eed5be783e8354c70327cf86de9a105b118a062d9560aaa868191",
+  "files": {
+    "PROOF.md": "59cb3f7fd60c399be3690a8cee5a0938fe03b81ceaed1be1a374d62e984e7e70",
+    "captured-inputs.json": "a43c857239b2596772a3fae6c164638cf9403493277bc9d794dee8c9e572f975",
+    "compiler.txt": "a3b53485975b93fff5da6831595be4485a071c19c2205d799f25a03de6a4475c",
+    "compiler-edition2024.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler-captured.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests.txt": "6ea4d74c46170a2567d149e2d63f6b3b706635dda69f61f8d1022744deed2233",
+    "tests-captured.txt": "f0b17111a66c1de579e15106fc6910cd3f8e8708dd52d0df3d3f7948d9eeae39",
+    "rustc-default-cfg.txt": "de83cfea3c26b77e5109d1fbb7cb65187d45b7020ff6a2de1456242eadea656a",
+    "compiler-configuration.json": "0f84d7eca0bbfb8843dec7e10ebd414a55dc9c25abc7aee51903dbd9b497f246"
+  },
+  "production_changes": false,
+  "limits": "No property sweep/performance/backend/physical gates; manual isolated capability assertion is not backend proof; no parameter changes after Unknown."
+}

@@ -1,0 +1,7 @@
+
+running 1 test
+test world_gen::hills::mounted::parallel_tests::eleven_actor_ecs_matches_serial_across_inactive_pause_online_restart_and_fault_latch ... PARALLEL_ECS {"actor_count":11,"global_pool_initialized":false,"limb_count":88,"pool_modes":["None","0","1","4"],"serial_reference":"capturedSource06update","state_comparisons":80}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 847 filtered out; finished in 9.21s
+

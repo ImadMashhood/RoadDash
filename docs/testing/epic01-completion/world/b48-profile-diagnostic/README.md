@@ -1,0 +1,3 @@
+# Diagnostic full world observer
+
+Frozenb48 full25-stage plan remainsFAILED: city-prefix-650 became unready through capture, and mount5 was physically knocked down before its required full active cycle. All40producedPNGs decode; this does not make their readiness/coverage assertions pass. No repeat or assertion change follows. The diagnostic sampler planned to attach only after30captures and>100ms fixed gameplay; target exited before that trigger, so it never attached. Concurrent Cargo/full tests prevent treating this as a matched performance comparison. Earlier1f80 failures remain unchanged. See diagnostic-summary.json for observed values/raw hashes and original report for scoped stage outcomes.

@@ -1,0 +1,175 @@
+{
+  "recorded_utc": "2026-12-04T11:44:43.802681+00:00",
+  "git_head": "8512ca2244d57617b7a69a697a3ace4701962401",
+  "scope": "Existing project notes/recorded measurements/pinned local source. No reference code/media or proprietary data copied. Current full12 work not asserted passed.",
+  "files": {
+    "README.md": {
+      "bytes": 349350,
+      "sha256": "9cf0315d676f45b6a08e613a89585d1b9161ab2598e604080c68b574c9c7df75"
+    },
+    "docs/roadmap/EXECUTION_V2.md": {
+      "bytes": 23596,
+      "sha256": "b0c258d453bb997e9c461a68ce4084c68536a2d79c57b4a8d516e2452d000303"
+    },
+    "docs/DECISIONS.md": {
+      "bytes": 478606,
+      "sha256": "8541fb9274b99436e49659378244677d088ba439fafced59d80548d911817383"
+    },
+    "docs/research/OBSERVATIONS.csv": {
+      "bytes": 14488,
+      "sha256": "1cf6e14b3fef1f1f37504f3e034ee37437144d87832d7427c969cb79146bc9e8"
+    },
+    "docs/research/ROAD_RASH_HANDLING.md": {
+      "bytes": 7222,
+      "sha256": "0baa990c5eeb4d24721a91a52f163385209e5f409acb6d600e737a77e3bc0e15"
+    },
+    "docs/research/ORIGINAL_CRASH_CALCULATIONS.md": {
+      "bytes": 12674,
+      "sha256": "5f27f743fa128e70f632710249d7a7a209b7333093dc19777948ac504cef6a5a"
+    },
+    "docs/research/crash-behavior/README.md": {
+      "bytes": 12407,
+      "sha256": "da0aaf2d5e6f94d933beb82cdafbea17c62ecee9b7e752b2d46fc22cc0cc9972"
+    },
+    "docs/research/crash-behavior/sources.json": {
+      "bytes": 4650,
+      "sha256": "75aa54b9ae94307751702105937b5bdded387f85a8f2bbb72b9b220a4cce22a1"
+    },
+    "docs/research/crash-behavior/verification.json": {
+      "bytes": 886,
+      "sha256": "08683c6bf838a437d90117e5e5263a59983a791d24ac74f132fc81be740a90b9"
+    },
+    "docs/testing/HANDLING_CORRECTION.md": {
+      "bytes": 7351,
+      "sha256": "2d97ac3a71fdcec4af948c1ddb71743b93fd5ed88ebaed2efd83f94ab909cbdd"
+    },
+    "docs/testing/handling-correction/local-checks.txt": {
+      "bytes": 13413,
+      "sha256": "cbaa0591a384e86db5cd00e77c0d69a4dba28e5a2e0c06e8ae25bd962826a4df"
+    },
+    "docs/testing/ORIGINAL_CRASHES.md": {
+      "bytes": 4829,
+      "sha256": "dda3507882786d282a5ea3e48b0625e828ac9cac7dc5e11918f056781d884fe9"
+    },
+    "docs/testing/original-crashes/calculations.json": {
+      "bytes": 5801,
+      "sha256": "ce21261e2019b48378afed224bae16820c48de438663a13fd8a1432ef9811f41"
+    },
+    "docs/testing/original-crashes/retail-verification.json": {
+      "bytes": 214,
+      "sha256": "e0368f45a5eb7ddeb3fb153804ffc9e291a7ea2c3fa3077cf91ee7b9b5a693e5"
+    },
+    "docs/testing/part01-runtime/README.md": {
+      "bytes": 11555,
+      "sha256": "1b13a83b9ff82a59f9cdeaac2398c9edb83ccd6a64ca056ba7cf8057cd046e0b"
+    },
+    "docs/testing/part01-runtime/solid-car-trajectories.txt": {
+      "bytes": 3455,
+      "sha256": "047c04016adbeb04d572521a178b6c65b426cd9efd10425a5523117371b9fb26"
+    },
+    "docs/testing/crash-comparison/method-b/README.md": {
+      "bytes": 7604,
+      "sha256": "6b9c1230fe788f9bdf4dfebbb02245b6e6594b6eba815090f3af7300a20d6882"
+    },
+    "docs/testing/crash-comparison/method-b/verification.json": {
+      "bytes": 510,
+      "sha256": "a29f47256cd9b5374731c52328c8f2a292aa4b0deddbe30de05f6090bb6239d7"
+    },
+    "docs/testing/crash-comparison/method-b/paired-lab.json": {
+      "bytes": 15366,
+      "sha256": "3176c22ef168283af89e407cbd8afec307f9fb92168c94c9066d104f5e039339"
+    },
+    "docs/testing/recovery-polish/ragdoll-lab.json": {
+      "bytes": 15395,
+      "sha256": "27eb7e8306a47bcf4d408c2285581d90cd498739965d634f5cff1ee9a135326e"
+    },
+    "docs/testing/epic01-completion/REFERENCE_CALIBRATION.md": {
+      "bytes": 7137,
+      "sha256": "886c3030322750414b9b5297b934a7b2e4a2e24ad9167dfaf023209f0f75ce8e"
+    },
+    "docs/testing/epic01-completion/reference-calibration-oracle.json": {
+      "bytes": 621,
+      "sha256": "541f506b3813a2c2670c8e642abc6c69d1f7bda2b079b3b230287f55c62d8514"
+    },
+    "docs/testing/epic01-completion/completion-corrections-attempt09-phase1/checks.json": {
+      "bytes": 158459,
+      "sha256": "fbb09dce81a0d5e04184c826b5b77282c9bf3e4644daf53f2b7687a72d655160"
+    },
+    "docs/testing/epic01-completion/completion-corrections-attempt09-phase1/workspace.txt": {
+      "bytes": 114324,
+      "sha256": "d7f7e245949663352b93331271407213e6dee326b914bf7b686663eb39602831"
+    },
+    "docs/testing/epic01-completion/completion-corrections-attempt09-phase2/checks.json": {
+      "bytes": 160642,
+      "sha256": "f9e99c8c549956ad0a79e72fd765aec0f2f255a346503e5fef51f0cb8dddd1c7"
+    },
+    "docs/testing/epic01-completion/completion-corrections-fixed-opening-frozen-binary.json": {
+      "bytes": 1670,
+      "sha256": "126a861811397899ee407895cb79fd77c56e4536b0ef280305b472ede7224569"
+    },
+    "src/original_crash.rs": {
+      "bytes": 8359,
+      "sha256": "713a35511d1b7f527dcd64cb8f7a412d710ae7b92da7f0db4ecd504ae0f3bea5"
+    },
+    "crates/rr_core/src/original_crash.rs": {
+      "bytes": 13681,
+      "sha256": "dfcd8151aac0d30dec3f9af8ca184b0f7e0c0229a07ad6a79a61ab4ba3b20e84"
+    },
+    "crates/rr_core/src/reference_calibration.rs": {
+      "bytes": 9981,
+      "sha256": "3504825ff95318b37e451db3c724b3e238f57c35b6762e7c438b5f7b885d7256"
+    },
+    "src/collision_tests.rs": {
+      "bytes": 48193,
+      "sha256": "7932c0c3aed242073265764ee208f9b6ff55ea223c7f3cd835539089c1ec5d76"
+    },
+    "src/biomechanics/tests.rs": {
+      "bytes": 51788,
+      "sha256": "f8aa4b79a21502ec866975ba5a0e5ae1739e541f2d4b6168f8f4d5004a279039"
+    },
+    "src/biomechanics/velocity.rs": {
+      "bytes": 27724,
+      "sha256": "5934e4066556bfaf7d1997cdaa95ba0dfdd8cdc936fa8158462111425968b35e"
+    },
+    "Cargo.toml": {
+      "bytes": 2537,
+      "sha256": "7e6bfb09f635c5b98978bfb8c2740ec46724cd22d3d68522983f588f60eae64f"
+    },
+    "Cargo.lock": {
+      "bytes": 154588,
+      "sha256": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+    },
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": {
+      "bytes": 41230,
+      "sha256": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f"
+    },
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": {
+      "bytes": 88439,
+      "sha256": "b6a88a2bcd8581cc510035821cf86c645d4690d4d755515e748bccb9fc518f48"
+    },
+    "docs/testing/epic01-completion/PHYSICS.md": {
+      "bytes": 66236,
+      "sha256": "c0ac76647babe7f19073dd187958f10997ffad0718b54a750f9be9e2fe8605d9"
+    },
+    "docs/testing/recovery-polish/README.md": {
+      "bytes": 8333,
+      "sha256": "eee1eeeb9b30c5a26549ecd510bc9d0cf6912d9ed3da9e505b5ec7d9e047d509"
+    },
+    "docs/testing/crash-comparison/COMMON.md": {
+      "bytes": 973,
+      "sha256": "0c0e7d545f3187f14ad090bb0848d2a4fca208255d12132e588388612bfb0468"
+    },
+    "docs/research/RAGDOLL_BIOMECHANICS.md": {
+      "bytes": 5437,
+      "sha256": "5620584498faf27abcc77fd8799996e43c87643fe543152fcd55e412eaf2dcb7"
+    },
+    "src/models/tests.rs": {
+      "bytes": 36446,
+      "sha256": "aade176c69c6c05b37fa7686e45273ffa485500a4eecf7e94e3c32fe04309aff"
+    },
+    "src/biomechanics/lab.rs": {
+      "bytes": 20000,
+      "sha256": "d4ae0836bf349b01fc831bbb797005ea8cb40dbf23330866b17ba241490a19f0"
+    }
+  }
+}

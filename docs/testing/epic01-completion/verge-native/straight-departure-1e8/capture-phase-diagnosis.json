@@ -1,0 +1,69 @@
+{
+  "raw_report": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1e8ccd3b/output/testing/epic01-completion/verge-straight-departure-default/screenshots/verge-escape.json",
+  "report_sha256": "9fcaf5132f581cc041670203464d2c878a44d33fad9647710493c9130fd2037a",
+  "frozen_source": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1e8ccd3b/src/verge_acceptance.rs",
+  "frozen_source_sha256": "1b365c33f0ddf393cca828e6034fa51e8f5884e911fab763a514e9a185cacaf6",
+  "capture_rows": [
+    {
+      "capture_request": "bounded-final-progress",
+      "final_propagated_camera": {
+        "position": [
+          -363.60101318359375,
+          12.569931983947754,
+          727.0328369140625
+        ],
+        "rotation_xyzw": [
+          -0.08736754208803177,
+          0.851184606552124,
+          0.15014766156673431,
+          0.4952850341796875
+        ],
+        "scale": [
+          1.0000001192092896,
+          1.0,
+          1.0000001192092896
+        ]
+      },
+      "global_loaded_ready": true,
+      "requested_phase_matches": false,
+      "rider_pose": {
+        "position": [
+          -382.72772216796875,
+          2.490654230117798,
+          735.140625
+        ],
+        "rotation_xyzw": [
+          0.0033015732187777758,
+          -0.2729141116142273,
+          -0.00021290703443810344,
+          0.962032675743103
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "target": 4294951942,
+      "target_visible": true,
+      "tick": 2535,
+      "window": 4294967223
+    },
+    {
+      "ack_tick": 2537,
+      "file": "screenshots/verge-bounded-final-progress.png",
+      "height": 900,
+      "label": "bounded-final-progress",
+      "ready_through_ack": false,
+      "request_tick": 2535,
+      "valid": false,
+      "width": 1440
+    }
+  ],
+  "actual_errors": [
+    "bounded physical paved progress or sustained support not attained",
+    "bounded-final-progress capture lost readiness/dimensions"
+  ],
+  "conclusion": "request phase predicate false initializes pending_ready false; enough to explain generic readiness/dimensions error. No captured typed root/instance/window loss evidence; do not attribute actorLOD.",
+  "limits": "Loaded/visible true atrequest; ackdimensions1440x900. Flag conflatesphase/readiness so no proof loadedstayedreadythroughack either. No source/runtime changes."
+}

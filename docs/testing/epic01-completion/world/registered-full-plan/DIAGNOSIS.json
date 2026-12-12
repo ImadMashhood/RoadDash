@@ -1,0 +1,600 @@
+{
+  "scope": "read-only retained full-plan diagnosis; no retry or modified gates",
+  "errors": [
+    "mount-5-route0-6060 full active visible cycle not observed",
+    "mount-7-route0-7740 stage completion watchdog"
+  ],
+  "png_count": 39,
+  "acknowledgements": 39,
+  "all_acknowledgements_ready": true,
+  "stages": [
+    {
+      "mounted_index": 5,
+      "rows": 1500,
+      "gapfree_ticks": true,
+      "active_rows": 604,
+      "first": {
+        "across_m": 13.999953269958496,
+        "active": true,
+        "elapsed": 41.1162109375,
+        "mounted_index": 5,
+        "position": [
+          -542.8470458984375,
+          69.81702423095703,
+          4934.81494140625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7450712323188782,
+          0.0,
+          -0.6669849157333374
+        ],
+        "stage": 17,
+        "tick": 2587
+      },
+      "last": {
+        "across_m": -9.476458549499512,
+        "active": false,
+        "elapsed": 66.09963989257812,
+        "mounted_index": 5,
+        "position": [
+          -569.1387329101562,
+          70.33802795410156,
+          4958.8935546875
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7450712323188782,
+          0.0,
+          -0.6669849157333374
+        ],
+        "stage": 17,
+        "tick": 4086
+      },
+      "activity_transitions": [
+        {
+          "across_m": 13.999953269958496,
+          "active": true,
+          "elapsed": 41.1162109375,
+          "mounted_index": 5,
+          "position": [
+            -542.8470458984375,
+            69.81702423095703,
+            4934.81494140625
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.7450712323188782,
+            0.0,
+            -0.6669849157333374
+          ],
+          "stage": 17,
+          "tick": 2587
+        },
+        {
+          "across_m": -4.353262901306152,
+          "active": false,
+          "elapsed": 51.18272399902344,
+          "mounted_index": 5,
+          "position": [
+            -561.08837890625,
+            69.99500274658203,
+            4932.79150390625
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.7450712323188782,
+            0.0,
+            -0.6669849157333374
+          ],
+          "stage": 17,
+          "tick": 3191
+        }
+      ],
+      "captures": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/17-mount-5-route0-6060-00.png",
+          "request_tick": 2587,
+          "request_elapsed": 41.1162109375,
+          "stage_age_ticks": 1,
+          "ack_tick": 2589,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/17-mount-5-route0-6060-01.png",
+          "request_tick": 2961,
+          "request_elapsed": 47.349449157714844,
+          "stage_age_ticks": 375,
+          "ack_tick": 2963,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/17-mount-5-route0-6060-02.png",
+          "request_tick": 4272,
+          "request_elapsed": 69.20030212402344,
+          "stage_age_ticks": 1686,
+          "ack_tick": 4274,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/17-mount-5-route0-6060-03.png",
+          "request_tick": 4274,
+          "request_elapsed": 69.233642578125,
+          "stage_age_ticks": 1688,
+          "ack_tick": 4276,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/17-mount-5-route0-6060-04.png",
+          "request_tick": 4276,
+          "request_elapsed": 69.26698303222656,
+          "stage_age_ticks": 1690,
+          "ack_tick": 4278,
+          "ready_through_ack": true
+        }
+      ]
+    },
+    {
+      "mounted_index": 6,
+      "rows": 1500,
+      "gapfree_ticks": true,
+      "active_rows": 1500,
+      "first": {
+        "across_m": -14.00001335144043,
+        "active": true,
+        "elapsed": 69.53370666503906,
+        "mounted_index": 6,
+        "position": [
+          -489.9654235839844,
+          69.81702423095703,
+          5691.75390625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.667592465877533,
+          0.0,
+          0.7445269227027893
+        ],
+        "stage": 18,
+        "tick": 4292
+      },
+      "last": {
+        "across_m": -14.00001335144043,
+        "active": true,
+        "elapsed": 94.52237701416016,
+        "mounted_index": 6,
+        "position": [
+          -489.9654235839844,
+          69.81702423095703,
+          5691.75390625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.667592465877533,
+          0.0,
+          0.7445269227027893
+        ],
+        "stage": 18,
+        "tick": 5791
+      },
+      "activity_transitions": [
+        {
+          "across_m": -14.00001335144043,
+          "active": true,
+          "elapsed": 69.53370666503906,
+          "mounted_index": 6,
+          "position": [
+            -489.9654235839844,
+            69.81702423095703,
+            5691.75390625
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.667592465877533,
+            0.0,
+            0.7445269227027893
+          ],
+          "stage": 18,
+          "tick": 4292
+        }
+      ],
+      "captures": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/18-mount-6-route1-6820-00.png",
+          "request_tick": 4292,
+          "request_elapsed": 69.53370666503906,
+          "stage_age_ticks": 1,
+          "ack_tick": 4294,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/18-mount-6-route1-6820-01.png",
+          "request_tick": 4666,
+          "request_elapsed": 75.76837158203125,
+          "stage_age_ticks": 375,
+          "ack_tick": 4668,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/18-mount-6-route1-6820-02.png",
+          "request_tick": 5041,
+          "request_elapsed": 82.01970672607422,
+          "stage_age_ticks": 750,
+          "ack_tick": 5043,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/18-mount-6-route1-6820-03.png",
+          "request_tick": 5416,
+          "request_elapsed": 88.27104187011719,
+          "stage_age_ticks": 1125,
+          "ack_tick": 5418,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/18-mount-6-route1-6820-04.png",
+          "request_tick": 5791,
+          "request_elapsed": 94.52237701416016,
+          "stage_age_ticks": 1500,
+          "ack_tick": 5793,
+          "ready_through_ack": true
+        }
+      ]
+    },
+    {
+      "mounted_index": 7,
+      "rows": 1403,
+      "gapfree_ticks": true,
+      "active_rows": 1403,
+      "first": {
+        "across_m": -4.732211589813232,
+        "active": true,
+        "elapsed": 95.33921813964844,
+        "mounted_index": 7,
+        "position": [
+          -499.6012878417969,
+          69.99500274658203,
+          6613.6875
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7390709519386292,
+          0.0,
+          0.6736277341842651
+        ],
+        "stage": 19,
+        "tick": 5840
+      },
+      "last": {
+        "across_m": -12.027207374572754,
+        "active": true,
+        "elapsed": 118.71087646484375,
+        "mounted_index": 7,
+        "position": [
+          -506.86505126953125,
+          69.8380126953125,
+          6614.36181640625
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.7390709519386292,
+          0.0,
+          0.6736277341842651
+        ],
+        "stage": 19,
+        "tick": 7242
+      },
+      "activity_transitions": [
+        {
+          "across_m": -4.732211589813232,
+          "active": true,
+          "elapsed": 95.33921813964844,
+          "mounted_index": 7,
+          "position": [
+            -499.6012878417969,
+            69.99500274658203,
+            6613.6875
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.7390709519386292,
+            0.0,
+            0.6736277341842651
+          ],
+          "stage": 19,
+          "tick": 5840
+        }
+      ],
+      "captures": [
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/19-mount-7-route0-7740-00.png",
+          "request_tick": 5840,
+          "request_elapsed": 95.33921813964844,
+          "stage_age_ticks": 1,
+          "ack_tick": 5842,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/19-mount-7-route0-7740-01.png",
+          "request_tick": 6214,
+          "request_elapsed": 101.57388305664062,
+          "stage_age_ticks": 375,
+          "ack_tick": 6216,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/19-mount-7-route0-7740-02.png",
+          "request_tick": 6590,
+          "request_elapsed": 107.84188842773438,
+          "stage_age_ticks": 751,
+          "ack_tick": 6592,
+          "ready_through_ack": true
+        },
+        {
+          "file": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-world-registered-full-plan/captures/19-mount-7-route0-7740-03.png",
+          "request_tick": 6964,
+          "request_elapsed": 114.07655334472656,
+          "stage_age_ticks": 1125,
+          "ack_tick": 6966,
+          "ready_through_ack": true
+        }
+      ]
+    }
+  ],
+  "mount5_census_transition_window": [
+    {
+      "tick": 3180,
+      "elapsed": 50.999393463134766,
+      "npc_active": true,
+      "ragdoll_parts": 0,
+      "body_disabled": false,
+      "collider_disabled": false
+    },
+    {
+      "tick": 3240,
+      "elapsed": 51.9993782043457,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3300,
+      "elapsed": 52.99936294555664,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3360,
+      "elapsed": 53.99934768676758,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3420,
+      "elapsed": 54.999332427978516,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3480,
+      "elapsed": 55.99931716918945,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3540,
+      "elapsed": 56.99930191040039,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3600,
+      "elapsed": 57.99928665161133,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3660,
+      "elapsed": 58.999271392822266,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3720,
+      "elapsed": 59.9992561340332,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3780,
+      "elapsed": 60.99924087524414,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3840,
+      "elapsed": 61.99922561645508,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3900,
+      "elapsed": 62.999210357666016,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 3960,
+      "elapsed": 63.99919509887695,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4020,
+      "elapsed": 64.99940490722656,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4080,
+      "elapsed": 65.99961853027344,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4140,
+      "elapsed": 66.99983215332031,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4200,
+      "elapsed": 68.00004577636719,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4260,
+      "elapsed": 69.00025939941406,
+      "npc_active": false,
+      "ragdoll_parts": 10,
+      "body_disabled": true,
+      "collider_disabled": true
+    },
+    {
+      "tick": 4320,
+      "elapsed": 70.00047302246094,
+      "npc_active": true,
+      "ragdoll_parts": 0,
+      "body_disabled": false,
+      "collider_disabled": false
+    }
+  ],
+  "timing_samples": [
+    {
+      "race_elapsed_s": 115.61021423339844,
+      "frames": 49,
+      "fixed_steps": 49,
+      "window_wall_ms_per_frame": 20.84666755102041,
+      "main_world_ms_per_frame": 19.981224060058594,
+      "fixed_gameplay_ms_per_frame": 7.368951320648193,
+      "physics_ms_per_frame": 5.3639936447143555,
+      "dynamic_bodies": 31,
+      "entities": 45781,
+      "loading_queues": {
+        "materials": {
+          "done": 2219,
+          "jobs": 0,
+          "pending": 0
+        },
+        "tangents": {
+          "done": 825,
+          "jobs": 0,
+          "pending": 0
+        }
+      }
+    },
+    {
+      "race_elapsed_s": 116.6270980834961,
+      "frames": 2,
+      "fixed_steps": 2,
+      "window_wall_ms_per_frame": 604.3582515,
+      "main_world_ms_per_frame": 603.4700927734375,
+      "fixed_gameplay_ms_per_frame": 589.7568969726562,
+      "physics_ms_per_frame": 6.197935104370117,
+      "dynamic_bodies": 63,
+      "entities": 45991,
+      "loading_queues": {
+        "materials": {
+          "done": 2219,
+          "jobs": 0,
+          "pending": 0
+        },
+        "tangents": {
+          "done": 825,
+          "jobs": 0,
+          "pending": 0
+        }
+      }
+    },
+    {
+      "race_elapsed_s": 117.5106201171875,
+      "frames": 2,
+      "fixed_steps": 2,
+      "window_wall_ms_per_frame": 610.2573825,
+      "main_world_ms_per_frame": 609.408203125,
+      "fixed_gameplay_ms_per_frame": 596.3005981445312,
+      "physics_ms_per_frame": 5.652249336242676,
+      "dynamic_bodies": 47,
+      "entities": 45967,
+      "loading_queues": {
+        "materials": {
+          "done": 2219,
+          "jobs": 0,
+          "pending": 0
+        },
+        "tangents": {
+          "done": 825,
+          "jobs": 0,
+          "pending": 0
+        }
+      }
+    },
+    {
+      "race_elapsed_s": 118.71087646484375,
+      "frames": 2,
+      "fixed_steps": 2,
+      "window_wall_ms_per_frame": 636.6834985,
+      "main_world_ms_per_frame": 635.8714599609375,
+      "fixed_gameplay_ms_per_frame": 622.1163330078125,
+      "physics_ms_per_frame": 6.898159503936768,
+      "dynamic_bodies": 63,
+      "entities": 46157,
+      "loading_queues": {
+        "materials": {
+          "done": 2219,
+          "jobs": 0,
+          "pending": 0
+        },
+        "tangents": {
+          "done": 825,
+          "jobs": 0,
+          "pending": 0
+        }
+      }
+    }
+  ]
+}

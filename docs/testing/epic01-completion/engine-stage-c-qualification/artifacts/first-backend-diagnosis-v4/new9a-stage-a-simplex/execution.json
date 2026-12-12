@@ -1,0 +1,112 @@
+{
+  "label": "new9a-stage-a-simplex",
+  "scope": "external-only first completed backend phase snapshots; no physics writes; peak equivalence mustbechecked",
+  "source_sha256": "5beeb7ae0c0241e71611703d30f9c147b90db2a53fe34e5707fa42927308c825",
+  "original_source_manifest_sha256": "22559c60aac3f16cd3cc8b8c092803c3a4c1d5f98b1ada49f6c424b9a1f55e07",
+  "rlib_selection": {
+    "road_dash": {
+      "rule": "newest Cargo ordinary-library fingerprint marker, excluding test-lib markers; never selected by runtime result",
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/.fingerprint/road-dash-3a3444de2b1e0cad/lib-road_dash",
+      "marker_mtime_ns": 1796382275605799200,
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libroad_dash-3a3444de2b1e0cad.rlib",
+      "all_candidate_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libroad_dash-fdc8b821bb5d5540.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libroad_dash-3a3444de2b1e0cad.rlib"
+      ]
+    },
+    "bevy": {
+      "rule": "newest Cargo ordinary-library fingerprint marker, excluding test-lib markers; never selected by runtime result",
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/.fingerprint/bevy-19a6c938eed92f98/lib-bevy",
+      "marker_mtime_ns": 1796379857056108856,
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "all_candidate_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy-19a6c938eed92f98.rlib"
+      ]
+    },
+    "bevy_rapier3d": {
+      "rule": "newest Cargo ordinary-library fingerprint marker, excluding test-lib markers; never selected by runtime result",
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/.fingerprint/bevy_rapier3d-24fd44067b66ee9f/lib-bevy_rapier3d",
+      "marker_mtime_ns": 1796382035297017182,
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy_rapier3d-24fd44067b66ee9f.rlib",
+      "all_candidate_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy_rapier3d-40c614a42d467444.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy_rapier3d-24fd44067b66ee9f.rlib"
+      ]
+    },
+    "serde_json": {
+      "rule": "newest Cargo ordinary-library fingerprint marker, excluding test-lib markers; never selected by runtime result",
+      "marker": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/.fingerprint/serde_json-90a0f14728186346/lib-serde_json",
+      "marker_mtime_ns": 1796379062212082698,
+      "library": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libserde_json-90a0f14728186346.rlib",
+      "all_candidate_libraries": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libserde_json-90a0f14728186346.rlib"
+      ]
+    }
+  },
+  "rlibs": {
+    "road_dash": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libroad_dash-3a3444de2b1e0cad.rlib",
+      "sha256": "368a944632caca181fb3275a7991c5893485c99a20e061577c923b5c0b42c9cc"
+    },
+    "bevy": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy-19a6c938eed92f98.rlib",
+      "sha256": "86430e1b345cb6833c1a887727f8d8bd6470a650e9827f4a35452324d9d88489"
+    },
+    "bevy_rapier3d": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy_rapier3d-24fd44067b66ee9f.rlib",
+      "sha256": "bde31a5221336de63f20d0713d6bff6e25d8d3ec9a7cb3faea0d1ed4cd5da2e7"
+    },
+    "serde_json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  },
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "compile_command": [
+    "rustup",
+    "run",
+    "1.97.1",
+    "rustc",
+    "--edition=2021",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first_backend_probe.rs",
+    "--crate-name",
+    "engine_first_backend",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "target-cpu=x86-64",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps",
+    "--extern",
+    "road_dash=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libroad_dash-3a3444de2b1e0cad.rlib",
+    "--extern",
+    "bevy=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy-19a6c938eed92f98.rlib",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libbevy_rapier3d-24fd44067b66ee9f.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-a-simplex/release/deps/libserde_json-90a0f14728186346.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first-backend-diagnosis-v4/new9a-stage-a-simplex/probe"
+  ],
+  "status": "observed_requires_equivalence_check",
+  "compile_exit_code": 0,
+  "compile_wall_seconds": 7.58079923200421,
+  "probe_binary_sha256": "715c5f937b66cb9630260fdbe4ec29ff9d7c5cb76a4cef74129516590a72a351",
+  "run": {
+    "command": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first-backend-diagnosis-v4/new9a-stage-a-simplex/probe",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/first-backend-diagnosis-v4/new9a-stage-a-simplex/first-backend.json"
+    ],
+    "pid": 3313975,
+    "exit_code": 0,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "wall_seconds": 1.1160561890574172,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_unchanged": true,
+  "rlibs_unchanged": true,
+  "report_sha256": "4c910d0781b900ca3759610fb58c2311b4b9385fb4d15c40819c6698a790b54d"
+}

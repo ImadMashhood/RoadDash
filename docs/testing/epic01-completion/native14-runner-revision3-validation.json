@@ -1,0 +1,280 @@
+{
+  "preparation_revision": 3,
+  "runner_sha256": "24083422f0b876a6b4e75dd0d8e69cb670afa6286232ee580d3472dfc669362b",
+  "archived_revision2_sha256": "e54aec3cb872619e992dbe47612c715c8ba24fb951b9b124e9bee43b0d9e4fbb",
+  "native_execution_performed": false,
+  "cargo_or_runtime_edits": false,
+  "syntax_compilation_passed": true,
+  "body_schema_control_count": 18,
+  "controls": [
+    {
+      "name": "valid_exported_full_body_and_support",
+      "expected": "accept",
+      "actual_failures": [],
+      "passed": true
+    },
+    {
+      "name": "nonempty_legacy_support_alone_insufficient",
+      "expected": "missing_full_factory_body_endpoint_witnesses",
+      "actual_failures": [
+        "missing_full_factory_body_endpoint_witnesses",
+        "inconsistent_actual_factory_bounds"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing_preflight",
+      "expected": "missing_or_malformed_body_preflight",
+      "actual_failures": [
+        "missing_or_malformed_body_preflight"
+      ],
+      "passed": true
+    },
+    {
+      "name": "malformed_row",
+      "expected": "missing_or_malformed_body_preflight",
+      "actual_failures": [
+        "missing_or_malformed_body_preflight"
+      ],
+      "passed": true
+    },
+    {
+      "name": "false_fullbody_clear",
+      "expected": "full_factory_body_endpoint_not_clear_and_supported",
+      "actual_failures": [
+        "full_factory_body_endpoint_not_clear_and_supported"
+      ],
+      "passed": true
+    },
+    {
+      "name": "false_fullbody_support",
+      "expected": "full_factory_body_endpoint_not_clear_and_supported",
+      "actual_failures": [
+        "full_factory_body_endpoint_not_clear_and_supported"
+      ],
+      "passed": true
+    },
+    {
+      "name": "wrong_endpoint",
+      "expected": "missing_full_factory_body_endpoint_witnesses",
+      "actual_failures": [
+        "missing_full_factory_body_endpoint_witnesses"
+      ],
+      "passed": true
+    },
+    {
+      "name": "nonfinite_position",
+      "expected": "invalid_full_factory_body_endpoint_position",
+      "actual_failures": [
+        "invalid_full_factory_body_endpoint_position"
+      ],
+      "passed": true
+    },
+    {
+      "name": "degenerate_bounds",
+      "expected": "invalid_actual_factory_bounds",
+      "actual_failures": [
+        "invalid_actual_factory_bounds",
+        "inconsistent_actual_factory_bounds"
+      ],
+      "passed": true
+    },
+    {
+      "name": "inconsistent_bounds",
+      "expected": "inconsistent_actual_factory_bounds",
+      "actual_failures": [
+        "inconsistent_actual_factory_bounds"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing_bike_support",
+      "expected": "missing_bike_endpoint_support_witnesses",
+      "actual_failures": [
+        "missing_bike_endpoint_support_witnesses",
+        "invalid_bike_support_witnesses",
+        "invalid_or_duplicate_bike_support_corners"
+      ],
+      "passed": true
+    },
+    {
+      "name": "duplicate_bike_corner",
+      "expected": "invalid_or_duplicate_bike_support_corners",
+      "actual_failures": [
+        "invalid_or_duplicate_bike_support_corners"
+      ],
+      "passed": true
+    },
+    {
+      "name": "wall_normal_not_support",
+      "expected": "invalid_bike_support_witnesses",
+      "actual_failures": [
+        "invalid_bike_support_witnesses"
+      ],
+      "passed": true
+    },
+    {
+      "name": "missing_walker_support",
+      "expected": "missing_walking_endpoint_support_witnesses",
+      "actual_failures": [
+        "missing_walking_endpoint_support_witnesses",
+        "invalid_walking_support_witnesses"
+      ],
+      "passed": true
+    },
+    {
+      "name": "reject_failed_preflight",
+      "expected": "preflight_contains_failure_diagnostics",
+      "actual_failures": [
+        "preflight_contains_failure_diagnostics"
+      ],
+      "passed": true
+    },
+    {
+      "name": "reject_walking_volume_segment",
+      "expected": "preflight_contains_failure_diagnostics",
+      "actual_failures": [
+        "preflight_contains_failure_diagnostics"
+      ],
+      "passed": true
+    },
+    {
+      "name": "reject_static_intersections_max8",
+      "expected": "preflight_contains_failure_diagnostics",
+      "actual_failures": [
+        "preflight_contains_failure_diagnostics"
+      ],
+      "passed": true
+    },
+    {
+      "name": "reject_support_ray_origin",
+      "expected": "preflight_contains_failure_diagnostics",
+      "actual_failures": [
+        "preflight_contains_failure_diagnostics"
+      ],
+      "passed": true
+    }
+  ],
+  "unchanged_preparation_control_count": 15,
+  "preparation_controls": [
+    {
+      "name": "valid_human_exported_preparation",
+      "expected": "accept exported preparation",
+      "actual_failures": [],
+      "passed": true
+    },
+    {
+      "name": "valid_health_exported_preparation",
+      "expected": "accept exported preparation",
+      "actual_failures": [],
+      "passed": true
+    },
+    {
+      "name": "not_ready",
+      "expected": "query_warmup_not_ready_or_error",
+      "actual_failures": [
+        "query_warmup_not_ready_or_error"
+      ],
+      "passed": true
+    },
+    {
+      "name": "double_countdown_start",
+      "expected": "countdown_not_started_exactly_once",
+      "actual_failures": [
+        "countdown_not_started_exactly_once"
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_fixed_time",
+      "expected": "completed_fixed_time_did_not_advance",
+      "actual_failures": [
+        "completed_fixed_time_did_not_advance"
+      ],
+      "passed": true
+    },
+    {
+      "name": "zero_sim_tick",
+      "expected": "completed_native_sim_tick_did_not_advance",
+      "actual_failures": [
+        "completed_native_sim_tick_did_not_advance"
+      ],
+      "passed": true
+    },
+    {
+      "name": "nonzero_race_elapsed",
+      "expected": "preparation_did_not_preserve_race_elapsed_zero",
+      "actual_failures": [
+        "preparation_did_not_preserve_race_elapsed_zero"
+      ],
+      "passed": true
+    },
+    {
+      "name": "no_active_context",
+      "expected": "no_active_physics_context_after_preparation",
+      "actual_failures": [
+        "no_active_physics_context_after_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "isolation_after_request",
+      "expected": "isolation_not_before_same_countdown_request",
+      "actual_failures": [
+        "isolation_not_before_same_countdown_request"
+      ],
+      "passed": true
+    },
+    {
+      "name": "incoherent_retired_counts",
+      "expected": "invalid_or_missing_retired_actor_counts",
+      "actual_failures": [
+        "invalid_or_missing_retired_actor_counts",
+        "invalid_bounded_retired_entity_witness"
+      ],
+      "passed": true
+    },
+    {
+      "name": "unsynced_backend",
+      "expected": "retired_backend_handles_not_reported_removed",
+      "actual_failures": [
+        "retired_backend_handles_not_reported_removed"
+      ],
+      "passed": true
+    },
+    {
+      "name": "human_armed_before_preparation",
+      "expected": "human_measurement_precedes_completed_preparation",
+      "actual_failures": [
+        "human_measurement_precedes_completed_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "health_setup_before_preparation",
+      "expected": "health_initial_setup_precedes_completed_preparation",
+      "actual_failures": [
+        "health_initial_setup_precedes_completed_preparation"
+      ],
+      "passed": true
+    },
+    {
+      "name": "health_terminal_before_arming",
+      "expected": "health_terminal_precedes_armed_experiment",
+      "actual_failures": [
+        "health_terminal_precedes_armed_experiment"
+      ],
+      "passed": true
+    },
+    {
+      "name": "historical_e088_schema_remains_insufficient",
+      "expected": "missing_preparation_query_warmup",
+      "actual_failures": [
+        "missing_preparation_query_warmup"
+      ],
+      "passed": true
+    }
+  ],
+  "limits": "Full61 poses and every segment remain frozen-source enforcement. Outer runner validates exported endpoint witnesses, not backend geometry replay.",
+  "all_native_cases_pending_for_revision": true
+}

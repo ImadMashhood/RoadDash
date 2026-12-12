@@ -1,0 +1,30 @@
+{
+  "status": "STOPPED at first genuine broader gate failure; candidate UNPROMOTED",
+  "command": [
+    "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z-attempt3/candidate-road-dash-tests",
+    "biomechanics::tests::",
+    "--skip",
+    "biomechanics::tests::private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "test_process_exit_code": 101,
+  "matching_tests": 21,
+  "passed": 20,
+  "failed": 1,
+  "ignored": 0,
+  "failed_test": "biomechanics::tests::queued_human_presentation_preserves_factory_handles_and_physical_motion",
+  "failure": "unchanged1e-6 factory position tolerance at enabled=true/tick0, after handle mappings match",
+  "binary_sha256": "86b264d1c18fe6cd5dbfed2ecdbd49938ac62a9daa7061708e44b9550974b1e7",
+  "candidate_patch_sha256": "76f3f1399d9ea9d7888693d43732e1c4c8b3138e3a1172ef2aeb34c6a5349d15",
+  "source_manifest_sha256": "90d52ec9d47fe560e258681dda673788db6529755293b22fcf9539fa0db3a8bb",
+  "full_raw_log": "/tmp/epic01-legacy-modern-tier-broader/original21.txt",
+  "raw_sha256": "711b016a8aa56d5a06578f50dbefb8fee12dbab0c332dbb55008688797321b8d",
+  "heap_markers_in_failed_segment": 0,
+  "read_only_limit": "Fresh per-fixture solver logs first2 heap invocations; none before failure. This localizes failure before heap execution, but does not itself prove which new component/query/binding operation caused it.",
+  "paired18_status": "NOT RUN; no lab18 fixture/build added",
+  "baseline9_exact_comparison": "NOT RUN",
+  "original38_and_hooks_groups_status": "NOT RUN; harness inspected only, no adaptation or build",
+  "fallback_coverage_status": "NOT MEASURED per guard; no new counter instrumentation added after failure",
+  "stop_policy": "No subsequent code edits/builds/tests/variants; CPU/Cargo/GPU idle and released"
+}

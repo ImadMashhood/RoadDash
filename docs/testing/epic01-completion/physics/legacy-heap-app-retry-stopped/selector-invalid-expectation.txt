@@ -1,0 +1,17 @@
+
+running 1 test
+test biomechanics::tests::private_legacy_scene_selection_is_explicit_and_baseline_is_modern ... 
+thread 'biomechanics::tests::private_legacy_scene_selection_is_explicit_and_baseline_is_modern' (2215595) panicked at src/biomechanics/tests.rs:1129:13:
+assertion `left == right` failed
+  left: 0
+ right: 16
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    biomechanics::tests::private_legacy_scene_selection_is_explicit_and_baseline_is_modern
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 635 filtered out; finished in 0.03s
+

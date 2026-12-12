@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03",
+  "method": "Actual view_image tool inspection of all eight native PNGs, Hills00..03 and Valley00..03; no image alteration. Each image opened before this record.",
+  "all_eight_opened": true,
+  "images": [
+    {
+      "case": "gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-00.png",
+      "sha256": "b0ff34ef09aed543c244a91db5897a63a1b3380ff3c74d530c844d87cb55e4bc",
+      "observed": "Walker and practical opening between two rail ends are visible; feet meet the shoulder in the sampled view."
+    },
+    {
+      "case": "gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-01.png",
+      "sha256": "65fe1bee351ca9b4ce7ab5eb3a44526c7a3b8dc161421a654cfd61c23af4414d",
+      "observed": "Walker has moved toward/across the road edge through the opening; rail endpoints remain clear of its path."
+    },
+    {
+      "case": "gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-02.png",
+      "sha256": "1b81a3e04186999b6b8f3e5f2dd6072bd67a040dccf08d524cc1973e297f41d8",
+      "observed": "Oblique close rail/end view shows road-relative rail elevation, posts reaching the shoulder and a flared capped termination."
+    },
+    {
+      "case": "gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/gaps/screenshots/guardrails-03.png",
+      "sha256": "4c6a51f41fe3281427c8c0590ba32d38abbee90bce5a0c4b3bed6f6b19e6bc8e",
+      "observed": "Opposite close rail/end view shows supported feet and a readable capped end on the opposite turn-side sample."
+    },
+    {
+      "case": "valley-gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-00.png",
+      "sha256": "504931c438bcc6e3077a3dba3b8a927ebc252afea4643a6d7d157259dfbdb264",
+      "observed": "Walker and practical opening between two rail ends are visible; feet meet the shoulder in the sampled view."
+    },
+    {
+      "case": "valley-gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-01.png",
+      "sha256": "a0404da7fcc6cc4715a14f70a392d8d8817c981e1571f4aeeafd14904bff4391",
+      "observed": "Walker has moved toward/across the road edge through the opening; rail endpoints remain clear of its path."
+    },
+    {
+      "case": "valley-gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-02.png",
+      "sha256": "e38b1ea018eee6477c72bef3c17a1888b553add847a738bca4a6c6fbf5facb8b",
+      "observed": "Oblique close rail/end view shows road-relative rail elevation, posts reaching the shoulder and a flared capped termination."
+    },
+    {
+      "case": "valley-gaps",
+      "file": "docs/testing/epic01-completion/guardrail-native/registered-e504-seven/original/valley-gaps/screenshots/guardrails-03.png",
+      "sha256": "3619b1b9f4c843799ed1f34d905414c445bd93a1fb92a3afbb03b4a09448f797",
+      "observed": "Opposite close rail/end view shows supported feet and a readable capped end on the opposite turn-side sample."
+    }
+  ],
+  "scope": "Sampled close rail/foot/gap readability and technical appearance only; every-post measurements and intended bike clearance come from actual physical tests, not image inference. No human full-course, whole-world art, broad platform or performance acceptance."
+}

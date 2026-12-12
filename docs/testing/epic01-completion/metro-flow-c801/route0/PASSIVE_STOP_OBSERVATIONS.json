@@ -1,0 +1,26 @@
+{
+  "detail_minimum_gap_fixed_ticks": 300,
+  "details": [],
+  "details_by_racer": {},
+  "first_sample": "first qualifying postphysics fixed tick",
+  "geometry": "same ball1.1, terrain+0.85, ahead22/corridor-bound candidates clamped65; default escape filter includes sensors, excludes owner and owned rig/ground using production predicates; bound to wrapper source-file hash manifest",
+  "limits": "Postphysics observation only. No trace_ai activation, policy/control/state mutation or decision casts. Recomputed endpoint/search queries are not the original predrive decision. Debug memory capped4096 bytes; descriptions max8 ancestors/max4 blockers; route preview first8 points. Functional diagnosis, no performance or collider-causality claim from appearance.",
+  "maximum_details_per_racer": 3,
+  "maximum_samples_per_racer": 120,
+  "observer_query_counts": {
+    "body_overlaps": 0,
+    "direct_sweeps": 0,
+    "endpoint_overlaps": 0,
+    "route_sweeps": 0
+  },
+  "production_sources": [
+    "src/game/driving.rs escape endpoint adapter",
+    "src/game.rs rival_escape_goal/ai_free_bounds",
+    "crates/rr_core/src/escape.rs route"
+  ],
+  "records": [],
+  "samples_by_racer": {},
+  "selection": "Metro rider7 station7870..7930, rider4 station9350..9410, rider0 route1 station6030..6100; Riding and recorded plan.speed exactly0",
+  "subsequent_sample_stride_fixed_ticks": 30,
+  "version": 1
+}

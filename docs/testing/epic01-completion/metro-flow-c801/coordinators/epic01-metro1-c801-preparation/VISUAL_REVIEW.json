@@ -1,0 +1,42 @@
+{
+  "reviewer": "Codex agent technical still review",
+  "actual_images_viewed": 5,
+  "human_or_continuous_motion_approval": false,
+  "images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-3600.png",
+      "sha256": "b2d92786be92f3a95f44a22f3e67c34b25e188f09b2739122886bf76e742aad9",
+      "capture_filename_frame_label": 3600,
+      "actually_viewed": true,
+      "observation": "Farm-to-city approach; riders and ordinary vehicles visible ahead on paved road. Still does not prove their identities, motion or passing."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-7200.png",
+      "sha256": "3789ec1611551f06dd9d3bacaa660d76e18a7020ffbdc7a893472d761395f275",
+      "capture_filename_frame_label": 7200,
+      "actually_viewed": true,
+      "observation": "Player/bike on sidewalk beside facade with BACK IN THE SADDLE cue and separate fallen human on sidewalk; truck and pedestrians visible. Close building adjacency retained, not claimed collider-clear from pixels."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-10800.png",
+      "sha256": "7ef62f4a454bbcd7170893ae5d87b1d92b5cc82f4cd643130232465c764deebd",
+      "capture_filename_frame_label": 10800,
+      "actually_viewed": true,
+      "observation": "Dense city road, pedestrians on both sidewalks and ordinary vehicles visible at distant crossing. Player upright; no continuous overtaking proof from still."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-14400.png",
+      "sha256": "fbda577ea2131156aed77f7525c62d458eb138e13eb4e5e2139b193e0c1dbdec",
+      "capture_filename_frame_label": 14400,
+      "actually_viewed": true,
+      "observation": "City roadway, player tilted/side-angle cue behind ordinary pickup; low displayed speed retained. No queue-free inference."
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-c8010d9b/docs/testing/issue26-racer-ai/epic01-current-c801-metro1-timing-attempt01-metro-route1-timing/screenshots/racer-ai-18000.png",
+      "sha256": "ee47bf0136cbd2dc881ca93f476dc0c659e580992d1384fed3a366523870d843",
+      "capture_filename_frame_label": 18000,
+      "actually_viewed": true,
+      "observation": "Later city road with pedestrians, player upright near90% displayed progress; still is earlier than finish/run-out."
+    }
+  ]
+}

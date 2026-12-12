@@ -1,0 +1,9 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-d-collider-order)
+    Finished `release` profile [optimized] target(s) in 3m 55s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-d-collider-order/release/deps/road_dash-93def08bd34a8b63)
+
+running 1 test
+test biomechanics::tests::native_drop_settles_and_hinges_resist_torque_without_exploding ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 458 filtered out; finished in 1.15s
+

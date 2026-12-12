@@ -1,0 +1,29 @@
+   Compiling rapier3d v0.36.1 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart/vendor/rapier3d-0.36.1)
+error[E0061]: this method takes 13 arguments but 12 arguments were supplied
+   --> vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint.rs:169:36
+    |
+169 |                 out[len] = builder.limit_angular_generic(
+    |                                    ^^^^^^^^^^^^^^^^^^^^^
+...
+180 |                     joint.softness,
+    |                     -------------- argument #11 of type `generic_joint::AngularCoordinateChart` is missing
+    |
+note: method defined here
+   --> vendor/rapier3d-0.36.1/src/dynamics/solver/joint_constraint/generic_joint_constraint_builder.rs:673:12
+    |
+673 |     pub fn limit_angular_generic(
+    |            ^^^^^^^^^^^^^^^^^^^^^
+...
+685 |         chart: crate::dynamics::AngularCoordinateChart,
+    |         ----------------------------------------------
+help: provide the argument
+    |
+169 |                 out[len] = builder.limit_angular_generic(
+...
+179 |                     [joint.limits[i].min, joint.limits[i].max],
+180 ~                     /* generic_joint::AngularCoordinateChart */,
+181 ~                     joint.softness,
+    |
+
+For more information about this error, try `rustc --explain E0061`.
+error: could not compile `rapier3d` (lib) due to 1 previous error

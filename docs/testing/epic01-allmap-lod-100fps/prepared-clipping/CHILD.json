@@ -1,0 +1,13 @@
+{
+  "pid": 105192,
+  "parent_pid": 105187,
+  "pgid": 105187,
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ]
+}

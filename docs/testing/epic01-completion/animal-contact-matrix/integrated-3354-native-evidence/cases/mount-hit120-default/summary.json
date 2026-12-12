@@ -1,0 +1,47 @@
+{
+  "case": "animal-mount-hit120",
+  "baseline": false,
+  "passed": true,
+  "failures": [],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "9f58266af3ce17f50ff1aa021f04d7c29d05a5665273175e73119d852a90b486"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "57aee97fbe8ebaf9962e76527ef3a1c47a3528a95a4fd14bc63f7653edd0be66"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/02-natural-animal-restoration.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "8b086f608b05406e52d832fab0d4527b2e77672fe7347e22999eb312ff8f7c1e"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-3354d6e3/output/testing/epic01-animal-integrated-3354-mount-hit120-default/captures/03-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6b9a2a43aa063da704219a9ad7fdae69603ac0e76f1f7f46d1a831a755eb8825"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": true,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 120,
+  "cleanup_outcome": true,
+  "recovery_outcome": true
+}

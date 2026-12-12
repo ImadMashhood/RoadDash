@@ -1,0 +1,20 @@
+{
+  "status": "PRIVATE_SOURCE_ONLY_UNCOMPILED_UNRUN",
+  "base_source_sha256": "9065df8791d01cb1863fc2fe91da6d4a877116c6bbcc681ed2af19be67e39748",
+  "diagnostic_source_sha256": "b83429e74bb1ed438806ff6a810f5bbf5d98b211f9971e2165f29494176ba9c9",
+  "candidate_source_sha256": "4292e35eac8978ef5951af862343b9b7daf4ba4237d3a340265015dd02a3b7c1",
+  "windows_log": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/windows-8512-failure.log",
+    "bytes": 371804,
+    "sha256": "88125bb8f5722b6f945fec17c1950f14d35bab83f6b38b8c5ca7b8776d60690b"
+  },
+  "native_or_cargo_executed": false,
+  "changes": "Test-only bounded metrics; separately one production-default request-timeout candidate. Original8s absolute deadline, endpoint assertion, topology and no-retry preserved.",
+  "cause_not_proven": "No measured per-phase/packet data in original failed run.250ms is a concrete risk mismatch, not established Windows cause.",
+  "delayed_control": {
+    "file": "/tmp/epic01-windows8512-dht-proposal/delayed_loopback_control.rs",
+    "sha256": "8ab6f7683ab26e5da67cff812ecb81c8c5a937acc8843b1a67734afbe9f87649",
+    "status": "SOURCE_ONLY_UNCOMPILED_UNRUN",
+    "design": "Public real DHT server/RequestFilter; gate delay to armed exact guest port only after real bootstrap and host announce; fresh nodes for250ms and default2s; same8squery+delay-completionbound; original endpoint condition preserved."
+  }
+}

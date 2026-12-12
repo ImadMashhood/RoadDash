@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "gait_report": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/output/testing/epic01-animal-observers-cow-gait60/captures/animal-native-pilot.json",
+    "bytes": 125766555,
+    "sha256": "53688d854b70c1526ce08913d5241e49a2c4acc7f8e85f2cdd198d40a44d3f15"
+  },
+  "observed_current_lod_path": "runtime/PROP-39DEE01F00B0_skin_lod1.glb",
+  "source_comparisons": [
+    {
+      "path": "src/environment.rs",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/src/environment.rs",
+        "bytes": 58383,
+        "sha256": "ca2ec303c4afe8df4898ddb222985b01ee3e1a5eda33ce96bfcc664eee9bb7dd"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/src/environment.rs",
+        "bytes": 58383,
+        "sha256": "ca2ec303c4afe8df4898ddb222985b01ee3e1a5eda33ce96bfcc664eee9bb7dd"
+      },
+      "whole_file_exact": true,
+      "functions": []
+    },
+    {
+      "path": "src/props.rs",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/src/props.rs",
+        "bytes": 57325,
+        "sha256": "909d93a1a3c94ddc7d36870ab884b8c9d8a63597a2a73647de8846fe9b849eb2"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/src/props.rs",
+        "bytes": 57325,
+        "sha256": "909d93a1a3c94ddc7d36870ab884b8c9d8a63597a2a73647de8846fe9b849eb2"
+      },
+      "whole_file_exact": true,
+      "functions": []
+    },
+    {
+      "path": "content/props.json",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/content/props.json",
+        "bytes": 128254,
+        "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/content/props.json",
+        "bytes": 128254,
+        "sha256": "b7e335781f0ddb3d2078f5d7447eaee94f122f5245d1f0f114c263ca3adb8d54"
+      },
+      "whole_file_exact": true,
+      "functions": []
+    },
+    {
+      "path": "content/biomechanics.json",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/content/biomechanics.json",
+        "bytes": 8597,
+        "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/content/biomechanics.json",
+        "bytes": 8597,
+        "sha256": "66840dfb9ab8d6400a1f74aed12912552118e50eea082e2c3cd2ed098a1e0066"
+      },
+      "whole_file_exact": true,
+      "functions": []
+    },
+    {
+      "path": "src/npc.rs",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/src/npc.rs",
+        "bytes": 40926,
+        "sha256": "70a95d6eb39cb6b618311ee79bdf8ed1dfabed1f0abb30767541e22a9f63cdba"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/src/npc.rs",
+        "bytes": 43588,
+        "sha256": "039d6f27361e2589a97f4405523d2fc4876f01e5414b7cd441390cc9f54c760c"
+      },
+      "whole_file_exact": false,
+      "functions": [
+        {
+          "name": "cow_ragdoll_physical",
+          "exact": false,
+          "old_sha256": "6133271594ff9e3bcb2c067130b047480f93d0d16fd53612dd0e7fe5372f9e87",
+          "current_sha256": "2e14713e10f936fba6e2defb60d26bbde183a787ac8b1b13d74fa1427c2f558f"
+        }
+      ]
+    },
+    {
+      "path": "src/world_gen/hills/mounted.rs",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/src/world_gen/hills/mounted.rs",
+        "bytes": 49219,
+        "sha256": "2fe3461060abfa8a967bd96a4c4cd08b216dc52cdde856583ecf078109755c4f"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/src/world_gen/hills/mounted.rs",
+        "bytes": 51825,
+        "sha256": "782921fd807b46da53c3784317054273bfb443aac719f28ec48abac70973edfc"
+      },
+      "whole_file_exact": false,
+      "functions": [
+        {
+          "name": "center",
+          "exact": true,
+          "old_sha256": "571469e5c1a1027aeb86b814bb08023bc8f88c85aec237fad2673ce3626b6e90",
+          "current_sha256": "571469e5c1a1027aeb86b814bb08023bc8f88c85aec237fad2673ce3626b6e90"
+        },
+        {
+          "name": "reserved",
+          "exact": true,
+          "old_sha256": "fc4d22f4f82d7d8f12c131321bcf76ac49342a5361121769a6f7e900f17ca35a",
+          "current_sha256": "fc4d22f4f82d7d8f12c131321bcf76ac49342a5361121769a6f7e900f17ca35a"
+        },
+        {
+          "name": "pose",
+          "exact": true,
+          "old_sha256": "93cd660e5ae4d361ee3dd28b00f96239177488c0cf6996358598a0f88755e8d5",
+          "current_sha256": "93cd660e5ae4d361ee3dd28b00f96239177488c0cf6996358598a0f88755e8d5"
+        },
+        {
+          "name": "leg_rotation",
+          "exact": true,
+          "old_sha256": "e2ce84bdad0a924e42534c3fb43e31711d6266f9e7362ab95f71f3406346d2bb",
+          "current_sha256": "e2ce84bdad0a924e42534c3fb43e31711d6266f9e7362ab95f71f3406346d2bb"
+        },
+        {
+          "name": "leg_bind",
+          "exact": true,
+          "old_sha256": "3c272c1d5492f9cc26519a6b3621e8b640900567720512cd059bae6f7ddfb225",
+          "current_sha256": "3c272c1d5492f9cc26519a6b3621e8b640900567720512cd059bae6f7ddfb225"
+        },
+        {
+          "name": "lower_leg_model",
+          "exact": true,
+          "old_sha256": "2d55772016a854feed97a69a3e74deb06b8a9173be4138a80b0e61b145d97bc1",
+          "current_sha256": "2d55772016a854feed97a69a3e74deb06b8a9173be4138a80b0e61b145d97bc1"
+        }
+      ]
+    }
+  ],
+  "asset_comparisons": [
+    {
+      "path": "assets/props/runtime/PROP-39DEE01F00B0_skin_lod1.glb",
+      "old": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59/assets/props/runtime/PROP-39DEE01F00B0_skin_lod1.glb",
+        "bytes": 634344,
+        "sha256": "c2aadb31e3ec2b50316b8d0b9aa229e4d81d99c1528f430af13adba97a1e993f"
+      },
+      "current": {
+        "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/assets/props/runtime/PROP-39DEE01F00B0_skin_lod1.glb",
+        "bytes": 634344,
+        "sha256": "c2aadb31e3ec2b50316b8d0b9aa229e4d81d99c1528f430af13adba97a1e993f"
+      },
+      "exact": true
+    }
+  ],
+  "scope": "Scoped 5d cow gait/skin/physical-factory transfer only. Mounted root-Y predictor changed intentionally; no whole-runtime state equivalence and no fresh D0 cow close-motion replay.",
+  "cow_physical_refactor": {
+    "spec_initializer_exact": true,
+    "spec_initializer_sha256": "829d378de9a2c3973f37055f847ad7e1b73efecb2322d22d4c3649fc049dfd30",
+    "remaining_factory_and_existing_skin_attachment_exact": true,
+    "tail_sha256": "ba043b375b7009682fa81e9f2697736e0ab33dc5a565bea34107f7150b8fe8fc",
+    "interpretation": "Original inline ten CowSpec initializer extracted unchanged to cow_specs(); body/joint/mass/friction/damping/momentum creation and existing attach_cow unchanged. New mounted fall-presentation branch is gated to Mounted owners; ordinary cow fallback retains existing attachment."
+  }
+}

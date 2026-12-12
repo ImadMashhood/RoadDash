@@ -1,0 +1,320 @@
+{
+  "scope": "Only newly added large raw-copy JSON was packaged; no historical tracked evidence or frozen originals deleted. Indexes expose original verdict fields; decompress adjacent .json.gz for complete data.",
+  "records": [
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 472458,
+      "uncompressed_sha256": "4c3d7e1a9dd0defef924ed13e6d40bf5c8cf6c69fbfe7c26e9fa9334d47b17be",
+      "gzip_sha256": "a0870a146b34cfaafdf55b48830c4e8d418523cc8d3c60ab7d862b04266552e1"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 471391,
+      "uncompressed_sha256": "ac52de724553847e53e14150746f874b9d766ae9a57062a16745369034c6dc12",
+      "gzip_sha256": "0b738e200f5f263e216f6aaf18c8daeb44d564a8f57d8d6de2ff9b8496375dda"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 470887,
+      "uncompressed_sha256": "5eefdbefdfd4635dc3ee5735d6b59c7bc136ca713486d16926cdbdf68162ac3a",
+      "gzip_sha256": "1395f82c59600c59e9fc64f6091fce957048513a04875fae941bff7df06778e2"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-cow-near60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 471312,
+      "uncompressed_sha256": "3141b3f3c0d2176f85cb0cc370886310ebb4ef8d27bb50822f2cf9f6e3c793c5",
+      "gzip_sha256": "4cef6cfe9bde8cac030a3a4f0c4fe98c85677f78ce8a02bc2a6e40205306f7cd"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 570817,
+      "uncompressed_sha256": "33bd31a711e366e71b6843456d5ef68e3fb8d0493ddcedf4532aba9fcb2d75f4",
+      "gzip_sha256": "9d45892166a8de5b15c3369cc75a9bde31ae7eb47ebd700ecfd4e1f4bfacd2dc"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 484149,
+      "uncompressed_sha256": "a85dc7856602c05f2c2db460e897b8bf8855394363f112805b291dd00065cb94",
+      "gzip_sha256": "0e392b76b1369a5a16020f9f4564822a2bc8674487e0c3e83bd8cedd546bbb16"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 497442,
+      "uncompressed_sha256": "f7d895cc5fbaf36092b067fec95d1836bee4d7f01eb584e06b36494475cab6d9",
+      "gzip_sha256": "bbdea3c9e4543474a9d5773e9f2779c988941121285ea00fbc18b41dc1b19e31"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-hit60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 439683,
+      "uncompressed_sha256": "2aee444142d19e555c3b5bba138548c543acb5e5153a1720b5e62d9ac25b7a96",
+      "gzip_sha256": "877525d301d465809319f7e427f743737a46e4b5983d57b252fd2d959d8ddfde"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 438279,
+      "uncompressed_sha256": "98590eb7a3e7cba0538e901879e560bb2a5307ff2ec5a22bf04b3e929da1b140",
+      "gzip_sha256": "ddf3d64ce218f153cebb088fff447fecf855845c8bed2b2d07cab83012505345"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 436976,
+      "uncompressed_sha256": "0f87fadbf3fbc3ec93f4a144fc7bd72dc05234a07262736dbc0a2e6ca4a02a59",
+      "gzip_sha256": "424a0491556fc14e8f61e6755aaaf0c6ee309c54acc0d073dd5b6e0e6429419e"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 437637,
+      "uncompressed_sha256": "1404771ab9a29fc4961eb7369e25053ecb618b20dec58a51f3f62501e750c9f5",
+      "gzip_sha256": "a83e56097d6caff55cf399ec9a99a310b26ccf4f421cb69b67150e331ca384bd"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/cow-near60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 432075,
+      "uncompressed_sha256": "1dbe7d943fe06a5df6fc644d5f8199e7ea91089ae371f42371880623e1a6d754",
+      "gzip_sha256": "e47aaee4fb0d7b8d3e0dfb5c099635a11fdc59a4ea9324ee0a79d3dee7522cd2"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 1897439,
+      "uncompressed_sha256": "cd7fff3f2bc9f5c3e8cdbc72e40b1eab3e2bb9285f607986b7d1112ee42267e3",
+      "gzip_sha256": "fd18ac4ed87297e7f60c1c569b2d9fb2600ee8fb454d337613a75c4ad0603f3d"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 1986171,
+      "uncompressed_sha256": "0d37fa2e5ec78e0f5c752fbc571e19c35c442b2b37906e6be5f7208b65b3dc13",
+      "gzip_sha256": "3aec9fd3900fd1737e8ca25de456cc67938a6d34ccd595e88ba7a548b776a3c7"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2062415,
+      "uncompressed_sha256": "f752375996c9e30146c6a26a84e18b1a034cc4ab3efd6b6ad23cc0e1cb182fce",
+      "gzip_sha256": "e64f99c2820d42df09658ea424737301445bcc2ed6a2767434150a3599c105e4"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-hit60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2111154,
+      "uncompressed_sha256": "cc4d8476f1452901d46ba0a9ef448e008b4f8bdb6d042ae6110bd3cd152772ba",
+      "gzip_sha256": "58e953086246c34beed36180fad97c3d355b308bc46131acc820764268daaf91"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2090516,
+      "uncompressed_sha256": "0e2517cf4d18f722f6f83332aa698cc03dc54253b56aae47ea48a1a81cc80e58",
+      "gzip_sha256": "788169b1cc5a8e324022f65ad29708dd1bcaf8f75b22d0945efae0abbc5329a9"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2093603,
+      "uncompressed_sha256": "be0c251613fe683a1dcefe168e0cc8ef1573d85abbda62ba34b548c8b1eb34d5",
+      "gzip_sha256": "64414bca5e9eed0302d70dae015e720e3478979414192146fecb6f286e264d7c"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2090837,
+      "uncompressed_sha256": "d6cd4d1614626ab890c2e3cffa091b71dfd9d018cafc03e97344d5de5e191847",
+      "gzip_sha256": "1dc82d9319774db7da254b2214faeb37d1ab17c42739054c057c930c9d619307"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/cases/mount-near60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2094019,
+      "uncompressed_sha256": "37db1d0a294955f062787e20e5728479bc7ffd34e7b9ebba7f9756a9e556a716",
+      "gzip_sha256": "c3e0829a19ecad4368597062d5dd25618de8ce1252e7d11de2772789fd1bb717"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/results-so-far.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/results-so-far.json.gz",
+      "uncompressed_bytes": 1152265,
+      "uncompressed_sha256": "fb4be79729bafbf2904d8fb29bdf744b720bb97c22cf1e653ae949779b64ff33",
+      "gzip_sha256": "b7217ed0bf8f0786913ef60da2f311d53d509703deda84bd68c1b2ab69d1ae1b"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/summary.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/integrated-3354-native-evidence/summary.json.gz",
+      "uncompressed_bytes": 1239642,
+      "uncompressed_sha256": "b6902ad427a9745964b147ea7c7a1e3b8c366ce845331680043ad864cd985a6c",
+      "gzip_sha256": "661142c834c4fca50d89ff48300d8fbd44588b49ca593cf76b9f6495059039a7"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-baseline-probe/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-baseline-probe/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 874301,
+      "uncompressed_sha256": "4956e1438355e8971031148ce8d6732c770193cdf9ec3b6ca19b91652e9a8e28",
+      "gzip_sha256": "02117dce88a7ca612f37545fcc95433d93e82f7540c4ef6f736ced2b44d1bed4"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-default-live-search/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-default-live-search/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 408376,
+      "uncompressed_sha256": "23a568ac20476aabbfb25513ccc4342be5ba998fbd1f1d8302bdb1d441152878",
+      "gzip_sha256": "dedc0258de4eb9091af9a1787bb2c848d9a73a9b3d57c358ef58fb47ea1bff01"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-pilot/support-cow-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 438430,
+      "uncompressed_sha256": "c0970841a9c590280ca0443ec3d5f3af169c6f2289c61b451fd14d74e1b76052",
+      "gzip_sha256": "2e47a63582358f0f21a0305f333a0d401edd53907d996e9e9a699b020e325ed8"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-pilot/support-mount-near-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-pilot/support-mount-near-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2093886,
+      "uncompressed_sha256": "7942d75773cea712f2095f8e001be2cb67b3cb60c1ab27f492cc7a85cff3877b",
+      "gzip_sha256": "4a7732e3aa84f544b69faa269efa8d445d0ea21f154dca8ba9301f62ad5ad089"
+    },
+    {
+      "index": "docs/testing/epic01-completion/clearance-query-native/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/clearance-query-native/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 408474,
+      "uncompressed_sha256": "42b8945e6436870ce64498b1fc0488e37a40ace819ec3819ee60c8b5ab997da0",
+      "gzip_sha256": "273191cde8fc77939ab0771c3784cf124764d1303583615cc3bfd0487edb38b3"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world-surveys-3354/epic01-frozen-inspections/inspect-valley/execution.json",
+      "archive": "docs/testing/epic01-completion/world-surveys-3354/epic01-frozen-inspections/inspect-valley/execution.json.gz",
+      "uncompressed_bytes": 3469487,
+      "uncompressed_sha256": "70332280d3dc62533093b204de56f5adff3a8b10c953c0007fbbe23ff8b47d58",
+      "gzip_sha256": "5fed48f0855d503b3866d17c667299b4f5892d7f4be05e56172520ab34f224af"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world-surveys-3354/epic01-frozen-inspections/inspect-valley/inspect.json",
+      "archive": "docs/testing/epic01-completion/world-surveys-3354/epic01-frozen-inspections/inspect-valley/inspect.json.gz",
+      "uncompressed_bytes": 2925025,
+      "uncompressed_sha256": "c4a1f49371077c21ac2e907a9ab817b9f44bd20a6b6c2c99f17ef8c3170c3e49",
+      "gzip_sha256": "3514d719960d6abf53596f7e7e484cc3a455aae2ab7b84a02653bb3980964278"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near60-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near60-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2143037,
+      "uncompressed_sha256": "0582256eb1d9d2ba7822510809f46b7e3e0b0008875473415f7213b3bfd369c9",
+      "gzip_sha256": "19c081cc6e3a9c8091a88cd5f59d42840512e097dd65a172ca476d3d21a92c9c"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near60-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near60-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2139466,
+      "uncompressed_sha256": "2a7a0bf6f4a028783ab3ea4dabe2d0f0ad2be793949fd13b48c35fb768680358",
+      "gzip_sha256": "a37138cc8e4aa8343f603b646b079c7eff12b1aa2f77e838e58e84d60873bd93"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near120-default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near120-default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2142770,
+      "uncompressed_sha256": "fc8c03c31d0c8dae0914f034797998fd80007cbbee580beac7b2a84273d0d323",
+      "gzip_sha256": "d9aedf9e69f329a4bad66dc7bf06c1d163cff8889821814357fb7ae7f56b680c"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near120-baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/held-near-bcf7/held-mount-near120-baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2140298,
+      "uncompressed_sha256": "2234dd3db7e23eefa4336e17f06e630ef0fd0c4aa3996bcb3c1e8119bf27b869",
+      "gzip_sha256": "a46412166abb3c92d4fc3f18711c94e7d16d84b749c74a7b0985cbbee6dae108"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-pilot/cow-baseline-live-yield/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-pilot/cow-baseline-live-yield/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 955813,
+      "uncompressed_sha256": "9fb8c31ec9e4865a2934cb33491011ab343b111efc6751dbd04d1d5361a1cdaf",
+      "gzip_sha256": "3fb5bb2f73e8d116f6c4cc80bd18da301f6f008da76f53bdab9674ce74269180"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-full-plan/census-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-full-plan/census-observations.json.gz",
+      "uncompressed_bytes": 6258886,
+      "uncompressed_sha256": "7766eb16e4e975ec4ecbdcb1acff429b59013d356535f8c375a27e59178d13d4",
+      "gzip_sha256": "08c75b56fa5534c3b7e2f04c024ec3ee0da1660146fa22b5e30a33e7ff7367a8"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-full-plan/fixed-crossing-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-full-plan/fixed-crossing-observations.json.gz",
+      "uncompressed_bytes": 1103791,
+      "uncompressed_sha256": "01fa62d79bfe5cf5661f931d965f0a5a8e026e197183b173892f43605596199a",
+      "gzip_sha256": "7f8dc9f5f5df8fb563502b6dbdc21429842b94a0f9278bcfa49506507cbd1f4c"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-full-plan/native-hoof-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-full-plan/native-hoof-observations.json.gz",
+      "uncompressed_bytes": 9853102,
+      "uncompressed_sha256": "23837504b87d6b3b9591ebce654a68e3a4b7440fd550f75aa862e2ed02db1909",
+      "gzip_sha256": "6a45ccb4248f42783ae9ca47d9c859694736787daf751d5fffca21e41d91e1a2"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-full-plan/native-hoof-mesh-identities.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-full-plan/native-hoof-mesh-identities.json.gz",
+      "uncompressed_bytes": 36278,
+      "uncompressed_sha256": "89dc0760a88cb60cb34dd2e02a6d6be57939eab945abd5649b46ad77360a2c5c",
+      "gzip_sha256": "18f6dfce8e7b8cf849e070d39bd1759cc651ed9af3b87cf28807feee91219b60"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/census-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/census-observations.json.gz",
+      "uncompressed_bytes": 1082426,
+      "uncompressed_sha256": "69b5fc01af516f51b5c76b2e15bec34827e804bd74a6245da1d40b0fce92f853",
+      "gzip_sha256": "a4cef52871feea7932717d0654559f29de390cff0e21a60afe95b7990f4abdbb"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/fixed-crossing-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/fixed-crossing-observations.json.gz",
+      "uncompressed_bytes": 366537,
+      "uncompressed_sha256": "c219cf1eafc59a3e74a835d9f5e09dd3984d5bd0193d5d67c7e946ff219e8c39",
+      "gzip_sha256": "d24d6ecdec7bc4a8aef91169dac253b3028cf445cebd0a8de3715f12e5c59dff"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-observations.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-observations.json.gz",
+      "uncompressed_bytes": 2833579,
+      "uncompressed_sha256": "ae2453938156b1f2c10d99a632bda0b284d8412ab4980426a61bdb3049b7b7eb",
+      "gzip_sha256": "d0d29672ae3ba17ea3c5cb65f54b77f22dd722d4101c84e7dd192680fa7fc970"
+    },
+    {
+      "index": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-mesh-identities.json",
+      "archive": "docs/testing/epic01-completion/world/cow-lease-mount5-independent/native-hoof-mesh-identities.json.gz",
+      "uncompressed_bytes": 32057,
+      "uncompressed_sha256": "3ca77cbf0ce8ed260727f438b158c7b779bbbf1ac30a1f24b167feafb62b37a0",
+      "gzip_sha256": "8e08e581b0282542e95eaccc3e06545795b6604b16b685ac75604077fbfba474"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/default/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2122130,
+      "uncompressed_sha256": "1e0be2457ca97c5e48b6375ceaf00a7bbf9b2615d3925c519b48b4eeba0dec54",
+      "gzip_sha256": "449bd7452bcf201a05f302af43439bce4598e4b8250f462aa397d8f9ae86b58d"
+    },
+    {
+      "index": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/baseline/animal-native-pilot.json",
+      "archive": "docs/testing/epic01-completion/animal-contact-matrix/fresh-mount-hit-8f/baseline/animal-native-pilot.json.gz",
+      "uncompressed_bytes": 2062488,
+      "uncompressed_sha256": "a24b6828be5e6105567a292214c981db3bc206a97d6dd02e100515b361666e87",
+      "gzip_sha256": "0666c7fd2fb5c336834c62e6721b0000e56650783146d49deafe972f22aa1583"
+    },
+    {
+      "index": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json",
+      "archive": "docs/testing/epic01-completion/verge-native/straight-departure-1e8/verge-escape.json.gz",
+      "uncompressed_bytes": 323630,
+      "uncompressed_sha256": "9fcaf5132f581cc041670203464d2c878a44d33fad9647710493c9130fd2037a",
+      "gzip_sha256": "f1cb5abb9cd1aa5857fd6b148362eb59908340c082724a5a9e15990f3e5bfd25"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "unified_exec_session": 41444,
+  "matrix_exit": 1,
+  "postrun_native_groups": [
+    {
+      "case": "animal-mount-hit60",
+      "baseline": false,
+      "native_pid_and_group": 2848230,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-hit60",
+      "baseline": true,
+      "native_pid_and_group": 2848693,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-hit60",
+      "baseline": false,
+      "native_pid_and_group": 2849276,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-hit60",
+      "baseline": true,
+      "native_pid_and_group": 2849585,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-near60",
+      "baseline": false,
+      "native_pid_and_group": 2850315,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-near60",
+      "baseline": true,
+      "native_pid_and_group": 2851001,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-near60",
+      "baseline": false,
+      "native_pid_and_group": 2851622,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-near60",
+      "baseline": true,
+      "native_pid_and_group": 2852185,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-hit120",
+      "baseline": false,
+      "native_pid_and_group": 2852712,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-hit120",
+      "baseline": true,
+      "native_pid_and_group": 2853341,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-hit120",
+      "baseline": false,
+      "native_pid_and_group": 2853897,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-hit120",
+      "baseline": true,
+      "native_pid_and_group": 2854427,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-near120",
+      "baseline": false,
+      "native_pid_and_group": 2855039,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-mount-near120",
+      "baseline": true,
+      "native_pid_and_group": 2855694,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-near120",
+      "baseline": false,
+      "native_pid_and_group": 2856239,
+      "group_absent_after_matrix": true
+    },
+    {
+      "case": "animal-cow-near120",
+      "baseline": true,
+      "native_pid_and_group": 2856828,
+      "group_absent_after_matrix": true
+    }
+  ],
+  "all_native_groups_absent": true
+}

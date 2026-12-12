@@ -1,0 +1,297 @@
+{
+  "status": "original and diagnostic full15s jump cases remain FAILED; read-only analysis; no edits/Cargo/native",
+  "comparison": {
+    "original_rows": 900,
+    "new_rows": 900,
+    "differing_rows_excluding_only_absolute_tick": [],
+    "active1through293_exact": true,
+    "all900exact": true,
+    "absolute_tick_offset_original_minus_new": [
+      3
+    ]
+  },
+  "first_contact": {
+    "a": {
+      "angular_velocity": [
+        -1.120589017868042,
+        -0.01692492514848709,
+        -2.746189594268799
+      ],
+      "backend": {
+        "enabled": true,
+        "position": [
+          -562.7899169921875,
+          5.103903770446777,
+          1148.3670654296875
+        ],
+        "rotation": [
+          -0.017045801505446434,
+          -0.09988722950220108,
+          -0.012680999003350735,
+          0.9947719573974609
+        ],
+        "sensor": false,
+        "shape_type": "Compound",
+        "world_aabb": [
+          [
+            -563.3373413085938,
+            5.527353763580322,
+            1147.234619140625
+          ],
+          [
+            -562.1995239257812,
+            6.1790995597839355,
+            1149.452392578125
+          ]
+        ]
+      },
+      "bike_impact_velocity_cached_at_observation": [
+        -6.008944034576416,
+        0.38593924045562744,
+        16.98163414001465
+      ],
+      "collider": {
+        "compound_parts": 1,
+        "local_aabb": [
+          [
+            -0.36000001430511475,
+            0.4699999988079071,
+            -1.0499999523162842
+          ],
+          [
+            0.36000001430511475,
+            1.0299999713897705,
+            1.0499999523162842
+          ]
+        ],
+        "scope": "actual collider summary, not full mesh/exact replay geometry",
+        "shape_type": "Compound"
+      },
+      "collider_disabled": false,
+      "cross_traffic": false,
+      "current_entity_available": true,
+      "entity": 4294951944,
+      "ground": false,
+      "linear_velocity": [
+        -0.4871511161327362,
+        -1.7046194076538086,
+        -0.7182730436325073
+      ],
+      "name": null,
+      "npc_kind": null,
+      "npc_owner_lookup_maybe_truncated": false,
+      "npc_part_owners": [],
+      "obstacle": false,
+      "owned_body": null,
+      "position": [
+        -562.7899169921875,
+        5.103903770446777,
+        1148.3670654296875
+      ],
+      "rider_id": 0,
+      "rigid_body": "Dynamic",
+      "rigid_body_disabled": false,
+      "rotation": [
+        -0.017042256891727448,
+        -0.10016516596078873,
+        -0.012685760855674744,
+        0.9947440028190613
+      ],
+      "traffic": null,
+      "traffic_id": null
+    },
+    "active_tick": 294,
+    "b": {
+      "angular_velocity": null,
+      "backend": {
+        "enabled": true,
+        "position": [
+          -562.658447265625,
+          5.1891632080078125,
+          1152.981689453125
+        ],
+        "rotation": [
+          0.0009990241378545761,
+          0.9955213665962219,
+          -0.010587407276034355,
+          0.09393695741891861
+        ],
+        "sensor": false,
+        "shape_type": "Compound",
+        "world_aabb": [
+          [
+            -566.6249389648438,
+            5.111517429351807,
+            1149.192138671875
+          ],
+          [
+            -560.5357055664062,
+            9.074756622314453,
+            1166.4541015625
+          ]
+        ]
+      },
+      "bike_impact_velocity_cached_at_observation": null,
+      "collider": {
+        "compound_parts": 5,
+        "local_aabb": [
+          [
+            -1.4800000190734863,
+            -0.0032098889350891113,
+            -13.435626983642578
+          ],
+          [
+            1.4800000190734863,
+            3.6006627082824707,
+            3.5
+          ]
+        ],
+        "scope": "actual collider summary, not full mesh/exact replay geometry",
+        "shape_type": "Compound"
+      },
+      "collider_disabled": false,
+      "cross_traffic": false,
+      "current_entity_available": true,
+      "entity": 4294951904,
+      "ground": false,
+      "linear_velocity": null,
+      "name": null,
+      "npc_kind": null,
+      "npc_owner_lookup_maybe_truncated": false,
+      "npc_part_owners": [],
+      "obstacle": false,
+      "owned_body": null,
+      "position": [
+        -562.658447265625,
+        5.1891632080078125,
+        1152.981689453125
+      ],
+      "rider_id": null,
+      "rigid_body": "KinematicPositionBased",
+      "rigid_body_disabled": false,
+      "rotation": [
+        0.0009990241378545761,
+        0.9955213665962219,
+        -0.010587407276034355,
+        0.09393695741891861
+      ],
+      "traffic": {
+        "lane": -3.029276132583618,
+        "route": 1,
+        "signed_speed": -12.0,
+        "station": 1291.21435546875
+      },
+      "traffic_id": 25
+    },
+    "current_pair": {
+      "active": true,
+      "available": true,
+      "manifolds": [
+        {
+          "normal": [
+            -0.18701142072677612,
+            0.02126767858862877,
+            0.9821279048919678
+          ],
+          "solver_contacts": [
+            {
+              "distance": -0.03132333606481552,
+              "point": [
+                -563.333251953125,
+                5.617349624633789,
+                1149.294921875
+              ]
+            },
+            {
+              "distance": -0.026740550994873047,
+              "point": [
+                -563.32080078125,
+                6.177006244659424,
+                1149.281005859375
+              ]
+            },
+            {
+              "distance": -0.03994206711649895,
+              "point": [
+                -562.626953125,
+                5.605255126953125,
+                1149.43408203125
+              ]
+            },
+            {
+              "distance": -0.03535928204655647,
+              "point": [
+                -562.614501953125,
+                6.164910316467285,
+                1149.420166015625
+              ]
+            }
+          ],
+          "solver_contacts_maybe_truncated": false
+        }
+      ],
+      "manifolds_maybe_truncated": false
+    },
+    "flags": "CollisionEventFlags(0x0)",
+    "kind": "actual_player_group_started",
+    "observed_tick": 345,
+    "producer_tick": "not supplied by CollisionEvent; observed FixedPostUpdate stamp only"
+  },
+  "first_fall_summary": {
+    "active_tick": 295,
+    "actual_drive_intent": {
+      "brake": false,
+      "brake_amount": 0.0,
+      "nitro": false,
+      "steer": 1.0,
+      "throttle": false,
+      "throttle_amount": 0.0
+    },
+    "health": 0.0,
+    "hop_velocity": 0.0,
+    "kind": "first_non_riding",
+    "observed_tick": 346,
+    "parts_maybe_truncated": false,
+    "race_health_cause": "None",
+    "reason_scope": "existing policy records are factual decisions; absent matching crash decision means cause UNKNOWN, not inferred from scene color/proximity",
+    "rider_motion_velocity": [
+      -3.7187023162841797,
+      0.0,
+      5.065805912017822
+    ],
+    "same_tick_existing_policy": {
+      "landing_policy": [],
+      "limits": "actual existing policy observations only; if no crash=true observation exists, caller reason remains UNKNOWN (rider pair/combat/stagger/etc are not invented)",
+      "maybe_truncated": false,
+      "vehicle_policy": []
+    },
+    "stage": "Falling",
+    "wasted": "None"
+  },
+  "actual_part_count": 16,
+  "part_truncation": false,
+  "first_contact_solver_distance_range_m": [
+    -0.03994206711649895,
+    -0.026740550994873047
+  ],
+  "capture": {
+    "capture_complete": true,
+    "requested_consecutive_frames": 480,
+    "capture_errors": [],
+    "capture_drops": [],
+    "pending": 0,
+    "event_inside_captured_lead_tail": true,
+    "event_verified": false,
+    "passed_functional_only": false
+  },
+  "ack_count": 480,
+  "diagnostic_count": 98,
+  "diagnostic_drops": 0,
+  "policy_limitation": "observer exact-clock filter is phase wrong: runtime::tick increments after recovery::impacts, before FixedPostUpdate; policy producer stamp is observation tick minus1. Empty arrays do NOT establish no vehicle policy; actual true decision not logged. Source-derived29.803m/s closing and response match are inferences, not newly measured policy records.",
+  "references": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.case.json": "ece7aa0c62dd9031c6022858ffb666a6ebc7337ab9a8d79e70ed40f6a4b7927c",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/camera.json.case.json": "ce6327f118323483b4d80facd8f00a3e6a9acc8337f62bb8229e0b964c0fec79",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/jump-120/execution.json": "641e781ef5dde81941440eaff6ad7e65581df374991bc6a8e88f7cae8c3e12d8",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-jump120-diagnostic-e877/matrix.json": "e51488a72677c6ef86d8c76781e196567943d3b85e14761b4fc9c56deb98f2bb"
+  }
+}

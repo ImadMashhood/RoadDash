@@ -1,0 +1,15 @@
+
+running 1 test
+
+thread 'recovery::standup::tests::settled_low_torso_can_reach_a_clear_nearby_standing_volume' (1944553) panicked at src/recovery/standup/tests.rs:337:36:
+floor contact must not reject every local route
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test recovery::standup::tests::settled_low_torso_can_reach_a_clear_nearby_standing_volume ... FAILED
+
+failures:
+
+failures:
+    recovery::standup::tests::settled_low_torso_can_reach_a_clear_nearby_standing_volume
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 613 filtered out; finished in 0.03s
+

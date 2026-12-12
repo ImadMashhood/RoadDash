@@ -1,0 +1,26 @@
+2026-12-03T07:45:21.0489028Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-03T07:48:29.5991878Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (17169) panicked at src/biomechanics/tests.rs:149:9:
+2026-12-03T07:48:29.5995586Z test result: FAILED. 630 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 192.32s
+2026-12-03T07:49:27.2471714Z test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+2026-12-03T07:49:27.3435426Z test result: ok. 210 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.09s
+2026-12-03T07:49:27.6929401Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:49:27.8525948Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:50:56.5928205Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 634 filtered out; finished in 69.86s
+2026-12-03T07:50:56.6094280Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+2026-12-03T07:50:56.6615218Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:50:56.7173979Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:50:56.7532346Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:50:56.8030052Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T07:50:56.8623675Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T08:10:47.2994952Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-03T08:13:54.5063345Z thread 'biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded' (21746) panicked at src/biomechanics/tests.rs:149:9:
+2026-12-03T08:13:54.5098292Z test result: FAILED. 601 passed; 1 failed; 4 ignored; 0 measured; 0 filtered out; finished in 189.31s
+2026-12-03T08:13:59.0788499Z ##[group]Run python tools/test_audit.py
+2026-12-03T08:13:59.0788884Z [36;1mpython tools/test_audit.py[0m
+2026-12-03T08:13:59.8054531Z ##[group]Run python tools/audit.py --output audit-report.json
+2026-12-03T08:13:59.8055016Z [36;1mpython tools/audit.py --output audit-report.json[0m
+2026-12-03T08:14:01.9561641Z   "limitations": "Declaration/hash audit only; not legal clearance, vulnerability scanning, or platform certification."
+2026-12-03T08:14:01.9861606Z   name: declaration-audit-Linux
+2026-12-03T08:14:01.9861903Z   path: audit-report.json
+2026-12-03T08:14:03.2424845Z Artifact declaration-audit-Linux.zip successfully finalized. Artifact ID 15698946689
+2026-12-03T08:14:03.2426337Z Artifact declaration-audit-Linux has been successfully uploaded! Final size is 2348 bytes. Artifact ID is 15698946689

@@ -1,0 +1,18 @@
+--- before-selector-api.rs
++++ after-selector-api.rs
+@@ -43,11 +43,12 @@
+ }
+ fn select_scene(bodies: &mut RigidBodySet, legacy: bool) {
+     if legacy {
+-        let (_, body) = bodies
+-            .iter_mut()
++        let handle = bodies
++            .iter()
+             .find(|(_, body)| body.is_dynamic())
++            .map(|(handle, _)| handle)
+             .expect("actual dynamic scene member");
+-        body.set_ccd_compatibility(CcdCompatibility::LegacyHeapModernTier);
++        bodies.get_mut(handle).unwrap().set_ccd_compatibility(CcdCompatibility::LegacyHeapModernTier);
+     }
+ }
+ fn hash_body(h: &mut DefaultHasher, b: &RigidBody) {

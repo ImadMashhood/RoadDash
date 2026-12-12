@@ -1,0 +1,8 @@
+{
+  "stage": "sourcecopy before Cargo",
+  "attempted_checkout": "/tmp/epic01-direction-physical-execution/checkout",
+  "error": "Errno122 Disk quota exceeded while copying content/world/city5300.json and subsequent content files; installer then refused incomplete checkout",
+  "physical_or_cargo_executed": false,
+  "retained_partial_checkout": true,
+  "resolution": "new unique HOME/btrfs execution checkout, no source/assertion changes; TMPDIR on HOME"
+}

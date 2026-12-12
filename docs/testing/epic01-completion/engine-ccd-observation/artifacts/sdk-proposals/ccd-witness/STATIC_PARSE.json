@@ -1,0 +1,24 @@
+{
+  "not_typechecked": true,
+  "not_applied_to_profile_or_main": true,
+  "checks": [
+    {
+      "file": "parse-only-overlay/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "source_sha256": "b5360d12f1796ff65d399d9a81d0f24237af86d9e1c04ceaf19dd39550dbfafc",
+      "rustfmt_parse_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "parse-only-overlay/vendor/rapier3d-0.36.1/src/dynamics/ccd_raw_probe.rs",
+      "source_sha256": "6a37061351e6ef12c9febe3e6d44487f549e4898e444bbe71e95e1fa2e08237c",
+      "rustfmt_parse_exit": 0,
+      "stderr": ""
+    },
+    {
+      "file": "parse-only-overlay/vendor/rapier3d-0.36.1/src/dynamics/mod.rs",
+      "source_sha256": "32cf4a12cfc52eb6a10cef91749f7d621e4f987c824334f452674ea84e170817",
+      "rustfmt_parse_exit": 0,
+      "stderr": ""
+    }
+  ]
+}

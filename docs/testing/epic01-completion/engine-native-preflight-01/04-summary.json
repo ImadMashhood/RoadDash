@@ -1,0 +1,29 @@
+{
+  "actual_setup_tick": 1800,
+  "dropped_rows": 0,
+  "engine03_closure": false,
+  "errors": [],
+  "first_fixed_racing_tick": 1801,
+  "gpu_source_frame_attribution_available": false,
+  "gpu_valid_measurements_per_path": {
+    "render/early_mesh_preprocessing/elapsed_gpu": 2632,
+    "render/early_prepass_indirect_parameters_building/elapsed_gpu": 2632,
+    "render/late_mesh_preprocessing/elapsed_gpu": 2632,
+    "render/main_indirect_parameters_building/elapsed_gpu": 2632,
+    "render/main_opaque_pass_2d/elapsed_gpu": 4425,
+    "render/main_opaque_pass_3d/elapsed_gpu": 2632,
+    "render/main_transparent_pass_2d/elapsed_gpu": 4425,
+    "render/main_transparent_pass_3d/elapsed_gpu": 2632,
+    "render/shadow_directional_light_0_cascade_0/elapsed_gpu": 2632,
+    "render/shadow_directional_light_0_cascade_1/elapsed_gpu": 2632,
+    "render/shadow_directional_light_0_cascade_2/elapsed_gpu": 2632,
+    "render/shadow_directional_light_0_cascade_3/elapsed_gpu": 2632,
+    "render/ui/elapsed_gpu": 1792,
+    "render/upscaling/elapsed_gpu": 7056
+  },
+  "phase_gate_passed": true,
+  "requested_start_tick": 1800,
+  "row_cap": 16000,
+  "rows": 4441,
+  "schema": "historical-engine-pair-probe/v1"
+}

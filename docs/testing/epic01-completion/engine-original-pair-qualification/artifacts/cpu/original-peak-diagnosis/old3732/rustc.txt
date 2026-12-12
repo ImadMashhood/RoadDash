@@ -1,0 +1,45 @@
+error[E0609]: no field `linear` on type `bevy_rapier3d::dynamics::Velocity`
+   --> /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/original_peak_probe.rs:15:33
+    |
+ 15 |             "linear_velocity":v.linear.to_array(),"angular_velocity":v.angular.to_array(),
+    |                                 ^^^^^^
+    |                                 |
+    |                                 this is an associated function, not a method
+    |                                 unknown field
+    |
+    = note: found the following associated function; to be used as method, it must have a `self` parameter
+note: the candidate is defined in an impl for the type `bevy_rapier3d::dynamics::Velocity`
+   --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_rapier3d-0.32.0/src/dynamics/rigid_body.rs:112:5
+    |
+112 |     pub const fn linear(linvel: Vect) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+ 15 -             "linear_velocity":v.linear.to_array(),"angular_velocity":v.angular.to_array(),
+ 15 +             "linear_velocity":bevy_rapier3d::dynamics::Velocity::linear.to_array(),"angular_velocity":v.angular.to_array(),
+    |
+
+error[E0609]: no field `angular` on type `bevy_rapier3d::dynamics::Velocity`
+   --> /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/original_peak_probe.rs:15:72
+    |
+ 15 |             "linear_velocity":v.linear.to_array(),"angular_velocity":v.angular.to_array(),
+    |                                                                        ^^^^^^^
+    |                                                                        |
+    |                                                                        this is an associated function, not a method
+    |                                                                        unknown field
+    |
+    = note: found the following associated function; to be used as method, it must have a `self` parameter
+note: the candidate is defined in an impl for the type `bevy_rapier3d::dynamics::Velocity`
+   --> /home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_rapier3d-0.32.0/src/dynamics/rigid_body.rs:133:5
+    |
+133 |     pub const fn angular(angvel: Vect) -> Self {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+    |
+ 15 -             "linear_velocity":v.linear.to_array(),"angular_velocity":v.angular.to_array(),
+ 15 +             "linear_velocity":v.linear.to_array(),"angular_velocity":bevy_rapier3d::dynamics::Velocity::angular.to_array(),
+    |
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0609`.

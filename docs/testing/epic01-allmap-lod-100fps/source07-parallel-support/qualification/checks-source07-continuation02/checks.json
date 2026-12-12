@@ -1,0 +1,41 @@
+{
+  "status": "FAIL",
+  "started_utc": "2026-12-10T22:13:50.981453+00:00",
+  "source_manifest_sha256": "637e88e2221834446da4ecfe0cd81c01fd25aa806f52446de68718d11f90dfc6",
+  "commands": [
+    {
+      "name": "offline-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "offline",
+        "--lib"
+      ],
+      "status": "FAIL",
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source07-continuation02/offline-tests.txt",
+      "started_utc": "2026-12-10T22:13:51.091654+00:00",
+      "incremental": "1",
+      "pid": 192662,
+      "exit_code": 101,
+      "wall_seconds": 122.45701643999928,
+      "log_sha256": "72288412276dee01fadea596adae70a2d450c00c799e573ef3d9390015cd9d3b"
+    }
+  ],
+  "environment": {
+    "TMPDIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/temp",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "1",
+    "RUSTFLAGS": null,
+    "RAYON_NUM_THREADS": null,
+    "PYTHONPATH": "/home/imad/Documents/ChatGPT/RoadRash/tools"
+  },
+  "performance_claim": false,
+  "continuation_reason": "Original coordinator unexpectedly received SIGTERM15 during offline test compilation; preserve it as incomplete/FAIL. This independent exact-source continuation covers only remaining commands.",
+  "coordinator_pid": 192655,
+  "script_sha256": "64b63820b859854c93dd1410630f67ccecc71d45e2a7b639dc426e8b74465ba0",
+  "received_signals": [],
+  "finished_utc": "2026-12-10T22:15:53.676896+00:00"
+}

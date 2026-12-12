@@ -1,0 +1,118 @@
+{
+  "date_utc": "2026-12-04T13:01:15.300051+00:00",
+  "main_file": "src/online/discovery.rs",
+  "pre_promotion_sha256": "9065df8791d01cb1863fc2fe91da6d4a877116c6bbcc681ed2af19be67e39748",
+  "post_promotion_sha256": "2b9005a1b2de0f0147e29a5a63867e7ee6a1b480491ccec0e50b6f2da6114067",
+  "runtime_before_cfgtest_byte_identical": true,
+  "runtime_prefix_sha256": "18bbf704bd533ffa60ce56ff7fd1c58ecd91d4dfbe2dc7d741c1e4b9f2a67388",
+  "test_policy": "mainline::DEFAULT_REQUEST_TIMEOUT; installed and existing production2s",
+  "outer_deadline_seconds": 8,
+  "exact_endpoint_preserved": {
+    "loopback": true,
+    "port": 47654
+  },
+  "retries_added": false,
+  "latency_control_promoted_to_main": false,
+  "registered_assets_source_row": false,
+  "integrated_main_checks_and_new_windows_ci": "PENDING_ROOT",
+  "no_task_closure": true,
+  "original_failure": {
+    "log_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/windows-8512-failure.log",
+    "bytes": 371804,
+    "sha256": "88125bb8f5722b6f945fec17c1950f14d35bab83f6b38b8c5ca7b8776d60690b",
+    "ci_receipt": "docs/testing/epic01-completion/ci-8512/RESULT.json",
+    "cause_unproven": true
+  },
+  "archives": [
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/PREPARATION.json",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/PREPARATION.json",
+      "bytes": 1433,
+      "sha256": "38c82ee10fecc26b339a308783184680e15b732a9cf2745b39b2b4e88519f50b"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/diagnostic-only.patch",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/diagnostic-only.patch",
+      "bytes": 2947,
+      "sha256": "39bdd6a7f406aadec47fb72a715b9ea9952eb67c5780738213051fcf18b0ec9f"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/production-default-from-diagnostic.patch",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/production-default-from-diagnostic.patch",
+      "bytes": 414,
+      "sha256": "9d1ea0f24e1f18131e6a94cd00e28412479b8a75e051bb8984afb937bc58387e"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/delayed_loopback_control.rs",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/delayed_loopback_control.rs",
+      "bytes": 6341,
+      "sha256": "8ab6f7683ab26e5da67cff812ecb81c8c5a937acc8843b1a67734afbe9f87649"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/DELAYED_LOOPBACK_CONTROL.md",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/DELAYED_LOOPBACK_CONTROL.md",
+      "bytes": 3323,
+      "sha256": "14db7689ae5dbb261489ed32dd20eb5608c507a646a8a788e23c478df5887f77"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/actual-windows-excerpt.txt",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/actual-windows-excerpt.txt",
+      "bytes": 978,
+      "sha256": "f736b1af743a5a9906ff4932d9ed6ba3c7df3b404357b26a1e4b40b1d3db2f68"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/discovery-diagnostic.rs",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/discovery-diagnostic.rs",
+      "bytes": 12008,
+      "sha256": "b83429e74bb1ed438806ff6a810f5bbf5d98b211f9971e2165f29494176ba9c9"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/discovery-production-timeout-candidate.rs",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/discovery-production-timeout-candidate.rs",
+      "bytes": 12015,
+      "sha256": "4292e35eac8978ef5951af862343b9b7daf4ba4237d3a340265015dd02a3b7c1"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/receipt.json",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/receipt.json",
+      "bytes": 7263,
+      "sha256": "83012204dc41c83b467578f5caed7b04c35e944ebb3ea9db1f3e2f2331d4f635"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/RESULT.md",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/RESULT.md",
+      "bytes": 2999,
+      "sha256": "6c9c0989367867f3926d9e8b1e183ba0a0bcc61821a745af34d8ef7efc01d9a3"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/harness.rs",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/harness.rs",
+      "bytes": 12685,
+      "sha256": "54df601781548eacac60cabf799e30cb50c286727822860ef094d81a9bf1f7f4"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/compiler.jsonl",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/compiler.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/original250ms_diagnostic.txt",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/original250ms_diagnostic.txt",
+      "bytes": 370,
+      "sha256": "f891b9ed6d4f6740d95ede3e94da777d67fd43efda3bb0fff9bfcc01dbb90aa6"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/delayed_owned_loopback_response_respects_actual_request_expiry.txt",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/delayed_owned_loopback_response_respects_actual_request_expiry.txt",
+      "bytes": 647,
+      "sha256": "b3cefe0d486447c7ca77c874de48431484564281ab7e1e1de833c97eb4b60d18"
+    },
+    {
+      "original_path": "/tmp/epic01-windows8512-dht-proposal/qualification/production_default_diagnostic.txt",
+      "archived": "docs/testing/epic01-completion/dht-request-policy/qualification/production_default_diagnostic.txt",
+      "bytes": 378,
+      "sha256": "b2c4d4834c4acd42dbef361c2404242d47b9d08bfe7b584fb91384562208ddf9"
+    }
+  ]
+}

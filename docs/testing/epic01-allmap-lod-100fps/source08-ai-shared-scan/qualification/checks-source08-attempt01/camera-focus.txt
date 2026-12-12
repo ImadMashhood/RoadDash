@@ -1,0 +1,10 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 21s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 1 test
+CAMERA_CADENCE_DIAGNOSTIC [(60, 299, Vec3(284.92493, 0.0, 120.95382), Vec3(286.50616, 2.7000003, 117.09348)), (120, 299, Vec3(284.92493, 0.0, 120.95382), Vec3(286.58167, 2.6999996, 116.89661)), (144, 299, Vec3(284.92493, 0.0, 120.95382), Vec3(286.5924, 2.7000003, 116.86179))]
+test game::camera_tests::interpolated_camera_is_finite_and_continuous_at_120_and_144_hz ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 851 filtered out; finished in 1.66s
+

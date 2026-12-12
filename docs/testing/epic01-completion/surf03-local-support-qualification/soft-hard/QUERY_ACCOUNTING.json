@@ -1,0 +1,16 @@
+{
+  "wall": {
+    "actual_rows": 24,
+    "SDK_fixture_intersection_calls": 24,
+    "direct_fixture_signed_contact_calls": 24,
+    "raw_fixture_diagnostic_queries_field_limit": "counts SDK intersection only; signed contact was separately added and is included here",
+    "existing_action_query_observer_extra_queries": 0
+  },
+  "ceiling": {
+    "actual_rows": 4,
+    "SDK_fixture_intersection_calls": 4,
+    "direct_fixture_signed_contact_calls": 4,
+    "raw_fixture_diagnostic_queries_field_limit": "counts SDK intersection only; signed contact was separately added and is included here",
+    "existing_action_query_observer_extra_queries": 0
+  }
+}

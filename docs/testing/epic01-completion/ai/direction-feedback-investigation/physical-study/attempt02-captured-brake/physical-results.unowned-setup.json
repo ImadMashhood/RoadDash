@@ -1,0 +1,153 @@
+{
+  "captured_body_pose_and_velocities": {
+    "actual_escape_goal": [
+      -385.4769287109375,
+      755.9575805664062
+    ],
+    "backend_angular_velocity": [
+      -0.00003209418719052337,
+      4.906733439696831e-12,
+      0.00001356953362119384
+    ],
+    "backend_position": [
+      -382.5475463867187,
+      2.4928228855133057,
+      734.8435668945312
+    ],
+    "backend_rotation": [
+      0.0033012402709573507,
+      -0.2729138731956482,
+      -0.00021275349718052897,
+      0.9620327949523926
+    ],
+    "backend_velocity": [
+      -1.3761166334152222,
+      -0.02063537947833538,
+      2.249305725097656
+    ],
+    "drive_intent": "VehicleIntent { throttle: false, brake: true, steer: 0.0, nitro: false, throttle_amount: 0.0, brake_amount: 1.0 }",
+    "ecs_pose": {
+      "position": [
+        -382.5475463867187,
+        2.4928228855133057,
+        734.8435668945312
+      ],
+      "rotation_xyzw": [
+        0.0033012402709573507,
+        -0.2729138433933258,
+        -0.0002127534826286137,
+        0.9620327949523926
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": true,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": false,
+    "lane": 8.609025955200195,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 2.651083469390869,
+    "plan": {
+      "avoiding": true,
+      "lane": 8.049860000610352,
+      "speed": 0.0
+    },
+    "progress": 833.690673828125,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 660,
+    "speed": 2.6368682384490967,
+    "suspension": [
+      0.0004947185516357422,
+      -0.00025600194931030273
+    ],
+    "tick": 800,
+    "wasted": "None"
+  },
+  "captured_memory": {
+    "backward": false,
+    "best_progress": 831.19,
+    "blocked": 0.1,
+    "departing": true,
+    "heading": [
+      -0.5251157283782959,
+      0.8510308265686035
+    ],
+    "path": [
+      [
+        -385.4769287109375,
+        755.9575805664062
+      ]
+    ],
+    "retry": 1.000001,
+    "reverse": false,
+    "stalled": 11.000004
+  },
+  "initial_owned_departure": false,
+  "one_initial_state_only": true,
+  "production_planner_and_vehicle_after_setup": true,
+  "queries": {
+    "initial_actual_shape_overlaps": 0,
+    "original_proxy_clear": false,
+    "original_proxy_hit": "Some((13676v0, ShapeCastHit { time_of_impact: 0.48010182, details: Some(ShapeCastHitDetails { witness1: Vec3(-383.64557, 3.1996112, 735.6997), witness2: Vec3(-1.0319824, 0.000187397, 0.38061523), normal1: Vec3(0.938259, 0.0, -0.34593374), normal2: Vec3(-0.938259, 0.0, 0.34593374) }), status: Converged, subshape1: 210, subshape2: 0 }))"
+  },
+  "support": {
+    "configurations_active": [
+      true
+    ],
+    "ecs_ground_count": 1156,
+    "fixed_elapsed": 0.016666667,
+    "fixed_tick": 1,
+    "phase": "Countdown",
+    "race_elapsed": 0.0,
+    "registered_collider_handles": 6647,
+    "registered_ground_handles": 1156,
+    "scope": "same original wheel ray dimensions/filter before ego creation; observation only",
+    "wheel_rays": [
+      {
+        "accepted_original_vehicle_normal": true,
+        "entity": 4294953617,
+        "name": "Metro solid -2 2 / role 26",
+        "normal": [
+          -0.0009052712703123689,
+          0.9999726414680481,
+          0.00733433710411191
+        ],
+        "origin": [
+          -382.13922119140625,
+          3.3976669311523438,
+          734.1856079101562
+        ],
+        "toi": 0.8994566798210144
+      },
+      {
+        "accepted_original_vehicle_normal": true,
+        "entity": 4294953617,
+        "name": "Metro solid -2 2 / role 26",
+        "normal": [
+          -0.0009052712703123689,
+          0.9999726414680481,
+          0.00733433710411191
+        ],
+        "origin": [
+          -382.9583740234375,
+          3.387939453125,
+          735.51318359375
+        ],
+        "toi": 0.9002079367637634
+      }
+    ]
+  },
+  "warmup_ready": true,
+  "world_scope": "actual Hills/city factory geometry, not original native full roster/solver replay"
+}

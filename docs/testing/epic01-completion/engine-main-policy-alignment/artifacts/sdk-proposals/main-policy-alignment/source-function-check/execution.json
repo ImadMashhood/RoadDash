@@ -1,0 +1,41 @@
+{
+  "scope": "source-extracted exact main pure function; no runtime policy application or SDK/source/target changes",
+  "source_sha256": "97d081b981dd2c35aa14ab858f564b3e2c8fa053ea3cb7ed0e35f3977b8eb9ea",
+  "certificate_sha256": "92998b46a9a865b4c60625745bbbe406ecb090fbbce48f7ea92996a4601193c6",
+  "command": [
+    "rustup",
+    "run",
+    "1.97.1",
+    "rustc",
+    "--edition=2021",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/main-policy-alignment/source_function_probe.rs",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "target-cpu=x86-64",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps",
+    "--extern",
+    "bevy_rapier3d=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libserde_json-90a0f14728186346.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/sdk-proposals/main-policy-alignment/source-function-check/probe"
+  ],
+  "linked_rlibs": {
+    "bevy_rapier3d": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libbevy_rapier3d-4d8bc4218a377772.rlib",
+      "sha256": "07a42005e0c92be6f6c6f16e3e938c19e08187df4bae69f4cc8dc9d58a28acc2"
+    },
+    "serde_json": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/targets/new9a-stage-f-ccd-witness/release/deps/libserde_json-90a0f14728186346.rlib",
+      "sha256": "84b04a253917ea822c941686e07725b24f0c256d5ed1e1cc9d2f8bf260220847"
+    }
+  },
+  "compile_exit_code": 0,
+  "run_exit_code": 0,
+  "results_sha256": "34cc188aa865efcc0a9781062e93fe7bc958922e4bd79772a0622fb1c8d4cdee",
+  "source_unchanged": true,
+  "certificate_unchanged": true,
+  "rlibs_unchanged": true
+}

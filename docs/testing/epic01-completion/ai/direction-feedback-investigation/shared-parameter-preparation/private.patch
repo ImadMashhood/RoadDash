@@ -1,0 +1,330 @@
+--- a/src/game/driving.rs
++++ b/src/game/driving.rs
+@@ -278,6 +278,7 @@
+     };
+ 
+     let mut escape_budget = 1usize;
++    let mut escape_parameters = super::oriented_escape::ContactParameters::default();
+     let mut crossings = Vec::new();
+     for (entity, mut r, mut recovery, mut transform, mut visibility) in &mut riders {
+         if !r.racing() {
+@@ -1288,6 +1289,7 @@
+                     };
+                     go = super::oriented_escape::admit(
+                         &ctx,
++                        &mut escape_parameters,
+                         &track,
+                         entity,
+                         route,
+--- a/src/game/oriented_escape.rs
++++ b/src/game/oriented_escape.rs
+@@ -13,18 +13,22 @@
+     other_max_skin: f32,
+ }
+ impl ContactBudget {
+-    fn actual(
+-        ctx: &RapierContext<'_>,
+-        ego: &bevy_rapier3d::rapier::geometry::Collider,
+-    ) -> Option<Self> {
++    fn broad(self) -> f32 {
++        self.prediction + self.own_skin + self.other_max_skin
++    }
++}
++#[derive(Clone, Copy)]
++struct GlobalContactParameters {
++    prediction: f32,
++    other_max_skin: f32,
++}
++impl GlobalContactParameters {
++    fn actual(ctx: &RapierContext<'_>) -> Option<Self> {
+         let prediction = ctx.simulation.integration_parameters.prediction_distance();
+-        let own_skin = ego.contact_skin();
+-        if !prediction.is_finite() || prediction < 0. || !own_skin.is_finite() || own_skin < 0. {
++        if !prediction.is_finite() || prediction < 0. {
+             return None;
+         }
+         let mut other_max_skin = 0f32;
+-        // One actual parameter scan per escape admission call, not one per arc.
+-        // Must be measured/shared before any field-performance claim.
+         for (_, other) in ctx.colliders.colliders.iter() {
+             if !other.is_enabled() || other.is_sensor() {
+                 continue;
+@@ -35,15 +39,57 @@
+             }
+             other_max_skin = other_max_skin.max(skin);
+         }
+-        let budget = Self {
++        Some(Self {
+             prediction,
++            other_max_skin,
++        })
++    }
++}
++#[derive(Clone, Copy, Default)]
++enum ParameterRead {
++    #[default]
++    Unread,
++    Invalid,
++    Ready(GlobalContactParameters),
++}
++/// One immutable physics-context parameter snapshot per drive-system call.
++/// Construct locally for that call; never retain across ticks or contexts.
++#[derive(Default)]
++pub(super) struct ContactParameters {
++    state: ParameterRead,
++    #[cfg(test)]
++    scans: usize,
++}
++impl ContactParameters {
++    fn for_owner(
++        &mut self,
++        ctx: &RapierContext<'_>,
++        ego: &bevy_rapier3d::rapier::geometry::Collider,
++    ) -> Option<ContactBudget> {
++        let own_skin = ego.contact_skin();
++        if !own_skin.is_finite() || own_skin < 0. {
++            return None;
++        }
++        if matches!(self.state, ParameterRead::Unread) {
++            #[cfg(test)]
++            {
++                self.scans += 1;
++            }
++            self.state = match GlobalContactParameters::actual(ctx) {
++                Some(global) => ParameterRead::Ready(global),
++                None => ParameterRead::Invalid,
++            };
++        }
++        let ParameterRead::Ready(global) = self.state else {
++            return None;
++        };
++        let budget = ContactBudget {
++            prediction: global.prediction,
+             own_skin,
+-            other_max_skin,
++            other_max_skin: global.other_max_skin,
+         };
++        // Keep the original per-owner arithmetic order and overflow rejection.
+         budget.broad().is_finite().then_some(budget)
+-    }
+-    fn broad(self) -> f32 {
+-        self.prediction + self.own_skin + self.other_max_skin
+     }
+ }
+ fn guard_shape(shape: &dyn Shape, budget: f32, depth: usize) -> Option<SharedShape> {
+@@ -230,6 +276,7 @@
+ #[allow(clippy::too_many_arguments)]
+ pub(super) fn admit(
+     ctx: &RapierContext<'_>,
++    parameters: &mut ContactParameters,
+     track: &Track,
+     owner: Entity,
+     route: usize,
+@@ -253,7 +300,7 @@
+     let Some(body) = ctx.colliders.colliders.get(*handle) else {
+         return unresolved_query(memory, fallback_heading, go);
+     };
+-    let Some(contact_budget) = ContactBudget::actual(ctx, body) else {
++    let Some(contact_budget) = parameters.for_owner(ctx, body) else {
+         return unresolved_query(memory, fallback_heading, go);
+     };
+     let pose = *body.position();
+@@ -322,6 +369,172 @@
+ mod tests {
+     use super::*;
+     use bevy::ecs::system::RunSystemOnce;
++    use bevy_rapier3d::{
++        plugin::context::{
++            RapierContextColliders, RapierContextJoints, RapierContextSimulation,
++            RapierRigidBodySet,
++        },
++        rapier::geometry::{Collider as RawCollider, ColliderBuilder},
++    };
++    #[derive(Default)]
++    struct ParameterWorld {
++        simulation: RapierContextSimulation,
++        colliders: RapierContextColliders,
++        joints: RapierContextJoints,
++        rigidbody_set: RapierRigidBodySet,
++    }
++    impl ParameterWorld {
++        fn context(&self) -> RapierContext<'_> {
++            RapierContext {
++                simulation: &self.simulation,
++                colliders: &self.colliders,
++                joints: &self.joints,
++                rigidbody_set: &self.rigidbody_set,
++            }
++        }
++    }
++    fn parameter_owner(skin: f32) -> RawCollider {
++        ColliderBuilder::cuboid(0.36, 0.28, 1.05)
++            .contact_skin(skin)
++            .build()
++    }
++    #[test]
++    fn actual_context_parameter_scan_is_lazy_and_shared_between_distinct_owners() {
++        let mut world = ParameterWorld::default();
++        let first = world.colliders.colliders.insert(parameter_owner(0.01));
++        let second = world.colliders.colliders.insert(parameter_owner(0.03));
++        world.colliders.colliders.insert(parameter_owner(0.13));
++        world.colliders.colliders.insert(
++            ColliderBuilder::ball(1.)
++                .sensor(true)
++                .contact_skin(f32::NAN)
++                .build(),
++        );
++        world.colliders.colliders.insert(
++            ColliderBuilder::ball(1.)
++                .enabled(false)
++                .contact_skin(-1.)
++                .build(),
++        );
++        let ctx = world.context();
++        let mut parameters = ContactParameters::default();
++        assert_eq!(parameters.scans, 0);
++        for (owner, skin) in [(first, 0.01), (second, 0.03), (first, 0.01)] {
++            let budget = parameters
++                .for_owner(&ctx, ctx.colliders.colliders.get(owner).unwrap())
++                .unwrap();
++            assert_eq!(
++                budget.prediction,
++                ctx.simulation.integration_parameters.prediction_distance()
++            );
++            assert_eq!(budget.own_skin, skin);
++            assert_eq!(budget.other_max_skin, 0.13);
++            assert_eq!(
++                budget.broad().to_bits(),
++                (budget.prediction + skin + 0.13).to_bits()
++            );
++            assert_eq!(parameters.scans, 1);
++        }
++    }
++    #[test]
++    fn empty_actual_context_has_zero_other_skin_and_owner_failures_do_not_poison_shared_data() {
++        let world = ParameterWorld::default();
++        let ctx = world.context();
++        let mut parameters = ContactParameters::default();
++        assert!(
++            parameters
++                .for_owner(&ctx, &parameter_owner(f32::NAN))
++                .is_none()
++        );
++        assert_eq!(parameters.scans, 0);
++        for skin in [0., 0.4] {
++            let budget = parameters.for_owner(&ctx, &parameter_owner(skin)).unwrap();
++            assert_eq!(budget.own_skin, skin);
++            assert_eq!(budget.other_max_skin, 0.);
++            assert_eq!(parameters.scans, 1);
++        }
++        let mut overflow_world = ParameterWorld::default();
++        overflow_world
++            .simulation
++            .integration_parameters
++            .normalized_prediction_distance = f32::MAX;
++        let mut overflow_parameters = ContactParameters::default();
++        assert!(
++            overflow_parameters
++                .for_owner(&overflow_world.context(), &parameter_owner(f32::MAX))
++                .is_none()
++        );
++        let normal = overflow_parameters
++            .for_owner(&overflow_world.context(), &parameter_owner(0.))
++            .unwrap();
++        assert_eq!(normal.prediction, f32::MAX);
++        assert_eq!(normal.broad(), f32::MAX);
++        assert_eq!(overflow_parameters.scans, 1);
++    }
++    #[test]
++    fn invalid_actual_global_parameters_are_read_once_and_rejected_for_every_owner() {
++        for (prediction, skin) in [(f32::NAN, 0.1), (-0.1, 0.1), (0.02, f32::NAN), (0.02, -0.1)] {
++            let mut world = ParameterWorld::default();
++            world
++                .simulation
++                .integration_parameters
++                .normalized_prediction_distance = prediction;
++            world.colliders.colliders.insert(parameter_owner(skin));
++            let ctx = world.context();
++            let mut parameters = ContactParameters::default();
++            for owner_skin in [0., 0.03] {
++                assert!(
++                    parameters
++                        .for_owner(&ctx, &parameter_owner(owner_skin))
++                        .is_none()
++                );
++                assert_eq!(parameters.scans, 1);
++            }
++        }
++    }
++    #[test]
++    fn a_new_drive_call_recomputes_actual_changed_and_previously_invalid_parameters() {
++        let mut world = ParameterWorld::default();
++        world
++            .simulation
++            .integration_parameters
++            .normalized_prediction_distance = 0.02;
++        let obstacle = world.colliders.colliders.insert(parameter_owner(0.04));
++        let owner = parameter_owner(0.01);
++        {
++            let mut call = ContactParameters::default();
++            let budget = call.for_owner(&world.context(), &owner).unwrap();
++            assert_eq!((budget.prediction, budget.other_max_skin), (0.02, 0.04));
++            assert_eq!(call.scans, 1);
++        }
++        world
++            .colliders
++            .colliders
++            .get_mut(obstacle)
++            .unwrap()
++            .set_contact_skin(f32::NAN);
++        {
++            let mut call = ContactParameters::default();
++            assert!(call.for_owner(&world.context(), &owner).is_none());
++            assert_eq!(call.scans, 1);
++        }
++        world
++            .colliders
++            .colliders
++            .get_mut(obstacle)
++            .unwrap()
++            .set_contact_skin(0.17);
++        world
++            .simulation
++            .integration_parameters
++            .normalized_prediction_distance = 0.07;
++        {
++            let mut call = ContactParameters::default();
++            let budget = call.for_owner(&world.context(), &owner).unwrap();
++            assert_eq!((budget.prediction, budget.other_max_skin), (0.07, 0.17));
++            assert_eq!(call.scans, 1);
++        }
++    }
+     #[test]
+     fn missing_backend_body_stops_active_departure_without_changing_original_control() {
+         let mut app = crate::game::tests::simulation();
+@@ -329,6 +542,7 @@
+         app.world_mut()
+             .run_system_once(move |read: ReadRapierContext, track: Res<Track>| {
+                 let ctx = read.single().unwrap();
++                let mut parameters = ContactParameters::default();
+                 for active in [false, true] {
+                     let mut memory = rr_core::escape::Memory::default();
+                     memory
+@@ -338,6 +552,7 @@
+                     memory.heading = Some([1., 0.]);
+                     let permitted = admit(
+                         &ctx,
++                        &mut parameters,
+                         &track,
+                         owner,
+                         0,
+@@ -466,7 +681,8 @@
+                     contact.dist > 0.,
+                     "positive-gap prediction control must remain nonpenetrating"
+                 );
+-                let budget = ContactBudget::actual(&ctx, ego).unwrap();
++                let mut parameters = ContactParameters::default();
++                let budget = parameters.for_owner(&ctx, ego).unwrap();
+                 assert!(
+                     !motion_clear(
+                         &ctx,

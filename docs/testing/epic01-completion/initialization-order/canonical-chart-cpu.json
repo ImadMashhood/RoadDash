@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "stock",
+    "cases": 18,
+    "flags": {},
+    "elapsed_s": 14.190991533978377,
+    "cpu_s": 30.800875
+  },
+  {
+    "mode": "old-limits",
+    "cases": 18,
+    "flags": {
+      "RR_OLD_LIMITS": "1"
+    },
+    "elapsed_s": 15.082165908999741,
+    "cpu_s": 38.980453999999995
+  }
+]

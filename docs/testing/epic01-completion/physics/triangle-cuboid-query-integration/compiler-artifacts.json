@@ -1,0 +1,815 @@
+{
+  "app-compiler-retry.jsonl": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glam@0.33.12",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glam",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "approx-05",
+        "bytemuck",
+        "encase",
+        "encase-012",
+        "f64",
+        "float-types",
+        "i16",
+        "i32",
+        "i64",
+        "i8",
+        "integer-types",
+        "nostd-libm",
+        "rand",
+        "rand-010",
+        "serde",
+        "std",
+        "u16",
+        "u32",
+        "u64",
+        "u8"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-94913e22a8511450.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-94913e22a8511450.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glamx@0.3.1",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glamx",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "i32",
+        "nalgebra",
+        "nostd-libm",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-549017b750bd6f4d.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-549017b750bd6f4d.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/parry#parry3d@0.31.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/parry/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "parry3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/parry/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "f32",
+        "hashbrown",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "slab",
+        "smallvec",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-04f8a2b9e9486f28.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-04f8a2b9e9486f28.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "rapier3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "f32",
+        "parallel",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-ecdd9a8130677402.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-ecdd9a8130677402.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/app#road-dash@0.1.0",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/app/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "road_dash",
+        "src_path": "/tmp/epic01-animal-road-nlm/app/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "1",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": true
+      },
+      "features": [
+        "default",
+        "devtools",
+        "netplay",
+        "offline",
+        "parallel_physics"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-f2c2a86bf005562f"
+      ],
+      "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-f2c2a86bf005562f",
+      "fresh": false
+    }
+  ],
+  "guards-control-compiler.jsonl": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glam@0.33.12",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glam",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "approx-05",
+        "f64",
+        "i32",
+        "nostd-libm",
+        "std",
+        "u32"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-bb8caae7df19d716.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-bb8caae7df19d716.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glamx@0.3.1",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glamx",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "i32",
+        "nalgebra",
+        "nostd-libm",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-2777b91a2b20c4b6.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-2777b91a2b20c4b6.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1#parry3d@0.31.1",
+      "manifest_path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "parry3d",
+        "src_path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/parry3d-0.31.1/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "f32",
+        "hashbrown",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "slab",
+        "smallvec",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-e362eba9ac7a07c4.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-e362eba9ac7a07c4.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "rapier3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "f32",
+        "parallel",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-b3d6f8e09a71f580.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-b3d6f8e09a71f580.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/guards-main-control#rr-legacy-heap-guards@0.1.0",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/guards-main-control/Cargo.toml",
+      "target": {
+        "kind": [
+          "bin"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "rr-legacy-heap-guards",
+        "src_path": "/tmp/epic01-animal-road-nlm/guards-main-control/src/main.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "1",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+      ],
+      "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+      "fresh": false
+    }
+  ],
+  "guards-repaired-compiler.jsonl": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glam@0.33.12",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glam",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "approx-05",
+        "f64",
+        "i32",
+        "nostd-libm",
+        "std",
+        "u32"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-bb8caae7df19d716.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-bb8caae7df19d716.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glamx@0.3.1",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glamx",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "i32",
+        "nalgebra",
+        "nostd-libm",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-2777b91a2b20c4b6.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-2777b91a2b20c4b6.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/parry#parry3d@0.31.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/parry/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "parry3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/parry/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "f32",
+        "hashbrown",
+        "parallel",
+        "rayon",
+        "required-features",
+        "rstar",
+        "slab",
+        "smallvec",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-77dd16721a4fc347.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-77dd16721a4fc347.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1#rapier3d@0.36.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "rapier3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/app/vendor/rapier3d-0.36.1/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "f32",
+        "parallel",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-86025800372ff14f.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/librapier3d-86025800372ff14f.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/guards#rr-legacy-heap-guards@0.1.0",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/guards/Cargo.toml",
+      "target": {
+        "kind": [
+          "bin"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "rr-legacy-heap-guards",
+        "src_path": "/tmp/epic01-animal-road-nlm/guards/src/main.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "1",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+      ],
+      "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+      "fresh": false
+    }
+  ],
+  "expanded-controls-fresh-compiler.jsonl": [
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glam@0.33.12",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glam",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glam-0.33.12/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "approx-05",
+        "i32",
+        "nostd-libm",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-57f68e3af81449fa.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglam-57f68e3af81449fa.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#glamx@0.3.1",
+      "manifest_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "glamx",
+        "src_path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glamx-0.3.1/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "approx",
+        "i32",
+        "nostd-libm",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-aa5abfd7c439bc62.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libglamx-aa5abfd7c439bc62.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/parry#parry3d@0.31.1",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/parry/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "parry3d",
+        "src_path": "/tmp/epic01-animal-road-nlm/parry/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [
+        "alloc",
+        "default",
+        "dim3",
+        "downcast-rs",
+        "ena",
+        "f32",
+        "hashbrown",
+        "required-features",
+        "rstar",
+        "slab",
+        "smallvec",
+        "spade",
+        "std"
+      ],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-f1a0df2d8af4f679.rlib",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/libparry3d-f1a0df2d8af4f679.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/micro#animal-road-nlm-micro@0.1.0",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/micro/Cargo.toml",
+      "target": {
+        "kind": [
+          "test"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "query_controls",
+        "src_path": "/tmp/epic01-animal-road-nlm/micro/tests/query_controls.rs",
+        "edition": "2024",
+        "doc": false,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "1",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": true
+      },
+      "features": [],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/query_controls-726b26cf515676b8"
+      ],
+      "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/query_controls-726b26cf515676b8",
+      "fresh": false
+    },
+    {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///tmp/epic01-animal-road-nlm/micro#animal-road-nlm-micro@0.1.0",
+      "manifest_path": "/tmp/epic01-animal-road-nlm/micro/Cargo.toml",
+      "target": {
+        "kind": [
+          "bin"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "animal-road-nlm-micro",
+        "src_path": "/tmp/epic01-animal-road-nlm/micro/src/main.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "1",
+        "debuginfo": 2,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/animal-road-nlm-micro"
+      ],
+      "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/animal-road-nlm-micro",
+      "fresh": false
+    }
+  ]
+}

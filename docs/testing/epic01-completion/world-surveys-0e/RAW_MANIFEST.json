@@ -1,0 +1,242 @@
+[
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/summary.json",
+    "original_bytes": 323,
+    "original_sha256": "3a6e0fc565f6f8f4da2150df8a77419adde551db43cd8af5133aa069b08d58de",
+    "retained": "original-group-summary.json",
+    "retained_bytes": 323,
+    "retained_sha256": "3a6e0fc565f6f8f4da2150df8a77419adde551db43cd8af5133aa069b08d58de"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/execution.json",
+    "original_bytes": 5670,
+    "original_sha256": "8959a8b637359012dfef87b383ba6277db10ae73ef7213b2aa35a78671d4ce5d",
+    "retained": "inspect-city/execution.json",
+    "retained_bytes": 5670,
+    "retained_sha256": "8959a8b637359012dfef87b383ba6277db10ae73ef7213b2aa35a78671d4ce5d"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/native.txt",
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained": "inspect-city/native.txt",
+    "retained_bytes": 0,
+    "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-city/inspect.json",
+    "original_bytes": 3030,
+    "original_sha256": "3c7a2a731d9288ade8a4d105e48d02249d57fdf86bb4827795329997a12d1ce6",
+    "retained": "inspect-city/inspect.json",
+    "retained_bytes": 3030,
+    "retained_sha256": "3c7a2a731d9288ade8a4d105e48d02249d57fdf86bb4827795329997a12d1ce6"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/execution.json",
+    "original_bytes": 2166,
+    "original_sha256": "f1ebac2fe84c8c1be0c3f50cfd66e47f54acbb9db394fe1afddf168731400125",
+    "retained": "inspect-metro/execution.json",
+    "retained_bytes": 2166,
+    "retained_sha256": "f1ebac2fe84c8c1be0c3f50cfd66e47f54acbb9db394fe1afddf168731400125"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/native.txt",
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained": "inspect-metro/native.txt",
+    "retained_bytes": 0,
+    "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-metro/inspect.json",
+    "original_bytes": 183,
+    "original_sha256": "188b1902d9d19b393a40f82ab4d55a41c724cd290fbd022ecaf627c8b3c32990",
+    "retained": "inspect-metro/inspect.json",
+    "retained_bytes": 183,
+    "retained_sha256": "188b1902d9d19b393a40f82ab4d55a41c724cd290fbd022ecaf627c8b3c32990"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-valley/execution.json",
+    "original_bytes": 3469556,
+    "original_sha256": "2d155872a12aec75b084738136dbdde191294cd9a8a4435863ea27016eaf8acf",
+    "retained": "inspect-valley/execution.json.gz",
+    "retained_bytes": 413165,
+    "retained_sha256": "b74dc5ac49851611c043ff1e20c7473df000380d063bf3e77345cd99e07e48fe"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-valley/native.txt",
+    "original_bytes": 135,
+    "original_sha256": "c229f87936b9fd6260264795f7ca4d3d64525681705f33b4786642453a7bedcd",
+    "retained": "inspect-valley/native.txt",
+    "retained_bytes": 135,
+    "retained_sha256": "c229f87936b9fd6260264795f7ca4d3d64525681705f33b4786642453a7bedcd"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/inspect-valley/inspect.json",
+    "original_bytes": 2925025,
+    "original_sha256": "c4a1f49371077c21ac2e907a9ab817b9f44bd20a6b6c2c99f17ef8c3170c3e49",
+    "retained": "inspect-valley/inspect.json.gz",
+    "retained_bytes": 403664,
+    "retained_sha256": "3514d719960d6abf53596f7e7e484cc3a455aae2ab7b84a02653bb3980964278"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-city/execution.json",
+    "original_bytes": 4573,
+    "original_sha256": "1c914d3da2ba7c99b084dc9221afe5618af9531d113a078442e9827093e298fc",
+    "retained": "lod-city/execution.json",
+    "retained_bytes": 4573,
+    "retained_sha256": "1c914d3da2ba7c99b084dc9221afe5618af9531d113a078442e9827093e298fc"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-city/native.txt",
+    "original_bytes": 597,
+    "original_sha256": "7e2110aa785d4cfc67f5bbd9be6a1a4951ba3f615c3aa7d48b0e751ef2056591",
+    "retained": "lod-city/native.txt",
+    "retained_bytes": 597,
+    "retained_sha256": "7e2110aa785d4cfc67f5bbd9be6a1a4951ba3f615c3aa7d48b0e751ef2056591"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-city/screenshots/lod-city/report.json",
+    "original_bytes": 431,
+    "original_sha256": "f5bd3853d4114522596020bc2b6566f8a902d4c63d255117f41999f22db28c9f",
+    "retained": "lod-city/screenshots/lod-city/report.json",
+    "retained_bytes": 431,
+    "retained_sha256": "f5bd3853d4114522596020bc2b6566f8a902d4c63d255117f41999f22db28c9f"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-valley/execution.json",
+    "original_bytes": 4630,
+    "original_sha256": "ac6088754ad174f889d083ac3199430b3a2101a37bfa70fa8858c14c89bae8ab",
+    "retained": "lod-valley/execution.json",
+    "retained_bytes": 4630,
+    "retained_sha256": "ac6088754ad174f889d083ac3199430b3a2101a37bfa70fa8858c14c89bae8ab"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-valley/native.txt",
+    "original_bytes": 524,
+    "original_sha256": "5d444e82f980f1a526b0ed4dc56ed8e03f739776636a4937482b82c2d0fb8b50",
+    "retained": "lod-valley/native.txt",
+    "retained_bytes": 524,
+    "retained_sha256": "5d444e82f980f1a526b0ed4dc56ed8e03f739776636a4937482b82c2d0fb8b50"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/lod-valley/screenshots/lod-valley/report.json",
+    "original_bytes": 439,
+    "original_sha256": "d89de06004780127a3720544cd05781ffcb9ce00c370f4335865f326243d6e6d",
+    "retained": "lod-valley/screenshots/lod-valley/report.json",
+    "retained_bytes": 439,
+    "retained_sha256": "d89de06004780127a3720544cd05781ffcb9ce00c370f4335865f326243d6e6d"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/execution.json",
+    "original_bytes": 6343,
+    "original_sha256": "176a6fbdf5402a4a8a01b996193aaa70a457ee3c33e846dbd10cf7237bd8f897",
+    "retained": "metro/execution.json",
+    "retained_bytes": 6343,
+    "retained_sha256": "176a6fbdf5402a4a8a01b996193aaa70a457ee3c33e846dbd10cf7237bd8f897"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/native.txt",
+    "original_bytes": 471,
+    "original_sha256": "928e0de9e161662aed7495a6e4d687e21a4026bbf321412aa8eacd7a85f84fd7",
+    "retained": "metro/native.txt",
+    "retained_bytes": 471,
+    "retained_sha256": "928e0de9e161662aed7495a6e4d687e21a4026bbf321412aa8eacd7a85f84fd7"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/farm-placements.json",
+    "original_bytes": 8547,
+    "original_sha256": "8f87365ad55970a06a9151680be4f77a9c59ff3552c2296d53465a7b83a8ff19",
+    "retained": "metro/screenshots/farm-placements.json",
+    "retained_bytes": 8547,
+    "retained_sha256": "8f87365ad55970a06a9151680be4f77a9c59ff3552c2296d53465a7b83a8ff19"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-authored-facades.json",
+    "original_bytes": 25478,
+    "original_sha256": "d958f81fd46bcba87c1611d4ffd4ca1f8828e905dba72b6c3cb2c8f93aacf039",
+    "retained": "metro/screenshots/metro-authored-facades.json",
+    "retained_bytes": 25478,
+    "retained_sha256": "d958f81fd46bcba87c1611d4ffd4ca1f8828e905dba72b6c3cb2c8f93aacf039"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-pedestrians.json",
+    "original_bytes": 196,
+    "original_sha256": "85e37cf400769eb4e895214351e6b992f34f8d390c5c780e8fc838d898b3ff40",
+    "retained": "metro/screenshots/metro-pedestrians.json",
+    "retained_bytes": 196,
+    "retained_sha256": "85e37cf400769eb4e895214351e6b992f34f8d390c5c780e8fc838d898b3ff40"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-performance.json",
+    "original_bytes": 1371,
+    "original_sha256": "2aafb8380725511c39c95440ac9d05ee10e533c01c84560b403075e0ed09a5d8",
+    "retained": "metro/screenshots/metro-performance.json",
+    "retained_bytes": 1371,
+    "retained_sha256": "2aafb8380725511c39c95440ac9d05ee10e533c01c84560b403075e0ed09a5d8"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-street-life.json",
+    "original_bytes": 812,
+    "original_sha256": "36618b413a57374d45afa5883d71cbdd4c206db680cb12ac282b09b0bc15c3e7",
+    "retained": "metro/screenshots/metro-street-life.json",
+    "retained_bytes": 812,
+    "retained_sha256": "36618b413a57374d45afa5883d71cbdd4c206db680cb12ac282b09b0bc15c3e7"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/metro-survey.json",
+    "original_bytes": 640,
+    "original_sha256": "a6eb2828016f63d0af7ff8ea9dd320674e4e5bb5c9eeebff6882e7d4a542aa71",
+    "retained": "metro/screenshots/metro-survey.json",
+    "retained_bytes": 640,
+    "retained_sha256": "a6eb2828016f63d0af7ff8ea9dd320674e4e5bb5c9eeebff6882e7d4a542aa71"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/pedestrian-crossings.json",
+    "original_bytes": 5849,
+    "original_sha256": "deee61dbb999f010d60ad27b6b21af538dca2748d7eba5aacfda0b5650d2536b",
+    "retained": "metro/screenshots/pedestrian-crossings.json",
+    "retained_bytes": 5849,
+    "retained_sha256": "deee61dbb999f010d60ad27b6b21af538dca2748d7eba5aacfda0b5650d2536b"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-world-surveys/metro/screenshots/urban-extra-cars.json",
+    "original_bytes": 5924,
+    "original_sha256": "07e4c8f56f18105c8edd6ac72f98f140dc21f2e6da923af69e409e222fefa6a5",
+    "retained": "metro/screenshots/urban-extra-cars.json",
+    "retained_bytes": 5924,
+    "retained_sha256": "07e4c8f56f18105c8edd6ac72f98f140dc21f2e6da923af69e409e222fefa6a5"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/docs/testing/props-in-game/native-valley-run-01.json",
+    "original_bytes": 3999,
+    "original_sha256": "83ba8c7c3ef762b967a0dfa90a7ac5fe5fcd880df3cca7dbe5d8ca164d162eaa",
+    "retained": "strict-world-valley/docs/testing/props-in-game/native-valley-run-01.json",
+    "retained_bytes": 3999,
+    "retained_sha256": "83ba8c7c3ef762b967a0dfa90a7ac5fe5fcd880df3cca7dbe5d8ca164d162eaa"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/execution.json",
+    "original_bytes": 6622,
+    "original_sha256": "9f6c03ba5585396ecb36050278b0ac5a427eb3a294a998bdae5c2d30e7f6e9e1",
+    "retained": "strict-world-valley/execution.json",
+    "retained_bytes": 6622,
+    "retained_sha256": "9f6c03ba5585396ecb36050278b0ac5a427eb3a294a998bdae5c2d30e7f6e9e1"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/native.txt",
+    "original_bytes": 704,
+    "original_sha256": "1459b2eb2d6a3ca9ad3d18accc7f7b9f7c4243575ea640f03245f73ddc6d5bb7",
+    "retained": "strict-world-valley/native.txt",
+    "retained_bytes": 704,
+    "retained_sha256": "1459b2eb2d6a3ca9ad3d18accc7f7b9f7c4243575ea640f03245f73ddc6d5bb7"
+  },
+  {
+    "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-direction-valley-strict-survey/world-valley/screenshots/world-survey.json",
+    "original_bytes": 3520,
+    "original_sha256": "cef24b4c645a6d2866bf3cb5d32681991caf378df4865adfe748c76e071f7047",
+    "retained": "strict-world-valley/screenshots/world-survey.json",
+    "retained_bytes": 3520,
+    "retained_sha256": "cef24b4c645a6d2866bf3cb5d32681991caf378df4865adfe748c76e071f7047"
+  }
+]

@@ -1,0 +1,11 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-render-witness-private/qualification/source)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3m 04s
+     Running unittests src/lib.rs (/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-85261eea253aadb1)
+
+running 3 tests
+test verification::animal_contacts::fall_render_witness::tests::bounded_prelude_retains_actual_order_and_drops_old_rows ... ok
+test verification::animal_contacts::fall_render_witness::tests::cpu_lbs_uses_actual_joint_global_and_inverse_bind_not_mesh_global ... ok
+test verification::animal_contacts::fall_render_witness::tests::no_render_app_is_reported_unknown_without_fake_gpu_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 808 filtered out; finished in 0.00s
+

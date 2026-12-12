@@ -1,0 +1,13 @@
+# Private SURF03 Stage A qualification — failed, not promoted
+
+Exact c801 production inputs, private test insertion only; original same route 0 / station 10740 / lane 10. No native run, production edit, easier-site search, geometry/force tuning, or negative-site execution.
+
+- Compile attempt01: harness failure (66 missing embedded asset paths), no tests executed. Canonical `assets/models/motion.json` had created a partial directory before the intended shared asset link. Attempt02 uses the exact shared b48 assets/art directory named in the c801 frozen-binary receipt, independently pins all 4,487 files, and compiles successfully. Both logs remain.
+- Dynamic exact test: **0 passed / 1 failed / 813 filtered**, 360 actual fixed ticks. Initial actual Ground/rest admission succeeds. Every recorded ECS/backend full-body clearance, original wheel support, finite healthy Riding check succeeds. Actual displacement is −11.912474 m along the original horizontal forward vector (actual body length 2.1 m). Raw failure is the NEW fixture’s final `Rider.speed < 0` assumption; production `vehicle.rs` publishes horizontal velocity magnitude, so its positive scalar does not disprove physical reverse. Final actual motion is recorded. No assertion changed and no rerun occurred.
+- Assisted exact test: **0 passed / 1 failed / 813 filtered**, zero reverse ticks. Both original wheel rays support the wheel-derived root Y 104.177963 m at TOI ~0.900/0.901 m, but its actual factory collider overlaps Ground entity 355v0. Initial admission correctly rejects. This does not observe or prove the hypothesized first-tick reburial. No fallback/offset or collision exclusion was attempted.
+
+The factory difference is real: Dynamic box local Y [0.47, 1.03], half-length 1.05; Assisted box local Y [0.04, 1.96], half-length 1.12. The common neutral wheel formula is not itself a guarantee that either complete actual body fits uneven resident ground.
+
+The original analytic-height initial-overlap failure and all earlier helper/qualification attempts remain untouched. Neither raw failed test is promoted to PASS. Parent must review a source-correct signed-motion assertion and Assisted admission geometry before any further qualification. Positive-grade ordinary reverse here is downhill back-out, not uphill reverse. All current source/input fences and raw report/log hashes are in RESULT.json, PREPARATION.json, ASSET_PREPARATION_REPAIR.json and TEST_BINARY.json.
+
+ROOT shared target is returned after both own test processes exit. No main files were changed or restored. Refresh main source mtimes before any subsequent main Cargo build because the target contains a private test overlay artifact.

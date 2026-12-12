@@ -1,0 +1,554 @@
+{
+  "created_utc": "2026-12-04T10:27:06.114632+00:00",
+  "entries": [
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/matrix.json",
+      "sha256": "251896ae52ca2453651a648b0541554abad86fe12af0548ea433cc8c68ab848d",
+      "bytes": 1120523,
+      "retained": "native/matrix.json.gz",
+      "stored_sha256": "ea743498193a747946ffd80c989dbdd4c90042aa4636cc9848641ea783d03903"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/native.txt",
+      "sha256": "03fa9b6461724cca25c43f84512a91f60f2c1fdfc9d76abb878f577911719170",
+      "bytes": 468,
+      "retained": "native/turn-120/native.txt",
+      "stored_sha256": "03fa9b6461724cca25c43f84512a91f60f2c1fdfc9d76abb878f577911719170"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/turn-120/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/turn-120/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/camera.json",
+      "sha256": "415c5c114d3a9b4fbdfbf9f5b3987f728b5e9a69785fa6a44f7a7c9f94b8dbb1",
+      "bytes": 51443140,
+      "retained": "native/turn-120/camera.json.gz",
+      "stored_sha256": "0e547c763fee5af0517abf5739b3dacb117c4217e1c8bf541f123111ef09d806"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/camera.json.case.json",
+      "sha256": "a675cee4e32de02559f23387838d2f67896287fdc320c71035c6ebecaf43062e",
+      "bytes": 1240195,
+      "retained": "native/turn-120/camera.json.case.json.gz",
+      "stored_sha256": "95b1faa0aad9a04d7e2aadb8eee5e18f2f99da047c0334b828277c584e1a585b"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/execution.json",
+      "sha256": "e0048b1ab4a90cc6c52ce89a3ef410f6d26d7e4f3fce4a14fc5f9b2fa0898160",
+      "bytes": 170793,
+      "retained": "native/turn-120/execution.json",
+      "stored_sha256": "e0048b1ab4a90cc6c52ce89a3ef410f6d26d7e4f3fce4a14fc5f9b2fa0898160"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/native.txt",
+      "sha256": "272f5ccb1473ef2ed4cd84dae2b454c1c66d6833a40addde3d29254161790cea",
+      "bytes": 470,
+      "retained": "native/impact-120/native.txt",
+      "stored_sha256": "272f5ccb1473ef2ed4cd84dae2b454c1c66d6833a40addde3d29254161790cea"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/impact-120/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/impact-120/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/camera.json",
+      "sha256": "7e03aec80ad53da42ff60ea631184f69d9bc3fe0f358656aa82e754bf449701d",
+      "bytes": 51961191,
+      "retained": "native/impact-120/camera.json.gz",
+      "stored_sha256": "965e823dc038174dd566947d7aded2d511870a4e8fabaa33ba7a8a88c8da4c8d"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/camera.json.case.json",
+      "sha256": "a5b17927d65419be993f58c863428a41bf452561c6750c607fb877806cb080ad",
+      "bytes": 1176765,
+      "retained": "native/impact-120/camera.json.case.json.gz",
+      "stored_sha256": "643d745156b1a36f06be73732ead8ce5f9658ba997a0b79f31802777cd6eb41b"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/execution.json",
+      "sha256": "ce8aebf13f6eb5f31d64660e9f884881e715a92495ceec4b15afbe62db2e196c",
+      "bytes": 171756,
+      "retained": "native/impact-120/execution.json",
+      "stored_sha256": "ce8aebf13f6eb5f31d64660e9f884881e715a92495ceec4b15afbe62db2e196c"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/native.txt",
+      "sha256": "77399592f6802ff926cd05552220cbf8bc1583f551b987e3cd056955c36a3bfb",
+      "bytes": 468,
+      "retained": "native/jump-120/native.txt",
+      "stored_sha256": "77399592f6802ff926cd05552220cbf8bc1583f551b987e3cd056955c36a3bfb"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/jump-120/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/jump-120/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json",
+      "sha256": "1b96bfb5cec7358b17c869017a3415a2bf274844c416ee7b808e86210c3c2b32",
+      "bytes": 54137240,
+      "retained": "native/jump-120/camera.json.gz",
+      "stored_sha256": "519349fc9399d0a96365a2c094f6adddde39b0f3ee0c6c8170a9267f85dd41b1"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/camera.json.case.json",
+      "sha256": "ece7aa0c62dd9031c6022858ffb666a6ebc7337ab9a8d79e70ed40f6a4b7927c",
+      "bytes": 1207086,
+      "retained": "native/jump-120/camera.json.case.json.gz",
+      "stored_sha256": "173518f8d9f176bc70dde87bb3064b4552297f8079f83ac1c4c1d814f44795e0"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/execution.json",
+      "sha256": "81d5c9f73891b57dc4f2e1efa4816d9bd6f3f94a856428ac4b03ccd8d506f93c",
+      "bytes": 170831,
+      "retained": "native/jump-120/execution.json",
+      "stored_sha256": "81d5c9f73891b57dc4f2e1efa4816d9bd6f3f94a856428ac4b03ccd8d506f93c"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/native.txt",
+      "sha256": "ca0cc07bdc991f06f88e6ebe3120fa3fd7b87bb2cfe6059532972c70231640e8",
+      "bytes": 468,
+      "retained": "native/turn-144/native.txt",
+      "stored_sha256": "ca0cc07bdc991f06f88e6ebe3120fa3fd7b87bb2cfe6059532972c70231640e8"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/turn-144/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/turn-144/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/camera.json",
+      "sha256": "cc9040fcc742b348adf7f2330c14c09e695a375ab309fc2d0bcfddb885b96a00",
+      "bytes": 58055617,
+      "retained": "native/turn-144/camera.json.gz",
+      "stored_sha256": "f21f82f7c6965bcfeddd7c6897aaec8c02c957041bf2db3f47e33be68eb712af"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/camera.json.case.json",
+      "sha256": "54a2a1fba3e6739b52785b5163031d6caea3e2492feeca2397e65f257b0cf4e3",
+      "bytes": 1239976,
+      "retained": "native/turn-144/camera.json.case.json.gz",
+      "stored_sha256": "2681ef5c58f747f5316907a36312ac5505a69803cab1139ada3e2f2d51cd9065"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/execution.json",
+      "sha256": "13340011b95b0b745b7b345ca56ec5ecb2d6e7b2a4a420a19d45bb90d70c505d",
+      "bytes": 170751,
+      "retained": "native/turn-144/execution.json",
+      "stored_sha256": "13340011b95b0b745b7b345ca56ec5ecb2d6e7b2a4a420a19d45bb90d70c505d"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/native.txt",
+      "sha256": "b5a6c04316641739c76c8ef835f50cd59b466662137b8b7da7b83f3b83b0425d",
+      "bytes": 470,
+      "retained": "native/impact-144/native.txt",
+      "stored_sha256": "b5a6c04316641739c76c8ef835f50cd59b466662137b8b7da7b83f3b83b0425d"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/impact-144/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/impact-144/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/camera.json",
+      "sha256": "41afabd66daced1f4d40b8da1dd3f39bfe5915f61ae9ccc2c99e87172fb3f900",
+      "bytes": 57859066,
+      "retained": "native/impact-144/camera.json.gz",
+      "stored_sha256": "3c7b0497a77c9f4f5a793d5d74f4f5e25f4a893c161117fe7b76d1f632a18553"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/camera.json.case.json",
+      "sha256": "64e080df44d9c34bcf4904ab166b40df767ad7483f351650cc6fbb43acfa9738",
+      "bytes": 1176565,
+      "retained": "native/impact-144/camera.json.case.json.gz",
+      "stored_sha256": "9a9bb8a3d354311170e926ed6f5e9dc4a9fc107d7d4bc514cb9d4d621acbc372"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/execution.json",
+      "sha256": "9cae36abcfddd656a92a8552e556dd9ecb9ba246665f44ec2944e0e2696a1129",
+      "bytes": 171720,
+      "retained": "native/impact-144/execution.json",
+      "stored_sha256": "9cae36abcfddd656a92a8552e556dd9ecb9ba246665f44ec2944e0e2696a1129"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/native.txt",
+      "sha256": "d1ac8ba78f4c2851f22195460675312f496f48f2fdcfe3f8c1d8cf6d1e3edab6",
+      "bytes": 468,
+      "retained": "native/jump-144/native.txt",
+      "stored_sha256": "d1ac8ba78f4c2851f22195460675312f496f48f2fdcfe3f8c1d8cf6d1e3edab6"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json.start",
+      "sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743",
+      "bytes": 32,
+      "retained": "native/jump-144/camera.json.start",
+      "stored_sha256": "59c337f5dccee58428025b09e2fdd6e11433ddeac5994fa9411fbead16616743"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json.stop",
+      "sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e",
+      "bytes": 21,
+      "retained": "native/jump-144/camera.json.stop",
+      "stored_sha256": "73f71383dcf5731072d0187e368a2b3f5e07e6c64f14a85f68cd34a1b9d4d93e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json",
+      "sha256": "3b17e34c1aef8295a04d2811e45629fb616e85ff8c46883042974f892ac55a72",
+      "bytes": 59682630,
+      "retained": "native/jump-144/camera.json.gz",
+      "stored_sha256": "ad711363e839615f78abddae7b845fec8cd358b4a941b46a17834ab57ae648f9"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/camera.json.case.json",
+      "sha256": "7c0d04392f0d2b080d8d6455c722e0e675f4d07b9c4f457c5229b83e187637b1",
+      "bytes": 1206855,
+      "retained": "native/jump-144/camera.json.case.json.gz",
+      "stored_sha256": "76df8879fd2a3933a6d923bc15ff6b4fca063839a3823d14642bc184d84bfa16"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/execution.json",
+      "sha256": "02ca5d91892cae9352850258e6ce94cf0329c12da36443b852c9f884298fb4e5",
+      "bytes": 170797,
+      "retained": "native/jump-144/execution.json",
+      "stored_sha256": "02ca5d91892cae9352850258e6ce94cf0329c12da36443b852c9f884298fb4e5"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-144/logs/performance-3160800.jsonl",
+      "sha256": "2b72559a3f83264603e782d0e6565180b499f2861086e05a17e245bd695eab24",
+      "bytes": 413822,
+      "retained": "native/jump-144/logs/performance-3160800.jsonl.gz",
+      "stored_sha256": "fabc804acd8dfd8778f1217c930f67f3d1458465f4121be181254043b3d36121"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-144/logs/performance-3160318.jsonl",
+      "sha256": "bf1198de0c6a74237a343b2aca6cb7ce1a2a208231bd507f553321b4ed540ab2",
+      "bytes": 458142,
+      "retained": "native/impact-144/logs/performance-3160318.jsonl.gz",
+      "stored_sha256": "52256826dcc4d06df75486e05c433b5951660699613e5c938b56e2adb1333026"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-144/logs/performance-3159878.jsonl",
+      "sha256": "ac0ed15661ae45ceb9b55f23e61892742d792dc7eec3a8104628fff4a3e914d8",
+      "bytes": 413040,
+      "retained": "native/turn-144/logs/performance-3159878.jsonl.gz",
+      "stored_sha256": "56ef3a4ddfea159195cae7678063acc5d0fd51b29af6721f4f33628f97b5ccb1"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/jump-120/logs/performance-3159439.jsonl",
+      "sha256": "92e3b668e3a6cfef4586db63e1a9d9ba4f10f47af051abda48d7e12e959ea585",
+      "bytes": 366622,
+      "retained": "native/jump-120/logs/performance-3159439.jsonl.gz",
+      "stored_sha256": "048e6275f52dbdca73834d93de775793e26c884571d27a0f26f6aebc4735c482"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/impact-120/logs/performance-3158972.jsonl",
+      "sha256": "be3f046b22006fa2ebd419bf6796a499dfce3a647f4665a1e82bf56adb00d820",
+      "bytes": 393925,
+      "retained": "native/impact-120/logs/performance-3158972.jsonl.gz",
+      "stored_sha256": "51dab31b11c8bcba34fa55b86241ce0539995ca55be91a60a8d8bcc61c8621a8"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-camera-e07-v2-native-six/turn-120/logs/performance-3158533.jsonl",
+      "sha256": "3ef8fda8c3c9039f7a23acd9c15b7296d8af11952327261dc1d75f1639280d0b",
+      "bytes": 367070,
+      "retained": "native/turn-120/logs/performance-3158533.jsonl.gz",
+      "stored_sha256": "6c23c1cb1da13bd06eb6a3094005b23670282c19a0845d45d6fb77f5e3766bc3"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-fmt-attempt01/source-before.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-fmt-attempt01/source-before.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-fmt-attempt01/output.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retained": "private/v2-fmt-attempt01/output.txt",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-fmt-attempt01/source-after.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-fmt-attempt01/source-after.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-fmt-attempt01/receipt.json",
+      "sha256": "e841e2a9c1fdbb81e31cf3cec161f927c9cd204027170069c6fe8a784eef3e16",
+      "bytes": 153969,
+      "retained": "private/v2-fmt-attempt01/receipt.json",
+      "stored_sha256": "e841e2a9c1fdbb81e31cf3cec161f927c9cd204027170069c6fe8a784eef3e16"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-clippy-attempt01/source-before.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-clippy-attempt01/source-before.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-clippy-attempt01/output.txt",
+      "sha256": "5ad00c53aa2a8a1146bb01ac703f2a215f6523475f59f27bf3a8df47917b8284",
+      "bytes": 164,
+      "retained": "private/v2-clippy-attempt01/output.txt",
+      "stored_sha256": "5ad00c53aa2a8a1146bb01ac703f2a215f6523475f59f27bf3a8df47917b8284"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-clippy-attempt01/source-after.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-clippy-attempt01/source-after.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-clippy-attempt01/receipt.json",
+      "sha256": "f8b116d011b20d582d87ecdd3802cfdc7525d08e4ff6f73117dd853150ef4ce7",
+      "bytes": 154036,
+      "retained": "private/v2-clippy-attempt01/receipt.json",
+      "stored_sha256": "f8b116d011b20d582d87ecdd3802cfdc7525d08e4ff6f73117dd853150ef4ce7"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-controls-attempt01/source-before.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-controls-attempt01/source-before.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-controls-attempt01/output.txt",
+      "sha256": "cbd77e42e4916c5664df9e30d8408d5e452f0a034f9c6cb20230a2e3d57e860c",
+      "bytes": 843,
+      "retained": "private/v2-controls-attempt01/output.txt",
+      "stored_sha256": "cbd77e42e4916c5664df9e30d8408d5e452f0a034f9c6cb20230a2e3d57e860c"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-controls-attempt01/source-after.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-controls-attempt01/source-after.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-controls-attempt01/receipt.json",
+      "sha256": "f0b77ca871414ab423b4935203ed327e620e386e25c8054d4fb57c0122a47bb4",
+      "bytes": 154021,
+      "retained": "private/v2-controls-attempt01/receipt.json",
+      "stored_sha256": "f0b77ca871414ab423b4935203ed327e620e386e25c8054d4fb57c0122a47bb4"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-attempt01/source-before.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-release-attempt01/source-before.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-attempt01/output.txt",
+      "sha256": "7778db3206da29c9a088161f80223b8ccfbad6b20a849c9e391524137fd7d3c2",
+      "bytes": 156,
+      "retained": "private/v2-release-attempt01/output.txt",
+      "stored_sha256": "7778db3206da29c9a088161f80223b8ccfbad6b20a849c9e391524137fd7d3c2"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-attempt01/source-after.json",
+      "sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225",
+      "bytes": 150890,
+      "retained": "private/v2-release-attempt01/source-after.json",
+      "stored_sha256": "98e1d29412ead2c45dde61058b22418aa7b8fdb25c16bf5b71608891f1bb0225"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-attempt01/receipt.json",
+      "sha256": "4f3d999568082375735f6e5e2d1c683d715da104754c44314757462519221bc2",
+      "bytes": 154005,
+      "retained": "private/v2-release-attempt01/receipt.json",
+      "stored_sha256": "4f3d999568082375735f6e5e2d1c683d715da104754c44314757462519221bc2"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/run_six.py",
+      "sha256": "7251581207d22d167a15690ba42515b37c02bd323f8ed205e3d383f80637ca0f",
+      "bytes": 11930,
+      "retained": "private/v2-runner-frozen-attempt01/run_six.py",
+      "stored_sha256": "7251581207d22d167a15690ba42515b37c02bd323f8ed205e3d383f80637ca0f"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/validate_run.py",
+      "sha256": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1",
+      "bytes": 6628,
+      "retained": "private/v2-runner-frozen-attempt01/validate_run.py",
+      "stored_sha256": "80bc17da27a762f14949cb4ffff80521e781f2b33d54bb3993a99fd97c26cff1"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/focus_audit.py",
+      "sha256": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc",
+      "bytes": 2458,
+      "retained": "private/v2-runner-frozen-attempt01/focus_audit.py",
+      "stored_sha256": "8acd704f4110161b0d72ee80e922ecb4dd309a5ee2b4eaa947cc97dd6d0384cc"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/review_frames.py",
+      "sha256": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63",
+      "bytes": 3354,
+      "retained": "private/v2-runner-frozen-attempt01/review_frames.py",
+      "stored_sha256": "c55c28b8e3055eb4c82952893b2b712b20129f43275c2f4714db7869e22dfd63"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-runner-frozen-attempt01/test_v2.py",
+      "sha256": "76bd95db52c992d08f0aa80ec234a6bf1c541bdf1b0a0844aa92f5b0d643233e",
+      "bytes": 4552,
+      "retained": "private/v2-runner-frozen-attempt01/test_v2.py",
+      "stored_sha256": "76bd95db52c992d08f0aa80ec234a6bf1c541bdf1b0a0844aa92f5b0d643233e"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-frozen/source-receipt-1208.json",
+      "sha256": "a83b6c70223c913d03844f1fafc03c2aa6d928366774e41884aefadb94e7b438",
+      "bytes": 154181,
+      "retained": "private/v2-release-frozen/source-receipt-1208.json",
+      "stored_sha256": "a83b6c70223c913d03844f1fafc03c2aa6d928366774e41884aefadb94e7b438"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-release-frozen/attestation.json",
+      "sha256": "eb7d79c18a4f64aab2f1901494ae0d90a74d6e3ad2de81e77bc6a3677c4d9620",
+      "bytes": 1858,
+      "retained": "private/v2-release-frozen/attestation.json",
+      "stored_sha256": "eb7d79c18a4f64aab2f1901494ae0d90a74d6e3ad2de81e77bc6a3677c4d9620"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/prepare_viewer.py",
+      "sha256": "478aa51cd82e790c7b21d212b00a1d87720b101728f38a5fc0e34683efb29328",
+      "bytes": 6199,
+      "retained": "private/v2-six-frame-review/prepare_viewer.py",
+      "stored_sha256": "478aa51cd82e790c7b21d212b00a1d87720b101728f38a5fc0e34683efb29328"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/turn-120.html",
+      "sha256": "3dfd78544c6d3b5edbff8e8c79d30ff7bf2f38608439d748fca19bf2dd6e1fae",
+      "bytes": 607759,
+      "retained": "private/v2-six-frame-review/turn-120.html",
+      "stored_sha256": "3dfd78544c6d3b5edbff8e8c79d30ff7bf2f38608439d748fca19bf2dd6e1fae"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/impact-120.html",
+      "sha256": "86a2c8a5cfbe082ec28c819692faedd2c146b67fecd88003484652078fe858ee",
+      "bytes": 600495,
+      "retained": "private/v2-six-frame-review/impact-120.html",
+      "stored_sha256": "86a2c8a5cfbe082ec28c819692faedd2c146b67fecd88003484652078fe858ee"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/jump-120.html",
+      "sha256": "0a94b87112d3597da6aa6c2d1bd2f1f971404b99eeb64033d3e037e14b1c2d96",
+      "bytes": 605890,
+      "retained": "private/v2-six-frame-review/jump-120.html",
+      "stored_sha256": "0a94b87112d3597da6aa6c2d1bd2f1f971404b99eeb64033d3e037e14b1c2d96"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/turn-144.html",
+      "sha256": "d6177705d21e7bc30e33525562b6f6b31d78e4da4f3d88d76053d8ee8bf4a377",
+      "bytes": 606345,
+      "retained": "private/v2-six-frame-review/turn-144.html",
+      "stored_sha256": "d6177705d21e7bc30e33525562b6f6b31d78e4da4f3d88d76053d8ee8bf4a377"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/impact-144.html",
+      "sha256": "74197b037e69118143c75d351eb70e3863f6eef3a1cfbd7fbffd397219c45daf",
+      "bytes": 600641,
+      "retained": "private/v2-six-frame-review/impact-144.html",
+      "stored_sha256": "74197b037e69118143c75d351eb70e3863f6eef3a1cfbd7fbffd397219c45daf"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/jump-144.html",
+      "sha256": "ece0f32370893d2d2a55d9ae3c97f5f4ee769f5ef2e94cdf1ede9f1eca21de88",
+      "bytes": 606662,
+      "retained": "private/v2-six-frame-review/jump-144.html",
+      "stored_sha256": "ece0f32370893d2d2a55d9ae3c97f5f4ee769f5ef2e94cdf1ede9f1eca21de88"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/manifest.json",
+      "sha256": "90ba48847ef2537f7e2b1b619d6b860a02ef324d857d47e3ce229bee34ef75e1",
+      "bytes": 1071384,
+      "retained": "private/v2-six-frame-review/manifest.json.gz",
+      "stored_sha256": "3324b68b83a69b453a79dc594e8efa5336bfa43fb387dc17615c37f4018d9721"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/index.html",
+      "sha256": "28dca3d15cf528f99ab510538189d3a3f37435078982de21e5dc3a889a62ded6",
+      "bytes": 1452,
+      "retained": "private/v2-six-frame-review/index.html",
+      "stored_sha256": "28dca3d15cf528f99ab510538189d3a3f37435078982de21e5dc3a889a62ded6"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-six-frame-review/JUMP_SCOPE_AUDIT.md",
+      "sha256": "66df37b50256021e8f2d6e2a8649380b2b7e6784dd27a3ab960099fb01f84e0f",
+      "bytes": 3634,
+      "retained": "private/v2-six-frame-review/JUMP_SCOPE_AUDIT.md",
+      "stored_sha256": "66df37b50256021e8f2d6e2a8649380b2b7e6784dd27a3ab960099fb01f84e0f"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/camera-evidence/v2-apply.json",
+      "sha256": "58b23e811b1737547decf0b764ccda1289e630670ed765eeb03083b7c9fae7fb",
+      "bytes": 154236,
+      "retained": "private/v2-apply.json",
+      "stored_sha256": "58b23e811b1737547decf0b764ccda1289e630670ed765eeb03083b7c9fae7fb"
+    },
+    {
+      "original": "/home/imad/Documents/ChatGPT/RoadDash-camera-epic01-1c993ffe/src/private_camera_cases.rs",
+      "sha256": "b3847f8edab2633b54a01f004c05f8e803b708bcd90de7f5924717ad65dfc4b0",
+      "bytes": 24012,
+      "retained": "source/src/private_camera_cases.rs",
+      "stored_sha256": "b3847f8edab2633b54a01f004c05f8e803b708bcd90de7f5924717ad65dfc4b0"
+    }
+  ],
+  "png_count": 2880,
+  "pngs_copied_to_git": false,
+  "limits": "Byte-preserved receipts; all PNGs retained in original output paths. Frozen attestation native_UNRUN describes freeze time, not subsequent results."
+}

@@ -1,0 +1,15 @@
+{
+  "reference": "initialization-order/canonical-stock-18.json",
+  "current": "final-paired-ragdoll.json",
+  "compared_baseline_scenarios": 9,
+  "fields": [
+    "max_anchor_error_m",
+    "max_limit_excess_rad",
+    "sleeping_bodies",
+    "bodies",
+    "finite"
+  ],
+  "exact_measured_fields_match": true,
+  "differences": [],
+  "limits": "Measured field equality only; not a bit-identical full-state or cross-platform claim."
+}

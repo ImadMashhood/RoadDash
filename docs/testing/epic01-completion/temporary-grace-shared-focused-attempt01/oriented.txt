@@ -1,0 +1,14 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.39s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-85261eea253aadb1)
+
+running 7 tests
+test game::oriented_escape::tests::a_new_drive_call_recomputes_actual_changed_and_previously_invalid_parameters ... ok
+test game::oriented_escape::tests::actual_context_parameter_scan_is_lazy_and_shared_between_distinct_owners ... ok
+test game::oriented_escape::tests::actual_positive_gap_prediction_band_is_not_misreported_as_clear ... ok
+test game::oriented_escape::tests::empty_actual_context_has_zero_other_skin_and_owner_failures_do_not_poison_shared_data ... ok
+test game::oriented_escape::tests::invalid_actual_global_parameters_are_read_once_and_rejected_for_every_owner ... ok
+test game::oriented_escape::tests::missing_backend_body_stops_active_departure_without_changing_original_control ... ok
+test game::oriented_escape::tests::unsupported_guard_cannot_authorize_continued_departure ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 757 filtered out; finished in 0.02s
+

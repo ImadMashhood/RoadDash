@@ -1,0 +1,884 @@
+{
+  "track": "city",
+  "run": 1,
+  "exit_code": 0,
+  "measurement_checkout_source": {
+    "head": "aac6296fde8a3342dee464ac4ee172cc88b31b8c",
+    "tracked_diff_sha256": "10b3623fb9838762e7343a929e63f07546310b889ed8232a7c10dc4deb894076",
+    "checkout": "/home/imad/Documents/ChatGPT/RoadRash",
+    "untracked_source_sha256": {
+      "crates/rr_content/examples/reference_drive.rs": "4af21dea4f2d43911bc6896ca2961790bd95c398ae40ec35850fe47ce3604532",
+      "crates/rr_core/src/reference_calibration/drive.rs": "c32d8f6da65cc88c025efe91f00a4166c3d0a3ee0bc7c923c89c1310c57c2f00",
+      "crates/rr_core/src/reference_calibration/drive/tests.rs": "f5c2b75a6cf0895ba54f32a20010e30c3bf1ba75cbd6e60573aaa93e59caeee3",
+      "src/ai_work/forecast_tests.rs": "fc95edc07bf1d85a91105cc3e262aef8d520d9348e5ccb69fe80c76cce2f0619",
+      "src/diagnostics/sync_profile.rs": "487fa761cbb288a0dd52d7ade05bc08848942dfcc1eda9bf6bec390ab77f024c",
+      "src/game/driving/ground_support_tests.rs": "6c6b104ac03d80b932e8fac2bd2bc0abc3b8e97f4a5a5cfe186cf3bd2ceb4e55",
+      "src/game/driving/ground_support_tests/hills.rs": "396bf853871dd02ccf41e59933f7a8f34cc53199f99e7eb44f7e043d12487b90",
+      "src/game/endpoint_retry_backend_tests.rs": "33edd50c0eefba0839348d03f0586405e06322a048ea85abd8835973f32c88a8",
+      "src/game/lazy_preliminary_tests.rs": "9c3df6e91463438705247989a0409d9fd7fd1bdb0367b82ccf96c77029682a8b",
+      "src/props/lod.rs": "c5ddb9995301669eea798aec66f3c8bd148d5e1d654f8d33a0d8ab8b23982bf8",
+      "src/verification/animal_contacts/captured_respawn_tests.rs": "b422df41c50d9caef4fb126dbca2090db2a5f1713e8fda26de8933fa1b0a48d5",
+      "src/world_gen/hills/mounted_support_precompute_tests.rs": "7bf40270cad82df5bf30366915f03285e8e722528429102942b652b81946084c"
+    }
+  },
+  "binary_provenance": {
+    "binary_sha256": "3cc8d72810fe1395de49b3379445edc4fe1c8dd5e63798302c4337e876dc9f43",
+    "launcher_source_sha256": "cb50a1b12bd47e011f2617f40388cb8a418639d683aee077b2c8f2e075e89139",
+    "pinned_library_graph": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-launcher-private/pinned-source04/GRAPH.json",
+    "pinned_root_library_sha256": "3e67550be53612598b2927d70f4298de233653269a5183178beaa89b5cd7ea63",
+    "wrapper_policy": "Original build_app(true)/run_app; onlyin-memoryvsyncfalse+read_only/pathguards; actualwindowreceiptatRacingrequired",
+    "original_source_manifest_sha256": "26cb8554bc5904d66c8ddb670c93f32c3e807e8c81737a374a4cebff1b8f254a",
+    "scope": "Frozen compiled library graph; mutable measurement checkout metadata is distinct from these actual binary inputs"
+  },
+  "binary_sha256": "3cc8d72810fe1395de49b3379445edc4fe1c8dd5e63798302c4337e876dc9f43",
+  "flags": [
+    "--racer-ai-survey"
+  ],
+  "environment": {
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_FIXED_EXECUTOR": "multi",
+    "ROADDASH_LOAD_JOBS": "2",
+    "ROADDASH_LOAD_PROFILE": "1",
+    "ROADDASH_RAW_FRAMES": "1",
+    "ROADDASH_GPU_PROFILE": "0",
+    "ROADDASH_HILLS_PERF": "1",
+    "ROADDASH_SURVEY_CAPTURE": "0",
+    "ROADDASH_TERRAIN_CACHE": "1",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/logs",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/settings.json",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-map-lod-100fps/uncapped-matched-primary-attempt03/02-source04-repeat1/city-1/save",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_AI_SURVEY_FRAMES": "1800"
+  },
+  "duration_s": 74.05972135000047,
+  "loading": [
+    {
+      "elapsed_ms": 0.00016999999999999999,
+      "event": "build_app_begin"
+    },
+    {
+      "duration_ms": 339.31156,
+      "elapsed_ms": 339.50200600000005,
+      "span": "build_app"
+    },
+    {
+      "duration_ms": 240.822322,
+      "elapsed_ms": 583.333434,
+      "span": "world_setup"
+    },
+    {
+      "elapsed_ms": 1295.244306,
+      "event": "wait_material_tangents"
+    },
+    {
+      "elapsed_ms": 17831.852317999997,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17849.078512999997,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17865.004357,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17882.637242,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17899.814366000002,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17917.373704999998,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17934.197848,
+      "event": "wait_scene_settle"
+    },
+    {
+      "elapsed_ms": 17950.864397,
+      "event": "required_assets_ready"
+    },
+    {
+      "elapsed_ms": 17980.415622,
+      "event": "main_menu_update"
+    },
+    {
+      "elapsed_ms": 18005.349411,
+      "event": "first_race_update"
+    }
+  ],
+  "contaminants": [],
+  "indexer_suspended": null,
+  "indexer_identity": null,
+  "asset_page_cache": null,
+  "cache_state": "fresh process; OS/driver caches retained, not certified cold disk",
+  "measurement": "unteleported opening race/live traffic and combat; manual 60Hz simulation clock; raw wall frames and CPU spans; asynchronous GPU metrics only when present",
+  "runtime": {
+    "raw_frame_distribution_ms": {
+      "samples": 1431,
+      "dropped_samples": 0,
+      "p50": 32.790012,
+      "p95": 41.457962,
+      "p99": 49.008823,
+      "maximum": 106.286941,
+      "stalls_over_50ms": 14,
+      "stalls_over_100ms": 1
+    },
+    "process_memory_peak_kib": {
+      "RssAnon": 3811484,
+      "RssFile": 581544,
+      "VmHWM": 4991996,
+      "VmRSS": 4533764,
+      "VmSwap": 0
+    },
+    "renderer_latest_sample_distributions": {},
+    "renderer_sampling": "Latest available asynchronous render diagnostics once per logging window; not full-frame GPU percentiles; missing GPU metrics remain absent.",
+    "parallel_physics": true,
+    "available_cpu_threads": 12,
+    "requested_rayon_threads": null,
+    "total_valid_samples": 71,
+    "samples": 48,
+    "invalid_or_partial_lines": 0,
+    "selection": {
+      "skip_samples": 0,
+      "racing_only": true,
+      "skip_racing_samples": 3,
+      "raw_skip_frames": 180
+    },
+    "racing_samples": 48,
+    "fixed_steps_per_render_frame": 1.0,
+    "window_distributions_ms": {
+      "window_wall_ms_per_frame": {
+        "median": 33.74051608333333,
+        "maximum": 46.12055040909091,
+        "p95": 39.33903096153846
+      },
+      "wall_average_ms": {
+        "median": 33.36967086791992,
+        "maximum": 37.8166618347168,
+        "p95": 36.99534225463867
+      },
+      "wall_p95_ms": {
+        "median": 39.89471435546875,
+        "maximum": 51.00325012207031,
+        "p95": 43.904415130615234
+      },
+      "main_world_ms_per_frame": {
+        "median": 29.81627082824707,
+        "maximum": 41.9486198425293,
+        "p95": 35.01618194580078
+      },
+      "last_render_extract_ms": {
+        "median": 3.6838094999999997,
+        "maximum": 6.503874,
+        "p95": 5.982668
+      },
+      "last_render_schedule_ms": {
+        "median": 15.291066,
+        "maximum": 19.441869,
+        "p95": 18.666939
+      },
+      "fixed_gameplay_ms_per_frame": {
+        "median": 2.8842278718948364,
+        "maximum": 4.518055438995361,
+        "p95": 4.015517711639404
+      },
+      "physics_ms_per_frame": {
+        "median": 3.9272074699401855,
+        "maximum": 17.69980239868164,
+        "p95": 6.904643535614014
+      },
+      "physics_sync_ms_per_frame": {
+        "median": 1.8880407214164734,
+        "maximum": 2.0160982608795166,
+        "p95": 1.9850579500198364
+      },
+      "physics_step_ms_per_frame": {
+        "median": 1.4235113859176636,
+        "maximum": 15.31018352508545,
+        "p95": 4.497579574584961
+      },
+      "physics_writeback_ms_per_frame": {
+        "median": 0.6029264330863953,
+        "maximum": 0.6573174595832825,
+        "p95": 0.6461988091468811
+      }
+    },
+    "weighted_fixed_step_ms": {
+      "fixed_gameplay_ms_per_fixed_step": 2.9070506105448475,
+      "physics_ms_per_fixed_step": 4.264014507041258,
+      "physics_sync_ms_per_fixed_step": 1.8857674478368962,
+      "physics_step_ms_per_fixed_step": 1.775874839348589,
+      "physics_writeback_ms_per_fixed_step": 0.6022192387179257
+    },
+    "worst_windows": [
+      {
+        "racing": true,
+        "camera_xyz": [
+          -0.01912754774093628,
+          2.7249999046325684,
+          179.64268493652344
+        ],
+        "elapsed_s": 28.666666666666668,
+        "player_progress_m": 184.53053283691406,
+        "fixed_steps": 30,
+        "frames": 30,
+        "visible_mesh_entities": 15932,
+        "mesh_entities": 89770,
+        "dynamic_bodies": 31,
+        "physics_backend": {
+          "awake_dynamic_bodies": 31,
+          "backend_colliders": 2793,
+          "contact_manifolds": 70,
+          "contact_pairs": 142,
+          "impulse_joints": 15,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              89,
+              26
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "rigid_bodies": 2794
+        },
+        "mesh_assets": 4793,
+        "material_assets": 2949,
+        "linux_process_memory": {
+          "RssAnon": "3767264 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4489544 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67379",
+          "pswpin": "17619",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 34.223682633333325,
+        "wall_average_ms": 33.625205993652344,
+        "wall_p95_ms": 51.00325012207031,
+        "main_world_ms_per_frame": 30.333616256713867,
+        "last_render_extract_ms": 3.704999,
+        "last_render_schedule_ms": 18.463439,
+        "fixed_gameplay_ms_per_frame": 3.3076014518737793,
+        "physics_ms_per_frame": 6.904643535614014,
+        "physics_sync_ms_per_frame": 1.8316528797149658,
+        "physics_step_ms_per_frame": 4.497579574584961,
+        "physics_writeback_ms_per_frame": 0.5752633810043335
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          0.1952773481607437,
+          2.7599353790283203,
+          196.99362182617188
+        ],
+        "elapsed_s": 29.166666666666668,
+        "player_progress_m": 201.8911895751953,
+        "fixed_steps": 30,
+        "frames": 30,
+        "visible_mesh_entities": 16252,
+        "mesh_entities": 89861,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2778,
+          "contact_manifolds": 46,
+          "contact_pairs": 91,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              88,
+              2
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2779
+        },
+        "mesh_assets": 4793,
+        "material_assets": 2947,
+        "linux_process_memory": {
+          "RssAnon": "3769384 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4491664 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67379",
+          "pswpin": "17619",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 34.184912499999996,
+        "wall_average_ms": 34.19951248168945,
+        "wall_p95_ms": 51.00325012207031,
+        "main_world_ms_per_frame": 30.343151092529297,
+        "last_render_extract_ms": 3.56641,
+        "last_render_schedule_ms": 12.296817,
+        "fixed_gameplay_ms_per_frame": 3.816462993621826,
+        "physics_ms_per_frame": 4.349862575531006,
+        "physics_sync_ms_per_frame": 1.7982182502746582,
+        "physics_step_ms_per_frame": 1.9642473459243774,
+        "physics_writeback_ms_per_frame": 0.5872507691383362
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.7249999046325684,
+          667.827880859375
+        ],
+        "elapsed_s": 41.766666666666666,
+        "player_progress_m": 672.7919921875,
+        "fixed_steps": 26,
+        "frames": 26,
+        "visible_mesh_entities": 24342,
+        "mesh_entities": 91225,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 41,
+          "contact_pairs": 85,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              84,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5279,
+        "material_assets": 3194,
+        "linux_process_memory": {
+          "RssAnon": "3810992 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4533272 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 38.52547330769231,
+        "wall_average_ms": 37.8166618347168,
+        "wall_p95_ms": 43.904415130615234,
+        "main_world_ms_per_frame": 34.40781021118164,
+        "last_render_extract_ms": 3.323366,
+        "last_render_schedule_ms": 13.836146,
+        "fixed_gameplay_ms_per_frame": 3.6224915981292725,
+        "physics_ms_per_frame": 3.8874168395996094,
+        "physics_sync_ms_per_frame": 1.926249384880066,
+        "physics_step_ms_per_frame": 1.3991674184799194,
+        "physics_writeback_ms_per_frame": 0.5618665218353271
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.7257306575775146,
+          689.0968017578125
+        ],
+        "elapsed_s": 42.266666666666666,
+        "player_progress_m": 694.0618286132812,
+        "fixed_steps": 30,
+        "frames": 30,
+        "visible_mesh_entities": 24670,
+        "mesh_entities": 91283,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 42,
+          "contact_pairs": 86,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5291,
+        "material_assets": 3201,
+        "linux_process_memory": {
+          "RssAnon": "3811484 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4533764 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 33.65986523333333,
+        "wall_average_ms": 37.557254791259766,
+        "wall_p95_ms": 43.904415130615234,
+        "main_world_ms_per_frame": 29.800777435302734,
+        "last_render_extract_ms": 3.779318,
+        "last_render_schedule_ms": 16.992338,
+        "fixed_gameplay_ms_per_frame": 3.212301015853882,
+        "physics_ms_per_frame": 4.038232326507568,
+        "physics_sync_ms_per_frame": 1.8800938129425049,
+        "physics_step_ms_per_frame": 1.524437427520752,
+        "physics_writeback_ms_per_frame": 0.6335384249687195
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.724999189376831,
+          649.415771484375
+        ],
+        "elapsed_s": 41.333333333333336,
+        "player_progress_m": 654.38037109375,
+        "fixed_steps": 26,
+        "frames": 26,
+        "visible_mesh_entities": 23968,
+        "mesh_entities": 91200,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 41,
+          "contact_pairs": 85,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5270,
+        "material_assets": 3186,
+        "linux_process_memory": {
+          "RssAnon": "3806784 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4529064 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 39.33903096153846,
+        "wall_average_ms": 36.99534225463867,
+        "wall_p95_ms": 43.44081115722656,
+        "main_world_ms_per_frame": 35.01618194580078,
+        "last_render_extract_ms": 6.503874,
+        "last_render_schedule_ms": 18.228159,
+        "fixed_gameplay_ms_per_frame": 4.518055438995361,
+        "physics_ms_per_frame": 3.9420886039733887,
+        "physics_sync_ms_per_frame": 1.917771816253662,
+        "physics_step_ms_per_frame": 1.3668678998947144,
+        "physics_writeback_ms_per_frame": 0.6573174595832825
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.7250447273254395,
+          631.0181884765625
+        ],
+        "elapsed_s": 40.9,
+        "player_progress_m": 635.981689453125,
+        "fixed_steps": 27,
+        "frames": 27,
+        "visible_mesh_entities": 23547,
+        "mesh_entities": 91153,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 40,
+          "contact_pairs": 84,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              84,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5262,
+        "material_assets": 3180,
+        "linux_process_memory": {
+          "RssAnon": "3805368 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4527648 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 38.29947714814815,
+        "wall_average_ms": 36.67213439941406,
+        "wall_p95_ms": 43.28279495239258,
+        "main_world_ms_per_frame": 34.2485466003418,
+        "last_render_extract_ms": 4.104846,
+        "last_render_schedule_ms": 19.091774,
+        "fixed_gameplay_ms_per_frame": 4.0407304763793945,
+        "physics_ms_per_frame": 3.93070125579834,
+        "physics_sync_ms_per_frame": 1.8838869333267212,
+        "physics_step_ms_per_frame": 1.440454125404358,
+        "physics_writeback_ms_per_frame": 0.606195867061615
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.7386746406555176,
+          592.8998413085938
+        ],
+        "elapsed_s": 40.0,
+        "player_progress_m": 597.8623657226562,
+        "fixed_steps": 26,
+        "frames": 26,
+        "visible_mesh_entities": 22943,
+        "mesh_entities": 91072,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 41,
+          "contact_pairs": 85,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5207,
+        "material_assets": 3152,
+        "linux_process_memory": {
+          "RssAnon": "3799756 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4522036 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 39.851803730769234,
+        "wall_average_ms": 35.86419677734375,
+        "wall_p95_ms": 42.888893127441406,
+        "main_world_ms_per_frame": 35.681541442871094,
+        "last_render_extract_ms": 3.831385,
+        "last_render_schedule_ms": 16.178847,
+        "fixed_gameplay_ms_per_frame": 3.8790712356567383,
+        "physics_ms_per_frame": 3.9989264011383057,
+        "physics_sync_ms_per_frame": 1.954452633857727,
+        "physics_step_ms_per_frame": 1.4366644620895386,
+        "physics_writeback_ms_per_frame": 0.6076679825782776
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          5.524687767028809,
+          2.727719783782959,
+          611.9384155273438
+        ],
+        "elapsed_s": 40.45,
+        "player_progress_m": 616.9022827148438,
+        "fixed_steps": 27,
+        "frames": 27,
+        "visible_mesh_entities": 23253,
+        "mesh_entities": 91098,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2777,
+          "contact_manifolds": 40,
+          "contact_pairs": 84,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              84,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2777
+        },
+        "mesh_assets": 5249,
+        "material_assets": 3177,
+        "linux_process_memory": {
+          "RssAnon": "3800332 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4522612 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67381",
+          "pswpin": "17621",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 37.43370618518519,
+        "wall_average_ms": 35.86419677734375,
+        "wall_p95_ms": 42.888893127441406,
+        "main_world_ms_per_frame": 33.27859115600586,
+        "last_render_extract_ms": 4.879376,
+        "last_render_schedule_ms": 18.666939,
+        "fixed_gameplay_ms_per_frame": 3.793480396270752,
+        "physics_ms_per_frame": 3.843502998352051,
+        "physics_sync_ms_per_frame": 1.8332993984222412,
+        "physics_step_ms_per_frame": 1.4190733432769775,
+        "physics_writeback_ms_per_frame": 0.5909817814826965
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          0.3291676342487335,
+          2.724430561065674,
+          214.50486755371094
+        ],
+        "elapsed_s": 29.65,
+        "player_progress_m": 219.41827392578125,
+        "fixed_steps": 29,
+        "frames": 29,
+        "visible_mesh_entities": 16544,
+        "mesh_entities": 89930,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2778,
+          "contact_manifolds": 46,
+          "contact_pairs": 91,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              89,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2779
+        },
+        "mesh_assets": 4794,
+        "material_assets": 2946,
+        "linux_process_memory": {
+          "RssAnon": "3769688 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4491968 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67379",
+          "pswpin": "17619",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 35.03234565517241,
+        "wall_average_ms": 34.35685348510742,
+        "wall_p95_ms": 42.77080535888672,
+        "main_world_ms_per_frame": 31.10393714904785,
+        "last_render_extract_ms": 3.146765,
+        "last_render_schedule_ms": 16.070394,
+        "fixed_gameplay_ms_per_frame": 3.468492031097412,
+        "physics_ms_per_frame": 4.082031726837158,
+        "physics_sync_ms_per_frame": 1.985447883605957,
+        "physics_step_ms_per_frame": 1.4724249839782715,
+        "physics_writeback_ms_per_frame": 0.6239893436431885
+      },
+      {
+        "racing": true,
+        "camera_xyz": [
+          0.4340287446975708,
+          2.725010871887207,
+          234.96163940429688
+        ],
+        "elapsed_s": 30.183333333333334,
+        "player_progress_m": 239.89320373535156,
+        "fixed_steps": 32,
+        "frames": 32,
+        "visible_mesh_entities": 16835,
+        "mesh_entities": 89993,
+        "dynamic_bodies": 15,
+        "physics_backend": {
+          "awake_dynamic_bodies": 15,
+          "backend_colliders": 2778,
+          "contact_manifolds": 43,
+          "contact_pairs": 88,
+          "impulse_joints": 0,
+          "note": "instantaneous graph census, not per-substep timing or GPU profiling",
+          "pair_types_static_kinematic_dynamic": [
+            [
+              0,
+              86,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "rigid_bodies": 2779
+        },
+        "mesh_assets": 4800,
+        "material_assets": 2950,
+        "linux_process_memory": {
+          "RssAnon": "3772128 kB",
+          "RssFile": "475672 kB",
+          "VmHWM": "4991996 kB",
+          "VmRSS": "4494408 kB",
+          "VmSwap": "0 kB"
+        },
+        "linux_system_paging_counters": {
+          "pgmajfault": "67379",
+          "pswpin": "17619",
+          "pswpout": "270680"
+        },
+        "window_wall_ms_per_frame": 31.559395437499997,
+        "wall_average_ms": 34.53992462158203,
+        "wall_p95_ms": 42.77080535888672,
+        "main_world_ms_per_frame": 27.987377166748047,
+        "last_render_extract_ms": 3.637963,
+        "last_render_schedule_ms": 15.837128,
+        "fixed_gameplay_ms_per_frame": 2.949256658554077,
+        "physics_ms_per_frame": 4.0335211753845215,
+        "physics_sync_ms_per_frame": 1.9680769443511963,
+        "physics_step_ms_per_frame": 1.464329481124878,
+        "physics_writeback_ms_per_frame": 0.6009541153907776
+      }
+    ],
+    "guidance": "Distributions summarize logged windows, not raw per-frame percentiles; wall_p95_ms is an overlapping rolling 240-frame metric. window_wall_ms_per_frame is the independent logging-window mean. Compare matched scenes without compilation/other game instances. Physics includes sync/step/writeback CPU/wait spans, not just the solver. If steps/render frame rises, catch-up multiplies simulation cost. Large wall with small main needs GPU/presentation profiling; low utilization is not proof. Paging counters are system-wide; full swap alone does not prove active game paging."
+  }
+}

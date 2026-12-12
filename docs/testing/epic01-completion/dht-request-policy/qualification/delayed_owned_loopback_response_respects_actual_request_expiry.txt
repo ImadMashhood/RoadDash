@@ -1,0 +1,8 @@
+
+running 1 test
+test delayed_owned_loopback_response_respects_actual_request_expiry ... old250ms mechanism control: DelayedLoopbackOutcome { exact_endpoint_found: false, delayed_requests: 2, completed_delays: 1, server_delay_ns: 500074659, batches: 0, query_elapsed: 362.73719ms, stop_reason: "dht_stream_ended" }
+production-default mechanism control: DelayedLoopbackOutcome { exact_endpoint_found: true, delayed_requests: 2, completed_delays: 1, server_delay_ns: 500074609, batches: 1, query_elapsed: 543.649426ms, stop_reason: "exact_endpoint" }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 8.64s
+

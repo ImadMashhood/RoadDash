@@ -1,0 +1,35 @@
+{
+  "reason": "Root initially embedded the pre-format source snapshot in a baseline provenance copy. Preserve that original erroneous receipt; authoritative completed verification is checks-attempt02/source.json.",
+  "original_receipt": "output/testing/epic01-allmap-lod-100fps/baseline-road-dash.provenance.json",
+  "original_receipt_sha256": "67aed8d58c411416ccea7273ea08e64e2dd84b001d41ec0372979fb21ba841fe",
+  "incorrect_embedded_source_sha256": "94deeb4bd90ed2917a0a58c0ec1a4b3ad2b2399352a0307cfa56c921aafa34f0",
+  "verified_build_source_manifest_sha256": "1c8e8bf6265bf533c85820d0dc4fb6c34013db4d6ba20b67d2400e48774acc79",
+  "verified_build_source_file_count": 1213,
+  "source_file_differences": [
+    "src/game.rs"
+  ],
+  "format_failure_evidence": "output/testing/epic01-integration-ai-reference/fmt-attempt01.txt",
+  "format_failure_sha256": "3e627cd1bbbf117bd1a10caed3a1eeb5c816afecac300d9f8e527af927b22272",
+  "actual_checks": "output/testing/epic01-integration-ai-reference/checks-attempt02/checks.json",
+  "actual_checks_sha256": "05c78c9f06e508bc1a7e42be5883bfb8de2fd8a0f993b52eef3059aa038676d7",
+  "release_command": {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release"
+    ],
+    "status": "PASS",
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-integration-ai-reference/checks-attempt02/release.txt",
+    "started_utc": "2026-12-04T21:40:48.441287+00:00",
+    "pid": 3562685,
+    "exit_code": 0,
+    "wall_seconds": 408.22817778703757,
+    "log_sha256": "4c5d05797f47165bb95ff0ebaf84776b0fba30552f4181c2a3f07705b9050769"
+  },
+  "baseline_binary_sha256": "f01fb40a61dde92abcb9d15e47c85306499bc3ae8c13b54877b7e9e6b9b6a47a",
+  "original_target_binary_sha256": "f01fb40a61dde92abcb9d15e47c85306499bc3ae8c13b54877b7e9e6b9b6a47a",
+  "original_target_binary_mtime_utc": "2026-12-04T21:47:14.062080+00:00",
+  "limitation": "Source-fenced build report predates this turn; it did not store a contemporaneous ELF digest. Current original-target bytes/mtime/library graph are preserved; do not invent a Dec4 digest receipt. Difference between source snapshots is only cfg(test) module ordering; original format failure retained. Existing eight runs inherit V-sync and are not an uncapped100FPS certificate."
+}

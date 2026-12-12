@@ -1,0 +1,8 @@
+
+running 3 tests
+test online::transport::world_state::tests::capture_omits_far_actors_without_changing_authoritative_entities ... ok
+test online::transport::world_state::tests::on_foot_interest_tracks_runner_instead_of_abandoned_bike ... ok
+test online::transport::world_state::tests::interest_hides_stale_parts_reenters_and_restores_offline_visibility ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 611 filtered out; finished in 0.00s
+

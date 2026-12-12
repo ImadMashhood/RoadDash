@@ -1,0 +1,154 @@
+{
+  "status": "INITIAL_GATES_PASS_BROADER_CONTROLS_PENDING_NO_PROMOTION",
+  "staged": {
+    "results": [
+      {
+        "label": "one-tick",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/candidate08-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_assisted_full_body_footing_then_one_production_tick",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 14.594189643859863,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/one-tick-once.txt",
+        "log_sha256": "23daaabe4d622fa4ced3ba707bed30014a88464b784b0421e7fc2a3206df6d48",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/staged-once/assisted-full-shape-one-tick.json",
+        "receipt_sha256": "5f1ff8bf2c5ca6e6c5f03a948a17b55801dfb144b2d3f4b5f3f362c52bb6b618",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "assisted360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/candidate08-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_assisted_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 26.124284267425537,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/assisted360-once.txt",
+        "log_sha256": "b9b1f8b2f4c7005cdb95e85ab848366dc8fbf24110f73c7a9b720e6c61523472",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/staged-once/assisted.json",
+        "receipt_sha256": "9805c5a7a63f51b1523e681394601681f3e93fc6aa8d32204adcf98a961d029b",
+        "binary_sha256_before_after": true
+      },
+      {
+        "label": "dynamic360",
+        "command": [
+          "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/candidate08-test-binary",
+          "--exact",
+          "vehicle::tests::surf03_stage_a_dynamic_same_10740",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "seconds": 24.521203994750977,
+        "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/dynamic360-once.txt",
+        "log_sha256": "08818d4933199bf0fe439b0695f5243d411aa318f64ae699f76f23e7af8cd99f",
+        "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/staged-once/dynamic.json",
+        "receipt_sha256": "02c09ec376a0286d6dd0a9da59b3d5b8ea48b867762e431274e35e42b8efd047",
+        "binary_sha256_before_after": true
+      }
+    ],
+    "unrun": [],
+    "fail_fast": true
+  },
+  "original_controls": [
+    {
+      "label": "core-test-compile",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "rr_core",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 0,
+      "seconds": 14.966160297393799,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/core-test-compile-once.txt",
+      "sha256": "fb31019cf44f225cb26c2350c87d409b32b7a08aaf7d501502a0c956f5a3544f"
+    },
+    {
+      "label": "core-pure3",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/candidate08-core-test-binary",
+        "contact::surf03_checked_reference_tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.003676891326904297,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/core-pure3-once.txt",
+      "sha256": "5ec3fd423a91e243fd59ebfbded344b20169e7f064ce231f2f19c694489fae0c"
+    },
+    {
+      "label": "stationary1800",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/candidate08-test-binary",
+        "--exact",
+        "vehicle::tests::surf03_stationary_same10740_has_no_cumulative_pose_ratchet",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 72.68969988822937,
+      "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-candidate08-private/stationary1800-once.txt",
+      "sha256": "acbd1162e26c3a8cf6a8a3656b4adfe96a81c32ac620de0fe55143e411046a48"
+    }
+  ],
+  "new_pure2": {
+    "log": "new-window-pure2-once.txt",
+    "sha256": "8eb65081550298e64e5503a94c3dc2df9c4c3d4b79eca1700bf65f620c097097",
+    "pass": 2
+  },
+  "stationary": {
+    "status": "PASS_stationary1800_after3",
+    "completed_ticks": 1803,
+    "anchor": [
+      -378.8896484375,
+      104.23865509033203,
+      9413.5634765625
+    ],
+    "all1803rowbands": true,
+    "all1803geometryhealthy": true,
+    "firstY": [
+      104.23866271972656,
+      104.23865509033203,
+      104.23865509033203,
+      104.23865509033203,
+      104.23865509033203
+    ],
+    "lastY": 104.23865509033203
+  },
+  "anchor_counts": {
+    "records": 1802,
+    "reused": 1801,
+    "new": 1,
+    "ground_queries": 3606,
+    "anchored_next": 1802
+  },
+  "source_pins": {
+    "src/game/driving.rs": "0758a9f2e03496304c69cdc99c666662e3c1442721cb1d26e34680aa2d63abb2",
+    "src/game.rs": "576d89fad065702d5dc26673c588648b350a4b4f6c08419bb00da0ed14466eba",
+    "src/vehicle_tests.rs": "3edd6969ddaee0be3d430556dcaa892b80f96b36418908adfa7e4efa31e07b6a",
+    "crates/rr_core/src/contact.rs": "66eb8a3ef265efdadff56c329345ed67a02e7f9e3dc2cf02e6a9d85510c665fb",
+    "Cargo.toml": "669205a97d2bad34f07ee649c4d8abad4010b12b5a43ddb58170ed7e03cba917",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6"
+  },
+  "fences": {
+    "root_source_manifest": "c8010d9b0e06517afce1d8d962d2f6f3990929e06089236ee02f284ffafbb557",
+    "root_source_count": 1209,
+    "root_mismatches": [],
+    "candidate_pin_mismatches": [],
+    "root_vendor_crates_readonly_source_count": 915,
+    "cargo_lock_unchanged": true
+  },
+  "no_broadcheck_native_uphill_promotion_claim": true
+}

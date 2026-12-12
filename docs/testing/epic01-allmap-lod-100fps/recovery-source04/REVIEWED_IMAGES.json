@@ -1,0 +1,114 @@
+[
+  {
+    "case": "hills-default",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-hills-recovery-default/screenshots/03-crash.png",
+    "published_relative_path": "hills-default/03-crash.png",
+    "sha256": "38efa8963c84ae25387c8b8c398f09340f07a4bc934ad3bb32d3d8029a03be02",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "hills-baseline",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-hills-recovery-baseline/screenshots/06-remounting.png",
+    "published_relative_path": "hills-baseline/06-remounting.png",
+    "sha256": "96afa21801e86f83d7d7373b3faa4e61eda980602527ce1702570f20e7ef4976",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "metro-default",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-metro-recovery-default/screenshots/03-crash.png",
+    "published_relative_path": "metro-default/03-crash.png",
+    "sha256": "fdb16f909136839b47ea8bcc358b69d3d6fbb69c95ed733d498b07030cfb878c",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "metro-baseline",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-metro-recovery-baseline/screenshots/06-remounting.png",
+    "published_relative_path": "metro-baseline/06-remounting.png",
+    "sha256": "2097e95208d96920da3f6a67ab504db0c3c27a5f8c658a0adff0756c59ce3e51",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "valley-default",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-valley-recovery-default/screenshots/03-crash.png",
+    "published_relative_path": "valley-default/03-crash.png",
+    "sha256": "30aad3d969b7e579e2316baa4038dcd638497212f73081e206e13ed88ae6a694",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "valley-baseline",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-valley-recovery-baseline/screenshots/06-remounting.png",
+    "published_relative_path": "valley-baseline/06-remounting.png",
+    "sha256": "a1341a2bd83a27b7ad8ab75f4991c8ee1876d80039c97b156eca9b13465b1a50",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "city-default",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-city-recovery-default/screenshots/03-crash.png",
+    "published_relative_path": "city-default/03-crash.png",
+    "sha256": "555e450c247fb1e298e090d5db25428f1efeeafb900eb682a19a40574563ab20",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  },
+  {
+    "case": "city-baseline",
+    "raw_path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-dec10-source04-eight01-independent-city-recovery-baseline/screenshots/06-remounting.png",
+    "published_relative_path": "city-baseline/06-remounting.png",
+    "sha256": "eb70a7541f8847ba1f656541aaa9a28c084d3a3c28ab1da91d1d3e378e7d0405",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "mode": "RGB",
+    "decoded": true,
+    "actually_visually_reviewed": true,
+    "review_scope": "body/bike/ground and current recovery screen; no full course/art/LOD/performance acceptance"
+  }
+]

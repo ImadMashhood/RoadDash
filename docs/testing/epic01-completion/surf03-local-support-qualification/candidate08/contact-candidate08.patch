@@ -1,0 +1,20 @@
+--- candidate07/contact
++++ candidate08/contact
+@@ -279,6 +279,8 @@
+ }
+ /// Existing local +0.7/1.2 envelope and unchanged0.35 climb, measured from
+ /// actual physical support. Outward rounding is at most one representable step.
++pub const ASSISTED_LOCAL_MAX_RISE: f32 = 0.35;
++
+ pub fn assisted_local_supported_height(root: f32, gap: f64, support: f64) -> Option<f32> {
+     let desired = support + gap;
+     if !root.is_finite() || !gap.is_finite() || gap < 0. || !desired.is_finite() {
+@@ -290,7 +292,7 @@
+     }
+     let rise = f64::from(height) - f64::from(root);
+     (height.is_finite()
+-        && rise <= f64::from(0.35f32)
++        && rise <= f64::from(ASSISTED_LOCAL_MAX_RISE)
+         && rise >= f64::from(0.7f32) - f64::from(1.2f32))
+     .then_some(height)
+ }

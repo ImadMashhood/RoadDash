@@ -1,0 +1,185 @@
+{
+  "source_commit": "1f80ac00",
+  "independent_cases": true,
+  "results": [
+    {
+      "track": "city",
+      "baseline": false,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "city",
+        "--tag",
+        "registered-city-default",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute"
+      ],
+      "wall_seconds_functional_only": 34.169375585974194
+    },
+    {
+      "track": "city",
+      "baseline": true,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "city",
+        "--tag",
+        "registered-city-baseline",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute",
+        "--baseline"
+      ],
+      "wall_seconds_functional_only": 33.66578403103631
+    },
+    {
+      "track": "valley",
+      "baseline": false,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "valley",
+        "--tag",
+        "registered-valley-default",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute"
+      ],
+      "wall_seconds_functional_only": 26.123222823953256
+    },
+    {
+      "track": "valley",
+      "baseline": true,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "valley",
+        "--tag",
+        "registered-valley-baseline",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute",
+        "--baseline"
+      ],
+      "wall_seconds_functional_only": 24.895095259998925
+    },
+    {
+      "track": "hills",
+      "baseline": false,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "hills",
+        "--tag",
+        "registered-hills-default",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute"
+      ],
+      "wall_seconds_functional_only": 50.46330255200155
+    },
+    {
+      "track": "hills",
+      "baseline": true,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "hills",
+        "--tag",
+        "registered-hills-baseline",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute",
+        "--baseline"
+      ],
+      "wall_seconds_functional_only": 49.1596871240763
+    },
+    {
+      "track": "metro",
+      "baseline": false,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "metro",
+        "--tag",
+        "registered-metro-default",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute"
+      ],
+      "wall_seconds_functional_only": 35.412164234090596
+    },
+    {
+      "track": "metro",
+      "baseline": true,
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "docs/testing/epic01-completion/scripts/run_recovery_acceptance.py",
+        "--mode",
+        "smoke",
+        "--track",
+        "metro",
+        "--tag",
+        "registered-metro-baseline",
+        "--attestation",
+        "docs/testing/epic01-completion/mounted-contact-local-binary.json",
+        "--source-receipt",
+        "docs/testing/epic01-completion/mounted-contact-integrated-checks/checks.json",
+        "--execute",
+        "--baseline"
+      ],
+      "wall_seconds_functional_only": 32.15781577501912
+    }
+  ],
+  "all_eight_complete": true,
+  "passed": true,
+  "source_manifest_sha256": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "binary_sha256": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "source_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00",
+  "historical_failures_preserved": true,
+  "performance_or_universal_recovery_claim": false
+}

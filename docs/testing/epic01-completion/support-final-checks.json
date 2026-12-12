@@ -1,0 +1,161 @@
+[
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.6507624300429597,
+    "log": "docs/testing/epic01-completion/logs/support-final-fmt.txt",
+    "utc": "2026-12-03T03:51:10.793329+00:00"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 9.860262148024049,
+    "log": "docs/testing/epic01-completion/logs/support-final-clippy.txt",
+    "utc": "2026-12-03T03:51:20.654039+00:00"
+  },
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "seconds": 169.0422394599882,
+    "log": "docs/testing/epic01-completion/logs/support-final-workspace.txt",
+    "utc": "2026-12-03T03:54:09.696820+00:00"
+  },
+  {
+    "name": "models",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "models::tests",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 2.176724526041653,
+    "log": "docs/testing/epic01-completion/logs/support-final-models.txt",
+    "utc": "2026-12-03T03:54:11.874425+00:00"
+  },
+  {
+    "name": "kcc",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "idle_and_animated_children_preserve_immediate_fixed_kcc_writeback",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "seconds": 0.05395756603684276,
+    "log": "docs/testing/epic01-completion/logs/support-final-kcc.txt",
+    "utc": "2026-12-03T03:54:11.928822+00:00"
+  },
+  {
+    "name": "biomechanics",
+    "command": [
+      "target/debug/deps/road_dash-16177445c288376c",
+      "biomechanics::tests",
+      "--nocapture"
+    ],
+    "exit_code": 101,
+    "seconds": 13.597109671973158,
+    "log": "docs/testing/epic01-completion/logs/support-final-biomechanics.txt",
+    "utc": "2026-12-03T03:54:25.526359+00:00"
+  },
+  {
+    "name": "build",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 27.96489888301585,
+    "log": "docs/testing/epic01-completion/logs/support-final-build.txt",
+    "utc": "2026-12-03T03:54:53.491722+00:00"
+  },
+  {
+    "name": "offline-check",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 0,
+    "seconds": 5.065685548004694,
+    "log": "docs/testing/epic01-completion/logs/support-final-offline-check.txt",
+    "utc": "2026-12-03T03:54:58.557942+00:00"
+  },
+  {
+    "name": "audit",
+    "command": [
+      "python3",
+      "tools/audit.py"
+    ],
+    "exit_code": 0,
+    "seconds": 1.0089095800067298,
+    "log": "docs/testing/epic01-completion/logs/support-final-audit.txt",
+    "utc": "2026-12-03T03:54:59.567376+00:00"
+  },
+  {
+    "name": "lab-default",
+    "command": [
+      "target/debug/road-dash",
+      "--ragdoll-lab",
+      "--output",
+      "docs/testing/epic01-completion/physics/support-lab-default.json"
+    ],
+    "exit_code": 0,
+    "seconds": 14.347488026018254,
+    "log": "docs/testing/epic01-completion/logs/support-final-lab-default.txt",
+    "utc": "2026-12-03T03:55:13.915300+00:00"
+  },
+  {
+    "name": "lab-baseline",
+    "command": [
+      "target/debug/road-dash",
+      "--ragdoll-lab",
+      "--ragdoll-baseline",
+      "--output",
+      "docs/testing/epic01-completion/physics/support-lab-baseline.json"
+    ],
+    "exit_code": 0,
+    "seconds": 14.933828594977967,
+    "log": "docs/testing/epic01-completion/logs/support-final-lab-baseline.txt",
+    "utc": "2026-12-03T03:55:28.849573+00:00"
+  },
+  {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "seconds": 89.47035237203818,
+    "log": "docs/testing/epic01-completion/logs/support-final-release.txt",
+    "utc": "2026-12-03T03:56:58.320416+00:00"
+  }
+]

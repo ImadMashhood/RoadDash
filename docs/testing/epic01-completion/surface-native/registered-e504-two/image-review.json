@@ -1,0 +1,27 @@
+{
+  "all_four_actually_opened": true,
+  "tool": "view_image",
+  "images": [
+    {
+      "file": "docs/testing/epic01-completion/surface-native/registered-e504-two/hills/screenshots/surface-0.png",
+      "sha256": "911dea9c2ece13658efdaa8a02911ecb01c9c08f0f312eaa26bdb6b7dc31cc78",
+      "observed": "Mounted bike is visibly on asphalt through authored dune terrain; sand surrounds the road."
+    },
+    {
+      "file": "docs/testing/epic01-completion/surface-native/registered-e504-two/hills/screenshots/surface-1.png",
+      "sha256": "1dbe193dbb3677739cd223101eaedc004afa8faf52d33febdb6613b3f88be347",
+      "observed": "Mounted bike is visibly on sand beside the paved edge; authored sand and asphalt boundary remain visually distinct."
+    },
+    {
+      "file": "docs/testing/epic01-completion/surface-native/registered-e504-two/metro/screenshots/surface-0.png",
+      "sha256": "53aa6c5a255e72b0a25d1993b40acf445f4d5d469ed612f62340c7bd49e85316",
+      "observed": "Mounted bike is visibly on marked asphalt in the farm approach."
+    },
+    {
+      "file": "docs/testing/epic01-completion/surface-native/registered-e504-two/metro/screenshots/surface-1.png",
+      "sha256": "3372fdcc49dfae8023e2ed8f3a93414d64ecceb539583787285afeaec414dae7",
+      "observed": "Mounted bike is visibly on green authored grass beside the paved road/farm fence; this ground is not represented as desert sand."
+    }
+  ],
+  "scope": "Authored sampled asphalt/sand/grass rendering and supported native ride; not every-branch rendered edge, human surface feel, steep parking reverse, performance or broad hardware acceptance."
+}

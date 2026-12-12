@@ -1,0 +1,12 @@
+
+running 7 tests
+test creation_lifetime::tests::bounded_timeout_does_not_claim_quiet_or_change_counts ... ok
+test creation_lifetime::tests::inflight_task_cancel_keeps_reservation_until_actual_future_cleanup ... ok
+test creation_lifetime::tests::output_can_drop_first_without_releasing_live_future_capture ... ok
+test creation_lifetime::tests::producer_prevents_zero_gap_before_future_reservation_and_drops_last ... ok
+test creation_lifetime::tests::queued_never_polled_cancellation_covers_capture_and_output_drop ... ok
+test creation_lifetime::tests::ready_unconsumed_output_keeps_reservation_after_future_drops ... ok
+test creation_lifetime::tests::unconsumed_error_payload_drops_before_last_lease ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

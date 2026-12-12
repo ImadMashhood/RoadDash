@@ -1,0 +1,21 @@
+{
+  "actual_root_file_views": true,
+  "files": [
+    {
+      "path": "sdk-cow-hit60-default/01-separated-physical-bodies.png",
+      "sha256": "454313aec50d6cff043d07f275957847468261b4f75546ae7ab13e2f91f94d44",
+      "observation": "Loaded desert road/herd. Rider and Cow silhouettes overlap at this early post-contact capture; this still is insufficient visual proof of separated fallen bodies despite its stage filename."
+    },
+    {
+      "path": "sdk-cow-hit60-default/02-rider-recovered.png",
+      "sha256": "f8ea4e55a8becb48413637b04225dfc49d71a9540ddc6120b9c744ed3d9dea79",
+      "observation": "Loaded road; player is mounted. A red pickup occupies foreground; one Cow silhouette is airborne and another tilted near player. This image alone does not identify exact foreign collider, cause, skin correctness or bounded trajectory."
+    },
+    {
+      "path": "sdk-cow-yield60-default/03-natural-animal-restoration.png",
+      "sha256": "b68c6160b7668da546eb32e16e5944eeb73678464218ee00032573234453aa3a",
+      "observation": "Loaded road; player mounted and nearby standing Cow visible. The original native restoration proof is the typed report, not identification from this still."
+    }
+  ],
+  "limits": "Three exact stills only. No temporal gait, art, physics stability, causal actor identity, human acceptance or full-course certification."
+}

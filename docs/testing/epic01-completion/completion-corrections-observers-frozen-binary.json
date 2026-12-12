@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-04T09:37:56.990748+00:00",
+  "base_source_commit": "f734bb15cf9750c40d1b2c07e02d70bc8a6b92d1",
+  "uncommitted_source": true,
+  "source_archive": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/completion-corrections-attempt08-source.tar.gz",
+  "source_archive_sha256": "e738dc3907bfb853b949a0be0771d7498996f9d76dcb924099eefa646ff5bb76",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/completion-corrections-observers-frozen-road-dash",
+  "binary_sha256": "61389c94b7d98e2c04eefa27edff87900d086065d1df05b332ad155d61f68e50",
+  "source_manifest_sha256": "5d18dc5978c47bb47138f1a450ef47e49c95c098ba5580198e45ba87e6f7e4f5",
+  "source_file_count": 1206,
+  "build_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/completion-corrections-attempt08-phase2/checks.json",
+  "prior_check_receipt": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/completion-corrections-attempt08-phase1/checks.json",
+  "validation_scope": "Combined original plus continuation receipts; all required fmt/strictClippy/workspace/debug/offline/audit/Python/release checks passed; native acceptance for this source pending",
+  "frozen_checkout": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-5d18dc59",
+  "overlay_kind": "exact1206-source archive with immutable b48 art/assets shared by symlink; source and scripts copied independently",
+  "shared_assets": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-b48d127e",
+  "native_acceptance": "pending",
+  "physical_hardware_or_human_approval": false
+}

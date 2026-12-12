@@ -1,0 +1,22 @@
+{
+  "source_manifest_sha256": "d4adb4d7433f518a4aae5f1608c9783830dc8c61c8bebd6da6b1b270e42c54b2",
+  "source_file_count": 748,
+  "test_command": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "road-dash",
+    "--lib",
+    "verification::hills_encounters::tests::",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "test_count": 5,
+  "fmt_exit_code": 0,
+  "strict_workspace_all_target_clippy_exit_code": 0,
+  "test_log_sha256": "4b734e6d18cbd14f01c6bda09105d7356ee12f44d9002b4cfbbc8a6fb67e3f44",
+  "full_new_source_workspace_suite_run": false,
+  "native_run": false
+}

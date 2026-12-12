@@ -1,0 +1,16 @@
+{
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/endpoint-road-dash",
+  "sha256": "d42ec2501bce808fd139faee48fa5cdc15f3d697d931f180623a52a48b0bb587",
+  "frozen_utc": "2026-12-03T06:39:01.468982+00:00",
+  "runtime_rust_commit": "609ee01726d5c22ef3594a71bd99459218b72906",
+  "metadata_and_provenance_commit": "89f9e766f25a471b4354c9b4c7489e39ca37876f",
+  "runtime_tree_matches_609": true,
+  "native_source_manifest_sha256": "4c3d4e6caffa8a65c300db90425f3ec1cee7d85298de49d504df3c4e4e40a3fe",
+  "native_preparation": "endpoint-native-preparation.json",
+  "cpu_checks": [
+    "final-endpoint-checks.json",
+    "final-endpoint-completion-checks.json"
+  ],
+  "known_enabled_failure": "#68 high-speed ragdoll anchor bound; original full workspace exit101 preserved",
+  "limits": "Functional candidate; no FPS/human-feel/hardware certification or full Epic completion claim."
+}

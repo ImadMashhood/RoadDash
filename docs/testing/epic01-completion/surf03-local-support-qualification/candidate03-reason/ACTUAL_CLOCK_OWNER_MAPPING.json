@@ -1,0 +1,338 @@
+[
+  {
+    "call": 38,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 41,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 41
+    },
+    "entry_from_matches_completed_row_indices": [
+      37
+    ],
+    "following_postphysics_row_indices": [
+      38
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 39,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 42,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 42
+    },
+    "entry_from_matches_completed_row_indices": [
+      38
+    ],
+    "following_postphysics_row_indices": [
+      39
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 40,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 43,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 43
+    },
+    "entry_from_matches_completed_row_indices": [
+      39
+    ],
+    "following_postphysics_row_indices": [
+      40
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 41,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 44,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 44
+    },
+    "entry_from_matches_completed_row_indices": [
+      40
+    ],
+    "following_postphysics_row_indices": [
+      41
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 42,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 45,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 45
+    },
+    "entry_from_matches_completed_row_indices": [
+      41
+    ],
+    "following_postphysics_row_indices": [
+      42
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 43,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 46,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 46
+    },
+    "entry_from_matches_completed_row_indices": [
+      42
+    ],
+    "following_postphysics_row_indices": [
+      43
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 44,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 47,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 47
+    },
+    "entry_from_matches_completed_row_indices": [
+      43
+    ],
+    "following_postphysics_row_indices": [
+      44
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 45,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 48,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 48
+    },
+    "entry_from_matches_completed_row_indices": [
+      44
+    ],
+    "following_postphysics_row_indices": [
+      45
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 46,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 49,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 49
+    },
+    "entry_from_matches_completed_row_indices": [
+      45
+    ],
+    "following_postphysics_row_indices": [
+      46
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 47,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 50,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 50
+    },
+    "entry_from_matches_completed_row_indices": [
+      46
+    ],
+    "following_postphysics_row_indices": [
+      47
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 48,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 51,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 51
+    },
+    "entry_from_matches_completed_row_indices": [
+      47
+    ],
+    "following_postphysics_row_indices": [
+      48
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  },
+  {
+    "call": 49,
+    "owner": 4294967229,
+    "context": {
+      "active": true,
+      "active_tick": 52,
+      "ai_drive_reversing": false,
+      "ai_escape_active": false,
+      "ai_escape_reverse": false,
+      "brake": true,
+      "dynamic": false,
+      "hop_height": 0.0,
+      "hop_velocity": 0.0,
+      "racer_slot": 0,
+      "riding": true,
+      "steer": 0.0,
+      "suspended_bridge": false,
+      "throttle": false,
+      "tick": 52
+    },
+    "entry_from_matches_completed_row_indices": [
+      48
+    ],
+    "following_postphysics_row_indices": [
+      49
+    ],
+    "scope": "Clock value observed inDrive; sourceactual reports show followingcompletedtick=observedclock+1, not an assumedcall-index mapping"
+  }
+]

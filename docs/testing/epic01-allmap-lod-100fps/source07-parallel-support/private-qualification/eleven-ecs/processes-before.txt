@@ -1,0 +1,403 @@
+    PID    PPID COMMAND         COMMAND
+      1       0 systemd         /usr/lib/systemd/systemd --switched-root --system --deserialize=57 rhgb
+      2       0 kthreadd        [kthreadd]
+      3       2 pool_workqueue_ [pool_workqueue_release]
+      4       2 kworker/R-rcu_g [kworker/R-rcu_gp]
+      5       2 kworker/R-sync_ [kworker/R-sync_wq]
+      6       2 kworker/R-kvfre [kworker/R-kvfree_rcu_reclaim]
+      7       2 kworker/R-slub_ [kworker/R-slub_flushwq]
+      8       2 kworker/R-netns [kworker/R-netns]
+     10       2 kworker/0:0H-kb [kworker/0:0H-kblockd]
+     13       2 kworker/R-mm_pe [kworker/R-mm_percpu_wq]
+     15       2 ksoftirqd/0     [ksoftirqd/0]
+     16       2 rcu_preempt     [rcu_preempt]
+     17       2 rcu_exp_par_gp_ [rcu_exp_par_gp_kthread_worker/0]
+     18       2 rcu_exp_gp_kthr [rcu_exp_gp_kthread_worker]
+     19       2 migration/0     [migration/0]
+     20       2 kprobe-optimize [kprobe-optimizer]
+     21       2 idle_inject/0   [idle_inject/0]
+     22       2 cpuhp/0         [cpuhp/0]
+     23       2 cpuhp/1         [cpuhp/1]
+     24       2 idle_inject/1   [idle_inject/1]
+     25       2 migration/1     [migration/1]
+     26       2 ksoftirqd/1     [ksoftirqd/1]
+     28       2 kworker/1:0H-kb [kworker/1:0H-kblockd]
+     29       2 cpuhp/2         [cpuhp/2]
+     30       2 idle_inject/2   [idle_inject/2]
+     31       2 migration/2     [migration/2]
+     32       2 ksoftirqd/2     [ksoftirqd/2]
+     34       2 kworker/2:0H-kb [kworker/2:0H-kblockd]
+     35       2 cpuhp/3         [cpuhp/3]
+     36       2 idle_inject/3   [idle_inject/3]
+     37       2 migration/3     [migration/3]
+     38       2 ksoftirqd/3     [ksoftirqd/3]
+     40       2 kworker/3:0H-kb [kworker/3:0H-kblockd]
+     41       2 cpuhp/4         [cpuhp/4]
+     42       2 idle_inject/4   [idle_inject/4]
+     43       2 migration/4     [migration/4]
+     44       2 ksoftirqd/4     [ksoftirqd/4]
+     46       2 kworker/4:0H-kb [kworker/4:0H-kblockd]
+     47       2 cpuhp/5         [cpuhp/5]
+     48       2 idle_inject/5   [idle_inject/5]
+     49       2 migration/5     [migration/5]
+     50       2 ksoftirqd/5     [ksoftirqd/5]
+     52       2 kworker/5:0H-kb [kworker/5:0H-kblockd]
+     53       2 cpuhp/6         [cpuhp/6]
+     54       2 idle_inject/6   [idle_inject/6]
+     55       2 migration/6     [migration/6]
+     56       2 ksoftirqd/6     [ksoftirqd/6]
+     58       2 kworker/6:0H-kb [kworker/6:0H-kblockd]
+     59       2 cpuhp/7         [cpuhp/7]
+     60       2 idle_inject/7   [idle_inject/7]
+     61       2 migration/7     [migration/7]
+     62       2 ksoftirqd/7     [ksoftirqd/7]
+     64       2 kworker/7:0H-kb [kworker/7:0H-kblockd]
+     65       2 cpuhp/8         [cpuhp/8]
+     66       2 idle_inject/8   [idle_inject/8]
+     67       2 migration/8     [migration/8]
+     68       2 ksoftirqd/8     [ksoftirqd/8]
+     70       2 kworker/8:0H-kb [kworker/8:0H-kblockd]
+     71       2 cpuhp/9         [cpuhp/9]
+     72       2 idle_inject/9   [idle_inject/9]
+     73       2 migration/9     [migration/9]
+     74       2 ksoftirqd/9     [ksoftirqd/9]
+     76       2 kworker/9:0H-kb [kworker/9:0H-kblockd]
+     77       2 cpuhp/10        [cpuhp/10]
+     78       2 idle_inject/10  [idle_inject/10]
+     79       2 migration/10    [migration/10]
+     80       2 ksoftirqd/10    [ksoftirqd/10]
+     82       2 kworker/10:0H-k [kworker/10:0H-kblockd]
+     83       2 cpuhp/11        [cpuhp/11]
+     84       2 idle_inject/11  [idle_inject/11]
+     85       2 migration/11    [migration/11]
+     86       2 ksoftirqd/11    [ksoftirqd/11]
+     88       2 kworker/11:0H-k [kworker/11:0H-kblockd]
+     91       2 kdevtmpfs       [kdevtmpfs]
+     92       2 kworker/R-inet_ [kworker/R-inet_frag_wq]
+     93       2 rcu_tasks_kthre [rcu_tasks_kthread]
+     94       2 rcu_tasks_rude_ [rcu_tasks_rude_kthread]
+     95       2 kauditd         [kauditd]
+     96       2 oom_reaper      [oom_reaper]
+     98       2 kworker/6:1-mm_ [kworker/6:1-mm_percpu_wq]
+    100       2 kworker/R-write [kworker/R-writeback]
+    101       2 kcompactd0      [kcompactd0]
+    102       2 ksmd            [ksmd]
+    103       2 khugepaged      [khugepaged]
+    104       2 kworker/R-bio_c [kworker/R-bio_complete]
+    105       2 kworker/R-kbloc [kworker/R-kblockd]
+    106       2 kworker/R-blkcg [kworker/R-blkcg_punt_bio]
+    107       2 kworker/R-kinte [kworker/R-kintegrityd]
+    108       2 irq/9-acpi      [irq/9-acpi]
+    109       2 kworker/R-tpm_d [kworker/R-tpm_dev_wq]
+    110       2 kworker/R-ata_s [kworker/R-ata_sff]
+    111       2 kworker/R-md_bi [kworker/R-md_bitmap]
+    112       2 kworker/R-edac- [kworker/R-edac-poller]
+    113       2 kworker/R-devfr [kworker/R-devfreq_wq]
+    114       2 watchdogd       [watchdogd]
+    115       2 kworker/R-quota [kworker/R-quota_events_unbound]
+    118       2 kworker/5:1-mm_ [kworker/5:1-mm_percpu_wq]
+    120       2 irq/26-AMD-Vi0- [irq/26-AMD-Vi0-Evt]
+    121       2 irq/27-AMD-Vi0- [irq/27-AMD-Vi0-PPR]
+    122       2 irq/28-AMD-Vi0- [irq/28-AMD-Vi0-GA]
+    125       2 kswapd0         [kswapd0]
+    126       2 kworker/R-crypt [kworker/R-cryptd]
+    129       2 kworker/1:1-eve [kworker/1:1-events]
+    130       2 kworker/R-kthro [kworker/R-kthrotld]
+    131       2 kworker/u51:0-h [kworker/u51:0-hci0]
+    132       2 irq/33-aerdrv   [irq/33-aerdrv]
+    133       2 irq/34-aerdrv   [irq/34-aerdrv]
+    134       2 irq/35-aerdrv   [irq/35-aerdrv]
+    135       2 irq/36-aerdrv   [irq/36-aerdrv]
+    136       2 kworker/R-acpi_ [kworker/R-acpi_thermal_pm]
+    138       2 scsi_eh_0       [scsi_eh_0]
+    139       2 kworker/R-scsi_ [kworker/R-scsi_tmf_0]
+    141       2 scsi_eh_1       [scsi_eh_1]
+    142       2 kworker/R-scsi_ [kworker/R-scsi_tmf_1]
+    144       2 scsi_eh_2       [scsi_eh_2]
+    145       2 kworker/R-scsi_ [kworker/R-scsi_tmf_2]
+    147       2 scsi_eh_3       [scsi_eh_3]
+    148       2 kworker/R-scsi_ [kworker/R-scsi_tmf_3]
+    151       2 kworker/R-dm_bu [kworker/R-dm_bufio_cache]
+    152       2 kworker/R-mld   [kworker/R-mld]
+    153       2 kworker/R-ipv6_ [kworker/R-ipv6_addrconf]
+    154       2 kworker/R-kstrp [kworker/R-kstrp]
+    156       2 kworker/8:1-mm_ [kworker/8:1-mm_percpu_wq]
+    157       2 kworker/3:1-mm_ [kworker/3:1-mm_percpu_wq]
+    158       2 kworker/7:1-mm_ [kworker/7:1-mm_percpu_wq]
+    165       2 kworker/11:3-ev [kworker/11:3-events]
+    187       2 kworker/10:1-ev [kworker/10:1-events]
+    237       2 kworker/u52:0   [kworker/u52:0]
+    238       2 kworker/u53:0   [kworker/u53:0]
+    239       2 kworker/9:1H-kb [kworker/9:1H-kblockd]
+    289       2 kworker/2:2-eve [kworker/2:2-events]
+    454       2 kworker/R-nvme- [kworker/R-nvme-wq]
+    455       2 kworker/R-nvme- [kworker/R-nvme-reset-wq]
+    457       2 kworker/R-nvme- [kworker/R-nvme-delete-wq]
+    458       2 kworker/R-nvme- [kworker/R-nvme-auth-wq]
+    467       2 kworker/6:1H-kb [kworker/6:1H-kblockd]
+    483       2 kworker/R-btrfs [kworker/R-btrfs-worker]
+    484       2 kworker/R-btrfs [kworker/R-btrfs-delalloc]
+    485       2 kworker/R-btrfs [kworker/R-btrfs-flush_delalloc]
+    486       2 kworker/R-btrfs [kworker/R-btrfs-cache]
+    487       2 kworker/R-btrfs [kworker/R-btrfs-fixup]
+    488       2 kworker/R-btrfs [kworker/R-btrfs-endio]
+    489       2 kworker/R-btrfs [kworker/R-btrfs-endio-meta]
+    490       2 kworker/R-btrfs [kworker/R-btrfs-rmw]
+    491       2 kworker/R-btrfs [kworker/R-btrfs-endio-write]
+    492       2 kworker/R-btrfs [kworker/R-btrfs-freespace-write]
+    493       2 kworker/R-btrfs [kworker/R-btrfs-delayed-meta]
+    494       2 kworker/R-btrfs [kworker/R-btrfs-qgroup-rescan]
+    496       2 btrfs-cleaner   [btrfs-cleaner]
+    497       2 btrfs-transacti [btrfs-transaction]
+    527       2 kworker/11:1H-k [kworker/11:1H-kblockd]
+    528       2 kworker/5:1H-kb [kworker/5:1H-kblockd]
+    534       2 kworker/7:1H-kb [kworker/7:1H-kblockd]
+    536       2 kworker/1:1H-kb [kworker/1:1H-kblockd]
+    537       2 kworker/0:1H-kb [kworker/0:1H-kblockd]
+    538       2 kworker/2:1H-kb [kworker/2:1H-kblockd]
+    539       2 kworker/8:1H-kb [kworker/8:1H-kblockd]
+    573       2 kworker/3:1H-kb [kworker/3:1H-kblockd]
+    581       2 kworker/10:1H-k [kworker/10:1H-kblockd]
+    592       1 systemd-journal /usr/lib/systemd/systemd-journald
+    624       1 systemd-userdbd /usr/lib/systemd/systemd-userdbd
+    632       1 systemd-resolve /usr/lib/systemd/systemd-resolved
+    636       1 systemd-udevd   /usr/lib/systemd/systemd-udevd
+    638       2 psimon          [psimon]
+    695       2 kworker/4:1H-kb [kworker/4:1H-kblockd]
+    713       2 kworker/4:2-mm_ [kworker/4:2-mm_percpu_wq]
+    729       1 systemd-oomd    /usr/lib/systemd/systemd-oomd
+    735       2 kworker/R-cfg80 [kworker/R-cfg80211]
+    745       2 kworker/R-led_w [kworker/R-led_workqueue]
+    756       2 kworker/u51:1-h [kworker/u51:1-hci0]
+    767       2 jbd2/nvme1n1p3- [jbd2/nvme1n1p3-8]
+    768       2 kworker/R-ext4- [kworker/R-ext4-rsv-conversion]
+    795       2 napi/phy0-0     [napi/phy0-0]
+    797       2 napi/phy0-0     [napi/phy0-0]
+    798       2 napi/phy0-0     [napi/phy0-0]
+    803       1 auditd          /usr/bin/auditd
+    805     803 sedispatch      /usr/sbin/sedispatch
+    831       1 dbus-broker-lau /usr/bin/dbus-broker-launch --scope system --audit
+    833     831 dbus-broker     dbus-broker --log 10 --controller 9 --machine-id 769214e149bd4ba4918e55ca250e0dc9 --max-bytes 536870912 --max-fds 4096 --max-matches 131072 --audit
+    837       1 avahi-daemon    avahi-daemon: running [imads-pc.local]
+    838       1 bluetoothd      /usr/libexec/bluetooth/bluetoothd
+    861       1 firewalld       /usr/bin/python3 -sP /usr/bin/firewalld --nofork --nopid
+    862       1 NetworkManager  /usr/bin/NetworkManager --no-daemon
+    864       2 nv_queue        [nv_queue]
+    865       2 nv_mem_pool_scr [nv_mem_pool_scrubber_queue]
+    866       2 nv_mem_pool_scr [nv_mem_pool_scrubber_queue]
+    868       2 nv_mem_pool_scr [nv_mem_pool_scrubber_queue]
+    870       2 nv_queue        [nv_queue]
+    872       2 nv_open_q       [nv_open_q]
+    873       1 irqbalance      /usr/sbin/irqbalance
+    874       1 chronyd         /usr/sbin/chronyd -n -F 2
+    878       1 polkitd         /usr/lib/polkit-1/polkitd --no-debug --log-level=notice
+    880       1 rtkit-daemon    /usr/libexec/rtkit-daemon
+    885       1 smartd          /usr/bin/smartd -n -q never --capabilities=mail
+    886       1 switcheroo-cont /usr/libexec/switcheroo-control
+    890       1 systemd-homed   /usr/lib/systemd/systemd-homed
+    892       1 udisksd         /usr/libexec/udisks2/udisksd
+    894       1 upowerd         /usr/libexec/upowerd
+    897       1 abrtd           /usr/sbin/abrtd -d -s
+    907       2 irq/105-nvidia  [irq/105-nvidia]
+    908       2 nvidia          [nvidia]
+    909       2 nv_queue        [nv_queue]
+    919       2 psimon          [psimon]
+    944       2 mt76-tx phy0    [mt76-tx phy0]
+    973     837 avahi-daemon    avahi-daemon: chroot helper
+    980       1 accounts-daemon /usr/libexec/accounts-daemon
+    981       1 alsactl         /usr/sbin/alsactl -s -n 19 -c -E ALSA_CONFIG_PATH=/etc/alsa/alsactl.conf --initfile=/lib/alsa/init/00main rdaemon
+    985       1 systemd-logind  /usr/lib/systemd/systemd-logind
+    987       1 abrt-dump-journ /usr/bin/abrt-dump-journal-core -D -T -f -e
+    990       1 abrt-dump-journ /usr/bin/abrt-dump-journal-oops -fxtD
+    993       1 abrt-dump-journ /usr/bin/abrt-dump-journal-xorg -fxtD
+   1025       2 nvidia-modeset/ [nvidia-modeset/kthread_q]
+   1027       2 nvidia-modeset/ [nvidia-modeset/deferred_close_kthread_q]
+   1038       2 kworker/R-rpcio [kworker/R-rpciod]
+   1039       2 kworker/R-xprti [kworker/R-xprtiod]
+   1075       1 ModemManager    /usr/bin/ModemManager
+   1113       1 cupsd           /usr/bin/cupsd -l
+   1122       1 gssproxy        /usr/bin/gssproxy -i
+   1123       1 tuned           /usr/bin/python3 -Es /usr/sbin/tuned -l -P
+   1139       1 atd             /usr/sbin/atd -f
+   1140       1 crond           /usr/sbin/crond -n
+   1476       1 tuned-ppd       /usr/bin/python3 -Es /usr/sbin/tuned-ppd -l
+   1481       1 plasmalogin     /usr/bin/plasmalogin
+   1488       1 uresourced      /usr/libexec/uresourced
+   1494       2 psimon          [psimon]
+   1515       1 wpa_supplicant  /usr/sbin/wpa_supplicant -c /etc/wpa_supplicant/wpa_supplicant.conf -u -s
+   1686       2 krfcommd        [krfcommd]
+   1753    1481 plasmalogin-hel /usr/libexec/plasmalogin-helper --socket /tmp/plasmalogin-auth-a8d7a24f-3394-4089-ab03-cd64737b4371 --id 1 --start /usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland --user imad
+   1759       1 systemd         /usr/lib/systemd/systemd --user
+   1761    1759 (sd-pam)        (sd-pam)
+   1777    1759 dbus-broker-lau /usr/bin/dbus-broker-launch --scope user
+   1781    1777 dbus-broker     dbus-broker --log 11 --controller 10 --machine-id 769214e149bd4ba4918e55ca250e0dc9 --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000
+   1784       1 ksecretd        /usr/bin/ksecretd --pam-login 9 10
+   1785    1753 startplasma-way /usr/bin/startplasma-wayland
+   1873    1759 gvfsd           /usr/libexec/gvfsd
+   1885    1759 gvfsd-fuse      /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f
+   1938    1759 dconf-service   /usr/libexec/dconf-service
+   2029    1759 kwin_wayland_wr /usr/bin/kwin_wayland_wrapper --xwayland
+   2030    1759 uresourced      /usr/libexec/uresourced --user
+   2039    1759 pipewire        /usr/bin/pipewire
+   2040    1759 wireplumber     /usr/bin/wireplumber
+   2041    2029 kwin_wayland    /usr/bin/kwin_wayland --wayland-fd 7 --socket wayland-1 --xwayland-fd 8 --xwayland-fd 9 --xwayland-display :0 --xwayland-initfd 11 --xwayland-init-display :1 --xwayland-xauthority /run/user/1000/xauth_liAriB --xwayland
+   2043    1759 ksmserver       /usr/bin/ksmserver
+   2047    1759 kded6           /usr/bin/kded6
+   2072    1759 plasmashell     /usr/bin/plasmashell --no-respawn
+   2090       2 nvidia-drm/time [nvidia-drm/timeline-2c]
+   2117       2 nvidia-drm/time [nvidia-drm/timeline-2d]
+   2120       2 nvidia-drm/time [nvidia-drm/timeline-2e]
+   2123       2 nvidia-drm/time [nvidia-drm/timeline-2f]
+   2125       2 nvidia-drm/time [nvidia-drm/timeline-30]
+   2126       2 nvidia-drm/time [nvidia-drm/timeline-31]
+   2127       2 nvidia-drm/time [nvidia-drm/timeline-32]
+   2128       2 nvidia-drm/time [nvidia-drm/timeline-33]
+   2129       2 nvidia-drm/time [nvidia-drm/timeline-34]
+   2140       1 rsyslogd        /usr/sbin/rsyslogd -n
+   2151       2 nvidia-drm/time [nvidia-drm/timeline-35]
+   2152       2 nvidia-drm/time [nvidia-drm/timeline-36]
+   2158    2041 plasma-keyboard /usr/bin/plasma-keyboard
+   2159       2 nvidia-drm/time [nvidia-drm/timeline-37]
+   2166    1759 kactivitymanage /usr/libexec/kactivitymanagerd
+   2181    1759 gmenudbusmenupr /usr/bin/gmenudbusmenuproxy
+   2182    1759 kaccess         /usr/bin/kaccess
+   2183    1759 polkit-kde-auth /usr/libexec/kf6/polkit-kde-authentication-agent-1
+   2185    1759 org_kde_powerde /usr/libexec/org_kde_powerdevil
+   2186    1759 xembedsniproxy  /usr/bin/xembedsniproxy
+   2187    1759 ssh-agent       /usr/bin/ssh-agent -D
+   2191    2041 Xwayland        /usr/bin/Xwayland :0 -auth /run/user/1000/xauth_liAriB -listenfd 8 -listenfd 9 -displayfd 172 -wm 174 -initfd 11 -rootless
+   2221       2 nvidia-drm/time [nvidia-drm/timeline-38]
+   2262       2 nvidia-drm/time [nvidia-drm/timeline-40]
+   2265    1759 at-spi-bus-laun /usr/libexec/at-spi-bus-launcher
+   2276    2265 dbus-broker-lau /usr/bin/dbus-broker-launch --config-file=/usr/share/defaults/at-spi2/accessibility.conf --scope user
+   2278    2276 dbus-broker     dbus-broker --log 10 --controller 9 --machine-id 769214e149bd4ba4918e55ca250e0dc9 --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000
+   2284    1759 at-spi2-registr /usr/libexec/at-spi2-registryd --use-gnome-session
+   2337       2 nvidia-drm/time [nvidia-drm/timeline-42]
+   2339    1759 pipewire-pulse  /usr/bin/pipewire-pulse
+   2384    1759 xsettingsd      /usr/bin/xsettingsd
+   2385    1759 obexd           /usr/libexec/bluetooth/obexd
+   2506    1759 ghostty         /usr/bin/ghostty --class=com.imad.norddashboard --title=Nord-Dashboard -e /usr/bin/bash /home/imad/.local/bin/monitor-dashboard
+   2509    1759 abrt-applet     /usr/bin/abrt-applet --gapplication-service
+   2516    1759 xwaylandvideobr /usr/bin/xwaylandvideobridge
+   2517    1759 seapplet        /usr/bin/python3 -Es /usr/bin/seapplet
+   2527    1759 kunifiedpush-di /usr/bin/kunifiedpush-distributor
+   2536    1759 xdg-desktop-por /usr/libexec/xdg-desktop-portal
+   2540    1759 agent           /usr/libexec/geoclue-2.0/demos/agent
+   2556    1759 DiscoverNotifie /usr/libexec/DiscoverNotifier --check-delay 20
+   2579    1759 baloo_file      /usr/libexec/kf6/baloo_file
+   2587    1759 xdg-permission- /usr/libexec/xdg-permission-store
+   2611    1759 xdg-document-po /usr/libexec/xdg-document-portal
+   2635    2611 fusermount3     fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   2636       1 abrt-dbus       /usr/sbin/abrt-dbus -t133
+   2660    1759 xdg-desktop-por /usr/libexec/xdg-desktop-portal-kde
+   2789    1759 xdg-desktop-por /usr/libexec/xdg-desktop-portal-gtk
+   2807       2 nvidia-drm/time [nvidia-drm/timeline-56]
+   2812    1759 imsettings-daem /usr/libexec/imsettings-daemon --replace
+   2817       2 UVM global queu [UVM global queue]
+   2818       2 UVM deferred re [UVM deferred release queue]
+   2819       2 UVM Tools Event [UVM Tools Event Queue]
+   2883       2 nvidia-drm/time [nvidia-drm/timeline-57]
+   2912    1759 gvfsd-metadata  /usr/libexec/gvfsd-metadata
+   3027    2506 tmux: client    tmux attach-session -t dashboard
+   3031       2 nvidia-drm/time [nvidia-drm/timeline-5c]
+   3034    1759 tmux: server    tmux new-session -d -s dashboard -n monitoring
+   3035    3034 bash            -bash
+   3039    3034 bash            -bash
+   3043    3034 bash            -bash
+   3065       2 nvidia-drm/time [nvidia-drm/timeline-5e]
+   3128    3039 btop            btop
+   3199    1759 ksystemstats    /usr/bin/ksystemstats
+   3584       1 pcscd           /usr/bin/pcscd --foreground --auto-exit
+   4089    1759 ChatGPT         /usr/lib/chatgpt/ChatGPT
+   4094    1759 browser_crashpa /usr/lib/chatgpt/browser_crashpad_handler --monitor-self --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=4,65568 --database=/home/imad/.config/Codex/Crash Reports --annotation=lsb-release=Fedora Linux 44 (KDE Plasma Desktop Edition) --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=157.0.8103.51 --initial-client-fd=7 --shared-client-connection
+   4096    1759 browser_crashpa /usr/lib/chatgpt/browser_crashpad_handler --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=/home/imad/.config/Codex/Crash Reports --annotation=lsb-release=Fedora Linux 44 (KDE Plasma Desktop Edition) --annotation=plat=Linux --annotation=prod=Chrome_Linux --annotation=ver=157.0.8103.51 --initial-client-fd=4 --shared-client-connection
+   4100    4089 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=zygote --no-zygote-sandbox --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --change-stack-guard-on-fork=enable
+   4101    4089 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=zygote --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --change-stack-guard-on-fork=enable
+   4107    4101 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=zygote --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --change-stack-guard-on-fork=enable
+   4135    4100 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAACAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4,i,7505262569703936530,17966345244406962952,262144 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708988185955192
+   4138    4089 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,9685943375056025534,15022036873668756976,524288 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708989122997041
+   4155    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,12574926865327454340,7633260990042900405,524288 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708990060038890
+   4185       2 nvidia-drm/time [nvidia-drm/timeline-74]
+   4186    1759 kwalletd6       /usr/bin/kwalletd6
+   4190    4135 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=broker
+   4317    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --launch-time-ticks=59108550 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,6575095690852205613,3038379080123010068,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708991934122588
+   4352    4089 codex           /usr/lib/chatgpt/resources/codex -c features.code_mode_host=true app-server --analytics-default-enabled -c plugins.codex-app-tools@openai-bundled.mcp_servers.codex_app.enabled=true
+   4449    4089 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,2208638264129815056,17977765590641479120,524288 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708992871164437
+   4479    4089 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=utility --utility-sub-type=audio.mojom.AudioService --lang=en-US --service-sandbox-type=none --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --change-stack-guard-on-fork=enable --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,14269174802529580070,8884929685077201970,524288 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708993808206286
+   4506    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=10 --launch-time-ticks=60880849 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,15603245329417871435,6313880253134198581,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708995682289984 --force-fieldtrials=WebRTC-Sctp-Snap/Enabled/WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/
+   4899    4089 codex           /usr/lib/chatgpt/resources/codex -c forced_login_method="chatgpt" exec-server --concurrent-requests 32 --remote https://codex-cloud-environments.chatgpt.com/api --environment-id ccarenv_b64_Y2NhcmVudl82YWUxMmM1YWMwODA4MTkxOTg4YTQyM2JkNzY2ZjhiNg
+   4926    4089 MainThread      /home/imad/.config/Codex/artifact-sessions/runtime-generations/generation-7pPQWG/runtime/bin/node /home/imad/.config/Codex/artifact-sessions/runtime-generations/generation-7pPQWG/runtime/node_modules/@oai/artifact-tool/dist/artifact-session/host-daemon.mjs
+   4950    4352 MainThread      /usr/lib/chatgpt/resources/cua_node/bin/node ./server.mjs
+   5101    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=12 --launch-time-ticks=68130105 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,9266261633779162145,13185212845559438989,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708997556373682 --force-fieldtrials=WebRTC-Sctp-Snap/Enabled/WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/
+   5327    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=13 --launch-time-ticks=71127428 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,14381975002085921375,3689480085248989280,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190708998493415531 --force-fieldtrials=WebRTC-Sctp-Snap/Enabled/WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/Enabled/
+   5506    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=16 --launch-time-ticks=71529975 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,2469772837558236463,9497703325632279066,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190709001304541078
+   5566    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=18 --launch-time-ticks=71778384 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,13550717337503003885,17197838719527345913,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190709003178624776
+   6053    4352 node_repl       /usr/lib/chatgpt/resources/cua_node/bin/node_repl
+   6054    4352 node_repl       /usr/lib/chatgpt/resources/cua_node/bin/node_repl
+   6087    4352 node_repl       /usr/lib/chatgpt/resources/cua_node/bin/node_repl
+   6278    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=21 --launch-time-ticks=80909873 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,14072110296366410746,1707793438376966049,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190709005989750323
+   6286    4107 ChatGPT         /usr/lib/chatgpt/ChatGPT --type=renderer --crashpad-handler-pid=4094 --enable-crash-reporter=, --user-data-dir=/home/imad/.config/Codex --owl-electron-scheme-replay --standard-schemes=app,codex-sandbox --service-worker-schemes=codex-sandbox --secure-schemes=app,codex-sandbox --fetch-schemes=app,codex-sandbox --cors-schemes=codex-sandbox --streaming-schemes=app,codex-sandbox --owl-scoped-user-agent-additional-hosts=openai.com,chatgpt.com,chatgpt.site,chatgpt-team.site --owl-scoped-user-agent-prefix=CodexBrowser --change-stack-guard-on-fork=enable --ozone-platform=x11 --enable-blink-features=WebMCP --disable-blink-features=ReplacedNormalFlowStackingInlinePaint --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=22 --launch-time-ticks=80920796 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,5545728672596805363,10185804160262211959,1572864 --field-trial-handle=3,i,11617377742395934508,3449942638604263730,262144 --enable-features=DevToolsWebMCPSupport,DocumentPolicyIncludeJSCallStacksInCrashReports,ReportStuckThrottle --disable-features=DropInputEventsWhilePaintHolding,OwlNativeCaret,WebUIOmniboxAimPopup,WebUIOmniboxPopup --variations-seed-version --pseudonymization-salt-handle=7,i,16046080262412743686,1197539798425295185,4 --trace-process-track-uuid=3190709006926792172
+   6809    4352 codex-code-mode /usr/lib/chatgpt/resources/codex-code-mode-host
+  14581       2 kworker/9:1-eve [kworker/9:1-events]
+  22517       2 kworker/4:1     [kworker/4:1]
+  25830       2 kworker/0:2-mm_ [kworker/0:2-mm_percpu_wq]
+  31890       2 kworker/10:2    [kworker/10:2]
+  60173       2 kworker/1:2     [kworker/1:2]
+  60193       2 kworker/7:2-eve [kworker/7:2-events]
+  60269       2 kworker/8:2-eve [kworker/8:2-events]
+  60829       2 kworker/6:0-eve [kworker/6:0-events_power_efficient]
+  64917       2 kworker/u50:4-b [kworker/u50:4-btrfs-endio-meta]
+  65738       2 kworker/3:0-cgr [kworker/3:0-cgroup_free]
+  66774       2 kworker/0:1-eve [kworker/0:1-events_power_efficient]
+  66936       2 kworker/u49:6-b [kworker/u49:6-btrfs-endio-write]
+  68954       2 kworker/u50:8-b [kworker/u50:8-btrfs-endio]
+  71616       2 kworker/u50:12- [kworker/u50:12-events_unbound]
+  76969       2 kworker/u49:7-b [kworker/u49:7-btrfs-endio]
+  77031       2 kworker/u50:9-b [kworker/u50:9-btrfs-endio]
+  93264       2 kworker/u49:8-b [kworker/u49:8-btrfs-endio]
+  98726    1759 kioworker       /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/tags.so tags  local:/run/user/1000/plasmashellgCOEKh.9.kioworker.socket
+  98727    1759 kioworker       /usr/libexec/kf6/kioworker /usr/lib64/qt6/plugins/kf6/kio/tags.so tags  local:/run/user/1000/plasmashellLzImVE.8.kioworker.socket
+ 100753       2 kworker/u50:6-b [kworker/u50:6-btrfs-endio-write]
+ 101694       2 kworker/u49:12- [kworker/u49:12-btrfs-endio-write]
+ 101794       2 kworker/u49:16- [kworker/u49:16-btrfs-endio-meta]
+ 101796       2 kworker/u49:18- [kworker/u49:18-events_unbound]
+ 102895       2 kworker/u50:7-b [kworker/u50:7-btrfs-endio-write]
+ 102896       2 kworker/u50:13- [kworker/u50:13-btrfs-endio-write]
+ 102897       2 kworker/u50:14- [kworker/u50:14-btrfs-endio]
+ 103753       2 kworker/u50:15- [kworker/u50:15-btrfs-endio]
+ 106865       2 kworker/u50:0-b [kworker/u50:0-blkcg_punt_bio]
+ 107491       2 kworker/u49:13- [kworker/u49:13-btrfs-endio-write]
+ 107633       2 kworker/u50:10- [kworker/u50:10-btrfs-endio-meta]
+ 107635       2 kworker/u50:16- [kworker/u50:16-btrfs-endio]
+ 112837       2 kworker/u49:3-b [kworker/u49:3-btrfs-endio-write]
+ 113913       2 kworker/u50:2-b [kworker/u50:2-btrfs-endio]
+ 113914       2 kworker/u50:3-b [kworker/u50:3-btrfs-endio]
+ 114154       2 kworker/u49:14- [kworker/u49:14-btrfs-endio]
+ 117291       2 kworker/u50:17- [kworker/u50:17-events_unbound]
+ 117909       2 kworker/u49:5-b [kworker/u49:5-btrfs-endio-write]
+ 118152       2 kworker/u49:19- [kworker/u49:19-btrfs-endio]
+ 121285       2 kworker/u49:9-b [kworker/u49:9-btrfs-endio]
+ 121558       2 kworker/u48:1-m [kworker/u48:1-mt76]
+ 126017       2 kworker/u48:2-b [kworker/u48:2-btrfs-discard]
+ 126617       2 kworker/u49:0-b [kworker/u49:0-btrfs-endio-write]
+ 126618       2 kworker/u49:10- [kworker/u49:10-btrfs-endio-write]
+ 127076       2 kworker/u50:19- [kworker/u50:19-btrfs-endio-write]
+ 129082       2 kworker/11:0-cg [kworker/11:0-cgroup_free]
+ 129922       2 kworker/u50:1-b [kworker/u50:1-btrfs-endio-write]
+ 129923       2 kworker/u50:5-b [kworker/u50:5-btrfs-endio-meta]
+ 130011    2579 baloo_file_extr /usr/libexec/kf6/baloo_file_extractor
+ 130543       2 kworker/u49:1-b [kworker/u49:1-btrfs-endio]
+ 132018       2 kworker/u49:2-b [kworker/u49:2-btrfs-endio]
+ 132019       2 kworker/u49:4-b [kworker/u49:4-btrfs-endio-write]
+ 132020       2 kworker/u49:11- [kworker/u49:11-events_unbound]
+ 132058       2 kworker/u50:11- [kworker/u50:11-blkcg_punt_bio]
+ 132059       2 kworker/u50:18- [kworker/u50:18-btrfs-endio-write]
+ 132490       2 kworker/5:0     [kworker/5:0]
+ 132520       2 kworker/9:0-eve [kworker/9:0-events]
+ 132631       2 kworker/2:1     [kworker/2:1]
+ 132874    1759 python3         python3 /home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-parallel-private/run04.py
+ 136337       2 kworker/u50:20- [kworker/u50:20-btrfs-endio-meta]
+ 136379     624 systemd-userwor systemd-userwork: waiting...
+ 136380     624 systemd-userwor systemd-userwork: waiting...
+ 138267     624 systemd-userwor systemd-userwork: waiting...
+ 138275  132874 ps              ps -eo pid,ppid,comm,args

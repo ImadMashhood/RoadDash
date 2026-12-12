@@ -1,0 +1,1082 @@
+{
+  "active_contact_ticks": 0,
+  "far_zero_fixed_tick_frames": 265,
+  "fixture": "following-visibility",
+  "hidden_near_frames": 450,
+  "historical_exact_replay": false,
+  "invalid_rider": false,
+  "limits": "Synthetic scenario at reported Hills4360m, not missing historical-state replay. Fixed 60Hz physics; visibility case144Hz render clock. Render-entity census only, no GPU/FPS claim, human balance or all-course acceptance.",
+  "max_visible_mesh_entities": 11159,
+  "moving_followers": true,
+  "passed": true,
+  "physical_overlap_ticks": 0,
+  "progress_ok": false,
+  "released_by_cruise_request": false,
+  "render_frames": 900,
+  "rider_motion": "production planner/controller/Rapier only after initial setup; locomotion control defers combat",
+  "samples": [
+    {
+      "distance_m": 1.200024962425232,
+      "frame": 15,
+      "id": 7,
+      "progress": 1200.0184326171875,
+      "root_hidden": true,
+      "tick": 57,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000162601470947,
+      "frame": 30,
+      "id": 7,
+      "progress": 1200.090576171875,
+      "root_hidden": true,
+      "tick": 63,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000364065170288,
+      "frame": 45,
+      "id": 7,
+      "progress": 1200.2178955078125,
+      "root_hidden": true,
+      "tick": 69,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.19998300075531,
+      "frame": 60,
+      "id": 7,
+      "progress": 1200.40087890625,
+      "root_hidden": true,
+      "tick": 75,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.11816108971834183,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300018310546875,
+        "speed": 54.09023666381836
+      },
+      "progress": 1200.637939453125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 2.690260887145996,
+      "throttle": 1.0,
+      "tick": 30
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 0.06861568242311478,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.380012512207031,
+        "speed": 2.0
+      },
+      "progress": 1195.4686279296875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 1.9304543733596802,
+      "throttle": 0.0,
+      "tick": 30
+    },
+    {
+      "distance_m": 1.1999706029891968,
+      "frame": 75,
+      "id": 7,
+      "progress": 1200.6826171875,
+      "root_hidden": true,
+      "tick": 82,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000025510787964,
+      "frame": 90,
+      "id": 7,
+      "progress": 1200.98388671875,
+      "root_hidden": true,
+      "tick": 88,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.9999676942825317,
+      "frame": 105,
+      "id": 7,
+      "progress": 1201.3389892578125,
+      "root_hidden": false,
+      "tick": 94,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 2.0000362396240234,
+      "frame": 120,
+      "id": 7,
+      "progress": 1201.748291015625,
+      "root_hidden": false,
+      "tick": 100,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999983310699463,
+      "frame": 135,
+      "id": 7,
+      "progress": 1202.2939453125,
+      "root_hidden": false,
+      "tick": 107,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.37770894169807434,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300073146820068,
+        "speed": 54.09023666381836
+      },
+      "progress": 1202.6390380859375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 5.3649067878723145,
+      "throttle": 1.0,
+      "tick": 60
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 0.6014993190765381,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379951000213623,
+        "speed": 4.042119979858398
+      },
+      "progress": 1196.84375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 4.097390174865723,
+      "throttle": 1.0,
+      "tick": 60
+    },
+    {
+      "distance_m": 2.000058650970459,
+      "frame": 150,
+      "id": 7,
+      "progress": 1202.820556640625,
+      "root_hidden": false,
+      "tick": 113,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.9999887943267822,
+      "frame": 165,
+      "id": 7,
+      "progress": 1203.3997802734375,
+      "root_hidden": false,
+      "tick": 119,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 2.0000154972076416,
+      "frame": 180,
+      "id": 7,
+      "progress": 1204.033447265625,
+      "root_hidden": false,
+      "tick": 125,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000460624694824,
+      "frame": 195,
+      "id": 7,
+      "progress": 1204.8402099609375,
+      "root_hidden": true,
+      "tick": 132,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000188827514648,
+      "frame": 210,
+      "id": 7,
+      "progress": 1205.591552734375,
+      "root_hidden": true,
+      "tick": 138,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.5673218369483948,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300073146820068,
+        "speed": 54.09023666381836
+      },
+      "progress": 1205.9871826171875,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 8.051284790039062,
+      "throttle": 1.0,
+      "tick": 90
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 1.7164397239685059,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379948616027832,
+        "speed": 51.70000076293945
+      },
+      "progress": 1199.1046142578125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 6.605055332183838,
+      "throttle": 1.0,
+      "tick": 90
+    },
+    {
+      "distance_m": 1.2000441551208496,
+      "frame": 225,
+      "id": 7,
+      "progress": 1206.3975830078125,
+      "root_hidden": true,
+      "tick": 144,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000205516815186,
+      "frame": 240,
+      "id": 7,
+      "progress": 1207.25830078125,
+      "root_hidden": true,
+      "tick": 150,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000218629837036,
+      "frame": 255,
+      "id": 7,
+      "progress": 1208.3341064453125,
+      "root_hidden": true,
+      "tick": 157,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000482082366943,
+      "frame": 270,
+      "id": 7,
+      "progress": 1209.3177490234375,
+      "root_hidden": true,
+      "tick": 163,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.999998688697815,
+      "frame": 285,
+      "id": 7,
+      "progress": 1210.3583984375,
+      "root_hidden": false,
+      "tick": 169,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.6814973950386047,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300049304962158,
+        "speed": 54.09023666381836
+      },
+      "progress": 1210.7178955078125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 10.86943531036377,
+      "throttle": 1.0,
+      "tick": 120
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 3.071699380874634,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379946708679199,
+        "speed": 51.70000076293945
+      },
+      "progress": 1202.85791015625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 9.410499572753906,
+      "throttle": 1.0,
+      "tick": 120
+    },
+    {
+      "distance_m": 1.999991774559021,
+      "frame": 300,
+      "id": 7,
+      "progress": 1211.456787109375,
+      "root_hidden": false,
+      "tick": 175,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999936819076538,
+      "frame": 315,
+      "id": 7,
+      "progress": 1212.810791015625,
+      "root_hidden": false,
+      "tick": 182,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000269412994385,
+      "frame": 330,
+      "id": 7,
+      "progress": 1214.0352783203125,
+      "root_hidden": false,
+      "tick": 188,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.000060796737671,
+      "frame": 345,
+      "id": 7,
+      "progress": 1215.318359375,
+      "root_hidden": false,
+      "tick": 194,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999769926071167,
+      "frame": 360,
+      "id": 7,
+      "progress": 1216.6605224609375,
+      "root_hidden": false,
+      "tick": 200,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7380567789077759,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8299956321716309,
+        "speed": 54.09023666381836
+      },
+      "progress": 1216.8896484375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 13.796819686889648,
+      "throttle": 1.0,
+      "tick": 150
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 4.035368919372559,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379944801330566,
+        "speed": 51.70000076293945
+      },
+      "progress": 1208.2056884765625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 12.487387657165527,
+      "throttle": 1.0,
+      "tick": 150
+    },
+    {
+      "distance_m": 1.200005054473877,
+      "frame": 375,
+      "id": 7,
+      "progress": 1218.301025390625,
+      "root_hidden": true,
+      "tick": 207,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.1999459266662598,
+      "frame": 390,
+      "id": 7,
+      "progress": 1219.7723388671875,
+      "root_hidden": true,
+      "tick": 213,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000550031661987,
+      "frame": 405,
+      "id": 7,
+      "progress": 1221.3048095703125,
+      "root_hidden": true,
+      "tick": 219,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000148296356201,
+      "frame": 420,
+      "id": 7,
+      "progress": 1222.896240234375,
+      "root_hidden": true,
+      "tick": 225,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7511783242225647,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300304412841797,
+        "speed": 54.09023666381836
+      },
+      "progress": 1224.548095703125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 16.799442291259766,
+      "throttle": 1.0,
+      "tick": 180
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 4.618645668029785,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.37994384765625,
+        "speed": 51.70000076293945
+      },
+      "progress": 1215.2113037109375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 15.837946891784668,
+      "throttle": 1.0,
+      "tick": 180
+    },
+    {
+      "distance_m": 1.1999822854995728,
+      "frame": 435,
+      "id": 7,
+      "progress": 1224.8291015625,
+      "root_hidden": true,
+      "tick": 232,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.200020670890808,
+      "frame": 450,
+      "id": 7,
+      "progress": 1226.5528564453125,
+      "root_hidden": true,
+      "tick": 238,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000503063201904,
+      "frame": 465,
+      "id": 7,
+      "progress": 1228.336181640625,
+      "root_hidden": false,
+      "tick": 244,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999572038650513,
+      "frame": 480,
+      "id": 7,
+      "progress": 1230.1817626953125,
+      "root_hidden": false,
+      "tick": 250,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999432563781738,
+      "frame": 495,
+      "id": 7,
+      "progress": 1232.41015625,
+      "root_hidden": false,
+      "tick": 257,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7535992860794067,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8299787044525146,
+        "speed": 54.09023666381836
+      },
+      "progress": 1233.7213134765625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 19.84035873413086,
+      "throttle": 1.0,
+      "tick": 210
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 4.952949523925781,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379941940307617,
+        "speed": 51.70000076293945
+      },
+      "progress": 1223.9337158203125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 19.3106632232666,
+      "throttle": 1.0,
+      "tick": 210
+    },
+    {
+      "distance_m": 2.0000102519989014,
+      "frame": 510,
+      "id": 7,
+      "progress": 1234.3876953125,
+      "root_hidden": false,
+      "tick": 263,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.000009536743164,
+      "frame": 525,
+      "id": 7,
+      "progress": 1236.4263916015625,
+      "root_hidden": false,
+      "tick": 269,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999436140060425,
+      "frame": 540,
+      "id": 7,
+      "progress": 1238.5244140625,
+      "root_hidden": false,
+      "tick": 275,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000360488891602,
+      "frame": 555,
+      "id": 7,
+      "progress": 1241.050048828125,
+      "root_hidden": true,
+      "tick": 282,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.1999821662902832,
+      "frame": 570,
+      "id": 7,
+      "progress": 1243.2811279296875,
+      "root_hidden": true,
+      "tick": 288,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7531166076660156,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.8300008773803711,
+        "speed": 54.09023666381836
+      },
+      "progress": 1244.4195556640625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 22.88067054748535,
+      "throttle": 1.0,
+      "tick": 240
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 5.14110803604126,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379941940307617,
+        "speed": 51.70000076293945
+      },
+      "progress": 1234.3939208984375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 22.809730529785156,
+      "throttle": 1.0,
+      "tick": 240
+    },
+    {
+      "distance_m": 1.200012445449829,
+      "frame": 585,
+      "id": 7,
+      "progress": 1245.5728759765625,
+      "root_hidden": true,
+      "tick": 294,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000234127044678,
+      "frame": 600,
+      "id": 7,
+      "progress": 1247.92529296875,
+      "root_hidden": true,
+      "tick": 300,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.200016975402832,
+      "frame": 615,
+      "id": 7,
+      "progress": 1250.7454833984375,
+      "root_hidden": true,
+      "tick": 307,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000184059143066,
+      "frame": 630,
+      "id": 7,
+      "progress": 1253.228271484375,
+      "root_hidden": true,
+      "tick": 313,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000104904174805,
+      "frame": 645,
+      "id": 7,
+      "progress": 1255.7705078125,
+      "root_hidden": false,
+      "tick": 319,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7515217065811157,
+      "plan": {
+        "avoiding": true,
+        "lane": -0.82997727394104,
+        "speed": 54.09023666381836
+      },
+      "progress": 1256.6314697265625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 25.876075744628906,
+      "throttle": 1.0,
+      "tick": 270
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 5.245923042297363,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379941940307617,
+        "speed": 51.70000076293945
+      },
+      "progress": 1246.5709228515625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 26.255006790161133,
+      "throttle": 1.0,
+      "tick": 270
+    },
+    {
+      "distance_m": 2.000056028366089,
+      "frame": 660,
+      "id": 7,
+      "progress": 1258.371826171875,
+      "root_hidden": false,
+      "tick": 325,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 2.000032663345337,
+      "frame": 675,
+      "id": 7,
+      "progress": 1261.4822998046875,
+      "root_hidden": false,
+      "tick": 332,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000061988830566,
+      "frame": 690,
+      "id": 7,
+      "progress": 1264.210693359375,
+      "root_hidden": false,
+      "tick": 338,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000555515289307,
+      "frame": 705,
+      "id": 7,
+      "progress": 1266.996826171875,
+      "root_hidden": false,
+      "tick": 344,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 2.000040054321289,
+      "frame": 720,
+      "id": 7,
+      "progress": 1269.84033203125,
+      "root_hidden": false,
+      "tick": 350,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.7777151465415955,
+      "plan": {
+        "avoiding": true,
+        "lane": -1.0967564582824707,
+        "speed": 54.09023666381836
+      },
+      "progress": 1270.3209228515625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 28.776926040649414,
+      "throttle": 1.0,
+      "tick": 300
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 5.289639472961426,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379938125610352,
+        "speed": 51.70000076293945
+      },
+      "progress": 1260.4268798828125,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 29.558238983154297,
+      "throttle": 1.0,
+      "tick": 300
+    },
+    {
+      "distance_m": 1.1999499797821045,
+      "frame": 735,
+      "id": 7,
+      "progress": 1273.2308349609375,
+      "root_hidden": true,
+      "tick": 357,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.200036883354187,
+      "frame": 750,
+      "id": 7,
+      "progress": 1276.1968994140625,
+      "root_hidden": true,
+      "tick": 363,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.1999735832214355,
+      "frame": 765,
+      "id": 7,
+      "progress": 1279.219970703125,
+      "root_hidden": true,
+      "tick": 369,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.2000101804733276,
+      "frame": 780,
+      "id": 7,
+      "progress": 1282.296142578125,
+      "root_hidden": true,
+      "tick": 375,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": true
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.8913108706474304,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 54.09023666381836
+      },
+      "progress": 1285.427978515625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 31.531879425048828,
+      "throttle": 1.0,
+      "tick": 330
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 5.30381441116333,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379936218261719,
+        "speed": 51.70000076293945
+      },
+      "progress": 1275.8736572265625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 32.61534118652344,
+      "throttle": 1.0,
+      "tick": 330
+    },
+    {
+      "distance_m": 1.2000311613082886,
+      "frame": 795,
+      "id": 7,
+      "progress": 1285.9544677734375,
+      "root_hidden": true,
+      "tick": 382,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.2000192403793335,
+      "frame": 810,
+      "id": 7,
+      "progress": 1289.0633544921875,
+      "root_hidden": true,
+      "tick": 388,
+      "visible_descendant_meshes": 0,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 1.9999628067016602,
+      "frame": 825,
+      "id": 7,
+      "progress": 1292.053955078125,
+      "root_hidden": false,
+      "tick": 394,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999520778656006,
+      "frame": 840,
+      "id": 7,
+      "progress": 1294.9288330078125,
+      "root_hidden": false,
+      "tick": 400,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 2.0000081062316895,
+      "frame": 855,
+      "id": 7,
+      "progress": 1298.1390380859375,
+      "root_hidden": false,
+      "tick": 407,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 7,
+      "lane": -0.9826208353042603,
+      "plan": {
+        "avoiding": false,
+        "lane": -1.3600000143051147,
+        "speed": 54.09023666381836
+      },
+      "progress": 1299.9417724609375,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 27.19744110107422,
+      "throttle": 1.0,
+      "tick": 360
+    },
+    {
+      "brake": 0.0,
+      "escape": false,
+      "health": 100.0,
+      "id": 14,
+      "lane": 5.30358362197876,
+      "plan": {
+        "avoiding": true,
+        "lane": 5.379936218261719,
+        "speed": 51.70000076293945
+      },
+      "progress": 1292.74853515625,
+      "recovery": "Riding",
+      "released": false,
+      "reverse": false,
+      "speed": 35.315921783447266,
+      "throttle": 1.0,
+      "tick": 360
+    },
+    {
+      "distance_m": 2.0000617504119873,
+      "frame": 870,
+      "id": 7,
+      "progress": 1300.853759765625,
+      "root_hidden": false,
+      "tick": 413,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": false
+    },
+    {
+      "distance_m": 2.0000038146972656,
+      "frame": 885,
+      "id": 7,
+      "progress": 1303.626708984375,
+      "root_hidden": false,
+      "tick": 419,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    },
+    {
+      "distance_m": 1.9999938011169434,
+      "frame": 900,
+      "id": 7,
+      "progress": 1306.4593505859375,
+      "root_hidden": false,
+      "tick": 425,
+      "visible_descendant_meshes": 46,
+      "zero_fixed_tick": true
+    }
+  ],
+  "sealed_safe": true,
+  "synthetic_initial_state": true,
+  "ticks": 374,
+  "trucks_moved_under_actual_traffic_drive": true,
+  "unavailable_escape_seen": false,
+  "visibility_failures": 0,
+  "visible_far_frames": 450
+}

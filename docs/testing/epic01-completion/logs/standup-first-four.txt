@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on build directory
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 35s
+     Running unittests src/lib.rs (target/debug/deps/road_dash-3e11f0f2311b1634)
+
+running 4 tests
+test recovery::standup::tests::blocked_standing_volume_can_use_a_local_collision_clear_prone_approach ... ok
+test recovery::standup::tests::car_roof_support_keeps_the_exact_original_standing_origin ... ok
+test recovery::standup::tests::real_closed_building_interior_is_rejected_while_its_roof_is_unchanged ... ok
+test recovery::standup::tests::production_falling_inside_closed_building_ends_explicitly_without_wreck_teleport ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 580 filtered out; finished in 0.37s

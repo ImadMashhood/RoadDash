@@ -1,0 +1,36 @@
+
+running 1 test
+AI-INCOMING-TRACE tick=0 gap=20.000015 lanes=-1.5/2 speeds=37.96134/37.962894 selected=None/None plans=Some(Plan { lane: -2.72, speed: 51.7, avoiding: false })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=30 gap=19.897552 lanes=-1.5482045/1.8587567 speeds=39.988796/39.583473 selected=Some(14)/None plans=Some(Plan { lane: -0.010062337, speed: 45.694443, avoiding: true })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=60 gap=19.62613 lanes=-1.1518027/1.6678286 speeds=41.263752/40.508278 selected=Some(14)/None plans=Some(Plan { lane: -0.20845246, speed: 45.694443, avoiding: true })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=90 gap=19.154724 lanes=-0.7909011/1.5383908 speeds=42.26023/41.131012 selected=Some(14)/None plans=Some(Plan { lane: -0.35057497, speed: 45.694443, avoiding: true })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=120 gap=18.509888 lanes=-0.6048296/1.4633267 speeds=43.024944/41.58353 selected=Some(14)/None plans=Some(Plan { lane: -0.43632317, speed: 45.694443, avoiding: true })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=150 gap=17.724426 lanes=-0.53579634/1.4411192 speeds=43.59482/41.905293 selected=Some(14)/None plans=Some(Plan { lane: -0.46673048, speed: 45.694443, avoiding: true })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=180 gap=16.829834 lanes=-0.5197263/1.4365054 speeds=44.008984/42.130142 selected=Some(14)/None plans=Some(Plan { lane: 0.38657057, speed: 45.694443, avoiding: false })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: false })
+AI-INCOMING-TRACE tick=210 gap=15.853485 lanes=-0.42058247/1.3855364 speeds=44.305336/42.2885 selected=Some(14)/None plans=Some(Plan { lane: 3.3318615, speed: 45.694443, avoiding: true })/Some(Plan { lane: -2.347812, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=240 gap=14.816986 lanes=-0.19695826/0.71732044 speeds=44.512974/42.44356 selected=Some(14)/None plans=Some(Plan { lane: -0.29797864, speed: 45.694443, avoiding: false })/Some(Plan { lane: -2.1707616, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=270 gap=13.737854 lanes=-0.21657506/-0.2958128 speeds=44.658092/42.48929 selected=Some(14)/None plans=Some(Plan { lane: -1.320915, speed: 45.694443, avoiding: false })/Some(Plan { lane: 1.7429758, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=300 gap=12.62796 lanes=-0.45023027/-0.4388059 speeds=44.759396/42.522366 selected=Some(14)/None plans=Some(Plan { lane: -1.5029998, speed: 45.694443, avoiding: false })/Some(Plan { lane: 1.7429758, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=330 gap=11.495819 lanes=-0.7122254/0.22143468 speeds=44.827282/42.565292 selected=Some(14)/None plans=Some(Plan { lane: -0.84994453, speed: 45.694443, avoiding: false })/Some(Plan { lane: 1.36, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=360 gap=10.349365 lanes=-0.7565177/0.713634 speeds=44.87326/42.575542 selected=Some(14)/None plans=Some(Plan { lane: -0.34916782, speed: 45.694443, avoiding: false })/Some(Plan { lane: 8.85, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=390 gap=9.193237 lanes=-0.5852047/1.324972 speeds=44.90829/42.625378 selected=Some(14)/None plans=Some(Plan { lane: 0.24394524, speed: 45.694443, avoiding: false })/Some(Plan { lane: 8.85, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=420 gap=8.027527 lanes=-0.22923006/2.61755 speeds=44.936165/42.71515 selected=Some(14)/None plans=Some(Plan { lane: 1.5142126, speed: 45.69659, avoiding: false })/Some(Plan { lane: 8.85, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=450 gap=6.8449097 lanes=0.44116685/4.456515 speeds=44.984306/42.780273 selected=Some(14)/None plans=Some(Plan { lane: 3.3411438, speed: 45.78081, avoiding: false })/Some(Plan { lane: 8.85, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=480 gap=5.673828 lanes=1.6477617/6.179214 speeds=45.03666/42.700226 selected=Some(14)/None plans=Some(Plan { lane: 5.081418, speed: 45.702953, avoiding: false })/Some(Plan { lane: 8.85, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=510 gap=4.5092773 lanes=3.0624044/7.2268047 speeds=45.04605/42.621487 selected=Some(14)/None plans=Some(Plan { lane: 6.1584387, speed: 45.623596, avoiding: false })/Some(Plan { lane: 7.1449733, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=540 gap=3.3447266 lanes=4.3135934/7.438213 speeds=45.01493/42.610783 selected=Some(14)/None plans=Some(Plan { lane: 6.385972, speed: 45.610527, avoiding: false })/Some(Plan { lane: 7.4284983, speed: 51.7, avoiding: true })
+AI-INCOMING-TRACE tick=570 gap=2.1801758 lanes=5.180742/7.47124 speeds=44.9881/42.611618 selected=Some(14)/None plans=Some(Plan { lane: 6.4207745, speed: 45.27438, avoiding: false })/Some(Plan { lane: 7.4692216, speed: 51.7, avoiding: true })
+AI-ORDINARY unarmed attempts=1 confirmed=false gap=-1.1964111 lane=1.126895 minimum_lateral=1.126894 speeds=33.46322/33.413578 plans=Some(Plan { lane: 7.725746, speed: 31.913567, avoiding: false })/Some(Plan { lane: 8.85, speed: 32.0, avoiding: false })
+
+thread 'game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit' (1874894) panicked at src/racer_ai_tests.rs:1339:5:
+moving across-lane encounter never reached authored contact
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit ... FAILED
+
+failures:
+
+failures:
+    game::racer_ai_tests::physical_unarmed_fighter_aligns_across_lanes_and_confirms_an_ordinary_hit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 605 filtered out; finished in 2.08s
+

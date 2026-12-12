@@ -1,0 +1,372 @@
+{
+  "status": "FAILED_ORIGINAL_VERIFIER_UNCHANGED",
+  "requirement": "HILLS-VERGE-ESCAPE-01",
+  "source": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "original_literal_40s_zero_any_contact_clause_present": false,
+  "additional_thresholds_source": "docs/testing/epic01-completion/VERGE.md Passive checks explicitly labels2400/40m/60m/120finalpaved added assertions",
+  "setup_tick": 108,
+  "first_observed_escape_sample": {
+    "actual_escape_goal": [
+      -385.4769287109375,
+      755.9575805664062
+    ],
+    "backend_angular_velocity": [
+      -2.7614925102170673e-07,
+      3.3237448442294617e-16,
+      -1.8913442545454018e-07
+    ],
+    "backend_position": [
+      -381.2436218261719,
+      2.5098178386688232,
+      732.7109985351562
+    ],
+    "backend_rotation": [
+      0.003301655175164342,
+      -0.2729138135910034,
+      -0.00021290079166647047,
+      0.9620327949523926
+    ],
+    "backend_velocity": [
+      -0.05145743116736412,
+      -2.1330552044673823e-05,
+      0.1038118526339531
+    ],
+    "drive_intent": "VehicleIntent { throttle: true, brake: false, steer: 0.0, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+    "ecs_pose": {
+      "position": [
+        -381.2436218261719,
+        2.5098178386688232,
+        732.7109985351562
+      ],
+      "rotation_xyzw": [
+        0.003301655175164342,
+        -0.2729138433933258,
+        -0.00021290045697242022,
+        0.9620327949523926
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": true,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": false,
+    "lane": 8.621026992797852,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 0.15139572322368622,
+    "plan": {
+      "avoiding": true,
+      "lane": 8.050013542175293,
+      "speed": 0.0
+    },
+    "progress": 831.1912841796875,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 600,
+    "speed": 0.1158653050661087,
+    "suspension": [
+      0.0003769397735595703,
+      -0.00037282705307006836
+    ],
+    "tick": 708,
+    "wasted": "None"
+  },
+  "first_observed_after_escape_sample": {
+    "actual_escape_goal": null,
+    "backend_angular_velocity": [
+      0.0001010401247185655,
+      2.042108843136603e-10,
+      -0.0006013480597175658
+    ],
+    "backend_position": [
+      -385.481201171875,
+      2.2293355464935303,
+      755.0293579101562
+    ],
+    "backend_rotation": [
+      0.0033128056675195694,
+      -0.03486991673707962,
+      0.0003521547478158027,
+      0.9993863105773926
+    ],
+    "backend_velocity": [
+      -0.9105509519577026,
+      -0.0305455531924963,
+      4.01674222946167
+    ],
+    "drive_intent": "VehicleIntent { throttle: true, brake: false, steer: 0.4001859, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+    "ecs_pose": {
+      "position": [
+        -385.481201171875,
+        2.2293355464935303,
+        755.0293579101562
+      ],
+      "rotation_xyzw": [
+        0.0033128056675195694,
+        -0.034869901835918427,
+        0.0003521546605043113,
+        0.9993863105773926
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": false,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": true,
+    "lane": 0.4918660819530487,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 23.43992805480957,
+    "plan": {
+      "avoiding": false,
+      "lane": 1.359793782234192,
+      "speed": 56.92241287231445
+    },
+    "progress": 852.4028930664062,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 975,
+    "speed": 4.118655204772949,
+    "suspension": [
+      0.0004457235336303711,
+      -0.00037169456481933594
+    ],
+    "tick": 1083,
+    "wasted": "None"
+  },
+  "reentry_tick": 1094,
+  "first120_clean_paved_ticks_attained": 1213,
+  "first_clean_sample_meeting_all_numeric_progress_subchecks": {
+    "actual_escape_goal": null,
+    "backend_angular_velocity": [
+      5.749270712840371e-05,
+      6.409952429953236e-12,
+      -7.962163363117725e-05
+    ],
+    "backend_position": [
+      -409.1851501464844,
+      1.949153184890747,
+      791.8975219726562
+    ],
+    "backend_rotation": [
+      0.0031005884520709515,
+      -0.27326059341430664,
+      -0.00021663139341399074,
+      0.9619351029396057
+    ],
+    "backend_velocity": [
+      -13.605767250061035,
+      -0.1625337302684784,
+      21.979446411132812
+    ],
+    "drive_intent": "VehicleIntent { throttle: true, brake: false, steer: 0.0, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+    "ecs_pose": {
+      "position": [
+        -409.1851501464844,
+        1.949153184890747,
+        791.8975219726562
+      ],
+      "rotation_xyzw": [
+        0.0031005889177322388,
+        -0.27326056361198425,
+        -0.00021663139341399074,
+        0.9619350433349609
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": false,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": true,
+    "lane": 1.2718777656555176,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 67.29740905761719,
+    "plan": {
+      "avoiding": false,
+      "lane": 1.3600046634674072,
+      "speed": 56.92241287231445
+    },
+    "progress": 896.2301025390625,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 1155,
+    "speed": 25.849815368652344,
+    "suspension": [
+      0.00036454200744628906,
+      -0.000335693359375
+    ],
+    "tick": 1263,
+    "wasted": "None"
+  },
+  "clean_fixed_ticks": {
+    "first": 109,
+    "last": 1793,
+    "count": 1685
+  },
+  "clean_consecutive_paved_ticks": {
+    "first": 1094,
+    "last": 1793,
+    "count": 700
+  },
+  "last_clean_recorded_sample": {
+    "actual_escape_goal": null,
+    "backend_angular_velocity": [
+      -0.002701452700421214,
+      4.375558582125905e-09,
+      -0.0005520905251614749
+    ],
+    "backend_position": [
+      -559.1262817382812,
+      4.4258294105529785,
+      1116.403076171875
+    ],
+    "backend_rotation": [
+      -0.009787781164050102,
+      -0.126569464802742,
+      -0.0011467300355434418,
+      0.991908848285675
+    ],
+    "backend_velocity": [
+      -10.625737190246582,
+      0.9472004771232605,
+      43.3603515625
+    ],
+    "drive_intent": "VehicleIntent { throttle: true, brake: false, steer: 0.0, nitro: false, throttle_amount: 1.0, brake_amount: 0.0 }",
+    "ecs_pose": {
+      "position": [
+        -559.1262817382812,
+        4.4258294105529785,
+        1116.403076171875
+      ],
+      "rotation_xyzw": [
+        -0.009787782095372677,
+        -0.12656942009925842,
+        -0.00114672991912812,
+        0.9919087886810303
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "escape_active": false,
+    "grounded": [
+      true,
+      true
+    ],
+    "health": 100.0,
+    "inside_paved_corridor": true,
+    "lane": 1.270835518836975,
+    "nonsupport_contacts": 0,
+    "overlap_count": 0,
+    "physical_distance": 426.1129150390625,
+    "plan": {
+      "avoiding": false,
+      "lane": 1.3600000143051147,
+      "speed": 56.92241287231445
+    },
+    "progress": 1254.6629638671875,
+    "racer_id": 4,
+    "recovery": "Riding",
+    "rescues": 0,
+    "roster_slot": 4,
+    "since_setup": 1680,
+    "speed": 44.6433219909668,
+    "suspension": [
+      -0.0010582804679870605,
+      0.0014646053314208984
+    ],
+    "tick": 1788,
+    "wasted": "None"
+  },
+  "clean_prefix_backend_distance_proven_lower_bound": 426.1129150390625,
+  "terminal_backend_distance_includes_contact_tick": 430.44281005859375,
+  "terminal_contact": {
+    "nonsupport_contacts": [
+      {
+        "body_entity": 4294953132,
+        "body_name": "Roadside crossing pedestrian",
+        "body_type": "KinematicPositionBased",
+        "entity": 4294953132,
+        "ground_tag": false,
+        "name": "Roadside crossing pedestrian",
+        "pose": {
+          "position": [
+            -559.701904296875,
+            4.555520534515381,
+            1121.7490234375
+          ],
+          "rotation_xyzw": [
+            0.0,
+            0.620250403881073,
+            0.0,
+            0.784403920173645
+          ],
+          "scale": [
+            0.9999999403953552,
+            1.0,
+            0.9999999403953552
+          ]
+        },
+        "racer_id": null,
+        "shape": "Compound",
+        "traffic_id": null
+      }
+    ],
+    "overlaps": [],
+    "pose": {
+      "position": [
+        -560.2837524414062,
+        4.523346424102783,
+        1120.5582275390625
+      ],
+      "rotation_xyzw": [
+        -0.0015365066938102245,
+        -0.1232834979891777,
+        -0.01956048421561718,
+        0.9921775460243225
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "tick": 1794
+  },
+  "terminal_fixed_tick": 1794,
+  "missing_required_observations": 714,
+  "no_zero_impulse_or_damage_inference": "active actual nonsupport solver pair recorded; no overlap or health loss observed, impulse/contact distance absent",
+  "approach_image_review": "target visible against mostly blue/absent city; metadata valid does not visually prove loaded city",
+  "paved_image_review": "actual target visible on paved city road with surrounding buildings/props; matching capture readiness acknowledgement retained",
+  "no_closure_no_gate_change_no_rerun": true
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "D, distinct from preserved vetoed C",
+  "A": "Modern+originalParry source",
+  "B": "Modern+3face repair, no certificatecode",
+  "C": "certificate+originalParry, VETOED84rows retained",
+  "D": "sameCcertificate+3face repair, UNBUILT/UNRUN",
+  "all_C_candidate_source_files_byte_equal": {
+    "src/biomechanics/mod.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body_components.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/rigid_body.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/mod.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs": true,
+    "vendor/rapier3d-0.36.1/src/dynamics/ccd/band_certificate.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/dynamics/rigid_body.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/plugin/systems/remove.rs": true,
+    "vendor/bevy_rapier3d-0.37.0/src/loaders/common.rs": true,
+    "src/biomechanics/tests.rs": true
+  },
+  "parry_repair_source_sha256": "bcbc9d55482b7c84f5be1a3569a53ffa7896cd8b7497eb154951251d31493904",
+  "shared_source_changes": false
+}

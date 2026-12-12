@@ -1,0 +1,36 @@
+{
+  "child_user_seconds": 20.511218999999997,
+  "child_system_seconds": 5.171778000000001,
+  "key": "metro-actor-baseline-high",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+    "--actor-smoke-test",
+    "--ragdoll-baseline"
+  ],
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "returncode": 0,
+  "quality": "high",
+  "seed": 25,
+  "performance_claim": false,
+  "wall_seconds": 11.188465357001405,
+  "raw_folder": "output/testing/epic01-completion/epic01-accepted-metro-actor-baseline-high",
+  "inherited_roaddash_overrides": "all removed",
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_TRACK": "metro",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-actor-baseline-high/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-actor-baseline-high/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-metro-actor-baseline-high/performance"
+  },
+  "native_sha256": "2ac4294d8eb889b01fd60969b5339441a71a7056c29c8ff49eb87e5a2b72379a",
+  "runtime_error_lines": [],
+  "functional_complete": true,
+  "reports": {
+    "actor-smoke.json": {
+      "path": "docs/testing/epic01-completion/ai/accepted-native/metro-actor-baseline-high-actor-smoke.json",
+      "sha256": "2f590a8fdb54eebd7ee12f0c8c6f231f2624ae1cf2e1945487955cc8e9abeb56"
+    }
+  }
+}

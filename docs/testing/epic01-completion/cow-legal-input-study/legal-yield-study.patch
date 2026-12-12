@@ -1,0 +1,684 @@
+--- a/src/verification/animal_contacts.rs
++++ b/src/verification/animal_contacts.rs
+@@ -21,6 +21,7 @@
+ use serde_json::{Value, json};
+ use std::{collections::BTreeSet, path::PathBuf, time::Instant};
+ 
++mod legal_yield;
+ mod phase_bindings;
+ mod yield_probe;
+ 
+@@ -234,6 +235,12 @@
+         })
+         .add_systems(Update, review.after(crate::ui::update_ui))
+         .add_systems(FixedPostUpdate, (observe, yield_probe::observe).chain())
++        .add_systems(
++            FixedUpdate,
++            legal_yield::pre_force
++                .after(crate::crash_behavior::stagger)
++                .before(crate::vehicle::forces),
++        )
+         .add_systems(
+             FixedUpdate,
+             observe_near_pre_force
+@@ -713,6 +720,7 @@
+     }
+     if case.species == Species::Cow && !case.near {
+         yield_probe::arm(world, owner, target);
++        legal_yield::arm(world, owner, target);
+     }
+     let race = world.resource::<Race>();
+     if !matches!(race.phase, Phase::Garage | Phase::Countdown) || race.elapsed != 0. {
+@@ -1855,7 +1863,12 @@
+     world.write_message(bevy::input::keyboard::KeyboardInput {
+         key_code: key,
+         logical_key: bevy::input::keyboard::Key::Character(
+-            if key == KeyCode::KeyS { "s" } else { "e" }.into(),
++            match key {
++                KeyCode::KeyS => "s",
++                KeyCode::KeyW => "w",
++                _ => "e",
++            }
++            .into(),
+         ),
+         state: if pressed {
+             bevy::input::ButtonState::Pressed
+@@ -2230,6 +2243,7 @@
+             maybe_near_brake(world, &mut s);
+         } else {
+             maybe_interact(world, &mut s);
++            legal_yield::update(world, &mut s);
+         }
+         let elapsed = world.resource::<SimulationClock>().ticks - s.start.unwrap();
+         if s.rider_recovered
+@@ -2433,6 +2447,7 @@
+     world.insert_resource(s);
+ }
+ fn finish(world: &mut World, s: &mut Trial) {
++    legal_yield::release(world);
+     if s.done {
+         return;
+     }
+@@ -2505,7 +2520,7 @@
+     let actual_speed_and_carry_recorded =
+         !s.backend_approach.is_empty() && (near || !s.carry_samples.is_empty());
+     let original_hit_contract = contact && separate && lifecycle && recovery;
+-    let complete = (if near {
++    let original_complete = (if near {
+         near_pass
+     } else {
+         original_hit_contract
+@@ -2519,6 +2534,7 @@
+         && s.foreign.is_empty()
+         && s.captures.len() >= 4
+         && captures_on_disk;
++    let complete = original_complete && legal_yield::completed_or_disabled(world);
+     let mut report = json!({"verifier":"original-animal-contact-matrix/v4-held-brake","native_case_completed":complete,
+         "case":s.name,"requested_case_parsed":format!("{:?}",s.case),"pilot_supported":s.case.as_ref().is_ok_and(|case|pilot_supported(*case)),
+         "coverage":"one requested case of16: mount/cow x default/baseline x hit/near x60/120; aggregate matrix completion needs16 separate matched receipts; no full-course/moving-car-carry claim",
+@@ -2554,6 +2570,13 @@
+         .as_object_mut()
+         .expect("report is an object")
+         .extend(extra);
++    if let Some(study) = legal_yield::report(world) {
++        report["verifier"] = json!("extra-real-input-cow-yield-diagnostic/v1");
++        report["original_e_only_16_case_protocol"] = json!(false);
++        report["extra_real_input_variant"] = study;
++        report["unmodified_acceptance_expression"] = json!(original_complete);
++        report["limits"].as_array_mut().unwrap().push(json!("EXTRA real S2.5m reverse/W stop/OFF diagnostic; not the original E-only16-case protocol; original40s/foreign/fall/cleanup/capture assertions unchanged"));
++    }
+     std::fs::write(
+         s.out.join("animal-native-pilot.json"),
+         serde_json::to_vec_pretty(&report).unwrap(),
+--- a/docs/testing/epic01-completion/scripts/run_animal_pilot.py
++++ b/docs/testing/epic01-completion/scripts/run_animal_pilot.py
+@@ -24,6 +24,23 @@
+     return h.hexdigest()
+ 
+ 
++def legal_study_failures(report):
++    """Independent opt-in protocol checks; original outcome checks still run."""
++    failures = []
++    study = report.get('extra_real_input_variant') or {}
++    if (report.get('verifier') != 'extra-real-input-cow-yield-diagnostic/v1'
++            or report.get('original_e_only_16_case_protocol') is not False
++            or study.get('protocol') != 'extra-real-input-cow-yield-diagnostic/v1'):
++        failures.append('requested extra-real-input protocol missing/mismatched')
++    if (study.get('completed') is not True or study.get('stage') != 'Done'
++            or study.get('owned_keys_requested_OFF') is not True):
++        failures.append('requested legal-yield study incomplete or keys not OFF')
++    if (study.get('declared_reverse_m') != 2.5
++            or study.get('transition_overflow_count') != 0):
++        failures.append('legal-yield profile/evidence bounds mismatch')
++    return failures
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--receipt', type=Path, required=True)
+@@ -32,7 +49,11 @@
+     parser.add_argument('--mode', choices=['hit', 'near'], default='hit')
+     parser.add_argument('--speed', type=int, choices=[60, 120], default=60)
+     parser.add_argument('--tag', required=True)
++    parser.add_argument('--legal-yield-study', action='store_true',
++                        help='Explicit extra S2.5m/W/OFF Cow-hit diagnostic; not original E-only matrix coverage')
+     args = parser.parse_args()
++    if args.legal_yield_study and (args.species != 'cow' or args.mode != 'hit'):
++        parser.error('--legal-yield-study is valid only with --species cow --mode hit')
+     if not args.tag or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.' for c in args.tag):
+         parser.error('tag must be a simple unique label')
+     receipt = json.loads(args.receipt.read_text())
+@@ -57,6 +78,8 @@
+         'ROADDASH_SETTINGS': str(raw / 'settings.json'),
+         'ROADDASH_LOG_DIR': str(raw / 'performance'),
+     }
++    if args.legal_yield_study:
++        overrides['ROADDASH_ANIMAL_YIELD_STUDY'] = '1'
+     env = {k: v for k, v in os.environ.items() if not k.startswith('ROADDASH_')}
+     env.update(overrides)
+     command = [str(binary), '--hills', '--smoke-test']
+@@ -69,7 +92,9 @@
+         'source_manifest_sha256_before': source, 'source_files': files,
+         'runner_sha256': digest(Path(__file__)), 'overrides': overrides,
+         'measurement_wall_limit_seconds': 180, 'external_cleanup_bound_seconds': 200,
+-        'coverage': 'one original actor case from the16-case matrix; not aggregate completion',
++        'coverage': ('one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol'
++                     if args.legal_yield_study else 'one original actor case from the16-case matrix; not aggregate completion'),
++        'legal_yield_study': args.legal_yield_study,
+         'mode': args.mode, 'speed_kmh': args.speed,
+         'human_or_performance_claim': False, 'raw_folder': str(raw),
+     }
+@@ -133,6 +158,10 @@
+         failures.append('native exit is not zero')
+     if not report or report.get('case') != case or not report.get('native_case_completed'):
+         failures.append('requested original native case incomplete')
++    if args.legal_yield_study:
++        failures.extend(legal_study_failures(report))
++    elif report.get('extra_real_input_variant'):
++        failures.append('unrequested extra-real-input variant')
+     common_fields = ['finite', 'acknowledged_pngs_nonempty_on_disk']
+     hit_fields = ['observed_contact_and_separation', 'independent_contact_outcome',
+                   'independent_cleanup_outcome', 'independent_recovery_outcome',
+@@ -194,6 +223,9 @@
+     if record['source_manifest_sha256_before'] != record['source_manifest_sha256_after'] or record['binary_sha256_before'] != record['binary_sha256_after']:
+         failures.append('source/binary changed during native run')
+     summary = {'case': case, 'baseline': args.baseline, 'passed': not failures,
++               'legal_yield_study': args.legal_yield_study,
++               'coverage': record['coverage'],
++               'extra_input_outcome': (report.get('extra_real_input_variant') or {}).get('completed'),
+                'failures': failures, 'decoded_images': decoded, 'full_matrix_claim': False,
+                'contact_outcome': report.get('independent_contact_outcome'),
+                'near_pass_outcome': (report.get('near_pass') or {}).get('completed'),
+--- /dev/null
++++ b/src/verification/animal_contacts/legal_yield.rs
+@@ -0,0 +1,347 @@
++//! Optional virtual-game input experiment, NOT the original E-only protocol.
++//! One declared2.5m reverse profile; original full40s outcomes remain decisive.
++use super::*;
++const REVERSE_METRES: f32 = 2.5;
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++enum Stage {
++    Waiting,
++    Reverse,
++    WStop,
++    Off,
++    Done,
++    Failed,
++}
++#[derive(Resource)]
++pub(super) struct Study {
++    owner: Entity,
++    target: Entity,
++    stage: Stage,
++    origin: Option<Vec3>,
++    axis: Vec3,
++    press_tick: Option<u64>,
++    last_tick: Option<u64>,
++    s: bool,
++    w: bool,
++    transition_records: Vec<Value>,
++    force_observations: Vec<Value>,
++    transition_overflow: usize,
++    remount_tick: Option<u64>,
++    fault: Option<String>,
++}
++pub(super) fn arm(world: &mut World, owner: Entity, target: Entity) {
++    if std::env::var("ROADDASH_ANIMAL_YIELD_STUDY").as_deref() == Ok("1")
++        && !world.contains_resource::<Study>()
++    {
++        world.insert_resource(Study {
++            owner,
++            target,
++            stage: Stage::Waiting,
++            origin: None,
++            axis: Vec3::ZERO,
++            press_tick: None,
++            last_tick: None,
++            s: false,
++            w: false,
++            transition_records: vec![],
++            force_observations: vec![],
++            transition_overflow: 0,
++            remount_tick: None,
++            fault: None,
++        });
++    }
++}
++fn row(s: &mut Study, value: Value) {
++    if value["phase"].is_string() {
++        if s.force_observations.len() >= 96 {
++            s.force_observations.remove(0);
++        }
++        s.force_observations.push(value);
++    } else if s.transition_records.len() < 8 {
++        s.transition_records.push(value);
++    } else {
++        s.transition_overflow += 1;
++        s.fault = Some("input study transition evidence overflow".into());
++    }
++}
++fn owner_contact_after(events: &[Value], foreign: &[Value], owner: Entity, remount: u64) -> bool {
++    events.iter().chain(foreign.iter()).any(|e| {
++        e["tick"].as_u64().is_some_and(|tick| tick >= remount)
++            && [&e["root1"], &e["root2"]]
++                .iter()
++                .any(|root| root.as_u64() == Some(owner.to_bits()))
++    })
++}
++fn new_foreign_after(foreign: &[Value], pressed: u64) -> bool {
++    foreign
++        .iter()
++        .any(|e| e["tick"].as_u64().is_some_and(|tick| tick > pressed))
++}
++
++fn keys(world: &mut World, s: &mut Study, brake: bool, throttle: bool) {
++    if s.s != brake {
++        emit_key_code(world, KeyCode::KeyS, brake);
++        s.s = brake;
++    }
++    if s.w != throttle {
++        emit_key_code(world, KeyCode::KeyW, throttle);
++        s.w = throttle;
++    }
++}
++pub(super) fn release(world: &mut World) {
++    if let Some(mut s) = world.remove_resource::<Study>() {
++        keys(world, &mut s, false, false);
++        world.insert_resource(s);
++    }
++}
++fn backend_pose(world: &mut World, owner: Entity) -> Result<Transform, String> {
++    let mut state = bevy::ecs::system::SystemState::<ReadRapierContext>::new(world);
++    let read = state
++        .get(world)
++        .map_err(|e| format!("input study context {e}"))?;
++    let ctx = read.single().map_err(|_| "input study context missing")?;
++    let h = ctx
++        .rigidbody_set
++        .entity2body()
++        .get(&owner)
++        .ok_or("input study original body generation missing")?;
++    let body = ctx
++        .rigidbody_set
++        .bodies
++        .get(*h)
++        .ok_or("input study backend body missing")?;
++    if !body.is_dynamic()
++        || !body.is_enabled()
++        || !body.is_ccd_enabled()
++        || !body.translation().is_finite()
++    {
++        return Err("input study backend Dynamic/enabled/CCD premise lost".into());
++    }
++    Ok(Transform::from_translation(body.translation()).with_rotation(*body.rotation()))
++}
++fn step(world: &mut World, trial: &Trial, s: &mut Study) -> Result<(), String> {
++    let tick = world.resource::<SimulationClock>().ticks;
++    if trial.owner != Some(s.owner) || trial.target != Some(s.target) {
++        return Err("input study original identity changed".into());
++    }
++    if tick - trial.start.ok_or("input study original start missing")? >= MAX_TICKS {
++        return Err("input study original40s deadline".into());
++    }
++    if let Some(error) = &s.fault {
++        return Err(error.clone());
++    }
++    if !trial.rider_recovered {
++        return Ok(());
++    }
++    let rec = world
++        .get::<Recovery>(s.owner)
++        .ok_or("input study Recovery missing")?;
++    let rider = world
++        .get::<Rider>(s.owner)
++        .ok_or("input study Rider missing")?;
++    if rec.stage != RecoveryStage::Riding
++        || rec.rescues != 0
++        || rider.wasted.is_some()
++        || rider.finished.is_some()
++        || world.resource::<Race>().phase != Phase::Racing
++    {
++        return Err("input study ordinary healthy remount lost".into());
++    }
++    let remount = *s.remount_tick.get_or_insert(tick);
++    if owner_contact_after(&trial.events, &trial.foreign, s.owner, remount) {
++        return Err("input study owner post-remount collision".into());
++    }
++    if world.get::<RigidBody>(s.owner) != Some(&RigidBody::Dynamic)
++        || world.get::<ColliderDisabled>(s.owner).is_some()
++        || world.get::<RigidBodyDisabled>(s.owner).is_some()
++        || !world.get::<Ccd>(s.owner).is_some_and(|c| c.enabled)
++    {
++        return Err("input study original ECS Dynamic/enabled/CCD premise lost".into());
++    }
++    let budget = near_input_budget(world)?;
++    let backend_pose = backend_pose(world, s.owner)?;
++    let position = backend_pose.translation;
++    let backend = actual_backend_forward_speed(world, s.owner)?;
++    let ecs = current_ecs_forward_speed(world, s.owner)?;
++    let pose = *world
++        .get::<Transform>(s.owner)
++        .ok_or("input study authoritative pose missing")?;
++    let velocity = world
++        .get::<Velocity>(s.owner)
++        .ok_or("input study velocity missing")?
++        .linear;
++    if !pose.translation.is_finite() || !pose.rotation.is_finite() || !velocity.is_finite() {
++        return Err("input study nonfinite state".into());
++    }
++    let bike = world
++        .get::<BikeState>(s.owner)
++        .ok_or("input study BikeState missing")?;
++    let actual_off = !bike.intent.throttle && !bike.intent.brake;
++    let dt = world.resource::<Time<Fixed>>().delta_secs();
++    if s.stage != Stage::Waiting && !bike.grounded.iter().all(|x| *x) {
++        return Err("input study lost actual both-wheel support".into());
++    }
++    if s.stage == Stage::Waiting {
++        if !bike.was_riding || !bike.grounded.iter().all(|x| *x) {
++            return Ok(());
++        }
++        if !release_near_brake(backend.abs(), backend.abs(), dt)?
++            || !release_near_brake(ecs.abs(), ecs.abs(), dt)?
++        {
++            return Ok(());
++        }
++        s.axis = -(backend_pose.rotation * Vec3::Z)
++            .with_y(0.)
++            .normalize_or_zero();
++        if s.axis == Vec3::ZERO || !s.axis.is_finite() {
++            return Err("input study reverse axis invalid".into());
++        }
++        s.origin = Some(position);
++        s.press_tick = Some(tick);
++        keys(world, s, true, false);
++        s.stage = Stage::Reverse;
++        row(
++            s,
++            json!({"tick":tick,"edge":"S pressed","profile_reverse_m":REVERSE_METRES,
++            "initial_backend_position":position.to_array(),"axis":s.axis.to_array(),"actual_next_frame_fixed_budget":budget,
++            "actual_remount_observed_tick":remount,"prior_foreign_failures_retained":trial.foreign.iter().filter(|e|e["tick"].as_u64().is_some_and(|t|t<=tick)).count(),
++            "continuing_diagnostic_does_not_clear_prior_overall_failures":true}),
++        );
++    }
++    let displacement = (position - s.origin.ok_or("input study origin missing")?).dot(s.axis);
++    if s.press_tick
++        .is_some_and(|pressed| new_foreign_after(&trial.foreign, pressed))
++    {
++        return Err("input study new post-press foreign collision".into());
++    }
++    if s.stage == Stage::Reverse && displacement >= REVERSE_METRES {
++        keys(world, s, false, true);
++        s.stage = Stage::WStop;
++        row(
++            s,
++            json!({"tick":tick,"edge":"S released/W pressed","actual_reverse_displacement_m":displacement,
++            "backend_signed_speed":backend,"ecs_signed_speed":ecs,"authority_writes":false}),
++        );
++    } else if s.stage == Stage::WStop
++        && (backend >= 0. || ecs >= 0. || release_near_brake(backend.abs(), ecs.abs(), dt)?)
++    {
++        keys(world, s, false, false);
++        s.stage = Stage::Off;
++        row(
++            s,
++            json!({"tick":tick,"edge":"W released/both OFF","actual_reverse_displacement_m":displacement,
++            "backend_signed_speed":backend,"ecs_signed_speed":ecs}),
++        );
++        // A forward zero-crossing inside the existing near-zero band is
++        // observed, not hidden. Outside that band is an explicit failed study.
++        if [backend, ecs]
++            .into_iter()
++            .any(|v| v > 0. && rr_core::reverse::acceleration(v, false, true, 1., dt).is_none())
++        {
++            return Err("input study W stop overshot existing near-zero speed band".into());
++        }
++    } else if s.stage == Stage::Off
++        && actual_off
++        && rr_core::reverse::acceleration(velocity.length(), false, true, 1., dt).is_some()
++    {
++        s.stage = Stage::Done;
++        row(
++            s,
++            json!({"tick":tick,"actual_stop_with_inputs_OFF":true,"actual_total_speed":velocity.length(),
++            "actual_reverse_displacement_m":displacement,"goal":"measure natural NPC occupancy/restoration; no admission write"}),
++        );
++    }
++    s.last_tick = Some(tick);
++    Ok(())
++}
++pub(super) fn update(world: &mut World, trial: &mut Trial) {
++    let Some(mut s) = world.remove_resource::<Study>() else {
++        return;
++    };
++    let tick = world.resource::<SimulationClock>().ticks;
++    if !matches!(s.stage, Stage::Done | Stage::Failed) && s.last_tick != Some(tick) {
++        if let Err(error) = step(world, trial, &mut s) {
++            keys(world, &mut s, false, false);
++            s.stage = Stage::Failed;
++            row(
++                &mut s,
++                json!({"tick":tick,"error":error,"owned_keys_released":true}),
++            );
++            trial.errors.push(error);
++        }
++    }
++    world.insert_resource(s);
++}
++/// Read-only actual policy evidence after ordinary input/cleanup, before forces.
++pub(super) fn pre_force(world: &mut World) {
++    let Some(s) = world.get_resource::<Study>() else {
++        return;
++    };
++    if !matches!(s.stage, Stage::Reverse | Stage::WStop | Stage::Off) {
++        return;
++    }
++    let (owner, stage) = (s.owner, s.stage);
++    let Some(r) = world.get::<Rider>(owner) else {
++        return;
++    };
++    let Some(t) = world.get::<Transform>(owner) else {
++        return;
++    };
++    let Some(v) = world.get::<Velocity>(owner) else {
++        return;
++    };
++    let input = r.drive_intent;
++    let ordinary = world.resource::<Race>().phase == Phase::Racing
++        && r.wasted.is_none()
++        && r.finished.is_none()
++        && world
++            .get::<Recovery>(owner)
++            .is_some_and(|r| r.stage == RecoveryStage::Riding)
++        && world.get::<BikeState>(owner).is_some_and(|b| b.was_riding);
++    let signed = v
++        .linear
++        .dot((t.rotation * Vec3::Z).with_y(0.).normalize_or_zero());
++    let tick = world.resource::<SimulationClock>().ticks;
++    let dt = world.resource::<Time<Fixed>>().delta_secs();
++    let reverse = rr_core::reverse::acceleration(
++        signed,
++        input.throttle,
++        input.brake,
++        input.brake_strength(),
++        dt,
++    );
++    let expected = ordinary
++        && !input.nitro
++        && input.steer == 0.
++        && match stage {
++            Stage::Reverse => input.brake && !input.throttle && reverse.is_some(),
++            Stage::WStop => input.throttle && !input.brake && reverse.is_none(),
++            Stage::Off => !input.throttle && !input.brake,
++            _ => true,
++        };
++    let mut s = world.resource_mut::<Study>();
++    row(
++        &mut s,
++        json!({"tick":tick,"phase":"afterCleanup beforevehicle::forces",
++        "stage":format!("{stage:?}"),"actual_signed_speed":signed,"actual_drive_intent":format!("{input:?}"),
++        "actual_reverse_policy_for_actual_input":reverse,"actual_force_branch_eligible":ordinary,"actual_expected_edge_consumed":expected}),
++    );
++    if !expected {
++        s.fault = Some("input study actual pre-force intent/reverse mismatch".into());
++    }
++}
++pub(super) fn report(world: &World) -> Option<Value> {
++    world.get_resource::<Study>().map(|s|json!({
++    "protocol":"extra-real-input-cow-yield-diagnostic/v1","original_E_only_16_case_protocol":false,"stage":format!("{:?}",s.stage),"completed":s.stage==Stage::Done,
++    "declared_reverse_m":REVERSE_METRES,"transition_records":s.transition_records,"force_observations":s.force_observations,
++    "transition_overflow_count":s.transition_overflow,"remount_observed_tick":s.remount_tick,"owned_keys_requested_OFF":!s.s&&!s.w,
++    "last_actual_drive_intent":world.get::<Rider>(s.owner).map(|r|format!("{:?}",r.drive_intent)),
++    "future_safety_certificate":false,"authority_writes":false,"original40s_and_foreign_criteria_unchanged":true}))
++}
++
++pub(super) fn completed_or_disabled(world: &World) -> bool {
++    world
++        .get_resource::<Study>()
++        .is_none_or(|s| s.stage == Stage::Done)
++}
++#[cfg(test)]
++mod tests;
+--- /dev/null
++++ b/src/verification/animal_contacts/legal_yield/tests.rs
+@@ -0,0 +1,160 @@
++use super::*;
++#[test]
++fn real_s_w_off_edges_survive_zero_tick_frames_and_do_not_write_velocity() {
++    use crate::controls::{Bindings, Controls};
++    use bevy::input::{InputPlugin, InputSystems};
++    let mut app = App::new();
++    app.add_plugins((MinimalPlugins, InputPlugin))
++        .insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(
++            std::time::Duration::ZERO,
++        ))
++        .insert_resource(Bindings::parse(include_str!("../../../../content/input.json")).unwrap())
++        .init_resource::<Controls>()
++        .init_resource::<Race>()
++        .init_resource::<crate::settings::Preferences>()
++        .init_resource::<crate::settings::SettingsPanel>()
++        .add_systems(PreUpdate, crate::controls::capture.after(InputSystems));
++    app.world_mut().spawn(PrimaryWindow);
++    let owner = app
++        .world_mut()
++        .spawn((
++            Rider::new(0),
++            Recovery::default(),
++            Velocity::linear(Vec3::NEG_Z * rr_core::reverse::MAX_SPEED),
++        ))
++        .id();
++    app.world_mut().resource_mut::<Race>().phase = Phase::Racing;
++    app.update();
++    let mut study = Study {
++        owner,
++        target: owner,
++        stage: Stage::Waiting,
++        origin: None,
++        axis: Vec3::NEG_Z,
++        press_tick: None,
++        last_tick: None,
++        s: false,
++        w: false,
++        transition_records: vec![],
++        force_observations: vec![],
++        transition_overflow: 0,
++        remount_tick: None,
++        fault: None,
++    };
++    let before = *app.world().get::<Velocity>(owner).unwrap();
++    keys(app.world_mut(), &mut study, true, false);
++    app.update();
++    app.update();
++    let held = app.world().resource::<Controls>().buffer.held;
++    assert!(held.brake && !held.throttle);
++    assert!(
++        rr_core::reverse::acceleration(
++            -rr_core::reverse::MAX_SPEED,
++            held.throttle,
++            held.brake,
++            held.brake_strength(),
++            1. / 60.
++        )
++        .is_some()
++    );
++    keys(app.world_mut(), &mut study, false, true);
++    app.update();
++    app.update();
++    let held = app.world().resource::<Controls>().buffer.held;
++    assert!(held.throttle && !held.brake);
++    assert!(
++        rr_core::reverse::acceleration(
++            -rr_core::reverse::MAX_SPEED,
++            held.throttle,
++            held.brake,
++            held.brake_strength(),
++            1. / 60.
++        )
++        .is_none()
++    );
++    keys(app.world_mut(), &mut study, false, false);
++    app.update();
++    let held = app.world().resource::<Controls>().buffer.held;
++    assert!(!held.throttle && !held.brake);
++    assert_eq!(*app.world().get::<Velocity>(owner).unwrap(), before);
++    assert!(!study.s && !study.w);
++}
++
++#[test]
++fn force_ring_cannot_evict_edges_errors_or_stop_displacement_evidence() {
++    let owner = Entity::PLACEHOLDER;
++    let mut study = Study {
++        owner,
++        target: owner,
++        stage: Stage::Waiting,
++        origin: None,
++        axis: Vec3::NEG_Z,
++        press_tick: None,
++        last_tick: None,
++        s: false,
++        w: false,
++        transition_records: vec![],
++        force_observations: vec![],
++        transition_overflow: 0,
++        remount_tick: None,
++        fault: None,
++    };
++    row(&mut study, json!({"edge":"S pressed","tick":1}));
++    for tick in 2..200 {
++        row(&mut study, json!({"phase":"actual preforce","tick":tick}));
++    }
++    row(
++        &mut study,
++        json!({"edge":"S released/W pressed","actual_reverse_displacement_m":2.5}),
++    );
++    for tick in 200..400 {
++        row(&mut study, json!({"phase":"actual preforce","tick":tick}));
++    }
++    row(&mut study, json!({"edge":"both OFF","tick":400}));
++    row(
++        &mut study,
++        json!({"actual_stop_with_inputs_OFF":true,"actual_reverse_displacement_m":2.8}),
++    );
++    row(&mut study, json!({"error":"retained failure"}));
++    assert_eq!(study.transition_records.len(), 5);
++    assert_eq!(
++        study.transition_records[1]["actual_reverse_displacement_m"],
++        2.5
++    );
++    assert_eq!(
++        study.transition_records[3]["actual_reverse_displacement_m"],
++        2.8
++    );
++    assert_eq!(study.force_observations.len(), 96);
++    assert_eq!(study.force_observations.last().unwrap()["tick"], 399);
++    assert_eq!(study.transition_overflow, 0);
++}
++
++#[test]
++fn prior_cow_foreign_history_remains_failed_but_only_new_events_abort_movement() {
++    let owner = Entity::PLACEHOLDER;
++    let mut foreign = vec![json!({"tick":10,"root1":101,"root2":102,"source":"CollisionEvent"})];
++    let prior = foreign.clone();
++    assert!(!new_foreign_after(&foreign, 30));
++    assert!(!owner_contact_after(&[], &foreign, owner, 20));
++    assert_eq!(
++        foreign, prior,
++        "diagnostic must not clear or rewrite prior safety failure"
++    );
++    assert!(
++        !foreign.is_empty(),
++        "original overall verifier still fails foreign-is-empty clause"
++    );
++    foreign.push(json!({"tick":31,"root1":101,"root2":102,"source":"CollisionEvent"}));
++    assert!(
++        new_foreign_after(&foreign, 30),
++        "new post-press Cow-to-Cow collision also aborts"
++    );
++    let owner_event =
++        vec![json!({"tick":25,"root1":owner.to_bits(),"root2":102,"source":"CollisionEvent"})];
++    assert!(
++        owner_contact_after(&owner_event, &prior, owner, 20),
++        "owner contact since remount is new even before S press"
++    );
++    assert!(!owner_contact_after(&owner_event, &prior, owner, 26));
++}

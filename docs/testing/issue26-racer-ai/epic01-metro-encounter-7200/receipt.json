@@ -1,0 +1,30 @@
+{
+  "survey_finished": true,
+  "recorded_frames": 7200,
+  "case": "race",
+  "track": "metro",
+  "synthetic_segment": false,
+  "segment_passed": null,
+  "binary_sha256": "4ce9e8726b4d095dd175f25a46fa8df707fddacfc41510adc7eb794a30341ea1",
+  "exit_code": 0,
+  "render_errors": true,
+  "completed": false,
+  "requested_frames": 7200,
+  "route": 0,
+  "timing_required": false,
+  "timing_complete": false,
+  "timing_proof": {
+    "finish_frame": null,
+    "finish_place": null,
+    "finish_retained": false,
+    "finish_seconds": null,
+    "maximum_rescues": 0,
+    "route": null,
+    "runout_complete": false,
+    "solid_after_finish": false,
+    "start_frame": 757
+  },
+  "recorded_finished_ids": [],
+  "elapsed_seconds": 224.80492734909058,
+  "limits": "Functional scripted Linux receipt, not an isolated frame-time benchmark or human approval."
+}

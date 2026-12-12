@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "protocol": 5,
+  "legacy_protocol_rejected": 4,
+  "future_protocol_rejected": 6,
+  "events": [
+    "wrong-secret rejected",
+    "old-protocol rejected",
+    "future-protocol rejected",
+    "private probe unavailable",
+    "late join preserves moving bot state",
+    "disconnect restored bot roster",
+    "out-of-range input disconnected",
+    "all14 guest slots unique and full host rejects overflow",
+    "host termination closes remaining guest"
+  ],
+  "countdown_to_first_snapshot_seconds": 15.094992865924723,
+  "late_slot": 2,
+  "bot_progress_before_takeover": -28.55688,
+  "human_progress_after_takeover": -26.873552,
+  "bot_pose_before_takeover": {
+    "p": [
+      311.66632,
+      0.0,
+      -28.333328
+    ],
+    "q": [
+      0.007276557,
+      0.044908784,
+      0.15977816,
+      0.986104
+    ]
+  },
+  "human_pose_after_takeover": {
+    "p": [
+      311.82117,
+      5.9604645e-08,
+      -26.66503
+    ],
+    "q": [
+      0.0031394714,
+      0.04342106,
+      0.07204635,
+      0.99645084
+    ]
+  },
+  "binary_sha256": "032b2b2b31096e259f651ae95d670dbb01bb0197e36817e5a321a5aacc128bdb",
+  "limitations": "Raw peers exercise actual authority; native rendering/recovery is separate."
+}

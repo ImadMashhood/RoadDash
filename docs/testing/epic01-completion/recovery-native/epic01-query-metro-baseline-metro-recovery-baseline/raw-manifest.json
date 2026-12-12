@@ -1,0 +1,102 @@
+[
+  {
+    "path": "docs/testing/props-in-game/native-metro-run-01.json",
+    "bytes": 4621,
+    "sha256": "712113c40a340d214959dd11268942230853eb157ebc3834b3d592de0ee1ca19"
+  },
+  {
+    "path": "logs/performance-2715758.jsonl",
+    "bytes": 226049,
+    "sha256": "05b3a087104f51b1042c317bd432216238876c47ab37cb6c53ca2f933c009b03"
+  },
+  {
+    "path": "native.txt",
+    "bytes": 1403,
+    "sha256": "3736c5b76e4201f81aca7c9cd745d4254cfe30925d7dec0a20bd59586ea7b72d"
+  },
+  {
+    "path": "screenshots/01-garage.png",
+    "bytes": 1419553,
+    "sha256": "4367223bb00657f65e47c820eeefc54c1d5c8ec1689731420380bccabec6a1e9"
+  },
+  {
+    "path": "screenshots/02-racing.png",
+    "bytes": 1186244,
+    "sha256": "738674a9d52cf86158c31e5c14589114842081de860ddd12a880335256800c10"
+  },
+  {
+    "path": "screenshots/03-crash.png",
+    "bytes": 1324258,
+    "sha256": "6b7258fbe73aec4177881f8d2decb7e084b162645958bf5a551b4fdfacc43529"
+  },
+  {
+    "path": "screenshots/04-getting-up.png",
+    "bytes": 1273565,
+    "sha256": "964b2098a8238f8cff2369fff12af47efbf19695d601a39036940d0589d56dca"
+  },
+  {
+    "path": "screenshots/05-running-to-bike.png",
+    "bytes": 1282279,
+    "sha256": "641eac98b12d0197d75832f56a09732c079afde5f18f3b3b4a3464c724e2eeb2"
+  },
+  {
+    "path": "screenshots/06-remounting.png",
+    "bytes": 1347353,
+    "sha256": "9ba15f5a5707df375c3e7cb4b02a80fb431776eff3154a15c3bd3ba27b0cbba0"
+  },
+  {
+    "path": "screenshots/07-results.png",
+    "bytes": 1440681,
+    "sha256": "d54f6d8b34568a99409e74a4bd3e4e55fa5fdbf210c932525e3a28aff20f2814"
+  },
+  {
+    "path": "screenshots/08-city.png",
+    "bytes": 1935135,
+    "sha256": "c5bac11e9708ccb60757ceb55f17eb8cbdd51e933591f63c62ac9555d02f219a"
+  },
+  {
+    "path": "screenshots/09-hills.png",
+    "bytes": 1877805,
+    "sha256": "e19f39ae23ec8b8a42268db7fbd6ae4e259c2b9fc8a0abbe9006c3daadf00e2c"
+  },
+  {
+    "path": "screenshots/10-hill-crash.png",
+    "bytes": 1724607,
+    "sha256": "280dc57e592e6b1834c5e9542cfbaf191f22c89e4fc628de8c07aee8a282a783"
+  },
+  {
+    "path": "screenshots/11-hill-running.png",
+    "bytes": 1725485,
+    "sha256": "262cd0bd546a0efc791c1f2053ce4d95df01bcebc5457f6d4a808ad85c9a2691"
+  },
+  {
+    "path": "screenshots/12-track-inspector.png",
+    "bytes": 1757944,
+    "sha256": "6645ef5d39746ac267446e92d16879877141f0f954d4be2c00510956a9ef82f5"
+  },
+  {
+    "path": "screenshots/15-comfort-settings.png",
+    "bytes": 101224,
+    "sha256": "889e5eea5ab2b19fe9ef2cfca1f6e2f8c7e59c052d33512516db7e8cd938757c"
+  },
+  {
+    "path": "screenshots/16-steering-buildup.png",
+    "bytes": 1162263,
+    "sha256": "a61decf06401dfff349d60c8c1739a9e5fc36ebecfa918824f1d8f381f8f0ace"
+  },
+  {
+    "path": "screenshots/17-held-steering.png",
+    "bytes": 1186191,
+    "sha256": "0f894b1337fa79093d1f07b76ade20536793213c76f0894b28447259ace13d7c"
+  },
+  {
+    "path": "screenshots/smoke-metrics.json",
+    "bytes": 3973,
+    "sha256": "aa0e649bdb8ef6e708274ca90cd98305cc515c581fd2a564525d40e737ae7678"
+  },
+  {
+    "path": "screenshots/vehicle-trace.jsonl",
+    "bytes": 1407659,
+    "sha256": "e494fab486505a1daee267b8032d93ca28538798e0cc3df17d4814ef94fb3d5b"
+  }
+]

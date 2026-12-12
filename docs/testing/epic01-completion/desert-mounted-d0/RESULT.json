@@ -1,0 +1,673 @@
+{
+  "schema": 1,
+  "status": "FAILED_STOPPED_NO_RETRY",
+  "all_six_data_passed": false,
+  "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+  "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+  "initial_fence": {
+    "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+    "source_file_count": 1208,
+    "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+    "assets_sha256": "5c6825a0ee1132e9da843a639109d59bda733a7a05a1d0c881ef6743336e6f94",
+    "receipt_sha256": "e76dec47d6da7e297a9031ea5dc61e0a56230d56dbd0e7b9124161855893804d",
+    "helpers": {
+      "run_mounted_six.py": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a",
+      "validate_mounted_six.py": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be",
+      "owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "build_auxiliary_files": {
+      "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "docs/testing/part02-authoring/fold-fixtures.json": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276"
+    },
+    "build_auxiliary_paths": {
+      "rust-toolchain.toml": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/rust-toolchain.toml",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/polish-12/pass07/roughness-fixture.json",
+      "docs/testing/part02-authoring/fold-fixtures.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/part02-authoring/fold-fixtures.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/vendor/cpal-0.17.3/src/host/audioworklet/worklet.js"
+    },
+    "auxiliary_receipt_sha256": null
+  },
+  "final_fence": {
+    "source_manifest_sha256": "d0f37ada5bdbb6f3025a0153a3d5fb7ce1e34e5508676d33cf4268aae90ace89",
+    "source_file_count": 1208,
+    "binary_sha256": "0b949b49d7d5a57daf92625a12b87b685dfc709c9e440e0b50888e785edbe855",
+    "assets_sha256": "5c6825a0ee1132e9da843a639109d59bda733a7a05a1d0c881ef6743336e6f94",
+    "receipt_sha256": "e76dec47d6da7e297a9031ea5dc61e0a56230d56dbd0e7b9124161855893804d",
+    "helpers": {
+      "run_mounted_six.py": "8405612f415814a52b285b8a2e400195a1279eee787c56c88a48301eb564ea7a",
+      "validate_mounted_six.py": "976634dd77ccb591a2a124457a0fada5446beb4df686cc41019c86de0631e5be",
+      "owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "build_auxiliary_files": {
+      "rust-toolchain.toml": "24a5037a8f0a264369ef37bb46e019ade6c524beaead1c28f77a429f856a066b",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "03580a48723b94c9c7f75c1236e04f70f36f0ee1c25914d597ac6f82de049112",
+      "docs/testing/part02-authoring/fold-fixtures.json": "568a5401d9ceb186d6f21a14e71f7bd4e516afcac987700e4197ec6b0bd5aecf",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "32a557a20f9d337c3da736c981d15b899040548abf65a7c629fcc1d28c7ba3a1",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "b6d7f1476e16be40474fee9e50e1962648d590f6dc4da0ed93dd8f5c95ecb518",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "2bd5268eca0a6bcf688bb35eb865bbb4d3d8539d59f50f8e72996ac5ce76e276"
+    },
+    "build_auxiliary_paths": {
+      "rust-toolchain.toml": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/rust-toolchain.toml",
+      "docs/testing/polish-12/pass07/roughness-fixture.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/polish-12/pass07/roughness-fixture.json",
+      "docs/testing/part02-authoring/fold-fixtures.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/part02-authoring/fold-fixtures.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-context.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-context.json",
+      "docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/docs/testing/living-city-ai/fixtures/old-farm-rim-surfaces.json",
+      "vendor/cpal-0.17.3/src/host/audioworklet/worklet.js": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/vendor/cpal-0.17.3/src/host/audioworklet/worklet.js"
+    },
+    "auxiliary_receipt_sha256": null
+  },
+  "cases": [
+    {
+      "label": "mount-9-route0-10600",
+      "status": "data_passed_pending_image_review",
+      "native_exit_code": 0,
+      "errors": [],
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      },
+      "received_signals": [],
+      "native_errors": [],
+      "outcomes": [
+        {
+          "actual_elapsed": 8.300045013427734,
+          "begin_tick": 137,
+          "cycle": null,
+          "end_tick": 619,
+          "label": "mount-9-route0-10600",
+          "observed": true,
+          "sampled_native_hoof_geometry": {
+            "art_or_performance_approval": false,
+            "clipped_pairs": 676114,
+            "consecutive_fixed_ticks": true,
+            "continuous_gait_proof": false,
+            "current_mesh_graph_samples_clear": 480,
+            "discrete_current_geometry_complete": true,
+            "expected_samples": 480,
+            "first_error": null,
+            "max_signed_render_deficit_m": -3.9681908674538136e-06,
+            "samples": 480,
+            "triangle_requests": 322560
+          }
+        }
+      ],
+      "captures": [
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png",
+            "bytes": 1036536,
+            "sha256": "1b7f76b27ca93c5a39a30a7fb3df1d1357947270712af9a8ebd7d30bff64f827"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-00.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 0,
+          "actual_request_stage_age_ticks": 1,
+          "request_elapsed": 0.28333336114883423,
+          "request_tick": 138,
+          "ack_elapsed": 0.31666672229766846,
+          "ack_tick": 140,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png",
+            "bytes": 971124,
+            "sha256": "7261c11078cc280587428cdc96dfde08d15ec9079456f23d3aedb3613cc43f23"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-9-route0-10600/captures/00-mount-9-route0-10600-01.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 480,
+          "actual_request_stage_age_ticks": 480,
+          "request_elapsed": 8.266712188720703,
+          "request_tick": 617,
+          "ack_elapsed": 8.300045013427734,
+          "ack_tick": 619,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        }
+      ]
+    },
+    {
+      "label": "mount-8-route0-9550",
+      "status": "data_passed_pending_image_review",
+      "native_exit_code": 0,
+      "errors": [],
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      },
+      "received_signals": [],
+      "native_errors": [],
+      "outcomes": [
+        {
+          "actual_elapsed": 8.46670913696289,
+          "begin_tick": 144,
+          "cycle": null,
+          "end_tick": 626,
+          "label": "mount-8-route0-9550",
+          "observed": true,
+          "sampled_native_hoof_geometry": {
+            "art_or_performance_approval": false,
+            "clipped_pairs": 665710,
+            "consecutive_fixed_ticks": true,
+            "continuous_gait_proof": false,
+            "current_mesh_graph_samples_clear": 480,
+            "discrete_current_geometry_complete": true,
+            "expected_samples": 480,
+            "first_error": null,
+            "max_signed_render_deficit_m": -9.255018085241318e-09,
+            "samples": 480,
+            "triangle_requests": 322560
+          }
+        }
+      ],
+      "captures": [
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-8-route0-9550/captures/00-mount-8-route0-9550-00.png",
+            "bytes": 1060289,
+            "sha256": "fde4454fb25cee829455e04b5a76e540eb5e141ae7ab8e68c7a96015f3245a0a"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-00.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 0,
+          "actual_request_stage_age_ticks": 1,
+          "request_elapsed": 0.45000016689300537,
+          "request_tick": 145,
+          "ack_elapsed": 0.4833335280418396,
+          "ack_tick": 147,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-8-route0-9550/captures/00-mount-8-route0-9550-01.png",
+            "bytes": 1026069,
+            "sha256": "3d040b28de9e4f3d91e9e06ddb91f97bb1c1b5badb14b1456a46bce88f3e7e06"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-8-route0-9550/captures/00-mount-8-route0-9550-01.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 480,
+          "actual_request_stage_age_ticks": 480,
+          "request_elapsed": 8.43337631225586,
+          "request_tick": 624,
+          "ack_elapsed": 8.46670913696289,
+          "ack_tick": 626,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        }
+      ]
+    },
+    {
+      "label": "mount-10-route0-11600",
+      "status": "data_passed_pending_image_review",
+      "native_exit_code": 0,
+      "errors": [],
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      },
+      "received_signals": [],
+      "native_errors": [],
+      "outcomes": [
+        {
+          "actual_elapsed": 8.31671142578125,
+          "begin_tick": 117,
+          "cycle": null,
+          "end_tick": 599,
+          "label": "mount-10-route0-11600",
+          "observed": true,
+          "sampled_native_hoof_geometry": {
+            "art_or_performance_approval": false,
+            "clipped_pairs": 686680,
+            "consecutive_fixed_ticks": true,
+            "continuous_gait_proof": false,
+            "current_mesh_graph_samples_clear": 480,
+            "discrete_current_geometry_complete": true,
+            "expected_samples": 480,
+            "first_error": null,
+            "max_signed_render_deficit_m": -4.5337947085499763e-07,
+            "samples": 480,
+            "triangle_requests": 322560
+          }
+        }
+      ],
+      "captures": [
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-10-route0-11600/captures/00-mount-10-route0-11600-00.png",
+            "bytes": 1062601,
+            "sha256": "cb5f243b6b560219905b7a57f9d343130427ac0e6cf51fc857780fd6d1c37e73"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-00.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 0,
+          "actual_request_stage_age_ticks": 1,
+          "request_elapsed": 0.30000004172325134,
+          "request_tick": 118,
+          "ack_elapsed": 0.33333340287208557,
+          "ack_tick": 120,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-10-route0-11600/captures/00-mount-10-route0-11600-01.png",
+            "bytes": 1061007,
+            "sha256": "90df8e1db1e5ff24f57ae972b986f0c31ad5f734bbc04cee42823a6cba8d972e"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-10-route0-11600/captures/00-mount-10-route0-11600-01.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 480,
+          "actual_request_stage_age_ticks": 480,
+          "request_elapsed": 8.283378601074219,
+          "request_tick": 597,
+          "ack_elapsed": 8.31671142578125,
+          "ack_tick": 599,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        }
+      ]
+    },
+    {
+      "label": "mount-5-route0-6060",
+      "status": "data_passed_pending_image_review",
+      "native_exit_code": 0,
+      "errors": [],
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 0,
+        "live_owned_group_after": false
+      },
+      "received_signals": [],
+      "native_errors": [],
+      "outcomes": [
+        {
+          "actual_elapsed": 25.38311767578125,
+          "begin_tick": 131,
+          "cycle": {
+            "animated_hoof_acceptance": true,
+            "animated_hoof_acceptance_scope": "1500 actual current fixed-pose lower-mesh samples only; not continuous-gait, contacts, pixel/art or human approval",
+            "consecutive_fixed_rows": 1500,
+            "max_across_m": 13.999953269958496,
+            "min_across_m": -13.999953269958496,
+            "moved_both_directions": true,
+            "nominal_period_s": 25,
+            "observed_full_active_cycle": true,
+            "route": 0,
+            "station": 6060.0,
+            "uninterrupted_active": true,
+            "visible_gap_render_frames": 0
+          },
+          "end_tick": 1633,
+          "label": "mount-5-route0-6060",
+          "observed": true,
+          "sampled_native_hoof_geometry": {
+            "art_or_performance_approval": false,
+            "clipped_pairs": 7952915,
+            "consecutive_fixed_ticks": true,
+            "continuous_gait_proof": false,
+            "current_mesh_graph_samples_clear": 1500,
+            "discrete_current_geometry_complete": true,
+            "expected_samples": 1500,
+            "first_error": null,
+            "max_signed_render_deficit_m": 0.0,
+            "samples": 1500,
+            "triangle_requests": 1008000
+          }
+        }
+      ],
+      "captures": [
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-00.png",
+            "bytes": 1156894,
+            "sha256": "5cb607d8c420197d4572876fc3005fdb42eb585b40c25e19cf38efa89b984765"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-00.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 0,
+          "actual_request_stage_age_ticks": 1,
+          "request_elapsed": 0.3666667640209198,
+          "request_tick": 132,
+          "ack_elapsed": 0.40000012516975403,
+          "ack_tick": 134,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-01.png",
+            "bytes": 1004747,
+            "sha256": "a435fa084e117ee8e876dc34a5af8074b7b57742d79a73f1f99008d927f29867"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-01.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 375,
+          "actual_request_stage_age_ticks": 375,
+          "request_elapsed": 6.60003137588501,
+          "request_tick": 506,
+          "ack_elapsed": 6.633365154266357,
+          "ack_tick": 508,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-02.png",
+            "bytes": 1040782,
+            "sha256": "1f27f38839e762febc155ecf046cc09c5c939357fb8714d32631a5215ff911ef"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-02.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 750,
+          "actual_request_stage_age_ticks": 750,
+          "request_elapsed": 12.8499755859375,
+          "request_tick": 881,
+          "ack_elapsed": 12.883308410644531,
+          "ack_tick": 883,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-03.png",
+            "bytes": 1063838,
+            "sha256": "6b5216330dc2eeee73d6ce4bc9501a0ad8146862b54da4561afba4b7fcd06703"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-03.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 1125,
+          "actual_request_stage_age_ticks": 1125,
+          "request_elapsed": 19.09988021850586,
+          "request_tick": 1256,
+          "ack_elapsed": 19.13321304321289,
+          "ack_tick": 1258,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-5-route0-6060/captures/00-mount-5-route0-6060-04.png",
+            "bytes": 1158620,
+            "sha256": "8b37669a8c3c8076e6be8c4a3a2a66642c9f6d79bc4abbbbd7d2f57bebd22691"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-5-route0-6060/captures/00-mount-5-route0-6060-04.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 1500,
+          "actual_request_stage_age_ticks": 1500,
+          "request_elapsed": 25.34978485107422,
+          "request_tick": 1631,
+          "ack_elapsed": 25.38311767578125,
+          "ack_tick": 1633,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        }
+      ]
+    },
+    {
+      "label": "mount-6-route1-6820",
+      "status": "FAILED",
+      "native_exit_code": 1,
+      "errors": [
+        "native did not exit0",
+        "independent native validation: native observer errors"
+      ],
+      "cleanup": {
+        "reason": "normal finalization",
+        "actions": [],
+        "native_exit_code": 1,
+        "live_owned_group_after": false
+      },
+      "received_signals": [],
+      "native_errors": [
+        "mount-6-route1-6820 actual native hoof evidence: selected original mount inactive/disabled",
+        "mount-6-route1-6820 full active visible cycle not observed"
+      ],
+      "outcomes": [
+        {
+          "actual_elapsed": 25.849777221679688,
+          "begin_tick": 142,
+          "cycle": {
+            "animated_hoof_acceptance": false,
+            "animated_hoof_acceptance_scope": "1500 actual current fixed-pose lower-mesh samples only; not continuous-gait, contacts, pixel/art or human approval",
+            "consecutive_fixed_rows": 1500,
+            "max_across_m": 0.5080457329750061,
+            "min_across_m": -14.00001335144043,
+            "moved_both_directions": true,
+            "nominal_period_s": 25,
+            "observed_full_active_cycle": false,
+            "route": 1,
+            "station": 6820.0,
+            "uninterrupted_active": false,
+            "visible_gap_render_frames": 1081
+          },
+          "end_tick": 1669,
+          "label": "mount-6-route1-6820",
+          "observed": true,
+          "sampled_native_hoof_geometry": {
+            "art_or_performance_approval": false,
+            "clipped_pairs": 2395587,
+            "consecutive_fixed_ticks": true,
+            "continuous_gait_proof": false,
+            "current_mesh_graph_samples_clear": 439,
+            "discrete_current_geometry_complete": false,
+            "expected_samples": 1500,
+            "first_error": "selected original mount inactive/disabled",
+            "max_signed_render_deficit_m": -4.43342092637522e-06,
+            "samples": 1500,
+            "triangle_requests": 295008
+          }
+        }
+      ],
+      "captures": [
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-00.png",
+            "bytes": 990679,
+            "sha256": "4fa628eceac89fde249c1b8402bfee1b9dd283f7195605b4b578b3a072353b3b"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-00.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 0,
+          "actual_request_stage_age_ticks": 1,
+          "request_elapsed": 0.41666680574417114,
+          "request_tick": 143,
+          "ack_elapsed": 0.45000016689300537,
+          "ack_tick": 145,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-01.png",
+            "bytes": 1096075,
+            "sha256": "23ed4c97e30c74c75298c5eaad2aea8d6e3717f9cc702057de349aaea29193b5"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-01.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 375,
+          "actual_request_stage_age_ticks": 375,
+          "request_elapsed": 6.650032043457031,
+          "request_tick": 517,
+          "ack_elapsed": 6.683365821838379,
+          "ack_tick": 519,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-02.png",
+            "bytes": 1096245,
+            "sha256": "dee6e93d3d584c2bc4c42c04d5ae4d3434c18c9f68d151f588c0e5923da6bb21"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-02.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 750,
+          "actual_request_stage_age_ticks": 1521,
+          "request_elapsed": 25.749778747558594,
+          "request_tick": 1663,
+          "ack_elapsed": 25.783111572265625,
+          "ack_tick": 1665,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-03.png",
+            "bytes": 1093334,
+            "sha256": "311f5df0188c2876e4f7a7427a4aaceb54fc66750a427e16580fffa65d1c6673"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-03.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 1125,
+          "actual_request_stage_age_ticks": 1523,
+          "request_elapsed": 25.783111572265625,
+          "request_tick": 1665,
+          "ack_elapsed": 25.816444396972656,
+          "ack_tick": 1667,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        },
+        {
+          "image": {
+            "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-d0f37ada/output/testing/epic01-mounted-six-mounted-presentation-six-d0/mount-6-route1-6820/captures/00-mount-6-route1-6820-04.png",
+            "bytes": 1090683,
+            "sha256": "eab141ac03988c4a5bef3d01d210df4a412c2a8037d82e3e37c0536ef60ba8e0"
+          },
+          "archive": "/home/imad/Documents/ChatGPT/RoadRash/docs/testing/epic01-completion/desert-mounted-d0/raw/mount-6-route1-6820/captures/00-mount-6-route1-6820-04.png",
+          "decoded_size": [
+            1440,
+            900
+          ],
+          "scheduled_stage_age_ticks": 1500,
+          "actual_request_stage_age_ticks": 1525,
+          "request_elapsed": 25.816444396972656,
+          "request_tick": 1667,
+          "ack_elapsed": 25.849777221679688,
+          "ack_tick": 1669,
+          "ack_delay_ticks": 2,
+          "ready_through_ack": true,
+          "observed_loss_mask": 0,
+          "source_active_at_request": true,
+          "source_parts_at_request": 0
+        }
+      ]
+    },
+    {
+      "label": "mount-7-route0-7740",
+      "status": "UNRUN"
+    }
+  ],
+  "pngs_decoded_hashed": 16,
+  "no_retry": true,
+  "full25_pass": false,
+  "full_oval_proof": false,
+  "human_or_performance_claim": false
+}

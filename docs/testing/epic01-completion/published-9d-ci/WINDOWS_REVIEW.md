@@ -1,0 +1,7 @@
+# Exact Windows failure and narrow test correction
+
+Connector run47259694012/job144795797832 reports only `inspection_exports_actual_city_furnishing_and_final_pavement` failed in both default/offline suites. See receipt.json for exact quaternion bit arrays and CI step results. Linux frozen actual-backend values are valid Linux measurements; treating their affine-decomposed quaternion as bit-identical on Windows was an invalid platform premise. No demonstrated production heading change follows from this failure.
+
+The archived windows-platform-heading.patch SHA256 `8ab6c66f38a7cbea0fecea66096f309a0fa262f60b31309c78571eea3d645ab4` was generated against city_slice SHA256 `e7208c52320f979b9e61ec70645a33136d4167a4109a4d433d91a2694f03f9ae`. It checks each original/addition anchor's baked heading, exact factory input rotation and exact same-platform affine/backend conversion; no epsilon or physical/support/identity criterion is relaxed. Shapes, IDs, models, full-base union and full-shape overlap controls remain. Parent reviewed/applied it and started attempt04; this receipt does not claim that run passed or that Windows was re-executed.
+
+Focused check: `cargo test --locked --lib world_gen::hills::city_slice::tests::inspection_exports_actual_city_furnishing_and_final_pavement -- --exact`. Repeat under `--no-default-features --features offline` and actual Windows CI; a Linux pass alone cannot establish the corrected Windows outcome.

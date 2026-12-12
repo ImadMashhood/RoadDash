@@ -1,0 +1,30 @@
+[
+  {
+    "label": "old3732",
+    "mode": "baseline",
+    "probe_f32_bits": 1027386628,
+    "original_lab_typed_f32_bits": 1027386628,
+    "equal": true
+  },
+  {
+    "label": "old3732",
+    "mode": "biomechanical",
+    "probe_f32_bits": 998275421,
+    "original_lab_typed_f32_bits": 998275421,
+    "equal": true
+  },
+  {
+    "label": "new9a",
+    "mode": "baseline",
+    "probe_f32_bits": 1032146504,
+    "original_lab_typed_f32_bits": 1032146504,
+    "equal": true
+  },
+  {
+    "label": "new9a",
+    "mode": "biomechanical",
+    "probe_f32_bits": 1042955015,
+    "original_lab_typed_f32_bits": 1042955015,
+    "equal": true
+  }
+]

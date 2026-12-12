@@ -1,0 +1,52 @@
+{
+  "status": "PASS_11_correctness_and1_diagnostic_only",
+  "source_pins": {
+    "foot_support.rs": "c987734f5c5d027edef6b7c54826bae7816320ef6504315f42bc9c09367bb1b4",
+    "prepared_differential.rs": "833d081985720ab360d636a0ff1a21ce2107e293fa8dd234c13dc138b027cacc"
+  },
+  "new_source_productionpath": "none; privateonly",
+  "start": 1796930217.9978578,
+  "commands": [
+    {
+      "label": "compile",
+      "command": [
+        "rustc",
+        "--edition=2024",
+        "--test",
+        "-C",
+        "opt-level=3",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/reviewed-source/foot_support.rs",
+        "-o",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/standalone-once/kernel-tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.38300204277038574
+    },
+    {
+      "label": "correctness",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/standalone-once/kernel-tests",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05428171157836914
+    },
+    {
+      "label": "microbenchmark",
+      "command": [
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-prepared-clipping-private/standalone-once/kernel-tests",
+        "prepared_differential::private_prepared_kernel_microbench",
+        "--exact",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5777838230133057
+    }
+  ],
+  "summary_parser_correction": "Initial parser incorrectly expected JSON at line start; preserved raw command logs; parsed PREPARED_MICROBENCH prefix without rerun",
+  "finish": 1796930377.4192193,
+  "binary_sha256": "2f8850ad0719eafbc8bd482e9dc9fba8194e62699de66903cfd1e78a27268c0d"
+}

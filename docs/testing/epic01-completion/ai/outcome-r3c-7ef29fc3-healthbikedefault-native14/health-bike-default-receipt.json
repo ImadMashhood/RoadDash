@@ -1,0 +1,98 @@
+{
+  "preparation_contract_passed": true,
+  "preparation_validation_failures": [],
+  "preparation_revision": 3,
+  "preparation_query_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 2.450000049,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 147,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 2,
+    "requested_fixed_elapsed": 2.433333382,
+    "requested_sim_tick": 146
+  },
+  "preparation_actor_isolation": null,
+  "case": "health-bike",
+  "rig": "default",
+  "key": "health-bike-default",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/pavement-road-dash",
+    "--smoke-test"
+  ],
+  "source_commit": "7ef29fc3951c3993183d27d54c0273140091bf6d",
+  "source_manifest_sha256_before": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "source_manifest_sha256_after": "684c06f93d605f04a9aed12c0a001c3223221ad65a0bd3407dd5289fb2752e50",
+  "binary_sha256_before": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b",
+  "binary_sha256_after": "6665fdc993db773f769f56204927797e790a1273a144ed1208821d219a16cc7b",
+  "raw_folder": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default",
+  "native_exit_code": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "wrapper_interrupt_signal": null,
+  "launch_or_wait_error": null,
+  "process_group_cleanup": [],
+  "wall_seconds": 22.060868835018482,
+  "native_log_sha256": "e327e8102cc087a9fb197ee40f45b72feda54b2dffbd6872f4467c5f39e9fb6c",
+  "runtime_errors": [],
+  "actual_high_quality_verified": true,
+  "raw_report_sha256": "5fe8288861fdaaa88c234e332e4f6222a11e6ed247aba2bfda0ce7296556771c",
+  "module_passed": true,
+  "semantic_failures": [],
+  "passed": true,
+  "images": [
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-initial.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1701905,
+      "sha256": "04417b06adeb35b49739d0409e77d5189a4d1741522df6f9ca771872156d8c28"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-wasted.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1719466,
+      "sha256": "eacc85c4d6be924f2652f3b27efbbe68ae1257f15c1e990c4096db407845e45c"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-results.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1391657,
+      "sha256": "ab941c015f56e78822dbea6463ed98eade48498323eca61bf92f412edecc135f"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/race-health-retry.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1682336,
+      "sha256": "328bbe74269d0b012e25a1248b8b61636be126b79653b1d65f41588c95601f3f"
+    }
+  ],
+  "inherited_roaddash_overrides": "all removed before explicit settings",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "health-bike",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-outcome-r3c-7ef29fc3-healthbikedefault-health-bike-default/performance"
+  },
+  "captured_utc": "2026-12-03T12:17:03.234169+00:00",
+  "performance_claim": false
+}

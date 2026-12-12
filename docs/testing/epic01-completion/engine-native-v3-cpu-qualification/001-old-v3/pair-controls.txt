@@ -1,0 +1,19 @@
+   Compiling road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732-native-v3)
+error[E0502]: cannot borrow `probe` as immutable because it is also borrowed as mutable
+   --> src/engine_pair_probe.rs:370:431
+    |
+370 | ...   probe.write(json!({"row":row,"probe_elapsed_wall_s":since,"observed_fixed_tick":tick,"virtual_elapsed_s":virtual_time,"phase":phase,"race_elapsed":elapsed,"setup_tick":setup,"first_fixed_racing_tick":first_racing,"readiness":ready,"settings":setting,"hardware":hardware,"diagnostic_change":diagnostic_change,"unobserved_intermediate_render_changes":unseen_render_changes.saturating_sub(1),"diagnostic_changes_omitted_pre":probe.di...
+    |       ----- ----- mutable borrow later used by call                                                                                                                                                                                                                                                                                                                                                                                         ^^^^^ immutable borrow occurs here
+    |       |
+    |       mutable borrow occurs here
+
+error[E0502]: cannot borrow `probe` as immutable because it is also borrowed as mutable
+   --> src/engine_pair_probe.rs:370:502
+    |
+370 | ...   probe.write(json!({"row":row,"probe_elapsed_wall_s":since,"observed_fixed_tick":tick,"virtual_elapsed_s":virtual_time,"phase":phase,"race_elapsed":elapsed,"setup_tick":setup,"first_fixed_racing_tick":first_racing,"readiness":ready,"settings":setting,"hardware":hardware,"diagnostic_change":diagnostic_change,"unobserved_intermediate_render_changes":unseen_render_changes.saturating_sub(1),"diagnostic_changes_omitted_pre":probe.diagnostic_changes.pre.omitted,"diagnostic_changes_omitted_post":probe.di...
+    |       ----- ----- mutable borrow later used by call                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^^^^^ immutable borrow occurs here
+    |       |
+    |       mutable borrow occurs here
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `road-dash` (lib test) due to 2 previous errors

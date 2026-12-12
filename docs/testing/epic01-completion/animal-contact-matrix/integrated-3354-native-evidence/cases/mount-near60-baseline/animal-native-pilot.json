@@ -1,0 +1,21 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "animal-native-pilot.json.gz",
+  "uncompressed_bytes": 2090837,
+  "uncompressed_sha256": "d6cd4d1614626ab890c2e3cffa091b71dfd9d018cafc03e97344d5de5e191847",
+  "gzip_sha256": "1dc82d9319774db7da254b2214faeb37d1ab17c42739054c057c930c9d619307",
+  "summary_fields": {
+    "verifier": "original-animal-contact-matrix/v3",
+    "case": "animal-mount-near60",
+    "native_case_completed": false,
+    "errors": [],
+    "requested_mode": "near",
+    "requested_speed_kmh": 60.000003814697266,
+    "independent_contact_outcome": false,
+    "independent_cleanup_outcome": false,
+    "independent_recovery_outcome": false,
+    "foreign_contact_rows": 0
+  },
+  "scope": "Full original JSON bytes retained losslessly in adjacent deterministic gzip; all results/failures/data unchanged. Frozen raw sources and execution receipts remain available."
+}

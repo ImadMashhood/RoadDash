@@ -1,0 +1,31 @@
+# Jump120 diagnostic e877 — actual contact proved; original case remains FAIL
+
+No main/private source applied; no Cargo/native launched by this analysis. Originalf6/e304 and e877failed receipts remain unchanged. Root camera-private-e07-v2 curation is not duplicated. ANALYSIS.json retains small exact facts/references; no raw/body-array duplication.
+
+## Recorded agreement and preserved gates
+
+All900 original jump120 fixed rows are exactly equal to new e877rows after excluding ONLY absolute tick. Absolute offset is3 at every row; active1..293 and the entire recorded900field trajectory match without rephase. This is equality of recorded fields, not hidden solver/RNG or full ragdoll-body identity. First landing75 and firstFalling295 remain. The full15s/no-crash case FAILS: event_verified=false and nativeexit1, while all480PNG ACKs complete, pending0, no capture drops/errors/readiness failure.98diagnostic records,0drops; all16current rig parts retained, no part truncation. Source/binary/owned cleanup receipts remain original.
+
+## Actual cause evidence
+
+First player-group Started occurs at active294/observed absolute345. Actual typed pair is player0/fullEntity4294951944 vs TrafficId25/fullEntity4294951904. Car route1, station1291.214355, lane−3.029276, signed controller speed−12m/s, KinematicPositionBased, enabled nonsensor. Actual compound has5parts; local bounds X±1.48,Y−.00321..3.60066,Z−13.43563..3.5. Frozen heavy_traffic::selection maps ID25 to Semi/start1350m; the typedID plus actualshape/source mapping establishes an oncoming articulated semi, not red-colour/nearest-object inference.
+
+Current actual backend pair is active, one manifold with4solver contacts and signed distances−.039942..−.026741m. Normal[-.187011,.021268,.982128]. This is genuine penetrating solid shape contact, not a positivegap-only proxy. Positive impulse magnitude is NOT logged. It coincides with prephysics cached incoming[-6.008944,.385939,16.981634] changing to postsolver[-.487151,−1.704619,−.718273] at294, then firstFalling295/station1286.693848/lane−2.026138. Subsequent truck/wreck/ragdoll events do not replace the first pair.
+
+## Policy observations gap is my diagnostic stamp bug
+
+No actual_policy_observations rows were captured. This does NOT mean no vehicle policy decision. recovery::impacts records VehicleContacts using SimulationClock BEFORE physics; runtime::tick increments clock once in SimSet::AfterPhysics, before this FixedPostUpdate observer. The observer incorrectly filtered producer.tick==observed.tick. At firstFalling observed346 the expected producer stamp is345, so direct crash=true record was discarded by the observer. Existing resource initialization is present, and VehicleContacts has only the impacts producer. Old blank arrays stay blank; no old policy record is fabricated.
+
+Source-derived corroboration (INFERENCE, not actual policy telemetry): objectVelocity from captured car rotation*abs(−12)≈[2.244136,−.255212,−11.785531], horizontal-normal closing≈29.803185m/s, well above unchanged5m/s vehicle threshold. Existing moving_impact_velocity predicts[-3.718702378,0,5.065806165]; actual firstfall rider_motion is[-3.718702316,0,5.065805912], within3e−7. Thus typed pair, physical slowdown and exact response signature strongly support the existing vehicle-impact path. The actual logged crash-decision field remains unavailable; health0 is constructor output, not independent proof of the original trigger.
+
+policy-producer-phase.PROPOSED.patch selects actual checked observed−1 producer stamp and records BOTH producer and observed ticks/phase. It never changes a simulation clock, native duration or events. Underflow yields explicitUNKNOWN; current−1/stale/otherowner tests use typed synthetic resources and do not fill old logs. Source remains unapplied and testsUNRUN. A future robust alternative is capturing producer stamp in FixedPreUpdate, but the minimal known-f6one-increment contract is explicit in this proposal.
+
+If direct actual policy output is still required before any new source build: existing frozen e877already supports ROADDASH_TRACE_CONTACTS=1 in recovery::impacts; an explicitly authorized copied runner must add it AFTER environment sanitation. This could collect actual producer-stamped vehicle-contact debug output with unchanged15s/480/source/thresholds. It would be ONE declared further diagnostic, not an auto-rerun or changed input profile; currently UNRUN/unrequested. It is an option, not a demand to keep investigating a visually obvious truck.
+
+## Input-driver premise and correction limits
+
+Jump is NOT W-only. The current ordinary_keys applies the SAME road-centre12m lookahead, driver_steer_error and ±.035A/D feedback to Turn,Impact,Jump; only target speed differs12vs18. First actual A edge45/steer46 precedes first landing75. All219recorded ticks75..293 have nonzero steering. Before contact, lane oscillates−2.350906..+2.148151m; at200 lane+2.145/steer−1,275 lane−2.297/steer+.7778,293 lane−2.0648/steer+1. The fixture driver is steering but does not hold a stable centre path at18m/s; it swings into the oncoming semi's real envelope.
+
+Consequently 'reuse Turn feedback only after genuine landing+grounded' is ALREADY the current postlanding action and would be a no-op. Gating it before landing would change original flight/landing and violate the proposed preservation constraint. No such pretend fix is supplied. The concrete production physics conclusion is to preserve genuine truck contact/crash behavior. Any correction must instead explicitly review a different, ordinary keyboard input fixture after landing (e.g. stabilizing existing feedback to hold its requested centreline), with unchanged initial flight inputs, actors, physical response,15s/480/no-crash gates. That is a change to existing postlanding fixture feedback, beyond the conditional W-only integration hypothesis. It needs root authorization before proposal/application; no production steering, traffic-aware dodge, actor exclusion, threshold change or stop-onlanding is justified.
+
+Camera/human/hardware roadmap rows remain open. This evidence identifies a genuine later world collision in the private case, not a camera interpolation/body-mutation failure or a full Epic acceptance.

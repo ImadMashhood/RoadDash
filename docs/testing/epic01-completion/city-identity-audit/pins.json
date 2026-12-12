@@ -1,0 +1,104 @@
+{
+  "prior": {
+    "ref": "c8d9d688f857689cca7fc4477cd79c47a4087d44",
+    "head": "c8d9d688f857689cca7fc4477cd79c47a4087d44",
+    "files": {
+      "content/world/metropolis.json": {
+        "sha256": "3b7e9485f7317b95ef4b24793cef44de14cf419fb8944455655ece9046775150",
+        "git_blob": "02158fc43f3ef4820319ad82b3004c97149af583"
+      },
+      "src/world_gen/hills/city_slice.rs": {
+        "sha256": "37df486d4a45e1ff11cbe5d3d33fe92b83b6f42bbde404bf17c8bb7534aaa5d6",
+        "git_blob": "06b68385fde449a601207e0c342923bbe94c3acc"
+      },
+      "src/track.rs": {
+        "sha256": "25637a01c0d03d4fec0267c1a952fd6dd47cb38e2d2792110f123ec27c976be1",
+        "git_blob": "dd425d3d7c44c1a18705f29da35e5a2245366ec2"
+      },
+      "src/track/metropolis.rs": {
+        "sha256": "4a857af66fa0ab5407e024dda4b47cffda325312f48c5c0d592607bbd83a4ce6",
+        "git_blob": "4e3293089e0ff3db5de0f637e13ad96e2fd85eb2"
+      },
+      "src/track/hills.rs": {
+        "sha256": "4600be6a2e086b8665f95aa8b197474b0866c14b84f138530682d7acd0f44db5",
+        "git_blob": "2f1ccdb8c964dc2996fb74c10652baba654e19f2"
+      },
+      "crates/rr_content/src/metropolis.rs": {
+        "sha256": "71b49466860544134cff4f7d87e3410c368d4126e24309c2dfcec14e949012c1",
+        "git_blob": "e4629d1faa482758998182ba63b0625603ee35f6"
+      },
+      "Cargo.lock": {
+        "sha256": "a43939d7ca202c254376afd1bd1634ff625a0f17d553ae3c88a115aadae3063a",
+        "git_blob": "5b6cd3b6e424fa7aa5cf35fcf5a2d82a71f38f87"
+      }
+    }
+  },
+  "change": {
+    "ref": "4c2aa44135cb0d4b1b46488e1727327aee83872b",
+    "head": "4c2aa44135cb0d4b1b46488e1727327aee83872b",
+    "files": {
+      "content/world/metropolis.json": {
+        "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6",
+        "git_blob": "de7a9f5411614d77c9d312d98906d2eaf0a278e4"
+      },
+      "src/world_gen/hills/city_slice.rs": {
+        "sha256": "83cc91b93b4179c688b06e046bc369dc37719eed425dac74ef8d78bbbe4a7e83",
+        "git_blob": "c5cf09f8d2b13e9d47160bb65697e74d0f7cc914"
+      },
+      "src/track.rs": {
+        "sha256": "25637a01c0d03d4fec0267c1a952fd6dd47cb38e2d2792110f123ec27c976be1",
+        "git_blob": "dd425d3d7c44c1a18705f29da35e5a2245366ec2"
+      },
+      "src/track/metropolis.rs": {
+        "sha256": "4a857af66fa0ab5407e024dda4b47cffda325312f48c5c0d592607bbd83a4ce6",
+        "git_blob": "4e3293089e0ff3db5de0f637e13ad96e2fd85eb2"
+      },
+      "src/track/hills.rs": {
+        "sha256": "4600be6a2e086b8665f95aa8b197474b0866c14b84f138530682d7acd0f44db5",
+        "git_blob": "2f1ccdb8c964dc2996fb74c10652baba654e19f2"
+      },
+      "crates/rr_content/src/metropolis.rs": {
+        "sha256": "13177e5bb0e15877a1076d7ee7d56970b3ada0fa71869392f31a15a3fc4e181e",
+        "git_blob": "f35e3f741904b5593427bc31d3ec8cd82d273a19"
+      },
+      "Cargo.lock": {
+        "sha256": "a43939d7ca202c254376afd1bd1634ff625a0f17d553ae3c88a115aadae3063a",
+        "git_blob": "5b6cd3b6e424fa7aa5cf35fcf5a2d82a71f38f87"
+      }
+    }
+  },
+  "current": {
+    "ref": null,
+    "head": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+    "files": {
+      "content/world/metropolis.json": {
+        "sha256": "33cb031f92002a760d50170c1df34bd4504067943e29559345a95e809703c8e6",
+        "git_blob": "de7a9f5411614d77c9d312d98906d2eaf0a278e4"
+      },
+      "src/world_gen/hills/city_slice.rs": {
+        "sha256": "83cc91b93b4179c688b06e046bc369dc37719eed425dac74ef8d78bbbe4a7e83",
+        "git_blob": "c5cf09f8d2b13e9d47160bb65697e74d0f7cc914"
+      },
+      "src/track.rs": {
+        "sha256": "99f76decc5bbdc8fbca98f102b5a9c8e81223aca349ad86a383908b6c8c6f20b",
+        "git_blob": "4893ff3331e12fc2cddcfad77b014d1e7266f789"
+      },
+      "src/track/metropolis.rs": {
+        "sha256": "46537f7b07b207f763ca2825e8edae27b01380dd9c21ce45fc79112d20a94d40",
+        "git_blob": "aa59e73b5dd881b20cd86706cd6bfef400d237be"
+      },
+      "src/track/hills.rs": {
+        "sha256": "3a226edf085b4bde4b55e9955b148177a9a841a1340a59aa6e57db329f08cc29",
+        "git_blob": "cf83b6f27bc6b98ee6cc389b46539d028aed09d5"
+      },
+      "crates/rr_content/src/metropolis.rs": {
+        "sha256": "75b212bee7708762eb9ed696a9564c0dd904f37949dbcb408009fb563df79f20",
+        "git_blob": "e864abd8ad2286c0ce3a86299881e8001a1b28fd"
+      },
+      "Cargo.lock": {
+        "sha256": "b4a00119ba384b05d8aea9cd33c68e10c8c6e758d107b20b1900dd1d711a69bc",
+        "git_blob": "50f5459ec073de6d3d823f4ca892af3451a217e9"
+      }
+    }
+  }
+}

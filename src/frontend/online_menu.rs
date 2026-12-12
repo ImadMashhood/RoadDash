@@ -39,6 +39,12 @@ fn disabled(text: impl Into<String>) -> Entry {
 }
 pub(super) fn entries(front: &Frontend, online: Option<&Online>) -> Option<Vec<Entry>> {
     use Action as A;
+    if !crate::online::AVAILABLE && is_online(front.flow.page) {
+        return Some(vec![
+            disabled("MULTIPLAYER UNAVAILABLE"),
+            entry("BACK", A::Back),
+        ]);
+    }
     let menu = &front.online_menu;
     Some(match front.flow.page {
         Page::Results if online.is_some_and(|o| o.phase == OnlinePhase::Results) => {
@@ -129,6 +135,14 @@ fn next_map(map: OnlineMap) -> OnlineMap {
     }
 }
 pub(super) fn dispatch(front: &mut Frontend, online: Option<&mut Online>, action: Action) -> bool {
+    if !crate::online::AVAILABLE && (is_online(front.flow.page) || action == Action::Online) {
+        front.online_menu.error = crate::online::UNAVAILABLE.into();
+        if action == Action::Back {
+            front.flow.page = Page::Main;
+            front.selected = 0;
+        }
+        return true;
+    }
     if front.flow.page == Page::Results
         && online
             .as_ref()
@@ -505,6 +519,7 @@ mod tests {
         assert_eq!(front.flow.page, Page::Main);
     }
     #[test]
+    #[cfg(feature = "netplay")]
     fn create_and_join_queue_transport_without_releasing_local_race() {
         let mut front = Frontend::default();
         let mut online = Online::default();
@@ -532,6 +547,7 @@ mod tests {
         assert!(!front.released);
     }
     #[test]
+    #[cfg(feature = "netplay")]
     fn guest_cannot_start_or_change_host_map() {
         let mut front = Frontend::default();
         front.flow.page = Page::Lobby;
@@ -587,5 +603,30 @@ mod tests {
         assert_eq!(front.online_menu.cursor, 9);
         edit_character(&mut front.online_menu, Action::CodeUp);
         assert_eq!(front.online_menu.code, "AAAAAAAAAB");
+    }
+    #[test]
+    #[cfg(not(feature = "netplay"))]
+    fn offline_build_hides_multiplayer_and_rejects_stale_online_pages() {
+        assert!(
+            !super::super::entries(Page::Main)
+                .iter()
+                .any(|entry| entry.action == Some(Action::Online))
+        );
+        let mut front = Frontend::default();
+        let mut online = Online::default();
+        front.flow.page = Page::Host;
+        assert!(dispatch(&mut front, Some(&mut online), Action::CreateLobby));
+        assert!(online.actions.is_empty());
+        let choices = entries(&front, Some(&online)).unwrap();
+        assert_eq!(
+            choices
+                .iter()
+                .filter(|entry| entry.action.is_some())
+                .count(),
+            1
+        );
+        assert_eq!(choices.last().unwrap().action, Some(Action::Back));
+        dispatch(&mut front, Some(&mut online), Action::Back);
+        assert_eq!(front.flow.page, Page::Main);
     }
 }

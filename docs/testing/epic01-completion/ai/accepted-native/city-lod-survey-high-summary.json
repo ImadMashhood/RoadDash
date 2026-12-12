@@ -1,0 +1,34 @@
+{
+  "child_user_seconds": 85.216771,
+  "child_system_seconds": 8.224307,
+  "key": "city-lod-survey-high",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/final-road-dash",
+    "--lod-survey"
+  ],
+  "binary_sha256": "e5cd910e10b22c2bf33a19a49184b2518582c3961218390a3f177a4ccc5bdce9",
+  "returncode": 0,
+  "quality": "high",
+  "seed": 25,
+  "performance_claim": false,
+  "wall_seconds": 31.68700058403192,
+  "raw_folder": "output/testing/epic01-completion/epic01-accepted-city-lod-survey-high",
+  "inherited_roaddash_overrides": "all removed",
+  "overrides": {
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_TRACK": "city",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/epic01-accepted-city-lod-survey-high/performance"
+  },
+  "native_sha256": "5b93fd9a21b86b714e0f36186da76440b76347f117c2c088e52df6f68d7d13ec",
+  "runtime_error_lines": [],
+  "reports": {
+    "lod-city-report.json": {
+      "path": "docs/testing/epic01-completion/ai/accepted-native/city-lod-survey-high-lod-city-report.json",
+      "sha256": "340aa876745dd4037a22b2d8a46274a46985c77cc2d2b37daaae3f062cf064bd"
+    }
+  }
+}

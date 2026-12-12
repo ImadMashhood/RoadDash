@@ -1,0 +1,113 @@
+--- candidate07/driving
++++ candidate08/driving
+@@ -2093,9 +2093,13 @@
+     metadata: Option<AssistedAnchorContext>,
+     previous: Option<AssistedQueryAnchor>,
+     minimum: f32,
+-) -> (Option<AssistedQueryWindow>, Option<AssistedQueryAnchor>) {
++) -> (
++    Option<AssistedQueryWindow>,
++    Option<AssistedQueryAnchor>,
++    bool,
++) {
+     let Some(meta) = metadata else {
+-        return (None, None);
++        return (None, None, false);
+     };
+     let stationary = synced
+         && rr_core::contact::assisted_stationary_query_request(
+@@ -2105,7 +2109,7 @@
+             projected.rotation.to_array(),
+         );
+     if !stationary {
+-        return (None, None);
++        return (None, None, false);
+     }
+     let key = AssistedAnchorKey {
+         owner: owner.to_bits(),
+@@ -2124,9 +2128,25 @@
+         nominal_q: requested.rotation.to_array().map(f32::to_bits),
+         sdk_q: projected.rotation.to_array().map(f32::to_bits),
+     };
+-    let mut origin = from.translation.y + 0.7;
+-    let mut window = None;
+-    let mut _reason = "new_or_key_invalidation";
++    // NEW C8 policy: inner acquisition uses the existing rise-bound constant,
++    // never a new skin or a widened observation interval.
++    let mut origin = from.translation.y + rr_core::contact::ASSISTED_LOCAL_MAX_RISE;
++    let Some(initial_maximum) = rr_core::contact::assisted_anchored_query_range(
++        from.translation.y,
++        origin,
++        (projected.rotation * Vec3::Y * minimum).y,
++    ) else {
++        return (None, None, true);
++    };
++    let mut window = Some(AssistedQueryWindow {
++        root_start_y: origin,
++        maximum: initial_maximum,
++    });
++    let mut _reason = if previous.is_some() {
++        "key_invalidated_new_inner_acquisition"
++    } else {
++        "new_inner_acquisition"
++    };
+     if let Some(old) = previous {
+         if old.key == key
+             && old.last_tick.checked_add(1) == Some(meta.tick)
+@@ -2145,7 +2165,7 @@
+                 });
+                 _reason = "exact_chain_reused_with_subset_range";
+             } else {
+-                _reason = "window_invalidated_fresh_original_query";
++                _reason = "window_invalidated_new_inner_acquisition";
+             }
+         }
+     }
+@@ -2173,6 +2193,7 @@
+             last_tick: meta.tick,
+             root_start_y: origin,
+         }),
++        false,
+     )
+ }
+ // PRIVATE C5: the same physical shape observes its authored root support plane.
+@@ -2288,7 +2309,7 @@
+         ..projected_target
+     };
+     let handle = *ctx.rigidbody_set.entity2body().get(&owner)?;
+-    let (next_window, anchor) = assisted_anchor_plan(
++    let (next_window, anchor, inner_window_rejected) = assisted_anchor_plan(
+         owner,
+         from,
+         requested,
+@@ -2299,16 +2320,20 @@
+         previous_anchor,
+         shape.raw.compute_local_aabb().mins.y,
+     );
+-    let next = assisted_ground_plane(
+-        ctx,
+-        owner,
+-        next_reference,
+-        shape,
+-        ground,
+-        next_window,
+-        "next",
+-    )
+-    .and_then(|y| rr_core::contact::assisted_local_supported_height(from.translation.y, 0., y));
++    let next = if inner_window_rejected {
++        None
++    } else {
++        assisted_ground_plane(
++            ctx,
++            owner,
++            next_reference,
++            shape,
++            ground,
++            next_window,
++            "next",
++        )
++        .and_then(|y| rr_core::contact::assisted_local_supported_height(from.translation.y, 0., y))
++    };
+     Some(AssistedGroundPlan {
+         from,
+         current_plane,

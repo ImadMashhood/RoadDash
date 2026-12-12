@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "path": "crates/rr_core/src/online.rs",
+      "base_sha256": "c1e60811137f96c701818ba99753a139267fe2d71136c0a8a2a87bf26593082a",
+      "candidate_sha256": "0c55f5a0c014c48c4a40d276d1e53ee249d730dffb52925c928f8b5e5c2b8fb0"
+    },
+    {
+      "path": "src/npc.rs",
+      "base_sha256": "5bcb2760b086992d06bd450327bec184879302f8e446dab97a83bd6eed097623",
+      "candidate_sha256": "9f08a049b65fedf88940da34214b0341c92fab332346ae7c49e19495e647bfbf"
+    },
+    {
+      "path": "src/online/matchmaking.rs",
+      "base_sha256": "df264d7a5c11c3344d7d980b7aec992b87eb8c0a8314e33964d31470c030ddcf",
+      "candidate_sha256": "f8a0a146cbfa7ea9ba6c0df4f9b4d93b794fb8283570628b5503bec21595b092"
+    },
+    {
+      "path": "src/online/replication.rs",
+      "base_sha256": "f2c9088472fd0f7290680814cb38890b32b53a42d0ad25279e9e22c59a9a642b",
+      "candidate_sha256": "7f42ff2ad24dc427934df52c3af823fc1d957261c5f0a85340186389b4bcba32"
+    },
+    {
+      "path": "src/online/transport.rs",
+      "base_sha256": "25f6b95a4939ccd2c5cadf0554759aa9359b933137892b0a12f03041ab277b1f",
+      "candidate_sha256": "034325fdba053d429b8abe67a0b265672e1d832510b6e57568800f3df48e6171"
+    },
+    {
+      "path": "src/online/world_state.rs",
+      "base_sha256": "b1b25387d94d63d32c4c25ad2891649e14ebb9d9fd5d2f4f5c9f9c3ea0cf7b15",
+      "candidate_sha256": "2b4348b8df30292adfe58733893852ff435cf64650856664e29926ff872457a1"
+    },
+    {
+      "path": "src/props.rs",
+      "base_sha256": "40fabaee87c7282c9f9fab2e92a6a1c23a0d1965dbcaa6851ad7ed0c5956fe93",
+      "candidate_sha256": "f1ac4f7739110c59780e64e12d37ff5683cf47f6f79373487e5905da1eec07f8"
+    },
+    {
+      "path": "src/world_gen/hills/mounted.rs",
+      "base_sha256": "d36452210f5693ac7eb872acb04d6764e7c2b71ee8c2e0983d230ffeada543d1",
+      "candidate_sha256": "2fe3461060abfa8a967bd96a4c4cd08b216dc52cdde856583ecf078109755c4f"
+    }
+  ],
+  "patch_sha256": "f30b8d090863bf32a062f054e4db1da87f8489e21667cd15324c8c858fb4adf7",
+  "status": "PRIVATE SOURCE FROZEN; rustfmt parsed; no Cargo/typecheck/native",
+  "review_sha256": "b600bbf0a0810c8e777e60ac0d5c902222a2bfe24b175596d0cf5adbbe0b327d"
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "ONE separate reason-only diagnostic, NOT accepted retry/corrective candidate",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-reason-private/reason-only-test-binary",
+    "--exact",
+    "vehicle::tests::surf03_stage_a_assisted_same_10740",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "seconds": 24.31723189353943,
+  "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-reason-private/DIAGNOSTIC_NOT_ACCEPTANCE.txt",
+  "log_sha256": "9030c9edc2f678cae8c409c4223e0dcedb258a48a38db9a28e4946c7101fb01e",
+  "receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-reason-private/diagnostic-once/assisted.json",
+  "receipt_sha256": "806e7ffe0c75d6717e45c3a5319b73ff3bc9df8aea15389fc9fadf62d302cbf6",
+  "binary_sha256_before_after": true
+}

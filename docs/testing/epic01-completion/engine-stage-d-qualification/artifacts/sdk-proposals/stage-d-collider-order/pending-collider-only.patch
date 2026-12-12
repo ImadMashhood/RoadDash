@@ -1,0 +1,21 @@
+--- a/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs
++++ b/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs
+@@ -411,6 +411,9 @@
+     transform_query: Query<&Transform>,
+     deformables: Query<&DeformableCollider>,
+ ) {
++    // Keep backend contact ordering stable across ECS archetype registration.
++    let mut pending: Vec<_> = colliders.iter().collect();
++    pending.sort_unstable_by_key(|(components, _)| components.0.0.index_u32());
+     for (
+         (
+             (entity, entity_context_link),
+@@ -429,7 +432,7 @@
+             disabled,
+         ),
+         global_transform,
+-    ) in colliders.iter()
++    ) in pending
+     {
+         // Use the RapierContextEntityLink, or insert the context of an ancestor or the default one.
+         let context_entity = context_links.resolve(entity, entity_context_link, &mut commands);

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "vehicle::tests::parked_reverse_can_back_out_on_authored_hills_sand_grade_in_both_adapters",
+    "-j",
+    "4",
+    "--",
+    "--exact",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-identity-skin-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "start": 1796391236.2926545,
+  "command_sha256": "838b2138cf456bf73532aef31db951f5577dc3ee48ac9d4c2846689e5c27bfa0",
+  "exit_code": 101,
+  "end": 1796391250.4420571
+}

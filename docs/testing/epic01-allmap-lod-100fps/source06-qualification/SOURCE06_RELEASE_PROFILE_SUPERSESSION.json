@@ -1,0 +1,35 @@
+{
+  "reason": "Dev checks require incremental1 cached local SDK; release must use its existing incremental0 profile. Stop only original owned release/coordinator, retain all passing prior commands and incomplete release; repeat release independently on identical source with incremental0/jobs4.",
+  "source_manifest_sha256": "bb5b08583de6cb49b01e534a8cdbbab80d0f9f312c1d439bd7173a3914ba5b7a",
+  "coordinator_pid": 111333,
+  "coordinator_command": "python3 output/testing/epic01-allmap-lod-100fps/run_checks_source06.py ",
+  "original_release_entry": {
+    "name": "release",
+    "command": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "--target-dir",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/release-target"
+    ],
+    "status": "RUNNING",
+    "log": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-allmap-lod-100fps/checks-source06-attempt01/release.txt",
+    "started_utc": "2026-12-10T20:15:37.948911+00:00",
+    "pid": 133806
+  },
+  "time": 1796933931.9247143,
+  "all_prior_command_statuses": {
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "workspace": "PASS",
+    "debug-build": "PASS",
+    "offline-check": "PASS",
+    "offline-tests": "PASS",
+    "audit": "PASS",
+    "python": "PASS",
+    "tree-source-bake": "PASS",
+    "aggressive-soak": "PASS"
+  },
+  "zero_match_soak_is_not_coverage": "source06-supplement independently runs the actual one-test selector and passes."
+}

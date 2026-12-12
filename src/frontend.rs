@@ -14,6 +14,7 @@ mod backdrop;
 mod cinematic;
 mod course;
 mod course_smoke;
+#[cfg(feature = "netplay")]
 pub(crate) use course::map_launch_arguments;
 mod gallery;
 mod layout;
@@ -129,6 +130,7 @@ fn entries(page: Page) -> Vec<Entry> {
         Page::Main => vec![
             entry("PLAY OFFLINE", A::Thrash),
             entry("STREET HUB", A::Street),
+            #[cfg(feature = "netplay")]
             entry("MULTIPLAYER", A::Online),
             entry("SETTINGS", A::Settings),
         ],

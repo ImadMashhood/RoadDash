@@ -1,0 +1,30 @@
+{
+  "scenario_track": "hills",
+  "purpose": "Native moving-semitrailer queue headway; colocated with native recovery investigation evidence.",
+  "red_probe": "moving-headway-red-probe.rs",
+  "red_receipt": "moving-headway-red.txt",
+  "red_result": "exit101: old policy requests exactly leader17.733395m/s even with deficient headway",
+  "fix": "Preserve signed existing headway error; clamp leader\u00b2+12*error before sqrt. No new coefficient, force, collider or tolerance.",
+  "green_command": [
+    "rustc",
+    "--edition=2024",
+    "--test",
+    "crates/rr_core/src/traffic_avoidance.rs",
+    "-o",
+    "/tmp/epic01-moving-headway-tests"
+  ],
+  "green_execution": "/tmp/epic01-moving-headway-tests",
+  "green_result": "46 passed,0 failed,0 ignored; standalone exact module only, not workspace/native acceptance",
+  "native_state_ticks": "Rider/leader progress and speeds at1080; articulated compound bounds measured at first overlap1099. This is not exact historical-state replay.",
+  "inputs": {
+    "rider_progress": 4457.52294921875,
+    "leader_progress": 4471.99365234375,
+    "rider_speed": 17.771713,
+    "leader_speed": 17.733395,
+    "compound_z_min": -13.429672,
+    "compound_z_max": 3.5,
+    "compound_half_width": 1.48
+  },
+  "source_sha256": "ca6df28b544fa9cd6397bab6a6ac67647455c658345542395a58955612eec014",
+  "pending": "Combined strict/workspace tests and native queue safety refresh owned by parent/verification."
+}

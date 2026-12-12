@@ -1,0 +1,11 @@
+   Compiling rr_core v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.06s
+     Running unittests src/lib.rs (target/debug/deps/rr_core-ed1b45d3510e06e4)
+
+running 4 tests
+test recovery::footprint_tests::enclosed_building_rings_preserve_open_courtyards ... ok
+test recovery::standup_tests::blocked_standup_has_a_bounded_grace_and_airborne_motion_releases_it ... ok
+test recovery::standup_tests::standing_search_keeps_origin_first_and_never_exceeds_local_budget ... ok
+test recovery::tests::manual_wins_and_assist_waits_for_continuous_neutral_input ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s

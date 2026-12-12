@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/animal-road-nlm-private/app-tests",
+    "biomechanics::tests::private_triangle_dispatch_paired18_receipt",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "exit_code": 0,
+  "actual_matching1": true,
+  "rows": 18,
+  "baseline_rows": 9,
+  "all_finite": true,
+  "differences": [],
+  "seconds": 14.738072581938468,
+  "pass": true
+}

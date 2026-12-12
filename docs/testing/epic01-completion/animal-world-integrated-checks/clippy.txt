@@ -1,0 +1,97 @@
+    Checking road-dash v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash)
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:177:20
+    |
+171 |               match bevy_rapier3d::parry::query::intersection_test(
+    |  ___________________-
+172 | |                 &candidate_pose,
+173 | |                 shape.raw.as_ref(),
+174 | |                 other.position(),
+175 | |                 other.shape(),
+176 | |             ) {
+    | |_____________- this expression has type `Result<ShapeIntersection, Unsupported>`
+177 |                   Ok(true) => {
+    |                      ^^^^ expected `ShapeIntersection`, found `bool`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-95518e9902043fdf.long-type-4494874187183574201.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:183:20
+    |
+171 |               match bevy_rapier3d::parry::query::intersection_test(
+    |  ___________________-
+172 | |                 &candidate_pose,
+173 | |                 shape.raw.as_ref(),
+174 | |                 other.position(),
+175 | |                 other.shape(),
+176 | |             ) {
+    | |_____________- this expression has type `Result<ShapeIntersection, Unsupported>`
+...
+183 |                   Ok(false) => {}
+    |                      ^^^^^ expected `ShapeIntersection`, found `bool`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-95518e9902043fdf.long-type-4494874187183574201.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:367:42
+    |
+367 |     if !matches!(obstruction_overlap, Ok(false)) {
+    |                  -------------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                  |
+    |                  this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-95518e9902043fdf.long-type-4494874187183574201.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:177:20
+    |
+171 |               match bevy_rapier3d::parry::query::intersection_test(
+    |  ___________________-
+172 | |                 &candidate_pose,
+173 | |                 shape.raw.as_ref(),
+174 | |                 other.position(),
+175 | |                 other.shape(),
+176 | |             ) {
+    | |_____________- this expression has type `Result<ShapeIntersection, Unsupported>`
+177 |                   Ok(true) => {
+    |                      ^^^^ expected `ShapeIntersection`, found `bool`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-7c2aa497818685cf.long-type-16936625465856208463.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:183:20
+    |
+171 |               match bevy_rapier3d::parry::query::intersection_test(
+    |  ___________________-
+172 | |                 &candidate_pose,
+173 | |                 shape.raw.as_ref(),
+174 | |                 other.position(),
+175 | |                 other.shape(),
+176 | |             ) {
+    | |_____________- this expression has type `Result<ShapeIntersection, Unsupported>`
+...
+183 |                   Ok(false) => {}
+    |                      ^^^^^ expected `ShapeIntersection`, found `bool`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-7c2aa497818685cf.long-type-16936625465856208463.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+error[E0308]: mismatched types
+   --> src/verge_acceptance.rs:367:42
+    |
+367 |     if !matches!(obstruction_overlap, Ok(false)) {
+    |                  -------------------     ^^^^^ expected `ShapeIntersection`, found `bool`
+    |                  |
+    |                  this expression has type `Result<ShapeIntersection, Unsupported>`
+    |
+    = note: the full name for the type has been written to '/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/road_dash-7c2aa497818685cf.long-type-16936625465856208463.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `road-dash` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `road-dash` (lib test) due to 3 previous errors

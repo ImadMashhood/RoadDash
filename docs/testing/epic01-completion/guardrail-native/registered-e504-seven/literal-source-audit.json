@@ -1,0 +1,43 @@
+{
+  "source_identity": {
+    "src/world_gen/hills/guardrails.rs": {
+      "current_sha256": "1b9a99d485e07cae41d697f63e46ee771d8c9e44bed41a3e2a48f17c897ed0b8",
+      "frozen_sha256": "1b9a99d485e07cae41d697f63e46ee771d8c9e44bed41a3e2a48f17c897ed0b8",
+      "equal": true
+    },
+    "src/world_gen/hills/guardrails/survey.rs": {
+      "current_sha256": "be57849540ca056cbd715e1436be48d111767c47ad60344294d8a2024c846f69",
+      "frozen_sha256": "be57849540ca056cbd715e1436be48d111767c47ad60344294d8a2024c846f69",
+      "equal": true
+    },
+    "src/recovery_hills_tests.rs": {
+      "current_sha256": "30582106f87b274dd37cb0117c61182ccaf1e203ca7e8ff746d1087bb83f8cc9",
+      "frozen_sha256": "30582106f87b274dd37cb0117c61182ccaf1e203ca7e8ff746d1087bb83f8cc9",
+      "equal": true
+    },
+    "crates/rr_core/src/guardrails.rs": {
+      "current_sha256": "099998533ce931724ac9a7deba2c6544075487c1c4e7d9d2888ab3b15ae2090f",
+      "frozen_sha256": "099998533ce931724ac9a7deba2c6544075487c1c4e7d9d2888ab3b15ae2090f",
+      "equal": true
+    }
+  },
+  "literal_history": {
+    "262852dd": [
+      "- [ ] **RFU-RAIL-01** Separate guardrail road-relative height from post grounding. Reason: user reports low rails and floating feet; dependencies:HILLS-01 and resident shoulder/terrain collision; acceptance: raised readable rails and every support reaches actual ground across crests, dips and cross-slopes; verification: all-post ground rays, geometry measurements and native close views. Part:01. Draft implementation: [guardrail work](docs/testing/guardrails/REPORT.md); verification pending.",
+      "- [ ] **RFU-RAIL-02** Provide deliberate practical re-entry openings in long guardrail runs. Reason: riders trapped outside barriers; dependencies:RFU-RAIL-01 and existing recovery; acceptance: full-width openings traversable on foot and by intended bike footprint without exceptional rescue; verification: physical controller return, bidirectional shape sweeps and native traversal. Part:01. Draft implementation: [guardrail work](docs/testing/guardrails/REPORT.md); verification pending.",
+      "- [ ] **RFU-RAIL-05** Validate guardrail gap spacing, terrain access and bridge exceptions. Reason: openings must work in the actual landscape; dependencies:RFU-RAIL-01/02/03/04 and HILLS-08; acceptance: bounded long runs, practically traversable gaps, preserved open suspension edges/thick supports, both branch/rig recovery and human full-course acceptance; verification: native gap/route/recovery receipts, collision tests and full-course review; hardware/performance acceptance remains open. Part:06. Draft implementation: [guardrail work](docs/testing/guardrails/REPORT.md); verification pending."
+    ],
+    "35af5fbe": [
+      "- [ ] **RFU-RAIL-01** Separate guardrail road-relative height from post grounding. Reason: user reports low rails and floating feet; dependencies:HILLS-01 and resident shoulder/terrain collision; acceptance: raised readable rails and every support reaches actual ground across crests, dips and cross-slopes; verification: all-post ground rays, geometry measurements and native close views. Part:01. Physical and integrated regression checks pass; native/full-course acceptance pending: [guardrail work](docs/testing/guardrails/REPORT.md).",
+      "- [ ] **RFU-RAIL-02** Provide deliberate practical re-entry openings in long guardrail runs. Reason: riders trapped outside barriers; dependencies:RFU-RAIL-01 and existing recovery; acceptance: full-width openings traversable on foot and by intended bike footprint without exceptional rescue; verification: physical controller return, bidirectional shape sweeps and native traversal. Part:01. Physical and integrated regression checks pass; native/full-course acceptance pending: [guardrail work](docs/testing/guardrails/REPORT.md).",
+      "- [ ] **RFU-RAIL-05** Validate guardrail gap spacing, terrain access and bridge exceptions. Reason: openings must work in the actual landscape; dependencies:RFU-RAIL-01/02/03/04 and HILLS-08; acceptance: bounded long runs, practically traversable gaps, preserved open suspension edges/thick supports, both branch/rig recovery and human full-course acceptance; verification: native gap/route/recovery receipts, collision tests and full-course review; hardware/performance acceptance remains open. Part:06. Physical and integrated regression checks pass; native/full-course acceptance pending: [guardrail work](docs/testing/guardrails/REPORT.md)."
+    ],
+    "3ca0e4af": [
+      "- [ ] **RFU-RAIL-01** Separate guardrail road-relative height from post grounding. Reason: user reports low rails and floating feet; dependencies:HILLS-01 and resident shoulder/terrain collision; acceptance: raised readable rails and every support reaches actual ground across crests, dips and cross-slopes; verification: all-post ground rays, geometry measurements and native close views. Part:01. Physical, integrated and seven native functional checks pass; human full-course and broad hardware/performance acceptance remain open: [guardrail work](docs/testing/guardrails/REPORT.md).",
+      "- [ ] **RFU-RAIL-02** Provide deliberate practical re-entry openings in long guardrail runs. Reason: riders trapped outside barriers; dependencies:RFU-RAIL-01 and existing recovery; acceptance: full-width openings traversable on foot and by intended bike footprint without exceptional rescue; verification: physical controller return, bidirectional shape sweeps and native traversal. Part:01. Physical, integrated and seven native functional checks pass; human full-course and broad hardware/performance acceptance remain open: [guardrail work](docs/testing/guardrails/REPORT.md).",
+      "- [ ] **RFU-RAIL-05** Validate guardrail gap spacing, terrain access and bridge exceptions. Reason: openings must work in the actual landscape; dependencies:RFU-RAIL-01/02/03/04 and HILLS-08; acceptance: bounded long runs, practically traversable gaps, preserved open suspension edges/thick supports, both branch/rig recovery and human full-course acceptance; verification: native gap/route/recovery receipts, collision tests and full-course review; hardware/performance acceptance remains open. Part:06. Physical, integrated and seven native functional checks pass; human full-course and broad hardware/performance acceptance remain open: [guardrail work](docs/testing/guardrails/REPORT.md)."
+    ]
+  },
+  "interpretation": "RAIL01/02 original technical acceptance lacks humanfullcourse/hardware/perf clauses;05 explicitly owns humanfullcourse/broadhardware/perf. Later generic progress caveats were copied onto01/02; preserve broader owner gates separately. No row closed by this artifact.",
+  "fresh_scope": "Two original gap surveys pass;7caseplan has4passes/1SIGTERMinterruption/2unrun; original partial matrix remainsfalse."
+}

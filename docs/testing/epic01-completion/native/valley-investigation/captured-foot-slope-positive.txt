@@ -1,0 +1,17 @@
+
+running 1 test
+ACTUAL_ROUTE cast_block entity=70v0 body=Pose3 { rotation: Quat(-0.021428043, 0.20469987, 0.029932272, 0.9781323), translation: Vec3(-0.30157584, 110.140854, 2596.3083), padding: 0 } offset=Vec3(0.0, 0.0, 0.0) movement=Vec3(1.1930999, 0.0, -0.11425781) hit=ShapeCastHit { time_of_impact: 0.0, details: Some(ShapeCastHitDetails { witness1: Vec3(-0.4539609, 110.09003, 2596.2039), witness2: Vec3(-0.09990217, -0.060003284, -0.16022462), normal1: Vec3(-0.049295608, 0.9987801, 0.0028631599), normal2: Vec3(-0.0034957565, -0.9993072, -0.03705064) }), status: PenetratingOrWithinTargetDist, subshape1: 26, subshape2: 0 }
+ACTUAL_ROUTE cast_block entity=70v0 body=Pose3 { rotation: Quat(-0.021428043, 0.20469987, 0.029932272, 0.9781323), translation: Vec3(-0.30157584, 110.140854, 2596.3083), padding: 0 } offset=Vec3(0.0, 0.0, 0.0) movement=Vec3(1.1930999, 0.05860901, -0.11425781) hit=ShapeCastHit { time_of_impact: 0.0, details: Some(ShapeCastHitDetails { witness1: Vec3(-0.4539609, 110.09003, 2596.2039), witness2: Vec3(-0.09990217, -0.060003284, -0.16022462), normal1: Vec3(-0.049295608, 0.9987801, 0.0028631599), normal2: Vec3(-0.0034957565, -0.9993072, -0.03705064) }), status: PenetratingOrWithinTargetDist, subshape1: 26, subshape2: 0 }
+
+thread 'recovery::standup::tests::captured_valley_foot_follows_the_real_road_height_without_horizontal_burial' (2094547) panicked at src/recovery/standup/tests.rs:983:9:
+support-following route must clear the actual captured road without skipping its collider
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test recovery::standup::tests::captured_valley_foot_follows_the_real_road_height_without_horizontal_burial ... FAILED
+
+failures:
+
+failures:
+    recovery::standup::tests::captured_valley_foot_follows_the_real_road_height_without_horizontal_burial
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 628 filtered out; finished in 0.02s
+

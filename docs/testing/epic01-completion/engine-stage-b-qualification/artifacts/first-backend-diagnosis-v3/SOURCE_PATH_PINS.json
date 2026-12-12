@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-04T12:02:21.909852+00:00",
+  "scope": "read-only source path audit, not a badcast witness",
+  "files": {
+    "old_adapter_plugin": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_rapier3d-0.32.0/src/plugin/plugin.rs",
+      "sha256": "0066d096cc16a4c813095f5341a7e8cf8f495255016f0c59b85c998628d6492e"
+    },
+    "stock20_adapter_plugin": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_rapier3d-0.37.0/src/plugin/plugin.rs",
+      "sha256": "c57daf2d2221bb3708e930326bf4e8d7e3ed5166b5f097808a874ffee15f5205"
+    },
+    "stock20_body_init": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+      "sha256": "8d09543c7d4e24dd81a735605d288210c6ffb2c0a11481837ff2873d1b50bc5d"
+    },
+    "main_body_init": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/rigid_body.rs",
+      "sha256": "821a5d0c37190d245f3d7f3adbbcd2825092725e71627a92f046d81f8c07f02f"
+    },
+    "main_collider_init": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/collider.rs",
+      "sha256": "2fa2b67aae9ea762c88e8951b9730d90bdbfe3f5722d8c2a4d57c30854e94d52"
+    },
+    "main_joint_init": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/systems/joint.rs",
+      "sha256": "ec1cdab895fd66af87910821a5d507f9e9be3f80ff840ad50da38ab7cee8bda0"
+    },
+    "main_transform_plugin": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/bevy_rapier3d-0.37.0/src/plugin/plugin.rs",
+      "sha256": "d957a8a3b6273bb0959198e8655e3c37e65cfa673f88f96fb75fda1560093cb9"
+    },
+    "old_ccd_solver": {
+      "path": "/home/imad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rapier3d-0.31.0/src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "5e7ea280f2f86d330f9e88c8b01f5fbeb7243824e84f662c07f0d1402d455361"
+    },
+    "stock36_ccd_solver": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart/vendor/rapier3d-0.36.1/src/dynamics/ccd/ccd_solver.rs",
+      "sha256": "0543f497406c6d404b6b214d42333532bfe97fc07180da2c946d196d60b7fee8"
+    },
+    "stock36_ccd_sweeps": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "sha256": "c0b9d1b1defea1a0aa1ef839421f4d5de9932c8e849bc56e247115fe8e84d4f9"
+    },
+    "stock36_substep": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-b-chart/vendor/rapier3d-0.36.1/src/pipeline/physics_pipeline/substep.rs",
+      "sha256": "c8afc37889439dcb59ffaaae0f0cd040c652b76b32af1452ef5e156b805e7447"
+    },
+    "main_certificate_sweeps": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/vendor/rapier3d-0.36.1/src/dynamics/ccd/sweeps.rs",
+      "sha256": "afd8030f81d41dcc7246101ea3aadd8c93536eaf0abfa2d3e02f2cf252191221"
+    }
+  }
+}

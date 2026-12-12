@@ -1,0 +1,50 @@
+
+running 7 tests
+test captured_full_road_compound_clear ... FAILED
+test captured_mesh_winding_small_angles_and_world_rebase ... FAILED
+test captured_road_initial_overlap_is_retained ... ok
+test captured_road_true_descent_is_retained ... FAILED
+test closest_points_face_edge_vertex_margin_and_symmetry ... FAILED
+test rotating_corner_crossing_is_retained ... ok
+test thin_triangle_clear_and_true_contact_both_orders ... FAILED
+
+failures:
+
+---- captured_full_road_compound_clear stdout ----
+
+thread 'captured_full_road_compound_clear' (2657379) panicked at tests/query_controls.rs:5:333:
+Some(ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(1.6309514, 0.0, 36.898026), witness2: Vec3(0.36000204, 0.4700002, 1.0500145), normal1: Vec3(-0.09646239, 0.48676094, 0.8681928), normal2: Vec3(5.891919e-5, -0.48676103, -0.87353534), status: Converged, subshape1: 121, subshape2: 0 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- captured_mesh_winding_small_angles_and_world_rebase stdout ----
+
+thread 'captured_mesh_winding_small_angles_and_world_rebase' (2657380) panicked at tests/query_controls.rs:10:754:
+angle0 shiftVec3(0.0, 0.0, 0.0) reversefalse Some(ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(1.6309514, 0.0, 36.898026), witness2: Vec3(0.36000204, 0.4700002, 1.0500145), normal1: Vec3(-0.09646239, 0.48676094, 0.8681928), normal2: Vec3(5.891919e-5, -0.48676103, -0.87353534), status: Converged, subshape1: 121, subshape2: 0 })
+
+---- captured_road_true_descent_is_retained stdout ----
+
+thread 'captured_road_true_descent_is_retained' (2657382) panicked at tests/query_controls.rs:6:426:
+ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(1.6309514, 0.0, 36.898026), witness2: Vec3(0.36000204, 0.4700002, 1.0500145), normal1: Vec3(-0.09646239, 0.48676094, 0.8681928), normal2: Vec3(5.891919e-5, -0.48676103, -0.87353534), status: Converged, subshape1: 121, subshape2: 0 }
+
+---- closest_points_face_edge_vertex_margin_and_symmetry stdout ----
+
+thread 'closest_points_face_edge_vertex_margin_and_symmetry' (2657383) panicked at tests/query_controls.rs:9:815:
+WithinMargin(Vec3(0.0, 0.0, 2.0), Vec3(0.0, 0.75, 0.25)) distance0.75000006
+
+---- thin_triangle_clear_and_true_contact_both_orders stdout ----
+
+thread 'thin_triangle_clear_and_true_contact_both_orders' (2657385) panicked at tests/query_controls.rs:11:746:
+assertion `left == right` failed: width0.00001 windingfalse downfalse orderfalse Some(ShapeCastHit { time_of_impact: 9.536743e-7, witness1: Vec3(0.0, 0.0, 2.0), witness2: Vec3(0.0, -0.28, 1.05), normal1: Vec3(0.0, 0.4434357, -0.8963062), normal2: Vec3(-0.0, -0.4434357, 0.8963062), status: Converged, subshape1: 0, subshape2: 0 })
+  left: true
+ right: false
+
+
+failures:
+    captured_full_road_compound_clear
+    captured_mesh_winding_small_angles_and_world_rebase
+    captured_road_true_descent_is_retained
+    closest_points_face_edge_vertex_margin_and_symmetry
+    thin_triangle_clear_and_true_contact_both_orders
+
+test result: FAILED. 2 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

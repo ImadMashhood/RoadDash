@@ -1,0 +1,41 @@
+{
+  "build_cfg_fma": false,
+  "build_cfg_sse2": true,
+  "results": [
+    {
+      "pair_id": 2769,
+      "q1_normalized": true,
+      "q2_normalized": true,
+      "scope": "source-extracted pure function only; runtime binding guards not called",
+      "unchanged_main_certify_result": [
+        1,
+        1.0
+      ],
+      "update": 45
+    },
+    {
+      "pair_id": 2771,
+      "q1_normalized": true,
+      "q2_normalized": true,
+      "scope": "source-extracted pure function only; runtime binding guards not called",
+      "unchanged_main_certify_result": [
+        1,
+        1.0
+      ],
+      "update": 45
+    },
+    {
+      "pair_id": 4313,
+      "q1_normalized": true,
+      "q2_normalized": true,
+      "scope": "source-extracted pure function only; runtime binding guards not called",
+      "unchanged_main_certify_result": [
+        1,
+        1.0
+      ],
+      "update": 68
+    }
+  ],
+  "rotation_alignment": 16,
+  "rotation_type": "glam::f32::sse2::quat::Quat"
+}

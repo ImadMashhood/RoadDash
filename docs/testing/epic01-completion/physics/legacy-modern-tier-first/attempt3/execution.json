@@ -1,0 +1,133 @@
+{
+  "status": "FIRST_GATE_PASSED_ONLY_STOP_FOR_ROOT_REVIEW_NO_BROADER_RUN",
+  "source": "/tmp/epic01-legacy-modern-tier",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target",
+  "base_label": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "base_limit": "Private snapshot predates final main684c06f cached-pavement/public-type fixes; dirty source hashes, not HEAD alone, define this candidate. Not main acceptance.",
+  "candidate_patch_sha256": "76f3f1399d9ea9d7888693d43732e1c4c8b3138e3a1172ef2aeb34c6a5349d15",
+  "max_seconds": 335,
+  "gpu_jobs": false,
+  "runs": [
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-legacy-modern-tier/Cargo.toml",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 305.8406381359673
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z-attempt3/candidate-road-dash-tests",
+        "biomechanics::tests::private_legacy_modern_tier_marks_actual16_without_hard_ccd_and_runs_heap",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.06411959102842957,
+      "case": "actual-selector-and-heap",
+      "log": "actual-selector-and-heap.txt",
+      "log_sha256": "b93cc7b4b467c96d680005b2a67db6945c198603082ab54d5f8dc04cc1ea0f7c",
+      "ran_exactly_one": true,
+      "completed_exactly_one": true,
+      "actual_heap_witness": true,
+      "actual16_witness": true,
+      "actual11_witness": true
+    },
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z-attempt3/candidate-road-dash-tests",
+        "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.3655702500254847,
+      "case": "original-wall-high",
+      "log": "original-wall-high.txt",
+      "log_sha256": "1ca69c534d6f2b35dc14c8ef6af5599cf6ce897637ee3f8a8eb8fd887e78fd90",
+      "ran_exactly_one": true,
+      "completed_exactly_one": true,
+      "actual_heap_witness": true,
+      "wall_report_present": true,
+      "high_report_present": true
+    }
+  ],
+  "compiler_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/epic01-legacy-modern-tier#road-dash@0.1.0",
+    "manifest_path": "/tmp/epic01-legacy-modern-tier/Cargo.toml",
+    "target": {
+      "kind": [
+        "lib"
+      ],
+      "crate_types": [
+        "lib"
+      ],
+      "name": "road_dash",
+      "src_path": "/tmp/epic01-legacy-modern-tier/src/lib.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": true,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": true
+    },
+    "features": [
+      "default",
+      "devtools",
+      "netplay",
+      "offline",
+      "parallel_physics"
+    ],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-16177445c288376c"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/deps/road_dash-16177445c288376c",
+    "fresh": false
+  },
+  "frozen_binary": "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z-attempt3/candidate-road-dash-tests",
+  "binary_sha256": "86b264d1c18fe6cd5dbfed2ecdbd49938ac62a9daa7061708e44b9550974b1e7",
+  "binary_bytes": 2326182152,
+  "source_unchanged": true,
+  "runner_commands_finished": true,
+  "broader_tests_or_gpu_started": false,
+  "source_before_sha256": "90d52ec9d47fe560e258681dda673788db6529755293b22fcf9539fa0db3a8bb",
+  "source_after_sha256": "90d52ec9d47fe560e258681dda673788db6529755293b22fcf9539fa0db3a8bb",
+  "earlier_attempts": [
+    {
+      "folder": "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z",
+      "status": "rustc1.94 toolchain discovery failure, no candidate compile/test"
+    },
+    {
+      "folder": "/tmp/epic01-legacy-modern-tier-gate-20261203T115239Z-attempt2",
+      "status": "one private hook-helper visibility compile failure, no test"
+    }
+  ],
+  "scope_limit": "First gate ONLY, no all21/18/38. Private snapshot predates final main684c06f and is NOT a main acceptance source."
+}

@@ -1,0 +1,66 @@
+{
+  "REVIEW.md": {
+    "bytes": 6296,
+    "sha256": "15a9253e38be7e16cac4e575a8d354bd049fec265a93e3cb565fc29fa0e42967"
+  },
+  "base.json": {
+    "bytes": 306,
+    "sha256": "97d60c5aa74a7fd600c937dd0a6ba17e8cfe3db160bc02b115d5258c31d58ea1"
+  },
+  "candidate/crates/rr_core/src/escape/oriented.rs": {
+    "bytes": 4094,
+    "sha256": "adcd20d593d9ce60eb1a5259c264990ff54904eebee703de19914cded058412d"
+  },
+  "candidate/crates/rr_core/src/escape.rs": {
+    "bytes": 30568,
+    "sha256": "39875cee1d5a2bc51ae0d069d604e73ed989973a4053fbc28bd9137c08f55b8a"
+  },
+  "candidate/src/game/driving.rs": {
+    "bytes": 84926,
+    "sha256": "d5fb4fc2d182258b387dc26d3232cdc7b8b1b5d5c83a6beb61512748a6165ae5"
+  },
+  "candidate/src/game/oriented_escape.rs": {
+    "bytes": 28437,
+    "sha256": "b60e4e403354b8aaca1ace8ffa8b1e865719cf5b32123d37b92b62156d2ab970"
+  },
+  "candidate-source.tar.gz": {
+    "bytes": 31498,
+    "sha256": "50f4f9934029457a079cc1ceec5c52cddbb0e10f1040efa290911d12b6fc3501"
+  },
+  "captured-brake.json": {
+    "bytes": 15131,
+    "sha256": "d91f0cd15f8d1052c120bd5c5a4e97f55dd18e5a45230b5212e9827d2432d224"
+  },
+  "core_edit.py": {
+    "bytes": 5365,
+    "sha256": "49a4843e4dcb1feebc44bd16c5acdb8d827bc2e44f45355745c28cc6f2afad80"
+  },
+  "feedback_tests.rs": {
+    "bytes": 3924,
+    "sha256": "ea0bba9230adc7cd8e81258616cb5a6e13aff5e6c8c81b7e35c883cdb57504eb"
+  },
+  "install_private_overlay.py": {
+    "bytes": 1460,
+    "sha256": "275a79073b3f4bcc8440226596fafe2cc6d5cd963aeae5d6433bec50025cdce1"
+  },
+  "physical_feedback_private.rs": {
+    "bytes": 18089,
+    "sha256": "e4a25da3cfd14d68910954eb049ef30c30a768f428bbf7a0574b9fb3fcda1e94"
+  },
+  "production.patch": {
+    "bytes": 22574,
+    "sha256": "253f6a4959a3993055d3252ebda58c5070c73eef2f488e98e884012cfb38e33d"
+  },
+  "runtime_edit.py": {
+    "bytes": 5398,
+    "sha256": "211320c9dc35fa91fe2ab0eb6c0e40d7cb473473ce3b6c618773953802bd82b8"
+  },
+  "scope.json": {
+    "bytes": 1697,
+    "sha256": "81410e531778005f2e6bb2c68d6e39c32beb4a3faf44078b62c6770e23384daa"
+  },
+  "verification_helper.rs": {
+    "bytes": 1168,
+    "sha256": "50118347c87d62c7edafa84e5dc92aa5db052e03471020da5f6243b7a7a129fc"
+  }
+}

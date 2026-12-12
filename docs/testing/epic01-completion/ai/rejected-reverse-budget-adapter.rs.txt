@@ -1,0 +1,35 @@
+            let needs_queue_space = if dynamic {
+                let (_, road) = track.sample_route(r.route, r.progress, 0.);
+                let forward = (road * Vec3::Z).normalize();
+                let (available_brake, signed_speed) = bike_states
+                    .get(entity)
+                    .ok()
+                    .filter(|(state, _)| state.grounded.into_iter().any(|grounded| grounded))
+                    .zip(physics_configs.single().ok())
+                    .map_or((0., 0.), |((state, velocity), physics)| {
+                        let preset = &handling.presets[handling.selected];
+                        let mass = preset.dry_mass
+                            + if r.id == 0 {
+                                70.
+                            } else {
+                                r.ai_profile.weight_lb * 0.45359237
+                            };
+                        (
+                            rr_core::reverse::available_braking(
+                                crate::vehicle::FINISH_BRAKE_MPS2,
+                                state.grip_force / mass,
+                                state.applied_tire_force.y / mass,
+                                physics.gravity.dot(forward),
+                            ),
+                            velocity.linear.dot(forward),
+                        )
+                    });
+                rr_core::reverse::queue_needs_space(
+                    queue_launch_deficit,
+                    signed_speed,
+                    available_brake,
+                    dt,
+                )
+            } else {
+                queue_launch_deficit > 0.
+            };

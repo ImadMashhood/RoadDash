@@ -1,0 +1,33 @@
+{
+  "status": "STOP_build_failure_or_timeout",
+  "source": "/tmp/epic01-legacy-modern-tier",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target",
+  "base_label": "e0882e42d0338e3a9ef04a82e73c5ad448416bfd",
+  "base_limit": "Private snapshot predates final main684c06f cached-pavement/public-type fixes; dirty source hashes, not HEAD alone, define this candidate. Not main acceptance.",
+  "candidate_patch_sha256": "0fa0bce6da2bdd4f30c0ff5913c7a9551ce4b7a147103d838e38eeca6d2de25c",
+  "max_seconds": 380,
+  "gpu_jobs": false,
+  "runs": [
+    {
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "/tmp/epic01-legacy-modern-tier/Cargo.toml",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit_code": 101,
+      "timed_out": false,
+      "seconds": 18.248628813016694
+    }
+  ],
+  "source_unchanged": true,
+  "runner_commands_finished": true,
+  "broader_tests_or_gpu_started": false
+}

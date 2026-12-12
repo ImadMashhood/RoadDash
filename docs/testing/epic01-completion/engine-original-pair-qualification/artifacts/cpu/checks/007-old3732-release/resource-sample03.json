@@ -1,0 +1,22 @@
+{
+  "scope": "owned compile resource sample only; not game performance",
+  "elapsed_s": 1.0012838250258937,
+  "cpu_cores_same_generation_lower_bound": 0.9987178210675075,
+  "rss_kb_process_sum": 571580,
+  "processes": [
+    {
+      "pid": 3207123,
+      "start_ticks": 58940944,
+      "comm": "cargo",
+      "ticks": 259,
+      "rss_kb": 137004
+    },
+    {
+      "pid": 3215272,
+      "start_ticks": 58999300,
+      "comm": "rustc",
+      "ticks": 2883,
+      "rss_kb": 434576
+    }
+  ]
+}

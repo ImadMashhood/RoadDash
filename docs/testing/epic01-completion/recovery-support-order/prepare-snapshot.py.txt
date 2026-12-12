@@ -1,0 +1,31 @@
+import pathlib,re,json,hashlib
+root=pathlib.Path('/home/imad/Documents/ChatGPT/RoadRash'); out=pathlib.Path('/tmp/epic01-support-order-worktree')
+raw=root/'docs/testing/issue26-racer-ai/epic01-sealed3ff-continuation-metro-route1-timing/native.txt'
+text=raw.read_text(); parts=[]; wreck=None
+vec=lambda x:[float(a) for a in x.split(', ')]
+for line in text.splitlines():
+ if not line.startswith('STANDUP owned '):continue
+ m=re.search(r'entity=(\S+) pose=Pose3 \{ rotation: Quat\(([^)]+)\), translation: Vec3\(([^)]+)\)',line)
+ p=dict(entity=m[1],rotation=vec(m[2]),position=vec(m[3]))
+ if 'shape=Compound' in line:
+  p.update(kind='compound_cuboid',local_position=[0,.85,0],half_extents=[.22,.65,1.12]);wreck=p
+ elif 'shape=Cuboid' in line:
+  p.update(kind='cuboid',half_extents=vec(re.search(r'half_extents: Vec3\(([^)]+)\)',line)[1]));parts.append(p)
+ else:
+  p.update(kind='capsule',half_segment=abs(vec(re.search(r'a: Vec3\(([^)]+)\)',line)[1])[1]),radius=float(re.search(r'radius: ([\d.]+)',line)[1]));parts.append(p)
+assert len(parts)==16 and wreck
+snapshot=dict(provenance=dict(source=str(raw.relative_to(root)),sha256=hashlib.sha256(raw.read_bytes()).hexdigest(),source_commit='3ffb711141a6604fb578c6b209ae23ecdcdc5b52',limits='Exact captured 16 owned shapes plus own wreck only. Floor, pads and sidewalk in test are CONTROLLED replacements, not a reconstructed native scene. Foreign 10922 has no captured complete shape and is not reconstructed.'),torso=[206.74184,59.93269,3192.6692],rotation=[-.009817039,.08014626,.0007893766,.99673444],floor=58.263237,sidewalk=58.375412,parts=parts,wreck=wreck)
+(out/'src/recovery/standup/metro_upright_snapshot.json').write_text(json.dumps(snapshot,indent=2)+'\n')
+p=out/'src/recovery/standup.rs';s=p.read_text();old='''        if point.y - floor > 1.6 {
+            continue;
+        }
+        if x == 0. && z == 0. {
+            original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
+        }
+''';new='''        if x == 0. && z == 0. {
+            original_support = Some((Vec3::new(point.x, floor, point.z), hit.normal));
+        }
+        if point.y - floor > 1.6 {
+            continue;
+        }
+''';assert s.count(old)==1;p.write_text(s.replace(old,new))

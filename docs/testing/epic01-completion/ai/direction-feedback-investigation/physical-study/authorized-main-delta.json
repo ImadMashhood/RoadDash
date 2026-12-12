@@ -1,0 +1,19 @@
+{
+  "main_before": "1353c8adfc45adda3881bf2d43ad265d1af4d874c2e55c7fcef5599766844b2a",
+  "main_after": "0e41463ad8e1e96d7484fda32e9e716f725829004f4e90f7e0325e779f4dd893",
+  "main_unchanged_original_runner_field": false,
+  "candidate_unchanged_original_runner_field": true,
+  "authorization": "parent explicitly changed Windows test-only authored-heading affine-decomposition assertions and registered hash during private compilation; no runtime/AI source changes",
+  "changed_files": {
+    "src/world_gen/hills/city_slice.rs": {
+      "before": "e7208c52320f979b9e61ec70645a33136d4167a4109a4d433d91a2694f03f9ae",
+      "after": "0fe725b0cdc4979668a0546e02ea2bbe744a461ba6ec4bd1a50264651959f2da"
+    },
+    "docs/third_party/ASSETS.csv": {
+      "before": "4c441c43c07c36363ed27f46d30bc85e06f70d00116d2041633d39523ec01e2a",
+      "after": "8810e4eae09ce05767c5ccd757b882ff399fa2eb95af5ef21ce8bdbc63fdb622"
+    }
+  },
+  "city_slice_runtime_prefix_before_cfg_test_byte_identical": true,
+  "no_fence_reinterpretation": "Original execution.json main_unchanged=false retained; private proof applies to immutable1353 production runtime plus private overlay."
+}

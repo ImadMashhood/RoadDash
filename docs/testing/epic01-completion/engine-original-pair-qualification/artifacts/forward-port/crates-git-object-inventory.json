@@ -1,0 +1,666 @@
+{
+  "old": {
+    "crates/rr_content/Cargo.toml": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ae636f963d9bcaaccd77741dbe712b2bd7104b15"
+    },
+    "crates/rr_content/src/animation.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "56ead25b8b1483df0344d9777abd26b5ee3958b4"
+    },
+    "crates/rr_content/src/architecture.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "33665f00b47d247b2ffd3f795150b1b46272c058"
+    },
+    "crates/rr_content/src/biomechanics.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7b1df9279d5d3d747ec3d952471ed380c0daeb00"
+    },
+    "crates/rr_content/src/city.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "032511eed57bb92b3b138d92aa23b5d8c6d788e1"
+    },
+    "crates/rr_content/src/construction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "47ae84f554c335a6b4f26a198c1cad4ef6b0b24f"
+    },
+    "crates/rr_content/src/crash_motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1ff373ae25d67951abd570def589cabeb08cda01"
+    },
+    "crates/rr_content/src/destruction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8be1e14f79b8125652126e8a349a95db9afbf11f"
+    },
+    "crates/rr_content/src/dressing.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "313fed13560af1a09c6976b1b3943578ba91a152"
+    },
+    "crates/rr_content/src/facade_atlas.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5a6298c8ef7d666fc77dbc9bc044dafaec75eea1"
+    },
+    "crates/rr_content/src/hand_contacts.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "01ed9d3d0ff922ce184b05e09ad902eff6f41f13"
+    },
+    "crates/rr_content/src/handling.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fb808778e0d0b0036713961ee8302db222bd2694"
+    },
+    "crates/rr_content/src/lib.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ffe2b0a466e2bddbab95954a6e79706c23881665"
+    },
+    "crates/rr_content/src/material_detail.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ac0483542d9868d4dcfbef808a91b0775d7f6801"
+    },
+    "crates/rr_content/src/metropolis.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e4629d1faa482758998182ba63b0625603ee35f6"
+    },
+    "crates/rr_content/src/metropolis_palette.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e67ecf3b8a706213e0173f61bda96c49f367299e"
+    },
+    "crates/rr_content/src/motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "59b29840197047348ddc73d748950f74dc921684"
+    },
+    "crates/rr_content/src/police.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "61383d3dc7a29dcfaa65e39724ec252d57550535"
+    },
+    "crates/rr_content/src/props.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5882175f7960e16a8f0e8ee1e1cc43c69a9a8cd2"
+    },
+    "crates/rr_content/src/recovery.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "aeba316392117b762ab53d1cb4e3a008b1679a31"
+    },
+    "crates/rr_content/src/riding_model.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "dcbba42c9e70f5bb22080c1c49ee6c5b95cd20ae"
+    },
+    "crates/rr_content/src/rivals.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "eecb04f4344ff687e8ac64d8c5203e78cced6d01"
+    },
+    "crates/rr_content/src/track.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2668391512adf5d1c3f9a6e5ecc30b64c31c3240"
+    },
+    "crates/rr_content/src/velocity_muscles.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "54e1c0354b915e7f9d74ce51a3803a73439d31e6"
+    },
+    "crates/rr_content/src/weapon_models.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "97789508c3b21746fb71472982e47ff19017c772"
+    },
+    "crates/rr_content/src/weapons.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "475cdbe8900af7acfea1f3083b77b9ac8f2c315b"
+    },
+    "crates/rr_content/src/wildlife.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "bf24a30057d5a540cf3cecdf4de41e0d50399376"
+    },
+    "crates/rr_content/src/world.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "65eb45ba756645fedb64b702282c3add073fdcbf"
+    },
+    "crates/rr_content/src/world_art.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8e97b99ce68d632762e9ccdaece0ccb720a562e1"
+    },
+    "crates/rr_core/Cargo.toml": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "334bf965691339aabfa340e6e0d57483b44293c8"
+    },
+    "crates/rr_core/examples/racer_ai_cost.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "574af4f444d932d8bf33dba725e994fc20c06c73"
+    },
+    "crates/rr_core/src/biomechanics.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f7b1c325a4541d5fee044ae5a0caec24690a06d4"
+    },
+    "crates/rr_core/src/cast.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2f3437f54dedfe9de81bd8d047e63a1df6c41ab1"
+    },
+    "crates/rr_core/src/civilian.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ea03c8143f4bdfcff7ee23ba36ac32414c01616b"
+    },
+    "crates/rr_core/src/comfort.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "13b2feefa38bf55bb78cc76acd97d9e381cf7a9b"
+    },
+    "crates/rr_core/src/contact.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f734cadeab56cc1c138dfa4e26f0eb4d217dd316"
+    },
+    "crates/rr_core/src/crash.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e481762dcd282656fe7dcc6b27a8023b717cb6c2"
+    },
+    "crates/rr_core/src/crash_behavior.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7515f3e93819cf76e5ce5c9ebe8fa5ec491d7bbd"
+    },
+    "crates/rr_core/src/crops.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0510bd244137a9dc8532e018c939e64706ee6d52"
+    },
+    "crates/rr_core/src/destruction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ac3bd838694552dd106f1de67d8bb34564ad98a3"
+    },
+    "crates/rr_core/src/elevation.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "884aa151734791a39870d6c3f6031069e48a23a8"
+    },
+    "crates/rr_core/src/escape.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "29ad4794bf8a98e7226b56da85b758cc341c31e4"
+    },
+    "crates/rr_core/src/frontend.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2ae2149a8cff422eab289452080ea37d4fab1671"
+    },
+    "crates/rr_core/src/guardrails.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7606f8f1db2f102e8a8fcd7f3d766420ade4fdee"
+    },
+    "crates/rr_core/src/landscape.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "695ea82b8d2b0a73dbfc54b2704750a8ac359c07"
+    },
+    "crates/rr_core/src/lib.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "91bffb7ce24f5aa49094cf874446c15935677a24"
+    },
+    "crates/rr_core/src/motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "457de6b54df88212d86d3532636cfb82f8186e41"
+    },
+    "crates/rr_core/src/online.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "085347328eb3cff7bacd5ba80ad43bb0ffd89575"
+    },
+    "crates/rr_core/src/original_crash.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "385c2cc84a899de2c5fe6fdd966ae1216511a518"
+    },
+    "crates/rr_core/src/pedestrian_crossing.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8200c7dc3d0e541b8538406f49ca6ddd91e88315"
+    },
+    "crates/rr_core/src/performance.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4d7e30c2c935408d0a3ac251f59418458cdbcefd"
+    },
+    "crates/rr_core/src/police.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8cf4193acedab4c62048637e60761d8ad55cf6ee"
+    },
+    "crates/rr_core/src/pursuit.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "73ec2e4e779f7aa7fb0c75b7568f98cb053f6687"
+    },
+    "crates/rr_core/src/race.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5e6e779ca3fa0a352f9cf52a1d0ab7906cd706c8"
+    },
+    "crates/rr_core/src/recovery.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1fc4afa7669fe47a8e5039047969ef2bf54eee42"
+    },
+    "crates/rr_core/src/reverse.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0d648ae20c12749aef76ae8fd252eddf6bb8a293"
+    },
+    "crates/rr_core/src/rival_ai.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "6b908bf125d9c54d9049fc1f9d59e1eabe102f20"
+    },
+    "crates/rr_core/src/route.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "351eaaac5a120aa9cd0a9667a1c6d5efd7f3fbc5"
+    },
+    "crates/rr_core/src/steering.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "08baabd9e94107ad4071b3a689f7602a93c9c340"
+    },
+    "crates/rr_core/src/streets.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1e072df49d499f1cd06ca4739621876688a575de"
+    },
+    "crates/rr_core/src/surface.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "87f91ead794282344e21a748d69e26c52afd60bb"
+    },
+    "crates/rr_core/src/traffic.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1965ad3536053936cb73694eb849d844554db3d2"
+    },
+    "crates/rr_core/src/traffic_avoidance.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e2ab55e611391511107151a5d3f5fd7afe6e545c"
+    },
+    "crates/rr_core/src/velocity_muscles.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9a4d8bacad0a4d0dd9905ce9f9eec01847d001c6"
+    },
+    "crates/rr_core/src/weapons.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c6600b6b7ce92481f634405227e4ab11d058f0ff"
+    },
+    "crates/rr_core/src/wildlife.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d5a63f6a56382f77fd62d06b8fb50789abadd420"
+    }
+  },
+  "new": {
+    "crates/rr_content/Cargo.toml": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ae636f963d9bcaaccd77741dbe712b2bd7104b15"
+    },
+    "crates/rr_content/src/animation.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "56ead25b8b1483df0344d9777abd26b5ee3958b4"
+    },
+    "crates/rr_content/src/architecture.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "33665f00b47d247b2ffd3f795150b1b46272c058"
+    },
+    "crates/rr_content/src/biomechanics.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7b1df9279d5d3d747ec3d952471ed380c0daeb00"
+    },
+    "crates/rr_content/src/city.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "032511eed57bb92b3b138d92aa23b5d8c6d788e1"
+    },
+    "crates/rr_content/src/construction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "47ae84f554c335a6b4f26a198c1cad4ef6b0b24f"
+    },
+    "crates/rr_content/src/crash_motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1ff373ae25d67951abd570def589cabeb08cda01"
+    },
+    "crates/rr_content/src/destruction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8be1e14f79b8125652126e8a349a95db9afbf11f"
+    },
+    "crates/rr_content/src/dressing.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "313fed13560af1a09c6976b1b3943578ba91a152"
+    },
+    "crates/rr_content/src/facade_atlas.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5a6298c8ef7d666fc77dbc9bc044dafaec75eea1"
+    },
+    "crates/rr_content/src/hand_contacts.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "01ed9d3d0ff922ce184b05e09ad902eff6f41f13"
+    },
+    "crates/rr_content/src/handling.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "fb808778e0d0b0036713961ee8302db222bd2694"
+    },
+    "crates/rr_content/src/lib.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ffe2b0a466e2bddbab95954a6e79706c23881665"
+    },
+    "crates/rr_content/src/material_detail.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ac0483542d9868d4dcfbef808a91b0775d7f6801"
+    },
+    "crates/rr_content/src/metropolis.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e4629d1faa482758998182ba63b0625603ee35f6"
+    },
+    "crates/rr_content/src/metropolis_palette.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e67ecf3b8a706213e0173f61bda96c49f367299e"
+    },
+    "crates/rr_content/src/motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "59b29840197047348ddc73d748950f74dc921684"
+    },
+    "crates/rr_content/src/police.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "61383d3dc7a29dcfaa65e39724ec252d57550535"
+    },
+    "crates/rr_content/src/props.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5882175f7960e16a8f0e8ee1e1cc43c69a9a8cd2"
+    },
+    "crates/rr_content/src/recovery.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "aeba316392117b762ab53d1cb4e3a008b1679a31"
+    },
+    "crates/rr_content/src/riding_model.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "dcbba42c9e70f5bb22080c1c49ee6c5b95cd20ae"
+    },
+    "crates/rr_content/src/rivals.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "eecb04f4344ff687e8ac64d8c5203e78cced6d01"
+    },
+    "crates/rr_content/src/track.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2668391512adf5d1c3f9a6e5ecc30b64c31c3240"
+    },
+    "crates/rr_content/src/velocity_muscles.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "54e1c0354b915e7f9d74ce51a3803a73439d31e6"
+    },
+    "crates/rr_content/src/weapon_models.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "97789508c3b21746fb71472982e47ff19017c772"
+    },
+    "crates/rr_content/src/weapons.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "475cdbe8900af7acfea1f3083b77b9ac8f2c315b"
+    },
+    "crates/rr_content/src/wildlife.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "bf24a30057d5a540cf3cecdf4de41e0d50399376"
+    },
+    "crates/rr_content/src/world.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "65eb45ba756645fedb64b702282c3add073fdcbf"
+    },
+    "crates/rr_content/src/world_art.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8e97b99ce68d632762e9ccdaece0ccb720a562e1"
+    },
+    "crates/rr_core/Cargo.toml": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "334bf965691339aabfa340e6e0d57483b44293c8"
+    },
+    "crates/rr_core/examples/racer_ai_cost.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "574af4f444d932d8bf33dba725e994fc20c06c73"
+    },
+    "crates/rr_core/src/biomechanics.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f7b1c325a4541d5fee044ae5a0caec24690a06d4"
+    },
+    "crates/rr_core/src/cast.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2f3437f54dedfe9de81bd8d047e63a1df6c41ab1"
+    },
+    "crates/rr_core/src/civilian.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ea03c8143f4bdfcff7ee23ba36ac32414c01616b"
+    },
+    "crates/rr_core/src/comfort.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "13b2feefa38bf55bb78cc76acd97d9e381cf7a9b"
+    },
+    "crates/rr_core/src/contact.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "f734cadeab56cc1c138dfa4e26f0eb4d217dd316"
+    },
+    "crates/rr_core/src/crash.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e481762dcd282656fe7dcc6b27a8023b717cb6c2"
+    },
+    "crates/rr_core/src/crash_behavior.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7515f3e93819cf76e5ce5c9ebe8fa5ec491d7bbd"
+    },
+    "crates/rr_core/src/crops.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0510bd244137a9dc8532e018c939e64706ee6d52"
+    },
+    "crates/rr_core/src/destruction.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ac3bd838694552dd106f1de67d8bb34564ad98a3"
+    },
+    "crates/rr_core/src/elevation.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "884aa151734791a39870d6c3f6031069e48a23a8"
+    },
+    "crates/rr_core/src/escape.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "29ad4794bf8a98e7226b56da85b758cc341c31e4"
+    },
+    "crates/rr_core/src/frontend.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "2ae2149a8cff422eab289452080ea37d4fab1671"
+    },
+    "crates/rr_core/src/guardrails.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "7606f8f1db2f102e8a8fcd7f3d766420ade4fdee"
+    },
+    "crates/rr_core/src/landscape.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "695ea82b8d2b0a73dbfc54b2704750a8ac359c07"
+    },
+    "crates/rr_core/src/lib.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "91bffb7ce24f5aa49094cf874446c15935677a24"
+    },
+    "crates/rr_core/src/motion.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "457de6b54df88212d86d3532636cfb82f8186e41"
+    },
+    "crates/rr_core/src/online.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "085347328eb3cff7bacd5ba80ad43bb0ffd89575"
+    },
+    "crates/rr_core/src/original_crash.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "385c2cc84a899de2c5fe6fdd966ae1216511a518"
+    },
+    "crates/rr_core/src/pedestrian_crossing.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8200c7dc3d0e541b8538406f49ca6ddd91e88315"
+    },
+    "crates/rr_core/src/performance.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4d7e30c2c935408d0a3ac251f59418458cdbcefd"
+    },
+    "crates/rr_core/src/police.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "8cf4193acedab4c62048637e60761d8ad55cf6ee"
+    },
+    "crates/rr_core/src/pursuit.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "73ec2e4e779f7aa7fb0c75b7568f98cb053f6687"
+    },
+    "crates/rr_core/src/race.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "5e6e779ca3fa0a352f9cf52a1d0ab7906cd706c8"
+    },
+    "crates/rr_core/src/recovery.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1fc4afa7669fe47a8e5039047969ef2bf54eee42"
+    },
+    "crates/rr_core/src/reverse.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "0d648ae20c12749aef76ae8fd252eddf6bb8a293"
+    },
+    "crates/rr_core/src/rival_ai.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "6b908bf125d9c54d9049fc1f9d59e1eabe102f20"
+    },
+    "crates/rr_core/src/route.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "351eaaac5a120aa9cd0a9667a1c6d5efd7f3fbc5"
+    },
+    "crates/rr_core/src/steering.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "08baabd9e94107ad4071b3a689f7602a93c9c340"
+    },
+    "crates/rr_core/src/streets.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1e072df49d499f1cd06ca4739621876688a575de"
+    },
+    "crates/rr_core/src/surface.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "87f91ead794282344e21a748d69e26c52afd60bb"
+    },
+    "crates/rr_core/src/traffic.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1965ad3536053936cb73694eb849d844554db3d2"
+    },
+    "crates/rr_core/src/traffic_avoidance.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e2ab55e611391511107151a5d3f5fd7afe6e545c"
+    },
+    "crates/rr_core/src/velocity_muscles.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "9a4d8bacad0a4d0dd9905ce9f9eec01847d001c6"
+    },
+    "crates/rr_core/src/weapons.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c6600b6b7ce92481f634405227e4ab11d058f0ff"
+    },
+    "crates/rr_core/src/wildlife.rs": {
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d5a63f6a56382f77fd62d06b8fb50789abadd420"
+    }
+  }
+}

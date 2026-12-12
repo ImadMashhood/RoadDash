@@ -1,0 +1,30 @@
+   Compiling rr_content v0.1.0 (/home/imad/Documents/ChatGPT/RoadRash/crates/rr_content)
+    Finished `test` profile [optimized + debuginfo] target(s) in 12.96s
+     Running unittests src/lib.rs (target/debug/deps/rr_content-fa273950bfe7c3ae)
+
+running 7 tests
+test furnishing_audit::tests::added_only_repair_preserves_originals_models_order_sizes_and_headings ... ok
+test furnishing_audit::tests::full_triangle_floor_detects_interior_raised_ridge ... ok
+test furnishing_audit::tests::center_inside_does_not_make_overhanging_base_supported ... ok
+test furnishing_audit::tests::building_overlap_distinguished_from_prop_pair_clearance ... ok
+test furnishing_audit::tests::invalid_input_is_error_instead_of_clear_or_relocated ... ok
+test furnishing_audit::tests::duplicated_floor_does_not_hide_interior_hole_from_full_base ... ok
+test furnishing_audit::tests::measured_factory_overhangs_fail_before_and_full_base_coverage_passes_after ... FAILED
+
+failures:
+
+---- furnishing_audit::tests::measured_factory_overhangs_fail_before_and_full_base_coverage_passes_after stdout ----
+
+thread 'furnishing_audit::tests::measured_factory_overhangs_fail_before_and_full_base_coverage_passes_after' (2929859) panicked at crates/rr_content/src/furnishing_audit.rs:273:13:
+assertion `left == right` failed: proposed authoring coverage "hills-city-curb-20"
+  left: 1.249000902703301e-16
+ right: 0.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    furnishing_audit::tests::measured_factory_overhangs_fail_before_and_full_base_coverage_passes_after
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p rr_content --lib`

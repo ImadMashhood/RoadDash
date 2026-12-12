@@ -1,0 +1,131 @@
+{
+  "requirement": "RFU-HILLS-06",
+  "mode": "fixed-opening-v2",
+  "scope": "fixed-camera opening cohort observation; NOT player-arrival replay",
+  "native_invoked": true,
+  "status": "data_validated_pending_pixel_review",
+  "data_integrity_passed": true,
+  "row_closed": false,
+  "pixel_review_status": "pending root view_image review",
+  "runner_PID": 3254015,
+  "received_signals": [],
+  "native_timeout_seconds": 600,
+  "cleanup_maximum_additional_seconds": 30,
+  "frames": 4200,
+  "observer_maximum_racing_ticks": 3600,
+  "retry_policy": "none",
+  "control_scope": "HOLD_W sets existing VehicleIntent buffer.held; no OS keyboard edges or teleports",
+  "performance_claim": false,
+  "errors": [],
+  "source_root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139",
+  "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/road-dash",
+  "frozen_receipt": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/docs/testing/epic01-completion/completion-corrections-fixed-opening-local-binary.json",
+    "bytes": 1925,
+    "sha256": "116e544b32e7a2aa8ef597123f2f41028cd15c5875649227c6051d74d5828ff7"
+  },
+  "helpers": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/run_arrival_v2.py": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/run_arrival_v2.py",
+      "bytes": 10078,
+      "sha256": "ea7792b5926776af29cc8824c5145d699a3cea39806d88b52ed35db23ff5f9a1"
+    },
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/owned_process.py": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/owned_process.py",
+      "bytes": 3951,
+      "sha256": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e"
+    },
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/fences.py": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/fences.py",
+      "bytes": 1772,
+      "sha256": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131"
+    },
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_player_arrival_v1.py": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_player_arrival_v1.py",
+      "bytes": 16924,
+      "sha256": "2217b7b77823f146b88f935ea94e95e026cdbf4edd316482a62a8c64aea00399"
+    },
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_fixed_opening_v2.py": {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_fixed_opening_v2.py",
+      "bytes": 19716,
+      "sha256": "9dba35cf621dda3130a0c5bdf5964de575b66f09c900e30fe66f085b4192911c"
+    }
+  },
+  "before": {
+    "source_manifest_sha256": "1c55c1395b195d4621b7f68d53c3357201ac1464a67b0427b836027e1b10596d",
+    "source_file_count": 1206,
+    "binary_sha256": "1312078bdc8f151e78525694fcb255002f227a92405ad6dd96f509f1d9ef5e73",
+    "assets_sha256": "2a980ef3317235e407cb1abbb6cc9e74eb321b3e942542022d8c9811a2897ac4",
+    "receipt_sha256": "116e544b32e7a2aa8ef597123f2f41028cd15c5875649227c6051d74d5828ff7",
+    "helpers": {
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/run_arrival_v2.py": "ea7792b5926776af29cc8824c5145d699a3cea39806d88b52ed35db23ff5f9a1",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_player_arrival_v1.py": "2217b7b77823f146b88f935ea94e95e026cdbf4edd316482a62a8c64aea00399",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_fixed_opening_v2.py": "9dba35cf621dda3130a0c5bdf5964de575b66f09c900e30fe66f085b4192911c"
+    }
+  },
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/road-dash",
+    "--racer-ai-survey"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55",
+  "environment_overrides": {
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_FIXED_EXECUTOR": "single",
+    "ROADDASH_AI_SURVEY_ROUTE": "0",
+    "ROADDASH_AI_SURVEY_HOLD_W": "1",
+    "ROADDASH_AI_SURVEY_FRAMES": "4200",
+    "ROADDASH_TRAFFIC_ARRIVAL_OBSERVE": "1",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_TRAFFIC_ARRIVAL_OUT": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/traffic-arrival.jsonl",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/performance",
+    "ROADDASH_TRAFFIC_ARRIVAL_MODE": "fixed-opening-v2"
+  },
+  "timed_out": false,
+  "pid": 3255054,
+  "owned_PGID": 3255054,
+  "owned_process_start_tick": 59310098,
+  "native_exit_code": 0,
+  "cleanup": {
+    "reason": "normal finalization",
+    "actions": [],
+    "native_exit_code": 0,
+    "live_owned_group_after": false
+  },
+  "after": {
+    "source_manifest_sha256": "1c55c1395b195d4621b7f68d53c3357201ac1464a67b0427b836027e1b10596d",
+    "source_file_count": 1206,
+    "binary_sha256": "1312078bdc8f151e78525694fcb255002f227a92405ad6dd96f509f1d9ef5e73",
+    "assets_sha256": "2a980ef3317235e407cb1abbb6cc9e74eb321b3e942542022d8c9811a2897ac4",
+    "receipt_sha256": "116e544b32e7a2aa8ef597123f2f41028cd15c5875649227c6051d74d5828ff7",
+    "helpers": {
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/run_arrival_v2.py": "ea7792b5926776af29cc8824c5145d699a3cea39806d88b52ed35db23ff5f9a1",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/owned_process.py": "8078c8c1e2d3b66391f85448b2003b4f6ab4065431349b214e7e941a689dd62e",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/fences.py": "a7cb165b14e61ef2204f7d244f646dffb619c2717198486901964555d41cf131",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_player_arrival_v1.py": "2217b7b77823f146b88f935ea94e95e026cdbf4edd316482a62a8c64aea00399",
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-fixed-opening-supplement-private/validate_fixed_opening_v2.py": "9dba35cf621dda3130a0c5bdf5964de575b66f09c900e30fe66f085b4192911c"
+    }
+  },
+  "validation": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/validation.json",
+    "bytes": 37388,
+    "sha256": "ca61eb8b142f958ded82d319c86567e19590b8ac94606e2ffc76b7d8c9ca72c1"
+  },
+  "warnings": [],
+  "runtime_error_lines": [],
+  "native_log": {
+    "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-1c55c139/output/testing/epic01-completion/traffic-arrival-v2-fixed-opening-1c55/native.txt",
+    "bytes": 593,
+    "sha256": "4f082a51fed82bafce2b404724772a61166a1f25bc04dde2cad87739cb42b418"
+  },
+  "runner_received_signals": [],
+  "functional_wall_seconds": 274.14949951600283,
+  "runner_intended_exit_code": 0
+}

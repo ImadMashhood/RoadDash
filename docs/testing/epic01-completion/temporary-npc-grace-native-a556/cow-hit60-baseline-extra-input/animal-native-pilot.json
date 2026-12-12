@@ -1,0 +1,17 @@
+{
+  "schema": "roaddash-lossless-evidence-index/v1",
+  "index_only": true,
+  "raw_json_gzip": "animal-native-pilot.json.gz",
+  "uncompressed_bytes": 613037,
+  "uncompressed_sha256": "881aaecc7aac6694de2d2404794aa517de2de7bdb9e4573290c1b0aacce3db54",
+  "gzip_sha256": "36a9f8123dfbf90fd5ce9af2adc76b0fa04862f8e199b41dc5b3d824b2e53e75",
+  "summary_fields": {
+    "case": "animal-cow-hit60",
+    "verifier": "extra-real-input-cow-yield-diagnostic/v1",
+    "native_case_completed": false,
+    "foreign_rows": 29,
+    "rider_recovered": true,
+    "natural_restoration": 1257,
+    "passed": false
+  }
+}

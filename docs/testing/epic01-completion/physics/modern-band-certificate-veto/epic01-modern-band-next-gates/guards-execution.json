@@ -1,0 +1,714 @@
+{
+  "artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///tmp/rr-modern-band-guards#rr-legacy-heap-guards@0.1.0",
+    "manifest_path": "/tmp/rr-modern-band-guards/Cargo.toml",
+    "target": {
+      "kind": [
+        "bin"
+      ],
+      "crate_types": [
+        "bin"
+      ],
+      "name": "rr-legacy-heap-guards",
+      "src_path": "/tmp/rr-modern-band-guards/src/main.rs",
+      "edition": "2024",
+      "doc": true,
+      "doctest": false,
+      "test": true
+    },
+    "profile": {
+      "opt_level": "1",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [],
+    "filenames": [
+      "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards"
+    ],
+    "executable": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-common-min-target/debug/rr-legacy-heap-guards",
+    "fresh": false
+  },
+  "binary_sha256": "7d3bd76f8f17742322b3589be680cf48044f330a69d3314200815fb419ad8d94",
+  "runs": [
+    {
+      "name": "guards-original-modern",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/guards"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.36528253398137167
+    },
+    {
+      "name": "guards-original-candidate",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/guards",
+        "--certificate"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.31520927604287863
+    },
+    {
+      "name": "guards-parented-modern",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/guards",
+        "--parented-fixed"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.36489102302584797
+    },
+    {
+      "name": "guards-parented-candidate",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-modern-band-observed-frozen/guards",
+        "--parented-fixed",
+        "--certificate"
+      ],
+      "exit_code": 0,
+      "rows": 21,
+      "seconds": 0.4650689880363643
+    }
+  ],
+  "pairs": [
+    {
+      "layout": "original",
+      "rows_each": 21,
+      "failures": [],
+      "candidate_eligible_rows": 0,
+      "candidate_positive_discard_rows": 0,
+      "candidate_coverage": [
+        {
+          "case": "pair_hook_rejects_solid_and_sensor",
+          "tier": null,
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "collision_groups_reject_solid_and_sensor",
+          "tier": null,
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "adversarial_external_bullet",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "adversarial_external_bullet",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "adversarial_moving_kinematic",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "single_chassis",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "jointed_translation",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 13,
+            "unknown": 0,
+            "unsupported": 13
+          }
+        },
+        {
+          "case": "jointed_spin_corner",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 16,
+            "unknown": 0,
+            "unsupported": 16
+          }
+        },
+        {
+          "case": "jointed_dynamic_target",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 15,
+            "unknown": 0,
+            "unsupported": 15
+          }
+        },
+        {
+          "case": "sensor_cutoff",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "slow_member",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "mixed_tier",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "mixed_policy",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "single_chassis",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_translation",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_spin_corner",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_dynamic_target",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "sensor_cutoff",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "slow_member",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "mixed_tier",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "mixed_policy",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        }
+      ]
+    },
+    {
+      "layout": "parented",
+      "rows_each": 21,
+      "failures": [
+        {
+          "index": 7,
+          "reason": [
+            "StockClear regression pass_geometry"
+          ],
+          "modern": {
+            "case": "jointed_spin_corner",
+            "ccd_compatibility": "Modern",
+            "coverage": {
+              "accounted": true,
+              "certified_including_zero": 0,
+              "eligible": 0,
+              "positive_fraction_discard": 0,
+              "selected_solid_hit": 0,
+              "unknown": 0,
+              "unsupported": 0
+            },
+            "dynamic_pair_penetration_m": 0.0,
+            "energy_ratio": 1.0,
+            "finite": true,
+            "fixture_layout": "additive_parented_fixed",
+            "initial_clearance_m": 0.10000002384185791,
+            "initial_penetration_m": 0.0,
+            "pass_energy": true,
+            "pass_geometry": true,
+            "peak_penetration_m": 0.017810307443141937,
+            "sampled_sweep_penetration_m": 0.017810307443141937,
+            "sentinel_digest": 8324422056339314045,
+            "tier": "automatic"
+          },
+          "candidate": {
+            "case": "jointed_spin_corner",
+            "ccd_compatibility": "CertifiedBufferSeparation",
+            "coverage": {
+              "accounted": true,
+              "certified_including_zero": 12,
+              "eligible": 17,
+              "positive_fraction_discard": 3,
+              "selected_solid_hit": 17,
+              "unknown": 5,
+              "unsupported": 0
+            },
+            "dynamic_pair_penetration_m": 0.0,
+            "energy_ratio": 1.0,
+            "finite": true,
+            "fixture_layout": "additive_parented_fixed",
+            "initial_clearance_m": 0.10000002384185791,
+            "initial_penetration_m": 0.0,
+            "pass_energy": true,
+            "pass_geometry": false,
+            "peak_penetration_m": 0.017810307443141937,
+            "sampled_sweep_penetration_m": 0.32258009910583496,
+            "sentinel_digest": 8324422056339314045,
+            "tier": "automatic"
+          }
+        }
+      ],
+      "candidate_eligible_rows": 5,
+      "candidate_positive_discard_rows": 1,
+      "candidate_coverage": [
+        {
+          "case": "pair_hook_rejects_solid_and_sensor",
+          "tier": null,
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "collision_groups_reject_solid_and_sensor",
+          "tier": null,
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "adversarial_external_bullet",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "adversarial_external_bullet",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "adversarial_moving_kinematic",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "single_chassis",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 1,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 1,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_translation",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 7,
+            "eligible": 13,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 13,
+            "unknown": 6,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_spin_corner",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 12,
+            "eligible": 17,
+            "positive_fraction_discard": 3,
+            "selected_solid_hit": 17,
+            "unknown": 5,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_dynamic_target",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 6,
+            "eligible": 15,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 15,
+            "unknown": 9,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "sensor_cutoff",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 1,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 1,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "slow_member",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "mixed_tier",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "mixed_policy",
+          "tier": "automatic",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "single_chassis",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_translation",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_spin_corner",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "jointed_dynamic_target",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "sensor_cutoff",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "slow_member",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        },
+        {
+          "case": "mixed_tier",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 1,
+            "unknown": 0,
+            "unsupported": 1
+          }
+        },
+        {
+          "case": "mixed_policy",
+          "tier": "bullet",
+          "coverage": {
+            "accounted": true,
+            "certified_including_zero": 0,
+            "eligible": 0,
+            "positive_fraction_discard": 0,
+            "selected_solid_hit": 0,
+            "unknown": 0,
+            "unsupported": 0
+          }
+        }
+      ]
+    }
+  ],
+  "status": "STOP_GENUINE_SAFETY_FAILURE",
+  "rows_total": 84
+}

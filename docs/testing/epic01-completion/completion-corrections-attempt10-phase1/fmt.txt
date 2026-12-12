@@ -1,0 +1,34 @@
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/world_gen/hills/mounted.rs:772:
+         let placed = pose_with_support(&track, 9, elapsed, &support).unwrap();
+         assert_eq!(placed.translation.x, base.translation.x);
+         assert_eq!(placed.translation.z, base.translation.z);
+-        assert_eq!(placed.rotation, base.rotation, "support must not change yaw");
++        assert_eq!(
++            placed.rotation, base.rotation,
++            "support must not change yaw"
++        );
+         // This is the exact conversion in the installed adapter's
+         // KinematicPositionBased sync, not a fresh quaternion normalization.
+         let target = GlobalTransform::from(placed).compute_transform();
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/world_gen/hills/mounted.rs:787:
+             "the requested actual four-foot graph must remain clear"
+         );
+         assert!(
+-            support.rendered_foot_deficit(9, elapsed, written_back).unwrap() <= 0.,
++            support
++                .rendered_foot_deficit(9, elapsed, written_back)
++                .unwrap()
++                <= 0.,
+             "the actual adapter-projected four-foot graph penetrates terrain"
+         );
+     }
+Diff in /home/imad/Documents/ChatGPT/RoadRash/src/world_gen/hills/mounted_support.rs:431:
+                 translation: base.translation.with_y(height),
+                 ..base
+             };
+-            let mut deficit = self.rendered_foot_deficit_recorded(actor, elapsed, evaluated, stats)?;
++            let mut deficit =
++                self.rendered_foot_deficit_recorded(actor, elapsed, evaluated, stats)?;
+             if backend_rotation != base.rotation {
+                 let backend_pose = Transform {
+                     rotation: backend_rotation,

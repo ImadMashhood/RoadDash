@@ -1,0 +1,53 @@
+{
+  "case": 3,
+  "binary_sha256": "392224e63534b8e9e31e72e35f67231989c73b3b5e2291200f97bf1f6d7c34d6",
+  "git_head": "b1aa4f6dbec77ac402d0ab904a351a24ea9abda4",
+  "returncode": 101,
+  "wall_seconds": 54.1328905710252,
+  "passed": false,
+  "runtime_errors": [
+    "thread 'Compute Task Pool (4)' (2084728) panicked at src/verification.rs:1137:5:"
+  ],
+  "terminal_failure": true,
+  "remount_lines": [
+    "Native remount 1: pickup error 0.0000 m"
+  ],
+  "last_player": {
+    "brake": false,
+    "combat_decision": "Race",
+    "combat_target": null,
+    "effective_brake": 0.0,
+    "effective_throttle": 0.0,
+    "escape_active": false,
+    "escape_reverse": false,
+    "finished": null,
+    "id": 0,
+    "lane_m": 0.1683839112520218,
+    "plan_avoiding": null,
+    "plan_lane_m": null,
+    "plan_speed_mps": null,
+    "progress_m": 6324.22802734375,
+    "recovery_stage": "Falling",
+    "route": 0,
+    "speed_mps": 0.0,
+    "static_guard_until_s": 0.0,
+    "throttle": false,
+    "wasted": "RecoveryBlocked"
+  },
+  "last_race_elapsed": 16.416587829589844,
+  "last_sim_elapsed": 100.71666666666667,
+  "raw_folder": "output/testing/epic01-completion/renderfix-valley-capture-3",
+  "capture_policy": "Only ROADDASH_CAPTURE_STANDUP_FAILURE=1; no immediate standup trace flag; original 6000-frame bound, no forced rescue/placement change",
+  "overrides": {
+    "ROADDASH_TRACK": "valley",
+    "ROADDASH_QUALITY": "low",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-valley-capture-3/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-valley-capture-3/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-completion/renderfix-valley-capture-3/performance"
+  },
+  "performance_claim": false
+}

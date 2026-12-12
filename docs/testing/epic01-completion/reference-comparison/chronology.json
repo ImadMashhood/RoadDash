@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "commit": "bd6712cd45f7841fcf6f9153de6cdbe51ff41088",
+      "author_date": "2026-10-30T20:47:34-05:00",
+      "commit_date": "2026-10-30T20:47:34-05:00",
+      "subject": "fix: restore input-only lean and progressive responsive steering",
+      "scope": "steering notes + steering correction; same commit"
+    },
+    {
+      "commit": "bd7dac58a5eb97200806a9d196bc60a80f473ae9",
+      "author_date": "2026-11-01T08:19:43-06:00",
+      "commit_date": "2026-11-01T08:19:43-06:00",
+      "subject": "feat(physics): add isolated original crash calculation comparison",
+      "scope": "opt-in original-crash notes/model/receipts; same commit"
+    },
+    {
+      "commit": "3510cb3ce797ce098facf2455d73d88dfa073998",
+      "author_date": "2026-11-07T03:43:00-06:00",
+      "commit_date": "2026-11-07T03:43:00-06:00",
+      "subject": "feat(crash): compare bounded velocity muscles and support reaction guide",
+      "scope": "local velocity-muscle comparison prototype"
+    },
+    {
+      "commit": "00ffbb890ac876ba2e13b55d3917e0a03b70f653",
+      "author_date": "2026-11-07T23:50:03-06:00",
+      "commit_date": "2026-11-07T23:50:03-06:00",
+      "subject": "feat: integrate reviewed Metropolis gameplay and parallel physics",
+      "scope": "published reviewed integration and crash-research notes"
+    },
+    {
+      "commit": "05e0d5633072895be6e7c1578e79840e6dbba064",
+      "author_date": "2026-11-08T01:14:25-06:00",
+      "commit_date": "2026-11-08T01:14:25-06:00",
+      "subject": "fix(crash): interrupt combat stagger on solid contact and measure trajectories",
+      "scope": "later measured-contact/stagger-interruption correction"
+    }
+  ],
+  "limits": [
+    "Git records first publication/commit of supplied paths, not when unpublished reading occurred.",
+    "Steering/crash comparison notes co-committed with code do NOT prove research or ADR preceded implementation.",
+    "Crash-research notes first publish00ff Nov7 23:50, after some local Nov7 03:xx prototypes; earlier research-only preparation cannot be independently dated from this history.",
+    "That published investigation precedes05e Nov8 01:14 bounded stagger interruption.",
+    "No chronology is repaired or backdated by this new documentation."
+  ]
+}

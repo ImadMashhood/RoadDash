@@ -1,0 +1,122 @@
+{
+  "status": "PREPARED_ONLY_NO_NATIVE_NO_NEW_BUILD",
+  "profiles": {
+    "old3732": {
+      "exact_source_manifest_sha256": "83713bbf72c64e6c46710d0430d5aa01145ef28a47b393b02a018f54d26e1554",
+      "runtime_profile_root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/old3732",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/old3732/road-dash",
+      "binary_sha256": "34d7490420a1e9d8d902de0608e30915af926aeab78223f49e3136ed12a46970",
+      "build_execution_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/007-old3732-release/execution.json",
+      "physics_and_native_qualification": "UNRUN",
+      "performance_claim": false
+    },
+    "G": {
+      "exact_source_manifest_sha256": "2560e9138e41a44bd4beda7133e75524f4accd3429c14cb66073ecc3484e9218",
+      "runtime_profile_root": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/new9a-stage-g-main-policy",
+      "binary": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/frozen/new9a-stage-g-main-policy/road-dash",
+      "binary_sha256": "785d81fab2a3404d735c3dcc1f24e6a568c042dbc9705ebbdd30a2fd61ab4748",
+      "build_execution_receipt": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-engine03-cpu-qualification/checks/029-new9a-stage-g-main-policy-release-continuation/execution.json",
+      "physics_and_native_qualification": "UNRUN",
+      "performance_claim": false
+    }
+  },
+  "base_refs": {
+    "old3732": "3732f179c6885e848960d3a5424e08a34ad27650",
+    "G": "9a6618ebdd414f4471daf14fd938f9c892ab8e11"
+  },
+  "actual_collector_byte_equal": true,
+  "collector_sha256": "e01f0c052eb7c9c372fea6830d9a85aaba214ba700153a2028d828cb0d8099a8",
+  "prepared_tools_sha256": {
+    "engine_pair_probe.rs": "e01f0c052eb7c9c372fea6830d9a85aaba214ba700153a2028d828cb0d8099a8",
+    "prepare_overlays.py": "c4f7777529e1752e68239a642270fac2ef0b14cccf1e2ff296f23618ff5656ef",
+    "validate_receipts.py": "518184cdddab706bc887842f412f5b44afeb377a3e137072b14d7c9e86f0099a",
+    "run_pair.py": "8ba9d520a1e9748c09ed77ed994ef379f3c5f9f4f59794e82bc300e8f6231f4f",
+    "seal_profile.py": "b5c5cc637731eba269ef4199379462f87e9665a136a68555c0b9c59f75101491"
+  },
+  "explicit_preferences_sha256": "b26f7ac12e2ac402e425672d3054537601c0b84a800e4962e89114cdad7e6467",
+  "preference_source_pins": {
+    "src/settings.rs": "50c9d1064f0b2abce7fcc6db25a34e9edcf80e28a38fadffa24135f53148760d",
+    "crates/rr_core/src/comfort.rs": "0ecd202cc4b7b0c23fe6330adac1ed400fde14aadc29320efbb7d96237086161",
+    "content/input.json": "004cd6127919311ffbb638145f692ccbfa315974d6eb7fb686fad8d3da5711c7"
+  },
+  "compiler": "rustc1.97.1 as actual build receipts",
+  "flags": "RUSTFLAGS=-C target-cpu=x86-64; release; jobs1; incremental0",
+  "actual_adapter_and_timestamps": "UNOBSERVED for this historical pair; must come from actual native receipts",
+  "preflight_schedule": [
+    [
+      "old3732",
+      "hills"
+    ],
+    [
+      "G",
+      "hills"
+    ],
+    [
+      "G",
+      "metro"
+    ],
+    [
+      "old3732",
+      "metro"
+    ]
+  ],
+  "preflight_bound_seconds_per_case": 600,
+  "quiet_repeated_schedule": [
+    [
+      [
+        "old3732",
+        "hills"
+      ],
+      [
+        "G",
+        "hills"
+      ],
+      [
+        "G",
+        "metro"
+      ],
+      [
+        "old3732",
+        "metro"
+      ]
+    ],
+    [
+      [
+        "G",
+        "hills"
+      ],
+      [
+        "old3732",
+        "hills"
+      ],
+      [
+        "old3732",
+        "metro"
+      ],
+      [
+        "G",
+        "metro"
+      ]
+    ],
+    [
+      [
+        "old3732",
+        "hills"
+      ],
+      [
+        "G",
+        "hills"
+      ],
+      [
+        "G",
+        "metro"
+      ],
+      [
+        "old3732",
+        "metro"
+      ]
+    ]
+  ],
+  "engine03_complete": false,
+  "runtime_source_modified": false
+}

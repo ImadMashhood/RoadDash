@@ -1,0 +1,55 @@
+{
+  "case": "animal-cow-hit60",
+  "baseline": true,
+  "passed": false,
+  "legal_yield_study": true,
+  "coverage": "one extra-real-input Cow-hit diagnostic, outside original E-only16-case protocol",
+  "extra_input_outcome": true,
+  "failures": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_contact_outcome",
+    "runtime errors or foreign interference"
+  ],
+  "decoded_images": [
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-baseline-legal-input/captures/00-pre-contact.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "0f8c8694199656c304326d1f0176f36cdaedf231979d8ab1641609b340bdd1ec"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-baseline-legal-input/captures/01-separated-physical-bodies.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "200c979b8c48f61d896204200c9c747caead14b29b791738b36adc85912f6568"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-baseline-legal-input/captures/02-rider-recovered.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "0e9dd81969d4b786af2667b6ffd274b1bda08b28c891876d056e0bea87f54feb"
+    },
+    {
+      "path": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-source-a55678db/output/testing/epic01-animal-temporary-grace-cow-hit60-baseline-legal-input/captures/03-natural-animal-restoration.png",
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7977e9cc24a25d570a7bb7d3acf813e3b06da90316638dc4a43a0531f82f3b0f"
+    }
+  ],
+  "full_matrix_claim": false,
+  "contact_outcome": false,
+  "near_pass_outcome": false,
+  "mode": "hit",
+  "speed_kmh": 60,
+  "cleanup_outcome": true,
+  "recovery_outcome": true
+}

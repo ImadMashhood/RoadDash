@@ -1,0 +1,11 @@
+--- candidate07/game
++++ candidate08/game
+@@ -197,7 +197,7 @@
+     pub finished: Option<f32>,
+     pub finished_on_foot: bool,
+     pub(crate) podium_finish: bool,
+-    pub(super) assisted_query_anchor: Option<driving::AssistedQueryAnchor>,
++    assisted_query_anchor: Option<driving::AssistedQueryAnchor>,
+     pub hop_height: f32,
+     pub hop_velocity: f32,
+     pub impact_cooldown: f32,

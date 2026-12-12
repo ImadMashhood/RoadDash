@@ -1,0 +1,46 @@
+--- C8/vehicle_tests
++++ C8-observer/vehicle_tests
+@@ -612,6 +612,10 @@
+     ] {
+         for body in [BodyKind::Ragdoll, BodyKind::Wreck] {
+             let label = format!("{adapter:?} wreck={}", body == BodyKind::Wreck);
++            eprintln!(
++                "SURF08_SOFT_CASE_BEGIN {}",
++                serde_json::json!({"adapter":format!("{adapter:?}"),"wreck":body==BodyKind::Wreck})
++            );
+             let mut app = app(1, 60);
+             app.insert_resource(adapter);
+             app.world_mut()
+@@ -653,6 +657,12 @@
+                     ))
+                     .id()
+             };
++            eprintln!(
++                "SURF08_SOFT_ACTOR {}",
++                serde_json::json!({"adapter":format!("{adapter:?}"),
++                "wreck":body==BodyKind::Wreck,"owner":owner.to_bits(),"target":actor.to_bits(),
++                "original_position":position.to_array(),"forward":forward.to_array()})
++            );
+             let mut hopped = false;
+             let mut peak = position.y;
+             for _ in 0..24 {
+@@ -687,6 +697,19 @@
+             assert!(
+                 (displaced - point).dot(forward) > 0.1,
+                 "{label} target did not move"
++            );
++            let rider = app.world().get::<Rider>(owner).unwrap();
++            eprintln!(
++                "SURF08_SOFT_CASE_PASS {}",
++                serde_json::json!({
++                    "adapter":format!("{adapter:?}"),"wreck":body==BodyKind::Wreck,
++                    "owner":owner.to_bits(),"target":actor.to_bits(),"hopped":hopped,
++                    "peak_delta":peak-position.y,"past_target":(after-point).dot(forward),
++                    "target_displacement":(displaced-point).dot(forward),
++                    "health":rider.health,"scalar_speed":rider.speed,
++                    "motion":rider.motion_velocity.to_array(),
++                    "recovery":format!("{:?}",app.world().get::<Recovery>(owner).unwrap().stage),
++                })
+             );
+         }
+     }

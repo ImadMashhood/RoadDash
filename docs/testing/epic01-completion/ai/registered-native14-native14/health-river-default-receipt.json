@@ -1,0 +1,98 @@
+{
+  "preparation_contract_passed": true,
+  "preparation_validation_failures": [],
+  "preparation_revision": 3,
+  "preparation_query_warmup": {
+    "active_physics_contexts": 1,
+    "completed_countdown": 2.9833333492279053,
+    "completed_fixed_elapsed": 2.200000044,
+    "completed_race_elapsed": 0.0,
+    "completed_sim_tick": 132,
+    "countdown_start_requests": 1,
+    "error": null,
+    "initial_countdown": 3.0,
+    "initial_race_elapsed": 0.0,
+    "ready": true,
+    "render_polls": 2,
+    "requested_fixed_elapsed": 2.183333377,
+    "requested_sim_tick": 131
+  },
+  "preparation_actor_isolation": null,
+  "case": "health-river",
+  "rig": "default",
+  "key": "health-river-default",
+  "command": [
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/road-dash",
+    "--smoke-test"
+  ],
+  "source_commit": "1f80ac00b5fbc29a6581a77d725e28ac62a2b4c5",
+  "source_manifest_sha256_before": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "source_manifest_sha256_after": "247f6f327838860290efd09d99aef1fa27055bd3297708587633944c37af7049",
+  "binary_sha256_before": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "binary_sha256_after": "e50410304784ca4e60079c6bb53e668ef54ef14430bc952f395931cdfe7daf40",
+  "raw_folder": "output/testing/epic01-completion/epic01-registered-native14-health-river-default",
+  "native_exit_code": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "wrapper_interrupt_signal": null,
+  "launch_or_wait_error": null,
+  "process_group_cleanup": [],
+  "wall_seconds": 21.828206738922745,
+  "native_log_sha256": "ab22e2ead9a206dfe9a413bcc136523df69f20046a2f20143c4850b977d3b830",
+  "runtime_errors": [],
+  "actual_high_quality_verified": true,
+  "raw_report_sha256": "064749052a4ae689e21c2d6d4fd15b2589d5b6bea1f5b67348408b3884a6d15d",
+  "module_passed": true,
+  "semantic_failures": [],
+  "passed": true,
+  "images": [
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-river-default/race-health-initial.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1136533,
+      "sha256": "0949318aa34e3f5e2a03ba0f9154f4c732cb3646a503f547f7535b36c655a197"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-river-default/race-health-wasted.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1265125,
+      "sha256": "3a639eb8ee012e2a5a3f7b51bfb73a2868566fdb14788a96010ee42f8976eea8"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-river-default/race-health-results.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1392621,
+      "sha256": "ea783c04708632935aeee5ed8d96b19efefa5875c13e43fd92f8db95274e4285"
+    },
+    {
+      "file": "output/testing/epic01-completion/epic01-registered-native14-health-river-default/race-health-retry.png",
+      "decoded": true,
+      "width": 1440,
+      "height": 900,
+      "bytes": 1499514,
+      "sha256": "42deabe43355e8a4464625f2ee6e2495d3d9b39c8d195ddf8219f7be69bb5057"
+    }
+  ],
+  "inherited_roaddash_overrides": "all removed before explicit settings",
+  "overrides": {
+    "ROADDASH_NATIVE_ACCEPTANCE": "health-river",
+    "ROADDASH_TRACK": "hills",
+    "ROADDASH_VEHICLE": "dynamic",
+    "ROADDASH_RACE_SEED": "25",
+    "ROADDASH_QUALITY": "high",
+    "ROADDASH_DHT": "0",
+    "ROADDASH_UPNP": "0",
+    "ROADDASH_CAPTURE_STANDUP_FAILURE": "1",
+    "ROADDASH_SAVE_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-river-default/save",
+    "ROADDASH_SETTINGS": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-river-default/settings.json",
+    "ROADDASH_LOG_DIR": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-native-1f80ac00/output/testing/epic01-completion/epic01-registered-native14-health-river-default/performance"
+  },
+  "captured_utc": "2026-12-03T22:39:56.832721+00:00",
+  "performance_claim": false
+}

@@ -1,0 +1,8 @@
+
+running 1 test
+AI field straight_control=true impacted_riders=4 minimum_pair_distance=0.03106368
+AI field straight_control=false impacted_riders=0 minimum_pair_distance=5.398724
+test game::tests::predictive_ai_field_queues_without_car_or_rear_end_impacts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 635 filtered out; finished in 2.41s
+

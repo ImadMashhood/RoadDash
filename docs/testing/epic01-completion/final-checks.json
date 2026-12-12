@@ -1,0 +1,204 @@
+[
+  {
+    "name": "fmt-accepted",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.646
+  },
+  {
+    "name": "clippy-default-accepted",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 29.732
+  },
+  {
+    "name": "clippy-offline-accepted",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 27.33
+  },
+  {
+    "name": "check-offline-debug-accepted",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,devtools,debug_physics,parallel_physics"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 24.017
+  },
+  {
+    "name": "check-netplay-serial-accepted",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--features",
+      "offline,netplay"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 25.944
+  },
+  {
+    "name": "check-default-debug-accepted",
+    "command": [
+      "cargo",
+      "check",
+      "--workspace",
+      "--locked",
+      "--all-targets",
+      "--features",
+      "debug_physics"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 25.54
+  },
+  {
+    "name": "workspace-tests-accepted",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked"
+    ],
+    "exit_code": 101,
+    "duration_seconds": 207.856,
+    "failed_tests": [
+      "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded"
+    ],
+    "impact_measurements": {
+      "static_wall": {
+        "max_anchor_error_m": 0.009747991,
+        "max_limit_excess_rad": 0.052673936,
+        "sleeping_bodies": 16.0,
+        "peak_mechanical_energy_j": 13837.743990846593,
+        "initial_mechanical_energy_j": 13837.743990846593
+      },
+      "ejection_high": {
+        "max_anchor_error_m": 0.16175804,
+        "max_limit_excess_rad": 0.031487882,
+        "sleeping_bodies": 16.0,
+        "peak_mechanical_energy_j": 199372.74525470354,
+        "initial_mechanical_energy_j": 199372.74525470354
+      }
+    },
+    "known_open_regression_only": true
+  },
+  {
+    "name": "domain-tests-accepted",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "rr_core",
+      "-p",
+      "rr_content"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 1.177
+  },
+  {
+    "name": "workspace-offline-tests-accepted",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--locked",
+      "--no-default-features",
+      "--features",
+      "offline"
+    ],
+    "exit_code": 101,
+    "duration_seconds": 272.024,
+    "failed_tests": [
+      "biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded"
+    ],
+    "impact_measurements": {
+      "static_wall": {
+        "max_anchor_error_m": 0.009747991,
+        "max_limit_excess_rad": 0.052673936,
+        "sleeping_bodies": 16.0,
+        "peak_mechanical_energy_j": 13837.743990846593,
+        "initial_mechanical_energy_j": 13837.743990846593
+      },
+      "ejection_high": {
+        "max_anchor_error_m": 0.16175804,
+        "max_limit_excess_rad": 0.031487882,
+        "sleeping_bodies": 16.0,
+        "peak_mechanical_energy_j": 199372.74525470354,
+        "initial_mechanical_energy_j": 199372.74525470354
+      }
+    },
+    "known_open_regression_only": true
+  },
+  {
+    "name": "simulated-soak-accepted",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "ten_minute_aggressive",
+      "--",
+      "--ignored",
+      "--nocapture"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 48.479
+  },
+  {
+    "name": "build-accepted",
+    "command": [
+      "cargo",
+      "build",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 24.192
+  },
+  {
+    "name": "release-build-accepted",
+    "command": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 106.012
+  }
+]

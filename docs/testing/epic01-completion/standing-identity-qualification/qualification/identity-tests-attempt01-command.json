@@ -1,0 +1,20 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "standing_identity_tests",
+    "-j",
+    "4",
+    "--",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-mounted-identity-skin-private/qualification/source",
+  "target": "/home/imad/Documents/ChatGPT/RoadRash/target",
+  "start": 1796390993.618059,
+  "command_sha256": "835f107ee85e3c1488932dd307c070251aaae7156adf018ff8efecdcd60454cb",
+  "exit_code": 0,
+  "end": 1796391182.259961
+}

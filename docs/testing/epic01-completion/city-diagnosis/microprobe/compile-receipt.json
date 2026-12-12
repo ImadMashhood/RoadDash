@@ -1,0 +1,35 @@
+{
+  "status": "compiled",
+  "exit_code": 0,
+  "argv": [
+    "rustc",
+    "--edition=2024",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-frozen-replay/probe.rs",
+    "--crate-name",
+    "city_frozen_probe",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "opt-level=0",
+    "-L",
+    "dependency=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps",
+    "--extern",
+    "parry3d=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libparry3d-9dc9d31e23d3f46a.rlib",
+    "--extern",
+    "serde_json=/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-1973eaaf41945c98.rlib",
+    "-o",
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-frozen-replay/probe"
+  ],
+  "compiler": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+  "files": {
+    "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-city-frozen-replay/probe.rs": "e61580b60e76425eeeb7f721421dbc57f014e5f3e40f5681263c12b011a4cfe6",
+    "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libparry3d-9dc9d31e23d3f46a.rlib": "b3bd20f42b1e31983362dc5dc946e5a83778ff8609bb2d27136b8d9ec1541e8b",
+    "/home/imad/Documents/ChatGPT/RoadRash/target/debug/deps/libserde_json-1973eaaf41945c98.rlib": "3b296018fefac3b653e39ea203e961e5ec699ab62abe923b242a001fcc15b18b",
+    "Cargo.lock": "991d180fef64591e9be573385cdc42a181b42aee074eb21b72d0634adb048ff6",
+    "vendor/parry3d-0.31.1/src/query/default_query_dispatcher.rs": "b7608f6a294ddb0b1478773512579017c00a5f5c4a551bccb28de3dd2e8e3e8d"
+  },
+  "input_geometry": {
+    "terminal-tick1159-geometry.json": "fdf13a4e11e28b0c7c7aa215d6625eabf54e140c67c9bf024a6da3dd4f9afa65",
+    "last-rejected-untimestamped-geometry.json": "74969fcb46df6096a12471b0f77bbbffeecf220dcc4644f044ff59e8732e1b31"
+  }
+}

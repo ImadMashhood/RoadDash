@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--lib",
+    "--no-run",
+    "--message-format=json-render-diagnostics"
+  ],
+  "cwd": "/home/imad/Documents/ChatGPT/RoadRash/output/testing/epic01-surf03-stageA-private/source",
+  "environment_override": {
+    "CARGO_TARGET_DIR": "/home/imad/Documents/ChatGPT/RoadRash/target"
+  },
+  "started": 1796396076.429997,
+  "status": "COMPILE_FAILED",
+  "preparation_sha256": "86f1f256b9d3ddef6a6309c5a02c0a7b93446b00ada6769df7117d7626a67c67",
+  "pid": 3380806,
+  "exit_code": 101,
+  "seconds": 24.832467475091107,
+  "log_sha256": "5c9f1beae5b855f13f21f92ab576ac895c053b10cf1af5d82b1e07edc9597336"
+}

@@ -1,0 +1,22 @@
+{
+  "crates/rr_core/src/escape.rs": {
+    "existing_asset_rows": [
+      "original-escape-routing"
+    ],
+    "observed_main_hash_at_curation": "39875cee1d5a2bc51ae0d069d604e73ed989973a4053fbc28bd9137c08f55b8a",
+    "expected_clean_c801_new_file_hash": "617ffdde21e42cca4e45dc2bee3a2f98cc6d424aa7b32de91840666b581c41e7",
+    "action": "Refresh original-escape-routing from final integrated bytes after fmt"
+  },
+  "src/game.rs": {
+    "existing_asset_rows": [],
+    "observed_main_hash_at_curation": "c4a2f148716e6aec5ee2675ba6442330cded97ac4ab965f2c320dfb46d7e248a",
+    "expected_clean_c801_new_file_hash": null,
+    "action": "No existing exact-path row. Root should record integrated hash; optional new original MIT source row must be explicit, not an invented existing registration."
+  },
+  "src/game/endpoint_retry_backend_tests.rs": {
+    "existing_asset_rows": [],
+    "observed_main_hash_at_curation": null,
+    "expected_clean_c801_new_file_hash": "33edd50c0eefba0839348d03f0586405e06322a048ea85abd8835973f32c88a8",
+    "action": "No existing exact-path row. Root should record integrated hash; optional new original MIT source row must be explicit, not an invented existing registration."
+  }
+}

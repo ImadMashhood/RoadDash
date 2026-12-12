@@ -1,0 +1,12 @@
+
+running 7 tests
+test captured_full_road_compound_clear ... ok
+test captured_mesh_winding_small_angles_and_world_rebase ... ok
+test captured_road_initial_overlap_is_retained ... ok
+test captured_road_true_descent_is_retained ... ok
+test closest_points_face_edge_vertex_margin_and_symmetry ... ok
+test rotating_corner_crossing_is_retained ... ok
+test thin_triangle_clear_and_true_contact_both_orders ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

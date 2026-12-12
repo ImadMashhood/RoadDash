@@ -1,0 +1,47 @@
+2026-12-04T13:19:11.5020578Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-04T13:19:17.3619418Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok
+2026-12-04T13:21:08.7542329Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok
+2026-12-04T13:21:10.0723756Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok
+2026-12-04T13:21:11.5486395Z test online::transport::discovery::tests::isolated_dht_can_announce_and_discover_game_namespace ... ok
+2026-12-04T13:25:01.0792203Z test result: ok. 804 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 353.32s
+2026-12-04T13:25:01.2503514Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.2958442Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.3430479Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.3626547Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.3804486Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.4245276Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:01.8686220Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+2026-12-04T13:25:01.9770587Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+2026-12-04T13:25:04.4491925Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:04.8098065Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:05.0128088Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:51.1619961Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+2026-12-04T13:25:51.2696503Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+2026-12-04T13:25:51.6413674Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:25:51.8345768Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:27:16.7788073Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 807 filtered out; finished in 66.04s
+2026-12-04T13:27:16.7915717Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+2026-12-04T13:27:16.7993684Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:27:16.8074813Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:27:16.8166354Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:27:16.8251799Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:27:16.8329711Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:41:04.9039358Z test biomechanics::tests::player_bracing_is_supported_bounded_and_released_without_changing_limits ... ok
+2026-12-04T13:41:08.9813181Z test biomechanics::tests::wall_impact_and_high_speed_ejection_remain_bounded ... ok
+2026-12-04T13:42:55.9059431Z test models::tests::authored_skin_does_not_change_any_ragdoll_body_joint_or_180_tick_trajectory ... ok
+2026-12-04T13:42:57.4697935Z test models::tests::visual_replacement_preserves_full_crash_run_remount_and_cleans_up_skin ... ok
+2026-12-04T13:46:32.2689587Z test result: ok. 771 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 329.46s
+2026-12-04T13:46:32.4344685Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:32.4774184Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:32.5182046Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:32.5345829Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:32.5666464Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:32.5742233Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:33.0442132Z test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+2026-12-04T13:46:33.1582699Z test result: ok. 235 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+2026-12-04T13:46:35.6345463Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:36.0081529Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:36.2033764Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-04T13:46:43.3738840Z   "dependency_declarations": 576,
+2026-12-04T13:46:43.3739985Z   "runtime_asset_records": 298,
+2026-12-04T13:46:43.3740436Z   "reference_observations": 30,

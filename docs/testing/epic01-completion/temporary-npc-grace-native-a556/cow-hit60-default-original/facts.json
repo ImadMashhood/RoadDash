@@ -1,0 +1,260 @@
+{
+  "schema": "roaddash-a556-grace-case-facts/v1",
+  "raw_json_sha256": "11fdebbc3c6c786d954fc63cb8c827121bb884cb091f69165980ce1103eefe85",
+  "baseline": false,
+  "protocol": "original-animal-contact-matrix/v4-held-brake",
+  "original_e_only_16_case_protocol": true,
+  "native_exit_code": 1,
+  "overall_passed": false,
+  "failures_unchanged": [
+    "native exit is not zero",
+    "requested original native case incomplete",
+    "independent_contact_outcome",
+    "independent_cleanup_outcome",
+    "original_part_entities_retired",
+    "restored_root_and_child_colliders_valid",
+    "runtime errors or foreign interference",
+    "natural_restoration missing real fixed tick",
+    "four distinct expected capture stages"
+  ],
+  "typed_wait_samples": [
+    {
+      "tick": 270,
+      "race_elapsed": 2.199998617172241,
+      "stage": "Falling",
+      "npc_elapsed": 1.966665506362915,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 1.9833321571350098
+    },
+    {
+      "tick": 285,
+      "race_elapsed": 2.449998378753662,
+      "stage": "Falling",
+      "npc_elapsed": 2.216665267944336,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 2.2333319187164307
+    },
+    {
+      "tick": 300,
+      "race_elapsed": 2.699998140335083,
+      "stage": "Falling",
+      "npc_elapsed": 2.466665029525757,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 2.4833316802978516
+    },
+    {
+      "tick": 315,
+      "race_elapsed": 2.949997901916504,
+      "stage": "Falling",
+      "npc_elapsed": 2.7166647911071777,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 2.7333314418792725
+    },
+    {
+      "tick": 330,
+      "race_elapsed": 3.199997663497925,
+      "stage": "Falling",
+      "npc_elapsed": 2.9666645526885986,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 2.9833312034606934
+    },
+    {
+      "tick": 345,
+      "race_elapsed": 3.4499974250793457,
+      "stage": "Falling",
+      "npc_elapsed": 3.2166643142700195,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 3.2333309650421143
+    },
+    {
+      "tick": 360,
+      "race_elapsed": 3.6999971866607666,
+      "stage": "Falling",
+      "npc_elapsed": 3.4666640758514404,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 3.483330726623535
+    },
+    {
+      "tick": 375,
+      "race_elapsed": 3.9499969482421875,
+      "stage": "Falling",
+      "npc_elapsed": 3.7166638374328613,
+      "npc_parts": 10,
+      "deadline": 18.28333282470703,
+      "owner": 4294953688,
+      "recovery_elapsed": 3.733330488204956
+    }
+  ],
+  "native_wait_causally_required_proven": false,
+  "stage_transitions_sampled_not_exact_transition_ticks": [
+    {
+      "stage": "Riding",
+      "first_sample_tick": 139,
+      "first_sample_race_elapsed": 0.01666666753590107
+    },
+    {
+      "stage": "Falling",
+      "first_sample_tick": 152,
+      "first_sample_race_elapsed": 0.23333333432674408
+    },
+    {
+      "stage": "GettingUp",
+      "first_sample_tick": 390,
+      "first_sample_race_elapsed": 4.1999993324279785
+    },
+    {
+      "stage": "Running",
+      "first_sample_tick": 450,
+      "first_sample_race_elapsed": 5.200012683868408
+    },
+    {
+      "stage": "Mounting",
+      "first_sample_tick": 495,
+      "first_sample_race_elapsed": 5.9500226974487305
+    },
+    {
+      "stage": "Riding",
+      "first_sample_tick": 540,
+      "first_sample_race_elapsed": 6.700032711029053
+    }
+  ],
+  "foreign_contacts": {
+    "total_rows": 44,
+    "grouped": [
+      {
+        "root1": 4294953753,
+        "root2": 4294953688,
+        "other_name": "Hills crossing cattle herd 0 member 7",
+        "source": "CollisionEvent",
+        "count": 44,
+        "first_tick": 734,
+        "last_tick": 1232
+      }
+    ]
+  },
+  "extra_real_input_variant": null,
+  "last_sample": {
+    "bike": {
+      "position": [
+        -486.182373046875,
+        94.0065689086914,
+        7733.79052734375
+      ],
+      "rotation": [
+        -0.03265679255127907,
+        0.10904654860496521,
+        0.0035755352582782507,
+        0.9934936761856079
+      ]
+    },
+    "disabled_body": true,
+    "disabled_root": true,
+    "grounded": true,
+    "incoming_velocity": [
+      -0.002479919930920005,
+      -0.001280487864278257,
+      -0.01134971808642149
+    ],
+    "npc_active": false,
+    "npc_lifecycle_elapsed": 17.5,
+    "npc_parts": 0,
+    "npc_retired_awaiting_clear": true,
+    "physical_animal_count": 0,
+    "physical_cowboy_count": 0,
+    "race_elapsed": 39.949562072753906,
+    "rider_parts": 0,
+    "rider_rescues": 0,
+    "rider_stage": "Riding",
+    "target": {
+      "position": [
+        -478.36138916015625,
+        94.83008575439453,
+        7738.244140625
+      ],
+      "rotation": [
+        0.0,
+        0.11126664280891418,
+        0.0,
+        0.9937905073165894
+      ]
+    },
+    "target_derivative": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "temporary_npc_wait": {
+      "deadline": null,
+      "owner": null,
+      "recovery_elapsed": 0.0
+    },
+    "tick": 2535,
+    "wreck": null,
+    "wreck_velocity": null
+  },
+  "decoded_png_count": 3,
+  "curation_visual_review_count": 0,
+  "pngs_not_copied_raw_hashes_retained_in_execution": true,
+  "performance_full_matrix_moving_car_claim": false,
+  "real_pair_observed": 151,
+  "animal_knockdown": 152,
+  "rider_recovered": true,
+  "natural_restoration": null,
+  "original_part_entities_retired": false,
+  "restored_root_and_child_colliders_valid": false,
+  "independent_contact_outcome": false,
+  "independent_cleanup_outcome": false,
+  "independent_recovery_outcome": true,
+  "capture_request_facts": [
+    {
+      "tick": 138,
+      "label": "pre-contact",
+      "animal_active": true,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    },
+    {
+      "tick": 152,
+      "label": "separated-physical-bodies",
+      "animal_active": false,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    },
+    {
+      "tick": 527,
+      "label": "rider-recovered",
+      "animal_active": false,
+      "primary_window": 4294967223,
+      "physical_dimensions": [
+        1440,
+        900
+      ],
+      "global_loaded_ready": true,
+      "target_loaded_visible": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+--- a/src/world_gen/hills/mounted.rs
++++ b/src/world_gen/hills/mounted.rs
+@@ -740,6 +740,37 @@
+     }
+ 
+     #[test]
++    fn captured_desert_hoof_stays_clear_after_actual_adapter_rotation_projection() {
++        let track = Track::hills().unwrap();
++        let support = support_for_tests();
++        // Actual native mount9 row2/tick158, not an easier replacement scene.
++        let elapsed = f32::from_bits(0x3ea22224);
++        assert_eq!(elapsed, 0.31666672229766846_f32);
++        let base = pose(&track, 9, elapsed);
++        let placed = pose_with_support(&track, 9, elapsed, &support).unwrap();
++        assert_eq!(placed.translation.x, base.translation.x);
++        assert_eq!(placed.translation.z, base.translation.z);
++        assert_eq!(placed.rotation, base.rotation, "support must not change yaw");
++        // This is the exact conversion in the installed adapter's
++        // KinematicPositionBased sync, not a fresh quaternion normalization.
++        let target = GlobalTransform::from(placed).compute_transform();
++        let written_back = Transform {
++            translation: target.translation,
++            rotation: target.rotation,
++            // Rapier writeback preserves the original ECS Transform scale.
++            scale: placed.scale,
++        };
++        assert!(
++            support.rendered_foot_deficit(9, elapsed, placed).unwrap() <= 0.,
++            "the requested actual four-foot graph must remain clear"
++        );
++        assert!(
++            support.rendered_foot_deficit(9, elapsed, written_back).unwrap() <= 0.,
++            "the actual adapter-projected four-foot graph penetrates terrain"
++        );
++    }
++
++    #[test]
+     fn mounted_patrols_stay_grounded_clear_of_both_roads_and_inside_reserved_envelopes() {
+         let track = Track::hills().unwrap();
+         for i in 0..COUNT {

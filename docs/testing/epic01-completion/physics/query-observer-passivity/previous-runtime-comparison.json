@@ -1,0 +1,12 @@
+{
+  "current": "docs/testing/epic01-completion/physics/query-observer-passivity/ungated.json",
+  "reference": "docs/testing/epic01-completion/physics/shutdown-observer-passivity/ungated.json",
+  "current_sha256": "93f08b3666ad1d2615f6ece5bdc1d1e72fc2fab9068a310df4f1dfa03d81574a",
+  "reference_sha256": "911093fa604559e6653bac579cb3a9f51c6bf957e4a1b5bd3a0dfd0ab54d4a7e",
+  "excluded_fields": [
+    "headless_wall_ms"
+  ],
+  "all_18_non_timing_rows_exact": true,
+  "all_9_baseline_rows_exact": true,
+  "limits": "Measured fields only; not full state, native TriMesh world equality or performance."
+}
